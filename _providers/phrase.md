@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.0
-  scored_at: '2026-11-28'
+  score: 35.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 179
   human_in_the_loop: 0
@@ -602,6 +604,14 @@ common:
   title: ''
   type: LlmsText
   url: https://phrase.com/llms.txt
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/phrase/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/phrase/phrase-mcp-registry
 created: '2025-02-08'
 description: Phrase automates, manages, and translates content for deeper customer connections and faster business growth. The Phrase Strings API provides programmatic access to translation management, localization workflows, and language automation, including projects, keys, locales, jobs, glossaries, and webhooks.
 finops:
@@ -624,12 +634,12 @@ overview: 'Phrase publishes 1 API contract, indexed on the [APIs.io](https://api
   The Phrase catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Phrase''s developer surface includes engineering blog, authentication, developer portal, documentation, signup flow, pricing, and 14 more developer resources.'
+  Phrase''s developer surface includes engineering blog, authentication, developer portal, documentation, signup flow, pricing, and 16 more developer resources.'
 plans:
 - name: Phrase Plans Pricing
   plan_count: 8
   slug: phrase-plans-pricing
-random_paper: 19
+random_paper: 27
 rate_limits:
 - limit_count: 5
   name: Phrase Rate Limits
@@ -649,7 +659,7 @@ rules:
   slug: phrase-rules
 score:
   band: developing
-  composite: 43.3
+  composite: 44.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -664,9 +674,9 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 44.3
+    base: 45.4
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.33
+    uncapped: 44.43
   coverage:
     artifact_dirs: 23
     catalog_earned: 59.5
@@ -674,15 +684,15 @@ score:
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 1.1
   facets:
     access_clarity: 51.1
     contract_governance: 13.6
     contract_quality: 67.7
-    developer_ergonomics: 33.3
+    developer_ergonomics: 38.8
     discoverability: 73.2
     operational_transparency: 11.9
-  previous_composite: 42.0
+  previous_composite: 43.3
   provenance:
     agentic_access: derived
     contracts:
@@ -696,8 +706,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 5.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

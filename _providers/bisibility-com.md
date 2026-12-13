@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: true
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 62.4
-  scored_at: '2026-11-28'
+  score: 61.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 86
   human_in_the_loop: 6
@@ -172,6 +174,11 @@ apis:
   slug: bisibility-com-webhooks-api
 artifact_total: 34
 common:
+- group: other
+  href: https://artifacts.apis.io/bisibility-com/capabilities/bisibility-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/bisibility-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/bisibility-com/agentic-access/bisibility-com-agentic-access.yml
   title: ''
@@ -350,6 +357,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/bisibility-com-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://bisibility.com/.well-known/agent-skills/index.json
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -388,12 +399,12 @@ overview: 'Bisibility publishes 1 API contract, indexed on the [APIs.io](https:/
   The Bisibility catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Bisibility''s developer surface includes CLI, authentication, pricing, documentation, changelog, engineering blog, getting-started guide, and 31 more developer resources.'
+  Bisibility''s developer surface includes CLI, authentication, pricing, documentation, changelog, engineering blog, getting-started guide, and 33 more developer resources.'
 plans:
 - name: Bisibility Plans Pricing
   plan_count: 1
   slug: bisibility-com-plans-pricing
-random_paper: 10
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 101
@@ -414,7 +425,7 @@ scopes:
   summary_line: 2 scopes · authorizationCode
 score:
   band: strong
-  composite: 56.0
+  composite: 57.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -429,25 +440,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 52.98
+    base: 54.5
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.04
+    uncapped: 57.56
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 34
     catalog_earned: 64.8
     catalog_earned_first_party: 8.0
     catalog_gap: 50.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 1.6
   facets:
     access_clarity: 72.3
     contract_governance: 22.0
     contract_quality: 59.9
-    developer_ergonomics: 44.0
+    developer_ergonomics: 51.6
     discoverability: 83.9
     operational_transparency: 28.6
-  previous_composite: 54.8
+  previous_composite: 56.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -463,8 +474,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

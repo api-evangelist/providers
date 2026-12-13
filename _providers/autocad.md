@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.6
-  scored_at: '2026-11-28'
+  score: 14.3
+  scored_at: '2026-12-12'
 api_count: 6
 apis:
 - description: Core API for AutoCAD automation, drawing manipulation, and entity management.
@@ -69,6 +71,29 @@ apis:
   slug: authentication-api
 artifact_total: 36
 common:
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://www.autodesk.com/trust/overview
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.autodesk.com/trust/security/vulnerability-disclosure-policy
+- group: operate
+  href: https://artifacts.apis.io/autocad/lifecycle/autocad-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/autocad-lifecycle.yml
+- group: other
+  href: https://artifacts.apis.io/autocad/hosts/autocad-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/autocad-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/autocad/vendors/autocad-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/autocad-vendors.yml
 - group: commercial
   href: https://artifacts.apis.io/autocad/plans/autocad-plans-pricing.yml
   title: ''
@@ -114,11 +139,6 @@ common:
   title: ''
   type: SecurityTxt
   url: well-known/autocad-security.txt
-- group: agent
-  href: https://artifacts.apis.io/autocad/llms/autocad-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/autocad-llms.txt
 - group: auth
   href: https://artifacts.apis.io/autocad/scopes/autocad-scopes.yml
   title: ''
@@ -196,10 +216,6 @@ common:
   url: https://github.com/autodesk-platform-services
 - group: operate
   title: ''
-  type: Support
-  url: https://forge.autodesk.com/en/support/
-- group: operate
-  title: ''
   type: StackOverflow
   url: https://stackoverflow.com/questions/tagged/autodesk-forge
 - group: start
@@ -234,6 +250,14 @@ common:
   title: ''
   type: CodeExamples
   url: https://aps.autodesk.com/code-samples
+coverage:
+  checked: '2026-12-07'
+  detail: Documentation pages are rendered via JavaScript, preventing machine-readable spec discovery.
+  evidence:
+  - status: 200
+    url: https://aps.autodesk.com/en/docs/design-automation/v3
+  reason: js-rendered-docs
+  state: unreadable
 created: '2024-01-01'
 description: APIs for Autodesk AutoCAD, providing programmatic access to CAD design, drawing, and automation capabilities through Autodesk Platform Services (APS, formerly Forge) and desktop development environments including AutoLISP, ObjectARX, .NET, and JavaScript.
 features:
@@ -281,7 +305,7 @@ network: true
 overview: 'AutoCAD is listed with 6 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include 3D Modeling, Architecture, CAD, Design, and Drawing.
 
 
-  AutoCAD''s developer surface includes authentication, changelog, developer portal, documentation, getting-started guide, engineering blog, support, and 30 more developer resources.'
+  AutoCAD''s developer surface includes authentication, changelog, developer portal, documentation, getting-started guide, engineering blog, Stack Overflow tag, and 33 more developer resources.'
 plans:
 - name: AutoCAD Plans Pricing
   plan_count: 3
@@ -298,7 +322,7 @@ scopes:
   summary_line: 16 scopes · authorizationCode/clientCredentials
 score:
   band: developing
-  composite: 46.0
+  composite: 47.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -307,24 +331,24 @@ score:
       mean: 15.1
       score: 45.1
       weight: 0.15
-    base: 41.47
+    base: 43.36
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.97
+    uncapped: 47.86
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 21
     catalog_earned: 46.0
     catalog_earned_first_party: 0.0
     catalog_gap: 69.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.9
   facets:
-    access_clarity: 48.9
+    access_clarity: 55.3
     contract_governance: 18.2
     contract_quality: 7.8
-    developer_ergonomics: 66.0
+    developer_ergonomics: 64.4
     discoverability: 78.6
-    operational_transparency: 50.0
+    operational_transparency: 57.1
   previous_composite: 46.0
   provenance:
     conformance: first-party
@@ -335,8 +359,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

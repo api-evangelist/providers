@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Cloud-based SMS messaging API as described in the PDF documentation.
@@ -97,7 +99,7 @@ overview: 'Oson SMS is listed with 1 API on the [APIs.io](https://apis.io/) netw
 
 
   Oson SMS''s developer surface includes documentation, signup flow, and 5 more developer resources.'
-random_paper: 6
+random_paper: 2
 score:
   band: minimal
   composite: 8.9
@@ -109,9 +111,9 @@ score:
       mean: 20.4
       score: 0.0
       weight: 0.15
-    base: 11.99
+    base: 11.91
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 8.93
+    uncapped: 8.85
   coverage:
     artifact_dirs: 8
     catalog_earned: 30.0
@@ -124,7 +126,7 @@ score:
     access_clarity: 10.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 19.0
+    developer_ergonomics: 18.6
     discoverability: 60.7
     operational_transparency: 0.0
   needs_work:
@@ -142,8 +144,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

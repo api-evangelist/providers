@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.3
-  scored_at: '2026-11-28'
+  score: 38.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -60,6 +62,23 @@ apis:
   baseurl_source: declared
   description: Operations on Google Slides presentations
   name: Google Slides Presentations API
+  phrasing_intents:
+  - id: slides.presentations.batchUpdate
+    intent: Apply several edits to a presentation at once
+    question: How do I rename a slide and change its background in one request?
+  - id: slides.presentations.get
+    intent: Open a presentation by ID
+    question: How do I download the slides of a presentation from its ID?
+  - id: slides.presentations.create
+    intent: Create a blank presentation
+    question: How do I create a new blank presentation with a title?
+  - id: slides.presentations.pages.get
+    intent: Get a page of a presentation
+    question: What does a specific slide in a presentation look like?
+  - id: slides.presentations.pages.getThumbnail
+    intent: Get a thumbnail of a page
+    question: Can I get a thumbnail image of a slide?
+  phrasing_ops: 5
   slug: google-slides-presentations-api
 artifact_total: 446
 collections:
@@ -1623,7 +1642,7 @@ plans:
 - name: Google Slides Plans Pricing
   plan_count: 1
   slug: google-slides-plans-pricing
-random_paper: 0
+random_paper: 10
 rate_limits:
 - limit_count: 5
   name: Google Slides Rate Limits
@@ -1671,7 +1690,7 @@ scopes:
   summary_line: 7 scopes · authorizationCode
 score:
   band: strong
-  composite: 65.6
+  composite: 66.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1681,7 +1700,7 @@ score:
       score: 40.2
       weight: 0.15
     - against: base
-      contribution: -0.28
+      contribution: -0.36
       facet: open_source
       score: 60.0
       weight: 0.1
@@ -1691,9 +1710,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 62.82
+    base: 63.65
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.59
+    uncapped: 66.34
   coverage:
     artifact_dirs: 47
     catalog_earned: 62.4
@@ -1701,12 +1720,12 @@ score:
     catalog_gap: 52.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.7
   facets:
     access_clarity: 68.1
     contract_governance: 31.8
-    contract_quality: 75.0
-    developer_ergonomics: 67.3
+    contract_quality: 79.6
+    developer_ergonomics: 65.7
     discoverability: 66.7
     operational_transparency: 50.0
   jurisdiction:
@@ -1724,8 +1743,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 33.3
-      total: 3
+      marker_coverage: 100.0
+      total: 1
     mcp: first-party
     skills: derived
   regulatory:
@@ -1734,8 +1753,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

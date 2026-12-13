@@ -1,7 +1,7 @@
 ---
 access_model:
   confidence: low
-  generated: '2026-11-28'
+  generated: '2026-07-22'
   label: Unknown
   method: derived
   onboarding: unknown
@@ -17,11 +17,11 @@ description: Ribbit Capital is a venture capital firm founded in 2012 by Micky M
   Etched, Decagon), and energy (Base Power, Crusoe). In 2021 Ribbit partnered with Walmart to launch the consumer fintech venture now known as OnePay.
 image: https://ribbitcap.com/icon.ico
 layout: provider
-modified: '2026-07-17'
+modified: '2026-12-06'
 name: Ribbit Capital
 nav: Providers
 network: true
-random_paper: 11
+random_paper: 15
 slug: ribbit-capital
 tags:
 - Venture Capital

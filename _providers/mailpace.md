@@ -34,18 +34,17 @@ agent_readiness:
     mcp_server: false
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: partial
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.3
-  scored_at: '2026-11-28'
+  score: 23.9
+  scored_at: '2026-11-21'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 1
@@ -154,7 +153,7 @@ modified: '2026-10-06'
 name: MailPace
 nav: Providers
 network: true
-overview: 'MailPace publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including API Tokens API, Domains API, Send API, and 1 more. Tagged areas include Email, Transactional Email, Messaging, SMTP, and Privacy.
+overview: 'MailPace publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including API Tokens API, Domains API, Send API, and 1 more. Tagged areas include Email, Transactional Email, Messaging, SMTP, and Privacy.
 
 
   The MailPace catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -165,7 +164,7 @@ plans:
 - name: MailPace Plans Pricing
   plan_count: 2
   slug: mailpace-plans-pricing
-random_paper: 22
+random_paper: 16
 rate_limits:
 - limit_count: 3
   name: MailPace Rate Limits
@@ -185,7 +184,7 @@ rules:
   slug: mailpace-rules
 score:
   band: thin
-  composite: 28.0
+  composite: 26.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -200,9 +199,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 30.04
+    base: 28.72
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.96
+    uncapped: 26.63
   coverage:
     artifact_dirs: 16
     catalog_earned: 46.5
@@ -214,11 +213,11 @@ score:
   facets:
     access_clarity: 4.3
     contract_governance: 13.6
-    contract_quality: 54.7
+    contract_quality: 49.4
     developer_ergonomics: 28.6
     discoverability: 66.1
     operational_transparency: 11.9
-  previous_composite: 28.0
+  previous_composite: 26.6
   provenance:
     agentic_access: derived
     contracts:
@@ -232,8 +231,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 5.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: true

@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 34.4
-  scored_at: '2026-11-28'
+  score: 33.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 128
   human_in_the_loop: 0
@@ -61,116 +63,501 @@ apis:
   baseurl_source: declared
   description: The Case API from Nuix — 3 operation(s) for case.
   name: Nuix Case API
+  phrasing_intents:
+  - id: listCasesAll
+    intent: List all cases on the server
+    question: Which cases are defined on my connected server?
+  - id: createCase
+    intent: Create a new case
+    question: How do I create a new case?
+  - id: listCases
+    intent: Get information about one case
+    question: What information is stored for a specific case?
+  - id: modifyCase
+    intent: Rename or close a case
+    question: How do I close a case?
+  - id: deleteCase
+    intent: Delete a closed case
+    question: Can I delete a case that is still open?
+  phrasing_ops: 5
   slug: nuix-case-api
 - baseURL: '{protocol}://{address}:{port}/api/ecc'
   baseurl_source: declared
   description: The Collection and Survey API from Nuix — 4 operation(s) for collection and survey.
   name: Nuix Collection and Survey API
+  phrasing_intents:
+  - id: listCaseCollection
+    intent: List collections in a case
+    question: Which collections have been run in a case, including failed ones?
+  - id: launchCaseCollection
+    intent: Collect from custodians
+    question: How do I collect data from specific custodians?
+  - id: launchCollectionsByPath
+    intent: Collect files and folders by path
+    question: Can I collect specific folders and files without naming custodians?
+  - id: launchCollectionsByTarget
+    intent: Collect from a target
+    question: How do I collect from a target without listing files?
+  - id: launchCollectionsByConfiguration
+    intent: Collect from a computer via configuration
+    question: Can I collect from a computer by its GUID and a collection configuration?
+  phrasing_ops: 5
   slug: nuix-collection-and-survey-api
 - baseURL: '{protocol}://{address}:{port}/api/ecc'
   baseurl_source: declared
   description: The Collection Configuration API from Nuix — 2 operation(s) for collection configuration.
   name: Nuix Collection Configuration API
+  phrasing_intents:
+  - id: listConfigurations
+    intent: List collection configurations
+    question: Which collection configurations are defined on my server?
+  - id: createConfiguration
+    intent: Create a collection configuration
+    question: How do I create a new collection configuration based on an existing one?
+  - id: deleteConfiguration
+    intent: Delete a collection configuration
+    question: How do I delete a collection configuration?
+  phrasing_ops: 3
   slug: nuix-collection-configuration-api
 - baseURL: '{protocol}://{address}:{port}/api/ecc'
   baseurl_source: declared
   description: The Computer API from Nuix — 1 operation(s) for computer.
   name: Nuix Computer API
+  phrasing_intents:
+  - id: listComputersByFilter
+    intent: List computers with ECC installed
+    question: Which endpoints have the Evidence Collection Client installed?
+  phrasing_ops: 1
   slug: nuix-computer-api
 - baseURL: '{protocol}://{address}:{port}/api/ecc'
   baseurl_source: declared
   description: The Computer Configuration API from Nuix — 2 operation(s) for computer configuration.
   name: Nuix Computer Configuration API
+  phrasing_intents:
+  - id: listComputerConfigsAll
+    intent: List computer configurations
+    question: Which computer configurations are available to associate with computers?
+  - id: listComputerConfigsOne
+    intent: Get a computer configuration
+    question: How do I look up one computer configuration by its ID?
+  phrasing_ops: 2
   slug: nuix-computer-configuration-api
 - baseURL: '{protocol}://{address}:{port}/api/ecc'
   baseurl_source: declared
   description: The Custodian API from Nuix — 1 operation(s) for custodian.
   name: Nuix Custodian API
+  phrasing_intents:
+  - id: listCustodians
+    intent: List custodians
+    question: Which custodians are set up on my server?
+  - id: createCustodian
+    intent: Create a custodian
+    question: How do I add a new custodian to the server?
+  - id: deleteCustodian
+    intent: Delete a custodian
+    question: How do I remove a custodian?
+  phrasing_ops: 3
   slug: nuix-custodian-api
 - baseURL: '{protocol}://{address}:{port}/api/ecc'
   baseurl_source: declared
   description: The Group API from Nuix — 2 operation(s) for group.
   name: Nuix Group API
+  phrasing_intents:
+  - id: listGroupsAll
+    intent: List custodian groups
+    question: Which custodian groups are defined on my server?
+  - id: createGroup
+    intent: Create a custodian group
+    question: How do I create a new custodian group?
+  - id: modifyGroup
+    intent: Rename or change a group
+    question: How do I rename a custodian group?
+  - id: deleteGroup
+    intent: Delete a custodian group
+    question: What happens to custodians in a group I delete?
+  phrasing_ops: 4
   slug: nuix-group-api
 - baseURL: '{protocol}://{address}:{port}/api/ecc'
   baseurl_source: declared
   description: The Job API from Nuix — 3 operation(s) for job.
   name: Nuix Job API
+  phrasing_intents:
+  - id: jobDetails
+    intent: Get details of a job
+    question: What are the details of a specific job?
+  - id: listJobsByFilter
+    intent: List jobs matching a filter
+    question: Which jobs match a filter?
+  - id: jobAction
+    intent: Pause, resume or cancel a job
+    question: How do I pause a job?
+  phrasing_ops: 3
   slug: nuix-job-api
 - baseURL: '{protocol}://{address}:{port}/api/ecc'
   baseurl_source: declared
   description: The Log API from Nuix — 1 operation(s) for log.
   name: Nuix Log API
+  phrasing_intents:
+  - id: listLogByJob
+    intent: List errors and warnings for a job
+    question: What errors and warnings did a job produce?
+  phrasing_ops: 1
   slug: nuix-log-api
 - baseURL: '{protocol}://{address}:{port}/api/ecc'
   baseurl_source: declared
   description: The Target API from Nuix — 3 operation(s) for target.
   name: Nuix Target API
+  phrasing_intents:
+  - id: listTargets
+    intent: List targets on the server
+    question: Which targets are on my connected server?
+  - id: listTarget
+    intent: Get a target's information
+    question: What details are stored for a specific target?
+  - id: deleteTarget
+    intent: Delete a target
+    question: How do I remove a target from the server?
+  - id: createTarget
+    intent: Add a new target
+    question: How do I add a new target to a computer?
+  phrasing_ops: 4
   slug: nuix-target-api
 - baseURL: '{protocol}://{address}:{port}/api/ecc'
   baseurl_source: declared
   description: The Utility API from Nuix — 3 operation(s) for utility.
   name: Nuix Utility API
+  phrasing_intents:
+  - id: eccInstalled
+    intent: Check whether ECC Client or Admin Console is installed
+    question: Is the ECC Client or Admin Console installed on a particular computer?
+  - id: getServerLicense
+    intent: Get the ECC Server license
+    question: What is the license status of my ECC Server?
+  - id: getServerInfo
+    intent: Get ECC Server system information
+    question: What system information does my ECC Server report?
+  phrasing_ops: 3
   slug: nuix-utility-api
 - baseURL: https://discover.nuix.com/api
   baseurl_source: declared
   description: The Access API from Nuix — 2 operation(s) for access.
   name: Nuix Access API
+  phrasing_intents:
+  - id: login
+    intent: Log in and get a licence
+    question: How do I get an authentication token to use the Nuix REST API?
+  - id: deleteEnvironment
+    intent: Log out and end the session
+    question: How do I log out of the REST API session?
+  phrasing_ops: 2
   slug: nuix-access-api
 - baseURL: https://discover.nuix.com/api
   baseurl_source: declared
   description: The Analysis API from Nuix — 35 operation(s) for analysis.
   name: Nuix Analysis API
+  phrasing_intents:
+  - id: getClusterRuns
+    intent: List cluster runs for a case
+    question: Which cluster runs have been run on a case?
+  - id: getDomains
+    intent: List communication domains in a case
+    question: Who are the email and phone contacts in a case?
+  - id: getMarkupSets
+    intent: List markup sets in a case
+    question: What markup sets exist in a case?
+  - id: createMarkupSet
+    intent: Create a markup set
+    question: How do I create a new markup set in a case?
+  - id: getMarkupSetDeprecated
+    intent: List markup sets (legacy endpoint)
+    question: Is there an older endpoint that still returns all markup sets for a case?
+  - id: getItemTypes
+    intent: List item kinds and types in a case
+    question: What item kinds and types are in a case?
+  - id: getReviewJob
+    intent: Get a review job
+    question: How do I see the details of one review job?
+  - id: deleteReviewJob
+    intent: Delete a review job
+    question: How do I delete a review job?
+  phrasing_ops: 49
   slug: nuix-analysis-api
 - baseURL: https://discover.nuix.com/api
   baseurl_source: declared
   description: The Culling API from Nuix — 21 operation(s) for culling.
   name: Nuix Culling API
+  phrasing_intents:
+  - id: bulkTag
+    intent: Tag many items in a case at once
+    question: Can I tag every item returned by a query in a case in one call?
+  - id: bulkRemoveTag
+    intent: Remove tags from many items in a case
+    question: Can I strip a tag off every item returned by a query in one call?
+  - id: patchItemTags
+    intent: Add or remove tags from many items in a case
+    question: Can I add some tags and remove others from a batch of items in a case?
+  - id: getTags
+    intent: List the tags in a case
+    question: What tags are defined in this case?
+  - id: createTagsForCase
+    intent: Create new tags in a case
+    question: How do I add a new tag name to a case?
+  - id: deleteTagsForCase
+    intent: Delete tags from a case
+    question: How do I remove a tag name from a case?
+  - id: patchCaseTags
+    intent: Rename or delete case tags in bulk
+    question: Can I rename several tags in a case at once?
+  - id: bulkExcludeAsFunction
+    intent: Exclude items from review in bulk
+    question: Can I exclude all items returned by a query from review in one call?
+  phrasing_ops: 37
   slug: nuix-culling-api
 - baseURL: https://discover.nuix.com/api
   baseurl_source: declared
   description: The Export API from Nuix — 15 operation(s) for export.
   name: Nuix Export API
+  phrasing_intents:
+  - id: generateThumbnails
+    intent: Generate thumbnails for a case
+    question: How do I generate thumbnails of documents in a case?
+  - id: deleteCaseThumbnailFolder
+    intent: Delete a case's thumbnails folder
+    question: How do I remove all thumbnails from a case?
+  - id: submitPromoteToDiscoverJob
+    intent: Promote items to Nuix Discover
+    question: How do I send documents from a case to Nuix Discover?
+  - id: export
+    intent: Export production sets or items from a case
+    question: How do I export production sets from a case?
+  - id: generateSlipsheets
+    intent: Generate slipsheets for a case
+    question: How do I generate slipsheets for documents in a case?
+  - id: populateStores
+    intent: Populate binary and printed image stores
+    question: How do I populate the binary store for items in a case?
+  - id: downloadItem
+    intent: Download an item from a case
+    question: How do I download a document from a case?
+  - id: downloadItemHead
+    intent: Check an item's download size without downloading it
+    question: How big is a document in a case before I download it?
+  phrasing_ops: 22
   slug: nuix-export-api
 - baseURL: https://discover.nuix.com/api
   baseurl_source: declared
   description: The Inventory API from Nuix — 13 operation(s) for inventory.
   name: Nuix Inventory API
+  phrasing_intents:
+  - id: openCase
+    intent: Open a case
+    question: How do I see the top-level details of a case?
+  - id: deleteCase
+    intent: Delete a case
+    question: How do I delete a case?
+  - id: addChildCaseToCompoundCase
+    intent: Add one child case to a compound case
+    question: How do I add a single child case to a compound case?
+  - id: getChildCases
+    intent: List the child cases of a compound case
+    question: Which simple cases belong to a compound case?
+  - id: addChildCasesToCompoundCase
+    intent: Add several child cases to a compound case
+    question: How do I add multiple child cases to a compound case at once?
+  - id: closeCase
+    intent: Close a case
+    question: How do I close a case when I'm done with it?
+  - id: createCase
+    intent: Create a simple or compound case
+    question: How do I create a new case?
+  - id: createCaseSubset
+    intent: Create a subset of a case
+    question: How do I create a subset of a case that includes only certain items?
+  phrasing_ops: 16
   slug: nuix-inventory-api
 - baseURL: https://discover.nuix.com/api
   baseurl_source: declared
   description: The Licensing API from Nuix — 6 operation(s) for licensing.
   name: Nuix Licensing API
+  phrasing_intents:
+  - id: getAuditFile
+    intent: Download a case's audit report file
+    question: Where is the audit report file that was uploaded for a case?
+  - id: uploadAuditFile
+    intent: Upload an audit verification file
+    question: How do I upload the audit verification file a customer downloaded from the portal?
+  - id: deleteAllAuditFiles
+    intent: Delete all audit files for a case
+    question: Can I wipe every audit report and verification file from a case?
+  - id: checkAuditStatus
+    intent: Check a case's audit status
+    question: Has the audit verification file been uploaded for my case?
+  - id: setLicenseServerCredentials
+    intent: Set license server credentials
+    question: How do I store the credentials for the Nuix license server?
+  - id: getAvailableLicensesAus
+    intent: List available licenses
+    question: Which licenses are available to me?
+  phrasing_ops: 6
   slug: nuix-licensing-api
 - baseURL: https://discover.nuix.com/api
   baseurl_source: declared
   description: The Monitoring API from Nuix — 6 operation(s) for monitoring.
   name: Nuix Monitoring API
+  phrasing_intents:
+  - id: getAsyncFunctionStatusesQueueDeprecated
+    intent: List running async functions (deprecated)
+    question: Which asynchronous functions are still running on my Nuix instance?
+  - id: getAsyncFunctionStatuses
+    intent: Check statuses of asynchronous functions
+    question: Which asynchronous functions are still running on my Nuix server?
+  - id: getAsyncFunctionStatusesQueue
+    intent: List running async functions (v1)
+    question: Can I get the status of every asynchronous function on the v1 endpoint?
+  - id: getAsyncFunctionStatus
+    intent: Get one async function's status
+    question: How do I check the status of a single asynchronous function?
+  - id: cancelAsyncFunction
+    intent: Cancel an async function
+    question: How do I stop an asynchronous function that is still running?
+  - id: cancelProcessingJob
+    intent: Cancel a processing job
+    question: Can I cancel a single processing job without stopping the whole async function?
+  - id: setAsyncFunctionStatus
+    intent: Pause, resume or stop an async function
+    question: How do I pause or resume an asynchronous function?
+  phrasing_ops: 7
   slug: nuix-monitoring-api
 - baseURL: https://discover.nuix.com/api
   baseurl_source: declared
   description: The Processing API from Nuix — 22 operation(s) for processing.
   name: Nuix Processing API
+  phrasing_intents:
+  - id: getCaseKeystores
+    intent: List a case's keystore files
+    question: Which PGP or S/MIME key files are available for a case?
+  - id: addKeyStoreToCase
+    intent: Add a keystore file to a case
+    question: How do I upload a PGP keyring into a case?
+  - id: deleteKeystoreFromCase
+    intent: Delete a keystore file from a case
+    question: How do I remove a key file from a case?
+  - id: bulkIngestionIntoSimpleCase
+    intent: Ingest several repositories into a simple case
+    question: Can I ingest multiple containers into a simple case in one call?
+  - id: ingestRepoIntoSimpleCase
+    intent: Ingest a directory into a simple case as a repository
+    question: How do I add a directory to a simple case as an evidence repository?
+  - id: ingestFileIntoSimpleCase
+    intent: Ingest a file or directory into a container
+    question: How do I ingest a single file into a container in a simple case?
+  - id: ingestLoadFileIntoSimpleCase
+    intent: Load a file into a simple case
+    question: How do I bring a load file into a simple case?
+  - id: ingestMailstoreIntoSimpleCase
+    intent: Ingest a mail store into a container
+    question: How do I ingest an individual mail store into a simple case?
+  phrasing_ops: 24
   slug: nuix-processing-api
 - baseURL: https://discover.nuix.com/api
   baseurl_source: declared
   description: The Resources API from Nuix — 18 operation(s) for resources.
   name: Nuix Resources API
+  phrasing_intents:
+  - id: getKinds
+    intent: List item kinds
+    question: What kinds of items can I group together for analysis?
+  - id: getSearchMacros
+    intent: List search macros
+    question: What search macros are defined for screening items?
+  - id: getShingleLists
+    intent: List shingle lists
+    question: Which shingle lists are available for fuzzy matching?
+  - id: getWordLists
+    intent: List word lists
+    question: What word lists are defined for my cases?
+  - id: getFuzzyHashLists
+    intent: List fuzzy hash lists
+    question: Which fuzzy hash lists are available?
+  - id: getMetadataProfiles
+    intent: List metadata profiles
+    question: Which metadata profiles are available for my cases?
+  - id: getTypes
+    intent: List item types
+    question: What item types are available, like MIME types?
+  - id: getConfigurationProfiles
+    intent: List configuration profiles
+    question: Which configuration profiles exist on the system?
+  phrasing_ops: 23
   slug: nuix-resources-api
 - baseURL: https://discover.nuix.com/api
   baseurl_source: declared
   description: The Scripting API from Nuix — 2 operation(s) for scripting.
   name: Nuix Scripting API
+  phrasing_intents:
+  - id: executeUserScriptFunctionForCase
+    intent: Run a user script on a case
+    question: How do I run a script from my user scripts directory on a specific case?
+  - id: fetchUserScripts
+    intent: List user scripts
+    question: Which user scripts are available in my user scripts directory?
+  - id: executeUserScriptFunction
+    intent: Run a user script in the user scripts directory
+    question: Can I run a script directly from the user scripts directory without a case?
+  phrasing_ops: 3
   slug: nuix-scripting-api
 - baseURL: https://discover.nuix.com/api
   baseurl_source: declared
   description: The Search API from Nuix — 4 operation(s) for search.
   name: Nuix Search API
+  phrasing_intents:
+  - id: getItemProperties
+    intent: Get distinct values for a property
+    question: How do I get the unique values a property takes across items in a case?
+  - id: searchNativeResult
+    intent: Search a case with a short query
+    question: How do I search a case with a query that fits in a URL?
+  - id: searchNativeResultPost
+    intent: Search a case with a long query
+    question: How do I search a case with a very long query string?
+  - id: asyncSearchNative
+    intent: Run a search in the background
+    question: How do I kick off a search that runs in the background and tells me when it's done?
+  - id: validateQueryPost
+    intent: Validate a list of queries
+    question: How do I check whether a list of queries is valid before running them?
+  phrasing_ops: 5
   slug: nuix-search-api
 - baseURL: https://discover.nuix.com/api
   baseurl_source: declared
   description: The System API from Nuix — 10 operation(s) for system.
   name: Nuix System API
+  phrasing_intents:
+  - id: checkOcrCapability
+    intent: Check whether OCR is available
+    question: Is optical character recognition available on this Nuix server?
+  - id: checkFfmpegCapability
+    intent: Check whether FFmpeg is available
+    question: Is FFmpeg and FFprobe available for video and audio processing?
+  - id: checkLotusNotesCapability
+    intent: Check whether Lotus Notes is available
+    question: Is Lotus Notes functionality available on this server?
+  - id: getThirdPartyDepedencies
+    intent: List third-party dependencies and their availability
+    question: Which third-party dependencies are installed and available?
+  - id: getSystemProperty
+    intent: Get a Nuix system property value
+    question: How do I read a Nuix system property like nuix.library.location?
+  - id: setSystemProperty
+    intent: Set a Nuix system property
+    question: Can I temporarily change a system property for an OCR or export operation?
+  - id: clearSystemProperty
+    intent: Clear a Nuix system property
+    question: How do I reset a system property I set earlier?
+  - id: generateSystemsDiagnostics
+    intent: Create a system diagnostics ZIP
+    question: Can I collect log files, versions and environment details in one ZIP?
+  phrasing_ops: 13
   slug: nuix-system-api
 artifact_total: 455
 collections:
@@ -208,6 +595,11 @@ collections:
   name: NUIX ECC REST API Command Reference Case Utility API
   slug: open-nuix-utility-api
 common:
+- group: other
+  href: https://artifacts.apis.io/nuix/capabilities/nuix-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/nuix-capability-edges.yml
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -1744,12 +2136,12 @@ overview: 'Nuix publishes 2 API contracts, indexed on the [APIs.io](https://apis
   The Nuix catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Nuix''s developer surface includes changelog, getting-started guide, authentication, developer portal, documentation, API reference, engineering blog, and 56 more developer resources.'
+  Nuix''s developer surface includes changelog, getting-started guide, authentication, developer portal, documentation, API reference, engineering blog, and 57 more developer resources.'
 plans:
 - name: Nuix Plans Pricing
   plan_count: 1
   slug: nuix-plans-pricing
-random_paper: 10
+random_paper: 4
 rate_limits:
 - limit_count: 1
   name: Nuix Rate Limits
@@ -1784,8 +2176,8 @@ scopes:
   slug: nuix-scopes
   summary_line: 5 scopes
 score:
-  band: exemplar
-  composite: 66.6
+  band: strong
+  composite: 66.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1800,22 +2192,22 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 61.68
+    base: 61.36
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.59
+    uncapped: 66.27
   coverage:
-    artifact_dirs: 45
+    artifact_dirs: 46
     catalog_earned: 75.8
     catalog_earned_first_party: 16.0
     catalog_gap: 39.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 55.3
     contract_governance: 35.6
     contract_quality: 65.1
-    developer_ergonomics: 67.3
+    developer_ergonomics: 65.7
     discoverability: 85.7
     operational_transparency: 61.9
   jurisdiction:
@@ -1840,8 +2232,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -31,6 +31,11 @@ apis:
   slug: exhibitionstandcost-co-uk-mcp-api
 artifact_total: 9
 common:
+- group: other
+  href: https://artifacts.apis.io/exhibitionstandcost-co-uk/capabilities/exhibitionstandcost-co-uk-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/exhibitionstandcost-co-uk-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/exhibitionstandcost-co-uk/agentic-access/exhibitionstandcost-co-uk-agentic-access.yml
   title: ''
@@ -148,8 +153,8 @@ overview: 'Exhibition Stand Cost publishes 1 API contract, indexed on the [APIs.
   The Exhibition Stand Cost catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Exhibition Stand Cost''s developer surface includes authentication, documentation, support, and 18 more developer resources.'
-random_paper: 4
+  Exhibition Stand Cost''s developer surface includes authentication, documentation, support, and 19 more developer resources.'
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 89

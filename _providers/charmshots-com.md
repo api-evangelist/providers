@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 35.2
-  scored_at: '2026-11-28'
+  score: 38.3
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: API documentation is not publicly machine‑readable; the provider offers guides at the URL below but no OpenAPI/AsyncAPI/GraphQL spec.
@@ -165,6 +167,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/charmshots-com-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/charmshots/agent-skill
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/charmshots/plugin
 coverage:
   checked: '2026-11-03'
   detail: Provider documentation is public but offers no machine‑readable OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL specifications.
@@ -205,12 +215,12 @@ overview: 'Charmshots is listed with 2 APIs on the [APIs.io](https://apis.io/) n
   The Charmshots catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Charmshots'' developer surface includes pricing, documentation, getting-started guide, and 21 more developer resources.'
+  Charmshots'' developer surface includes pricing, documentation, getting-started guide, and 23 more developer resources.'
 plans:
 - name: Charmshots Plans Pricing
   plan_count: 3
   slug: charmshots-com-plans-pricing
-random_paper: 18
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 72
@@ -226,7 +236,7 @@ rules:
   slug: charmshots-com-rules
 score:
   band: thin
-  composite: 33.4
+  composite: 34.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -235,22 +245,22 @@ score:
       mean: 17.9
       score: 17.3
       weight: 0.15
-    base: 33.45
+    base: 34.57
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.36
+    uncapped: 34.48
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 25
     catalog_earned: 63.8
     catalog_earned_first_party: 12.0
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 63.8
     contract_governance: 22.0
     contract_quality: 21.1
-    developer_ergonomics: 28.6
+    developer_ergonomics: 34.2
     discoverability: 64.3
     operational_transparency: 4.8
   needs_work:
@@ -274,13 +284,14 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/charmshots-com/charmshots-com-2026-12-08T195820.png
 security:
 - kind: domain-security
   name: Charmshots Domain Security

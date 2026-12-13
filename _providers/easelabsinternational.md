@@ -4,6 +4,6 @@ layout: provider
 name: easelabsinternational
 nav: Providers
 network: true
-random_paper: 22
+random_paper: 20
 slug: easelabsinternational
 ---

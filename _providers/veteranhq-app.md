@@ -1,0 +1,238 @@
+---
+access_model:
+  confidence: low
+  label: Paid
+  onboarding: unknown
+  pricing: paid
+  public: false
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: served
+    cli: na
+    consent_identity: false
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: true
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    pagination_ratio: na
+    protected_resource_metadata: verified
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 18.3
+  scored_at: '2026-12-12'
+api_count: 1
+apis:
+- description: VeteranHQ helps U.S. veterans navigate VA disability claims and benefits.
+  name: VeteranHQ API
+  slug: veteranhq-api
+artifact_total: 5
+common:
+- group: commercial
+  href: https://artifacts.apis.io/veteranhq-app/plans/veteranhq-app-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/veteranhq-app-plans-pricing.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://veteranhq.app/security
+- group: design
+  href: https://artifacts.apis.io/veteranhq-app/conformance/veteranhq-app-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/veteranhq-app-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/veteranhq-app/llms/veteranhq-app-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/veteranhq-app-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/veteranhq-app/well-known/veteranhq-app-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/veteranhq-app-security.txt
+- group: agent
+  href: https://artifacts.apis.io/veteranhq-app/well-known/veteranhq-app-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/veteranhq-app-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/veteranhq-app/hosts/veteranhq-app-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/veteranhq-app-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/veteranhq-app/vendors/veteranhq-app-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/veteranhq-app-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://veteranhq.app/terms
+- group: operate
+  title: ''
+  type: Support
+  url: https://veteranhq.app/support
+- group: auth
+  title: ''
+  type: Security
+  url: https://veteranhq.app/security
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://veteranhq.app/privacy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://veteranhq.app/pricing
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://veteranhq.app/news
+- group: start
+  title: ''
+  type: Login
+  url: https://veteranhq.app/login
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://veteranhq.app/guides
+- group: auth
+  href: https://artifacts.apis.io/veteranhq-app/security/veteranhq-app-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/veteranhq-app-trust-center.yml
+- group: auth
+  href: https://artifacts.apis.io/veteranhq-app/security/veteranhq-app-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/veteranhq-app-vulnerability-disclosure.yml
+- group: auth
+  href: https://artifacts.apis.io/veteranhq-app/security/veteranhq-app-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/veteranhq-app-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://veteranhq.app/
+created: '2026-11-27'
+description: VeteranHQ is a digital platform that helps U.S. veterans navigate VA disability claims, discover federal and state benefits, and understand the complex 38 CFR rating criteria. Built by veterans for veterans, the service offers tools to track claim status, calculate combined ratings, and develop claim strategies, aiming to simplify the benefits process and improve outcomes for those who have served.
+image: https://veteranhq.app/opengraph-image?a7f9be36b74f5e27
+layout: provider
+modified: '2026-11-27'
+name: VeteranHQ
+nav: Providers
+network: true
+overview: 'VeteranHQ is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Veterans, Benefits, Healthcare, Government, and Platform.
+
+
+  VeteranHQ''s developer surface includes support, pricing, documentation, and 17 more developer resources.'
+plans:
+- name: VeteranHQ Plans Pricing
+  plan_count: 2
+  slug: veteranhq-app-plans-pricing
+random_paper: 24
+score:
+  band: thin
+  composite: 30.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.4
+      facet: regulatory
+      mean: 12.1
+      score: 28.1
+      weight: 0.15
+    base: 27.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.39
+  coverage:
+    artifact_dirs: 10
+    catalog_earned: 45.0
+    catalog_earned_first_party: 8.0
+    catalog_gap: 70.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 66.0
+    contract_governance: 18.2
+    contract_quality: 0.0
+    developer_ergonomics: 14.0
+    discoverability: 85.7
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 30.4
+  provenance:
+    conformance: first-party
+    mcp: derived
+  regulatory:
+    applies: true
+    jurisdictions:
+    - jurisdiction: US
+      standard: hipaa
+    jurisdictions_satisfied: 1
+    matched_via: tags
+    regime: Health
+    regime_id: health
+    score: 28.1
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: VeteranHQ Domain Security
+  slug: veteranhq-app-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: VeteranHQ Vulnerability Disclosure
+  slug: veteranhq-app-vulnerability-disclosure
+  summary_line: security.txt · contact published
+- kind: trust-center
+  name: VeteranHQ Trust Center
+  slug: veteranhq-app-trust-center
+  summary_line: SOC 2, HIPAA
+slug: veteranhq-app
+tags:
+- Veterans
+- Benefits
+- Healthcare
+- Government
+- Platform
+website: https://veteranhq.app/
+---

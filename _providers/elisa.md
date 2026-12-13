@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 10.4
-  scored_at: '2026-11-28'
+  score: 10.0
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: BASIL — "The FuSa Spice" — is ELISA's own software quality management tool. It decomposes a software component specification into snippets, maps work items (software requirements, test specifications,
@@ -213,6 +215,10 @@ common:
   title: ''
   type: FinOps
   url: finops/elisa-finops.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://elisa.tech/.well-known/agent-skills/index.json
 created: '2026-03-16'
 description: 'ELISA (Enabling Linux in Safety Applications) is a Linux Foundation collaborative project that builds the shared tools, processes and evidence needed to use Linux in safety-critical systems. Its working groups and special interest groups span automotive, aerospace, medical devices, railways, space-grade Linux and open-source engineering process, producing white papers, case studies, kernel analysis tooling and a public technical directory. ELISA develops two tools of its own: BASIL, a software quality management and traceability application with an HTTP REST API and SPDX 3.0.1 export, and ks-nav, kernel-source navigation tooling. ELISA itself publishes a machine-readable API surface at https://elisa.tech/wp-json/ — declared through an RFC 9727 api-catalog and described by a live OpenAPI 3.0.0 document — plus an llms.txt and permissive Content Signals for AI use.'
 finops:
@@ -232,19 +238,19 @@ network: true
 overview: 'ELISA publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs. Tagged areas include Embedded, Linux, Linux Foundation, Safety, and Functional Safety.
 
 
-  ELISA''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, pricing, and 29 more developer resources.'
+  ELISA''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, pricing, and 30 more developer resources.'
 plans:
 - name: ELISA Plans Pricing
   plan_count: 3
   slug: elisa-plans-pricing
-random_paper: 6
+random_paper: 22
 rate_limits:
 - limit_count: 0
   name: ELISA Rate Limits
   slug: elisa-rate-limits
 score:
   band: thin
-  composite: 32.4
+  composite: 32.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -259,9 +265,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 32.67
+    base: 32.41
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.37
+    uncapped: 32.11
   coverage:
     artifact_dirs: 23
     catalog_earned: 39.0
@@ -269,12 +275,12 @@ score:
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 61.7
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 58.9
+    developer_ergonomics: 57.6
     discoverability: 55.4
     operational_transparency: 19.0
   previous_composite: 32.4
@@ -288,8 +294,8 @@ score:
     regime: Health
     regime_id: health
     score: 14.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

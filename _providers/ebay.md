@@ -16,18 +16,20 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: false
+    dynamic_client_registration: true
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
@@ -36,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -44,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.0
-  scored_at: '2026-11-28'
+  score: 39.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 82
   human_in_the_loop: 2
@@ -950,37 +953,6 @@ apis:
   slug: ebay-signing-key-api
 - baseURL: https://api.ebay.com
   baseurl_source: declared
-  description: The Subscription API from eBay — 7 operation(s) for subscription.
-  name: eBay Subscription API
-  phrasing_intents:
-  - id: getSubscription
-    intent: List my notification subscriptions
-    question: Which notification subscriptions does my app have?
-  - id: createSubscription
-    intent: Subscribe to a notification topic
-    question: How do I subscribe my app to a notification topic?
-  - id: createSubscriptionFilter
-    intent: Filter notifications for a subscription
-    question: Can I only receive notifications that match certain criteria?
-  - id: getSubscriptionBySubscriptionId
-    intent: Get one notification subscription
-    question: How do I look up a single subscription by its ID?
-  - id: updateSubscription
-    intent: Update a notification subscription
-    question: Can I change the destination of an existing subscription?
-  - id: deleteSubscription
-    intent: Delete a notification subscription
-    question: How do I stop receiving notifications by deleting a subscription?
-  - id: getSubscriptionFilter
-    intent: Get a subscription's filter
-    question: What filter is applied to a subscription?
-  - id: deleteSubscriptionFilter
-    intent: Remove a subscription's filter
-    question: How do I clear the filter on a subscription?
-  phrasing_ops: 11
-  slug: ebay-subscription-api
-- baseURL: https://api.ebay.com
-  baseurl_source: declared
   description: The Task API from eBay — 5 operation(s) for task.
   name: eBay Task API
   phrasing_intents:
@@ -1076,7 +1048,38 @@ apis:
     question: How do I upload the actual video file to a video I created?
   phrasing_ops: 3
   slug: ebay-video-api
-artifact_total: 609
+- baseURL: https://api.ebay.com
+  baseurl_source: declared
+  description: The Subscription API from eBay — 7 operation(s) for subscription.
+  name: eBay Subscription API
+  phrasing_intents:
+  - id: getSubscription
+    intent: List my notification subscriptions
+    question: Which notification subscriptions does my app have?
+  - id: createSubscription
+    intent: Subscribe to a notification topic
+    question: How do I subscribe my app to a notification topic?
+  - id: createSubscriptionFilter
+    intent: Filter notifications for a subscription
+    question: Can I only receive notifications that match certain criteria?
+  - id: getSubscription
+    intent: Get one notification subscription
+    question: How do I look up a single subscription by its ID?
+  - id: updateSubscription
+    intent: Update a notification subscription
+    question: Can I change the destination of an existing subscription?
+  - id: deleteSubscription
+    intent: Delete a notification subscription
+    question: How do I stop receiving notifications by deleting a subscription?
+  - id: getSubscriptionFilter
+    intent: Get a subscription's filter
+    question: What filter is applied to a subscription?
+  - id: deleteSubscriptionFilter
+    intent: Remove a subscription's filter
+    question: How do I clear the filter on a subscription?
+  phrasing_ops: 11
+  slug: ebay-subscription-api
+artifact_total: 750
 collections:
 - collection_type: open
   name: eBay Account Advertising_eligibility API
@@ -1271,6 +1274,91 @@ collections:
   name: eBay Account Advertising_eligibility Video API
   slug: open-ebay-video-api
 common:
+- group: operate
+  href: https://artifacts.apis.io/ebay/rate-limits/ebay-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/ebay-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/ebay/rules/ebay-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/ebay-rules.yml
+- group: design
+  href: https://artifacts.apis.io/ebay/rules/ebay-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/ebay-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/ebay/json-ld/ebay-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/ebay-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/ebay/vocabulary/ebay-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/ebay-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/ebay/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/ebay/data-model/ebay-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/ebay-data-model.yml
+- group: auth
+  href: https://artifacts.apis.io/ebay/security/ebay-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/ebay-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/ebay/errors/ebay-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/ebay-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/ebay/conformance/ebay-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/ebay-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/ebay/overlays/ebay-advertising-eligibility-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/ebay-advertising-eligibility-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/ebay/llms/ebay-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/ebay-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/ebay/well-known/ebay-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/ebay-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/ebay/hosts/ebay-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/ebay-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/ebay/integrations/ebay-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/ebay-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/ebay/vendors/ebay-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/ebay-vendors.yml
+- group: auth
+  href: https://artifacts.apis.io/ebay/security/ebay-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/ebay-vulnerability-disclosure.yml
 - group: commercial
   href: https://artifacts.apis.io/ebay/finops/ebay-finops.yml
   title: ''
@@ -1382,8 +1470,20 @@ common:
   title: ''
   type: Events
   url: https://developer.ebay.com/grow/events
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/ebay/public-api-migration-skills
+coverage:
+  checked: '2026-12-09'
+  detail: Developer documentation pages return empty OpenAPI files and many endpoints are 403, providing no machine‑readable contract.
+  evidence:
+  - status: 200
+    url: https://developer.ebay.com/api-docs/buy/marketplace-insights/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2023-11-09'
-description: eBay is a multinational e-commerce corporation that operates a website facilitating consumer-to-consumer and business-to-consumer sales through its online platform. Users can buy and sell a wide range of products, including electronics, fashion, collectibles, and more, in an auction-style or buy-it-now format. eBay provides a secure and user-friendly platform for sellers to reach a global audience and for buyers to access a vast selection of items.
+description: eBay is a multinational e-commerce corporation that operates a global online marketplace connecting millions of buyers and sellers. The platform enables consumer‑to‑consumer and business‑to‑consumer transactions across a vast array of product categories, including electronics, fashion, collectibles, home goods, and more. Users can purchase items via auction‑style listings or fixed‑price "Buy It Now" options, with robust search, recommendation, and payment features. eBay provides secure payment processing, buyer protection, and seller tools to manage inventory, shipping, and analytics, fostering a trusted environment for global commerce.
 finops:
 - has_sources: true
   method: derived
@@ -1400,6 +1500,12 @@ json_schemas:
 - name: Ad
   property_count: 2
   slug: ebay-ad
+- name: AddEvidencePaymentDisputeRequest
+  property_count: 3
+  slug: ebay-add-evidence-payment-dispute-request
+- name: AddEvidencePaymentDisputeResponse
+  property_count: 1
+  slug: ebay-add-evidence-payment-dispute-response
 - name: AddEvidencePaymentDisputeRequest
   property_count: 3
   slug: ebay-addevidencepaymentdisputerequest
@@ -1433,6 +1539,9 @@ json_schemas:
 - name: AppointmentDetails
   property_count: 6
   slug: ebay-appointmentdetails
+- name: AspectMetadata
+  property_count: 1
+  slug: ebay-aspect-metadata
 - name: Aspect
   property_count: 2
   slug: ebay-aspect
@@ -1472,6 +1581,9 @@ json_schemas:
 - name: AutoCorrections
   property_count: 1
   slug: ebay-autocorrections
+- name: AutomotivePartsCompatibilityPolicyResponse
+  property_count: 2
+  slug: ebay-automotive-parts-compatibility-policy-response
 - name: AutomotivePartsCompatibilityPolicy
   property_count: 5
   slug: ebay-automotivepartscompatibilitypolicy
@@ -1495,6 +1607,12 @@ json_schemas:
   slug: ebay-balanceadjustment
 - name: BaseCategoryTree
   property_count: 2
+  slug: ebay-base-category-tree
+- name: BaseResponse
+  property_count: 1
+  slug: ebay-base-response
+- name: BaseCategoryTree
+  property_count: 2
   slug: ebay-basecategorytree
 - name: BaseResponse
   property_count: 1
@@ -1502,6 +1620,9 @@ json_schemas:
 - name: BenchmarkMetadata
   property_count: 1
   slug: ebay-benchmarkmetadata
+- name: BestSellingProductResponse
+  property_count: 2
+  slug: ebay-best-selling-product-response
 - name: BestOffer
   property_count: 3
   slug: ebay-bestoffer
@@ -1514,6 +1635,18 @@ json_schemas:
 - name: BidPercentages
   property_count: 2
   slug: ebay-bidpercentages
+- name: BulkMigrateListingResponse
+  property_count: 1
+  slug: ebay-bulk-migrate-listing-response
+- name: BulkMigrateListing
+  property_count: 1
+  slug: ebay-bulk-migrate-listing
+- name: BulkPriceQuantityResponse
+  property_count: 1
+  slug: ebay-bulk-price-quantity-response
+- name: BulkPriceQuantity
+  property_count: 1
+  slug: ebay-bulk-price-quantity
 - name: BulkEbayOfferDetailsWithKeys
   property_count: 1
   slug: ebay-bulkebayofferdetailswithkeys
@@ -1568,6 +1701,15 @@ json_schemas:
 - name: Category
   property_count: 2
   slug: ebay-category
+- name: CategorySubtree
+  property_count: 3
+  slug: ebay-category-subtree
+- name: CategorySuggestionResponse
+  property_count: 3
+  slug: ebay-category-suggestion-response
+- name: CategoryTree
+  property_count: 4
+  slug: ebay-category-tree
 - name: CategoryAspect
   property_count: 2
   slug: ebay-categoryaspect
@@ -1595,15 +1737,27 @@ json_schemas:
 - name: Charge
   property_count: 8
   slug: ebay-charge
+- name: CharityOrg
+  property_count: 8
+  slug: ebay-charity-org
 - name: Charity
   property_count: 2
   slug: ebay-charity
+- name: CharitySearchResponse
+  property_count: 7
+  slug: ebay-charity-search-response
 - name: CharityOrg
   property_count: 8
   slug: ebay-charityorg
 - name: CharitySearchResponse
   property_count: 7
   slug: ebay-charitysearchresponse
+- name: ClientDetails
+  property_count: 12
+  slug: ebay-client-details
+- name: ClientSettings
+  property_count: 6
+  slug: ebay-client-settings
 - name: ClientDetails
   property_count: 12
   slug: ebay-clientdetails
@@ -1616,6 +1770,12 @@ json_schemas:
 - name: CompactCustomPolicyResponse
   property_count: 4
   slug: ebay-compactcustompolicyresponse
+- name: CompatibilityPayload
+  property_count: 1
+  slug: ebay-compatibility-payload
+- name: CompatibilityResponse
+  property_count: 2
+  slug: ebay-compatibility-response
 - name: Compatibility
   property_count: 2
   slug: ebay-compatibility
@@ -1634,6 +1794,9 @@ json_schemas:
 - name: CompatibleProduct
   property_count: 4
   slug: ebay-compatibleproduct
+- name: ComplianceSummary
+  property_count: 1
+  slug: ebay-compliance-summary
 - name: ComplianceDetail
   property_count: 6
   slug: ebay-compliancedetail
@@ -1666,6 +1829,9 @@ json_schemas:
   slug: ebay-contactaddress
 - name: ContestPaymentDisputeRequest
   property_count: 3
+  slug: ebay-contest-payment-dispute-request
+- name: ContestPaymentDisputeRequest
+  property_count: 3
   slug: ebay-contestpaymentdisputerequest
 - name: ConvertedAmount
   property_count: 4
@@ -1679,6 +1845,9 @@ json_schemas:
 - name: CountryPolicy
   property_count: 2
   slug: ebay-countrypolicy
+- name: CouponRequest
+  property_count: 1
+  slug: ebay-coupon-request
 - name: Coupon
   property_count: 2
   slug: ebay-coupon
@@ -1688,6 +1857,39 @@ json_schemas:
 - name: CouponRequest
   property_count: 1
   slug: ebay-couponrequest
+- name: CreateGuestCheckoutSessionRequestV2
+  property_count: 3
+  slug: ebay-create-guest-checkout-session-request-v2
+- name: CreateInventoryTaskRequest
+  property_count: 3
+  slug: ebay-create-inventory-task-request
+- name: CreateOrderTaskRequest
+  property_count: 3
+  slug: ebay-create-order-task-request
+- name: CreateServiceMetricsTaskRequest
+  property_count: 3
+  slug: ebay-create-service-metrics-task-request
+- name: CreateShipmentFromQuoteRequest
+  property_count: 6
+  slug: ebay-create-shipment-from-quote-request
+- name: CreateSigningKeyRequest
+  property_count: 1
+  slug: ebay-create-signing-key-request
+- name: CreateSubscriptionFilterRequest
+  property_count: 1
+  slug: ebay-create-subscription-filter-request
+- name: CreateSubscriptionRequest
+  property_count: 4
+  slug: ebay-create-subscription-request
+- name: CreateTaskRequest
+  property_count: 2
+  slug: ebay-create-task-request
+- name: CreateUserScheduleRequest
+  property_count: 9
+  slug: ebay-create-user-schedule-request
+- name: CreateVideoRequest
+  property_count: 4
+  slug: ebay-create-video-request
 - name: CreateGuestCheckoutSessionRequestV2
   property_count: 3
   slug: ebay-createguestcheckoutsessionrequestv2
@@ -1721,6 +1923,21 @@ json_schemas:
 - name: CreateVideoRequest
   property_count: 4
   slug: ebay-createvideorequest
+- name: CustomPolicyCreateRequest
+  property_count: 4
+  slug: ebay-custom-policy-create-request
+- name: CustomPolicyRequest
+  property_count: 3
+  slug: ebay-custom-policy-request
+- name: CustomPolicyResponse
+  property_count: 7
+  slug: ebay-custom-policy-response
+- name: CustomPolicy
+  property_count: 5
+  slug: ebay-custom-policy
+- name: CustomerServiceMetricTaskCollection
+  property_count: 7
+  slug: ebay-customer-service-metric-task-collection
 - name: CustomerServiceMetricsFilterCriteria
   property_count: 4
   slug: ebay-customerservicemetricsfiltercriteria
@@ -1745,6 +1962,9 @@ json_schemas:
 - name: DateRange
   property_count: 2
   slug: ebay-daterange
+- name: DealItemSearchResponse
+  property_count: 7
+  slug: ebay-deal-item-search-response
 - name: DealItem
   property_count: 23
   slug: ebay-dealitem
@@ -1763,9 +1983,15 @@ json_schemas:
 - name: Deposit
   property_count: 3
   slug: ebay-deposit
+- name: DestinationRequest
+  property_count: 3
+  slug: ebay-destination-request
 - name: Destination
   property_count: 4
   slug: ebay-destination
+- name: DestinationSearchResponse
+  property_count: 5
+  slug: ebay-destination-search-response
 - name: DestinationRequest
   property_count: 3
   slug: ebay-destinationrequest
@@ -1781,6 +2007,9 @@ json_schemas:
 - name: Dimensions
   property_count: 4
   slug: ebay-dimensions
+- name: DisputeSummaryResponse
+  property_count: 7
+  slug: ebay-dispute-summary-response
 - name: DisputeAmount
   property_count: 5
   slug: ebay-disputeamount
@@ -1793,6 +2022,15 @@ json_schemas:
 - name: Distribution
   property_count: 2
   slug: ebay-distribution
+- name: EbayOfferDetailsWithAll
+  property_count: 24
+  slug: ebay-ebay-offer-details-with-all
+- name: EbayOfferDetailsWithId
+  property_count: 18
+  slug: ebay-ebay-offer-details-with-id
+- name: EbayOfferDetailsWithKeys
+  property_count: 21
+  slug: ebay-ebay-offer-details-with-keys
 - name: EbayCollectAndRemitTax
   property_count: 4
   slug: ebay-ebaycollectandremittax
@@ -1841,9 +2079,15 @@ json_schemas:
 - name: EvaluationCycle
   property_count: 4
   slug: ebay-evaluationcycle
+- name: EventItemSearchResponse
+  property_count: 7
+  slug: ebay-event-item-search-response
 - name: Event
   property_count: 10
   slug: ebay-event
+- name: EventSearchResponse
+  property_count: 7
+  slug: ebay-event-search-response
 - name: EventItem
   property_count: 19
   slug: ebay-eventitem
@@ -1856,6 +2100,9 @@ json_schemas:
 - name: EvidenceRequest
   property_count: 5
   slug: ebay-evidencerequest
+- name: ExtendedProducerResponsibilityPolicyResponse
+  property_count: 2
+  slug: ebay-extended-producer-responsibility-policy-response
 - name: ExtendedContact
   property_count: 5
   slug: ebay-extendedcontact
@@ -1888,6 +2135,12 @@ json_schemas:
   slug: ebay-fileinfo
 - name: FindListingRecommendationRequest
   property_count: 1
+  slug: ebay-find-listing-recommendation-request
+- name: FindSellerStandardsProfilesResponse
+  property_count: 1
+  slug: ebay-find-seller-standards-profiles-response
+- name: FindListingRecommendationRequest
+  property_count: 1
   slug: ebay-findlistingrecommendationrequest
 - name: FindSellerStandardsProfilesResponse
   property_count: 1
@@ -1895,6 +2148,15 @@ json_schemas:
 - name: FormatAllocation
   property_count: 2
   slug: ebay-formatallocation
+- name: FulfillmentPolicyRequest
+  property_count: 11
+  slug: ebay-fulfillment-policy-request
+- name: FulfillmentPolicyResponse
+  property_count: 7
+  slug: ebay-fulfillment-policy-response
+- name: FulfillmentPolicy
+  property_count: 12
+  slug: ebay-fulfillment-policy
 - name: FulfillmentPolicy
   property_count: 12
   slug: ebay-fulfillmentpolicy
@@ -1913,6 +2175,12 @@ json_schemas:
 - name: GeoCoordinates
   property_count: 2
   slug: ebay-geocoordinates
+- name: GetCompatibilityPropertyValuesResponse
+  property_count: 1
+  slug: ebay-get-compatibility-property-values-response
+- name: GetCustomerServiceMetricResponse
+  property_count: 3
+  slug: ebay-get-customer-service-metric-response
 - name: GetCategoriesAspectResponse
   property_count: 3
   slug: ebay-getcategoriesaspectresponse
@@ -1936,10 +2204,19 @@ json_schemas:
   slug: ebay-giftdetails
 - name: GuestCheckoutSessionResponseV2
   property_count: 6
+  slug: ebay-guest-checkout-session-response-v2
+- name: GuestPurchaseOrderV2
+  property_count: 8
+  slug: ebay-guest-purchase-order-v2
+- name: GuestCheckoutSessionResponseV2
+  property_count: 6
   slug: ebay-guestcheckoutsessionresponsev2
 - name: GuestPurchaseOrderV2
   property_count: 8
   slug: ebay-guestpurchaseorderv2
+- name: HazardousMaterialDetailsResponse
+  property_count: 3
+  slug: ebay-hazardous-material-details-response
 - name: HazardousMaterialDetailsResponse
   property_count: 3
   slug: ebay-hazardousmaterialdetailsresponse
@@ -1975,6 +2252,9 @@ json_schemas:
   slug: ebay-infofrombuyer
 - name: InputStream
   property_count: 0
+  slug: ebay-input-stream
+- name: InputStream
+  property_count: 0
   slug: ebay-inputstream
 - name: InternationalReturnOverrideType
   property_count: 4
@@ -1982,6 +2262,33 @@ json_schemas:
 - name: Interval
   property_count: 2
   slug: ebay-interval
+- name: InventoryItemGroup
+  property_count: 9
+  slug: ebay-inventory-item-group
+- name: InventoryItem
+  property_count: 6
+  slug: ebay-inventory-item
+- name: InventoryItemWithSkuLocaleGroupid
+  property_count: 10
+  slug: ebay-inventory-item-with-sku-locale-groupid
+- name: InventoryItems
+  property_count: 7
+  slug: ebay-inventory-items
+- name: InventoryLocationFull
+  property_count: 10
+  slug: ebay-inventory-location-full
+- name: InventoryLocationResponse
+  property_count: 11
+  slug: ebay-inventory-location-response
+- name: InventoryLocation
+  property_count: 7
+  slug: ebay-inventory-location
+- name: InventoryTaskCollection
+  property_count: 7
+  slug: ebay-inventory-task-collection
+- name: InventoryTask
+  property_count: 9
+  slug: ebay-inventory-task
 - name: InventoryFilterCriteria
   property_count: 1
   slug: ebay-inventoryfiltercriteria
@@ -2026,7 +2333,16 @@ json_schemas:
   slug: ebay-inventorytaskcollection
 - name: IssueRefundRequest
   property_count: 4
+  slug: ebay-issue-refund-request
+- name: IssueRefundRequest
+  property_count: 4
   slug: ebay-issuerefundrequest
+- name: ItemConditionPolicyResponse
+  property_count: 2
+  slug: ebay-item-condition-policy-response
+- name: ItemGroup
+  property_count: 3
+  slug: ebay-item-group
 - name: Item
   property_count: 78
   slug: ebay-item
@@ -2081,6 +2397,9 @@ json_schemas:
 - name: ItemSummary
   property_count: 43
   slug: ebay-itemsummary
+- name: KycResponse
+  property_count: 1
+  slug: ebay-kyc-response
 - name: KycCheck
   property_count: 5
   slug: ebay-kyccheck
@@ -2114,6 +2433,9 @@ json_schemas:
 - name: LinkedOrderLineItem
   property_count: 8
   slug: ebay-linkedorderlineitem
+- name: ListingStructurePolicyResponse
+  property_count: 2
+  slug: ebay-listing-structure-policy-response
 - name: ListingDetails
   property_count: 4
   slug: ebay-listingdetails
@@ -2129,6 +2451,9 @@ json_schemas:
 - name: ListingStructurePolicyResponse
   property_count: 2
   slug: ebay-listingstructurepolicyresponse
+- name: LocationResponse
+  property_count: 7
+  slug: ebay-location-response
 - name: Location
   property_count: 2
   slug: ebay-location
@@ -2198,6 +2523,9 @@ json_schemas:
 - name: Notification
   property_count: 5
   slug: ebay-notification
+- name: OfferResponse
+  property_count: 2
+  slug: ebay-offer-response
 - name: OfferKeysWithId
   property_count: 1
   slug: ebay-offerkeyswithid
@@ -2225,6 +2553,15 @@ json_schemas:
 - name: Order
   property_count: 20
   slug: ebay-order
+- name: OrderSearchPagedCollection
+  property_count: 8
+  slug: ebay-order-search-paged-collection
+- name: OrderTaskCollection
+  property_count: 7
+  slug: ebay-order-task-collection
+- name: OrderTask
+  property_count: 9
+  slug: ebay-order-task
 - name: OrderFilterCriteria
   property_count: 3
   slug: ebay-orderfiltercriteria
@@ -2257,6 +2594,12 @@ json_schemas:
   slug: ebay-packageweightandsize
 - name: PagedComplianceViolationCollection
   property_count: 7
+  slug: ebay-paged-compliance-violation-collection
+- name: PagedListingRecommendationCollection
+  property_count: 7
+  slug: ebay-paged-listing-recommendation-collection
+- name: PagedComplianceViolationCollection
+  property_count: 7
   slug: ebay-pagedcomplianceviolationcollection
 - name: PagedListingRecommendationCollection
   property_count: 7
@@ -2264,6 +2607,18 @@ json_schemas:
 - name: PayloadDetail
   property_count: 4
   slug: ebay-payloaddetail
+- name: PaymentDispute
+  property_count: 20
+  slug: ebay-payment-dispute
+- name: PaymentPolicyRequest
+  property_count: 9
+  slug: ebay-payment-policy-request
+- name: PaymentPolicyResponse
+  property_count: 7
+  slug: ebay-payment-policy-response
+- name: PaymentPolicy
+  property_count: 10
+  slug: ebay-payment-policy
 - name: Payment
   property_count: 6
   slug: ebay-payment
@@ -2302,6 +2657,12 @@ json_schemas:
   slug: ebay-paymentpolicyresponse
 - name: PaymentsProgramOnboardingResponse
   property_count: 2
+  slug: ebay-payments-program-onboarding-response
+- name: PaymentsProgramResponse
+  property_count: 4
+  slug: ebay-payments-program-response
+- name: PaymentsProgramOnboardingResponse
+  property_count: 2
   slug: ebay-paymentsprogramonboardingresponse
 - name: PaymentsProgramOnboardingSteps
   property_count: 3
@@ -2315,6 +2676,9 @@ json_schemas:
 - name: Payout
   property_count: 14
   slug: ebay-payout
+- name: PayoutSummaryResponse
+  property_count: 3
+  slug: ebay-payout-summary-response
 - name: PayoutDetails
   property_count: 2
   slug: ebay-payoutdetails
@@ -2353,6 +2717,12 @@ json_schemas:
   slug: ebay-placampaignbudgetstatusdata
 - name: PlaceProxyBidRequest
   property_count: 2
+  slug: ebay-place-proxy-bid-request
+- name: PlaceProxyBidResponse
+  property_count: 1
+  slug: ebay-place-proxy-bid-response
+- name: PlaceProxyBidRequest
+  property_count: 2
   slug: ebay-placeproxybidrequest
 - name: PlaceProxyBidResponse
   property_count: 1
@@ -2381,6 +2751,9 @@ json_schemas:
 - name: Product
   property_count: 9
   slug: ebay-product
+- name: ProductSearchResponse
+  property_count: 8
+  slug: ebay-product-search-response
 - name: ProductFamilyProperties
   property_count: 5
   slug: ebay-productfamilyproperties
@@ -2413,7 +2786,13 @@ json_schemas:
   slug: ebay-proxybid
 - name: PublicKey
   property_count: 3
+  slug: ebay-public-key
+- name: PublicKey
+  property_count: 3
   slug: ebay-publickey
+- name: PublishByInventoryItemGroupRequest
+  property_count: 2
+  slug: ebay-publish-by-inventory-item-group-request
 - name: PublishByInventoryItemGroupRequest
   property_count: 2
   slug: ebay-publishbyinventoryitemgrouprequest
@@ -2425,10 +2804,16 @@ json_schemas:
   slug: ebay-purchasedrate
 - name: QuerySigningKeysResponse
   property_count: 1
+  slug: ebay-query-signing-keys-response
+- name: QuerySigningKeysResponse
+  property_count: 1
   slug: ebay-querysigningkeysresponse
 - name: Rate
   property_count: 14
   slug: ebay-rate
+- name: RateTableResponse
+  property_count: 1
+  slug: ebay-rate-table-response
 - name: RateTable
   property_count: 4
   slug: ebay-ratetable
@@ -2486,6 +2871,15 @@ json_schemas:
 - name: Report
   property_count: 7
   slug: ebay-report
+- name: ReturnPolicyRequest
+  property_count: 13
+  slug: ebay-return-policy-request
+- name: ReturnPolicyResponse
+  property_count: 2
+  slug: ebay-return-policy-response
+- name: ReturnPolicy
+  property_count: 14
+  slug: ebay-return-policy
 - name: ReturnAddress
   property_count: 9
   slug: ebay-returnaddress
@@ -2506,6 +2900,15 @@ json_schemas:
   slug: ebay-reviewrating
 - name: SalesHistoryPagedCollection
   property_count: 8
+  slug: ebay-sales-history-paged-collection
+- name: SalesTaxJurisdictions
+  property_count: 1
+  slug: ebay-sales-tax-jurisdictions
+- name: SalesTax
+  property_count: 4
+  slug: ebay-sales-tax
+- name: SalesHistoryPagedCollection
+  property_count: 8
   slug: ebay-saleshistorypagedcollection
 - name: SalesTax
   property_count: 4
@@ -2524,16 +2927,34 @@ json_schemas:
   slug: ebay-salestaxjurisdictions
 - name: ScheduleTemplateCollection
   property_count: 7
+  slug: ebay-schedule-template-collection
+- name: ScheduleTemplateResponse
+  property_count: 6
+  slug: ebay-schedule-template-response
+- name: ScheduleTemplateCollection
+  property_count: 7
   slug: ebay-scheduletemplatecollection
 - name: ScheduleTemplateResponse
   property_count: 6
   slug: ebay-scheduletemplateresponse
 - name: SearchByImageRequest
   property_count: 1
+  slug: ebay-search-by-image-request
+- name: SearchPagedCollection
+  property_count: 10
+  slug: ebay-search-paged-collection
+- name: SearchByImageRequest
+  property_count: 1
   slug: ebay-searchbyimagerequest
 - name: SearchPagedCollection
   property_count: 10
   slug: ebay-searchpagedcollection
+- name: SellerEligibilityMultiProgramResponse
+  property_count: 1
+  slug: ebay-seller-eligibility-multi-program-response
+- name: SellerFundsSummaryResponse
+  property_count: 4
+  slug: ebay-seller-funds-summary-response
 - name: Seller
   property_count: 4
   slug: ebay-seller
@@ -2558,6 +2979,9 @@ json_schemas:
 - name: SellerLegalInfo
   property_count: 13
   slug: ebay-sellerlegalinfo
+- name: SellingPrivileges
+  property_count: 2
+  slug: ebay-selling-privileges
 - name: SellingLimit
   property_count: 2
   slug: ebay-sellinglimit
@@ -2566,7 +2990,19 @@ json_schemas:
   slug: ebay-sellingprivileges
 - name: ServiceMetricsTask
   property_count: 8
+  slug: ebay-service-metrics-task
+- name: ServiceMetricsTask
+  property_count: 8
   slug: ebay-servicemetricstask
+- name: SetFulfillmentPolicyResponse
+  property_count: 13
+  slug: ebay-set-fulfillment-policy-response
+- name: SetPaymentPolicyResponse
+  property_count: 11
+  slug: ebay-set-payment-policy-response
+- name: SetReturnPolicyResponse
+  property_count: 15
+  slug: ebay-set-return-policy-response
 - name: SetFulfillmentPolicyResponse
   property_count: 13
   slug: ebay-setfulfillmentpolicyresponse
@@ -2582,6 +3018,24 @@ json_schemas:
 - name: ShipmentCancellation
   property_count: 2
   slug: ebay-shipmentcancellation
+- name: ShippingAddressImpl
+  property_count: 9
+  slug: ebay-shipping-address-impl
+- name: ShippingFulfillmentDetails
+  property_count: 4
+  slug: ebay-shipping-fulfillment-details
+- name: ShippingFulfillmentPagedCollection
+  property_count: 3
+  slug: ebay-shipping-fulfillment-paged-collection
+- name: ShippingFulfillment
+  property_count: 5
+  slug: ebay-shipping-fulfillment
+- name: ShippingQuoteRequest
+  property_count: 4
+  slug: ebay-shipping-quote-request
+- name: ShippingQuote
+  property_count: 9
+  slug: ebay-shipping-quote
 - name: ShippingAddress
   property_count: 9
   slug: ebay-shippingaddress
@@ -2641,6 +3095,9 @@ json_schemas:
   slug: ebay-signalword
 - name: SigningKey
   property_count: 7
+  slug: ebay-signing-key
+- name: SigningKey
+  property_count: 7
   slug: ebay-signingkey
 - name: SimpleAmount
   property_count: 2
@@ -2653,10 +3110,22 @@ json_schemas:
   slug: ebay-specification
 - name: StandardsProfile
   property_count: 6
+  slug: ebay-standards-profile
+- name: StandardsProfile
+  property_count: 6
   slug: ebay-standardsprofile
 - name: StreamingOutput
   property_count: 0
+  slug: ebay-streaming-output
+- name: StreamingOutput
+  property_count: 0
   slug: ebay-streamingoutput
+- name: SubscriptionFilter
+  property_count: 5
+  slug: ebay-subscription-filter
+- name: SubscriptionResponse
+  property_count: 5
+  slug: ebay-subscription-response
 - name: Subscription
   property_count: 5
   slug: ebay-subscription
@@ -2678,6 +3147,9 @@ json_schemas:
 - name: TargetLocation
   property_count: 2
   slug: ebay-targetlocation
+- name: TaskCollection
+  property_count: 7
+  slug: ebay-task-collection
 - name: Task
   property_count: 8
   slug: ebay-task
@@ -2713,6 +3185,9 @@ json_schemas:
   slug: ebay-topic
 - name: TopicSearchResponse
   property_count: 5
+  slug: ebay-topic-search-response
+- name: TopicSearchResponse
+  property_count: 5
   slug: ebay-topicsearchresponse
 - name: TrackingInfo
   property_count: 2
@@ -2720,6 +3195,9 @@ json_schemas:
 - name: Transaction
   property_count: 21
   slug: ebay-transaction
+- name: TransactionSummaryResponse
+  property_count: 36
+  slug: ebay-transaction-summary-response
 - name: Transactions
   property_count: 7
   slug: ebay-transactions
@@ -2734,6 +3212,9 @@ json_schemas:
   slug: ebay-transferdetail
 - name: TranslateRequest
   property_count: 4
+  slug: ebay-translate-request
+- name: TranslateRequest
+  property_count: 4
   slug: ebay-translaterequest
 - name: TranslateResponse
   property_count: 3
@@ -2744,6 +3225,21 @@ json_schemas:
 - name: TypedNameValue
   property_count: 3
   slug: ebay-typednamevalue
+- name: UpdateEvidencePaymentDisputeRequest
+  property_count: 4
+  slug: ebay-update-evidence-payment-dispute-request
+- name: UpdateQuantity
+  property_count: 2
+  slug: ebay-update-quantity
+- name: UpdateShippingOption
+  property_count: 2
+  slug: ebay-update-shipping-option
+- name: UpdateSubscriptionRequest
+  property_count: 3
+  slug: ebay-update-subscription-request
+- name: UpdateUserScheduleRequest
+  property_count: 7
+  slug: ebay-update-user-schedule-request
 - name: UpdateEvidencePaymentDisputeRequest
   property_count: 4
   slug: ebay-updateevidencepaymentdisputerequest
@@ -2762,6 +3258,15 @@ json_schemas:
 - name: UploadSummary
   property_count: 2
   slug: ebay-uploadsummary
+- name: UserResponse
+  property_count: 7
+  slug: ebay-user-response
+- name: UserScheduleCollection
+  property_count: 7
+  slug: ebay-user-schedule-collection
+- name: UserScheduleResponse
+  property_count: 14
+  slug: ebay-user-schedule-response
 - name: User
   property_count: 2
   slug: ebay-user
@@ -2811,6 +3316,11 @@ json_structures:
 - name: eBay Structure
   property_count: 0
   slug: ebay-structure
+jsonld:
+- class_count: 120
+  name: Ebay Context
+  property_count: 289
+  slug: ebay-context
 layout: provider
 modified: '2026-09-16'
 name: eBay
@@ -2819,10 +3329,10 @@ network: true
 overview: 'eBay publishes 25 API contracts, indexed on the [APIs.io](https://apis.io/) network as 64 APIs, including Advertising_eligibility API, Bidding API, Category_tree API, and 61 more. Tagged areas include Auctions, Commerce, Product, Marketplace, and Fortune 500.
 
 
-  The eBay catalog on APIs.io includes 1 Spectral governance ruleset.
+  The eBay catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  eBay''s developer surface includes pricing, authentication, getting-started guide, tooling, support, FAQ, engineering blog, and 19 more developer resources.'
+  eBay''s developer surface includes pricing, authentication, getting-started guide, tooling, support, FAQ, engineering blog, and 37 more developer resources.'
 plans:
 - name: eBay Plans Pricing
   plan_count: 15
@@ -2846,7 +3356,7 @@ press:
 - date: ''
   title: Inside eBay's Quest to Become an AI Leader
   url: https://www.wsj.com/articles/inside-ebays-quest-to-become-an-ai-leader-32e7fa45
-random_paper: 1
+random_paper: 25
 rate_limits:
 - limit_count: 5
   name: eBay Rate Limits
@@ -2863,21 +3373,33 @@ rules:
     info: 2
     warn: 3
   slug: ebay-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 114
+  extends:
+  - spectral:oas
+  name: eBay API Rules
+  rule_count: 73
+  severity_counts:
+    error: 55
+    hint: 0
+    info: 2
+    warn: 16
+  slug: ebay-rules
 scopes:
 - name: eBay Scopes
   scope_count: 27
   slug: ebay-scopes
   summary_line: 27 scopes · authorizationCode/clientCredentials
 score:
-  band: developing
-  composite: 50.0
+  band: strong
+  composite: 61.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.09
+      contribution: 2.59
       facet: regulatory
       mean: 15.1
-      score: 15.7
+      score: 32.4
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -2885,41 +3407,44 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 48.36
+    base: 56.93
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.96
+    uncapped: 61.04
   coverage:
-    artifact_dirs: 28
-    catalog_earned: 61.3
+    artifact_dirs: 40
+    catalog_earned: 87.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 53.8
+    catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 11.0
   facets:
     access_clarity: 40.4
-    contract_governance: 9.8
-    contract_quality: 61.1
-    developer_ergonomics: 57.1
+    contract_governance: 31.8
+    contract_quality: 75.9
+    developer_ergonomics: 62.1
     discoverability: 71.4
-    operational_transparency: 40.5
+    operational_transparency: 50.0
   previous_composite: 50.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 91.5
       derived: 0
       marker_coverage: 47.9
       total: 71
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 32.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 22.2
@@ -2932,7 +3457,19 @@ security:
 - kind: domain-security
   name: eBay Domain Security
   slug: ebay-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: eBay Vulnerability Disclosure
+  slug: ebay-vulnerability-disclosure
+  summary_line: no policy recorded
+skill_count: 3
+skills:
+- name: ebay-customer-service-metric-task-create-and-get
+  slug: ebay-customer-service-metric-task-create-and-get
+- name: ebay-refund-order
+  slug: ebay-refund-order
+- name: ebay-shipment-process
+  slug: ebay-shipment-process
 slug: ebay
 tags:
 - Auctions

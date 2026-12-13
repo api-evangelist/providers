@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: open
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.3
-  scored_at: '2026-11-28'
+  score: 28.2
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://api.overlay.market
@@ -171,6 +173,10 @@ common:
   title: ''
   type: DomainSecurity
   url: security/overlay-domain-security.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/overlay-market/agent-skill
 created: '2026-07-17'
 description: Overlay is a decentralized perpetual-futures protocol on BNB Smart Chain (chain id 56) that lets anyone trade and permissionlessly create markets for emerging, pre-CEX, and narrative-driven assets against any verifiable data feed. Positions are synthetic — traders trade against a protocol-managed price feed with USDT/stablecoin collateral rather than an order book — with a dynamic risk engine managing thin markets and zero liquidity requirements. Overlay exposes a public, unauthenticated market-data API (aggregator contracts, contract specs, market catalog, charts price overview), a TypeScript SDK, a GraphQL subgraph, and a provider-published Agent Skill for automated trading. Backed by Polychain.
 image: https://avatars.githubusercontent.com/u/70023182?v=4
@@ -185,8 +191,8 @@ overview: 'Overlay publishes 1 API contract, indexed on the [APIs.io](https://ap
   The Overlay catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Overlay''s developer surface includes documentation, API reference, support, authentication, and 17 more developer resources.'
-random_paper: 16
+  Overlay''s developer surface includes documentation, API reference, support, authentication, and 18 more developer resources.'
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 81
@@ -202,7 +208,7 @@ rules:
   slug: overlay-rules
 score:
   band: thin
-  composite: 34.1
+  composite: 33.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -211,9 +217,9 @@ score:
       mean: 20.6
       score: 10.2
       weight: 0.15
-    base: 35.62
+    base: 35.36
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.06
+    uncapped: 33.8
   coverage:
     artifact_dirs: 22
     catalog_earned: 41.5
@@ -221,12 +227,12 @@ score:
     catalog_gap: 58.5
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
     contract_quality: 56.3
-    developer_ergonomics: 57.1
+    developer_ergonomics: 55.8
     discoverability: 73.2
     operational_transparency: 4.8
   previous_composite: 34.1
@@ -245,8 +251,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 10.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

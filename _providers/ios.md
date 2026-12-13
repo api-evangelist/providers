@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.3
-  scored_at: '2026-11-28'
+  score: 30.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 445
   human_in_the_loop: 0
@@ -3854,9 +3856,9 @@ apis:
     question: What does my win-back offer cost in each country?
   phrasing_ops: 6
   slug: ios-winbackoffers-api
-- baseURL: https://api.storekit.itunes.apple.com
+- baseURL: https://api.appstoreconnect.apple.com/
   baseurl_source: declared
-  description: The Analytics Reports API from iOS — 3 operation(s) for analytics reports.
+  description: The Analytics Reports API from iOS, for analytics reports.
   name: iOS Analytics Reports API
   phrasing_intents:
   - id: analyticsReports_getInstance
@@ -3870,9 +3872,9 @@ apis:
     question: Which daily, weekly or monthly instances of an analytics report are available?
   phrasing_ops: 3
   slug: ios-analytics-reports-api
-- baseURL: https://api.storekit.itunes.apple.com
+- baseURL: https://api.appstoreconnect.apple.com/
   baseurl_source: declared
-  description: The App Categories API from iOS — 6 operation(s) for app categories.
+  description: The App Categories API from iOS, for app categories.
   name: iOS App Categories API
   phrasing_intents:
   - id: appCategories_getCollection
@@ -3895,9 +3897,9 @@ apis:
     question: What subcategories exist under a top-level App Store category?
   phrasing_ops: 6
   slug: ios-app-categories-api
-- baseURL: https://api.storekit.itunes.apple.com
+- baseURL: https://api.appstoreconnect.apple.com/
   baseurl_source: declared
-  description: The App Events API from iOS — 4 operation(s) for app events.
+  description: The App Events API from iOS, for app events.
   name: iOS App Events API
   phrasing_intents:
   - id: appEvents_createInstance
@@ -3920,9 +3922,9 @@ apis:
     question: What names and descriptions have I written for an in-app event in each language?
   phrasing_ops: 6
   slug: ios-app-events-api
-- baseURL: https://api.storekit.itunes.apple.com
+- baseURL: https://api.appstoreconnect.apple.com/
   baseurl_source: declared
-  description: The App Previews API from iOS — 2 operation(s) for app previews.
+  description: The App Previews API from iOS, for app previews.
   name: iOS App Previews API
   phrasing_intents:
   - id: appPreviews_createInstance
@@ -3939,9 +3941,9 @@ apis:
     question: Can I delete an app preview video?
   phrasing_ops: 4
   slug: ios-app-previews-api
-- baseURL: https://api.storekit.itunes.apple.com
+- baseURL: https://api.appstoreconnect.apple.com/
   baseurl_source: declared
-  description: The Beta Testers API from iOS — 9 operation(s) for beta testers.
+  description: The Beta Testers API from iOS, for beta testers.
   name: iOS Beta Testers API
   phrasing_intents:
   - id: betaTesters_getCollection
@@ -3970,9 +3972,9 @@ apis:
     question: Which beta group IDs is a tester a member of?
   phrasing_ops: 16
   slug: ios-beta-testers-api
-- baseURL: https://api.storekit.itunes.apple.com
+- baseURL: https://api.appstoreconnect.apple.com/
   baseurl_source: declared
-  description: The Merchant IDs API from iOS — 4 operation(s) for merchant ids.
+  description: The Merchant IDs API from iOS, for merchant ids.
   name: iOS Merchant IDs API
   phrasing_intents:
   - id: merchantIds_getCollection
@@ -3998,9 +4000,9 @@ apis:
     question: Which payment processing certificates belong to my merchant ID?
   phrasing_ops: 7
   slug: ios-merchant-ids-api
-- baseURL: https://api.storekit.itunes.apple.com
+- baseURL: https://api.appstoreconnect.apple.com/
   baseurl_source: declared
-  description: The Subscription groups API from iOS — 6 operation(s) for subscription groups.
+  description: The Subscription groups API from iOS, for subscription groups.
   name: iOS Subscription groups API
   phrasing_intents:
   - id: subscriptionGroups_createInstance
@@ -4029,9 +4031,9 @@ apis:
     question: What subscriptions, with their durations and states, are in one of my subscription groups?
   phrasing_ops: 8
   slug: ios-subscription-groups-api
-- baseURL: https://api.storekit.itunes.apple.com
+- baseURL: https://api.appstoreconnect.apple.com/
   baseurl_source: declared
-  description: The Webhook Deliveries API from iOS — 1 operation(s) for webhook deliveries.
+  description: The Webhook Deliveries API from iOS, for webhook deliveries.
   name: iOS Webhook Deliveries API
   phrasing_intents:
   - id: webhookDeliveries_createInstance
@@ -4076,7 +4078,7 @@ arazzos:
 - description: Open a review submission, add the App Store version as an item, and submit it to App Review.
   name: iOS Submit an App Store Version for Review
   slug: ios-submit-version-for-review-workflow
-artifact_total: 605
+artifact_total: 848
 asyncapis:
 - description: App Store Server Notifications V2 is Apple's webhook surface for in-app purchase and subscription lifecycle events. Apple POSTs a JWS-signed payload to the production and sandbox URLs registered in Ap
   name: App Store Server Notifications V2
@@ -5199,10 +5201,104 @@ collections:
   name: App Store Connect AccessibilityDeclarations WinBackOffers API
   slug: open-ios-winbackoffers-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/ios/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/ios/finops/ios-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/ios-finops.yml
+- group: operate
+  href: https://artifacts.apis.io/ios/rate-limits/ios-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/ios-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/ios/plans/ios-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/ios-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/ios/rules/ios-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/ios-rules.yml
+- group: design
+  href: https://artifacts.apis.io/ios/rules/ios-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/ios-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/ios/rules/ios-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/ios-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/ios/rules/app-store-connect-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/app-store-connect-rules.yml
+- group: design
+  href: https://artifacts.apis.io/ios/json-ld/ios-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/ios-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/ios/vocabulary/ios-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/ios-vocabulary.yml
+- group: docs
+  href: https://artifacts.apis.io/ios/asyncapi/app-store-server-notifications-asyncapi.yml
+  title: ''
+  type: AsyncAPI
+  url: asyncapi/app-store-server-notifications-asyncapi.yml
+- group: design
+  href: https://artifacts.apis.io/ios/data-model/ios-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/ios-data-model.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://security.apple.com/bounty/guidelines/
+- group: design
+  href: https://artifacts.apis.io/ios/errors/ios-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/ios-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/ios/conformance/ios-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/ios-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/ios/overlays/ios-accessibilitydeclarations-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/ios-accessibilitydeclarations-api-phrasing-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/ios/hosts/ios-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/ios-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/ios/integrations/ios-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/ios-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/ios/vendors/ios-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/ios-vendors.yml
 - group: company
   title: ''
   type: Website
-  url: https://www.apple.com/
+  url: https://www.icloud.com
 - group: other
   href: https://artifacts.apis.io/ios/capabilities/ios-capability-edges.yml
   title: ''
@@ -5405,6 +5501,14 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/ios-privacy-policy.yml
+coverage:
+  checked: '2026-12-09'
+  detail: 'Identity guard (roadmap#1203): the record names iOS, but the body the pass wrote describes a different business -- the recorded name ''iOS'' was replaced with ''Apple'', which shares nothing with it'
+  evidence:
+  - status: 401
+    url: https://api.storekit.itunes.apple.com/openapi.json
+  reason: auth-required
+  state: gated
 created: '2026-05-11'
 description: iOS is Apple's mobile operating system and the developer platform behind iPhone apps. While the bulk of the iOS SDK is delivered as Swift / Objective-C client frameworks (UIKit, SwiftUI, MapKit, HealthKit, HomeKit, SiriKit, StoreKit, AppIntents, PassKit, WidgetKit, ActivityKit), Apple also exposes a substantial set of server-side HTTPS APIs that iOS developers, publishers, and back-end systems consume directly. This repository indexes that server-side surface — App Store Connect API, App Store Server API, App Store Server Notifications, Apple Push Notification service (APNs), DeviceCheck / App Attest, Sign in with Apple, Apple Music API, the Wallet / PassKit Web Service contract, and related developer infrastructure — and points to the matching OpenAPI artifacts where Apple publishes them.
 examples:
@@ -5442,6 +5546,717 @@ json_schemas:
 - name: JWSTransactionDecodedPayload
   property_count: 22
   slug: app-store-server-transaction
+- name: AccessibilityDeclarationCreateRequest
+  property_count: 1
+  slug: ios-accessibility-declaration-create-request
+- name: AccessibilityDeclarationResponse
+  property_count: 2
+  slug: ios-accessibility-declaration-response
+- name: AccessibilityDeclarationUpdateRequest
+  property_count: 1
+  slug: ios-accessibility-declaration-update-request
+- name: ActorResponse
+  property_count: 2
+  slug: ios-actor-response
+- name: ActorsResponse
+  property_count: 3
+  slug: ios-actors-response
+- name: AgeRatingDeclarationResponse
+  property_count: 2
+  slug: ios-age-rating-declaration-response
+- name: AgeRatingDeclarationUpdateRequest
+  property_count: 1
+  slug: ios-age-rating-declaration-update-request
+- name: AlternativeDistributionDomainCreateRequest
+  property_count: 1
+  slug: ios-alternative-distribution-domain-create-request
+- name: AlternativeDistributionDomainResponse
+  property_count: 2
+  slug: ios-alternative-distribution-domain-response
+- name: AlternativeDistributionDomainsResponse
+  property_count: 3
+  slug: ios-alternative-distribution-domains-response
+- name: AlternativeDistributionKeyCreateRequest
+  property_count: 1
+  slug: ios-alternative-distribution-key-create-request
+- name: AlternativeDistributionKeyResponse
+  property_count: 2
+  slug: ios-alternative-distribution-key-response
+- name: AlternativeDistributionKeysResponse
+  property_count: 3
+  slug: ios-alternative-distribution-keys-response
+- name: AlternativeDistributionPackageCreateRequest
+  property_count: 1
+  slug: ios-alternative-distribution-package-create-request
+- name: AlternativeDistributionPackageDeltaResponse
+  property_count: 2
+  slug: ios-alternative-distribution-package-delta-response
+- name: AlternativeDistributionPackageDeltasResponse
+  property_count: 3
+  slug: ios-alternative-distribution-package-deltas-response
+- name: AlternativeDistributionPackageResponse
+  property_count: 3
+  slug: ios-alternative-distribution-package-response
+- name: AlternativeDistributionPackageVariantResponse
+  property_count: 2
+  slug: ios-alternative-distribution-package-variant-response
+- name: AlternativeDistributionPackageVariantsResponse
+  property_count: 3
+  slug: ios-alternative-distribution-package-variants-response
+- name: AlternativeDistributionPackageVersionDeltasLinkagesResponse
+  property_count: 3
+  slug: ios-alternative-distribution-package-version-deltas-linkages-response
+- name: AlternativeDistributionPackageVersionResponse
+  property_count: 3
+  slug: ios-alternative-distribution-package-version-response
+- name: AlternativeDistributionPackageVersionVariantsLinkagesResponse
+  property_count: 3
+  slug: ios-alternative-distribution-package-version-variants-linkages-response
+- name: AlternativeDistributionPackageVersionsLinkagesResponse
+  property_count: 3
+  slug: ios-alternative-distribution-package-versions-linkages-response
+- name: AlternativeDistributionPackageVersionsResponse
+  property_count: 4
+  slug: ios-alternative-distribution-package-versions-response
+- name: AnalyticsReportInstanceResponse
+  property_count: 2
+  slug: ios-analytics-report-instance-response
+- name: AnalyticsReportInstanceSegmentsLinkagesResponse
+  property_count: 3
+  slug: ios-analytics-report-instance-segments-linkages-response
+- name: AnalyticsReportRequestCreateRequest
+  property_count: 1
+  slug: ios-analytics-report-request-create-request
+- name: AnalyticsReportRequestReportsLinkagesResponse
+  property_count: 3
+  slug: ios-analytics-report-request-reports-linkages-response
+- name: AnalyticsReportRequestResponse
+  property_count: 3
+  slug: ios-analytics-report-request-response
+- name: AnalyticsReportSegmentResponse
+  property_count: 2
+  slug: ios-analytics-report-segment-response
+- name: AnalyticsReportSegmentsResponse
+  property_count: 3
+  slug: ios-analytics-report-segments-response
+- name: AnalyticsReportsResponse
+  property_count: 3
+  slug: ios-analytics-reports-response
+- name: AndroidToIosAppMappingDetailCreateRequest
+  property_count: 1
+  slug: ios-android-to-ios-app-mapping-detail-create-request
+- name: AndroidToIosAppMappingDetailResponse
+  property_count: 2
+  slug: ios-android-to-ios-app-mapping-detail-response
+- name: AndroidToIosAppMappingDetailUpdateRequest
+  property_count: 1
+  slug: ios-android-to-ios-app-mapping-detail-update-request
+- name: AppAvailabilityV2CreateRequest
+  property_count: 2
+  slug: ios-app-availability-v2-create-request
+- name: AppAvailabilityV2Response
+  property_count: 3
+  slug: ios-app-availability-v2-response
+- name: AppAvailabilityV2TerritoryAvailabilitiesLinkagesResponse
+  property_count: 3
+  slug: ios-app-availability-v2-territory-availabilities-linkages-response
+- name: AppClipAdvancedExperienceCreateRequest
+  property_count: 2
+  slug: ios-app-clip-advanced-experience-create-request
+- name: AppClipAdvancedExperienceImageCreateRequest
+  property_count: 1
+  slug: ios-app-clip-advanced-experience-image-create-request
+- name: AppClipAdvancedExperienceImageResponse
+  property_count: 2
+  slug: ios-app-clip-advanced-experience-image-response
+- name: AppClipAdvancedExperienceImageUpdateRequest
+  property_count: 1
+  slug: ios-app-clip-advanced-experience-image-update-request
+- name: AppClipAdvancedExperienceResponse
+  property_count: 3
+  slug: ios-app-clip-advanced-experience-response
+- name: AppClipAdvancedExperienceUpdateRequest
+  property_count: 2
+  slug: ios-app-clip-advanced-experience-update-request
+- name: AppClipAdvancedExperiencesResponse
+  property_count: 4
+  slug: ios-app-clip-advanced-experiences-response
+- name: AppClipAppClipAdvancedExperiencesLinkagesResponse
+  property_count: 3
+  slug: ios-app-clip-app-clip-advanced-experiences-linkages-response
+- name: AppClipAppClipDefaultExperiencesLinkagesResponse
+  property_count: 3
+  slug: ios-app-clip-app-clip-default-experiences-linkages-response
+- name: AppClipAppStoreReviewDetailCreateRequest
+  property_count: 1
+  slug: ios-app-clip-app-store-review-detail-create-request
+- name: AppClipAppStoreReviewDetailResponse
+  property_count: 3
+  slug: ios-app-clip-app-store-review-detail-response
+- name: AppClipAppStoreReviewDetailUpdateRequest
+  property_count: 1
+  slug: ios-app-clip-app-store-review-detail-update-request
+- name: AppClipDefaultExperienceAppClipDefaultExperienceLocalizationsLinkagesResponse
+  property_count: 3
+  slug: ios-app-clip-default-experience-app-clip-default-experience-localizations-linkages-response
+- name: AppClipDefaultExperienceCreateRequest
+  property_count: 1
+  slug: ios-app-clip-default-experience-create-request
+- name: AppClipDefaultExperienceLocalizationAppClipHeaderImageLinkageResponse
+  property_count: 2
+  slug: ios-app-clip-default-experience-localization-app-clip-header-image-linkage-response
+- name: AppClipDefaultExperienceLocalizationCreateRequest
+  property_count: 1
+  slug: ios-app-clip-default-experience-localization-create-request
+- name: AppClipDefaultExperienceLocalizationResponse
+  property_count: 3
+  slug: ios-app-clip-default-experience-localization-response
+- name: AppClipDefaultExperienceLocalizationUpdateRequest
+  property_count: 1
+  slug: ios-app-clip-default-experience-localization-update-request
+- name: AppClipDefaultExperienceLocalizationsResponse
+  property_count: 4
+  slug: ios-app-clip-default-experience-localizations-response
+- name: AppClipDefaultExperienceResponse
+  property_count: 3
+  slug: ios-app-clip-default-experience-response
+- name: AppClipDefaultExperienceUpdateRequest
+  property_count: 1
+  slug: ios-app-clip-default-experience-update-request
+- name: AppClipDefaultExperiencesResponse
+  property_count: 4
+  slug: ios-app-clip-default-experiences-response
+- name: AppClipHeaderImageCreateRequest
+  property_count: 1
+  slug: ios-app-clip-header-image-create-request
+- name: AppClipHeaderImageResponse
+  property_count: 3
+  slug: ios-app-clip-header-image-response
+- name: AppClipResponse
+  property_count: 3
+  slug: ios-app-clip-response
+- name: AppCustomProductPageAppCustomProductPageVersionsLinkagesResponse
+  property_count: 3
+  slug: ios-app-custom-product-page-app-custom-product-page-versions-linkages-response
+- name: AppCustomProductPageCreateRequest
+  property_count: 2
+  slug: ios-app-custom-product-page-create-request
+- name: AppCustomProductPageLocalizationAppScreenshotSetsLinkagesResponse
+  property_count: 3
+  slug: ios-app-custom-product-page-localization-app-screenshot-sets-linkages-response
+- name: AppCustomProductPageLocalizationCreateRequest
+  property_count: 1
+  slug: ios-app-custom-product-page-localization-create-request
+- name: AppCustomProductPageLocalizationResponse
+  property_count: 3
+  slug: ios-app-custom-product-page-localization-response
+- name: AppCustomProductPageLocalizationUpdateRequest
+  property_count: 1
+  slug: ios-app-custom-product-page-localization-update-request
+- name: AppCustomProductPageLocalizationsResponse
+  property_count: 4
+  slug: ios-app-custom-product-page-localizations-response
+- name: AppCustomProductPageResponse
+  property_count: 3
+  slug: ios-app-custom-product-page-response
+- name: AppCustomProductPageUpdateRequest
+  property_count: 1
+  slug: ios-app-custom-product-page-update-request
+- name: AppCustomProductPageVersionAppCustomProductPageLocalizationsLinkagesResponse
+  property_count: 3
+  slug: ios-app-custom-product-page-version-app-custom-product-page-localizations-linkages-response
+- name: AppCustomProductPageVersionCreateRequest
+  property_count: 1
+  slug: ios-app-custom-product-page-version-create-request
+- name: AppCustomProductPageVersionResponse
+  property_count: 3
+  slug: ios-app-custom-product-page-version-response
+- name: AppCustomProductPageVersionUpdateRequest
+  property_count: 1
+  slug: ios-app-custom-product-page-version-update-request
+- name: AppCustomProductPageVersionsResponse
+  property_count: 4
+  slug: ios-app-custom-product-page-versions-response
+- name: AppEncryptionDeclarationAppEncryptionDeclarationDocumentLinkageResponse
+  property_count: 2
+  slug: ios-app-encryption-declaration-app-encryption-declaration-document-linkage-response
+- name: AppEncryptionDeclarationAppLinkageResponse
+  property_count: 2
+  slug: ios-app-encryption-declaration-app-linkage-response
+- name: AppEncryptionDeclarationBuildsLinkagesRequest
+  property_count: 1
+  slug: ios-app-encryption-declaration-builds-linkages-request
+- name: AppEncryptionDeclarationCreateRequest
+  property_count: 1
+  slug: ios-app-encryption-declaration-create-request
+- name: AppEncryptionDeclarationDocumentCreateRequest
+  property_count: 1
+  slug: ios-app-encryption-declaration-document-create-request
+- name: AppEncryptionDeclarationDocumentResponse
+  property_count: 2
+  slug: ios-app-encryption-declaration-document-response
+- name: AppEncryptionDeclarationDocumentUpdateRequest
+  property_count: 1
+  slug: ios-app-encryption-declaration-document-update-request
+- name: AppEncryptionDeclarationResponse
+  property_count: 3
+  slug: ios-app-encryption-declaration-response
+- name: AppEncryptionDeclarationsResponse
+  property_count: 4
+  slug: ios-app-encryption-declarations-response
+- name: AppEventLocalizationAppEventScreenshotsLinkagesResponse
+  property_count: 3
+  slug: ios-app-event-localization-app-event-screenshots-linkages-response
+- name: AppEventLocalizationCreateRequest
+  property_count: 1
+  slug: ios-app-event-localization-create-request
+- name: AppEventLocalizationResponse
+  property_count: 3
+  slug: ios-app-event-localization-response
+- name: AppEventLocalizationUpdateRequest
+  property_count: 1
+  slug: ios-app-event-localization-update-request
+- name: AppEventScreenshotCreateRequest
+  property_count: 1
+  slug: ios-app-event-screenshot-create-request
+- name: AppEventScreenshotResponse
+  property_count: 3
+  slug: ios-app-event-screenshot-response
+- name: AppEventScreenshotUpdateRequest
+  property_count: 1
+  slug: ios-app-event-screenshot-update-request
+- name: AppEventScreenshotsResponse
+  property_count: 4
+  slug: ios-app-event-screenshots-response
+- name: AppEventVideoClipCreateRequest
+  property_count: 1
+  slug: ios-app-event-video-clip-create-request
+- name: AppEventVideoClipResponse
+  property_count: 3
+  slug: ios-app-event-video-clip-response
+- name: AppEventVideoClipUpdateRequest
+  property_count: 1
+  slug: ios-app-event-video-clip-update-request
+- name: AppEventVideoClipsResponse
+  property_count: 4
+  slug: ios-app-event-video-clips-response
+- name: AppInfoAppInfoLocalizationsLinkagesResponse
+  property_count: 3
+  slug: ios-app-info-app-info-localizations-linkages-response
+- name: AppInfoLocalizationCreateRequest
+  property_count: 1
+  slug: ios-app-info-localization-create-request
+- name: AppInfoLocalizationResponse
+  property_count: 3
+  slug: ios-app-info-localization-response
+- name: AppInfoLocalizationUpdateRequest
+  property_count: 1
+  slug: ios-app-info-localization-update-request
+- name: AppInfoLocalizationsResponse
+  property_count: 4
+  slug: ios-app-info-localizations-response
+- name: AppInfoResponse
+  property_count: 3
+  slug: ios-app-info-response
+- name: AppInfoTerritoryAgeRatingsLinkagesResponse
+  property_count: 3
+  slug: ios-app-info-territory-age-ratings-linkages-response
+- name: AppInfoUpdateRequest
+  property_count: 1
+  slug: ios-app-info-update-request
+- name: AppPreviewSetAppPreviewsLinkagesRequest
+  property_count: 1
+  slug: ios-app-preview-set-app-previews-linkages-request
+- name: AppPreviewSetAppPreviewsLinkagesResponse
+  property_count: 3
+  slug: ios-app-preview-set-app-previews-linkages-response
+- name: AppPreviewSetCreateRequest
+  property_count: 1
+  slug: ios-app-preview-set-create-request
+- name: AppPreviewSetResponse
+  property_count: 3
+  slug: ios-app-preview-set-response
+- name: AppPreviewSetsResponse
+  property_count: 4
+  slug: ios-app-preview-sets-response
+- name: AppPreviewsResponse
+  property_count: 4
+  slug: ios-app-previews-response
+- name: AppPricePointV3EqualizationsLinkagesResponse
+  property_count: 3
+  slug: ios-app-price-point-v3-equalizations-linkages-response
+- name: AppPricePointV3Response
+  property_count: 3
+  slug: ios-app-price-point-v3-response
+- name: AppPricePointsV3Response
+  property_count: 4
+  slug: ios-app-price-points-v3-response
+- name: AppPriceScheduleAutomaticPricesLinkagesResponse
+  property_count: 3
+  slug: ios-app-price-schedule-automatic-prices-linkages-response
+- name: AppPriceScheduleBaseTerritoryLinkageResponse
+  property_count: 2
+  slug: ios-app-price-schedule-base-territory-linkage-response
+- name: AppPriceScheduleCreateRequest
+  property_count: 2
+  slug: ios-app-price-schedule-create-request
+- name: AppPriceScheduleManualPricesLinkagesResponse
+  property_count: 3
+  slug: ios-app-price-schedule-manual-prices-linkages-response
+- name: AppPriceScheduleResponse
+  property_count: 3
+  slug: ios-app-price-schedule-response
+- name: AppPricesV2Response
+  property_count: 4
+  slug: ios-app-prices-v2-response
+- name: AppResponse
+  property_count: 3
+  slug: ios-app-response
+- name: AppScreenshotCreateRequest
+  property_count: 1
+  slug: ios-app-screenshot-create-request
+- name: AppScreenshotResponse
+  property_count: 3
+  slug: ios-app-screenshot-response
+- name: AppScreenshotSetAppScreenshotsLinkagesRequest
+  property_count: 1
+  slug: ios-app-screenshot-set-app-screenshots-linkages-request
+- name: AppScreenshotSetAppScreenshotsLinkagesResponse
+  property_count: 3
+  slug: ios-app-screenshot-set-app-screenshots-linkages-response
+- name: AppScreenshotSetCreateRequest
+  property_count: 1
+  slug: ios-app-screenshot-set-create-request
+- name: AppScreenshotSetResponse
+  property_count: 3
+  slug: ios-app-screenshot-set-response
+- name: AppScreenshotSetsResponse
+  property_count: 4
+  slug: ios-app-screenshot-sets-response
+- name: AppScreenshotUpdateRequest
+  property_count: 1
+  slug: ios-app-screenshot-update-request
+- name: AppScreenshotsResponse
+  property_count: 4
+  slug: ios-app-screenshots-response
+- name: AppStoreReviewAttachmentCreateRequest
+  property_count: 1
+  slug: ios-app-store-review-attachment-create-request
+- name: AppStoreReviewAttachmentResponse
+  property_count: 3
+  slug: ios-app-store-review-attachment-response
+- name: AppStoreReviewAttachmentUpdateRequest
+  property_count: 1
+  slug: ios-app-store-review-attachment-update-request
+- name: AppStoreReviewAttachmentsResponse
+  property_count: 4
+  slug: ios-app-store-review-attachments-response
+- name: AppStoreReviewDetailAppStoreReviewAttachmentsLinkagesResponse
+  property_count: 3
+  slug: ios-app-store-review-detail-app-store-review-attachments-linkages-response
+- name: AppStoreReviewDetailCreateRequest
+  property_count: 1
+  slug: ios-app-store-review-detail-create-request
+- name: AppStoreReviewDetailResponse
+  property_count: 3
+  slug: ios-app-store-review-detail-response
+- name: AppStoreReviewDetailUpdateRequest
+  property_count: 1
+  slug: ios-app-store-review-detail-update-request
+- name: AppStoreVersionCreateRequest
+  property_count: 1
+  slug: ios-app-store-version-create-request
+- name: AppStoreVersionExperimentCreateRequest
+  property_count: 1
+  slug: ios-app-store-version-experiment-create-request
+- name: AppStoreVersionExperimentResponse
+  property_count: 3
+  slug: ios-app-store-version-experiment-response
+- name: AppStoreVersionExperimentTreatmentAppStoreVersionExperimentTreatmentLocalizationsLinkagesResponse
+  property_count: 3
+  slug: ios-app-store-version-experiment-treatment-app-store-version-experiment-treatment-localizations-linkages-response
+- name: AppStoreVersionExperimentTreatmentCreateRequest
+  property_count: 1
+  slug: ios-app-store-version-experiment-treatment-create-request
+- name: AppStoreVersionExperimentTreatmentLocalizationAppPreviewSetsLinkagesResponse
+  property_count: 3
+  slug: ios-app-store-version-experiment-treatment-localization-app-preview-sets-linkages-response
+- name: AppStoreVersionExperimentTreatmentLocalizationAppScreenshotSetsLinkagesResponse
+  property_count: 3
+  slug: ios-app-store-version-experiment-treatment-localization-app-screenshot-sets-linkages-response
+- name: AppStoreVersionExperimentTreatmentLocalizationCreateRequest
+  property_count: 1
+  slug: ios-app-store-version-experiment-treatment-localization-create-request
+- name: AppStoreVersionExperimentTreatmentLocalizationResponse
+  property_count: 3
+  slug: ios-app-store-version-experiment-treatment-localization-response
+- name: AppStoreVersionExperimentTreatmentLocalizationsResponse
+  property_count: 4
+  slug: ios-app-store-version-experiment-treatment-localizations-response
+- name: AppStoreVersionExperimentTreatmentResponse
+  property_count: 3
+  slug: ios-app-store-version-experiment-treatment-response
+- name: AppStoreVersionExperimentTreatmentUpdateRequest
+  property_count: 1
+  slug: ios-app-store-version-experiment-treatment-update-request
+- name: AppStoreVersionExperimentTreatmentsResponse
+  property_count: 4
+  slug: ios-app-store-version-experiment-treatments-response
+- name: AppStoreVersionExperimentUpdateRequest
+  property_count: 1
+  slug: ios-app-store-version-experiment-update-request
+- name: AppStoreVersionExperimentV2CreateRequest
+  property_count: 1
+  slug: ios-app-store-version-experiment-v2-create-request
+- name: AppStoreVersionExperimentV2Response
+  property_count: 3
+  slug: ios-app-store-version-experiment-v2-response
+- name: AppStoreVersionLocalizationAppScreenshotSetsLinkagesResponse
+  property_count: 3
+  slug: ios-app-store-version-localization-app-screenshot-sets-linkages-response
+- name: AppStoreVersionLocalizationCreateRequest
+  property_count: 1
+  slug: ios-app-store-version-localization-create-request
+- name: AppStoreVersionLocalizationResponse
+  property_count: 3
+  slug: ios-app-store-version-localization-response
+- name: AppStoreVersionLocalizationUpdateRequest
+  property_count: 1
+  slug: ios-app-store-version-localization-update-request
+- name: AppStoreVersionLocalizationsResponse
+  property_count: 4
+  slug: ios-app-store-version-localizations-response
+- name: AppStoreVersionPhasedReleaseCreateRequest
+  property_count: 1
+  slug: ios-app-store-version-phased-release-create-request
+- name: AppStoreVersionPhasedReleaseResponse
+  property_count: 2
+  slug: ios-app-store-version-phased-release-response
+- name: AppStoreVersionPhasedReleaseUpdateRequest
+  property_count: 1
+  slug: ios-app-store-version-phased-release-update-request
+- name: AppStoreVersionPromotionCreateRequest
+  property_count: 1
+  slug: ios-app-store-version-promotion-create-request
+- name: AppStoreVersionPromotionResponse
+  property_count: 2
+  slug: ios-app-store-version-promotion-response
+- name: AppStoreVersionReleaseRequestCreateRequest
+  property_count: 1
+  slug: ios-app-store-version-release-request-create-request
+- name: AppStoreVersionReleaseRequestResponse
+  property_count: 2
+  slug: ios-app-store-version-release-request-response
+- name: AppStoreVersionResponse
+  property_count: 3
+  slug: ios-app-store-version-response
+- name: AppStoreVersionUpdateRequest
+  property_count: 1
+  slug: ios-app-store-version-update-request
+- name: AppStoreVersionsResponse
+  property_count: 4
+  slug: ios-app-store-versions-response
+- name: AppTagResponse
+  property_count: 3
+  slug: ios-app-tag-response
+- name: AppTagTerritoriesLinkagesResponse
+  property_count: 3
+  slug: ios-app-tag-territories-linkages-response
+- name: AppTagUpdateRequest
+  property_count: 1
+  slug: ios-app-tag-update-request
+- name: AppWithoutIncludesResponse
+  property_count: 2
+  slug: ios-app-without-includes-response
+- name: AppsBetaTesterUsagesV1MetricResponse
+  property_count: 4
+  slug: ios-apps-beta-tester-usages-v1-metric-response
+- name: AppsResponse
+  property_count: 4
+  slug: ios-apps-response
+- name: BackgroundAssetCreateRequest
+  property_count: 1
+  slug: ios-background-asset-create-request
+- name: BackgroundAssetResponse
+  property_count: 3
+  slug: ios-background-asset-response
+- name: BackgroundAssetUpdateRequest
+  property_count: 1
+  slug: ios-background-asset-update-request
+- name: BackgroundAssetUploadFileCreateRequest
+  property_count: 1
+  slug: ios-background-asset-upload-file-create-request
+- name: BackgroundAssetUploadFileResponse
+  property_count: 2
+  slug: ios-background-asset-upload-file-response
+- name: BackgroundAssetUploadFileUpdateRequest
+  property_count: 1
+  slug: ios-background-asset-upload-file-update-request
+- name: BackgroundAssetUploadFilesResponse
+  property_count: 3
+  slug: ios-background-asset-upload-files-response
+- name: BackgroundAssetVersionAppStoreReleaseResponse
+  property_count: 3
+  slug: ios-background-asset-version-app-store-release-response
+- name: BackgroundAssetVersionBackgroundAssetUploadFilesLinkagesResponse
+  property_count: 3
+  slug: ios-background-asset-version-background-asset-upload-files-linkages-response
+- name: BackgroundAssetVersionCreateRequest
+  property_count: 1
+  slug: ios-background-asset-version-create-request
+- name: BackgroundAssetVersionExternalBetaReleaseResponse
+  property_count: 3
+  slug: ios-background-asset-version-external-beta-release-response
+- name: BackgroundAssetVersionInternalBetaReleaseResponse
+  property_count: 3
+  slug: ios-background-asset-version-internal-beta-release-response
+- name: BackgroundAssetVersionResponse
+  property_count: 3
+  slug: ios-background-asset-version-response
+- name: BackgroundAssetVersionsLinkagesResponse
+  property_count: 3
+  slug: ios-background-asset-versions-linkages-response
+- name: BackgroundAssetVersionsResponse
+  property_count: 4
+  slug: ios-background-asset-versions-response
+- name: BetaAppClipInvocationCreateRequest
+  property_count: 2
+  slug: ios-beta-app-clip-invocation-create-request
+- name: BetaAppClipInvocationLocalizationCreateRequest
+  property_count: 1
+  slug: ios-beta-app-clip-invocation-localization-create-request
+- name: BetaAppClipInvocationLocalizationResponse
+  property_count: 2
+  slug: ios-beta-app-clip-invocation-localization-response
+- name: BetaAppClipInvocationLocalizationUpdateRequest
+  property_count: 1
+  slug: ios-beta-app-clip-invocation-localization-update-request
+- name: BetaAppClipInvocationResponse
+  property_count: 3
+  slug: ios-beta-app-clip-invocation-response
+- name: BetaAppClipInvocationUpdateRequest
+  property_count: 1
+  slug: ios-beta-app-clip-invocation-update-request
+- name: BetaAppLocalizationAppLinkageResponse
+  property_count: 2
+  slug: ios-beta-app-localization-app-linkage-response
+- name: BetaAppLocalizationCreateRequest
+  property_count: 1
+  slug: ios-beta-app-localization-create-request
+- name: BetaAppLocalizationResponse
+  property_count: 3
+  slug: ios-beta-app-localization-response
+- name: BetaAppLocalizationUpdateRequest
+  property_count: 1
+  slug: ios-beta-app-localization-update-request
+- name: BetaAppLocalizationsResponse
+  property_count: 4
+  slug: ios-beta-app-localizations-response
+- name: BetaAppReviewDetailAppLinkageResponse
+  property_count: 2
+  slug: ios-beta-app-review-detail-app-linkage-response
+- name: BetaAppReviewDetailResponse
+  property_count: 3
+  slug: ios-beta-app-review-detail-response
+- name: BetaAppReviewDetailUpdateRequest
+  property_count: 1
+  slug: ios-beta-app-review-detail-update-request
+- name: BetaAppReviewDetailsResponse
+  property_count: 4
+  slug: ios-beta-app-review-details-response
+- name: BetaAppReviewSubmissionBuildLinkageResponse
+  property_count: 2
+  slug: ios-beta-app-review-submission-build-linkage-response
+- name: BetaAppReviewSubmissionCreateRequest
+  property_count: 1
+  slug: ios-beta-app-review-submission-create-request
+- name: BetaAppReviewSubmissionResponse
+  property_count: 3
+  slug: ios-beta-app-review-submission-response
+- name: BetaAppReviewSubmissionsResponse
+  property_count: 4
+  slug: ios-beta-app-review-submissions-response
+- name: BetaBuildLocalizationBuildLinkageResponse
+  property_count: 2
+  slug: ios-beta-build-localization-build-linkage-response
+- name: BetaBuildLocalizationCreateRequest
+  property_count: 1
+  slug: ios-beta-build-localization-create-request
+- name: BetaBuildLocalizationResponse
+  property_count: 3
+  slug: ios-beta-build-localization-response
+- name: BetaBuildLocalizationUpdateRequest
+  property_count: 1
+  slug: ios-beta-build-localization-update-request
+- name: BetaBuildLocalizationsResponse
+  property_count: 4
+  slug: ios-beta-build-localizations-response
+- name: BetaCrashLogResponse
+  property_count: 2
+  slug: ios-beta-crash-log-response
+- name: BetaFeedbackCrashSubmissionCrashLogLinkageResponse
+  property_count: 2
+  slug: ios-beta-feedback-crash-submission-crash-log-linkage-response
+- name: BetaFeedbackCrashSubmissionResponse
+  property_count: 3
+  slug: ios-beta-feedback-crash-submission-response
+- name: BetaFeedbackScreenshotSubmissionResponse
+  property_count: 3
+  slug: ios-beta-feedback-screenshot-submission-response
+- name: BetaGroupCreateRequest
+  property_count: 1
+  slug: ios-beta-group-create-request
+- name: BetaGroupResponse
+  property_count: 3
+  slug: ios-beta-group-response
+- name: BetaGroupUpdateRequest
+  property_count: 1
+  slug: ios-beta-group-update-request
+- name: BetaGroupsResponse
+  property_count: 4
+  slug: ios-beta-groups-response
+- name: BetaLicenseAgreementAppLinkageResponse
+  property_count: 2
+  slug: ios-beta-license-agreement-app-linkage-response
+- name: BetaLicenseAgreementResponse
+  property_count: 3
+  slug: ios-beta-license-agreement-response
+- name: BetaLicenseAgreementUpdateRequest
+  property_count: 1
+  slug: ios-beta-license-agreement-update-request
+- name: BetaLicenseAgreementsResponse
+  property_count: 4
+  slug: ios-beta-license-agreements-response
+- name: BetaPublicLinkUsagesV1MetricResponse
+  property_count: 3
+  slug: ios-beta-public-link-usages-v1-metric-response
+- name: BetaRecruitmentCriterionCreateRequest
+  property_count: 1
+  slug: ios-beta-recruitment-criterion-create-request
+- name: BuildWithoutIncludesResponse
+  property_count: 2
+  slug: ios-build-without-includes-response
+- name: csv
+  property_count: 0
+  slug: ios-csv
+- name: GameCenterDetailResponse
+  property_count: 3
+  slug: ios-game-center-detail-response
+- name: InAppPurchasesV2Response
+  property_count: 4
+  slug: ios-in-app-purchases-v2-response
+- name: TerritoriesResponse
+  property_count: 3
+  slug: ios-territories-response
+- name: TerritoryAgeRatingsResponse
+  property_count: 4
+  slug: ios-territory-age-ratings-response
+- name: TerritoryAvailabilitiesResponse
+  property_count: 4
+  slug: ios-territory-availabilities-response
+- name: xcodeMetrics
+  property_count: 3
+  slug: ios-xcode-metrics
 - name: Sign in with Apple ID Token Claims
   property_count: 12
   slug: sign-in-with-apple-id-token
@@ -5462,15 +6277,15 @@ network: true
 overview: 'iOS publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 199 APIs, including App Store Server Notifications, AccessibilityDeclarations API, Actors API, and 196 more. Tagged areas include iOS, Apple, Mobile, App Store, and Push Notifications.
 
 
-  The iOS catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
+  The iOS catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 4 Spectral governance rulesets.
 
 
-  iOS''s developer surface includes authentication, developer portal, documentation, API reference, signup flow, pricing, engineering blog, and 40 more developer resources.'
+  iOS''s developer surface includes authentication, developer portal, documentation, API reference, signup flow, pricing, engineering blog, and 59 more developer resources.'
 plans:
 - name: iOS Plans Pricing
   plan_count: 5
   slug: ios-plans-pricing
-random_paper: 19
+random_paper: 23
 rate_limits:
 - limit_count: 7
   name: iOS Rate Limits
@@ -5511,9 +6326,21 @@ rules:
     info: 2
     warn: 3
   slug: ios-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 97
+  extends:
+  - spectral:oas
+  name: iOS API Rules
+  rule_count: 56
+  severity_counts:
+    error: 49
+    hint: 0
+    info: 1
+    warn: 6
+  slug: ios-rules
 score:
   band: strong
-  composite: 57.3
+  composite: 59.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -5528,22 +6355,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 55.67
+    base: 57.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.26
+    uncapped: 59.13
   coverage:
-    artifact_dirs: 28
-    catalog_earned: 55.0
+    artifact_dirs: 39
+    catalog_earned: 64.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 60.0
+    catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.8
   facets:
     access_clarity: 46.8
-    contract_governance: 27.3
-    contract_quality: 60.4
-    developer_ergonomics: 78.6
+    contract_governance: 31.8
+    contract_quality: 65.8
+    developer_ergonomics: 78.5
     discoverability: 57.1
     operational_transparency: 50.0
   jurisdiction:
@@ -5554,19 +6381,22 @@ score:
   previous_composite: 57.3
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 192
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -5585,6 +6415,18 @@ security:
   name: iOS Vulnerability Disclosure
   slug: ios-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 5
+skills:
+- name: ios-create-update-delete-inapppurchase
+  slug: ios-create-update-delete-inapppurchase
+- name: ios-create-update-delete-subscription
+  slug: ios-create-update-delete-subscription
+- name: ios-promoted-purchases-crud
+  slug: ios-promoted-purchases-crud
+- name: ios-subscription-offer-codes-create-get-update
+  slug: ios-subscription-offer-codes-create-get-update
+- name: ios-webhooks-crud
+  slug: ios-webhooks-crud
 slug: ios
 tags:
 - iOS
@@ -5596,5 +6438,5 @@ tags:
 - Subscription
 - Authentication
 - Developer Platform
-website: https://www.apple.com/
+website: https://www.icloud.com
 ---

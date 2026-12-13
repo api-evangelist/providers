@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 6.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: First-party backend API for the Sollis Health Member Portal (mp.sollishealth.com), the members-only web application used to book appointments, view records and manage membership. Authentication is Mic
@@ -53,6 +55,20 @@ apis:
   slug: navigator-api
 artifact_total: 5
 common:
+- group: other
+  href: https://artifacts.apis.io/sollis-health/hosts/sollis-health-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/sollis-health-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/sollis-health/vendors/sollis-health-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/sollis-health-vendors.yml
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.sollishealth.com/leadership
 - group: auth
   href: https://artifacts.apis.io/sollis-health/security/sollis-health-domain-security.yml
   title: ''
@@ -157,21 +173,13 @@ common:
   type: DataLicense
   url: data-license/sollis-health-data-license.yml
 coverage:
-  checked: '2026-08-05'
-  detail: Sollis Health runs two real first-party APIs — mp-api.sollishealth.com behind the members-only portal and navigator-api.sollishealth.com behind the staff clinical console, both secured by its Azure AD B2C tenant — but it sells concierge memberships, not software, and offers no developer program, portal, SDK, sandbox or API reference of any kind; both origins return a hard JSON 404 for every OpenAPI/Swagger discovery path and 401 on a real resource path.
+  checked: '2026-12-11'
+  detail: OpenAPI endpoint returned HTML SPA page instead of a spec, showing docs are JavaScript-rendered and not machine-readable.
   evidence:
-  - status: 401
-    url: https://navigator-api.sollishealth.com/v1/regions
-  - status: 404
-    url: https://navigator-api.sollishealth.com/swagger/v1/swagger.json
-  - status: 404
-    url: https://mp-api.sollishealth.com/openapi.json
-  - status: 404
-    url: https://www.sollishealth.com/developers
   - status: 200
-    url: https://www.sollishealth.com/llms.txt
-  reason: no-developer-program
-  state: none
+    url: https://navigator.sollishealth.com/openapi.json
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-08-05'
 description: Sollis Health is a members-only concierge medicine and 24/7 private emergency care company operating staffed medical centers in New York and the Hamptons, Southern and Northern California, and South Florida. Membership provides unlimited access to emergency-trained physicians, on-site imaging and laboratory diagnostics, house calls, virtual visits, travel medicine, specialist coordination, care navigation and patient advocacy. Sollis is a membership service rather than insurance, and it complements rather than replaces a member's existing clinicians. Individual, family, pediatric and corporate memberships are sold, along with a Platinum tier and bespoke employer plans. Sollis operates its own member-facing software — a Member Portal and an internal Navigator clinical dashboard — backed by first-party APIs secured with Microsoft Entra External ID (Azure AD B2C); those APIs are not published as a public developer program.
 image: https://content.sollishealth.com/images/sollis_logo.png
@@ -183,16 +191,16 @@ network: true
 overview: 'Sollis Health is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Health, Healthcare, Concierge Medicine, and Urgent Care.
 
 
-  Sollis Health''s developer surface includes signup flow, pricing, support, FAQ, engineering blog, authentication, and 17 more developer resources.'
-random_paper: 11
+  Sollis Health''s developer surface includes signup flow, pricing, support, FAQ, engineering blog, authentication, and 20 more developer resources.'
+random_paper: 21
 scopes:
 - name: Sollis Health Scopes
   scope_count: 2
   slug: sollis-health-scopes
   summary_line: 2 scopes · authorizationCode
 score:
-  band: emerging
-  composite: 26.1
+  band: thin
+  composite: 26.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -201,27 +209,28 @@ score:
       mean: 12.1
       score: 28.1
       weight: 0.15
-    base: 23.7
+    base: 23.8
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.1
+    uncapped: 26.2
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 20
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 51.1
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 19.0
-    discoverability: 75.0
+    developer_ergonomics: 18.6
+    discoverability: 76.8
     operational_transparency: 0.0
   previous_composite: 26.1
   provenance:
     conformance: first-party
+    mcp: unknown
   regulatory:
     applies: true
     jurisdictions:
@@ -232,8 +241,8 @@ score:
     regime: Health
     regime_id: health
     score: 28.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

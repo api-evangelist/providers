@@ -4,6 +4,6 @@ layout: provider
 name: acceptance-criteria
 nav: Providers
 network: true
-random_paper: 3
+random_paper: 23
 slug: acceptance-criteria
 ---

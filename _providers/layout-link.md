@@ -13,38 +13,39 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
-    dry_run_mode: false
+    dry_run_mode: true
     dynamic_client_registration: true
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: verified
-    idempotency: documented
+    idempotency: verified
     markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: false
-    operation_distinctiveness: na
+    openapi_examples: verified
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
-    rate_limit_signal: documented
+    rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.6
-  scored_at: '2026-11-28'
+  score: 66.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 1
@@ -59,7 +60,52 @@ apis:
   description: 'Layout API as documented publicly: 27 operations. Contract generated from the documentation by API Evangelist (2026-11-15); not the provider''s own document.'
   name: Layout API
   slug: layout-link-api
-artifact_total: 27
+- baseURL: https://api.layout.link/v1
+  baseurl_source: declared
+  description: Building a cart for one person, and confirming it.
+  name: Layout Carts API
+  slug: layout-link-carts-api
+- baseURL: https://api.layout.link/v1
+  baseurl_source: declared
+  description: Poll parity with webhooks.
+  name: Layout Events API
+  slug: layout-link-events-api
+- baseURL: https://api.layout.link/v1
+  baseurl_source: declared
+  description: Photos restaurants published of their menu items.
+  name: Layout Images API
+  slug: layout-link-images-api
+- baseURL: https://api.layout.link/v1
+  baseurl_source: declared
+  description: A restaurant's live menu.
+  name: Layout Menus API
+  slug: layout-link-menus-api
+- baseURL: https://api.layout.link/v1
+  baseurl_source: declared
+  description: Reading outcomes.
+  name: Layout Orders API
+  slug: layout-link-orders-api
+- baseURL: https://api.layout.link/v1
+  baseurl_source: declared
+  description: Restaurants Layout can find.
+  name: Layout Places API
+  slug: layout-link-places-api
+- baseURL: https://api.layout.link/v1
+  baseurl_source: declared
+  description: Test restaurants and test events, in sandbox only.
+  name: Layout Sandbox API
+  slug: layout-link-sandbox-api
+- baseURL: https://api.layout.link/v1
+  baseurl_source: declared
+  description: Your limits and what you have spent against them.
+  name: Layout Usage API
+  slug: layout-link-usage-api
+- baseURL: https://api.layout.link/v1
+  baseurl_source: declared
+  description: People you can order for.
+  name: Layout Users API
+  slug: layout-link-users-api
+artifact_total: 36
 asyncapis:
 - description: ''
   name: Layout Link Webhooks
@@ -268,7 +314,7 @@ modified: '2026-11-15'
 name: Layout
 nav: Providers
 network: true
-overview: 'Layout publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Food, Ordering, Restaurant, and Developers.
+overview: 'Layout publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Carts API, Events API, and 8 more. Tagged areas include Food, Ordering, Restaurant, and Developers.
 
 
   The Layout catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
@@ -279,7 +325,7 @@ plans:
 - name: Layout Plans Pricing
   plan_count: 3
   slug: layout-link-plans-pricing
-random_paper: 1
+random_paper: 25
 rate_limits:
 - limit_count: 30
   name: Layout Rate Limits
@@ -299,7 +345,7 @@ rules:
   slug: layout-link-rules
 score:
   band: strong
-  composite: 57.2
+  composite: 61.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -314,22 +360,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 56.5
+    base: 60.25
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.21
+    uncapped: 60.95
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 30
     catalog_earned: 81.8
     catalog_earned_first_party: 24.0
     catalog_gap: 33.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.8
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
-    contract_quality: 58.8
-    developer_ergonomics: 52.4
+    contract_quality: 72.9
+    developer_ergonomics: 53.5
     discoverability: 76.7
     operational_transparency: 66.7
   previous_composite: 57.2
@@ -349,12 +395,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/layout-link/layout-link-2026-12-08T224053.png
 security:
 - kind: authentication
   name: Layout Authentication

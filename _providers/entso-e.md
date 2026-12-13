@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,16 +37,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 34.0
-  scored_at: '2026-11-28'
+  score: 37.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -68,7 +70,7 @@ apis:
     question: Can I send a transparency platform query as an XML request body instead of query parameters?
   phrasing_ops: 2
   slug: entso-e-market-data-query-api
-artifact_total: 13
+artifact_total: 17
 collections:
 - collection_type: open
   name: ENTSO-E Transparency Platform RESTful Market Data Query API
@@ -77,6 +79,79 @@ collections:
   name: ENTSO-E Transparency Platform RESTful API
   slug: open-entso-e
 common:
+- group: design
+  href: https://artifacts.apis.io/entso-e/rules/entso-e-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/entso-e-rules.yml
+- group: design
+  href: https://artifacts.apis.io/entso-e/json-ld/entso-e-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/entso-e-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/entso-e/vocabulary/entso-e-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/entso-e-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/entso-e/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/entso-e/data-model/entso-e-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/entso-e-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/entso-e/errors/entso-e-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/entso-e-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/entso-e/conformance/entso-e-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/entso-e-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/entso-e/overlays/entso-e-market-data-query-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/entso-e-market-data-query-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/entso-e/llms/entso-e-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/entso-e-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/entso-e/well-known/entso-e-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/entso-e-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/entso-e/hosts/entso-e-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/entso-e-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/entso-e/integrations/entso-e-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/entso-e-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/entso-e/vendors/entso-e-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/entso-e-vendors.yml
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.entsoe.eu/website/privacy-policy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.entsoe.eu/news-events/news
 - group: agent
   href: https://artifacts.apis.io/entso-e/agentic-access/entso-e-agentic-access.yml
   title: ''
@@ -163,6 +238,14 @@ common:
   title: ''
   type: Email
   url: mailto:transparency@entsoe.eu
+coverage:
+  checked: '2026-12-08'
+  detail: Provider documentation site renders content via JavaScript, preventing automated retrieval of machine‑readable specifications.
+  evidence:
+  - status: 200
+    url: https://transparency.entsoe.eu/
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-07-11'
 description: ENTSO-E, the European Network of Transmission System Operators for Electricity, operates the Transparency Platform - the central publication point for pan-European electricity market data under EU Regulation 543/2013. Its free RESTful API returns day-ahead prices, system load, generation, balancing, and cross-border transmission data for every European bidding zone and control area as IEC 62325 XML market documents, selected by coded documentType and processType parameters against a single endpoint.
 finops:
@@ -181,6 +264,18 @@ finops:
   slug: finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/entso-e.png
+json_schemas:
+- name: MarketDocument
+  property_count: 9
+  slug: entso-e-market-document
+- name: StatusRequestMarketDocument
+  property_count: 6
+  slug: entso-e-status-request-market-document
+jsonld:
+- class_count: 3
+  name: Entso E Context
+  property_count: 11
+  slug: entso-e-context
 layout: provider
 modified: '2026-08-08'
 name: ENTSO-E
@@ -189,10 +284,10 @@ network: true
 overview: 'ENTSO-E publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Market Data Query API. Tagged areas include Electricity, Energy, Energy Markets, Day-Ahead Prices, and Balancing.
 
 
-  The ENTSO-E catalog on APIs.io includes 1 Spectral governance ruleset.
+  The ENTSO-E catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ENTSO-E''s developer surface includes authentication, developer portal, documentation, engineering blog, and 16 more developer resources.'
+  ENTSO-E''s developer surface includes authentication, developer portal, documentation, engineering blog, and 31 more developer resources.'
 plans:
 - name: ENTSO-E Plans Pricing
   plan_count: 1
@@ -200,12 +295,12 @@ plans:
 - name: Plans
   plan_count: 1
   slug: plans
-random_paper: 23
+random_paper: 27
 rate_limits:
 - limit_count: 5
   name: ENTSO-E Rate Limits
   slug: entso-e-rate-limits
-- limit_count: 1
+- limit_count: 2
   name: Rate Limits
   slug: rate-limits
 rules:
@@ -222,33 +317,33 @@ rules:
     warn: 1
   slug: entso-e-rules
 score:
-  band: thin
-  composite: 34.8
+  band: developing
+  composite: 43.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.99
+      contribution: 0.11
       facet: regulatory
       mean: 13.2
-      score: 6.6
+      score: 13.9
       weight: 0.15
-    base: 35.77
+    base: 43.75
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.78
+    uncapped: 43.86
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 46.5
+    artifact_dirs: 30
+    catalog_earned: 64.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 68.5
+    catalog_gap: 50.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 9.1
   facets:
-    access_clarity: 19.1
-    contract_governance: 13.6
-    contract_quality: 55.3
-    developer_ergonomics: 41.7
-    discoverability: 66.1
+    access_clarity: 27.7
+    contract_governance: 22.0
+    contract_quality: 67.9
+    developer_ergonomics: 42.4
+    discoverability: 85.7
     operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -258,20 +353,23 @@ score:
   previous_composite: 34.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 1
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 6.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 13.9
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -286,6 +384,10 @@ security:
   name: ENTSO-E Domain Security
   slug: entso-e-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+skill_count: 1
+skills:
+- name: entso-e-market-data-query
+  slug: entso-e-market-data-query
 slug: entso-e
 tags:
 - Electricity

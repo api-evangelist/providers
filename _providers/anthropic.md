@@ -21,10 +21,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: full
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -39,6 +40,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: true
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -47,8 +49,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.9
-  scored_at: '2026-11-28'
+  score: 51.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 138
   human_in_the_loop: 1
@@ -441,11 +443,6 @@ apis:
   slug: anthropic-workspaces-api
 - baseURL: https://api.anthropic.com
   baseurl_source: contract
-  description: The Anthropic API API from Anthropic — 0 operation(s) for anthropic api.
-  name: Anthropic API
-  slug: anthropic-anthropic-api-api
-- baseURL: https://api.anthropic.com
-  baseurl_source: contract
   description: The Complete API from Anthropic — 1 operation(s) for complete.
   name: Anthropic Complete API
   phrasing_intents:
@@ -668,6 +665,11 @@ apis:
     question: Which credentials are stored in my vault?
   phrasing_ops: 13
   slug: anthropic-vaults-api
+- baseURL: https://api.anthropic.com
+  baseurl_source: declared
+  description: The Anthropic API API from Anthropic, for anthropic api.
+  name: Anthropic Anthropic API
+  slug: anthropic-anthropic-api-api
 arazzos:
 - description: Create a batch, request cancellation, then poll until it leaves the canceling state.
   name: Anthropic Cancel a Message Batch and Confirm
@@ -1492,7 +1494,7 @@ common:
   type: AIPreferences
   url: ai-preferences/anthropic-ai-preferences.yml
 coverage:
-  checked: '2026-10-04'
+  checked: '2026-12-06'
   detail: Docs at https://docs.anthropic.com/en/api return a JavaScript shell with no OpenAPI JSON
   evidence:
   - status: 200
@@ -1922,7 +1924,7 @@ plans:
 - name: Anthropic Price Estimates
   plan_count: 0
   slug: anthropic-price-estimates
-random_paper: 6
+random_paper: 16
 rate_limits:
 - limit_count: 6
   name: Anthropic Rate Limits
@@ -1952,16 +1954,16 @@ rules:
     warn: 5
   slug: anthropic-jsonschema-spectral-rules
 - authorship: generated
-  effective_rule_count: 52
+  effective_rule_count: 99
   extends:
   - spectral:oas
   name: Anthropic API Rules
-  rule_count: 11
+  rule_count: 58
   severity_counts:
-    error: 8
+    error: 44
     hint: 0
-    info: 1
-    warn: 2
+    info: 2
+    warn: 12
   slug: anthropic-rules
 - authorship: generated
   effective_rule_count: 60
@@ -1977,7 +1979,7 @@ rules:
   slug: anthropic-spectral-rules
 score:
   band: exemplar
-  composite: 87.0
+  composite: 82.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1992,22 +1994,22 @@ score:
       mean: 7.06
       score: 38.9
       weight: 0.1
-    base: 80.52
+    base: 76.35
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 87.02
+    uncapped: 82.85
   coverage:
-    artifact_dirs: 49
+    artifact_dirs: 51
     catalog_earned: 84.8
     catalog_earned_first_party: 24.0
     catalog_gap: 30.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -4.1
   facets:
-    access_clarity: 97.9
+    access_clarity: 89.4
     contract_governance: 35.6
-    contract_quality: 73.2
-    developer_ergonomics: 96.4
+    contract_quality: 73.1
+    developer_ergonomics: 84.2
     discoverability: 73.2
     operational_transparency: 90.5
   jurisdiction:
@@ -2029,9 +2031,9 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 34
+      total: 29
     mcp: derived
-    skills: first-party
+    skills: unknown
   regulatory:
     applies: true
     jurisdictions:
@@ -2044,8 +2046,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 40.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

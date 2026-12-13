@@ -21,10 +21,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -39,6 +40,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -47,8 +49,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.1
-  scored_at: '2026-11-28'
+  score: 45.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 1
@@ -122,21 +124,89 @@ apis:
   baseurl_source: declared
   description: Refund orders placed through Google Play for in-app products and subscriptions.
   name: Android Orders API
+  phrasing_intents:
+  - id: refundOrder
+    intent: Refund a subscription or in-app purchase
+    question: How do I refund a user's subscription purchase?
+  phrasing_ops: 1
   slug: android-orders-api
 - baseURL: https://developer.android.com
   baseurl_source: declared
   description: Manage in-app product and subscription purchases, including verification, acknowledgment, and consumption of purchase tokens.
   name: Android Purchases API
+  phrasing_intents:
+  - id: getPurchaseProduct
+    intent: Check an in-app purchase's status
+    question: Has a user's in-app purchase been consumed yet?
+  - id: acknowledgePurchaseProduct
+    intent: Acknowledge an in-app purchase
+    question: What happens if I don't acknowledge an in-app purchase?
+  - id: consumePurchaseProduct
+    intent: Consume an in-app purchase
+    question: How do I mark an in-app purchase as consumed so it can be bought again?
+  - id: getPurchaseSubscription
+    intent: Check a subscription purchase's status
+    question: Is a user's subscription still valid and when does it expire?
+  - id: acknowledgePurchaseSubscription
+    intent: Acknowledge a subscription purchase
+    question: How long do I have to acknowledge a subscription purchase before it is refunded?
+  - id: cancelPurchaseSubscription
+    intent: Cancel a subscription purchase
+    question: How do I cancel a user's subscription purchase?
+  - id: deferPurchaseSubscription
+    intent: Defer a subscription purchase
+    question: Can I pause a subscription and renew it later?
+  - id: revokePurchaseSubscription
+    intent: Revoke a subscription purchase
+    question: Can I immediately revoke a subscription and refund it?
+  phrasing_ops: 10
   slug: android-purchases-api
 - baseURL: https://developer.android.com
   baseurl_source: declared
   description: Retrieve user reviews from the Google Play Store and post developer replies to those reviews.
   name: Android Reviews API
+  phrasing_intents:
+  - id: listReviews
+    intent: List user reviews for an app
+    question: What do users say about my app on Google Play?
+  - id: getReview
+    intent: Get one user review
+    question: What did a specific user say in their review?
+  - id: replyToReview
+    intent: Reply to a user review
+    question: How do I respond to a negative review from a user?
+  phrasing_ops: 3
   slug: android-reviews-api
 - baseURL: https://developer.android.com
   baseurl_source: declared
   description: Create, manage, and query subscription products and their base plans, offers, and purchase entitlements.
   name: Android Subscriptions API
+  phrasing_intents:
+  - id: getPurchaseSubscription
+    intent: Check a subscription purchase's validity
+    question: Is a user's subscription purchase still valid and when does it expire?
+  - id: acknowledgePurchaseSubscription
+    intent: Acknowledge a subscription purchase
+    question: What happens if I don't acknowledge a subscription purchase within three days?
+  - id: cancelPurchaseSubscription
+    intent: Cancel a subscription purchase
+    question: Does a canceled subscription still renew automatically?
+  - id: deferPurchaseSubscription
+    intent: Defer a subscription purchase
+    question: Can I pause a subscription and resume it later at a set date?
+  - id: revokePurchaseSubscription
+    intent: Refund and revoke a subscription
+    question: Can I immediately revoke a subscription and issue a refund?
+  - id: getSubscriptionPurchaseV2
+    intent: Get a subscription purchase with v2
+    question: Can I get the latest subscription purchase state using the v2 API?
+  - id: listSubscriptions
+    intent: List an app's subscriptions
+    question: Which subscriptions are defined for my app?
+  - id: createSubscription
+    intent: Create a subscription product
+    question: How do I add a new subscription to my app?
+  phrasing_ops: 13
   slug: android-subscriptions-api
 arazzos:
 - description: Find a subscription in the catalog, read its current configuration, patch it with a field mask, and verify the change.
@@ -492,6 +562,14 @@ common:
   title: ''
   type: Arazzo
   url: arazzo/android-verify-acknowledge-subscription-purchase-workflow.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/android/android-cli-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/android/ai-samples
 created: '2024-01-01'
 description: Collection of APIs and services available in the Android ecosystem.
 examples:
@@ -997,7 +1075,7 @@ overview: 'Android publishes 1 API contract, indexed on the [APIs.io](https://ap
   The Android catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Android''s developer surface includes documentation, authentication, sandbox, changelog, CLI, developer portal, engineering blog, and 55 more developer resources.'
+  Android''s developer surface includes documentation, authentication, sandbox, changelog, CLI, developer portal, engineering blog, and 57 more developer resources.'
 plans:
 - name: Android Plans Pricing
   plan_count: 4
@@ -1053,7 +1131,7 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: strong
-  composite: 65.9
+  composite: 64.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1068,9 +1146,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 63.31
+    base: 62.01
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.94
+    uncapped: 64.64
   coverage:
     artifact_dirs: 45
     catalog_earned: 70.4
@@ -1078,12 +1156,12 @@ score:
     catalog_gap: 44.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.3
   facets:
     access_clarity: 57.4
     contract_governance: 31.8
     contract_quality: 75.1
-    developer_ergonomics: 81.4
+    developer_ergonomics: 74.9
     discoverability: 55.4
     operational_transparency: 57.1
   previous_composite: 65.9
@@ -1102,8 +1180,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 37.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

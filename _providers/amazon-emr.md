@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.3
-  scored_at: '2026-11-28'
+  score: 32.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 49
   human_in_the_loop: 3
@@ -56,91 +58,391 @@ apis:
   baseurl_source: declared
   description: Operations for creating, managing, and terminating EMR clusters
   name: Amazon EMR Clusters API
+  phrasing_intents:
+  - id: DescribeCluster
+    intent: Get details of an EMR cluster
+    question: What is the status, hardware and software configuration of an EMR cluster?
+  - id: ListClusters
+    intent: List EMR clusters
+    question: Which EMR clusters do I have running?
+  - id: ModifyCluster
+    intent: Change a cluster's step concurrency
+    question: Can I run more steps at once on a cluster?
+  - id: RunJobFlow
+    intent: Start a new EMR cluster
+    question: How do I launch a new EMR cluster with a set of steps?
+  phrasing_ops: 4
   slug: amazon-emr-clusters-api
 - baseURL: https://elasticmapreduce.amazonaws.com
   baseurl_source: declared
   description: The Emr Auto Termination Policy API from Amazon EMR — 3 operation(s) for emr auto termination policy.
   name: Amazon EMR Emr Auto Termination Policy API
+  phrasing_intents:
+  - id: GetAutoTerminationPolicy
+    intent: Get a cluster's auto-termination policy
+    question: How long will my EMR cluster stay up before it auto-terminates?
+  - id: PutAutoTerminationPolicy
+    intent: Set or update a cluster's auto-termination policy
+    question: How do I make my cluster shut itself down after a period of inactivity?
+  - id: RemoveAutoTerminationPolicy
+    intent: Remove a cluster's auto-termination policy
+    question: How do I stop a cluster from auto-terminating?
+  phrasing_ops: 3
   slug: amazon-emr-auto-termination-policy-api
 - baseURL: https://elasticmapreduce.amazonaws.com
   baseurl_source: declared
   description: The Emr Instance Fleet API from Amazon EMR — 3 operation(s) for emr instance fleet.
   name: Amazon EMR Emr Instance Fleet API
+  phrasing_intents:
+  - id: AddInstanceFleet
+    intent: Add an instance fleet to a cluster
+    question: How do I add a new fleet of on-demand and spot instances to an EMR cluster?
+  - id: ListInstanceFleets
+    intent: List instance fleets in a cluster
+    question: What instance fleets exist in my EMR cluster?
+  - id: ModifyInstanceFleet
+    intent: Change a cluster's instance fleet capacity
+    question: How do I change the on-demand and spot target capacity of an existing instance fleet?
+  phrasing_ops: 3
   slug: amazon-emr-instance-fleet-api
 - baseURL: https://elasticmapreduce.amazonaws.com
   baseurl_source: declared
   description: The Emr Instance Group API from Amazon EMR — 3 operation(s) for emr instance group.
   name: Amazon EMR Emr Instance Group API
+  phrasing_intents:
+  - id: AddInstanceGroups
+    intent: Add instance groups to a cluster
+    question: How do I add more core or task nodes to an existing EMR cluster?
+  - id: ListInstanceGroups
+    intent: List a cluster's instance groups
+    question: What instance groups exist in my EMR cluster and what are their sizes?
+  - id: ModifyInstanceGroups
+    intent: Resize or reconfigure instance groups
+    question: How do I scale up or down an existing instance group?
+  phrasing_ops: 3
   slug: amazon-emr-instance-group-api
 - baseURL: https://elasticmapreduce.amazonaws.com
   baseurl_source: declared
   description: The Emr Managed Scaling Policy API from Amazon EMR — 3 operation(s) for emr managed scaling policy.
   name: Amazon EMR Emr Managed Scaling Policy API
+  phrasing_intents:
+  - id: GetManagedScalingPolicy
+    intent: Get a cluster's managed scaling policy
+    question: What managed scaling policy is attached to my EMR cluster?
+  - id: PutManagedScalingPolicy
+    intent: Create or update a cluster's managed scaling policy
+    question: How do I attach a managed scaling policy to an EMR cluster?
+  - id: RemoveManagedScalingPolicy
+    intent: Remove a cluster's managed scaling policy
+    question: How do I detach the managed scaling policy from a cluster?
+  phrasing_ops: 3
   slug: amazon-emr-managed-scaling-policy-api
 - baseURL: https://elasticmapreduce.amazonaws.com
   baseurl_source: declared
   description: The Emr Notebook Execution API from Amazon EMR — 4 operation(s) for emr notebook execution.
   name: Amazon EMR Emr Notebook Execution API
+  phrasing_intents:
+  - id: DescribeNotebookExecution
+    intent: Get a notebook execution
+    question: How do I see the details of a notebook execution?
+  - id: ListNotebookExecutions
+    intent: List notebook executions
+    question: Which notebook executions ran in a time range?
+  - id: StartNotebookExecution
+    intent: Start a notebook execution
+    question: How do I run an EMR notebook on a cluster?
+  - id: StopNotebookExecution
+    intent: Stop a notebook execution
+    question: How do I stop a notebook execution that is still running?
+  phrasing_ops: 4
   slug: amazon-emr-notebook-execution-api
 - baseURL: https://elasticmapreduce.amazonaws.com
   baseurl_source: declared
   description: The Emr Operations API from Amazon EMR — 26 operation(s) for emr operations.
   name: Amazon EMR Emr Operations API
+  phrasing_intents:
+  - id: GetOnClusterAppUIPresignedURL
+    intent: Get a presigned URL for a cluster app UI
+    question: How do I get a presigned URL to the Spark UI of a running cluster?
+  - id: TerminateJobFlows
+    intent: Terminate a list of job flows
+    question: How do I shut down several long-running EMR clusters at once?
+  - id: TerminateSession
+    intent: Terminate an active Spark Connect session
+    question: How do I end a Spark Connect session on an EMR cluster?
+  - id: AddJobFlowSteps
+    intent: Add steps to a running cluster
+    question: How do I add new steps to a cluster that is already running?
+  - id: AddTags
+    intent: Tag an EMR resource
+    question: How do I tag a cluster so I can track its cost?
+  - id: RemoveTags
+    intent: Remove tags from an EMR resource
+    question: How do I remove a tag from a cluster?
+  - id: CreatePersistentAppUI
+    intent: Create a persistent application UI
+    question: How do I create a persistent application user interface for a cluster?
+  - id: DescribePersistentAppUI
+    intent: Describe a persistent application UI
+    question: How do I look up the details of a persistent application user interface?
+  phrasing_ops: 33
   slug: amazon-emr-operations-api
 - baseURL: https://elasticmapreduce.amazonaws.com
   baseurl_source: declared
   description: The Emr Security Configuration API from Amazon EMR — 4 operation(s) for emr security configuration.
   name: Amazon EMR Emr Security Configuration API
+  phrasing_intents:
+  - id: CreateSecurityConfiguration
+    intent: Create a cluster security configuration
+    question: How do I create a security configuration for my EMR clusters?
+  - id: DeleteSecurityConfiguration
+    intent: Delete a security configuration (EMR on EKS)
+    question: How do I delete a security configuration in EMR on EKS?
+  - id: DescribeSecurityConfiguration
+    intent: Describe a security configuration (EMR on EKS)
+    question: What does a given security configuration contain?
+  - id: ListSecurityConfigurations
+    intent: List all cluster security configurations
+    question: Which security configurations have been saved for my account?
+  - id: CreateSecurityConfiguration
+    intent: Create an EMR on EKS security configuration
+    question: How do I create a security configuration for Amazon EMR on EKS?
+  - id: ListSecurityConfigurations
+    intent: List security configurations (EMR on EKS)
+    question: Which security configurations exist in my EMR on EKS account?
+  - id: DeleteSecurityConfiguration
+    intent: Delete an EMR on EKS security configuration
+    question: Can I delete a security configuration I created?
+  - id: DescribeSecurityConfiguration
+    intent: Describe an EMR on EKS security configuration
+    question: What does an EMR on EKS security configuration contain?
+  phrasing_ops: 8
   slug: amazon-emr-security-configuration-api
 - baseURL: https://elasticmapreduce.amazonaws.com
   baseurl_source: declared
   description: The Emr Session API from Amazon EMR — 3 operation(s) for emr session.
   name: Amazon EMR Emr Session API
+  phrasing_intents:
+  - id: GetSession
+    intent: Get a Spark Connect session
+    question: How do I see the details of a Spark Connect session on a cluster?
+  - id: ListSessions
+    intent: List Spark Connect sessions on a cluster
+    question: Which Spark Connect sessions are running on my EMR cluster?
+  - id: StartSession
+    intent: Start a Spark Connect session on a cluster
+    question: How do I start a Spark Connect session on an EMR cluster?
+  - id: StartSession
+    intent: Start a session on an EMR Serverless application
+    question: How do I start a session on an EMR Serverless application?
+  - id: ListSessions
+    intent: List sessions for an EMR Serverless application
+    question: Which interactive sessions exist for my EMR Serverless application?
+  - id: GetSession
+    intent: Get an EMR Serverless session
+    question: How do I see the details of a session on an EMR Serverless application?
+  - id: TerminateSession
+    intent: Terminate an EMR Serverless session
+    question: How do I stop and terminate a session on an EMR Serverless application?
+  phrasing_ops: 7
   slug: amazon-emr-session-api
 - baseURL: https://elasticmapreduce.amazonaws.com
   baseurl_source: declared
   description: The Emr Step API from Amazon EMR — 3 operation(s) for emr step.
   name: Amazon EMR Emr Step API
+  phrasing_intents:
+  - id: CancelSteps
+    intent: Cancel pending or running steps in a cluster
+    question: How do I cancel a step that is still running in my EMR cluster?
+  - id: DescribeStep
+    intent: Get details about one step
+    question: What state is a particular step in my cluster?
+  - id: ListSteps
+    intent: List a cluster's steps
+    question: What steps have run on my EMR cluster?
+  phrasing_ops: 3
   slug: amazon-emr-step-api
 - baseURL: https://elasticmapreduce.amazonaws.com
   baseurl_source: declared
   description: The Emr Studio API from Amazon EMR — 5 operation(s) for emr studio.
   name: Amazon EMR Emr Studio API
+  phrasing_intents:
+  - id: CreateStudio
+    intent: Create an EMR Studio
+    question: How do I create a new EMR Studio with its own VPC and subnets?
+  - id: DeleteStudio
+    intent: Delete an EMR Studio
+    question: How do I remove an EMR Studio from the metadata store?
+  - id: DescribeStudio
+    intent: Describe an EMR Studio
+    question: What are the details of a specific EMR Studio, like its access URL?
+  - id: ListStudios
+    intent: List EMR Studios
+    question: Which EMR Studios exist in my AWS account?
+  - id: UpdateStudio
+    intent: Update an EMR Studio
+    question: How do I change the subnets or description of an existing EMR Studio?
+  phrasing_ops: 5
   slug: amazon-emr-studio-api
 - baseURL: https://elasticmapreduce.amazonaws.com
   baseurl_source: declared
   description: The Emr Studio Session Mapping API from Amazon EMR — 5 operation(s) for emr studio session mapping.
   name: Amazon EMR Emr Studio Session Mapping API
+  phrasing_intents:
+  - id: CreateStudioSessionMapping
+    intent: Map a user or group to an EMR Studio
+    question: How do I give a user or group access to an EMR Studio?
+  - id: DeleteStudioSessionMapping
+    intent: Remove a user or group from an EMR Studio
+    question: How do I revoke a user's access to an EMR Studio?
+  - id: GetStudioSessionMapping
+    intent: Look up a user or group's Studio mapping
+    question: What session policy is applied to a user in an EMR Studio?
+  - id: ListStudioSessionMappings
+    intent: List all user and group mappings for a Studio
+    question: Who is mapped to an EMR Studio?
+  - id: UpdateStudioSessionMapping
+    intent: Change a user's session policy in a Studio
+    question: How do I change the session policy on a Studio mapping?
+  phrasing_ops: 5
   slug: amazon-emr-studio-session-mapping-api
 - baseURL: https://elasticmapreduce.amazonaws.com
   baseurl_source: declared
   description: The Emr Applications API from Amazon EMR — 2 operation(s) for emr applications.
   name: Amazon EMR Emr Applications API
+  phrasing_intents:
+  - id: CreateApplication
+    intent: Create an EMR Serverless application
+    question: How do I start a Spark or Hive application on EMR Serverless?
+  - id: ListApplications
+    intent: List EMR Serverless applications
+    question: Which EMR Serverless applications are running or stopped?
+  - id: GetApplication
+    intent: Get an EMR Serverless application
+    question: What state is my EMR Serverless application in?
+  - id: UpdateApplication
+    intent: Update an EMR Serverless application
+    question: Can I change the release label of an existing application?
+  - id: DeleteApplication
+    intent: Delete an EMR Serverless application
+    question: Can I delete an application that is still running?
+  phrasing_ops: 5
   slug: amazon-emr-applications-api
 - baseURL: https://elasticmapreduce.amazonaws.com
   baseurl_source: declared
   description: The Emr Endpoints API from Amazon EMR — 2 operation(s) for emr endpoints.
   name: Amazon EMR Emr Endpoints API
+  phrasing_intents:
+  - id: CreateManagedEndpoint
+    intent: Create a managed endpoint for EMR Studio
+    question: How do I connect EMR Studio to an EMR on EKS virtual cluster?
+  - id: ListManagedEndpoints
+    intent: List managed endpoints for an EMR on EKS virtual cluster
+    question: Which managed endpoints connect EMR Studio to my EMR on EKS virtual cluster?
+  - id: DeleteManagedEndpoint
+    intent: Delete a managed endpoint
+    question: How do I disconnect EMR Studio from an EMR on EKS virtual cluster?
+  - id: DescribeManagedEndpoint
+    intent: Describe a managed endpoint
+    question: What state and type is a particular managed endpoint in?
+  - id: GetSessionEndpoint
+    intent: Get the session endpoint URL and token
+    question: How do I connect a notebook client to an EMR on EKS session?
+  phrasing_ops: 5
   slug: amazon-emr-endpoints-api
 - baseURL: https://elasticmapreduce.amazonaws.com
   baseurl_source: declared
   description: The Emr Jobruns API from Amazon EMR — 4 operation(s) for emr jobruns.
   name: Amazon EMR Emr Jobruns API
+  phrasing_intents:
+  - id: CancelJobRun
+    intent: Cancel a job run on a virtual cluster
+    question: How do I stop a job run that's running on a virtual cluster?
+  - id: DescribeJobRun
+    intent: Get a job run's details
+    question: How do I see the status and logs of a job run on EMR on EKS?
+  - id: ListJobRuns
+    intent: List job runs on a virtual cluster
+    question: Which job runs have run on my EMR on EKS virtual cluster?
+  - id: StartJobRun
+    intent: Start a job run on a virtual cluster
+    question: How do I submit a Spark job to EMR on EKS on a virtual cluster?
+  - id: StartJobRun
+    intent: Start a job run on an application
+    question: How do I start a job run on an EMR Serverless application?
+  - id: ListJobRuns
+    intent: List job runs on an application
+    question: What job runs have run on my EMR Serverless application?
+  - id: GetJobRun
+    intent: Get a job run's details
+    question: How do I see the status of a job run on an EMR Serverless application?
+  - id: CancelJobRun
+    intent: Cancel a job run on an application
+    question: How do I cancel a job run on an EMR Serverless application?
+  phrasing_ops: 8
   slug: amazon-emr-jobruns-api
 - baseURL: https://elasticmapreduce.amazonaws.com
   baseurl_source: declared
   description: The Emr Tags API from Amazon EMR — 1 operation(s) for emr tags.
   name: Amazon EMR Emr Tags API
+  phrasing_intents:
+  - id: AddTags
+    intent: Add tags to an EMR resource
+    question: How do I tag a cluster so I can track its cost?
+  - id: RemoveTags
+    intent: Remove tags from an EMR resource
+    question: How do I remove a tag key from a cluster?
+  - id: ListTagsForResource
+    intent: List tags on an EMR resource
+    question: Which tags are on a given cluster?
+  - id: TagResource
+    intent: Tag a resource with key-value pairs
+    question: How do I tag an EMR on EKS cluster with a stack and owner?
+  - id: UntagResource
+    intent: Remove tags from an EMR resource
+    question: How do I remove a tag from an EMR cluster or job flow?
+  phrasing_ops: 5
   slug: amazon-emr-tags-api
 - baseURL: https://elasticmapreduce.amazonaws.com
   baseurl_source: declared
   description: The Job Templates API from Amazon EMR — 2 operation(s) for job templates.
   name: Amazon EMR Job Templates API
+  phrasing_intents:
+  - id: CreateJobTemplate
+    intent: Create an EMR job template
+    question: How do I save a recurring StartJobRun request as a template?
+  - id: ListJobTemplates
+    intent: List EMR job templates
+    question: Which EMR job templates have I saved for recurring Spark jobs?
+  - id: DeleteJobTemplate
+    intent: Delete an EMR job template
+    question: How do I remove a job template I no longer run?
+  - id: DescribeJobTemplate
+    intent: Get an EMR job template
+    question: What values does a specific job template hold for my recurring job runs?
+  phrasing_ops: 4
   slug: amazon-emr-job-templates-api
 - baseURL: https://elasticmapreduce.amazonaws.com
   baseurl_source: declared
   description: The Virtual Clusters API from Amazon EMR — 2 operation(s) for virtual clusters.
   name: Amazon EMR Virtual Clusters API
+  phrasing_intents:
+  - id: CreateVirtualCluster
+    intent: Create an EMR on EKS virtual cluster
+    question: How do I create a virtual cluster on EMR on EKS?
+  - id: ListVirtualClusters
+    intent: List EMR on EKS virtual clusters
+    question: Which EMR on EKS virtual clusters exist in my account?
+  - id: DeleteVirtualCluster
+    intent: Delete an EMR on EKS virtual cluster
+    question: How do I delete an EMR on EKS virtual cluster?
+  - id: DescribeVirtualCluster
+    intent: Describe an EMR on EKS virtual cluster
+    question: What are the details of one EMR on EKS virtual cluster?
+  - id: UpdateVirtualCluster
+    intent: Update an EMR on EKS virtual cluster
+    question: Can I change the scheduler configuration of an existing virtual cluster?
+  phrasing_ops: 5
   slug: amazon-emr-virtual-clusters-api
 arazzos:
 - description: Create a cluster and queue processing steps to run as soon as it starts.
@@ -821,7 +1123,7 @@ plans:
 - name: Amazon EMR Plans Pricing
   plan_count: 6
   slug: amazon-emr-plans-pricing
-random_paper: 1
+random_paper: 7
 rate_limits:
 - limit_count: 5
   name: Amazon EMR Rate Limits
@@ -864,7 +1166,7 @@ rules:
   slug: amazon-emr-spectral-rules
 score:
   band: exemplar
-  composite: 74.1
+  composite: 74.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -879,22 +1181,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 71.74
+    base: 71.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 74.06
+    uncapped: 74.22
   coverage:
-    artifact_dirs: 44
+    artifact_dirs: 45
     catalog_earned: 81.0
     catalog_earned_first_party: 12.0
     catalog_gap: 34.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 91.5
     contract_governance: 31.8
-    contract_quality: 75.9
-    developer_ergonomics: 79.8
+    contract_quality: 76.2
+    developer_ergonomics: 80.2
     discoverability: 91.1
     operational_transparency: 42.9
   previous_composite: 74.1
@@ -904,8 +1206,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 94.7
-      total: 19
+      marker_coverage: 100.0
+      total: 18
     mcp: derived
   regulatory:
     applies: true
@@ -913,8 +1215,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

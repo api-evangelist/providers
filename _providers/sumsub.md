@@ -1,54 +1,379 @@
 ---
 access_model:
-  confidence: low
+  confidence: high
   label: Paid
   onboarding: unknown
   pricing: paid
   public: false
   source:
   - plans
+  - authentication
   - security
+  - sandbox
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
-    agentic_access: false
+    agent_skills: documented
+    agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: documented
+    dynamic_client_registration: true
+    error_semantics: derived
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: false
-    operation_distinctiveness: na
+    openapi_examples: partial
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
-    reversibility_documented: false
-    spec_presence: false
+    reversibility_documented: documented
+    spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.0
-  scored_at: '2026-11-28'
+  score: 40.5
+  scored_at: '2026-12-12'
+agentic_access:
+- acting_count: 102
+  human_in_the_loop: 3
+  name: Sumsub Agentic Access
+  operation_count: 160
+  slug: sumsub-agentic-access
+  summary_line: 160 operations · 102 acting · 3 human-in-the-loop
 api_count: 1
 apis:
 - description: Sumsub's REST API provides programmatic access to a full-stack verification platform spanning identity verification (KYC), business verification (KYB), AML screening, transaction monitoring, Travel Ru
   name: Sumsub API
   slug: sumsub-api
-artifact_total: 33
+- baseURL: https://api.sumsub.com
+  baseurl_source: declared
+  description: The AccessTokenApiResource API from Sumsub, for accesstokenapiresource.
+  name: Sumsub Access Token API Resource API
+  slug: sumsub-accesstokenapiresource-api
+- baseURL: https://api.sumsub.com
+  baseurl_source: declared
+  description: The AmlCaseApiResource API from Sumsub, for amlcaseapiresource.
+  name: Sumsub Aml Case API Resource API
+  slug: sumsub-amlcaseapiresource-api
+- baseURL: https://api.sumsub.com
+  baseurl_source: declared
+  description: The AmlCaseApplicantApiResource API from Sumsub, for amlcaseapplicantapiresource.
+  name: Sumsub Aml Case Applicant API Resource API
+  slug: sumsub-amlcaseapplicantapiresource-api
+- baseURL: https://api.sumsub.com
+  baseurl_source: declared
+  description: The AmlResolutionRulesApiAgentResource API from Sumsub, for amlresolutionrulesapiagentresource.
+  name: Sumsub Aml Resolution Rules API Agent Resource API
+  slug: sumsub-amlresolutionrulesapiagentresource-api
+- baseURL: https://api.sumsub.com
+  baseurl_source: declared
+  description: The ApplicantActionApiResource API from Sumsub, for applicantactionapiresource.
+  name: Sumsub Applicant Action API Resource API
+  slug: sumsub-applicantactionapiresource-api
+- baseURL: https://api.sumsub.com
+  baseurl_source: declared
+  description: The ApplicantActionResource API from Sumsub, for applicantactionresource.
+  name: Sumsub Applicant Action Resource API
+  slug: sumsub-applicantactionresource-api
+- baseURL: https://api.sumsub.com
+  baseurl_source: declared
+  description: The ApplicantFraudNetworkApiResource API from Sumsub, for applicantfraudnetworkapiresource.
+  name: Sumsub Applicant Fraud Network API Resource API
+  slug: sumsub-applicantfraudnetworkapiresource-api
+- baseURL: https://api.sumsub.com
+  baseurl_source: declared
+  description: The ApplicantLevelResource API from Sumsub, for applicantlevelresource.
+  name: Sumsub Applicant Level Resource API
+  slug: sumsub-applicantlevelresource-api
+- baseURL: https://api.sumsub.com
+  baseurl_source: declared
+  description: The ApplicantNotesApiResource API from Sumsub, for applicantnotesapiresource.
+  name: Sumsub Applicant Notes API Resource API
+  slug: sumsub-applicantnotesapiresource-api
+- baseURL: https://api.sumsub.com
+  baseurl_source: declared
+  description: The ApplicantPaymentsApiResource API from Sumsub, for applicantpaymentsapiresource.
+  name: Sumsub Applicant Payments API Resource API
+  slug: sumsub-applicantpaymentsapiresource-api
+- baseURL: https://api.sumsub.com
+  baseurl_source: declared
+  description: The ApplicantResource API from Sumsub, for applicantresource.
+  name: Sumsub Applicant Resource API
+  slug: sumsub-applicantresource-api
+- baseURL: https://api.sumsub.com
+  baseurl_source: declared
+  description: The ApplicantTagResource API from Sumsub, for applicanttagresource.
+  name: Sumsub Applicant Tag Resource API
+  slug: sumsub-applicanttagresource-api
+- baseURL: https://api.sumsub.com
+  baseurl_source: declared
+  description: The ApplicantWorkflowApiAgentResource API from Sumsub, for applicantworkflowapiagentresource.
+  name: Sumsub Applicant Workflow API Agent Resource API
+  slug: sumsub-applicantworkflowapiagentresource-api
+- baseURL: https://api.sumsub.com
+  baseurl_source: declared
+  description: The AuditTrailEventApiResource API from Sumsub, for audittraileventapiresource.
+  name: Sumsub Audit Trail Event API Resource API
+  slug: sumsub-audittraileventapiresource-api
+- baseURL: https://api.sumsub.com
+  baseurl_source: declared
+  description: The AuditTrailEventV2ApiResource API from Sumsub, for audittraileventv2apiresource.
+  name: Sumsub Audit Trail Event V2Api Resource API
+  slug: sumsub-audittraileventv2apiresource-api
+- baseURL: https://api.sumsub.com
+  baseurl_source: declared
+  description: The CaseApiResource API from Sumsub, for caseapiresource.
+  name: Sumsub Case API Resource API
+  slug: sumsub-caseapiresource-api
+- baseURL: https://api.sumsub.com
+  baseurl_source: declared
+  description: The CaseNotesApiResource API from Sumsub, for casenotesapiresource.
+  name: Sumsub Case Notes API Resource API
+  slug: sumsub-casenotesapiresource-api
+- baseURL: https://api.sumsub.com
+  baseurl_source: declared
+  description: The ChecksResource API from Sumsub, for checksresource.
+  name: Sumsub Checks Resource API
+  slug: sumsub-checksresource-api
+- baseURL: https://api.sumsub.com
+  baseurl_source: declared
+  description: The ClientListApiAgentResource API from Sumsub, for clientlistapiagentresource.
+  name: Sumsub Client List API Agent Resource API
+  slug: sumsub-clientlistapiagentresource-api
+- baseURL: https://api.sumsub.com
+  baseurl_source: declared
+  description: The ClientListValuesApiAgentResource API from Sumsub, for clientlistvaluesapiagentresource.
+  name: Sumsub Client List Values API Agent Resource API
+  slug: sumsub-clientlistvaluesapiagentresource-api
+- baseURL: https://api.sumsub.com
+  baseurl_source: declared
+  description: The ClientWebhookApiResource API from Sumsub, for clientwebhookapiresource.
+  name: Sumsub Client Webhook API Resource API
+  slug: sumsub-clientwebhookapiresource-api
+- baseURL: https://api.sumsub.com
+  baseurl_source: declared
+  description: The CompanySearchPublicApiResource API from Sumsub, for companysearchpublicapiresource.
+  name: Sumsub Company Search Public API Resource API
+  slug: sumsub-companysearchpublicapiresource-api
+- baseURL: https://api.sumsub.com
+  baseurl_source: declared
+  description: The CryptoResource API from Sumsub, for cryptoresource.
+  name: Sumsub Crypto Resource API
+  slug: sumsub-cryptoresource-api
+- baseURL: https://api.sumsub.com
+  baseurl_source: declared
+  description: The ExternalServiceStatusApiResource API from Sumsub, for externalservicestatusapiresource.
+  name: Sumsub External Service Status API Resource API
+  slug: sumsub-externalservicestatusapiresource-api
+- baseURL: https://api.sumsub.com
+  baseurl_source: declared
+  description: The KytCurrencyApiResource API from Sumsub, for kytcurrencyapiresource.
+  name: Sumsub Kyt Currency API Resource API
+  slug: sumsub-kytcurrencyapiresource-api
+- baseURL: https://api.sumsub.com
+  baseurl_source: declared
+  description: The KytMiscResource API from Sumsub, for kytmiscresource.
+  name: Sumsub Kyt Misc Resource API
+  slug: sumsub-kytmiscresource-api
+- baseURL: https://api.sumsub.com
+  baseurl_source: declared
+  description: The KytTxnApplicantApiResource API from Sumsub, for kyttxnapplicantapiresource.
+  name: Sumsub Kyt Txn Applicant API Resource API
+  slug: sumsub-kyttxnapplicantapiresource-api
+- baseURL: https://api.sumsub.com
+  baseurl_source: declared
+  description: The KytTxnResource API from Sumsub, for kyttxnresource.
+  name: Sumsub Kyt Txn Resource API
+  slug: sumsub-kyttxnresource-api
+- baseURL: https://api.sumsub.com
+  baseurl_source: declared
+  description: The ModerationStateResource API from Sumsub, for moderationstateresource.
+  name: Sumsub Moderation State Resource API
+  slug: sumsub-moderationstateresource-api
+- baseURL: https://api.sumsub.com
+  baseurl_source: declared
+  description: The QuestionnaireDefinitionApiResource API from Sumsub, for questionnairedefinitionapiresource.
+  name: Sumsub Questionnaire Definition API Resource API
+  slug: sumsub-questionnairedefinitionapiresource-api
+- baseURL: https://api.sumsub.com
+  baseurl_source: declared
+  description: The ReusableIdentityApiResource API from Sumsub, for reusableidentityapiresource.
+  name: Sumsub Reusable Identity API Resource API
+  slug: sumsub-reusableidentityapiresource-api
+- baseURL: https://api.sumsub.com
+  baseurl_source: declared
+  description: The SdkIntegrationResource API from Sumsub, for sdkintegrationresource.
+  name: Sumsub SDK Integration Resource API
+  slug: sumsub-sdkintegrationresource-api
+- baseURL: https://api.sumsub.com
+  baseurl_source: declared
+  description: The TrApiResource API from Sumsub, for trapiresource.
+  name: Sumsub Tr API Resource API
+  slug: sumsub-trapiresource-api
+- baseURL: https://api.sumsub.com
+  baseurl_source: declared
+  description: The TrResource API from Sumsub, for trresource.
+  name: Sumsub Tr Resource API
+  slug: sumsub-trresource-api
+- baseURL: https://api.sumsub.com
+  baseurl_source: declared
+  description: The VaspApiResource API from Sumsub, for vaspapiresource.
+  name: Sumsub Vasp API Resource API
+  slug: sumsub-vaspapiresource-api
+- baseURL: https://api.sumsub.com
+  baseurl_source: declared
+  description: The VaspResource API from Sumsub, for vaspresource.
+  name: Sumsub Vasp Resource API
+  slug: sumsub-vaspresource-api
+- baseURL: https://api.sumsub.com
+  baseurl_source: declared
+  description: The VideoIdentApiResource API from Sumsub, for videoidentapiresource.
+  name: Sumsub Video Ident API Resource API
+  slug: sumsub-videoidentapiresource-api
+- baseURL: https://api.sumsub.com
+  baseurl_source: declared
+  description: The WalletAddressResource API from Sumsub, for walletaddressresource.
+  name: Sumsub Wallet Address Resource API
+  slug: sumsub-walletaddressresource-api
+- baseURL: https://api.sumsub.com
+  baseurl_source: declared
+  description: The WalletAttributionStandaloneApiResource API from Sumsub, for walletattributionstandaloneapiresource.
+  name: Sumsub Wallet Attribution Standalone API Resource API
+  slug: sumsub-walletattributionstandaloneapiresource-api
+- baseURL: https://api.sumsub.com
+  baseurl_source: declared
+  description: The WebsdkDomainApiResource API from Sumsub, for websdkdomainapiresource.
+  name: Sumsub Websdk Domain API Resource API
+  slug: sumsub-websdkdomainapiresource-api
+artifact_total: 79
+asyncapis:
+- description: ''
+  name: Sumsub Webhooks
+  slug: sumsub-webhooks
 common:
+- group: agent
+  href: https://artifacts.apis.io/sumsub/agentic-access/sumsub-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/sumsub-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/sumsub/rules/sumsub-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/sumsub-rules.yml
+- group: design
+  href: https://artifacts.apis.io/sumsub/json-ld/sumsub-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/sumsub-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/sumsub/vocabulary/sumsub-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/sumsub-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/sumsub/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/sumsub/asyncapi/sumsub-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/sumsub-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/sumsub/data-model/sumsub-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/sumsub-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/sumsub/changelog/sumsub-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/sumsub-changelog.yml
+- group: auth
+  href: https://artifacts.apis.io/sumsub/authentication/sumsub-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/sumsub-authentication.yml
+- group: design
+  href: https://artifacts.apis.io/sumsub/errors/sumsub-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/sumsub-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/sumsub/conformance/sumsub-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/sumsub-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/sumsub/llms/sumsub-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/sumsub-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/sumsub/well-known/sumsub-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/sumsub-security.txt
+- group: auth
+  href: https://artifacts.apis.io/sumsub/well-known/sumsub-developers-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/sumsub-developers-security.txt
+- group: auth
+  href: https://artifacts.apis.io/sumsub/well-known/sumsub-cockpit-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/sumsub-cockpit-security.txt
+- group: auth
+  href: https://artifacts.apis.io/sumsub/well-known/sumsub-api-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/sumsub-api-security.txt
+- group: agent
+  href: https://artifacts.apis.io/sumsub/well-known/sumsub-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/sumsub-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/sumsub/hosts/sumsub-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/sumsub-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/sumsub/integrations/sumsub-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/sumsub-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/sumsub/vendors/sumsub-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/sumsub-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/sumsub/packages/sumsub-packages.yml
+  title: ''
+  type: Packages
+  url: packages/sumsub-packages.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://sumsub.com/newsroom/
 - group: auth
   href: https://artifacts.apis.io/sumsub/security/sumsub-vulnerability-disclosure.yml
   title: ''
@@ -245,15 +570,23 @@ integrations:
   name: Quantifind
 - description: On-chain identity verification attestations published to the Linea blockchain via the Sumsub Verax portal.
   name: Linea Verax Registry
+jsonld:
+- class_count: 120
+  name: Sumsub Context
+  property_count: 541
+  slug: sumsub-context
 layout: provider
 modified: '2026-05-25'
 name: Sumsub
 nav: Providers
 network: true
-overview: 'Sumsub is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include AML, Compliance, Fraud Prevention, Identity Verification, and KYB.
+overview: 'Sumsub publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 41 APIs, including Access Token API Resource API, Aml Case API Resource API, and 39 more. Tagged areas include AML, Compliance, Fraud Prevention, Identity Verification, and KYB.
 
 
-  Sumsub''s developer surface includes documentation, API reference, getting-started guide, developer console, signup flow, changelog, engineering blog, and 28 more developer resources.'
+  The Sumsub catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
+
+
+  Sumsub''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, developer console, signup flow, and 50 more developer resources.'
 plans:
 - name: Sumsub Plans Pricing
   plan_count: 3
@@ -261,39 +594,58 @@ plans:
 - name: Sumsub Price Estimates
   plan_count: 0
   slug: sumsub-price-estimates
-random_paper: 21
+random_paper: 27
 rate_limits:
 - limit_count: 4
   name: Sumsub Rate Limits
   slug: sumsub-rate-limits
+rules:
+- authorship: generated
+  effective_rule_count: 78
+  extends:
+  - spectral:oas
+  name: Sumsub API Rules
+  rule_count: 37
+  severity_counts:
+    error: 26
+    hint: 0
+    info: 1
+    warn: 10
+  slug: sumsub-rules
 score:
-  band: developing
-  composite: 47.3
+  band: exemplar
+  composite: 69.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.56
+      contribution: 2.3
       facet: regulatory
       mean: 15.1
-      score: 25.5
+      score: 30.4
       weight: 0.15
-    base: 45.72
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 61.84
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.28
+    uncapped: 69.54
   coverage:
-    artifact_dirs: 15
-    catalog_earned: 55.0
+    artifact_dirs: 35
+    catalog_earned: 71.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 60.0
+    catalog_gap: 43.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 22.2
   facets:
     access_clarity: 78.7
-    contract_governance: 0.0
-    contract_quality: 0.0
+    contract_governance: 22.0
+    contract_quality: 48.9
     developer_ergonomics: 76.2
-    discoverability: 73.2
+    discoverability: 85.7
     operational_transparency: 57.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -304,22 +656,34 @@ score:
     - europe
     - united-kingdom-ireland
   previous_composite: 47.3
-  provenance: null
+  provenance:
+    agentic_access: derived
+    conformance: derived
+    contracts:
+      callable: 0.0
+      derived: 0
+      marker_coverage: 0.0
+      total: 40
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 30.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 61.1
 screenshot: https://apis.io/screenshots/sumsub/sumsub-2026-06-20T194718.png
 security:
+- kind: authentication
+  name: Sumsub Authentication
+  slug: sumsub-authentication
+  summary_line: 2 schemes
 - kind: domain-security
   name: Sumsub Domain Security
   slug: sumsub-domain-security
@@ -328,6 +692,10 @@ security:
   name: Sumsub Vulnerability Disclosure
   slug: sumsub-vulnerability-disclosure
   summary_line: Bugcrowd · security.txt · contact published
+skill_count: 1
+skills:
+- name: access-token
+  slug: sumsub-access-token
 slug: sumsub
 solutions:
 - description: Per-verification pricing for non-regulated businesses focused on fraud deterrence; $1.35 per verification with a $149 monthly minimum.

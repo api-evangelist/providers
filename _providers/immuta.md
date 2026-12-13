@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.1
-  scored_at: '2026-11-28'
+  score: 34.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 36
   human_in_the_loop: 4
@@ -58,57 +60,277 @@ apis:
   baseurl_source: declared
   description: APIs for managing data access
   name: Immuta Access Request API
+  phrasing_intents:
+  - id: searchDataProductAccessRequests
+    intent: Search access requests for a data product
+    question: Which users have requested access to a data product, and what's their review status?
+  - id: requestAccess
+    intent: Request access to a data product
+    question: How do I request access to a data product for a specific user?
+  - id: searchDataProductMembers
+    intent: List users with access to a data product
+    question: Who currently has approved access to a data product?
+  - id: requestMaskingException
+    intent: Request a masking exception on columns
+    question: How do I request that certain columns in a data product be masked for a user?
+  - id: revokeAccess
+    intent: Revoke access to a data product
+    question: How do I revoke a user's access to a data product?
+  - id: recentDeterminations
+    intent: List recent access determinations
+    question: What were the five most recent access decisions for a data product?
+  - id: searchAccessRequests
+    intent: Search users' access requests
+    question: Which requests for a data product or column have I made?
+  - id: getApprovedMaskingExceptionColumns
+    intent: List approved masking exceptions for a user
+    question: Which columns have been approved for masking for a given user?
+  phrasing_ops: 15
   slug: immuta-access-request-api
 - baseURL: https://na.api.immutacloud.com/marketplace
   baseurl_source: declared
   description: APIs for managing assets
   name: Immuta Asset API
+  phrasing_intents:
+  - id: getAssetByMetadata
+    intent: Find an asset by its metadata
+    question: How do I find an asset by its fully qualified name and technology?
+  - id: getAssetById
+    intent: Get an asset by ID
+    question: How do I fetch an asset when I have its ID?
+  - id: updateAsset
+    intent: Replace an asset's details
+    question: How do I overwrite an asset's metadata and settings?
+  - id: patchAsset
+    intent: Partially update an asset
+    question: How do I change just one field on an asset?
+  - id: getAssetRequestForms
+    intent: List an asset's request forms
+    question: Which request forms are attached to an asset?
+  - id: getAssetReviewFlows
+    intent: List an asset's review flows
+    question: Which review flows are set up for an asset?
+  - id: requestAsset
+    intent: Request access to an asset
+    question: How do I request access to a data product?
+  - id: revokeAssetRequest
+    intent: Revoke access to an asset
+    question: How do I revoke a user's access to an asset?
+  phrasing_ops: 9
   slug: immuta-asset-api
 - baseURL: https://na.api.immutacloud.com/marketplace
   baseurl_source: declared
   description: The Auth API from Immuta — 3 operation(s) for auth.
   name: Immuta Auth API
+  phrasing_intents:
+  - id: user
+    intent: Get the current user
+    question: Who am I logged in as?
+  - id: getToken
+    intent: Get an auth token
+    question: How do I look up one auth token by id?
+  - id: deleteToken
+    intent: Revoke an auth token
+    question: How do I revoke a leaked auth token?
+  - id: listTokens
+    intent: List my auth tokens
+    question: Which auth tokens have I created?
+  - id: createToken
+    intent: Create an auth token
+    question: How do I generate a new auth token for an app?
+  phrasing_ops: 5
   slug: immuta-auth-api
 - baseURL: https://na.api.immutacloud.com/marketplace
   baseurl_source: declared
   description: APIs for managing data products
   name: Immuta Data Product API
+  phrasing_intents:
+  - id: searchDataProducts
+    intent: Search data products in the marketplace
+    question: Which data products are available in the Immuta marketplace?
+  - id: createDataProduct
+    intent: Add a data product to the marketplace
+    question: How do I publish a new data product so analysts can request access?
+  - id: getDataProductById
+    intent: Get a data product's metadata
+    question: What metadata is stored for a data product?
+  - id: updateDataProduct
+    intent: Update a data product
+    question: How do I change the description or domains of an existing data product?
+  - id: deleteDataProduct
+    intent: Delete a data product
+    question: How do I remove a data product from the marketplace?
+  - id: getDataProductByName
+    intent: Get a data product by name
+    question: How do I look up a data product I already know the name of?
+  - id: updateDataSources
+    intent: Replace a data product's data sources
+    question: How do I change which data sources a data product includes?
+  - id: searchDataSources
+    intent: Search a data product's data sources
+    question: Which data sources are in a given data product?
+  phrasing_ops: 17
   slug: immuta-data-product-api
 - baseURL: https://na.api.immutacloud.com/marketplace
   baseurl_source: declared
   description: APIs for managing data sources
   name: Immuta Data Source API
+  phrasing_intents:
+  - id: updateDataSources
+    intent: Replace the data sources of a data product
+    question: How do I change which data sources a data product includes?
+  - id: searchDataSources
+    intent: Search data sources in a data product
+    question: Which data sources are available in a data product?
+  - id: getAllDataSources
+    intent: List all data sources in a data product
+    question: What data sources does a data product currently have?
+  phrasing_ops: 3
   slug: immuta-data-source-api
 - baseURL: https://na.api.immutacloud.com/marketplace
   baseurl_source: declared
   description: APIs for managing data use agreements
   name: Immuta Data Use Agreement API
+  phrasing_intents:
+  - id: createDataUseAgreement
+    intent: Create a data use agreement
+    question: How do I add a new data use agreement to the marketplace?
+  - id: searchDataUseAgreements
+    intent: Search data use agreements
+    question: How do I find data use agreements by name?
+  - id: deleteDataUseAgreement
+    intent: Delete a data use agreement
+    question: How do I remove a data use agreement from the marketplace?
+  - id: updateDataUseAgreement
+    intent: Update a data use agreement
+    question: How do I change the terms of an existing data use agreement?
+  - id: getDataUseAgreementById
+    intent: Get a data use agreement
+    question: What does a specific data use agreement contain?
+  - id: getAssociatedRequestForms
+    intent: List request forms for a data use agreement
+    question: Which request forms are attached to a data use agreement?
+  phrasing_ops: 6
   slug: immuta-data-use-agreement-api
 - baseURL: https://na.api.immutacloud.com/marketplace
   baseurl_source: declared
   conformant_ops: 3
   description: APIs for checking the health of the service
   name: Immuta Health API
+  phrasing_intents:
+  - id: liveness[0]
+    intent: Check the data marketplace is up
+    question: Is the Immuta data marketplace up and responding?
+  - id: liveness[1]
+    intent: Check the data marketplace is live
+    question: Is the data marketplace service live?
+  - id: readiness
+    intent: Check the data marketplace is ready
+    question: Is the data marketplace ready to serve requests?
+  phrasing_ops: 3
   slug: immuta-health-api
 - baseURL: https://na.api.immutacloud.com/marketplace
   baseurl_source: declared
   description: APIs used to retrieve metadata from Immuta to enrich the marketplace
   name: Immuta Metadata API
+  phrasing_intents:
+  - id: getAvailableDomains
+    intent: List domains for data products
+    question: Which Immuta domains can I create a data product in?
+  - id: getDomainDataSources
+    intent: List data sources in a domain
+    question: Which data sources in a domain can be included in a data product?
+  - id: getDomain
+    intent: Get a domain
+    question: What are the details of a specific domain?
+  - id: getImmutaUsers
+    intent: Search Immuta users
+    question: How do I find a user in Immuta by email?
+  - id: getImmutaGroups
+    intent: Search Immuta groups
+    question: Which groups exist in Immuta?
+  - id: getImmutaAttributes
+    intent: Search Immuta attributes
+    question: What attributes are defined in Immuta?
+  - id: getImmutaTags
+    intent: Search Immuta tags
+    question: Which tags are defined in Immuta?
+  - id: searchAppliedTags
+    intent: Search applied tags across data sources
+    question: Which tags are applied to a data product across its sources?
+  phrasing_ops: 8
   slug: immuta-metadata-api
 - baseURL: https://na.api.immutacloud.com/marketplace
   baseurl_source: declared
   description: APIs for managing notifications
   name: Immuta Notification API
+  phrasing_intents:
+  - id: getUserPreferences
+    intent: Get my notification preferences
+    question: Which notifications am I currently subscribed to?
+  - id: updateUserPreferences
+    intent: Update my notification preferences
+    question: How do I change which notifications I receive?
+  - id: updateUserProviderConfigs
+    intent: Update my notification provider configs
+    question: Can I change the provider settings for my notifications?
+  - id: getInboxMessages
+    intent: List my notification inbox messages
+    question: What notifications are waiting for me in my inbox?
+  - id: getInboxMessage
+    intent: Get one notification inbox message
+    question: What does a specific inbox message say?
+  - id: setInboxMessageReadStatus
+    intent: Mark an inbox message read or unread
+    question: How do I mark a notification as read?
+  - id: batchUpdateInboxMessage
+    intent: Mark several inbox messages read
+    question: Can I mark many notifications as read at once?
+  - id: getWebhooks
+    intent: List my notification webhooks
+    question: Which webhooks are configured for my notifications?
+  phrasing_ops: 18
   slug: immuta-notification-api
 - baseURL: https://na.api.immutacloud.com/marketplace
   baseurl_source: declared
   description: APIs for managing request forms
   name: Immuta Request Form API
+  phrasing_intents:
+  - id: getRequestForms
+    intent: List request forms for a data product
+    question: Which request forms are attached to a data product?
+  - id: getAssetRequestForms
+    intent: List request forms for an asset
+    question: What request forms are assigned to an asset?
+  - id: createRequestForm
+    intent: Create a request form
+    question: How do I create a request form for a data product?
+  - id: searchRequestForms
+    intent: Search request forms
+    question: Can I find request forms by name?
+  - id: getRequestFormById
+    intent: Get a request form
+    question: Can I fetch one request form by its ID?
+  - id: deleteRequestFormById
+    intent: Delete a request form
+    question: How do I delete a request form?
+  - id: updateRequestForm
+    intent: Update a request form
+    question: Can I change the fields on an existing request form?
+  - id: getRequestFormByVersion
+    intent: Get a request form by version
+    question: Can I fetch a request form by its version number?
+  phrasing_ops: 10
   slug: immuta-request-form-api
 - baseURL: https://na.api.immutacloud.com/marketplace
   baseurl_source: declared
   description: APIs used to retrieve metadata settings
   name: Immuta Settings API
+  phrasing_intents:
+  - id: getFrontendSettings
+    intent: Get the marketplace frontend settings
+    question: What settings does the Immuta data marketplace frontend use?
+  phrasing_ops: 1
   slug: immuta-settings-api
 artifact_total: 26
 asyncapis:
@@ -349,7 +571,7 @@ overview: 'Immuta publishes 1 API contract, indexed on the [APIs.io](https://api
 
 
   Immuta''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, authentication, and 39 more developer resources.'
-random_paper: 3
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 114
@@ -365,7 +587,7 @@ rules:
   slug: immuta-rules
 score:
   band: strong
-  composite: 60.4
+  composite: 60.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -380,9 +602,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 58.03
+    base: 58.19
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.36
+    uncapped: 60.52
   coverage:
     artifact_dirs: 37
     catalog_earned: 41.5
@@ -390,12 +612,12 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 59.6
     contract_governance: 31.8
     contract_quality: 64.0
-    developer_ergonomics: 66.1
+    developer_ergonomics: 66.9
     discoverability: 75.0
     operational_transparency: 42.9
   previous_composite: 60.4
@@ -415,8 +637,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

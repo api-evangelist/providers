@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: conformant
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: false
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 34.6
-  scored_at: '2026-11-28'
+  score: 36.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 42
   human_in_the_loop: 0
@@ -179,8 +181,13 @@ apis:
   description: The .well Known API from AveDaris — 3 operation(s) for .well known.
   name: AveDaris .well Known API
   slug: avedaris-com-well-known-api
-artifact_total: 32
+artifact_total: 31
 common:
+- group: other
+  href: https://artifacts.apis.io/avedaris-com/capabilities/avedaris-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/avedaris-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/avedaris-com/agentic-access/avedaris-com-agentic-access.yml
   title: ''
@@ -275,6 +282,14 @@ common:
   title: ''
   type: LLMs
   url: https://avedaris.com/llms.txt
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://api.avedaris.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://api.avedaris.com/.well-known/skills/index.json
 created: '2026-11-02'
 description: AveDaris provides the economic coordination layer for autonomous software, enabling discovery, routing, evaluation, procurement, verification, and learning across agent services. It offers a public OpenAPI contract, machine discovery document, and plain‑text llms guide, allowing agents to start at discovery, move to production APIs, and integrate deterministic economic constraints without exposing payment authority.
 layout: provider
@@ -288,12 +303,12 @@ overview: 'AveDaris publishes 2 API contracts, indexed on the [APIs.io](https://
   The AveDaris catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  AveDaris'' developer surface includes pricing, documentation, API reference, and 17 more developer resources.'
+  AveDaris'' developer surface includes pricing, documentation, API reference, and 20 more developer resources.'
 plans:
 - name: AveDaris Plans Pricing
   plan_count: 35
   slug: avedaris-com-plans-pricing
-random_paper: 15
+random_paper: 7
 rate_limits:
 - limit_count: 0
   name: AveDaris Rate Limits
@@ -311,21 +326,16 @@ rules:
     info: 3
     warn: 4
   slug: avedaris-com-rules
-scopes:
-- name: AveDaris Scopes
-  scope_count: 0
-  slug: avedaris-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 31.9
+  composite: 30.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.06
+      contribution: -1.53
       facet: regulatory
       mean: 15.1
-      score: 14.7
+      score: 4.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -333,22 +343,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 32.7
+    base: 32.6
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.93
+    uncapped: 30.36
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 29
     catalog_earned: 47.8
     catalog_earned_first_party: 12.0
     catalog_gap: 67.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.5
   facets:
     access_clarity: 34.0
     contract_governance: 22.0
     contract_quality: 46.0
-    developer_ergonomics: 23.1
+    developer_ergonomics: 22.6
     discoverability: 71.4
     operational_transparency: 0.0
   needs_work:
@@ -373,13 +383,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 4.9
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/avedaris-com/avedaris-com-2026-12-08T193441.png
 security:
 - kind: authentication
   name: AveDaris Authentication

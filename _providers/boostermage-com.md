@@ -10,13 +10,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: deployed
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 29.1
-  scored_at: '2026-11-28'
+  score: 27.9
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Public REST API for MTG sealed product pricing data across UK retailers.
@@ -106,6 +108,10 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/boostermage-com-privacy-policy.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://boostermage.com/.well-known/agent-skills/index.json
 created: '2026-11-02'
 description: 'Boostermage provides an independent price comparison service for Magic: The Gathering sealed products across UK retailers. It tracks booster boxes, packs, bundles, decks and other sealed releases, offering market information and price alerts. The site is not affiliated with Wizards of the Coast and aims to help collectors find the best deals.'
 layout: provider
@@ -119,8 +125,8 @@ overview: 'Boostermage publishes 1 API contract, indexed on the [APIs.io](https:
   The Boostermage catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Boostermage''s developer surface includes privacy policy and 10 more developer resources.'
-random_paper: 6
+  Boostermage''s developer surface includes privacy policy and 11 more developer resources.'
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 73
@@ -145,9 +151,9 @@ score:
       mean: 15.1
       score: 14.7
       weight: 0.15
-    base: 22.84
+    base: 22.82
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 22.78
+    uncapped: 22.76
   coverage:
     artifact_dirs: 14
     catalog_earned: 39.5
@@ -160,7 +166,7 @@ score:
     access_clarity: 12.8
     contract_governance: 18.2
     contract_quality: 38.0
-    developer_ergonomics: 6.4
+    developer_ergonomics: 6.3
     discoverability: 73.2
     operational_transparency: 0.0
   previous_composite: 22.8
@@ -174,8 +180,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 14.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

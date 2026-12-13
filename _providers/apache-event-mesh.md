@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 17.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -303,7 +305,7 @@ plans:
 - name: Apache EventMesh Plans Pricing
   plan_count: 3
   slug: apache-event-mesh-plans-pricing
-random_paper: 11
+random_paper: 23
 rate_limits:
 - limit_count: 5
   name: Apache EventMesh Rate Limits
@@ -346,7 +348,7 @@ rules:
   slug: apache-event-mesh-spectral-rules
 score:
   band: thin
-  composite: 32.4
+  composite: 34.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -356,9 +358,9 @@ score:
       score: 16.7
       weight: 0.15
     - against: base
-      contribution: 0.79
+      contribution: 3.3
       facet: open_source
-      score: 40.0
+      score: 65.0
       weight: 0.1
     - against: peer mean
       contribution: -0.71
@@ -366,9 +368,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 32.12
+    base: 32.04
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.44
+    uncapped: 34.87
   coverage:
     artifact_dirs: 20
     catalog_earned: 63.4
@@ -376,17 +378,17 @@ score:
     catalog_gap: 51.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.5
   facets:
     access_clarity: 6.4
     contract_governance: 27.3
     contract_quality: 55.5
-    developer_ergonomics: 16.7
+    developer_ergonomics: 16.3
     discoverability: 57.1
     operational_transparency: 35.7
   open_source:
     applies: true
-    score: 40.0
+    score: 65.0
   previous_composite: 32.4
   provenance:
     agentic_access: derived
@@ -401,8 +403,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

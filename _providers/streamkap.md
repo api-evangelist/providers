@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: flavored
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.3
-  scored_at: '2026-11-28'
+  score: 46.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 0
@@ -199,6 +201,14 @@ common:
   title: ''
   type: FinOps
   url: finops/streamkap-finops.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/streamkap-com/streamkap-mcp
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://streamkap.com/.well-known/agent-skills/index.json
 created: '2026-07-01'
 description: Streamkap is a real-time streaming ETL and change data capture (CDC) platform built on Apache Kafka and Apache Flink. It streams data from operational databases (PostgreSQL, MySQL, MongoDB, SQL Server, Oracle) to cloud warehouses, lakes, and other destinations with sub-second latency, and its REST API lets teams provision and operate sources, destinations, pipelines, transforms, and Kafka access programmatically.
 finops:
@@ -225,12 +235,12 @@ overview: 'Streamkap publishes 1 API contract, indexed on the [APIs.io](https://
   The Streamkap catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Streamkap''s developer surface includes engineering blog, authentication, documentation, and 11 more developer resources.'
+  Streamkap''s developer surface includes engineering blog, authentication, documentation, and 13 more developer resources.'
 plans:
 - name: Streamkap Plans Pricing
   plan_count: 4
   slug: streamkap-plans-pricing
-random_paper: 6
+random_paper: 16
 rate_limits:
 - limit_count: 4
   name: Streamkap Rate Limits
@@ -250,7 +260,7 @@ rules:
   slug: streamkap-rules
 score:
   band: emerging
-  composite: 18.8
+  composite: 18.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -265,9 +275,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 20.16
+    base: 19.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 18.81
+    uncapped: 18.53
   coverage:
     artifact_dirs: 20
     catalog_earned: 47.5
@@ -275,12 +285,12 @@ score:
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 12.8
     contract_governance: 13.6
     contract_quality: 2.0
-    developer_ergonomics: 32.1
+    developer_ergonomics: 30.7
     discoverability: 75.0
     operational_transparency: 11.9
   previous_composite: 18.8
@@ -298,8 +308,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

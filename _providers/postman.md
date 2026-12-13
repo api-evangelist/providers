@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 54.5
-  scored_at: '2026-11-28'
+  score: 53.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 155
   human_in_the_loop: 1
@@ -1574,6 +1576,18 @@ common:
   title: ''
   type: Attestations
   url: compliance/postman-compliance.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/postmanlabs/passport-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/postmanlabs/postman-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/postmanlabs/postman-antigravity-cli-extension
 created: '2025-01-08T00:00:00.000Z'
 description: Postman is the world's leading API platform, used by 35+ million developers to design, build, test, document, mock, monitor, and govern APIs across the entire API lifecycle. The platform spans Collections, Workspaces, the API Client, Spec Hub, Mock Servers, Monitors, the Postman CLI, Newman, Flows, AI Agent Builder, the Postman MCP Server and MCP Generator, API Governance, the Private API Network, Live Collections, Insights, and a public Postman API Network with millions of public workspaces.
 examples:
@@ -2133,7 +2147,7 @@ overview: 'Postman publishes 21 API contracts, indexed on the [APIs.io](https://
   The Postman catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Postman''s developer surface includes authentication, pricing, documentation, getting-started guide, engineering blog, support, changelog, and 96 more developer resources.'
+  Postman''s developer surface includes authentication, pricing, documentation, getting-started guide, engineering blog, support, changelog, and 99 more developer resources.'
 plans:
 - name: Postman Plans Pricing
   plan_count: 8
@@ -2141,7 +2155,7 @@ plans:
 - name: Postman Price Estimates
   plan_count: 0
   slug: postman-price-estimates
-random_paper: 16
+random_paper: 14
 rate_limits:
 - limit_count: 6
   name: Postman Rate Limits
@@ -2185,7 +2199,7 @@ rules:
   slug: postman-rules
 score:
   band: exemplar
-  composite: 82.9
+  composite: 81.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -2200,22 +2214,22 @@ score:
       mean: 7.06
       score: 61.1
       weight: 0.1
-    base: 74.47
+    base: 72.71
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 82.9
+    uncapped: 81.14
   coverage:
-    artifact_dirs: 42
+    artifact_dirs: 43
     catalog_earned: 82.0
     catalog_earned_first_party: 12.0
     catalog_gap: 33.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.8
   facets:
     access_clarity: 89.4
     contract_governance: 45.5
     contract_quality: 79.1
-    developer_ergonomics: 78.0
+    developer_ergonomics: 69.2
     discoverability: 83.3
     operational_transparency: 57.1
   jurisdiction:
@@ -2252,8 +2266,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

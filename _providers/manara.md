@@ -36,11 +36,10 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 api_count: 0
 artifact_total: 1
 common:
@@ -110,7 +109,7 @@ overview: 'Manara is profiled on the [APIs.io](https://apis.io/) network. Tagged
 
 
   Manara''s developer surface includes engineering blog, signup flow, support, and 9 more developer resources.'
-random_paper: 0
+random_paper: 8
 score:
   band: emerging
   composite: 13.1
@@ -146,15 +145,14 @@ score:
     regions:
     - mena
   previous_composite: 13.1
-  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
     score: 7.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: false

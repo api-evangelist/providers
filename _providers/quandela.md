@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.1
-  scored_at: '2026-11-28'
+  score: 30.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 31
   human_in_the_loop: 3
@@ -56,49 +58,181 @@ apis:
   baseurl_source: declared
   description: APIs related to job token
   name: Quandela Api - Job Token API
+  phrasing_intents:
+  - id: postApiAuthTokenGenerate
+    intent: 'DEPRECATED: Generate a job token (legacy)'
+    question: Can I still generate a job token with the older generate endpoint?
+  - id: postApiAuthTokenRevoke
+    intent: 'DEPRECATED: Revoke a job token (legacy)'
+    question: Can I still revoke a job token with the older revoke endpoint?
+  - id: getApiAuthTokenByTokenId
+    intent: 'DEPRECATED: Get a job token (legacy)'
+    question: Can I still fetch a job token with the older get endpoint?
+  - id: getApiAuthTokens
+    intent: List job tokens
+    question: Which job tokens does a user have?
+  - id: postApiAuthTokens
+    intent: Generate a job token
+    question: How do I generate a job token for a user?
+  - id: postApiAuthTokensDeleteByIds
+    intent: Delete job tokens by ID
+    question: How do I delete several job tokens at once?
+  - id: postApiAuthTokensReopen
+    intent: Reopen a revoked job token
+    question: Can I undo a revoked job token?
+  - id: postApiAuthTokensRevoke
+    intent: Revoke a job token
+    question: How do I revoke a job token?
+  phrasing_ops: 10
   slug: quandela-api-job-token-api
 - baseURL: https://api.cloud.quandela.com/
   baseurl_source: declared
   description: Operations about job - Authenticate by `Cloud Job Token`
   name: Quandela Api - Perceval Job API
+  phrasing_intents:
+  - id: postApiJob
+    intent: 'DEPRECATED: Create a Perceval job (legacy)'
+    question: How do I create a Perceval job with the older /api/job endpoint?
+  - id: postApiJobCancelByJobId
+    intent: 'DEPRECATED: Cancel a Perceval job (legacy)'
+    question: How do I cancel a Perceval job with the older /api/job endpoint?
+  - id: postApiJobRerunByJobId
+    intent: 'DEPRECATED: Rerun a Perceval job (legacy)'
+    question: How do I rerun a Perceval job with the older /api/job endpoint?
+  - id: getApiJobResultByJobId
+    intent: 'DEPRECATED: Get a Perceval job result (legacy)'
+    question: How do I fetch the result of a Perceval job with the older /api/job endpoint?
+  - id: getApiJobStatusByJobId
+    intent: 'DEPRECATED: Get a Perceval job status (legacy)'
+    question: How do I check the status of a Perceval job with the older /api/job endpoint?
+  - id: postApiJobs
+    intent: Submit a new Perceval job
+    question: How do I submit a Perceval job to run on Quandela Cloud?
+  - id: getApiJobsAvailability
+    intent: Check Perceval job availability
+    question: Which Perceval job types are currently available?
+  - id: postApiJobsByJobIdCancel
+    intent: Cancel a Perceval job
+    question: How do I cancel a Perceval job on the /api/jobs endpoint?
+  phrasing_ops: 12
   slug: quandela-api-perceval-job-api
 - baseURL: https://api.cloud.quandela.com/
   baseurl_source: declared
   description: Operations about job token - Authenticate by `Cloud Job Token`
   name: Quandela Api - Perceval Job Token API
+  phrasing_intents:
+  - id: postApiAuthTokenDelete
+    intent: Delete job tokens by key (deprecated)
+    question: How do I delete a job token by its key using the deprecated endpoint?
+  - id: postApiAuthTokensDelete
+    intent: Delete Cloud Job tokens by key (deprecated)
+    question: Can I still delete job tokens by keys through the deprecated tokens endpoint?
+  - id: getApiTokens
+    intent: List job tokens
+    question: Which job tokens have I generated?
+  - id: postApiTokens
+    intent: Generate a job token
+    question: How do I generate a job token for a user?
+  - id: postApiTokensDelete
+    intent: Delete job tokens by key
+    question: How do I delete job tokens by key?
+  - id: postApiTokensDeleteByIds
+    intent: Delete job tokens by id
+    question: How do I delete job tokens by their ids?
+  - id: postApiTokensReopen
+    intent: Reopen a revoked job token
+    question: How do I reopen a job token I revoked earlier?
+  - id: postApiTokensRevoke
+    intent: Revoke a job token
+    question: How do I revoke a job token by key?
+  phrasing_ops: 11
   slug: quandela-api-perceval-job-token-api
 - baseURL: https://api.cloud.quandela.com/
   baseurl_source: declared
   description: Quantum Random Number generation
   name: Quandela QRNG API
+  phrasing_intents:
+  - id: getQtQrngBytes
+    intent: Get random bytes from the quantum random number generator
+    question: How do I get raw random bytes from the quantum random number generator?
+  - id: getQtQrngInts
+    intent: Get random integers from the quantum random number generator
+    question: How do I get random integers from the quantum random number generator?
+  phrasing_ops: 2
   slug: quandela-qrng-api
 - baseURL: https://api.cloud.quandela.com/
   baseurl_source: declared
   description: Quantum Toolbox entrypoints
   name: Quandela Quantum Toolbox API
+  phrasing_intents:
+  - id: postQtChemistryvqe
+    intent: Run a VQE calculation on a molecule
+    question: How do I run a variational quantum eigensolver on a molecule's geometry?
+  - id: postQtChemistryvqeEstimate
+    intent: Estimate a chemistry VQE job
+    question: How long would a variational quantum eigensolver on a molecule take?
+  - id: getQtChemistryvqeByJobIdResults
+    intent: Get results of a chemistry VQE job
+    question: Did my variational quantum eigensolver job finish?
+  - id: getQtChemistryvqeByJobIdStatus
+    intent: Check a chemistry VQE job
+    question: Is my variational quantum eigensolver job still running?
+  - id: postQtCustomvqe
+    intent: Run a custom VQE on a Hamiltonian
+    question: How do I run a variational quantum eigensolver on my own Hamiltonian?
+  - id: postQtCustomvqeEstimate
+    intent: Estimate a custom VQE job
+    question: How long would a custom variational quantum eigensolver take?
+  - id: getQtCustomvqeByJobIdResults
+    intent: Get results of a custom VQE job
+    question: How do I retrieve the final answer of a custom VQE job?
+  - id: getQtCustomvqeByJobIdStatus
+    intent: Check the status of a custom VQE job
+    question: Has my custom VQE job finished running yet?
+  phrasing_ops: 20
   slug: quandela-quantumtoolbox-api
 - baseURL: https://api.cloud.quandela.com/
   baseurl_source: declared
   conformant_ops: 0
   description: The Health API from Quandela — 1 operation(s) for health.
   name: Quandela Health API
+  phrasing_intents:
+  - id: getHealth
+    intent: Check the service health
+    question: Is the Quandela Cloud service up and responding?
+  phrasing_ops: 1
   slug: quandela-health-api
 - baseURL: https://api.cloud.quandela.com/
   baseurl_source: declared
   conformant_ops: 0
   description: The Openapi.json API from Quandela — 1 operation(s) for openapi.json.
   name: Quandela Openapi.json API
+  phrasing_intents:
+  - id: getOpenapiJson
+    intent: Get the OpenAPI JSON documentation
+    question: Where is the OpenAPI JSON file for the Quandela Cloud API?
+  phrasing_ops: 1
   slug: quandela-openapi-json-api
 - baseURL: https://api.cloud.quandela.com/
   baseurl_source: declared
   conformant_ops: 0
   description: The Qt Openapi.json API from Quandela — 1 operation(s) for qt openapi.json.
   name: Quandela Qt Openapi.json API
+  phrasing_intents:
+  - id: getQtOpenapiJson
+    intent: Get the Qt OpenAPI document
+    question: Where is the Qt OpenAPI document served?
+  phrasing_ops: 1
   slug: quandela-qt-openapi-json-api
 - baseURL: https://api.cloud.quandela.com/
   baseurl_source: declared
   description: The Quandela Cloud Api API from Quandela — 1 operation(s) for quandela cloud api.
   name: Quandela Quandela Cloud API
+  phrasing_intents:
+  - id: getRoot
+    intent: Get the API home page
+    question: What does the root of the Quandela Cloud API return?
+  phrasing_ops: 1
   slug: quandela-quandela-cloud-api-api
 arazzos:
 - description: Price a Chemistry VQE workload with the estimator before committing credits, check the Quantum Toolbox concurrency ceiling, submit, poll and collect.
@@ -442,7 +576,7 @@ plans:
 - name: Quandela Plans Pricing
   plan_count: 4
   slug: quandela-plans-pricing
-random_paper: 11
+random_paper: 3
 rate_limits:
 - limit_count: 6
   name: Quandela Rate Limits
@@ -462,7 +596,7 @@ rules:
   slug: quandela-rules
 score:
   band: strong
-  composite: 57.7
+  composite: 56.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -477,9 +611,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 57.87
+    base: 56.96
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.68
+    uncapped: 56.78
   coverage:
     artifact_dirs: 37
     catalog_earned: 71.5
@@ -487,14 +621,14 @@ score:
     catalog_gap: 43.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.9
   facets:
     access_clarity: 72.3
     contract_governance: 18.2
     contract_quality: 52.6
-    developer_ergonomics: 61.3
+    developer_ergonomics: 59.9
     discoverability: 71.4
-    operational_transparency: 66.7
+    operational_transparency: 61.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -520,8 +654,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

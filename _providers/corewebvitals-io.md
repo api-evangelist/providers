@@ -13,13 +13,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.0
-  scored_at: '2026-11-28'
+  score: 30.1
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Free, no-auth remote MCP server (registry io.github.corewebvitals/state-of-cwv) serving cross-site Core Web Vitals and technique metrics from real Chrome field data by CMS, CDN and framework. A live a
@@ -177,6 +179,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/corewebvitals-io-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/corewebvitals/seo-superpowers
 created: '2026-11-04'
 description: CoreWebVitals.io is the Core Web Vitals and PageSpeed consultancy of Arjen Karel, based in Bergen op Zoom, Netherlands (KvK 27307732). Since 2009 it has worked on 300+ sites, including Adevinta, eBay and Zalando, offering audits, consultancy, Core Web Vitals fixes and free tools (critical CSS generator, PageSpeed header analyzer, speculation rules generator). It publishes the monthly State of Web Vitals report with CWV metrics by CMS, CDN and framework, exposed through a free, no-auth remote MCP server, and is behind the CoreDash real user monitoring product, which also answers through MCP.
 image: https://www.corewebvitals.io/static/img/s/corewebvitals-home-hero.jpg
@@ -199,19 +205,19 @@ network: true
 overview: 'CoreWebVitals.io is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Core Web Vitals, Web Performance, Page Speed, and Real User Monitoring.
 
 
-  CoreWebVitals.io''s developer surface includes authentication, engineering blog, support, and 23 more developer resources.'
+  CoreWebVitals.io''s developer surface includes authentication, engineering blog, support, and 24 more developer resources.'
 plans:
 - name: CoreWebVitals.io Plans Pricing
   plan_count: 4
   slug: corewebvitals-io-plans-pricing
-random_paper: 25
+random_paper: 11
 rate_limits:
 - limit_count: 5
   name: CoreWebVitals.io Rate Limits
   slug: corewebvitals-io-rate-limits
 score:
   band: thin
-  composite: 34.2
+  composite: 35.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -220,9 +226,9 @@ score:
       mean: 15.1
       score: 18.6
       weight: 0.15
-    base: 33.69
+    base: 34.79
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.22
+    uncapped: 35.32
   coverage:
     artifact_dirs: 22
     catalog_earned: 66.4
@@ -230,12 +236,12 @@ score:
     catalog_gap: 48.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 55.3
     contract_governance: 18.2
     contract_quality: 8.6
-    developer_ergonomics: 35.7
+    developer_ergonomics: 41.2
     discoverability: 68.3
     operational_transparency: 33.3
   jurisdiction:
@@ -262,8 +268,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

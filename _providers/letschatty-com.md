@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 23.4
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 272
   human_in_the_loop: 3
@@ -307,6 +309,11 @@ apis:
   slug: letschatty-com-workflows-api
 artifact_total: 61
 common:
+- group: other
+  href: https://artifacts.apis.io/letschatty-com/capabilities/letschatty-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/letschatty-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/letschatty-com/agentic-access/letschatty-com-agentic-access.yml
   title: ''
@@ -441,7 +448,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 26.45
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 21
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
@@ -477,12 +484,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 8.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 33.3
+screenshot: https://apis.io/screenshots/letschatty-com/letschatty-com-2026-12-08T224443.png
 security:
 - kind: domain-security
   name: Chatty Analytics Domain Security

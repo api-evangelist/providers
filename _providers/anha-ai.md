@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: flavored
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.9
-  scored_at: '2026-11-28'
+  score: 35.0
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: API for ANHA Registry allowing registration and verification of AI agent handles.
@@ -56,8 +58,13 @@ apis:
   description: 'ANHA Registry API as documented publicly: 11 operations. Contract generated from the documentation by API Evangelist (2026-11-01); not the provider''s own document.'
   name: ANHA Registry API
   slug: anha-ai-api
-artifact_total: 8
+artifact_total: 7
 common:
+- group: other
+  href: https://artifacts.apis.io/anha-ai/capabilities/anha-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/anha-ai-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/anha-ai/rules/anha-ai-rules.yml
   title: ''
@@ -207,8 +214,8 @@ overview: 'ANHA Registry is listed with 2 APIs on the [APIs.io](https://apis.io/
   The ANHA Registry catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ANHA Registry''s developer surface includes documentation, getting-started guide, signup flow, and 22 more developer resources.'
-random_paper: 5
+  ANHA Registry''s developer surface includes documentation, getting-started guide, signup flow, and 23 more developer resources.'
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -222,38 +229,33 @@ rules:
     info: 1
     warn: 1
   slug: anha-ai-rules
-scopes:
-- name: ANHA Registry Scopes
-  scope_count: 0
-  slug: anha-ai-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 32.7
+  composite: 31.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.69
+      contribution: 0.33
       facet: regulatory
       mean: 15.1
-      score: 26.4
+      score: 17.3
       weight: 0.15
-    base: 31.03
+    base: 30.82
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.72
+    uncapped: 31.15
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 32
     catalog_earned: 48.2
     catalog_earned_first_party: 0.0
     catalog_gap: 66.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.5
   facets:
     access_clarity: 40.4
     contract_governance: 22.0
     contract_quality: 19.9
-    developer_ergonomics: 44.5
+    developer_ergonomics: 43.5
     discoverability: 64.3
     operational_transparency: 0.0
   needs_work:
@@ -277,14 +279,15 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 17.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/anha-ai/anha-ai-2026-12-08T192252.png
 security:
 - kind: authentication
   name: ANHA Registry Authentication

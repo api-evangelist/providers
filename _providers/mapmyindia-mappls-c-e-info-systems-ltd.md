@@ -36,11 +36,10 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 api_count: 0
 artifact_total: 1
 common:
@@ -123,7 +122,7 @@ overview: 'MapmyIndia Mappls (C.E. Info Systems Ltd.) is profiled on the [APIs.i
 
 
   MapmyIndia Mappls (C.E. Info Systems Ltd.)''s developer surface includes documentation, API reference, support, engineering blog, pricing, and 9 more developer resources.'
-random_paper: 14
+random_paper: 8
 score:
   band: emerging
   composite: 16.3
@@ -162,8 +161,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 7.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: false

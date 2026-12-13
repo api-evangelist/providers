@@ -13,19 +13,21 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
     mcp_server: false
@@ -33,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.9
-  scored_at: '2026-11-28'
+  score: 39.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 83
   human_in_the_loop: 1
@@ -50,7 +53,7 @@ agentic_access:
   operation_count: 208
   slug: gingr-agentic-access
   summary_line: 208 operations · 83 acting · 1 human-in-the-loop
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://api.gingr.io/v1
   baseurl_source: declared
@@ -112,7 +115,11 @@ apis:
   description: The **Upload** group provides endpoints for attaching files to parent and pet records. Supported file types include images (profile photos) and documents (vaccination certificates, signed waivers, etc
   name: Gingr Upload API
   slug: gingr-upload-api
-artifact_total: 29
+artifact_total: 32
+asyncapis:
+- description: ''
+  name: Gingr Webhooks
+  slug: gingr-webhooks
 collections:
 - collection_type: open
   name: Gingr Partner Invoices API
@@ -145,6 +152,83 @@ collections:
   name: Gingr Partner API
   slug: open-gingr
 common:
+- group: design
+  href: https://artifacts.apis.io/gingr/asyncapi/gingr-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/gingr-webhooks.yml
+- group: operate
+  href: https://artifacts.apis.io/gingr/changelog/gingr-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/gingr-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/gingr/rules/gingr-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/gingr-rules.yml
+- group: design
+  href: https://artifacts.apis.io/gingr/vocabulary/gingr-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/gingr-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/gingr/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/gingr/errors/gingr-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/gingr-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/gingr/conformance/gingr-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/gingr-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/gingr/llms/gingr-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/gingr-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/gingr/llms/ginger-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/ginger-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/gingr/well-known/gingr-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/gingr-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/gingr/hosts/gingr-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/gingr-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/gingr/integrations/gingr-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/gingr-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/gingr/vendors/gingr-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/gingr-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.gingrapp.com/legal/tos
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.gingrapp.com/privacy-policy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.gingrapp.com/pricing
 - group: other
   href: https://artifacts.apis.io/gingr/capabilities/gingr-capability-edges.yml
   title: ''
@@ -212,18 +296,18 @@ modified: '2026-07-04'
 name: Gingr
 nav: Providers
 network: true
-overview: 'Gingr publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Invoices API, Payments API, Pets API, and 9 more. Tagged areas include Pet Care, Pet Daycare, Boarding, Grooming, and Vertical SaaS.
+overview: 'Gingr publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Invoices API, Payments API, Pets API, and 9 more. Tagged areas include Pet Care, Pet Daycare, Boarding, Grooming, and Vertical SaaS.
 
 
-  The Gingr catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Gingr catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Gingr''s developer surface includes authentication, documentation, engineering blog, and 8 more developer resources.'
+  Gingr''s developer surface includes changelog, pricing, authentication, documentation, engineering blog, and 22 more developer resources.'
 plans:
 - name: Gingr Plans Pricing
   plan_count: 4
   slug: gingr-plans-pricing
-random_paper: 15
+random_paper: 3
 rate_limits:
 - limit_count: 3
   name: Gingr Rate Limits
@@ -243,14 +327,14 @@ rules:
   slug: gingr-rules
 score:
   band: thin
-  composite: 27.0
+  composite: 38.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.11
+      contribution: -0.38
       facet: regulatory
       mean: 19.5
-      score: 5.4
+      score: 17.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -258,41 +342,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 29.79
+    base: 39.83
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.97
+    uncapped: 38.75
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 47.5
+    artifact_dirs: 30
+    catalog_earned: 48.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 67.5
+    catalog_gap: 66.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 11.8
   facets:
-    access_clarity: 6.4
-    contract_governance: 13.6
-    contract_quality: 55.5
-    developer_ergonomics: 23.8
+    access_clarity: 31.9
+    contract_governance: 22.0
+    contract_quality: 59.1
+    developer_ergonomics: 25.0
     discoverability: 73.2
-    operational_transparency: 7.1
+    operational_transparency: 28.6
   previous_composite: 27.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
-      callable: 45.5
+      callable: 0.0
       derived: 0
-      marker_coverage: 54.5
-      total: 22
+      marker_coverage: 100.0
+      total: 12
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 5.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 17.0
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -306,6 +393,12 @@ security:
   name: Gingr Domain Security
   slug: gingr-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 2
+skills:
+- name: gingr-create-and-list-booking-type-rates
+  slug: gingr-create-and-list-booking-type-rates
+- name: gingr-invoice-refund-workflow
+  slug: gingr-invoice-refund-workflow
 slug: gingr
 tags:
 - Pet Care

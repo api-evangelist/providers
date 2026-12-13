@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.9
-  scored_at: '2026-11-28'
+  score: 35.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 67
   human_in_the_loop: 1
@@ -162,7 +164,7 @@ apis:
   description: The Git Ops API from Apicurio — 2 operation(s) for git ops.
   name: Apicurio Git Ops API
   slug: apicurio-git-ops-api
-artifact_total: 51
+artifact_total: 98
 collections:
 - collection_type: open
   name: Apicurio Registry Admin API
@@ -225,6 +227,61 @@ collections:
   name: Apicurio Registry API
   slug: open-apicurio
 common:
+- group: design
+  href: https://artifacts.apis.io/apicurio/rules/apicurio-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/apicurio-rules.yml
+- group: design
+  href: https://artifacts.apis.io/apicurio/json-ld/apicurio-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/apicurio-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/apicurio/vocabulary/apicurio-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/apicurio-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/apicurio/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/apicurio/data-model/apicurio-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/apicurio-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/apicurio/errors/apicurio-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/apicurio-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/apicurio/conformance/apicurio-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/apicurio-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/apicurio/llms/apicurio-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/apicurio-llms.txt
+- group: other
+  href: https://artifacts.apis.io/apicurio/hosts/apicurio-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/apicurio-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/apicurio/integrations/apicurio-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/apicurio-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/apicurio/vendors/apicurio-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/apicurio-vendors.yml
 - group: commercial
   href: https://artifacts.apis.io/apicurio/plans/apicurio-plans-pricing.yml
   title: ''
@@ -294,7 +351,7 @@ common:
   type: Blog
   url: https://www.apicur.io/blog/feed.xml
 created: '2026-03-25'
-description: Apicurio is an open source API and schema tooling platform maintained by Red Hat under the Apache 2.0 license. It includes Apicurio Registry (a high-performance schema and API design registry), Apicurio Studio (a visual API designer for OpenAPI and AsyncAPI), Apicurio Data Models (a data modeling library), Apicurio Codegen (Java code generation from OpenAPI), and Apicurito (an embedded API editor).
+description: Apicurio is an open source API and schema tooling platform maintained by Red Hat under the Apache 2.0 license. It provides a high‑performance, cloud‑native registry for OpenAPI, AsyncAPI, Avro, JSON Schema, Protobuf and other artifacts, along with a visual design studio, data‑modeling libraries, code generation tools, and an embedded editor. The project is a CNCF Sandbox initiative and is governed by the Apicurio organization, offering both free community editions and commercial support options.
 finops:
 - has_sources: false
   method: generated
@@ -304,6 +361,138 @@ finops:
   slug: apicurio-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/apicurio.png
+json_schemas:
+- name: Root Type for ArtifactMetaData
+  property_count: 11
+  slug: apicurio-artifact-meta-data
+- name: Root Type for ArtifactReference
+  property_count: 4
+  slug: apicurio-artifact-reference
+- name: ArtifactSearchResults
+  property_count: 2
+  slug: apicurio-artifact-search-results
+- name: ArtifactTypeInfo
+  property_count: 1
+  slug: apicurio-artifact-type-info
+- name: Root Type for BranchMetaData
+  property_count: 9
+  slug: apicurio-branch-meta-data
+- name: BranchSearchResults
+  property_count: 2
+  slug: apicurio-branch-search-results
+- name: Root Type for ConfigurationProperty
+  property_count: 5
+  slug: apicurio-configuration-property
+- name: ContractMetadata
+  property_count: 10
+  slug: apicurio-contract-metadata
+- name: ContractRuleSearchResult
+  property_count: 5
+  slug: apicurio-contract-rule-search-result
+- name: ContractRuleSet
+  property_count: 2
+  slug: apicurio-contract-rule-set
+- name: ContractStatusTransition
+  property_count: 1
+  slug: apicurio-contract-status-transition
+- name: CreateArtifactResponse
+  property_count: 2
+  slug: apicurio-create-artifact-response
+- name: CreateArtifact
+  property_count: 6
+  slug: apicurio-create-artifact
+- name: Root Type for CreateBranch
+  property_count: 3
+  slug: apicurio-create-branch
+- name: Root Type for CreateGroupMetaData
+  property_count: 3
+  slug: apicurio-create-group
+- name: Root Type for Rule
+  property_count: 2
+  slug: apicurio-create-rule
+- name: CreateVersion
+  property_count: 7
+  slug: apicurio-create-version
+- name: DeprecationReadiness
+  property_count: 6
+  slug: apicurio-deprecation-readiness
+- name: Root Type for EditableArtifactMetaData
+  property_count: 4
+  slug: apicurio-editable-artifact-meta-data
+- name: Root Type for EditableArtifactMetaData
+  property_count: 1
+  slug: apicurio-editable-branch-meta-data
+- name: EditableContractMetadata
+  property_count: 7
+  slug: apicurio-editable-contract-metadata
+- name: Root Type for EditableGroupMetaData
+  property_count: 3
+  slug: apicurio-editable-group-meta-data
+- name: Root Type for EditableArtifactMetaData
+  property_count: 3
+  slug: apicurio-editable-version-meta-data
+- name: FileContent
+  property_count: 0
+  slug: apicurio-file-content
+- name: Root Type for GitOpsStatus
+  property_count: 8
+  slug: apicurio-git-ops-status
+- name: Root Type for GroupMetaData
+  property_count: 7
+  slug: apicurio-group-meta-data
+- name: GroupSearchResults
+  property_count: 2
+  slug: apicurio-group-search-results
+- name: Root Type for ReferenceGraph
+  property_count: 4
+  slug: apicurio-reference-graph
+- name: Root Type for RenderPromptRequest
+  property_count: 1
+  slug: apicurio-render-prompt-request
+- name: Root Type for RenderPromptResponse
+  property_count: 5
+  slug: apicurio-render-prompt-response
+- name: ReplaceBranchVersions
+  property_count: 1
+  slug: apicurio-replace-branch-versions
+- name: RoleMapping
+  property_count: 3
+  slug: apicurio-role-mapping
+- name: RoleMappingSearchResults
+  property_count: 2
+  slug: apicurio-role-mapping-search-results
+- name: Root Type for Rule
+  property_count: 2
+  slug: apicurio-rule
+- name: RuleType
+  property_count: 0
+  slug: apicurio-rule-type
+- name: Root Type for SnapshotMetaData
+  property_count: 1
+  slug: apicurio-snapshot-meta-data
+- name: Root Type for SystemInfo
+  property_count: 4
+  slug: apicurio-system-info
+- name: Root Type for UserInfo
+  property_count: 5
+  slug: apicurio-user-info
+- name: Root Type for UserInterfaceConfig
+  property_count: 3
+  slug: apicurio-user-interface-config
+- name: VersionContent
+  property_count: 4
+  slug: apicurio-version-content
+- name: Root Type for ArtifactVersionMetaData
+  property_count: 14
+  slug: apicurio-version-meta-data
+- name: VersionSearchResults
+  property_count: 2
+  slug: apicurio-version-search-results
+jsonld:
+- class_count: 82
+  name: Apicurio Context
+  property_count: 143
+  slug: apicurio-context
 layout: provider
 modified: '2026-09-16'
 name: Apicurio
@@ -312,15 +501,15 @@ network: true
 overview: 'Apicurio publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Admin API, AI API, Artifact rules API, and 20 more. Tagged areas include Apache License, API Design, API Registry, Avro, and AsyncAPI.
 
 
-  The Apicurio catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Apicurio catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Apicurio''s developer surface includes authentication, engineering blog, and 13 more developer resources.'
+  Apicurio''s developer surface includes authentication, engineering blog, and 24 more developer resources.'
 plans:
 - name: Apicurio Plans Pricing
   plan_count: 3
   slug: apicurio-plans-pricing
-random_paper: 2
+random_paper: 20
 rate_limits:
 - limit_count: 5
   name: Apicurio Rate Limits
@@ -344,15 +533,15 @@ scopes:
   slug: apicurio-scopes
   summary_line: 3 scopes · clientCredentials
 score:
-  band: thin
-  composite: 34.0
+  band: developing
+  composite: 41.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.98
+      contribution: 1.71
       facet: regulatory
       mean: 15.1
-      score: 21.6
+      score: 26.5
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -360,41 +549,44 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 32.57
+    base: 39.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.95
+    uncapped: 41.26
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 42.5
+    artifact_dirs: 32
+    catalog_earned: 63.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 72.5
+    catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 7.3
   facets:
     access_clarity: 6.4
-    contract_governance: 13.6
-    contract_quality: 58.2
-    developer_ergonomics: 23.8
-    discoverability: 57.1
+    contract_governance: 22.0
+    contract_quality: 73.0
+    developer_ergonomics: 29.5
+    discoverability: 64.3
     operational_transparency: 35.7
   previous_composite: 34.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 19
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 26.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 11.1
@@ -408,6 +600,16 @@ security:
   name: Apicurio Domain Security
   slug: apicurio-domain-security
   summary_line: TLSv1.3
+skill_count: 4
+skills:
+- name: apicurio-create-and-retrieve-version
+  slug: apicurio-create-and-retrieve-version
+- name: apicurio-create-artifact-and-get-content
+  slug: apicurio-create-artifact-and-get-content
+- name: apicurio-search-artifacts
+  slug: apicurio-search-artifacts
+- name: apicurio-submit-contract
+  slug: apicurio-submit-contract
 slug: apicurio
 tags:
 - Apache License

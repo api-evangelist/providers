@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.5
-  scored_at: '2026-11-28'
+  score: 24.7
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Public API providing pricing data for LLMs.
@@ -181,6 +183,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/inferindex-dev-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/inferindex/inferindex-plugin
 created: '2026-10-30'
 description: InferIndex is an independent service that aggregates and indexes the pricing of large language model (LLM) APIs from a wide range of providers. It offers up‑to‑date price tables, historical price changes, promotions, and usage conditions for each model, enabling developers and businesses to compare costs across the ecosystem. The platform also provides a free public API that returns structured pricing data, supporting programmatic access for integration into cost‑analysis tools and applications.
 image: https://api.inferindex.dev/icon-400.png
@@ -192,19 +198,19 @@ network: true
 overview: 'inferindex-dev is listed with 1 API on the [APIs.io](https://apis.io/) network: InferIndex API. Tagged areas include LLM, Pricing, Index, and Data.
 
 
-  inferindex-dev''s developer surface includes CLI, changelog, authentication, documentation, API reference, getting-started guide, and 22 more developer resources.'
+  inferindex-dev''s developer surface includes CLI, changelog, authentication, documentation, API reference, getting-started guide, and 23 more developer resources.'
 plans:
 - name: inferindex-dev Plans Pricing
   plan_count: 0
   slug: inferindex-dev-plans-pricing
-random_paper: 2
+random_paper: 4
 rate_limits:
 - limit_count: 2
   name: inferindex-dev Rate Limits
   slug: inferindex-dev-rate-limits
 score:
   band: developing
-  composite: 39.9
+  composite: 41.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -213,9 +219,9 @@ score:
       mean: 15.1
       score: 23.6
       weight: 0.15
-    base: 38.6
+    base: 40.1
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.87
+    uncapped: 41.37
   coverage:
     artifact_dirs: 27
     catalog_earned: 40.0
@@ -223,12 +229,12 @@ score:
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.5
   facets:
     access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 28.6
-    developer_ergonomics: 47.6
+    developer_ergonomics: 55.1
     discoverability: 75.0
     operational_transparency: 61.9
   needs_work:
@@ -246,8 +252,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

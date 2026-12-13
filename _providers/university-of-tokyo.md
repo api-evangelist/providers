@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 3
 apis:
 - description: The University of Tokyo operates three SAML 2.0 entities registered in GakuNin, Japan's academic access federation — two Shibboleth Identity Providers (the central UTokyo IdP at gidp.adm.u-tokyo.ac.jp
@@ -71,7 +73,7 @@ apis:
   description: OpenSearch-described search over the portal.
   name: University of Tokyo Search API
   slug: university-of-tokyo-search-api
-artifact_total: 21
+artifact_total: 20
 common:
 - group: operate
   title: ''
@@ -309,7 +311,7 @@ plans:
 - name: University of Tokyo Plans Pricing
   plan_count: 2
   slug: university-of-tokyo-plans-pricing
-random_paper: 15
+random_paper: 3
 rate_limits:
 - limit_count: 4
   name: University of Tokyo Rate Limits
@@ -326,25 +328,20 @@ rules:
     info: 0
     warn: 0
   slug: university-of-tokyo-harvest-rules
-scopes:
-- name: University of Tokyo Scopes
-  scope_count: 0
-  slug: university-of-tokyo-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 45.9
+  composite: 47.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.22
+      contribution: 1.5
       facet: regulatory
       mean: 18.4
-      score: 26.5
+      score: 28.4
       weight: 0.15
-    base: 44.67
+    base: 46.07
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.89
+    uncapped: 47.57
   coverage:
     artifact_dirs: 30
     catalog_earned: 70.8
@@ -352,12 +349,12 @@ score:
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.7
   facets:
-    access_clarity: 42.6
+    access_clarity: 46.8
     contract_governance: 22.0
     contract_quality: 62.5
-    developer_ergonomics: 32.1
+    developer_ergonomics: 34.9
     discoverability: 71.4
     operational_transparency: 33.3
   jurisdiction:
@@ -386,9 +383,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 26.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 28.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 3
 apis:
 - description: Software Engineering Daily provides RSS podcast feeds for its main episode stream as well as topic-specific feeds. These standard podcast RSS feeds are compatible with all major podcast clients includ
@@ -196,7 +198,7 @@ plans:
 - name: Software Engineering Daily Plans Pricing
   plan_count: 3
   slug: software-engineering-daily-plans-pricing
-random_paper: 7
+random_paper: 27
 rate_limits:
 - limit_count: 5
   name: Software Engineering Daily Rate Limits
@@ -225,13 +227,13 @@ score:
       score: 12.7
       weight: 0.15
     - against: base
-      contribution: 2.61
+      contribution: 2.62
       facet: open_source
       score: 50.0
       weight: 0.1
-    base: 23.86
+    base: 23.82
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.11
+    uncapped: 26.08
   coverage:
     artifact_dirs: 15
     catalog_earned: 52.3
@@ -244,7 +246,7 @@ score:
     access_clarity: 36.2
     contract_governance: 9.8
     contract_quality: 12.7
-    developer_ergonomics: 9.5
+    developer_ergonomics: 9.3
     discoverability: 69.6
     operational_transparency: 26.2
   open_source:
@@ -258,8 +260,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 12.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

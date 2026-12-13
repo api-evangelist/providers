@@ -21,6 +21,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,7 +46,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 24.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 0
@@ -348,9 +350,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 32.05
+    base: 31.97
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.44
+    uncapped: 32.36
   coverage:
     artifact_dirs: 16
     catalog_earned: 56.3
@@ -363,7 +365,7 @@ score:
     access_clarity: 12.8
     contract_governance: 9.8
     contract_quality: 56.2
-    developer_ergonomics: 19.0
+    developer_ergonomics: 18.6
     discoverability: 76.8
     operational_transparency: 21.4
   previous_composite: 32.4
@@ -380,8 +382,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 20.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

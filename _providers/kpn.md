@@ -15,12 +15,14 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
-    agentic_access: false
+    agent_skills: documented
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,8 +46,15 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.8
-  scored_at: '2026-11-28'
+  score: 38.8
+  scored_at: '2026-12-12'
+agentic_access:
+- acting_count: 302
+  human_in_the_loop: 10
+  name: KPN Agentic Access
+  operation_count: 641
+  slug: kpn-agentic-access
+  summary_line: 641 operations · 302 acting · 10 human-in-the-loop
 api_count: 34
 apis:
 - description: KPN Grip is a KPN identity and access management solution that acts as a central identity hub, letting developers integrate user registration, authentication and authorization (SAML 2.0, OpenID Connec
@@ -202,37 +212,6 @@ apis:
     question: How do I permanently delete an application signing key?
   phrasing_ops: 6
   slug: kpn-application-keys-api
-- baseURL: https://api-prd.kpn.com/communication/nexmo
-  baseurl_source: contract
-  description: Application related resource management
-  name: KPN Applications API
-  phrasing_intents:
-  - id: createApplication
-    intent: Create a messaging application
-    question: How do I set up a new Vonage Messages application?
-  - id: getApplications
-    intent: List applications (v2)
-    question: Which applications do I have in the v2 applications list?
-  - id: getApplication
-    intent: Get a v2 application
-    question: What are the details of one application from the v2 list?
-  - id: deleteApplication
-    intent: Delete a v2 application
-    question: How do I delete an application through the v2 endpoint?
-  - id: postApplications
-    intent: Create a voice application
-    question: How do I create a new voice application?
-  - id: getApplications
-    intent: List my applications
-    question: Which messaging applications have I created?
-  - id: getApplicationsByUuid
-    intent: Get a specific application
-    question: How do I see the details of one application?
-  - id: updateApplication
-    intent: Update a legacy application
-    question: How do I change an existing application's answer URL?
-  phrasing_ops: 9
-  slug: kpn-applications-api
 - baseURL: https://api-prd.kpn.com/network/kpn/servicenow
   baseurl_source: contract
   description: The Attachment API from KPN — 1 operation(s) for attachment.
@@ -418,31 +397,6 @@ apis:
     question: How do I give or withdraw demo consent for a customer?
   phrasing_ops: 2
   slug: kpn-dataconsumerdemo-api
-- baseURL: https://api-prd.kpn.com/network/kpn/disturbance-check
-  baseurl_source: contract
-  description: The default API from KPN — 6 operation(s) for default.
-  name: KPN Default API
-  phrasing_intents:
-  - id: getAddress
-    intent: Check internet technology for an address
-    question: What internet technology and speeds are available at a postal code and house number?
-  - id: postOffer
-    intent: Get an internet offer for an address
-    question: How do I get an internet offer for a postal code and house number?
-  - id: getFpiAddresses
-    intent: Get wholesale access availability for an address
-    question: Which wholesale access technologies are available at a postal code and house number?
-  - id: getCipAddresses
-    intent: Get wholesale carrier infrastructure for an address
-    question: What copper and fiber infrastructure is available at a postal code and house number?
-  - id: getFunctionalProducts
-    intent: Get wholesale access details for an address
-    question: What wholesale access products are available at an address?
-  - id: getCarriers
-    intent: Look up carrier info per address
-    question: What does the carrier information product return for a physical address?
-  phrasing_ops: 6
-  slug: kpn-default-api
 - baseURL: https://api-prd.kpn.com/data/lora/thingpark
   baseurl_source: contract
   description: Device operations provide the ability to manage ThingPark devices, device profiles, routing profiles, and connectivity plans.
@@ -640,25 +594,6 @@ apis:
     question: How do I start a new video meeting and get a secure link for a participant?
   phrasing_ops: 2
   slug: kpn-meetings-api
-- baseURL: https://api-prd.kpn.com/communication/parley/secure-messenger
-  baseurl_source: contract
-  description: The Messages API from KPN — 3 operation(s) for messages.
-  name: KPN Messages API
-  phrasing_intents:
-  - id: GetMessagesById
-    intent: Get one message by ID
-    question: How do I fetch a single message by its ID?
-  - id: GetMessages
-    intent: List my latest messages
-    question: What are the newest 50 messages I've sent and received?
-  - id: PostMessages
-    intent: Send a text or image message
-    question: How do I send a text message to a user?
-  - id: GetMessagesByPaging
-    intent: Get messages before or after a message
-    question: How do I load older messages after a given message?
-  phrasing_ops: 4
-  slug: kpn-messages-api
 - baseURL: https://api-prd.kpn.com/kpn/meraki
   baseurl_source: contract
   description: The Networks API from KPN — 1 operation(s) for networks.
@@ -1518,19 +1453,6 @@ apis:
     question: What updates have been recorded on my tickets?
   phrasing_ops: 5
   slug: kpn-ticket-api
-- baseURL: https://api-prd.kpn.com/communication/kpn/numberverify
-  baseurl_source: declared
-  description: The Token API from KPN — 1 operation(s) for token.
-  name: KPN Token API
-  phrasing_intents:
-  - id: postToken
-    intent: Request a Polly.help token
-    question: How do I get an access token for the Polly.help service?
-  - id: getToken
-    intent: Get the Polly.help token
-    question: What scopes does my Polly.help token have?
-  phrasing_ops: 2
-  slug: kpn-token-api
 - baseURL: https://api-prd.kpn.com/data/kpn/voiceanalytics
   baseurl_source: contract
   description: Uploads an audio file and start a new analytics job.
@@ -1551,37 +1473,6 @@ apis:
     question: How do I add a new user to the API?
   phrasing_ops: 1
   slug: kpn-user-management-api
-- baseURL: https://api-prd.kpn.com/communication/weseedo/weseedodirect
-  baseurl_source: contract
-  description: The Users API from KPN — 4 operation(s) for users.
-  name: KPN Users API
-  phrasing_intents:
-  - id: getApiUsers
-    intent: List public users
-    question: Which users are available to me?
-  - id: postApiUsers
-    intent: Create a user in the API
-    question: How do I create a new user in the API with an email and role?
-  - id: getApiUsersById
-    intent: Get a user from the API
-    question: What details are returned for one API user?
-  - id: putApiUsersById
-    intent: Replace an API user
-    question: How do I overwrite an existing API user's details?
-  - id: deleteApiUsersById
-    intent: Delete an API user
-    question: How do I delete a user from the API?
-  - id: postManagementUsers
-    intent: Create a user in the management API
-    question: How do I create a user in the management API with a company ID?
-  - id: getManagementUsers
-    intent: List users in the management API
-    question: Which users appear in the management users list?
-  - id: getManagementUsersById
-    intent: Get a user from the management API
-    question: What details are returned for one management user?
-  phrasing_ops: 11
-  slug: kpn-users-api
 - baseURL: https://api-prd.kpn.com/communication/nexmo/verify
   baseurl_source: contract
   description: The Verify API from KPN — 4 operation(s) for verify.
@@ -1764,9 +1655,65 @@ apis:
     question: What does my webhook receive when a user texts my virtual number?
   phrasing_ops: 1
   slug: kpn-your-active-webhook-api
-- baseURL: https://api.grip-on-it.com/users/
+- baseURL: https://api-prd.kpn.com/communication/nexmo
   baseurl_source: declared
-  description: The Endpoint Group API from KPN — 1 operation(s) for endpoint group.
+  description: Application related resource management
+  name: KPN Applications API
+  phrasing_intents:
+  - id: createApplication
+    intent: Create a messaging application
+    question: How do I set up a new Vonage Messages application?
+  - id: getApplications
+    intent: List applications (v2)
+    question: Which applications do I have in the v2 applications list?
+  - id: getApplication
+    intent: Get a v2 application
+    question: What are the details of one application from the v2 list?
+  - id: deleteApplication
+    intent: Delete a v2 application
+    question: How do I delete an application through the v2 endpoint?
+  - id: createApplication
+    intent: Create a voice application
+    question: How do I create a new voice application?
+  - id: getApplications
+    intent: List my applications
+    question: Which messaging applications have I created?
+  - id: getApplication
+    intent: Get a specific application
+    question: How do I see the details of one application?
+  - id: updateApplication
+    intent: Update a legacy application
+    question: How do I change an existing application's answer URL?
+  phrasing_ops: 9
+  slug: kpn-applications-api
+- baseURL: https://api-prd.kpn.com/network/kpn/disturbance-check
+  baseurl_source: declared
+  description: The Default API from KPN, for default.
+  name: KPN Default API
+  phrasing_intents:
+  - id: getAddress
+    intent: Check internet technology for an address
+    question: What internet technology and speeds are available at a postal code and house number?
+  - id: postOffer
+    intent: Get an internet offer for an address
+    question: How do I get an internet offer for a postal code and house number?
+  - id: getFunctionalProducts
+    intent: Get wholesale access details for an address
+    question: What wholesale access products are available at an address?
+  - id: getCarriers
+    intent: Look up carrier info per address
+    question: What does the carrier information product return for a physical address?
+  - id: getFpiAddresses
+    intent: Get wholesale access availability for an address
+    question: Which wholesale access technologies are available at a postal code and house number?
+  - id: getCipAddresses
+    intent: Get wholesale carrier infrastructure for an address
+    question: What copper and fiber infrastructure is available at a postal code and house number?
+  phrasing_ops: 6
+  slug: kpn-default-api
+- baseURL: https://api-prd.kpn.com/kpn/ise
+  baseurl_source: declared
+  description: The Endpoint Group API from KPN, for endpoint group.
   name: KPN Endpoint Group API
   phrasing_intents:
   - id: getEndpointgroup
@@ -1774,9 +1721,9 @@ apis:
     question: Which endpoint groups are configured in my account?
   phrasing_ops: 1
   slug: kpn-endpoint-group-api
-- baseURL: https://api.grip-on-it.com/users/
+- baseURL: https://api-prd.kpn.com/data/pollyhelp/knowledgemanagement
   baseurl_source: declared
-  description: The Graph QL API from KPN — 1 operation(s) for graph ql.
+  description: The Graph QL API from KPN, for graph ql.
   name: KPN Graph QL API
   phrasing_intents:
   - id: postGraphql
@@ -1784,7 +1731,70 @@ apis:
     question: How do I search articles and publications with a GraphQL query?
   phrasing_ops: 1
   slug: kpn-graph-ql-api
-artifact_total: 153
+- baseURL: https://api-prd.kpn.com/communication/parley/secure-messenger
+  baseurl_source: declared
+  description: The Messages API from KPN, for messages.
+  name: KPN Messages API
+  phrasing_intents:
+  - id: GetMessagesById
+    intent: Get one message by ID
+    question: How do I fetch a single message by its ID?
+  - id: GetMessages
+    intent: List my latest messages
+    question: What are the newest 50 messages I've sent and received?
+  - id: PostMessages
+    intent: Send a text or image message
+    question: How do I send a text message to a user?
+  - id: GetMessagesByPaging
+    intent: Get messages before or after a message
+    question: How do I load older messages after a given message?
+  phrasing_ops: 4
+  slug: kpn-messages-api
+- baseURL: https://api-prd.kpn.com/data/pollyhelp/knowledgemanagement
+  baseurl_source: declared
+  description: The Token API from KPN, for token.
+  name: KPN Token API
+  phrasing_intents:
+  - id: getToken
+    intent: Get the Polly.help token
+    question: What scopes does my Polly.help token have?
+  - id: postToken
+    intent: Request a Polly.help token
+    question: How do I get an access token for the Polly.help service?
+  phrasing_ops: 2
+  slug: kpn-token-api
+- baseURL: https://api-prd.kpn.com/communication/weseedo/weseedodirect
+  baseurl_source: declared
+  description: The Users API from KPN, for users.
+  name: KPN Users API
+  phrasing_intents:
+  - id: getApiUsers
+    intent: List public users
+    question: Which users are available to me?
+  - id: postApiUsers
+    intent: Create a user in the API
+    question: How do I create a new user in the API with an email and role?
+  - id: getApiUsersById
+    intent: Get a user from the API
+    question: What details are returned for one API user?
+  - id: putApiUsersById
+    intent: Replace an API user
+    question: How do I overwrite an existing API user's details?
+  - id: deleteApiUsersById
+    intent: Delete an API user
+    question: How do I delete a user from the API?
+  - id: postManagementUsers
+    intent: Create a user in the management API
+    question: How do I create a user in the management API with a company ID?
+  - id: getManagementUsers
+    intent: List users in the management API
+    question: Which users appear in the management users list?
+  - id: getManagementUsersById
+    intent: Get a user from the management API
+    question: What details are returned for one management user?
+  phrasing_ops: 11
+  slug: kpn-users-api
+artifact_total: 293
 asyncapis:
 - description: ''
   name: Kpn Webhooks
@@ -1890,6 +1900,51 @@ collections:
   name: Speech To Text - Xdroid
   slug: open-xdroid-speech-to-text
 common:
+- group: agent
+  href: https://artifacts.apis.io/kpn/agentic-access/kpn-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/kpn-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/kpn/finops/kpn-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/kpn-finops.yml
+- group: design
+  href: https://artifacts.apis.io/kpn/rules/kpn-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/kpn-rules.yml
+- group: design
+  href: https://artifacts.apis.io/kpn/json-ld/kpn-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/kpn-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/kpn/vocabulary/kpn-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/kpn-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/kpn/hosts/kpn-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/kpn-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/kpn/integrations/kpn-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/kpn-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/kpn/vendors/kpn-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/kpn-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/kpn/packages/kpn-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/kpn-packages.yml
 - group: commercial
   title: ''
   type: Pricing
@@ -2120,11 +2175,6 @@ common:
   type: DomainSecurity
   url: security/kpn-domain-security.yml
 - group: auth
-  href: https://artifacts.apis.io/kpn/scopes/kpn-scopes.yml
-  title: ''
-  type: OAuthScopes
-  url: scopes/kpn-scopes.yml
-- group: auth
   href: https://artifacts.apis.io/kpn/authentication/kpn-authentication.yml
   title: ''
   type: Authentication
@@ -2181,10 +2231,6 @@ common:
   title: ''
   type: VulnerabilityDisclosure
   url: https://developer.kpn.com/page/responsible-disclosure
-- group: docs
-  title: ''
-  type: OpenAPIRepository
-  url: https://app.swaggerhub.com/search?owner=kpn
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -2292,15 +2338,6 @@ common:
   title: ''
   type: Webhooks
   url: asyncapi/kpn-webhooks.yml
-- group: agent
-  href: https://artifacts.apis.io/kpn/skills/_index.yml
-  title: ''
-  type: AgentSkill
-  url: skills/_index.yml
-- group: docs
-  title: ''
-  type: APIReference
-  url: https://app.swaggerhub.com/search?owner=kpn
 - group: commercial
   title: ''
   type: PrivacyPolicy
@@ -2329,6 +2366,14 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/kpn-eligibility.yml
+coverage:
+  checked: '2026-12-09'
+  detail: Developer portal at https://developer.kpn.com loads via JavaScript and provides no downloadable spec.
+  evidence:
+  - status: 200
+    url: https://developer.kpn.com
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-07-25'
 description: 'Koninklijke KPN N.V. is the incumbent telecommunications and IT provider of the Netherlands, operating the country''s national fixed (copper and fibre) and mobile networks and selling telephony, broadband, television, IoT connectivity and managed IT services to consumers, businesses and — through KPN Wholesale — to other operators. In the telecom API value chain KPN sits on the network-operator side, but it is a conspicuous exception to the carrier norm: rather than routing developers exclusively through aggregators, KPN runs a genuine self-serve developer portal at developer.kpn.com where anyone can register a free account, get a client ID and secret, test in a sandbox at no cost, and see per-transaction pricing, then upgrade to production via a KRN company number or an iDIN identity check. Thirty-four OpenAPI/Swagger definitions are published anonymously downloadable under KPN''s public SwaggerHub organisation, all fronted by an Apigee-style gateway at api-prd.kpn.com with
   OAuth 2.0 client-credentials. KPN is listed in the official CAMARA landscape as an operator and, with Odido and Vodafone under the COIN association and GSMA Open Gateway, launched CAMARA-standard fraud-prevention APIs for the Dutch market in October 2025; its SIM Swap definition points explicitly at github.com/camaraproject as its product documentation. KPN is not an Aduna shareholder and does not reach developers through that JV. Notably, KPN also resells Vonage and Apidaze CPaaS products through its own portal — the aggregator layer appearing inside the carrier''s own catalogue rather than the other way round.'
@@ -2341,6 +2386,426 @@ finops:
   slug: kpn-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/apis-json-logo.jpg
+json_schemas:
+- name: AccessTokenParams
+  property_count: 5
+  slug: kpn-access-token-params
+- name: AccessToken
+  property_count: 3
+  slug: kpn-access-token
+- name: ActivationResponse
+  property_count: 2
+  slug: kpn-activation-req
+- name: ActivationRequest
+  property_count: 1
+  slug: kpn-activation-resp
+- name: AppWebhookConfigRequest
+  property_count: 2
+  slug: kpn-app-webhook-config-request
+- name: AuthorizationRequest
+  property_count: 8
+  slug: kpn-authorization-request
+- name: AuthorizationResponse
+  property_count: 6
+  slug: kpn-authorization-response
+- name: BasketChange
+  property_count: 10
+  slug: kpn-basket-change
+- name: BasketSnapshot
+  property_count: 4
+  slug: kpn-basket-snapshot
+- name: BlockSimRequest
+  property_count: 2
+  slug: kpn-block-sim-request
+- name: carriervendor-cip-schema
+  property_count: 0
+  slug: kpn-carriervendor-cip-schema
+- name: carriervendor-fpi-schema
+  property_count: 0
+  slug: kpn-carriervendor-fpi-schema
+- name: ChangeBillingPeriodRequestParams
+  property_count: 2
+  slug: kpn-change-billing-period-request-params
+- name: commentcode-schema_2
+  property_count: 0
+  slug: kpn-commentcode-schema-2
+- name: ConnectivityPlan
+  property_count: 6
+  slug: kpn-connectivity-plan
+- name: ContractDetails
+  property_count: 30
+  slug: kpn-contract-details
+- name: ContractItem
+  property_count: 7
+  slug: kpn-contract-item
+- name: Contract
+  property_count: 10
+  slug: kpn-contract
+- name: ContractValidationRequest
+  property_count: 6
+  slug: kpn-contract-validation-request
+- name: ContractValidationResponse
+  property_count: 1
+  slug: kpn-contract-validation-response
+- name: copperinfo-schema_2
+  property_count: 4
+  slug: kpn-copperinfo-schema-2
+- name: copperinfo-schema
+  property_count: 4
+  slug: kpn-copperinfo-schema
+- name: CreateCostCenterRequestParams
+  property_count: 3
+  slug: kpn-create-cost-center-request-params
+- name: CreateSimSwapDate
+  property_count: 1
+  slug: kpn-create-sim-swap-date
+- name: CreateSubscriberRequestParams
+  property_count: 4
+  slug: kpn-create-subscriber-request-params
+- name: DataspaceInfo
+  property_count: 4
+  slug: kpn-dataspace-info
+- name: DeliveryAddressRequest
+  property_count: 11
+  slug: kpn-delivery-address-request
+- name: DeliveryAddressRequest
+  property_count: 11
+  slug: kpn-delivery-address-request1
+- name: DeliveryAddress
+  property_count: 12
+  slug: kpn-delivery-address
+- name: DeliveryReceipt
+  property_count: 9
+  slug: kpn-delivery-receipt
+- name: DemoResponseDtoOfDemoConsumersResponse
+  property_count: 1
+  slug: kpn-demo-response-dto-of-demo-consumers-response
+- name: DeviceAlarm
+  property_count: 16
+  slug: kpn-device-alarm
+- name: DeviceHealthStatistics
+  property_count: 4
+  slug: kpn-device-health-statistics
+- name: DeviceProfile
+  property_count: 3
+  slug: kpn-device-profile
+- name: Device
+  property_count: 28
+  slug: kpn-device
+- name: EditRolesRequest
+  property_count: 2
+  slug: kpn-edit-roles-request
+- name: fiberinfo-schema
+  property_count: 3
+  slug: kpn-fiberinfo-schema
+- name: fields_digits
+  property_count: 0
+  slug: kpn-fields-digits
+- name: The UUID of the call leg that the event relates to
+  property_count: 0
+  slug: kpn-fields-uuid
+- name: FrameStatistics
+  property_count: 15
+  slug: kpn-frame-statistics
+- name: GetAttachment200Response
+  property_count: 3
+  slug: kpn-get-attachment200-response
+- name: GetTicketUpdates200Response
+  property_count: 0
+  slug: kpn-get-ticket-updates200-response
+- name: GetTicket200Response
+  property_count: 1
+  slug: kpn-get-ticket200-response
+- name: graphql
+  property_count: 2
+  slug: kpn-graphql-payload
+- name: GripEntity
+  property_count: 10
+  slug: kpn-grip-entity
+- name: HardwareEnrollmentRequest
+  property_count: 2
+  slug: kpn-hardware-enrollment-request
+- name: HierarchyItemDetails
+  property_count: 6
+  slug: kpn-hierarchy-item-details
+- name: HierarchyItemOperationsAvailability
+  property_count: 6
+  slug: kpn-hierarchy-item-operations-availability
+- name: HierarchyOperationsAvailability
+  property_count: 5
+  slug: kpn-hierarchy-operations-availability
+- name: HSMGroup
+  property_count: 2
+  slug: kpn-hsmgroup
+- name: InboundMessage
+  property_count: 15
+  slug: kpn-inbound-message
+- name: InboundSms
+  property_count: 6
+  slug: kpn-inbound-sms
+- name: InsightsResponseNotify
+  property_count: 2
+  slug: kpn-insights-response-notify
+- name: InsightsResponse
+  property_count: 2
+  slug: kpn-insights-response
+- name: jobResult
+  property_count: 26
+  slug: kpn-job-result
+- name: Job
+  property_count: 30
+  slug: kpn-job
+- name: jobStatus
+  property_count: 1
+  slug: kpn-job-status
+- name: LinkSubscriberToGripRequestParams
+  property_count: 8
+  slug: kpn-link-subscriber-to-grip-request-params
+- name: MeetingResponse
+  property_count: 2
+  slug: kpn-meeting-response
+- name: MoveContractRequest
+  property_count: 5
+  slug: kpn-move-contract-request
+- name: MoveGroupsParams
+  property_count: 4
+  slug: kpn-move-groups-params
+- name: Application creation request
+  property_count: 3
+  slug: kpn-new-application
+- name: NewContract
+  property_count: 8
+  slug: kpn-new-contract
+- name: NewTicket
+  property_count: 11
+  slug: kpn-new-ticket
+- name: NewTicket200Response
+  property_count: 5
+  slug: kpn-new-ticket200-response
+- name: niResponseAsync
+  property_count: 5
+  slug: kpn-ni-response-async
+- name: niResponseBasic
+  property_count: 9
+  slug: kpn-ni-response-basic
+- name: OperationAvailability
+  property_count: 3
+  slug: kpn-operation-availability
+- name: OperationAvailability
+  property_count: 3
+  slug: kpn-operation-availability1
+- name: OperationsAvailability
+  property_count: 10
+  slug: kpn-operations-availability
+- name: OrderConfirmation
+  property_count: 1
+  slug: kpn-order-confirmation
+- name: OrderDetails1
+  property_count: 40
+  slug: kpn-order-details1
+- name: OrderSummary
+  property_count: 6
+  slug: kpn-order-summary
+- name: OrgWebhookConfigResponse
+  property_count: 6
+  slug: kpn-org-webhook-config-response
+- name: OrgWebhookConfigUpdate
+  property_count: 1
+  slug: kpn-org-webhook-config-update
+- name: Paged_Contract
+  property_count: 5
+  slug: kpn-paged-contract
+- name: Paged_Party
+  property_count: 5
+  slug: kpn-paged-party
+- name: PagedResult_ContractForOperation_
+  property_count: 2
+  slug: kpn-paged-result-contract-for-operation
+- name: PagedResult_Contract_
+  property_count: 2
+  slug: kpn-paged-result-contract
+- name: PagedResult_Invoice_
+  property_count: 2
+  slug: kpn-paged-result-invoice
+- name: PagedResult_Order_
+  property_count: 2
+  slug: kpn-paged-result-order
+- name: PagedResult_Product_1
+  property_count: 2
+  slug: kpn-paged-result-product-1
+- name: PagedResult_ReturnedHardwareServiceRequests_
+  property_count: 2
+  slug: kpn-paged-result-returned-hardware-service-requests
+- name: PagedResult_Role_
+  property_count: 2
+  slug: kpn-paged-result-role
+- name: PagedResult_ServiceRequest_
+  property_count: 2
+  slug: kpn-paged-result-service-request
+- name: PagedResult_Subscriber_
+  property_count: 2
+  slug: kpn-paged-result-subscriber
+- name: PagedResult_Template_
+  property_count: 2
+  slug: kpn-paged-result-template
+- name: PagedResult_VirtualHierarchyItem_
+  property_count: 2
+  slug: kpn-paged-result-virtual-hierarchy-item
+- name: Paged_ServiceConsumerParty
+  property_count: 5
+  slug: kpn-paged-service-consumer-party
+- name: Party
+  property_count: 11
+  slug: kpn-party
+- name: PollingResponse
+  property_count: 5
+  slug: kpn-polling-response
+- name: PortingOutRequest
+  property_count: 3
+  slug: kpn-porting-out-request
+- name: PrettyOrderDetails
+  property_count: 35
+  slug: kpn-pretty-order-details
+- name: ProductTreeItem
+  property_count: 12
+  slug: kpn-product-tree-item
+- name: RegisterWebhookResponse
+  property_count: 1
+  slug: kpn-register-webhook-response
+- name: ReplaceSimRequest
+  property_count: 7
+  slug: kpn-replace-sim-request
+- name: ReturnHardwareRequest
+  property_count: 6
+  slug: kpn-return-hardware-request
+- name: RoutingProfile
+  property_count: 8
+  slug: kpn-routing-profile
+- name: SendSMSResponse
+  property_count: 2
+  slug: kpn-send-smsresponse
+- name: SeparateFixedMobileRequest
+  property_count: 2
+  slug: kpn-separate-fixed-mobile-request
+- name: ServiceRequestDetails
+  property_count: 23
+  slug: kpn-service-request-details
+- name: SetDemoConsentRequest
+  property_count: 2
+  slug: kpn-set-demo-consent-request
+- name: signedInputUrl
+  property_count: 1
+  slug: kpn-signed-input-url
+- name: signedOutputUrl
+  property_count: 1
+  slug: kpn-signed-output-url
+- name: SigningKeyCreateRequest
+  property_count: 3
+  slug: kpn-signing-key-create-request
+- name: SigningKeyResponse
+  property_count: 4
+  slug: kpn-signing-key-response
+- name: SigningKeyRevealResponse
+  property_count: 5
+  slug: kpn-signing-key-reveal-response
+- name: SimSwapInfo
+  property_count: 1
+  slug: kpn-sim-swap-info
+- name: SIPAccountResponse
+  property_count: 0
+  slug: kpn-sipaccount-response
+- name: SubscriberDetails
+  property_count: 16
+  slug: kpn-subscriber-details
+- name: SubscriberOperationsAvailability
+  property_count: 4
+  slug: kpn-subscriber-operations-availability
+- name: TeamWebhookConfigRequest
+  property_count: 2
+  slug: kpn-team-webhook-config-request
+- name: TemplateDetailsWithLocations
+  property_count: 6
+  slug: kpn-template-details-with-locations
+- name: TemplateOverview
+  property_count: 4
+  slug: kpn-template-overview
+- name: TerminateContractRequest
+  property_count: 3
+  slug: kpn-terminate-contract-request
+- name: TerminationFee
+  property_count: 1
+  slug: kpn-termination-fee
+- name: ThresholdDetails
+  property_count: 3
+  slug: kpn-threshold-details
+- name: ThresholdRequestParams
+  property_count: 3
+  slug: kpn-threshold-request-params
+- name: Threshold
+  property_count: 4
+  slug: kpn-threshold
+- name: TokenResponse
+  property_count: 3
+  slug: kpn-token-response
+- name: UnassignContractsFromThresholdRequestParams
+  property_count: 1
+  slug: kpn-unassign-contracts-from-threshold-request-params
+- name: UnblockSimRequest
+  property_count: 2
+  slug: kpn-unblock-sim-request
+- name: UpdateContract
+  property_count: 8
+  slug: kpn-update-contract
+- name: UpdateTask
+  property_count: 10
+  slug: kpn-update-task
+- name: UpdateTicket
+  property_count: 7
+  slug: kpn-update-ticket
+- name: UpdateTicket200Response
+  property_count: 5
+  slug: kpn-update-ticket200-response
+- name: UsagesResponse
+  property_count: 3
+  slug: kpn-usages-response
+- name: Users_GetResponse
+  property_count: 2
+  slug: kpn-users-get-response
+- name: Users_GetUserByIdResponse
+  property_count: 2
+  slug: kpn-users-get-user-by-id-response
+- name: Users_POSTPUTResponse
+  property_count: 2
+  slug: kpn-users-postputresponse
+- name: VerifyCheckResponse
+  property_count: 3
+  slug: kpn-verify-check-response
+- name: VerifyControlResponse
+  property_count: 4
+  slug: kpn-verify-control-response
+- name: VerifyRequestResponse
+  property_count: 3
+  slug: kpn-verify-request-response
+- name: VerifySearchResponse
+  property_count: 11
+  slug: kpn-verify-search-response
+- name: VirtualHierarchyItem
+  property_count: 11
+  slug: kpn-virtual-hierarchy-item
+- name: voiceNames
+  property_count: 0
+  slug: kpn-voice-names
+- name: WebhookConfigResponse
+  property_count: 6
+  slug: kpn-webhook-config-response
+- name: XMLScriptingResponse
+  property_count: 0
+  slug: kpn-xmlscripting-response
+jsonld:
+- class_count: 120
+  name: Kpn Context
+  property_count: 283
+  slug: kpn-context
 layout: provider
 modified: '2026-07-25'
 name: KPN
@@ -2349,10 +2814,10 @@ network: true
 overview: 'KPN publishes 34 API contracts, indexed on the [APIs.io](https://apis.io/) network as 103 APIs, including Account API, Activation API, Alarm API, and 100 more. Tagged areas include Telecommunications, Netherlands, Mobile Network Operator, Broadband, and Network APIs.
 
 
-  The KPN catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The KPN catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  KPN''s developer surface includes pricing, authentication, documentation, getting-started guide, signup flow, engineering blog, support, and 86 more developer resources.'
+  KPN''s developer surface includes pricing, authentication, documentation, getting-started guide, signup flow, engineering blog, support, and 91 more developer resources.'
 plans:
 - name: KPN Plans Pricing
   plan_count: 2
@@ -2360,20 +2825,20 @@ plans:
 - name: KPN Price Estimates
   plan_count: 0
   slug: kpn-price-estimates
-random_paper: 17
+random_paper: 21
 rate_limits:
 - limit_count: 3
   name: KPN Rate Limits
   slug: kpn-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 107
+  effective_rule_count: 108
   extends:
   - spectral:oas
   name: KPN API Rules
-  rule_count: 66
+  rule_count: 67
   severity_counts:
-    error: 39
+    error: 40
     hint: 0
     info: 8
     warn: 19
@@ -2384,15 +2849,15 @@ scopes:
   slug: kpn-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: strong
-  composite: 65.5
+  band: exemplar
+  composite: 74.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.32
+      contribution: 4.7
       facet: regulatory
       mean: 20.4
-      score: 49.2
+      score: 51.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -2400,24 +2865,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 61.89
+    base: 70.79
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.51
+    uncapped: 74.78
   coverage:
-    artifact_dirs: 39
-    catalog_earned: 62.5
+    artifact_dirs: 45
+    catalog_earned: 83.8
     catalog_earned_first_party: 20.0
-    catalog_gap: 52.5
+    catalog_gap: 31.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 9.3
   facets:
-    access_clarity: 64.9
-    contract_governance: 31.8
-    contract_quality: 59.9
-    developer_ergonomics: 60.1
-    discoverability: 69.6
-    operational_transparency: 85.7
+    access_clarity: 70.2
+    contract_governance: 35.6
+    contract_quality: 73.3
+    developer_ergonomics: 80.7
+    discoverability: 62.5
+    operational_transparency: 90.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -2434,6 +2899,7 @@ score:
       reason: not_a_repo
   previous_composite: 65.5
   provenance:
+    agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
@@ -2441,16 +2907,16 @@ score:
       marker_coverage: 0.0
       total: 99
     mcp: derived
-    skills: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 49.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 51.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -2470,19 +2936,19 @@ security:
   summary_line: security.txt · contact published
 skill_count: 7
 skills:
-- name: Check broadband service and disturbances at a Dutch address
+- name: check-broadband-service-and-disturbances-at-a-dutch-address
   slug: kpn-address-service-check
-- name: Configure webhook delivery URL and payload privacy per application
+- name: configure-webhook-delivery-url-and-payload-privacy-per-applicati
   slug: kpn-configure-webhook-privacy
-- name: Onboard and monitor a LoRaWAN device on the KPN LoRa network
+- name: onboard-and-monitor-a-lorawan-device-on-the-kpn-lora-network
   slug: kpn-lora-device-onboarding
-- name: Rotate a KPN webhook signing key without missing a delivery
+- name: rotate-a-kpn-webhook-signing-key-without-missing-a-delivery
   slug: kpn-rotate-webhook-signing-key
-- name: Send an SMS over the KPN network and handle the delivery report
+- name: send-an-sms-over-the-kpn-network-and-handle-the-delivery-report
   slug: kpn-send-sms
-- name: Raise and track a KPN service ticket from your own ITSM
+- name: raise-and-track-a-kpn-service-ticket-from-your-own-itsm
   slug: kpn-servicenow-ticket
-- name: Check for a recent SIM swap before a high-risk action (CAMARA)
+- name: check-for-a-recent-sim-swap-before-a-high-risk-action-camara
   slug: kpn-sim-swap-check
 slug: kpn
 tags:

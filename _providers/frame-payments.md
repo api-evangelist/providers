@@ -13,13 +13,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.9
-  scored_at: '2026-11-28'
+  score: 28.0
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: The Frame REST API for payments, payouts, accounts, KYC/identity, disputes, subscriptions, invoices, and usage-based billing. Bearer secret-key auth over HTTPS; page-based pagination; HMAC-SHA256 sign
@@ -238,7 +240,7 @@ plans:
 - name: Frame Payments Price Estimates
   plan_count: 0
   slug: frame-payments-price-estimates
-random_paper: 19
+random_paper: 21
 score:
   band: strong
   composite: 55.2
@@ -250,9 +252,9 @@ score:
       mean: 19.5
       score: 29.5
       weight: 0.15
-    base: 53.68
+    base: 53.74
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.18
+    uncapped: 55.24
   coverage:
     artifact_dirs: 27
     catalog_earned: 52.0
@@ -265,7 +267,7 @@ score:
     access_clarity: 78.7
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 85.7
+    developer_ergonomics: 86.0
     discoverability: 73.2
     operational_transparency: 11.9
   previous_composite: 55.2
@@ -278,8 +280,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 29.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

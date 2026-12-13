@@ -23,6 +23,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 11.8
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: ILAB's datasets are served through the U.S. Department of Labor Open Data Portal API (https://apiprod.dol.gov/v4) under the agency segment 'ilab'. The catalogue route /v4/datasets answers anonymously;
@@ -218,7 +220,7 @@ plans:
 - name: Bureau of International Labor Affairs Plans Pricing
   plan_count: 1
   slug: bureau-of-international-labor-affairs-plans-pricing
-random_paper: 5
+random_paper: 1
 rate_limits:
 - limit_count: 1
   name: Bureau of International Labor Affairs Rate Limits
@@ -234,9 +236,9 @@ score:
       mean: 13.3
       score: 26.5
       weight: 0.15
-    base: 24.54
+    base: 24.48
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.52
+    uncapped: 26.46
   coverage:
     artifact_dirs: 20
     catalog_earned: 53.0
@@ -249,7 +251,7 @@ score:
     access_clarity: 31.9
     contract_governance: 18.2
     contract_quality: 7.8
-    developer_ergonomics: 11.9
+    developer_ergonomics: 11.6
     discoverability: 73.2
     operational_transparency: 33.3
   jurisdiction:
@@ -268,8 +270,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 26.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

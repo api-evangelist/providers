@@ -4,9 +4,9 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium (free trial) · Self-serve signup
+  label: Paid (free trial) · Self-serve signup
   onboarding: self-serve
-  pricing: freemium
+  pricing: paid
   public: false
   source:
   - plans
@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 6.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: The NeuBird production-operations API — projects, connections, investigation sessions, and root-cause analysis. Documented and driven through the official MCP server; authenticated with an Auth0-issue
@@ -175,6 +177,14 @@ common:
   title: ''
   type: Attestations
   url: compliance/neubird-compliance.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/neubirdai/falconclaw-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/neubirdai/langfuse
 created: '2026-07-17'
 description: NeuBird AI is "The Production Operations Agent" — an autonomous AI SRE platform that investigates, triages, and resolves production incidents. It connects to an organization's existing observability and operations stack (Datadog, Splunk, CloudWatch, PagerDuty, ServiceNow, Slack, Kubernetes, AWS, Azure, OpenShift and 30+ other tools) and delivers evidence-backed root-cause analysis in under three minutes without human investigation for L1/L2 incidents. NeuBird exposes its capabilities to developers and AI assistants through an official Model Context Protocol (MCP) server (@neubirdai/mcp-server-neubird, 33 tools), the NeuBird API at api.neubird.ai (Auth0-issued JWT bearer auth), a published community Agent Skills hub (FalconClaw SkillsHub, 17 skills), and the Neubird Falcon desktop workspace. Backed by Mayfield.
 finops:
@@ -198,7 +208,7 @@ network: true
 overview: 'Neubird is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, AI SRE, Incident Response, and Observability.
 
 
-  Neubird''s developer surface includes documentation, API reference, quickstart, authentication, sandbox, engineering blog, pricing, and 20 more developer resources.'
+  Neubird''s developer surface includes documentation, API reference, quickstart, authentication, sandbox, engineering blog, pricing, and 22 more developer resources.'
 plans:
 - name: Neubird Plans Pricing
   plan_count: 2
@@ -206,7 +216,7 @@ plans:
 random_paper: 17
 score:
   band: thin
-  composite: 38.8
+  composite: 38.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -215,9 +225,9 @@ score:
       mean: 15.1
       score: 21.8
       weight: 0.15
-    base: 37.77
+    base: 37.39
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.77
+    uncapped: 38.39
   coverage:
     artifact_dirs: 21
     catalog_earned: 45.0
@@ -225,12 +235,12 @@ score:
     catalog_gap: 70.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.4
   facets:
     access_clarity: 59.6
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 78.6
+    developer_ergonomics: 76.7
     discoverability: 73.2
     operational_transparency: 4.8
   previous_composite: 38.8
@@ -244,8 +254,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 21.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.6
-  scored_at: '2026-11-28'
+  score: 30.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -214,6 +216,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/turbopuffer-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/turbopuffer/skills
 created: '2026-05-23'
 description: turbopuffer is a serverless search engine that combines vector and full-text (BM25) search built from first principles directly on object storage. It exposes a single REST API organized around namespaces — each namespace stores documents with vector embeddings, attributes, and full-text indexes — and supports approximate nearest neighbor, full-text BM25, and hybrid query patterns with attribute filtering, ranking, and aggregation. The platform is used in production by Anthropic, Cursor, Notion, Linear, Superhuman, Pylon, Readwise, and Telus, and handles 4T+ documents, 10M+ writes/s, and 25k+ queries/s across customer fleets. Official client libraries ship for Python, TypeScript, Go, Java, Ruby, and C#, generated from a public OpenAPI 3.1 specification via Stainless. Pricing is tiered (Launch, Scale, Enterprise) with usage-based metering on storage, writes, and queries on top of monthly minimums.
 finops:
@@ -236,7 +242,7 @@ overview: 'turbopuffer publishes 1 API contract, indexed on the [APIs.io](https:
   The turbopuffer catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  turbopuffer''s developer surface includes authentication, documentation, GitHub presence, pricing, engineering blog, and 22 more developer resources.'
+  turbopuffer''s developer surface includes authentication, documentation, GitHub presence, pricing, engineering blog, and 23 more developer resources.'
 plans:
 - name: turbopuffer Plans Pricing
   plan_count: 4
@@ -244,7 +250,7 @@ plans:
 - name: turbopuffer Price Estimates
   plan_count: 0
   slug: turbopuffer-price-estimates
-random_paper: 8
+random_paper: 0
 rate_limits:
 - limit_count: 3
   name: turbopuffer Rate Limits
@@ -264,7 +270,7 @@ rules:
   slug: turbopuffer-rules
 score:
   band: developing
-  composite: 49.4
+  composite: 50.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -274,7 +280,7 @@ score:
       score: 14.5
       weight: 0.15
     - against: base
-      contribution: 3.87
+      contribution: 3.76
       facet: open_source
       score: 85.0
       weight: 0.1
@@ -284,9 +290,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 46.33
+    base: 47.43
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.4
+    uncapped: 50.39
   coverage:
     artifact_dirs: 25
     catalog_earned: 59.5
@@ -294,12 +300,12 @@ score:
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.0
   facets:
     access_clarity: 59.6
     contract_governance: 13.6
     contract_quality: 54.7
-    developer_ergonomics: 35.7
+    developer_ergonomics: 41.2
     discoverability: 73.2
     operational_transparency: 35.7
   open_source:
@@ -319,8 +325,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 14.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

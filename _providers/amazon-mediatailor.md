@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.0
-  scored_at: '2026-11-28'
+  score: 32.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 32
   human_in_the_loop: 1
@@ -57,56 +59,201 @@ apis:
   baseurl_source: declared
   description: The Channel API from Amazon MediaTailor — 6 operation(s) for channel.
   name: Amazon MediaTailor Channel API
+  phrasing_intents:
+  - id: CreateChannel
+    intent: Create a channel
+    question: How do I create a channel that plays programs back-to-back?
+  - id: DescribeChannel
+    intent: Get a channel's configuration
+    question: What outputs and playback mode does a MediaTailor channel use?
+  - id: UpdateChannel
+    intent: Update a channel's outputs
+    question: How do I change the output properties of an existing channel?
+  - id: DeleteChannel
+    intent: Delete a channel
+    question: How do I delete a channel I no longer need?
+  - id: GetChannelSchedule
+    intent: Get a channel's schedule
+    question: What programs are scheduled on a channel over the next hour?
+  - id: StartChannel
+    intent: Start a channel
+    question: How do I start a channel so it begins playing?
+  - id: StopChannel
+    intent: Stop a channel
+    question: How do I stop a channel from playing?
+  - id: PutChannelPolicy
+    intent: Set a channel's IAM policy
+    question: How do I grant a role access to a channel?
+  phrasing_ops: 14
   slug: amazon-mediatailor-channel-api
 - baseURL: https://api.mediatailor.{region}.amazonaws.com
   baseurl_source: declared
   description: The Channels API from Amazon MediaTailor — 1 operation(s) for channels.
   name: Amazon MediaTailor Channels API
+  phrasing_intents:
+  - id: CreateChannel
+    intent: Create a MediaTailor live channel
+    question: How do I create a live channel to deliver linear or looped ads?
+  - id: DescribeChannel
+    intent: Get a MediaTailor channel
+    question: What outputs and settings does a MediaTailor channel have?
+  - id: UpdateChannel
+    intent: Update a MediaTailor channel
+    question: How do I change the outputs of a channel?
+  - id: DeleteChannel
+    intent: Delete a MediaTailor channel
+    question: How do I delete a channel I no longer need?
+  - id: ListChannels
+    intent: List MediaTailor channels
+    question: Which channels are set up in my account?
+  phrasing_ops: 5
   slug: amazon-mediatailor-channels-api
 - baseURL: https://api.mediatailor.{region}.amazonaws.com
   baseurl_source: declared
   description: The Tags API from Amazon MediaTailor — 2 operation(s) for tags.
   name: Amazon MediaTailor Tags API
+  phrasing_intents:
+  - id: ListTagsForResource
+    intent: List tags on a MediaTailor resource
+    question: Which tags are attached to a MediaTailor channel or program?
+  - id: TagResource
+    intent: Tag a MediaTailor resource
+    question: How do I add tags to a MediaTailor channel for cost tracking?
+  - id: UntagResource
+    intent: Remove tags from a MediaTailor resource
+    question: How do I remove a tag from a MediaTailor channel?
+  phrasing_ops: 3
   slug: amazon-mediatailor-tags-api
 - baseURL: https://api.mediatailor.{region}.amazonaws.com
   baseurl_source: declared
   description: The Alerts API from Amazon MediaTailor — 1 operation(s) for alerts.
   name: Amazon MediaTailor Alerts API
+  phrasing_intents:
+  - id: ListAlerts
+    intent: List alerts on a channel assembly
+    question: What alerts are firing on a MediaTailor channel assembly?
+  phrasing_ops: 1
   slug: amazon-mediatailor-alerts-api
 - baseURL: https://api.mediatailor.{region}.amazonaws.com
   baseurl_source: declared
   description: The Mediatailor Function API from Amazon MediaTailor — 1 operation(s) for mediatailor function.
   name: Amazon MediaTailor Mediatailor Function API
+  phrasing_intents:
+  - id: PutFunction
+    intent: Create or update a MediaTailor function
+    question: How do I create a reusable function that runs at ad insertion hooks?
+  - id: GetFunction
+    intent: Get a MediaTailor function
+    question: What is the configuration of a MediaTailor function?
+  - id: DeleteFunction
+    intent: Delete a MediaTailor function
+    question: How do I delete a function I no longer use?
+  - id: ListFunctions
+    intent: List all MediaTailor functions
+    question: Which functions exist in my MediaTailor account?
+  phrasing_ops: 4
   slug: amazon-mediatailor-function-api
 - baseURL: https://api.mediatailor.{region}.amazonaws.com
   baseurl_source: declared
   description: The Configure Logs API from Amazon MediaTailor — 2 operation(s) for configure logs.
   name: Amazon MediaTailor Configure Logs API
+  phrasing_intents:
+  - id: ConfigureLogsForPlaybackConfiguration
+    intent: Configure where playback session logs are sent
+    question: How do I send playback session logs from MediaTailor to CloudWatch Logs?
+  - id: ConfigureLogsForChannel
+    intent: Configure CloudWatch logs for a channel
+    question: How do I turn on CloudWatch logging for a channel?
+  phrasing_ops: 2
   slug: amazon-mediatailor-configure-logs-api
 - baseURL: https://api.mediatailor.{region}.amazonaws.com
   baseurl_source: declared
   description: The Playback Configuration API from Amazon MediaTailor — 2 operation(s) for playback configuration.
   name: Amazon MediaTailor Playback Configuration API
+  phrasing_intents:
+  - id: PutPlaybackConfiguration
+    intent: Create a playback configuration
+    question: How do I set up a playback configuration for ad stitching?
+  - id: GetPlaybackConfiguration
+    intent: Get a playback configuration
+    question: What ad decision server and insertion mode does a playback configuration use?
+  - id: DeletePlaybackConfiguration
+    intent: Delete a playback configuration
+    question: How do I delete a playback configuration I no longer use?
+  - id: ListPlaybackConfigurations
+    intent: List playback configurations
+    question: Which playback configurations exist in my MediaTailor account?
+  phrasing_ops: 4
   slug: amazon-mediatailor-playback-configuration-api
 - baseURL: https://api.mediatailor.{region}.amazonaws.com
   baseurl_source: declared
   description: The Playback Configurations API from Amazon MediaTailor — 1 operation(s) for playback configurations.
   name: Amazon MediaTailor Playback Configurations API
+  phrasing_intents:
+  - id: ListPlaybackConfigurations
+    intent: List playback configurations
+    question: What playback configurations are set up in MediaTailor?
+  phrasing_ops: 1
   slug: amazon-mediatailor-playback-configurations-api
 - baseURL: https://api.mediatailor.{region}.amazonaws.com
   baseurl_source: declared
   description: The Prefetch Schedule API from Amazon MediaTailor — 2 operation(s) for prefetch schedule.
   name: Amazon MediaTailor Prefetch Schedule API
+  phrasing_intents:
+  - id: CreatePrefetchSchedule
+    intent: Create a prefetch schedule
+    question: How do I tell MediaTailor to prefetch ads before an ad break?
+  - id: GetPrefetchSchedule
+    intent: Get a playback configuration's prefetch schedule
+    question: How do I see the prefetch schedule for a playback configuration?
+  - id: DeletePrefetchSchedule
+    intent: Delete a prefetch schedule
+    question: How do I remove an ad prefetch schedule?
+  - id: ListPrefetchSchedules
+    intent: List prefetch schedules for a playback configuration
+    question: Which ad prefetch schedules exist for a playback configuration?
+  phrasing_ops: 4
   slug: amazon-mediatailor-prefetch-schedule-api
 - baseURL: https://api.mediatailor.{region}.amazonaws.com
   baseurl_source: declared
   description: The Source Location API from Amazon MediaTailor — 5 operation(s) for source location.
   name: Amazon MediaTailor Source Location API
+  phrasing_intents:
+  - id: CreateSourceLocation
+    intent: Create a source location
+    question: How do I create a container for sources?
+  - id: DescribeSourceLocation
+    intent: Get a source location
+    question: What HTTP configuration does a source location use?
+  - id: UpdateSourceLocation
+    intent: Update a source location's HTTP settings
+    question: How do I change the HTTP configuration of a source location?
+  - id: DeleteSourceLocation
+    intent: Delete a source location
+    question: How do I remove a source location?
+  - id: ListSourceLocations
+    intent: List source locations
+    question: Which source locations exist in my account?
+  - id: CreateLiveSource
+    intent: Create a live source
+    question: How do I add a live source to a source location?
+  - id: DescribeLiveSource
+    intent: Get a live source
+    question: What HTTP package configurations does a live source use?
+  - id: UpdateLiveSource
+    intent: Update a live source's HTTP packages
+    question: How do I change the HTTP package configurations of a live source?
+  phrasing_ops: 15
   slug: amazon-mediatailor-source-location-api
 - baseURL: https://api.mediatailor.{region}.amazonaws.com
   baseurl_source: declared
   description: The Source Locations API from Amazon MediaTailor — 1 operation(s) for source locations.
   name: Amazon MediaTailor Source Locations API
+  phrasing_intents:
+  - id: ListSourceLocations
+    intent: List source locations for a channel
+    question: Which source locations are defined for my MediaTailor channel?
+  phrasing_ops: 1
   slug: amazon-mediatailor-source-locations-api
 artifact_total: 574
 collections:
@@ -2038,7 +2185,7 @@ plans:
 - name: Amazon MediaTailor Plans Pricing
   plan_count: 10
   slug: amazon-mediatailor-plans-pricing
-random_paper: 8
+random_paper: 6
 rate_limits:
 - limit_count: 4
   name: Amazon MediaTailor Rate Limits
@@ -2081,7 +2228,7 @@ rules:
   slug: amazon-mediatailor-spectral-rules
 score:
   band: exemplar
-  composite: 76.8
+  composite: 77.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -2096,22 +2243,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 74.45
+    base: 74.7
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 76.78
+    uncapped: 77.02
   coverage:
-    artifact_dirs: 47
+    artifact_dirs: 48
     catalog_earned: 91.0
     catalog_earned_first_party: 24.0
     catalog_gap: 24.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 93.6
     contract_governance: 31.8
-    contract_quality: 77.7
-    developer_ergonomics: 74.4
+    contract_quality: 78.2
+    developer_ergonomics: 75.0
     discoverability: 83.3
     operational_transparency: 71.4
   previous_composite: 76.8
@@ -2121,8 +2268,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 91.7
-      total: 12
+      marker_coverage: 100.0
+      total: 11
     mcp: first-party
     skills: derived
   regulatory:
@@ -2131,8 +2278,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

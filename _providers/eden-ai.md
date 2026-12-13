@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: true
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.8
-  scored_at: '2026-11-28'
+  score: 48.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 131
   human_in_the_loop: 0
@@ -1489,6 +1491,22 @@ common:
   title: ''
   type: DataLicense
   url: data-license/eden-ai-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/edenai/edenai-skill
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/edenai/agent-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.edenai.co/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://edenai.co/.well-known/agent-skills/index.json
 created: '2025-02-09'
 description: 'Eden AI is a French AI gateway that puts one API, one key and one invoice in front of 500+ AI models from 50+ providers. Its v3 surface is deliberately OpenAI-wire-compatible — chat completions, responses, embeddings, moderations, images and audio — with an Anthropic Messages pass-through alongside it, so existing SDK code moves over by swapping a base URL. A single model-routed Universal AI endpoint covers the expert models that are not LLMs: OCR and document parsing, image and video analysis, speech, translation, text analysis and web research, synchronously or as async jobs with signed webhooks. Routing, provider fallback, response caching, per-key budgets, guardrails and per-request cost reporting are built into the gateway, and an EU endpoint restricts processing to providers cleared for European data residency.'
 finops:
@@ -1515,7 +1533,7 @@ overview: 'Eden AI publishes 13 API contracts, indexed on the [APIs.io](https://
   The Eden AI catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Eden AI''s developer surface includes authentication, pricing, documentation, engineering blog, API reference, getting-started guide, support, and 37 more developer resources.'
+  Eden AI''s developer surface includes authentication, pricing, documentation, engineering blog, API reference, getting-started guide, support, and 41 more developer resources.'
 plans:
 - name: Eden AI Plans Pricing
   plan_count: 2
@@ -1523,7 +1541,7 @@ plans:
 - name: Eden AI Price Estimates
   plan_count: 0
   slug: eden-ai-price-estimates
-random_paper: 9
+random_paper: 15
 rate_limits:
 - limit_count: 2
   name: Eden AI Rate Limits
@@ -1548,7 +1566,7 @@ scopes:
   summary_line: 4 scopes
 score:
   band: strong
-  composite: 64.3
+  composite: 63.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1563,22 +1581,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 62.6
+    base: 61.52
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.26
+    uncapped: 63.19
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 42
     catalog_earned: 63.5
     catalog_earned_first_party: 16.0
     catalog_gap: 51.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.3
   facets:
     access_clarity: 76.6
     contract_governance: 31.8
-    contract_quality: 60.4
-    developer_ergonomics: 78.6
+    contract_quality: 61.3
+    developer_ergonomics: 72.1
     discoverability: 80.0
     operational_transparency: 35.7
   jurisdiction:
@@ -1592,15 +1610,15 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 64.3
+  previous_composite: 64.5
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 89
+      marker_coverage: 15.0
+      total: 80
     mcp: first-party
     skills: first-party
   regulatory:
@@ -1609,8 +1627,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

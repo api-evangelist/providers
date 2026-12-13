@@ -10,13 +10,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.9
-  scored_at: '2026-11-28'
+  score: 28.0
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: API reference for Sugufax online fax service.
@@ -138,7 +140,7 @@ overview: 'SuguFAX is listed with 1 API on the [APIs.io](https://apis.io/) netwo
 
 
   SuguFAX''s developer surface includes engineering blog and 13 more developer resources.'
-random_paper: 17
+random_paper: 15
 score:
   band: emerging
   composite: 14.0
@@ -150,9 +152,9 @@ score:
       mean: 15.1
       score: 12.7
       weight: 0.15
-    base: 14.39
+    base: 14.35
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 14.03
+    uncapped: 13.99
   coverage:
     artifact_dirs: 15
     catalog_earned: 32.0
@@ -165,7 +167,7 @@ score:
     access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 8.8
+    developer_ergonomics: 8.6
     discoverability: 66.7
     operational_transparency: 0.0
   jurisdiction:
@@ -185,8 +187,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 12.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

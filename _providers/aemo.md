@@ -17,12 +17,14 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.4
-  scored_at: '2026-11-28'
+  score: 38.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 134
   human_in_the_loop: 9
@@ -365,7 +368,7 @@ apis:
   description: WEMDE TradingDayReport
   name: AEMO WEMDE TradingDayReport API
   slug: aemo-wemde-tradingdayreport-api
-artifact_total: 154
+artifact_total: 174
 asyncapis:
 - description: ''
   name: Aemo Ehub Events
@@ -600,6 +603,41 @@ collections:
   name: WEMDE TradingDayReport
   slug: open-aemo-wemde-tradingdayreport-external-v1
 common:
+- group: agent
+  href: https://artifacts.apis.io/aemo/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/aemo/rules/aemo-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/aemo-rules.yml
+- group: design
+  href: https://artifacts.apis.io/aemo/json-ld/aemo-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/aemo-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/aemo/vocabulary/aemo-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/aemo-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/aemo/errors/aemo-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/aemo-problem-types.yml
+- group: other
+  href: https://artifacts.apis.io/aemo/hosts/aemo-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/aemo-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/aemo/vendors/aemo-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/aemo-vendors.yml
 - group: other
   href: https://artifacts.apis.io/aemo/capabilities/aemo-capability-edges.yml
   title: ''
@@ -775,11 +813,6 @@ common:
   title: ''
   type: Lifecycle
   url: lifecycle/aemo-lifecycle.yml
-- group: operate
-  href: https://artifacts.apis.io/aemo/changelog/aemo-changelog.yml
-  title: ''
-  type: ChangeLog
-  url: changelog/aemo-changelog.yml
 - group: design
   href: https://artifacts.apis.io/aemo/conformance/aemo-conformance.yml
   title: ''
@@ -800,11 +833,6 @@ common:
   title: ''
   type: Sandbox
   url: sandbox/aemo-sandbox.yml
-- group: build
-  href: https://artifacts.apis.io/aemo/packages/aemo-packages.yml
-  title: ''
-  type: Packages
-  url: packages/aemo-packages.yml
 - group: agent
   href: https://artifacts.apis.io/aemo/well-known/aemo-well-known.yml
   title: ''
@@ -820,40 +848,98 @@ common:
   title: ''
   type: VulnerabilityDisclosure
   url: security/aemo-vulnerability-disclosure.yml
-- group: agent
-  href: https://artifacts.apis.io/aemo/llms/aemo-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/aemo-llms.txt
 - group: design
   href: https://artifacts.apis.io/aemo/asyncapi/aemo-ehub-events.yml
   title: ''
   type: Webhooks
   url: asyncapi/aemo-ehub-events.yml
 - group: agent
-  href: https://artifacts.apis.io/aemo/skills/_index.yml
-  title: ''
-  type: AgentSkill
-  url: skills/_index.yml
-- group: agent
   href: https://artifacts.apis.io/aemo/mcp/aemo-mcp.yml
   title: ''
   type: MCPCandidate
   url: mcp/aemo-mcp.yml
-- group: build
-  href: https://artifacts.apis.io/aemo/mcp/aemo-tool-crosswalk.yml
-  title: ''
-  type: ToolCrosswalk
-  url: mcp/aemo-tool-crosswalk.yml
 - group: other
   href: https://artifacts.apis.io/aemo/privacy/aemo-privacy-policy.yml
   title: ''
   type: DataProcessing
   url: privacy/aemo-privacy-policy.yml
+coverage:
+  checked: '2026-12-07'
+  detail: AEMO's documentation pages and OpenAPI endpoints return JavaScript challenges or redirects, preventing automated retrieval of specs.
+  evidence:
+  - status: 403
+    url: https://aemo.com.au/openapi.json
+  - status: 0
+    url: https://visualisations.aemo.com.au/openapi.json
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-07-27'
 description: 'AEMO, the Australian Energy Market Operator, is the independent system and market operator for Australia''s electricity and gas systems — it dispatches and prices the National Electricity Market across Queensland, New South Wales, Victoria, South Australia and Tasmania every five minutes, runs the Wholesale Electricity Market and the Gas Bulletin Board in Western Australia, operates the Victorian gas declared wholesale market and the Gas Supply Hubs, maintains the MSATS metering registry and the national Distributed Energy Resources register, and publishes the Integrated System Plan. It sits at the centre of the value chain: it does not generate, network or retail energy, it clears the market and holds the settlement-grade metering data that every other participant depends on. Under the Consumer Data Right extended to energy, AEMO is the designated SECONDARY data holder and gateway — retailers are the primary data holders, and AEMO serves NMI standing data, distributed energy
   resource records and up to twenty-four months of interval meter data through mandated Consumer Data Standards endpoints. Its API posture splits cleanly in two, and the split is the whole story: the market-data half is genuinely, radically open — 103 live NEMWeb report directories plus 68 archive directories of dispatch, price, demand, bidding, constraint and settlement data downloadable by anyone with no key, no account and no licence, alongside anonymous JSON endpoints behind the public NEM dashboard; the participant and consumer half is completely closed — a public developer portal at dev.aemo.com.au catalogues 74 APIs and 771 operations that anyone may read, but every one of them requires registration as an AEMO market participant, a Participant ID, MSATS user rights and an AEMO-signed mutual-TLS client certificate, and the OpenAPI documents the portal exports publicly are empty shells that declare zero paths and point at internal hostnames.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/aemo.png
+json_schemas:
+- name: EnergyAccountDetailResponseV4
+  property_count: 3
+  slug: aemo-energy-account-detail-response-v4
+- name: EnergyAccountListResponseV2
+  property_count: 3
+  slug: aemo-energy-account-list-response-v2
+- name: EnergyBalanceListResponse
+  property_count: 3
+  slug: aemo-energy-balance-list-response
+- name: EnergyBalanceResponse
+  property_count: 3
+  slug: aemo-energy-balance-response
+- name: EnergyBillingListResponseV3
+  property_count: 3
+  slug: aemo-energy-billing-list-response-v3
+- name: EnergyConcessionsResponse
+  property_count: 3
+  slug: aemo-energy-concessions-response
+- name: EnergyDerDetailResponse
+  property_count: 3
+  slug: aemo-energy-der-detail-response
+- name: EnergyDerListResponse
+  property_count: 3
+  slug: aemo-energy-der-list-response
+- name: EnergyInvoiceListResponse
+  property_count: 3
+  slug: aemo-energy-invoice-list-response
+- name: EnergyPaymentScheduleResponse
+  property_count: 3
+  slug: aemo-energy-payment-schedule-response
+- name: EnergyPlanListResponse
+  property_count: 3
+  slug: aemo-energy-plan-list-response
+- name: EnergyPlanResponseV3
+  property_count: 3
+  slug: aemo-energy-plan-response-v3
+- name: EnergyServicePointDetailResponseV2
+  property_count: 3
+  slug: aemo-energy-service-point-detail-response-v2
+- name: EnergyServicePointListResponseV2
+  property_count: 3
+  slug: aemo-energy-service-point-list-response-v2
+- name: EnergyUsageListResponse
+  property_count: 3
+  slug: aemo-energy-usage-list-response
+- name: ResponseCommonCustomerDetailV2
+  property_count: 3
+  slug: aemo-response-common-customer-detail-v2
+- name: ResponseCommonCustomer
+  property_count: 3
+  slug: aemo-response-common-customer
+- name: ResponseCommonDiscoveryStatus
+  property_count: 3
+  slug: aemo-response-common-discovery-status
+- name: ResponseDiscoveryOutagesList
+  property_count: 3
+  slug: aemo-response-discovery-outages-list
+jsonld:
+- class_count: 120
+  name: Aemo Context
+  property_count: 309
+  slug: aemo-context
 layout: provider
 modified: '2026-07-27'
 name: AEMO
@@ -862,11 +948,11 @@ network: true
 overview: 'AEMO publishes 76 API contracts, indexed on the [APIs.io](https://apis.io/) network as 63 APIs, including B2 B Messaging Pull API, B2 M Messaging Pull API, B2 M Messaging Sync API, and 60 more. Tagged areas include Energy, Australia, Electricity, Gas, and Energy Markets.
 
 
-  The AEMO catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The AEMO catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  AEMO''s developer surface includes authentication, documentation, API reference, getting-started guide, signup flow, support, engineering blog, and 49 more developer resources.'
-random_paper: 2
+  AEMO''s developer surface includes authentication, documentation, API reference, getting-started guide, signup flow, support, engineering blog, and 51 more developer resources.'
+random_paper: 26
 rate_limits:
 - limit_count: 0
   name: AEMO Rate Limits
@@ -891,7 +977,7 @@ scopes:
   summary_line: 2 scopes · clientCredentials/authorizationCode
 score:
   band: strong
-  composite: 54.8
+  composite: 58.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -906,22 +992,22 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 50.49
+    base: 54.42
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.81
+    uncapped: 58.74
   coverage:
-    artifact_dirs: 34
-    catalog_earned: 49.5
+    artifact_dirs: 38
+    catalog_earned: 69.5
     catalog_earned_first_party: 5.0
-    catalog_gap: 65.5
+    catalog_gap: 45.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.9
   facets:
     access_clarity: 31.9
     contract_governance: 33.3
-    contract_quality: 50.5
-    developer_ergonomics: 70.8
+    contract_quality: 63.9
+    developer_ergonomics: 73.7
     discoverability: 71.4
     operational_transparency: 47.6
   jurisdiction:
@@ -941,15 +1027,15 @@ score:
       marker_coverage: 0.0
       total: 60
     mcp: derived
-    skills: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 39.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -963,26 +1049,26 @@ security:
 - kind: domain-security
   name: AEMO Domain Security
   slug: aemo-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+  summary_line: TLSv1.3 · DNSSEC · DMARC
 - kind: vulnerability-disclosure
   name: AEMO Vulnerability Disclosure
   slug: aemo-vulnerability-disclosure
-  summary_line: Hackerone · security.txt · contact published
+  summary_line: security.txt · contact published
 skill_count: 7
 skills:
-- name: Read Consumer Data Right energy data from AEMO
+- name: read-consumer-data-right-energy-data-from-aemo
   slug: aemo-cdr-energy-data-sharing
-- name: Maintain DER Register installation and NMI records
+- name: maintain-der-register-installation-and-nmi-records
   slug: aemo-der-register-installation
-- name: Exchange B2B and B2M messages through the AEMO e-Hub
+- name: exchange-b2b-and-b2m-messages-through-the-aemo-e-hub
   slug: aemo-ehub-b2b-messaging
-- name: Pull Gas Bulletin Board reports
+- name: pull-gas-bulletin-board-reports
   slug: aemo-gas-bulletin-board-reports
-- name: Lodge and manage network and generator outages
+- name: lodge-and-manage-network-and-generator-outages
   slug: aemo-manage-network-outages
-- name: Submit and verify NEM dispatch bids and offers
+- name: submit-and-verify-nem-dispatch-bids-and-offers
   slug: aemo-submit-nem-dispatch-bids
-- name: Manage AEMO-signed TLS client certificates
+- name: manage-aemo-signed-tls-client-certificates
   slug: aemo-tls-certificate-lifecycle
 slug: aemo
 tags:

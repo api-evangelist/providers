@@ -15,13 +15,14 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.5
-  scored_at: '2026-11-28'
+  score: 29.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -80,7 +82,7 @@ apis:
   description: Vessel port call management and planning
   name: Navis (Kaleris) Vessel Visits API
   slug: navis-vessel-visits-api
-artifact_total: 26
+artifact_total: 27
 collections:
 - collection_type: postman
   name: Navis N4 Terminal Operating System REST Gate API
@@ -116,6 +118,77 @@ collections:
   name: Navis N4 Terminal Operating System REST Gate Vessel Visits API
   slug: open-navis-vessel-visits-api
 common:
+- group: design
+  href: https://artifacts.apis.io/navis/rules/navis-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/navis-rules.yml
+- group: design
+  href: https://artifacts.apis.io/navis/rules/navis-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/navis-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/navis/json-ld/navis-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/navis-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/navis/vocabulary/navis-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/navis-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/navis/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/navis/data-model/navis-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/navis-data-model.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://kaleris.com/compliance/
+- group: design
+  href: https://artifacts.apis.io/navis/errors/navis-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/navis-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/navis/conformance/navis-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/navis-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/navis/well-known/navis-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/navis-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/navis/hosts/navis-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/navis-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/navis/vendors/navis-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/navis-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://kaleris.com/news/
+- group: start
+  title: ''
+  type: Login
+  url: https://kaleris.com/login/
+- group: other
+  title: ''
+  type: Leadership
+  url: https://kaleris.com/company/leadership/
 - group: commercial
   href: https://artifacts.apis.io/navis/plans/navis-plans-pricing.yml
   title: ''
@@ -206,6 +279,14 @@ common:
   title: ''
   type: Attestations
   url: compliance/navis-compliance.yml
+coverage:
+  checked: '2026-12-10'
+  detail: No OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contracts were found on the provider's documented hosts.
+  evidence:
+  - status: 200
+    url: https://kaleris.com
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-03-18'
 description: Navis (now operated by Kaleris) provides terminal operating systems and supply chain software for the maritime and intermodal industries. The flagship N4 product offers APIs for container tracking, vessel planning, berth scheduling, yard management, and gate operations, serving 650+ organizations across 95+ countries.
 finops:
@@ -234,15 +315,15 @@ network: true
 overview: 'Navis (Kaleris) publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Gate API, Holds API, Operations API, and 2 more. Tagged areas include Maritime, Ports, Terminal, Containers, and Logistics.
 
 
-  The Navis (Kaleris) catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Navis (Kaleris) catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Navis (Kaleris)''s developer surface includes authentication, developer portal, support, engineering blog, and 16 more developer resources.'
+  Navis (Kaleris)''s developer surface includes authentication, developer portal, support, engineering blog, and 31 more developer resources.'
 plans:
 - name: Navis (Kaleris) Plans Pricing
   plan_count: 3
   slug: navis-plans-pricing
-random_paper: 25
+random_paper: 13
 rate_limits:
 - limit_count: 5
   name: Navis (Kaleris) Rate Limits
@@ -259,9 +340,21 @@ rules:
     info: 2
     warn: 3
   slug: navis-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 103
+  extends:
+  - spectral:oas
+  name: Navis (Kaleris) API Rules
+  rule_count: 62
+  severity_counts:
+    error: 60
+    hint: 0
+    info: 1
+    warn: 1
+  slug: navis-rules
 score:
   band: developing
-  composite: 42.8
+  composite: 49.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -270,41 +363,44 @@ score:
       mean: 15.1
       score: 23.5
       weight: 0.15
-    base: 41.56
+    base: 47.87
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.82
+    uncapped: 49.13
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 57.7
+    artifact_dirs: 35
+    catalog_earned: 60.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 57.4
+    catalog_gap: 54.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 6.3
   facets:
-    access_clarity: 38.3
-    contract_governance: 9.8
+    access_clarity: 55.3
+    contract_governance: 22.0
     contract_quality: 65.5
-    developer_ergonomics: 39.3
-    discoverability: 57.1
+    developer_ergonomics: 44.7
+    discoverability: 60.7
     operational_transparency: 21.4
   previous_composite: 42.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 5
+    mcp: unknown
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

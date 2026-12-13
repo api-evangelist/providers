@@ -15,28 +15,30 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: verified
+    error_semantics: false
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
     mcp_server: verified
-    mcp_tool_quality: full
+    mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: distinct
-    pagination_ratio: paginated
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.1
-  scored_at: '2026-11-28'
+  score: 26.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -60,7 +62,7 @@ apis:
   slug: tts
 - baseURL: https://users.rime.ai
   baseurl_source: declared
-  description: The Plants API from Rime — 2 operation(s) for plants.
+  description: The Plants API from Rime, for plants.
   name: Rime Plants API
   slug: rime-ai-plants-api
 artifact_total: 12
@@ -73,10 +75,59 @@ collections:
   slug: open-rime-ai
 common:
 - group: agent
-  href: https://artifacts.apis.io/rime-ai/agentic-access/rime-ai-agentic-access.yml
+  href: https://artifacts.apis.io/rime-ai/llms/rime-ai-llms.txt
   title: ''
-  type: AgenticAccess
-  url: agentic-access/rime-ai-agentic-access.yml
+  type: LLMsTxt
+  url: llms/rime-ai-llms.txt
+- group: other
+  href: https://artifacts.apis.io/rime-ai/a2a/rime-ai-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/rime-ai-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/rime-ai/mcp/rime-ai-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/rime-ai-mcp.yml
+- group: other
+  href: https://artifacts.apis.io/rime-ai/hosts/rime-ai-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/rime-ai-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/rime-ai/integrations/rime-ai-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/rime-ai-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/rime-ai/vendors/rime-ai-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/rime-ai-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.rime.ai/terms
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.rime.ai/security
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.rime.ai/privacy
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.rime.ai/docs/stt/quickstart
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://docs.rime.ai/docs/changelog
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.rime.ai/docs/api-reference
 - group: auth
   href: https://artifacts.apis.io/rime-ai/security/rime-ai-domain-security.yml
   title: ''
@@ -144,12 +195,12 @@ overview: 'Rime publishes 1 API contract, indexed on the [APIs.io](https://apis.
   The Rime catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Rime''s developer surface includes authentication, engineering blog, documentation, and 7 more developer resources.'
+  Rime''s developer surface includes getting-started guide, changelog, API reference, authentication, engineering blog, documentation, and 15 more developer resources.'
 plans:
 - name: Rime Plans Pricing
   plan_count: 4
   slug: rime-ai-plans-pricing
-random_paper: 0
+random_paper: 4
 rate_limits:
 - limit_count: 5
   name: Rime Rate Limits
@@ -168,15 +219,15 @@ rules:
     warn: 1
   slug: rime-ai-rules
 score:
-  band: emerging
-  composite: 18.6
+  band: thin
+  composite: 29.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.86
+      contribution: 0.05
       facet: regulatory
       mean: 17.9
-      score: 5.5
+      score: 18.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -184,25 +235,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 21.17
+    base: 29.9
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 18.6
+    uncapped: 29.24
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 22
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.6
   facets:
-    access_clarity: 14.9
+    access_clarity: 31.9
     contract_governance: 13.6
-    contract_quality: 13.5
-    developer_ergonomics: 23.8
+    contract_quality: 7.9
+    developer_ergonomics: 41.9
     discoverability: 75.0
-    operational_transparency: 7.1
-  previous_composite: 18.6
+    operational_transparency: 31.0
+  previous_composite: 30.8
   provenance:
     agentic_access: derived
     contracts:
@@ -216,9 +267,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 5.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 18.2
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -1,7 +1,7 @@
 ---
 access_model:
   confidence: low
-  generated: '2026-11-28'
+  generated: '2026-07-22'
   label: Unknown
   method: derived
   onboarding: unknown
@@ -17,11 +17,11 @@ description: Lightspeed Venture Partners is a global, multi-stage venture capita
   Grafana, ngrok, Faire, and Navan.
 image: https://lsvp.com/wp-content/themes/lightspeed/assets/images/lightspeed-logo.svg
 layout: provider
-modified: '2026-10-06'
+modified: '2026-12-06'
 name: Lightspeed Venture Partners
 nav: Providers
 network: true
-random_paper: 3
+random_paper: 11
 slug: lightspeed-venture-partners
 tags:
 - Venture Capital

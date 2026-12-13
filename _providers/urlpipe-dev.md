@@ -4,10 +4,10 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium · Open access
-  onboarding: open
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
   pricing: freemium
-  public: true
+  public: false
   source:
   - plans
   - authentication
@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,14 +47,14 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 14.6
-  scored_at: '2026-11-28'
+  score: 13.3
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'Turn any URL into clean data: Markdown, HTML, screenshots, PDFs, metadata, summaries, keywords, structured extraction, Lighthouse, console output and the technologies it is built with.'
   name: URLpipe API
   slug: urlpipe-api
-artifact_total: 7
+artifact_total: 6
 common:
 - group: operate
   href: https://artifacts.apis.io/urlpipe-dev/rate-limits/urlpipe-dev-rate-limits.yml
@@ -222,30 +224,25 @@ plans:
 - name: urlpipe-dev Plans Pricing
   plan_count: 7
   slug: urlpipe-dev-plans-pricing
-random_paper: 15
+random_paper: 13
 rate_limits:
 - limit_count: 1
   name: urlpipe-dev Rate Limits
   slug: urlpipe-dev-rate-limits
-scopes:
-- name: urlpipe-dev Scopes
-  scope_count: 0
-  slug: urlpipe-dev-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 45.7
+  composite: 44.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.51
+      contribution: 1.14
       facet: regulatory
       mean: 15.1
-      score: 31.8
+      score: 22.7
       weight: 0.15
-    base: 43.23
+    base: 43.41
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.73
+    uncapped: 44.55
   coverage:
     artifact_dirs: 28
     catalog_earned: 57.0
@@ -253,12 +250,12 @@ score:
     catalog_gap: 58.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.2
   facets:
     access_clarity: 74.5
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 61.2
+    developer_ergonomics: 62.1
     discoverability: 75.0
     operational_transparency: 61.9
   needs_work:
@@ -277,9 +274,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 22.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

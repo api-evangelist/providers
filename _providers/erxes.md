@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: full
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.2
-  scored_at: '2026-11-28'
+  score: 33.0
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: GraphQL Federation API powering the erxes XOS platform. An Apollo Router gateway federates one subgraph per plugin — core (contacts, companies, products, tags, documents, brands, organization structur
@@ -239,6 +241,22 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/erxes-llms.txt
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/erxes/erxes-dev-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/erxes/frontline-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/erxes/Retail-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/erxes/create-erxes-plugin
 created: 2026-06-14
 description: Open-source Experience Operating System (XOS) that unifies marketing, sales, operations and support in one self-hostable platform, positioned as a replacement for HubSpot, Zendesk, Linear and Wix. The machine surface is a GraphQL Federation API served by an Apollo Router gateway — there is no REST API and no OpenAPI — covering contacts, companies, products, tags, documents, brands, organization structure, team members and automations in the core subgraph, plus sales, frontline (inbox/tickets), operation (projects/tasks/cycles) and block plugin subgraphs. Authentication is OAuth 2.0 Device Authorization Grant with per-tenant clients and a documented 34-scope vocabulary. erxes ships the Community Edition under AGPL-3.0 alongside a proprietary Enterprise Edition, publishes its own agent plugin and agent skills, and releases roughly once per merge day.
 finops:
@@ -265,7 +283,7 @@ overview: 'Erxes is listed with 1 API on the [APIs.io](https://apis.io/) network
   The Erxes catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Erxes'' developer surface includes documentation, getting-started guide, API reference, engineering blog, support, pricing, signup flow, and 34 more developer resources.'
+  Erxes'' developer surface includes documentation, getting-started guide, API reference, engineering blog, support, pricing, signup flow, and 38 more developer resources.'
 plans:
 - name: Erxes Plans Pricing
   plan_count: 7
@@ -273,7 +291,7 @@ plans:
 - name: Erxes Price Estimates
   plan_count: 0
   slug: erxes-price-estimates
-random_paper: 5
+random_paper: 19
 rate_limits:
 - limit_count: 2
   name: Erxes Rate Limits
@@ -285,7 +303,7 @@ scopes:
   summary_line: 34 scopes · deviceCode
 score:
   band: strong
-  composite: 62.9
+  composite: 63.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -294,22 +312,22 @@ score:
       mean: 15.1
       score: 40.2
       weight: 0.15
-    base: 59.14
+    base: 59.24
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.91
+    uncapped: 63.01
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 31
     catalog_earned: 60.0
     catalog_earned_first_party: 20.0
     catalog_gap: 55.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 68.1
     contract_governance: 4.5
     contract_quality: 46.9
-    developer_ergonomics: 78.6
+    developer_ergonomics: 79.1
     discoverability: 73.2
     operational_transparency: 78.6
   previous_composite: 62.9
@@ -323,8 +341,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 30.5
-  scored_at: '2026-11-28'
+  score: 29.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 131
   human_in_the_loop: 3
@@ -223,10 +225,10 @@ apis:
   - id: deleteDistributedReleaseBundle
     intent: Delete a release bundle from edge nodes
     question: How do I remove a distributed release bundle from edge nodes?
-  - id: postV2ReleaseBundleDistributeByNameByVersion
+  - id: distributeReleaseBundle
     intent: Distribute a release bundle (v2)
     question: How do I distribute a v2 release bundle to edge nodes?
-  - id: getV2ReleaseBundleDistributeByNameByVersionStatus
+  - id: getDistributionStatus
     intent: Check v2 release bundle distribution status
     question: How do I check the distribution status of a v2 release bundle?
   phrasing_ops: 5
@@ -294,37 +296,6 @@ apis:
     question: Can I delete an experiment I no longer need?
   phrasing_ops: 4
   slug: jfrog-experiments-api
-- baseURL: https://myserver.jfrog.io/artifactory/api
-  baseurl_source: declared
-  description: User group management
-  name: JFrog Groups API
-  phrasing_intents:
-  - id: listGroups
-    intent: List groups in the Access service
-    question: Which user groups are configured in the standalone Access service?
-  - id: createGroup
-    intent: Create a group in the Access service
-    question: How do I create a group for organizing users and permissions in the Access service?
-  - id: getGroup
-    intent: Get a group and its members from Access
-    question: Who are the members of a group in the standalone Access service?
-  - id: updateGroup
-    intent: Update a group in the Access service
-    question: Can I change only a group's description in the Access service without resending everything?
-  - id: deleteGroup
-    intent: Delete a group in the Access service
-    question: What happens to user associations when I delete a group in the Access service?
-  - id: getAccessApiV2Groups
-    intent: List groups through the Platform route
-    question: Which groups exist on my JFrog Platform via the /access route?
-  - id: postAccessApiV2Groups
-    intent: Create a group through the Platform route
-    question: How do I create a platform group using the /access URL?
-  - id: getAccessApiV2GroupsByGroupName
-    intent: Get a group through the Platform route
-    question: What are a group's details when fetched through the platform /access URL?
-  phrasing_ops: 10
-  slug: jfrog-groups-api
 - baseURL: https://myserver.jfrog.io/artifactory/api
   baseurl_source: declared
   description: Rules for ignoring specific vulnerabilities
@@ -513,37 +484,6 @@ apis:
   slug: jfrog-packages-api
 - baseURL: https://myserver.jfrog.io/artifactory/api
   baseurl_source: declared
-  description: Permission target management
-  name: JFrog Permissions API
-  phrasing_intents:
-  - id: listPermissions
-    intent: List permission targets (/api/v2)
-    question: Which permission targets are configured across the platform via /api/v2/permissions?
-  - id: createPermission
-    intent: Create a permission target (/api/v2)
-    question: How do I create a permission target covering repositories, builds and release bundles?
-  - id: getPermission
-    intent: Get a permission target (/api/v2)
-    question: What is the full configuration of a permission target under /api/v2?
-  - id: updatePermission
-    intent: Replace a permission target (/api/v2)
-    question: Does the /api/v2 permission update replace the whole configuration?
-  - id: deletePermission
-    intent: Delete a permission target (/api/v2)
-    question: What happens to access rules when I delete a target via /api/v2/permissions?
-  - id: getAccessApiV2Permissions
-    intent: List permissions in the Access service
-    question: Which permission configurations does the Access service hold?
-  - id: postAccessApiV2Permissions
-    intent: Create a permission in the Access service
-    question: How do I create a permission configuration through the Access service path?
-  - id: getAccessApiV2PermissionsByPermissionName
-    intent: Get a permission from the Access service
-    question: How do I read one permission's details from the Access service?
-  phrasing_ops: 10
-  slug: jfrog-permissions-api
-- baseURL: https://myserver.jfrog.io/artifactory/api
-  baseurl_source: declared
   description: Manage pipeline source configurations
   name: JFrog Pipeline Sources API
   phrasing_intents:
@@ -574,68 +514,6 @@ apis:
     question: What are the details of a particular pipeline definition?
   phrasing_ops: 2
   slug: jfrog-pipelines-api
-- baseURL: https://myserver.jfrog.io/artifactory/api
-  baseurl_source: declared
-  description: Curation policy management
-  name: JFrog Policies API
-  phrasing_intents:
-  - id: listPolicies
-    intent: List curation policies
-    question: Which curation policies are blocking or allowing packages right now?
-  - id: createPolicy
-    intent: Create a curation policy
-    question: How do I block certain packages from entering my repositories with JFrog Curation?
-  - id: getPolicy
-    intent: Get a curation policy
-    question: What conditions and actions does a given curation policy use?
-  - id: updatePolicy
-    intent: Update a curation policy
-    question: Can I disable a curation policy without deleting it?
-  - id: deletePolicy
-    intent: Delete a curation policy
-    question: Can I delete a curation policy I no longer need?
-  - id: getV2Policies
-    intent: List security and license policies
-    question: Which security and license compliance policies are defined for scanning?
-  - id: postV2Policies
-    intent: Create a security or license policy
-    question: How do I create a policy that flags vulnerable components or banned licenses?
-  - id: getV2PoliciesByPolicyName
-    intent: Get a security or license policy
-    question: What rules are in a given security or license policy?
-  phrasing_ops: 10
-  slug: jfrog-policies-api
-- baseURL: https://myserver.jfrog.io/artifactory/api
-  baseurl_source: declared
-  description: Project administration
-  name: JFrog Projects API
-  phrasing_intents:
-  - id: listProjects
-    intent: List projects in the Access service
-    question: Which projects exist when I call the standalone Access service directly?
-  - id: createProject
-    intent: Create a project in the Access service
-    question: How do I create a JFrog project with its own isolated resource scope via the Access service?
-  - id: getProject
-    intent: Get a project from the Access service
-    question: What settings does a given project key have in the standalone Access service?
-  - id: updateProject
-    intent: Update a project in the Access service
-    question: How can I change a project's display name or storage quota through the Access service?
-  - id: deleteProject
-    intent: Delete a project from the Access service
-    question: What happens to a project's resources when I permanently delete it in the Access service?
-  - id: addUserToProject
-    intent: Add a user to a project in the Access service
-    question: How do I give a user a role in a project using the standalone Access service?
-  - id: removeUserFromProject
-    intent: Remove a user from a project in Access
-    question: How do I revoke all of a member's project roles using the standalone Access service?
-  - id: addGroupToProject
-    intent: Add a group to a project
-    question: How do I give a whole group of users roles in a project?
-  phrasing_ops: 20
-  slug: jfrog-projects-api
 - baseURL: https://myserver.jfrog.io/artifactory/api
   baseurl_source: declared
   description: Promote release bundles through environments
@@ -895,34 +773,6 @@ apis:
   slug: jfrog-summary-api
 - baseURL: https://myserver.jfrog.io/artifactory/api
   baseurl_source: declared
-  description: Access service system information
-  name: JFrog System API
-  phrasing_intents:
-  - id: systemPing
-    intent: Ping the Access service
-    question: Is the Access service up and responding?
-  - id: getSystemVersion
-    intent: Get the Access service version
-    question: Which version and revision of the Access service am I running?
-  - id: getV1SystemPing
-    intent: Ping a service's /v1 health endpoint
-    question: Is the service behind the /v1/system/ping endpoint responding?
-  - id: getV1SystemVersion
-    intent: Get the Mission Control version
-    question: What version of Mission Control is installed?
-  - id: getSystemInfo
-    intent: Get Pipelines system info
-    question: Which version of JFrog Pipelines is running?
-  - id: routerPing
-    intent: Ping the platform router
-    question: Is the platform router reachable?
-  - id: getSystemHealth
-    intent: Get health of all platform services
-    question: Are all of the platform's services healthy right now?
-  phrasing_ops: 7
-  slug: jfrog-system-api
-- baseURL: https://myserver.jfrog.io/artifactory/api
-  baseurl_source: declared
   description: System health, configuration, and version information
   name: JFrog System & Configuration API
   phrasing_intents:
@@ -981,37 +831,6 @@ apis:
     question: Can I cancel an OTA update that is still pending or in progress?
   phrasing_ops: 4
   slug: jfrog-updates-api
-- baseURL: https://myserver.jfrog.io/artifactory/api
-  baseurl_source: declared
-  description: Platform user management
-  name: JFrog Users API
-  phrasing_intents:
-  - id: listUsers
-    intent: List platform users with status filter
-    question: Which platform users are currently disabled?
-  - id: createUser
-    intent: Create a user via /api/v2/users
-    question: How do I create a user and block their UI access at the same time?
-  - id: getUser
-    intent: Get a user via /api/v2/users
-    question: How do I fetch a user's record from the /api/v2/users endpoint?
-  - id: updateUser
-    intent: Update or disable a user via /api/v2
-    question: How do I disable a user account without deleting it?
-  - id: deleteUser
-    intent: Permanently delete a user via /api/v2
-    question: Is deleting a user through /api/v2/users permanent?
-  - id: getAccessApiV2Users
-    intent: List users via the Access service
-    question: How do I list all users through the /access/api/v2 endpoint?
-  - id: postAccessApiV2Users
-    intent: Create a user via the Access service
-    question: How do I create a user through the /access/api/v2 path?
-  - id: getAccessApiV2UsersByUsername
-    intent: Get a user via the Access service
-    question: How do I look up a user through the /access/api/v2 path?
-  phrasing_ops: 10
-  slug: jfrog-users-api
 - baseURL: https://myserver.jfrog.io/artifactory/api
   baseurl_source: declared
   description: Verify evidence and retrieve verification status
@@ -1114,6 +933,189 @@ apis:
     question: How do I query the JFrog Catalog for packages and CVEs using GraphQL?
   phrasing_ops: 1
   slug: jfrog-graph-ql-api
+- baseURL: https://myserver.jfrog.io/artifactory/api
+  baseurl_source: declared
+  description: User group management
+  name: JFrog Groups API
+  phrasing_intents:
+  - id: listGroups
+    intent: List groups in the Access service
+    question: Which user groups are configured in the standalone Access service?
+  - id: createGroup
+    intent: Create a group in the Access service
+    question: How do I create a group for organizing users and permissions in the Access service?
+  - id: getGroup
+    intent: Get a group and its members from Access
+    question: Who are the members of a group in the standalone Access service?
+  - id: updateGroup
+    intent: Update a group in the Access service
+    question: Can I change only a group's description in the Access service without resending everything?
+  - id: deleteGroup
+    intent: Delete a group in the Access service
+    question: What happens to user associations when I delete a group in the Access service?
+  - id: listGroups
+    intent: List groups through the Platform route
+    question: Which groups exist on my JFrog Platform via the /access route?
+  - id: createGroup
+    intent: Create a group through the Platform route
+    question: How do I create a platform group using the /access URL?
+  - id: getGroup
+    intent: Get a group through the Platform route
+    question: What are a group's details when fetched through the platform /access URL?
+  phrasing_ops: 10
+  slug: jfrog-groups-api
+- baseURL: https://myserver.jfrog.io/artifactory/api
+  baseurl_source: declared
+  description: Permission target management
+  name: JFrog Permissions API
+  phrasing_intents:
+  - id: listPermissions
+    intent: List permission targets (/api/v2)
+    question: Which permission targets are configured across the platform via /api/v2/permissions?
+  - id: createPermission
+    intent: Create a permission target (/api/v2)
+    question: How do I create a permission target covering repositories, builds and release bundles?
+  - id: getPermission
+    intent: Get a permission target (/api/v2)
+    question: What is the full configuration of a permission target under /api/v2?
+  - id: updatePermission
+    intent: Replace a permission target (/api/v2)
+    question: Does the /api/v2 permission update replace the whole configuration?
+  - id: deletePermission
+    intent: Delete a permission target (/api/v2)
+    question: What happens to access rules when I delete a target via /api/v2/permissions?
+  - id: listPermissions
+    intent: List permissions in the Access service
+    question: Which permission configurations does the Access service hold?
+  - id: createPermission
+    intent: Create a permission in the Access service
+    question: How do I create a permission configuration through the Access service path?
+  - id: getPermission
+    intent: Get a permission from the Access service
+    question: How do I read one permission's details from the Access service?
+  phrasing_ops: 10
+  slug: jfrog-permissions-api
+- baseURL: https://myserver.jfrog.io/artifactory/api
+  baseurl_source: declared
+  description: Curation policy management
+  name: JFrog Policies API
+  phrasing_intents:
+  - id: listPolicies
+    intent: List curation policies
+    question: Which curation policies are blocking or allowing packages right now?
+  - id: createPolicy
+    intent: Create a curation policy
+    question: How do I block certain packages from entering my repositories with JFrog Curation?
+  - id: getPolicy
+    intent: Get a curation policy
+    question: What conditions and actions does a given curation policy use?
+  - id: updatePolicy
+    intent: Update a curation policy
+    question: Can I disable a curation policy without deleting it?
+  - id: deletePolicy
+    intent: Delete a curation policy
+    question: Can I delete a curation policy I no longer need?
+  - id: listPolicies
+    intent: List security and license policies
+    question: Which security and license compliance policies are defined for scanning?
+  - id: createPolicy
+    intent: Create a security or license policy
+    question: How do I create a policy that flags vulnerable components or banned licenses?
+  - id: getPolicy
+    intent: Get a security or license policy
+    question: What rules are in a given security or license policy?
+  phrasing_ops: 10
+  slug: jfrog-policies-api
+- baseURL: https://myserver.jfrog.io/artifactory/api
+  baseurl_source: declared
+  description: Project administration
+  name: JFrog Projects API
+  phrasing_intents:
+  - id: listProjects
+    intent: List projects in the Access service
+    question: Which projects exist when I call the standalone Access service directly?
+  - id: createProject
+    intent: Create a project in the Access service
+    question: How do I create a JFrog project with its own isolated resource scope via the Access service?
+  - id: getProject
+    intent: Get a project from the Access service
+    question: What settings does a given project key have in the standalone Access service?
+  - id: updateProject
+    intent: Update a project in the Access service
+    question: How can I change a project's display name or storage quota through the Access service?
+  - id: deleteProject
+    intent: Delete a project from the Access service
+    question: What happens to a project's resources when I permanently delete it in the Access service?
+  - id: addUserToProject
+    intent: Add a user to a project in the Access service
+    question: How do I give a user a role in a project using the standalone Access service?
+  - id: removeUserFromProject
+    intent: Remove a user from a project in Access
+    question: How do I revoke all of a member's project roles using the standalone Access service?
+  - id: addGroupToProject
+    intent: Add a group to a project
+    question: How do I give a whole group of users roles in a project?
+  phrasing_ops: 20
+  slug: jfrog-projects-api
+- baseURL: https://myserver.jfrog.io/artifactory/api
+  baseurl_source: declared
+  description: Access service system information
+  name: JFrog System API
+  phrasing_intents:
+  - id: systemPing
+    intent: Ping the Access service
+    question: Is the Access service up and responding?
+  - id: getSystemVersion
+    intent: Get the Access service version
+    question: Which version and revision of the Access service am I running?
+  - id: systemPing
+    intent: Ping a service's /v1 health endpoint
+    question: Is the service behind the /v1/system/ping endpoint responding?
+  - id: getSystemVersion
+    intent: Get the Mission Control version
+    question: What version of Mission Control is installed?
+  - id: getSystemInfo
+    intent: Get Pipelines system info
+    question: Which version of JFrog Pipelines is running?
+  - id: routerPing
+    intent: Ping the platform router
+    question: Is the platform router reachable?
+  - id: getSystemHealth
+    intent: Get health of all platform services
+    question: Are all of the platform's services healthy right now?
+  phrasing_ops: 7
+  slug: jfrog-system-api
+- baseURL: https://myserver.jfrog.io/artifactory/api
+  baseurl_source: declared
+  description: Platform user management
+  name: JFrog Users API
+  phrasing_intents:
+  - id: listUsers
+    intent: List platform users with status filter
+    question: Which platform users are currently disabled?
+  - id: createUser
+    intent: Create a user via /api/v2/users
+    question: How do I create a user and block their UI access at the same time?
+  - id: getUser
+    intent: Get a user via /api/v2/users
+    question: How do I fetch a user's record from the /api/v2/users endpoint?
+  - id: updateUser
+    intent: Update or disable a user via /api/v2
+    question: How do I disable a user account without deleting it?
+  - id: deleteUser
+    intent: Permanently delete a user via /api/v2
+    question: Is deleting a user through /api/v2/users permanent?
+  - id: listUsers
+    intent: List users via the Access service
+    question: How do I list all users through the /access/api/v2 endpoint?
+  - id: createUser
+    intent: Create a user via the Access service
+    question: How do I create a user through the /access/api/v2 path?
+  - id: getUser
+    intent: Get a user via the Access service
+    question: How do I look up a user through the /access/api/v2 path?
+  phrasing_ops: 10
+  slug: jfrog-users-api
 arazzos:
 - description: Create a group then a user in that group via the Access service.
   name: JFrog Access Create User With Group
@@ -1190,7 +1192,7 @@ arazzos:
 - description: Generate a vulnerability report and poll until it completes.
   name: JFrog Xray Vulnerability Report
   slug: jfrog-xray-vulnerability-report-workflow
-artifact_total: 362
+artifact_total: 363
 collections:
 - collection_type: postman
   name: JFrog Access REST API
@@ -1436,6 +1438,23 @@ collections:
   name: JFrog Xray REST API
   slug: open-jfrog-xray
 common:
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://jfrog.com/trust/
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://jfrog.com/terms-of-use/
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://docs.connect.jfrog.io/
+- group: auth
+  href: https://artifacts.apis.io/jfrog/security/jfrog-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/jfrog-trust-center.yml
 - group: design
   href: https://artifacts.apis.io/jfrog/rules/jfrog-rules.yml
   title: ''
@@ -1802,6 +1821,10 @@ common:
   url: https://www.postman.com/api-evangelist/jfrog/documentation/zgmorin/jfrog-rest-api
 - group: company
   title: ''
+  type: Website
+  url: https://jfrog.com/
+- group: company
+  title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/jfrog-ltd
 - group: design
@@ -1886,8 +1909,56 @@ common:
   title: ''
   type: Attestations
   url: compliance/jfrog-compliance.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/jfrog/opencode-jfrog-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/jfrog/vault-plugin-secrets-artifactory
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/jfrog/agent-belt
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/jfrog/cursor-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/jfrog/claude-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/jfrog/ai-agent-examples
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/jfrog/codex-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/jfrog/jetbrains-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/jfrog/vscode-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/jfrog/devin-plugin
+coverage:
+  checked: '2026-12-09'
+  detail: JFrog developer docs are rendered via JavaScript and do not expose a machine‑readable OpenAPI spec.
+  evidence:
+  - status: 200
+    url: https://docs.jfrog.com/
+  reason: js-rendered-docs
+  state: unreadable
 created: '2024'
-description: JFrog provides universal DevOps solutions for software supply chain automation and security, offering a unified platform for managing binaries, securing the software supply chain, and automating DevOps workflows.
+description: JFrog provides universal DevOps solutions for software supply chain automation and security, offering a unified platform for managing binaries, securing the software supply chain, and automating DevOps workflows. The company delivers a comprehensive suite of products including Artifactory, Xray, Distribution, and Pipelines, enabling organizations to store, scan, distribute, and orchestrate artifacts across the entire software lifecycle. JFrog’s platform supports multiple package formats, integrates with CI/CD tools, and offers robust governance and compliance features, helping enterprises accelerate delivery while maintaining security and traceability.
 finops:
 - has_sources: true
   method: derived
@@ -2486,7 +2557,7 @@ overview: 'JFrog publishes 14 API contracts, indexed on the [APIs.io](https://ap
   The JFrog catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  JFrog''s developer surface includes changelog, authentication, documentation, getting-started guide, engineering blog, support, signup flow, and 89 more developer resources.'
+  JFrog''s developer surface includes changelog, authentication, documentation, getting-started guide, engineering blog, support, signup flow, and 104 more developer resources.'
 plans:
 - name: JFrog Plans Pricing
   plan_count: 3
@@ -2494,7 +2565,7 @@ plans:
 - name: JFrog Price Estimates
   plan_count: 0
   slug: jfrog-price-estimates
-random_paper: 16
+random_paper: 4
 rate_limits:
 - limit_count: 3
   name: JFrog Rate Limits
@@ -2525,14 +2596,14 @@ rules:
   slug: jfrog-rules
 score:
   band: exemplar
-  composite: 76.5
+  composite: 82.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.44
+      contribution: 3.03
       facet: regulatory
       mean: 15.1
-      score: 31.4
+      score: 35.3
       weight: 0.15
     - against: peer mean
       contribution: 4.29
@@ -2540,9 +2611,9 @@ score:
       mean: 7.06
       score: 50.0
       weight: 0.1
-    base: 69.76
+    base: 75.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 76.5
+    uncapped: 82.86
   coverage:
     artifact_dirs: 42
     catalog_earned: 96.0
@@ -2550,14 +2621,14 @@ score:
     catalog_gap: 19.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 6.4
   facets:
-    access_clarity: 74.5
+    access_clarity: 89.4
     contract_governance: 31.8
-    contract_quality: 67.5
-    developer_ergonomics: 78.0
+    contract_quality: 67.1
+    developer_ergonomics: 87.8
     discoverability: 92.9
-    operational_transparency: 71.4
+    operational_transparency: 78.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -2579,10 +2650,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 35.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 50.0
@@ -2600,6 +2671,10 @@ security:
   name: JFrog Vulnerability Disclosure
   slug: jfrog-vulnerability-disclosure
   summary_line: security.txt · contact published
+- kind: trust-center
+  name: JFrog Trust Center
+  slug: jfrog-trust-center
+  summary_line: HIPAA, FedRAMP
 skill_count: 2
 skills:
 - name: jfrog-package-safety-and-download

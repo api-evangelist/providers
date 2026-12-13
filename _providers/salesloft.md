@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 52.7
-  scored_at: '2026-11-28'
+  score: 52.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 73
   human_in_the_loop: 4
@@ -68,411 +70,1103 @@ apis:
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/account-and-people-redaction/](https://developer.salesloft.com/docs/api/account-and-people-redaction/)'
   name: Salesloft Account and People Redaction API
+  phrasing_intents:
+  - id: postDataControlAccountAndPeopleRedaction
+    intent: Request redaction of accounts and people
+    question: How do I redact accounts and people from the data control endpoint?
+  phrasing_ops: 1
   slug: salesloft-account-and-people-redaction-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/account-redaction/](https://developer.salesloft.com/docs/api/account-redaction/)'
   name: Salesloft Account Redaction API
+  phrasing_intents:
+  - id: postDataControlAccountRedaction
+    intent: Redact an account from data exports
+    question: How do I remove an account from data exports?
+  phrasing_ops: 1
   slug: salesloft-account-redaction-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/account-stages/](https://developer.salesloft.com/docs/api/account-stages/)'
   name: Salesloft Account Stages API
+  phrasing_intents:
+  - id: getAccountStages
+    intent: List account stages
+    question: What account stages have been updated recently?
+  - id: getAccountStagesById
+    intent: Get an account stage
+    question: How do I look up one account stage by id?
+  phrasing_ops: 2
   slug: salesloft-account-stages-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/account-team-member-roles-index/](https://developer.salesloft.com/docs/api/account-team-member-roles-index/)'
   name: Salesloft Account Team Member Roles API
+  phrasing_intents:
+  - id: getAccountTeamMemberRoles
+    intent: List CRM account team member roles
+    question: What roles can be assigned to members of an account team?
+  phrasing_ops: 1
   slug: salesloft-account-team-member-roles-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/account-tiers/](https://developer.salesloft.com/docs/api/account-tiers/)'
   name: Salesloft Account Tiers API
+  phrasing_intents:
+  - id: getAccountTiers
+    intent: List account tiers
+    question: What account tiers exist in my account?
+  - id: getAccountTiersById
+    intent: Get an account tier
+    question: How do I look up one account tier by ID?
+  phrasing_ops: 2
   slug: salesloft-account-tiers-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/account-upserts/](https://developer.salesloft.com/docs/api/account-upserts/)'
   name: Salesloft Account Upserts API
+  phrasing_intents:
+  - id: postAccountUpserts
+    intent: Upsert an account
+    question: How do I create or update an account record in Salesloft?
+  phrasing_ops: 1
   slug: salesloft-account-upserts-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/accounts/](https://developer.salesloft.com/docs/api/accounts/)'
   name: Salesloft Accounts API
+  phrasing_intents:
+  - id: getAccounts
+    intent: List accounts
+    question: Which accounts match a company name or domain?
+  - id: postAccounts
+    intent: Create an account
+    question: How do I create a new account?
+  - id: getAccountsById
+    intent: Get an account
+    question: How do I look up one account by ID?
+  - id: deleteAccountsById
+    intent: Delete an account
+    question: How do I delete an account?
+  - id: putAccounts53457352
+    intent: Update an existing account
+    question: How do I update an account that already exists?
+  phrasing_ops: 5
   slug: salesloft-accounts-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/actions/](https://developer.salesloft.com/docs/api/actions/)'
   name: Salesloft Actions API
+  phrasing_intents:
+  - id: getActions
+    intent: List actions
+    question: What tasks are assigned to a user?
+  - id: getActionsById
+    intent: Get an action
+    question: Can I look up one action by id?
+  phrasing_ops: 2
   slug: salesloft-actions-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/activities/](https://developer.salesloft.com/docs/api/activities/)'
   name: Salesloft Activities API
+  phrasing_intents:
+  - id: getActivities
+    intent: List activities
+    question: What activities have been logged against a contact?
+  phrasing_ops: 1
   slug: salesloft-activities-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/activity-histories/](https://developer.salesloft.com/docs/api/activity-histories/)'
   name: Salesloft Activity Histories API
+  phrasing_intents:
+  - id: getActivityHistories
+    intent: List past activities
+    question: What did a contact do in Salesloft last week?
+  phrasing_ops: 1
   slug: salesloft-activity-histories-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/bulk-jobs/](https://developer.salesloft.com/docs/api/bulk-jobs/)'
   name: Salesloft Bulk Jobs API
+  phrasing_intents:
+  - id: putBulkJobsById
+    intent: Update a bulk job
+    question: Can I update a bulk job?
+  - id: getBulkJobsById
+    intent: Get a bulk job
+    question: What state is a bulk job in?
+  - id: postBulkJobs
+    intent: Create a bulk job
+    question: How do I create a bulk job?
+  - id: getBulkJobs
+    intent: List bulk jobs
+    question: Which bulk jobs are still running?
+  phrasing_ops: 4
   slug: salesloft-bulk-jobs-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/bulk-jobs-job-data/](https://developer.salesloft.com/docs/api/bulk-jobs-job-data/)'
   name: Salesloft Bulk Jobs - Job Data API
+  phrasing_intents:
+  - id: postBulkJobsByBulkJobsIdJobDataByBulkJobsId
+    intent: Create job data for a bulk job
+    question: How do I add job data to a bulk job?
+  - id: getBulkJobsByBulkJobsIdJobDataByBulkJobsId
+    intent: List job data for a bulk job
+    question: What job data has been processed for a bulk job?
+  phrasing_ops: 2
   slug: salesloft-bulk-jobs-job-data-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/bulk-jobs-results/](https://developer.salesloft.com/docs/api/bulk-jobs-results/)'
   name: Salesloft Bulk Jobs - Results API
+  phrasing_intents:
+  - id: getBulkJobsByBulkJobsIdResults
+    intent: List results of a completed bulk job
+    question: What did a bulk job return when it finished?
+  phrasing_ops: 1
   slug: salesloft-bulk-jobs-results-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/bulk-reschedule-tasks/](https://developer.salesloft.com/docs/api/bulk-reschedule-tasks/)'
   name: Salesloft Bulk Reschedule Tasks API
+  phrasing_intents:
+  - id: postBulkRescheduleTasks
+    intent: Reschedule many tasks at once
+    question: How do I move a batch of tasks to a different time?
+  phrasing_ops: 1
   slug: salesloft-bulk-reschedule-tasks-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/cadence-exports/](https://developer.salesloft.com/docs/api/cadence-exports/)'
   name: Salesloft Cadence Exports API
+  phrasing_intents:
+  - id: getCadenceExportsById
+    intent: Export a cadence
+    question: Can I export a cadence to use in another system?
+  phrasing_ops: 1
   slug: salesloft-cadence-exports-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/cadence-imports/](https://developer.salesloft.com/docs/api/cadence-imports/)'
   name: Salesloft Cadence Imports API
+  phrasing_intents:
+  - id: postCadenceImports
+    intent: Import cadences from JSON
+    question: How do I import a cadence into Salesloft from a JSON file?
+  phrasing_ops: 1
   slug: salesloft-cadence-imports-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/cadence-memberships/](https://developer.salesloft.com/docs/api/cadence-memberships/)'
   name: Salesloft Cadence Memberships API
+  phrasing_intents:
+  - id: getCadenceMemberships
+    intent: List cadence memberships
+    question: Which people are currently on a cadence?
+  - id: postCadenceMemberships
+    intent: Add a person to a cadence
+    question: How do I put a contact on a cadence?
+  - id: getCadenceMembershipsById
+    intent: Get a cadence membership
+    question: What cadence is a membership on?
+  - id: deleteCadenceMembershipsById
+    intent: Remove a person from a cadence
+    question: How do I take a contact off a cadence?
+  phrasing_ops: 4
   slug: salesloft-cadence-memberships-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/cadence-stats/](https://developer.salesloft.com/docs/api/cadence-stats/)'
   name: Salesloft Cadence Stats API
+  phrasing_intents:
+  - id: getCadenceStatsById
+    intent: Get stats for a cadence
+    question: How do I see the stats for a single cadence?
+  phrasing_ops: 1
   slug: salesloft-cadence-stats-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/cadences/](https://developer.salesloft.com/docs/api/cadences/)'
   name: Salesloft Cadences API
+  phrasing_intents:
+  - id: getCadences
+    intent: List cadences
+    question: Which cadences are shared across my team?
+  - id: getCadencesById
+    intent: Get a cadence
+    question: How do I look up one cadence by ID?
+  phrasing_ops: 2
   slug: salesloft-cadences-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/calendar-events/](https://developer.salesloft.com/docs/api/calendar-events/)'
   name: Salesloft Calendar Events API
+  phrasing_intents:
+  - id: postCalendarEventsUpsert
+    intent: Upsert a calendar event
+    question: How do I create or update a calendar event in Salesloft?
+  - id: getCalendarEvents
+    intent: List calendar events
+    question: Which calendar events are scheduled for a user?
+  phrasing_ops: 2
   slug: salesloft-calendar-events-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/call-data-records/](https://developer.salesloft.com/docs/api/call-data-records/)'
   name: Salesloft Call Data Records API
+  phrasing_intents:
+  - id: getCallDataRecords
+    intent: List call data records
+    question: Can I list call data records for a specific person?
+  - id: getCallDataRecordsById
+    intent: Fetch a call data record
+    question: Can I fetch one call data record by its ID?
+  phrasing_ops: 2
   slug: salesloft-call-data-records-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/call-dispositions/](https://developer.salesloft.com/docs/api/call-dispositions/)'
   name: Salesloft Call Dispositions API
+  phrasing_intents:
+  - id: getCallDispositions
+    intent: List call dispositions
+    question: What call dispositions are available for calls?
+  phrasing_ops: 1
   slug: salesloft-call-dispositions-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/call-instructions/](https://developer.salesloft.com/docs/api/call-instructions/)'
   name: Salesloft Call Instructions API
+  phrasing_intents:
+  - id: getActionDetailsCallInstructions
+    intent: List call instructions
+    question: What call instructions are available for my reps?
+  - id: getActionDetailsCallInstructionsById
+    intent: Fetch a call instruction
+    question: How do I read one call instruction?
+  phrasing_ops: 2
   slug: salesloft-call-instructions-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/call-sentiments/](https://developer.salesloft.com/docs/api/call-sentiments/)'
   name: Salesloft Call Sentiments API
+  phrasing_intents:
+  - id: getCallSentiments
+    intent: List call sentiment labels
+    question: What sentiment labels can I use to tag call recordings?
+  phrasing_ops: 1
   slug: salesloft-call-sentiments-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/caller-ids/](https://developer.salesloft.com/docs/api/caller-ids/)'
   name: Salesloft Caller Ids API
+  phrasing_intents:
+  - id: getPhoneNumbersCallerIds
+    intent: List caller ID numbers
+    question: Which caller ID numbers are set up for my account?
+  phrasing_ops: 1
   slug: salesloft-caller-ids-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/calls/](https://developer.salesloft.com/docs/api/calls/)'
   name: Salesloft Calls API
+  phrasing_intents:
+  - id: getActivitiesCalls
+    intent: List call activities
+    question: Which calls did my reps make last week?
+  - id: postActivitiesCalls
+    intent: Log a call activity
+    question: How do I record a phone call my rep had with a contact?
+  - id: getActivitiesCallsById
+    intent: Fetch a call activity
+    question: How do I look up one call activity by its ID?
+  phrasing_ops: 3
   slug: salesloft-calls-api
 - baseURL: https://accounts.salesloft.com
   baseurl_source: declared
   description: OAuth 2.0 token endpoint for private Salesloft applications using the client credentials grant. POST /oauth/token on the Salesloft accounts host, not on the v2 API host.
   name: Salesloft Client Credentials Access Token API
+  phrasing_intents:
+  - id: postOauthToken
+    intent: Get a client credentials access token
+    question: How do I get an access token using my client credentials?
+  phrasing_ops: 1
   slug: salesloft-client-credentials-access-token-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/conversations/](https://developer.salesloft.com/docs/api/conversations/)'
   name: Salesloft Conversations API
+  phrasing_intents:
+  - id: getConversations
+    intent: List conversation transcripts
+    question: How do I get the transcripts of calls and emails my reps had?
+  - id: getConversationsById
+    intent: Get one conversation
+    question: Can I fetch a single conversation by its ID?
+  - id: getConversations71d91aec80bc463bB072475aea744805Extensive
+    intent: Get an extensive conversation record
+    question: Can I fetch the full, detailed record of a specific conversation?
+  - id: getConversationsByIdRecording
+    intent: Get a conversation's media recording
+    question: How do I download the audio recording of a conversation?
+  phrasing_ops: 4
   slug: salesloft-conversations-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/conversations-calls/](https://developer.salesloft.com/docs/api/conversations-calls/)'
   name: Salesloft Conversations Calls API
+  phrasing_intents:
+  - id: postConversationsCalls
+    intent: Log a new call in the conversations API
+    question: How do I record a new phone call from my app?
+  phrasing_ops: 1
   slug: salesloft-conversations-calls-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/counts/](https://developer.salesloft.com/docs/api/counts/)'
   name: Salesloft Counts API
+  phrasing_intents:
+  - id: getTasksCounts
+    intent: Count a user's tasks
+    question: How many tasks does a user have?
+  phrasing_ops: 1
   slug: salesloft-counts-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developers.salesloft.com/docs/api/crm-account-team-members/](https://developers.salesloft.com/docs/api/crm-account-team-members/)'
   name: Salesloft Crm Account Team Members API
+  phrasing_intents:
+  - id: getCrmAccountTeamMembers
+    intent: List CRM account team members
+    question: Who is on the account team for a given CRM account?
+  phrasing_ops: 1
   slug: salesloft-crm-account-team-members-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/crm-activities/](https://developer.salesloft.com/docs/api/crm-activities/)'
   name: Salesloft Crm Activities API
+  phrasing_intents:
+  - id: getCrmActivities
+    intent: List CRM activities
+    question: What CRM activities have been logged for my contacts?
+  - id: getCrmActivitiesById
+    intent: Get a CRM activity
+    question: How do I look up one CRM activity by its ID?
+  phrasing_ops: 2
   slug: salesloft-crm-activities-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/crm-activity-fields/](https://developer.salesloft.com/docs/api/crm-activity-fields/)'
   name: Salesloft Crm Activity Fields API
+  phrasing_intents:
+  - id: getCrmActivityFields
+    intent: List CRM activity fields
+    question: Which fields can I map to CRM activities?
+  phrasing_ops: 1
   slug: salesloft-crm-activity-fields-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/crm-users/](https://developer.salesloft.com/docs/api/crm-users/)'
   name: Salesloft Crm Users API
+  phrasing_intents:
+  - id: getCrmUsers
+    intent: List CRM users
+    question: Which CRM users are set up in Salesloft?
+  phrasing_ops: 1
   slug: salesloft-crm-users-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/custom-fields/](https://developer.salesloft.com/docs/api/custom-fields/)'
   name: Salesloft Custom Fields API
+  phrasing_intents:
+  - id: getCustomFieldsById
+    intent: Get a custom field
+    question: How do I look up one custom field by ID?
+  - id: deleteCustomFieldsById
+    intent: Delete a custom field
+    question: How do I delete a custom field?
+  - id: getCustomFields
+    intent: List custom fields
+    question: Which custom fields exist in my account?
+  - id: postCustomFields
+    intent: Create a custom field
+    question: How do I add a new custom field?
+  phrasing_ops: 4
   slug: salesloft-custom-fields-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/custom-roles/](https://developer.salesloft.com/docs/api/custom-roles/)'
   name: Salesloft Custom Roles API
+  phrasing_intents:
+  - id: getCustomRoles
+    intent: List custom roles
+    question: Which custom roles exist in my account?
+  - id: getCustomRolesById
+    intent: Get a custom role
+    question: What are the details of one custom role?
+  phrasing_ops: 2
   slug: salesloft-custom-roles-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/email-missing-tags/](https://developer.salesloft.com/docs/api/email-missing-tags/)'
   name: Salesloft Email Missing Tags API
+  phrasing_intents:
+  - id: postEmailMissingTags
+    intent: Check an email template for missing tags
+    question: How do I check whether an email template is missing tags?
+  phrasing_ops: 1
   slug: salesloft-email-missing-tags-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/email-template-attachments/](https://developer.salesloft.com/docs/api/email-template-attachments/)'
   name: Salesloft Email Template Attachments API
+  phrasing_intents:
+  - id: getEmailTemplateAttachments
+    intent: List email template attachments
+    question: Which attachments are attached to my email templates?
+  phrasing_ops: 1
   slug: salesloft-email-template-attachments-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/email-templates/](https://developer.salesloft.com/docs/api/email-templates/)'
   name: Salesloft Email Templates API
+  phrasing_intents:
+  - id: getEmailTemplates
+    intent: List email templates
+    question: Which email templates do I have in Salesloft?
+  - id: postEmailTemplates
+    intent: Create a personal email template
+    question: How do I create a personal email template in Salesloft?
+  - id: putEmailTemplatesById
+    intent: Update a personal email template
+    question: How do I edit an email template I already created?
+  - id: getEmailTemplatesById
+    intent: Get an email template
+    question: How do I fetch the content of one email template?
+  phrasing_ops: 4
   slug: salesloft-email-templates-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/emails/](https://developer.salesloft.com/docs/api/emails/)'
   name: Salesloft Emails API
+  phrasing_intents:
+  - id: getActivitiesEmails
+    intent: List sent emails
+    question: Which emails did my reps send to a given person?
+  - id: getActivitiesEmailsById
+    intent: Get one sent email
+    question: How do I look up a single sent email by ID?
+  phrasing_ops: 2
   slug: salesloft-emails-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/external-emails/](https://developer.salesloft.com/docs/api/external-emails/)'
   name: Salesloft External Emails API
+  phrasing_intents:
+  - id: postExternalEmails
+    intent: Create an external email
+    question: How do I add an email address to the external email list?
+  phrasing_ops: 1
   slug: salesloft-external-emails-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/external-id-configuration/](https://developer.salesloft.com/docs/api/external-id-configuration/)'
   name: Salesloft External Id Configuration API
+  phrasing_intents:
+  - id: deleteExternalConfigurationsById
+    intent: Delete an external ID configuration
+    question: How do I remove an external ID configuration I no longer use?
+  - id: postConfigurations
+    intent: Create an external ID configuration
+    question: How do I set up an external ID configuration for a connected app?
+  phrasing_ops: 2
   slug: salesloft-external-id-configuration-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/external-id-mapping/](https://developer.salesloft.com/docs/api/external-id-mapping/)'
   name: Salesloft External Id Mapping API
+  phrasing_intents:
+  - id: getExternalConfigurations
+    intent: List external ID mappings
+    question: Which external IDs are mapped to my objects?
+  - id: deleteExternalMappingsById
+    intent: Delete an external ID mapping
+    question: How do I remove an external ID mapping?
+  - id: postMappings
+    intent: Create an external ID mapping
+    question: How do I map an external ID to a Salesloft object?
+  phrasing_ops: 3
   slug: salesloft-external-id-mapping-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/groups/](https://developer.salesloft.com/docs/api/groups/)'
   name: Salesloft Groups API
+  phrasing_intents:
+  - id: postGroups
+    intent: Create a group
+    question: How do I create a new group?
+  - id: getGroups
+    intent: List groups
+    question: Which groups exist in my account?
+  - id: getGroupsById
+    intent: Fetch a group
+    question: What are the details of one group?
+  - id: putGroupsById
+    intent: Update a group
+    question: How do I rename or edit an existing group?
+  - id: deleteGroupsById
+    intent: Delete a group
+    question: How do I delete a group?
+  phrasing_ops: 5
   slug: salesloft-groups-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/imports/](https://developer.salesloft.com/docs/api/imports/)'
   name: Salesloft Imports API
+  phrasing_intents:
+  - id: getImports
+    intent: List data imports
+    question: Which data imports have been run in Salesloft?
+  - id: postImports
+    intent: Start a bulk contact import
+    question: How do I import a batch of contacts from our CRM into Salesloft?
+  - id: getImportsById
+    intent: Get a data import
+    question: What is the status of a specific import?
+  - id: putImportsById
+    intent: Update a data import
+    question: Can I update an existing import?
+  - id: deleteImportsById
+    intent: Delete a data import
+    question: How do I delete an import?
+  phrasing_ops: 5
   slug: salesloft-imports-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/live-feed-items/](https://developer.salesloft.com/docs/api/live-feed-items/)'
   name: Salesloft Live Feed Items API
+  phrasing_intents:
+  - id: postThirdPartyLiveFeedItems
+    intent: Create a live feed item for a contact
+    question: How do I add a live feed item to a contact's timeline?
+  phrasing_ops: 1
   slug: salesloft-live-feed-items-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/live-website-tracking-parameters/](https://developer.salesloft.com/docs/api/live-website-tracking-parameters/)'
   name: Salesloft Live Website Tracking Parameters API
+  phrasing_intents:
+  - id: postLiveWebsiteTrackingParameters
+    intent: Create a live website tracking parameter
+    question: How do I add a live website tracking parameter for a contact?
+  phrasing_ops: 1
   slug: salesloft-live-website-tracking-parameters-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/me/](https://developer.salesloft.com/docs/api/me/)'
   name: Salesloft Me API
+  phrasing_intents:
+  - id: getMe
+    intent: Get the current user
+    question: Who am I logged in as?
+  phrasing_ops: 1
   slug: salesloft-me-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/meetings/](https://developer.salesloft.com/docs/api/meetings/)'
   name: Salesloft Meetings API
+  phrasing_intents:
+  - id: getMeetings
+    intent: List meetings
+    question: Which meetings have been scheduled for a given person?
+  - id: putMeetingsById
+    intent: Update a meeting
+    question: How do I reschedule or update an existing meeting?
+  phrasing_ops: 2
   slug: salesloft-meetings-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/mime-email-payloads/](https://developer.salesloft.com/docs/api/mime-email-payloads/)'
   name: Salesloft Mime Email Payloads API
+  phrasing_intents:
+  - id: getMimeEmailPayloadsById
+    intent: Fetch the MIME content of an email
+    question: How do I get the raw MIME content of an email from Salesloft?
+  phrasing_ops: 1
   slug: salesloft-mime-email-payloads-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/notes/](https://developer.salesloft.com/docs/api/notes/)'
   name: Salesloft Notes API
+  phrasing_intents:
+  - id: postNotes
+    intent: Add a note to an object
+    question: How do I add a note to a contact or deal?
+  - id: getNotes
+    intent: List notes on an object
+    question: What notes have been added to a contact or deal recently?
+  - id: getNotesById
+    intent: Get a note
+    question: What does a specific note say?
+  - id: putNotesById
+    intent: Update a note
+    question: Can I edit the text of an existing note?
+  - id: deleteNotesById
+    intent: Delete a note
+    question: How do I delete a note I added by mistake?
+  phrasing_ops: 5
   slug: salesloft-notes-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/ongoing-actions/](https://developer.salesloft.com/docs/api/ongoing-actions/)'
   name: Salesloft Ongoing Actions API
+  phrasing_intents:
+  - id: postOngoingActions
+    intent: Create an ongoing action
+    question: How do I create an ongoing action for a contact?
+  phrasing_ops: 1
   slug: salesloft-ongoing-actions-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developers.salesloft.com/docs/api/opportunities/](https://developers.salesloft.com/docs/api/opportunities/)'
   name: Salesloft Opportunities API
+  phrasing_intents:
+  - id: getOpportunities
+    intent: List opportunities
+    question: Which opportunities are in a given stage?
+  - id: getOpportunitiesById
+    intent: Get an opportunity
+    question: How do I look up one opportunity by ID?
+  phrasing_ops: 2
   slug: salesloft-opportunities-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developers.salesloft.com/docs/api/opportunity-people/](https://developers.salesloft.com/docs/api/opportunity-people/)'
   name: Salesloft Opportunity People API
+  phrasing_intents:
+  - id: getOpportunityPeople
+    intent: List people on opportunities
+    question: Which people are associated with each sales opportunity?
+  - id: postOpportunityPeople
+    intent: Associate a person with an opportunity
+    question: How do I attach a contact to a sales opportunity?
+  - id: deleteOpportunityPeopleById
+    intent: Remove a person from an opportunity
+    question: How do I unlink a person from a sales opportunity?
+  phrasing_ops: 3
   slug: salesloft-opportunity-people-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developers.salesloft.com/docs/api/opportunity-stages/](https://developers.salesloft.com/docs/api/opportunity-stages/)'
   name: Salesloft Opportunity Stages API
+  phrasing_intents:
+  - id: getOpportunityStages
+    intent: List opportunity stages
+    question: What opportunity stages exist in my Salesloft account?
+  - id: postOpportunityStages
+    intent: Create an opportunity stage
+    question: How do I add a new stage to my opportunity pipeline?
+  - id: getOpportunityStagesById
+    intent: Fetch an opportunity stage
+    question: What name and order does one opportunity stage have?
+  - id: putOpportunityStagesById
+    intent: Update an opportunity stage
+    question: How do I rename an existing opportunity stage?
+  - id: deleteOpportunityStagesById
+    intent: Delete an opportunity stage
+    question: How do I remove a stage from my opportunity pipeline?
+  phrasing_ops: 5
   slug: salesloft-opportunity-stages-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/pending-emails/](https://developer.salesloft.com/docs/api/pending-emails/)'
   name: Salesloft Pending Emails API
+  phrasing_intents:
+  - id: getPendingEmails
+    intent: List pending emails
+    question: Which emails are still pending delivery?
+  - id: getPendingEmailsById
+    intent: Update a pending email
+    question: Can I update a pending email?
+  phrasing_ops: 2
   slug: salesloft-pending-emails-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/people/](https://developer.salesloft.com/docs/api/people/)'
   name: Salesloft People API
+  phrasing_intents:
+  - id: postPeople
+    intent: Create a person record
+    question: How do I add a new person to the CRM?
+  - id: getPeople
+    intent: List people in the CRM
+    question: How do I list all the people in the CRM?
+  - id: getPeopleById
+    intent: Fetch a person by ID
+    question: How do I look up one person by their ID?
+  - id: putPeopleById
+    intent: Update a person record
+    question: How do I update an existing person's details?
+  - id: getPeople199954973
+    intent: Delete a person
+    question: How do I delete a person from the CRM?
+  phrasing_ops: 5
   slug: salesloft-people-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/people-soft-deletion/](https://developer.salesloft.com/docs/api/people-soft-deletion/)'
   name: Salesloft People Soft Deletion API
+  phrasing_intents:
+  - id: postDataControlPeopleSoftDeletion
+    intent: Request a soft deletion of a person record
+    question: How do I request that a person record be soft deleted?
+  phrasing_ops: 1
   slug: salesloft-people-soft-deletion-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/person-stages/](https://developer.salesloft.com/docs/api/person-stages/)'
   name: Salesloft Person Stages API
+  phrasing_intents:
+  - id: getPersonStages
+    intent: List person stages
+    question: Which stages have been set up for people in my account?
+  - id: postPersonStages
+    intent: Create a person stage
+    question: How do I add a new stage to the person stages list?
+  - id: getPersonStagesById
+    intent: Fetch a person stage
+    question: What are the details of one person stage?
+  - id: putPersonStagesById
+    intent: Update a person stage
+    question: How do I rename or edit an existing person stage?
+  - id: deletePersonStagesById
+    intent: Delete a person stage
+    question: How do I remove a person stage I no longer use?
+  phrasing_ops: 5
   slug: salesloft-person-stages-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/person-upserts/](https://developer.salesloft.com/docs/api/person-upserts/)'
   name: Salesloft Person Upserts API
+  phrasing_intents:
+  - id: postPersonUpserts
+    intent: Upsert a person record
+    question: How do I create or update a person record in Salesloft?
+  phrasing_ops: 1
   slug: salesloft-person-upserts-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/phone-number-assignments/](https://developer.salesloft.com/docs/api/phone-number-assignments/)'
   name: Salesloft Phone Number Assignments API
+  phrasing_intents:
+  - id: getPhoneNumberAssignments
+    intent: List phone number assignments
+    question: Which phone numbers are assigned to which users?
+  - id: getPhoneNumberAssignmentsById
+    intent: Get a phone number assignment
+    question: Who is a particular phone number assigned to?
+  phrasing_ops: 2
   slug: salesloft-phone-number-assignments-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/play-registrations/](https://developer.salesloft.com/docs/api/play-registrations/)'
   name: Salesloft Play Registrations API
+  phrasing_intents:
+  - id: postIntegrationsSignalsRegistrationsPlays
+    intent: Register a Signal play
+    question: How do I register a new Signal play for my integration?
+  - id: getIntegrationsSignalsRegistrationsPlays
+    intent: List Signal play registrations
+    question: Which Signal plays have been registered for my integrations?
+  - id: deleteIntegrationsSignalsRegistrationsPlaysById
+    intent: Delete a Signal play registration
+    question: How do I remove a Signal play registration?
+  - id: getIntegrationsSignalsRegistrationsPlaysById
+    intent: Fetch a Signal play registration
+    question: What are the details of one Signal play registration?
+  - id: putIntegrationsSignalsRegistrationsPlaysById
+    intent: Update a Signal play registration
+    question: Can I edit an existing Signal play registration?
+  phrasing_ops: 5
   slug: salesloft-play-registrations-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developers.salesloft.com/docs/api/profiles/](https://developers.salesloft.com/docs/api/profiles/)'
   name: Salesloft Profiles API
+  phrasing_intents:
+  - id: getProfiles
+    intent: Get the current user's profile
+    question: What profile information is available for the user I'm authenticated as?
+  phrasing_ops: 1
   slug: salesloft-profiles-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/recording-settings/](https://developer.salesloft.com/docs/api/recording-settings/)'
   name: Salesloft Recording Settings API
+  phrasing_intents:
+  - id: getPhoneNumbersRecordingSettingsById
+    intent: Get a phone number's recording setting
+    question: Is a particular phone number set to record calls?
+  phrasing_ops: 1
   slug: salesloft-recording-settings-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/requests/](https://developer.salesloft.com/docs/api/requests/)'
   name: Salesloft Requests API
+  phrasing_intents:
+  - id: getDataControlRequestsById
+    intent: Get a data control request
+    question: What is the status of a specific data control request?
+  - id: getDataControlRequests
+    intent: List data control requests
+    question: Which data control requests have been made by a user?
+  phrasing_ops: 2
   slug: salesloft-requests-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/reschedule-links/](https://developer.salesloft.com/docs/api/reschedule-links/)'
   name: Salesloft Reschedule Links API
+  phrasing_intents:
+  - id: getMeetingsRescheduleLinksById
+    intent: Get a reschedule meeting link
+    question: How do I fetch the details of a reschedule meeting link?
+  phrasing_ops: 1
   slug: salesloft-reschedule-links-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/right-to-be-forgotten/](https://developer.salesloft.com/docs/api/right-to-be-forgotten/)'
   name: Salesloft Right to Be Forgotten API
+  phrasing_intents:
+  - id: postDataControlRightToBeForgotten
+    intent: Submit a right-to-be-forgotten request
+    question: How do I honor a right-to-be-forgotten request for a contact?
+  phrasing_ops: 1
   slug: salesloft-right-to-be-forgotten-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/saved-list-views/](https://developer.salesloft.com/docs/api/saved-list-views/)'
   name: Salesloft Saved List Views API
+  phrasing_intents:
+  - id: getSavedListViews
+    intent: List saved list views
+    question: Which saved list views do I have?
+  - id: postSavedListViews
+    intent: Create a saved list view
+    question: How do I save a new list view?
+  - id: putSavedListViewsById
+    intent: Update a saved list view
+    question: How do I change an existing saved list view?
+  - id: getSavedListViewsById
+    intent: Get a saved list view
+    question: What does a particular saved list view contain?
+  - id: deleteSavedListViewsById
+    intent: Delete a saved list view
+    question: How do I delete a saved list view?
+  phrasing_ops: 5
   slug: salesloft-saved-list-views-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/searches/](https://developer.salesloft.com/docs/api/searches/)'
   name: Salesloft Searches API
+  phrasing_intents:
+  - id: postMeetingsSettingsSearches
+    intent: List meeting settings
+    question: Which calendar types are configured for meetings?
+  phrasing_ops: 1
   slug: salesloft-searches-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/settings/](https://developer.salesloft.com/docs/api/settings/)'
   name: Salesloft Settings API
+  phrasing_intents:
+  - id: putMeetingsSettingsById
+    intent: Update a meeting settings record
+    question: How do I change the settings of a meeting settings record?
+  phrasing_ops: 1
   slug: salesloft-settings-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/signal-registrations/](https://developer.salesloft.com/docs/api/signal-registrations/)'
   name: Salesloft Signal Registrations API
+  phrasing_intents:
+  - id: getIntegrationsSignalsRegistrationsById
+    intent: Get a Signal registration
+    question: How do I look up one Signal registration by id?
+  - id: deleteIntegrationsSignalsRegistrationsById
+    intent: Delete a Signal registration
+    question: How do I remove a Signal registration I no longer use?
+  - id: putIntegrationsSignalsRegistrationsById
+    intent: Update a Signal registration
+    question: Can I change the settings of an existing Signal registration?
+  - id: getIntegrationsSignalsRegistrations
+    intent: List Signal registrations
+    question: Which Signal registrations exist for my integration?
+  - id: postIntegrationsSignalsRegistrations
+    intent: Create a Signal registration
+    question: How do I register a new Signal for my integration?
+  phrasing_ops: 5
   slug: salesloft-signal-registrations-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/signals/](https://developer.salesloft.com/docs/api/signals/)'
   name: Salesloft Signals API
+  phrasing_intents:
+  - id: postSignals
+    intent: Create a signal
+    question: How do I create a signal through the API?
+  phrasing_ops: 1
   slug: salesloft-signals-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/steps/](https://developer.salesloft.com/docs/api/steps/)'
   name: Salesloft Steps API
+  phrasing_intents:
+  - id: getSteps
+    intent: List steps in a cadence
+    question: What steps are in a particular cadence?
+  - id: getStepsById
+    intent: Get a step
+    question: How do I look up a single step by id?
+  phrasing_ops: 2
   slug: salesloft-steps-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/successes/](https://developer.salesloft.com/docs/api/successes/)'
   name: Salesloft Successes API
+  phrasing_intents:
+  - id: getSuccesses
+    intent: List success records
+    question: What success records have been logged for a person?
+  phrasing_ops: 1
   slug: salesloft-successes-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: The Tags API from Salesloft — 1 operation(s) for tags.
   name: Salesloft Tags API
+  phrasing_intents:
+  - id: getTags
+    intent: List team tags
+    question: What tags are available to my team?
+  phrasing_ops: 1
   slug: salesloft-tags-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/tasks/](https://developer.salesloft.com/docs/api/tasks/)'
   name: Salesloft Tasks API
+  phrasing_intents:
+  - id: getTasks
+    intent: List tasks
+    question: What tasks are assigned to a given user?
+  - id: postTasks
+    intent: Create a task
+    question: How do I create a follow-up task for a contact?
+  - id: putTasks265615502
+    intent: Update a task
+    question: Can I edit an existing task's details?
+  - id: getTasksById
+    intent: Fetch a task
+    question: What are the details of one specific task?
+  phrasing_ops: 4
   slug: salesloft-tasks-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/team/](https://developer.salesloft.com/docs/api/team/)'
   name: Salesloft Team API
+  phrasing_intents:
+  - id: getTeam
+    intent: Get the current user's team
+    question: Which team am I signed in to?
+  phrasing_ops: 1
   slug: salesloft-team-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/team-template-attachments/](https://developer.salesloft.com/docs/api/team-template-attachments/)'
   name: Salesloft Team Template Attachments API
+  phrasing_intents:
+  - id: getTeamTemplateAttachments
+    intent: List team template attachments
+    question: Which attachments are attached to a team template?
+  phrasing_ops: 1
   slug: salesloft-team-template-attachments-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/team-templates/](https://developer.salesloft.com/docs/api/team-templates/)'
   name: Salesloft Team Templates API
+  phrasing_intents:
+  - id: getTeamTemplates
+    intent: List team email templates
+    question: Which team templates exist across our account?
+  - id: postTeamTemplates
+    intent: Create a team email template
+    question: How do I create a new team email template?
+  - id: getTeamTemplatesById
+    intent: Fetch a team email template
+    question: How do I view one team template's content?
+  - id: putTeamTemplatesById
+    intent: Update a team email template
+    question: How do I edit an existing team email template?
+  phrasing_ops: 4
   slug: salesloft-team-templates-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/transcriptions/](https://developer.salesloft.com/docs/api/transcriptions/)'
   name: Salesloft Transcriptions API
+  phrasing_intents:
+  - id: getTranscriptions
+    intent: List call transcription artifacts
+    question: Which call recordings have transcriptions in a given language?
+  - id: getTranscriptionsById
+    intent: Get a transcription artifact
+    question: How do I fetch the full text of one transcription artifact?
+  - id: getTranscriptionsByIdArtifact
+    intent: Download a transcription artifact
+    question: Can I download the raw text of a transcription artifact?
+  - id: getTranscriptionsByIdSentences
+    intent: List a transcription's sentences
+    question: How do I get each sentence of a transcription with its speaker?
+  phrasing_ops: 4
   slug: salesloft-transcriptions-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/users/](https://developer.salesloft.com/docs/api/users/)'
   name: Salesloft Users API
+  phrasing_intents:
+  - id: getUsers
+    intent: List users
+    question: Which users are active in my Salesloft account?
+  - id: getUsersById
+    intent: Get a user
+    question: What are the details of one user?
+  - id: putUsersById
+    intent: Update a user
+    question: Can I change a user's role or seat package?
+  phrasing_ops: 3
   slug: salesloft-users-api
 - baseURL: https://api.salesloft.com/v2
   baseurl_source: declared
   description: '[https://developer.salesloft.com/docs/api/webhook-subscriptions/](https://developer.salesloft.com/docs/api/webhook-subscriptions/)'
   name: Salesloft Webhook Subscriptions API
+  phrasing_intents:
+  - id: getWebhookSubscriptions
+    intent: List webhook subscriptions
+    question: Which webhook subscriptions are currently enabled?
+  - id: postWebhookSubscriptions
+    intent: Create a webhook subscription
+    question: How do I subscribe to Salesloft events with a webhook?
+  - id: getWebhookSubscriptionsById
+    intent: Fetch a webhook subscription
+    question: What URL and events does a specific webhook subscription send to?
+  - id: putWebhookSubscriptionsById
+    intent: Update a webhook subscription
+    question: How do I change the URL of an existing webhook subscription?
+  - id: deleteWebhookSubscriptionsById
+    intent: Delete a webhook subscription
+    question: How do I stop a webhook subscription from sending events?
+  phrasing_ops: 5
   slug: salesloft-webhook-subscriptions-api
 artifact_total: 196
 collections:
@@ -992,7 +1686,7 @@ plans:
 - name: Salesloft Plans Pricing
   plan_count: 0
   slug: salesloft-plans-pricing
-random_paper: 11
+random_paper: 21
 rate_limits:
 - limit_count: 5
   name: Salesloft Rate Limits
@@ -1028,7 +1722,7 @@ scopes:
   summary_line: 57 scopes
 score:
   band: strong
-  composite: 62.7
+  composite: 62.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1043,9 +1737,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 57.47
+    base: 57.19
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.75
+    uncapped: 62.47
   coverage:
     artifact_dirs: 40
     catalog_earned: 58.5
@@ -1053,12 +1747,12 @@ score:
     catalog_gap: 56.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 51.1
     contract_governance: 31.8
     contract_quality: 56.5
-    developer_ergonomics: 61.3
+    developer_ergonomics: 59.9
     discoverability: 68.3
     operational_transparency: 78.6
   jurisdiction:
@@ -1083,8 +1777,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

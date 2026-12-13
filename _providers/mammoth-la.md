@@ -25,7 +25,7 @@ agent_readiness:
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: verified
+    event_surface_described: true
     idempotency: false
     markdown_negotiation: na
     mcp_server: false
@@ -36,13 +36,12 @@ agent_readiness:
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 24.6
-  scored_at: '2026-11-28'
+  score: 26.3
+  scored_at: '2026-11-21'
 api_count: 1
 apis:
 - description: 'Mammoth Media API as documented publicly: 64 operations. Contract generated from the documentation by API Evangelist (2026-10-26); not the provider''s own document.'
@@ -170,7 +169,7 @@ overview: 'Mammoth Media is listed with 1 API on the [APIs.io](https://apis.io/)
 
 
   Mammoth Media''s developer surface includes CLI, authentication, getting-started guide, documentation, and 12 more developer resources.'
-random_paper: 17
+random_paper: 25
 rate_limits:
 - limit_count: 2
   name: Mammoth Media Rate Limits
@@ -190,7 +189,7 @@ rules:
   slug: mammoth-la-rules
 score:
   band: thin
-  composite: 27.1
+  composite: 27.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -199,9 +198,9 @@ score:
       mean: 20.6
       score: 10.2
       weight: 0.15
-    base: 28.61
+    base: 29.16
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.05
+    uncapped: 27.6
   coverage:
     artifact_dirs: 21
     catalog_earned: 60.8
@@ -213,7 +212,7 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 35.7
+    contract_quality: 37.9
     developer_ergonomics: 40.5
     discoverability: 55.4
     operational_transparency: 26.2
@@ -223,7 +222,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 27.1
+  previous_composite: 27.6
   provenance:
     conformance: derived
     contracts:
@@ -238,8 +237,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 10.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: false

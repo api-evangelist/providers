@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 55.2
-  scored_at: '2026-11-28'
+  score: 53.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -56,9 +58,40 @@ apis:
   conformant_ops: 0
   description: The screen API from compliapi-com — 8 operation(s) for screen.
   name: compliapi-com Screen API
+  phrasing_intents:
+  - id: screening_lists_screen_lists_get
+    intent: List the screening source lists
+    question: Which sanctions lists does the screening API check against?
+  - id: screening_list_entities_screen_lists__slug__entities_get
+    intent: Download a screening list's dataset
+    question: Can I download the full dataset of one sanctions list?
+  - id: screen_crypto_screen_crypto__address__get
+    intent: Screen a crypto address or ENS name
+    question: Is it possible to screen a Bitcoin or Tron address against sanctions lists?
+  - id: screen_email_screen_email__email__get
+    intent: Screen an email address
+    question: Has this email address been flagged on any sanctions lists?
+  - id: screen_website_screen_website_get
+    intent: Screen a website or domain
+    question: Has this website or domain been listed on sanctions lists?
+  - id: screen_government_id_screen_id__government_id__get
+    intent: Screen a government-issued ID number
+    question: Has a passport or national ID number appeared on any sanctions list?
+  - id: screen_pep_screen_pep_get
+    intent: Screen a person for PEP status
+    question: Is a person politically exposed, according to OpenSanctions?
+  - id: getScreenCountryByCountry
+    intent: Check sanctions on a country
+    question: Is a country or region under sanctions?
+  phrasing_ops: 8
   slug: compliapi-com-screen-api
 artifact_total: 14
 common:
+- group: other
+  href: https://artifacts.apis.io/compliapi-com/capabilities/compliapi-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/compliapi-com-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/compliapi-com/data-model/compliapi-com-data-model.yml
   title: ''
@@ -250,6 +283,18 @@ common:
   title: ''
   type: DataLicense
   url: data-license/compliapi-com-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/compli-api/compliapi-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.compliapi.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.compliapi.com/.well-known/skills/index.json
 created: '2026-10-30'
 description: CompliAPI provides a real‑time sanctions screening API that lets developers screen cryptocurrency addresses, email addresses, website URLs, government identification numbers and country codes against the U.S. Treasury OFAC SDN list and over ten additional global sanctions, crime and risk lists. The service also includes VPN detection and IP geolocation to help prevent evasion. All checks are performed via a single GET request with an API key, delivering fast, reliable compliance data for fintech, crypto, and other regulated applications.
 image: https://compliapi.com/compliapi-logo-dark.svg
@@ -281,8 +326,8 @@ overview: 'compliapi-com publishes 1 API contract indexed on the [APIs.io](https
   The compliapi-com catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  compliapi-com''s developer surface includes getting-started guide, authentication, changelog, engineering blog, documentation, API reference, support, and 34 more developer resources.'
-random_paper: 22
+  compliapi-com''s developer surface includes getting-started guide, authentication, changelog, engineering blog, documentation, API reference, support, and 38 more developer resources.'
+random_paper: 6
 rate_limits:
 - limit_count: 0
   name: compliapi-com Rate Limits
@@ -302,7 +347,7 @@ rules:
   slug: compliapi-com-rules
 score:
   band: strong
-  composite: 57.0
+  composite: 56.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -311,22 +356,22 @@ score:
       mean: 15.1
       score: 35.3
       weight: 0.15
-    base: 54.02
+    base: 53.78
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.05
+    uncapped: 56.81
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 38
     catalog_earned: 51.8
     catalog_earned_first_party: 0.0
     catalog_gap: 63.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 63.8
     contract_governance: 22.0
     contract_quality: 58.7
-    developer_ergonomics: 54.0
+    developer_ergonomics: 52.8
     discoverability: 85.0
     operational_transparency: 35.7
   needs_work:
@@ -352,8 +397,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 51.4
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 50
   human_in_the_loop: 2
@@ -208,6 +210,11 @@ apis:
   slug: bitnob-withdrawals-api
 artifact_total: 53
 common:
+- group: other
+  href: https://artifacts.apis.io/bitnob/capabilities/bitnob-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/bitnob-capability-edges.yml
 - group: start
   title: ''
   type: GettingStarted
@@ -369,6 +376,22 @@ common:
   title: ''
   type: Postman
   url: https://www.postman.com/bitnob/workspace/bitnob-api
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/bitnob/bitnob-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/bitnob/bitnob-mcp
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.bitnob.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.bitnob.com/.well-known/skills/index.json
 created: '2026-11-16'
 description: Bitnob Technologies Limited is a fintech platform focused on simplifying cross‑border Bitcoin payments and financial services across Africa and beyond. Founded in 2020, Bitnob offers a suite of products including wallet‑as‑a‑service, corporate treasury, node services, and payment processing, empowering businesses and individuals to send, receive, save, and manage Bitcoin with speed and transparency. The company emphasizes security, SOC & ISO certifications, and partnerships with licensed financial institutions to ensure compliance and trust.
 image: https://bitnob.com/og-image.png
@@ -425,8 +448,8 @@ overview: 'Bitnob publishes 2 API contracts, indexed on the [APIs.io](https://ap
   The Bitnob catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Bitnob''s developer surface includes getting-started guide, documentation, API reference, changelog, authentication, support, engineering blog, and 28 more developer resources.'
-random_paper: 14
+  Bitnob''s developer surface includes getting-started guide, documentation, API reference, changelog, authentication, support, engineering blog, and 33 more developer resources.'
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 92
@@ -441,8 +464,8 @@ rules:
     warn: 6
   slug: bitnob-rules
 score:
-  band: strong
-  composite: 55.0
+  band: developing
+  composite: 52.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -457,22 +480,22 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 51.71
+    base: 48.79
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.02
+    uncapped: 52.1
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 25
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.9
   facets:
-    access_clarity: 27.7
+    access_clarity: 17.0
     contract_governance: 22.0
     contract_quality: 71.9
-    developer_ergonomics: 70.8
+    developer_ergonomics: 66.9
     discoverability: 76.8
     operational_transparency: 28.6
   needs_work:
@@ -498,8 +521,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 27.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

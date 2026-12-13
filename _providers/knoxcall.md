@@ -16,15 +16,16 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: documented
     error_semantics: verified
     event_surface_described: verified
     idempotency: verified
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 58.6
-  scored_at: '2026-11-28'
+  score: 60.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 121
   human_in_the_loop: 14
@@ -1037,7 +1039,7 @@ plans:
 - name: KnoxCall Plans Pricing
   plan_count: 4
   slug: knoxcall-plans-pricing
-random_paper: 2
+random_paper: 20
 rate_limits:
 - limit_count: 9
   name: KnoxCall Rate Limits
@@ -1062,7 +1064,7 @@ scopes:
   summary_line: 13 scopes · clientCredentials/authorizationCode
 score:
   band: exemplar
-  composite: 79.0
+  composite: 75.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1077,9 +1079,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 73.0
+    base: 69.46
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 79.02
+    uncapped: 75.47
   coverage:
     artifact_dirs: 42
     catalog_earned: 89.8
@@ -1087,15 +1089,15 @@ score:
     catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: -3.5
   facets:
-    access_clarity: 97.9
+    access_clarity: 87.2
     contract_governance: 35.6
     contract_quality: 80.4
-    developer_ergonomics: 70.8
+    developer_ergonomics: 66.9
     discoverability: 83.9
-    operational_transparency: 50.0
-  previous_composite: 77.7
+    operational_transparency: 45.2
+  previous_composite: 79.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1118,8 +1120,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

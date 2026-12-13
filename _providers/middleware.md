@@ -11,13 +11,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.4
-  scored_at: '2026-11-28'
+  score: 30.5
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'The Middleware Public API provides programmatic access to observability data including metrics, logs, traces, events, alerts, and dashboards, enabling integration of monitoring and observability into '
@@ -124,6 +126,14 @@ common:
   title: ''
   type: LlmsText
   url: https://middleware.io/llms.txt
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/middleware-labs/agent-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/middleware-labs/cursor-plugin
 created: '2026-03-26'
 description: Middleware is a cloud-native observability platform that provides full-stack monitoring including infrastructure, APM, log management, real user monitoring, database monitoring, container monitoring, synthetic monitoring, serverless monitoring, and LLM observability with AI-powered insights and auto-instrumentation across 200+ integrations.
 finops:
@@ -155,19 +165,19 @@ overview: 'Middleware is listed with 1 API on the [APIs.io](https://apis.io/) ne
   The Middleware catalog on APIs.io includes 1 JSON-LD context.
 
 
-  Middleware''s developer surface includes documentation, engineering blog, pricing, GitHub presence, signup flow, support, and 11 more developer resources.'
+  Middleware''s developer surface includes documentation, engineering blog, pricing, GitHub presence, signup flow, support, and 13 more developer resources.'
 plans:
 - name: Middleware Plans Pricing
   plan_count: 3
   slug: middleware-plans-pricing
-random_paper: 14
+random_paper: 18
 rate_limits:
 - limit_count: 5
   name: Middleware Rate Limits
   slug: middleware-rate-limits
 score:
   band: thin
-  composite: 26.7
+  composite: 27.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -176,9 +186,9 @@ score:
       mean: 15.1
       score: 27.5
       weight: 0.15
-    base: 24.84
+    base: 25.94
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.7
+    uncapped: 27.8
   coverage:
     artifact_dirs: 13
     catalog_earned: 48.0
@@ -186,12 +196,12 @@ score:
     catalog_gap: 67.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 7.9
-    developer_ergonomics: 31.0
+    developer_ergonomics: 36.5
     discoverability: 75.0
     operational_transparency: 21.4
   previous_composite: 26.7
@@ -203,8 +213,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

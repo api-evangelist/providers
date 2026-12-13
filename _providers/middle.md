@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 18.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://test.middle.app
@@ -211,7 +213,7 @@ plans:
 - name: Middle Plans Pricing
   plan_count: 2
   slug: middle-plans-pricing
-random_paper: 25
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 87
@@ -236,9 +238,9 @@ score:
       mean: 15.1
       score: 16.7
       weight: 0.15
-    base: 38.61
+    base: 38.65
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.85
+    uncapped: 38.89
   coverage:
     artifact_dirs: 23
     catalog_earned: 65.8
@@ -250,8 +252,8 @@ score:
   facets:
     access_clarity: 25.5
     contract_governance: 35.6
-    contract_quality: 28.9
-    developer_ergonomics: 57.1
+    contract_quality: 30.1
+    developer_ergonomics: 55.8
     discoverability: 75.0
     operational_transparency: 23.8
   needs_work:
@@ -264,7 +266,7 @@ score:
   provenance:
     conformance: first-party
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 1
       marker_coverage: 100.0
       total: 1
@@ -281,8 +283,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

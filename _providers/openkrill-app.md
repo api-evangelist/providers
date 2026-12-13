@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.7
-  scored_at: '2026-11-28'
+  score: 30.5
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://api.openkrill.app
@@ -55,7 +57,7 @@ apis:
   description: 'openkrill-app API as documented publicly: 18 operations. Contract generated from the documentation by API Evangelist (2026-10-29); not the provider''s own document.'
   name: openkrill-app API
   slug: openkrill-app-api
-artifact_total: 18
+artifact_total: 17
 common:
 - group: agent
   href: https://artifacts.apis.io/openkrill-app/mcp/openkrill-app-hosted-mcp.yml
@@ -196,6 +198,10 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/openkrill-app-eligibility.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://openkrill.app/.well-known/skills/index.json
 created: '2026-10-29'
 description: OpenKrill App provides a platform for managing and analyzing krill population data, offering APIs for data ingestion, retrieval, and visualization. The service targets marine biologists, environmental researchers, and conservation organizations, enabling them to integrate krill metrics into broader ecological models and dashboards. OpenKrill App emphasizes open data standards, robust authentication, and scalable cloud infrastructure to support large datasets and real-time analytics across global research initiatives.
 image: https://tools.openkrill.app/og/home-54efed70.jpg
@@ -234,12 +240,12 @@ overview: 'openkrill-app is listed with 1 API on the [APIs.io](https://apis.io/)
   The openkrill-app catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  openkrill-app''s developer surface includes changelog, support, pricing, engineering blog, documentation, and 25 more developer resources.'
+  openkrill-app''s developer surface includes changelog, support, pricing, engineering blog, documentation, and 26 more developer resources.'
 plans:
 - name: openkrill-app Plans Pricing
   plan_count: 1
   slug: openkrill-app-plans-pricing
-random_paper: 16
+random_paper: 26
 rate_limits:
 - limit_count: 4
   name: openkrill-app Rate Limits
@@ -257,25 +263,20 @@ rules:
     info: 1
     warn: 1
   slug: openkrill-app-rules
-scopes:
-- name: openkrill-app Scopes
-  scope_count: 0
-  slug: openkrill-app-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 46.7
+  composite: 46.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.15
+      contribution: 1.68
       facet: regulatory
       mean: 13.3
-      score: 34.3
+      score: 24.5
       weight: 0.15
-    base: 43.53
+    base: 44.67
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.68
+    uncapped: 46.35
   coverage:
     artifact_dirs: 34
     catalog_earned: 82.8
@@ -283,12 +284,12 @@ score:
     catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.4
   facets:
     access_clarity: 53.2
     contract_governance: 22.0
     contract_quality: 28.9
-    developer_ergonomics: 26.2
+    developer_ergonomics: 31.9
     discoverability: 85.0
     operational_transparency: 71.4
   needs_work:
@@ -312,9 +313,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 34.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 24.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

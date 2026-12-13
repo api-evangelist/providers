@@ -18,12 +18,13 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.9
-  scored_at: '2026-11-28'
+  score: 26.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -61,7 +63,7 @@ apis:
   description: Software product lookup
   name: SaaSHub Products API
   slug: saashub-products-api
-artifact_total: 16
+artifact_total: 19
 collections:
 - collection_type: open
   name: SaaSHub Alternatives API
@@ -73,6 +75,56 @@ collections:
   name: SaaSHub API
   slug: open-saashub
 common:
+- group: design
+  href: https://artifacts.apis.io/saashub/rules/saashub-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/saashub-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/saashub/rules/saashub-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/saashub-rules.yml
+- group: design
+  href: https://artifacts.apis.io/saashub/rules/saashub-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/saashub-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/saashub/json-ld/saashub-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/saashub-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/saashub/vocabulary/saashub-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/saashub-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/saashub/data-model/saashub-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/saashub-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/saashub/errors/saashub-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/saashub-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/saashub/conformance/saashub-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/saashub-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/saashub/hosts/saashub-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/saashub-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/saashub/vendors/saashub-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/saashub-vendors.yml
 - group: commercial
   href: https://artifacts.apis.io/saashub/plans/saashub-plans-pricing.yml
   title: ''
@@ -154,6 +206,12 @@ finops:
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/saashub.png
 json_schemas:
+- name: AlternativesResponse
+  property_count: 2
+  slug: saashub-alternatives-response
+- name: ProductResponse
+  property_count: 1
+  slug: saashub-product-response
 - name: SaaSHub Product
   property_count: 3
   slug: saashub-product
@@ -174,10 +232,10 @@ network: true
 overview: 'SaaSHub publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Alternatives API and Products API. Tagged areas include Alternatives, Software-as-a-Service, Software Discovery, and Software Catalog.
 
 
-  The SaaSHub catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The SaaSHub catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  SaaSHub''s developer surface includes documentation, authentication, FAQ, signup flow, and 11 more developer resources.'
+  SaaSHub''s developer surface includes documentation, authentication, FAQ, signup flow, and 21 more developer resources.'
 plans:
 - name: SaaSHub Plans Pricing
   plan_count: 3
@@ -200,6 +258,18 @@ rules:
     warn: 3
   slug: saashub-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 92
+  extends:
+  - spectral:oas
+  name: SaaSHub API Rules
+  rule_count: 51
+  severity_counts:
+    error: 49
+    hint: 0
+    info: 1
+    warn: 1
+  slug: saashub-rules
+- authorship: generated
   effective_rule_count: 53
   extends:
   - spectral:oas
@@ -213,7 +283,7 @@ rules:
   slug: saashub-spectral-rules
 score:
   band: thin
-  composite: 32.9
+  composite: 35.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -222,40 +292,42 @@ score:
       mean: 15.1
       score: 14.7
       weight: 0.15
-    base: 32.92
+    base: 36.0
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.86
+    uncapped: 35.94
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 50.5
+    artifact_dirs: 26
+    catalog_earned: 60.4
     catalog_earned_first_party: 0.0
-    catalog_gap: 64.5
+    catalog_gap: 54.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.0
   facets:
     access_clarity: 25.5
-    contract_governance: 13.6
-    contract_quality: 58.6
-    developer_ergonomics: 21.4
+    contract_governance: 31.8
+    contract_quality: 62.6
+    developer_ergonomics: 20.9
     discoverability: 57.1
     operational_transparency: 11.9
   previous_composite: 32.9
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 2
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 14.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

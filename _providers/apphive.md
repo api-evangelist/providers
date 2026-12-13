@@ -13,10 +13,11 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 1.1
-  scored_at: '2026-11-28'
+  score: 4.2
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 1
 common:
@@ -86,6 +88,10 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/apphive-llms.txt
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://apphive.io/.well-known/agent-skills/index.json
 created: '2026-07-17'
 description: Apphive is a no-code, AI-assisted platform for building native iOS and Android mobile applications without writing code. A visual drag-and-drop editor with live phone previews lets makers assemble screens and app logic, add native device capabilities (GPS and maps, push notifications, camera, authentication, databases, in-app purchases), connect third-party APIs and payment gateways such as Stripe and Openpay, and then compile and publish finished apps to the Apple App Store and Google Play. Vertical marketplace templates cover delivery, taxi, e-commerce, real estate, gym management, and more. Apphive is backed by 500 Global. This profile is maintained in the API Evangelist network.
 image: https://apphive.io/brand/og.png
@@ -97,11 +103,11 @@ network: true
 overview: 'Apphive is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, No-Code, Low-Code, App Builder, and Mobile.
 
 
-  Apphive''s developer surface includes documentation, pricing, signup flow, support, and 6 more developer resources.'
+  Apphive''s developer surface includes documentation, pricing, signup flow, support, and 7 more developer resources.'
 random_paper: 21
 score:
   band: minimal
-  composite: 9.7
+  composite: 10.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -110,9 +116,9 @@ score:
       mean: 15.1
       score: 0.0
       weight: 0.15
-    base: 12.0
+    base: 12.22
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 9.74
+    uncapped: 9.95
   coverage:
     artifact_dirs: 5
     catalog_earned: 27.0
@@ -120,12 +126,12 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
     access_clarity: 8.5
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 23.8
+    developer_ergonomics: 24.9
     discoverability: 55.4
     operational_transparency: 0.0
   previous_composite: 9.7
@@ -136,8 +142,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

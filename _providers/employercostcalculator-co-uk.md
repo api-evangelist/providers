@@ -36,6 +36,11 @@ apis:
   slug: employercostcalculator-co-uk-mcp-api
 artifact_total: 10
 common:
+- group: other
+  href: https://artifacts.apis.io/employercostcalculator-co-uk/capabilities/employercostcalculator-co-uk-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/employercostcalculator-co-uk-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/employercostcalculator-co-uk/agentic-access/employercostcalculator-co-uk-agentic-access.yml
   title: ''
@@ -158,8 +163,8 @@ overview: 'Employer Cost Calculator publishes 2 API contracts, indexed on the [A
   The Employer Cost Calculator catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Employer Cost Calculator''s developer surface includes authentication and 21 more developer resources.'
-random_paper: 22
+  Employer Cost Calculator''s developer surface includes authentication and 22 more developer resources.'
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 94

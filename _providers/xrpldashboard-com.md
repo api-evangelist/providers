@@ -1,0 +1,295 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: documented
+    agentic_access: derived
+    agentic_commerce: false
+    auth_clarity: false
+    cli: na
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: true
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 17.4
+  scored_at: '2026-12-12'
+agentic_access:
+- acting_count: 1
+  human_in_the_loop: 0
+  name: xrpldashboard Agentic Access
+  operation_count: 20
+  slug: xrpldashboard-com-agentic-access
+  summary_line: 20 operations · 1 acting
+api_count: 1
+apis:
+- baseURL: https://xrpldashboard.com
+  baseurl_source: declared
+  description: Discovery-layer surfaces — how agents find this site's machine-readable contracts.
+  name: xrpldashboard Discovery API
+  slug: xrpldashboard-com-discovery-api
+- baseURL: https://xrpldashboard.com
+  baseurl_source: declared
+  description: The read-api API from xrpldashboard — 8 operation(s) for read-api.
+  name: xrpldashboard Read API
+  slug: xrpldashboard-com-read-api-api
+- baseURL: https://xrpldashboard.com
+  baseurl_source: declared
+  description: Tamper-evident daily Ed25519-signed database snapshots. Verify locally against the pinned public key.
+  name: xrpldashboard Signed Snapshots API
+  slug: xrpldashboard-com-signed-snapshots-api
+artifact_total: 8
+common:
+- group: other
+  href: https://artifacts.apis.io/xrpldashboard-com/capabilities/xrpldashboard-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/xrpldashboard-com-capability-edges.yml
+- group: agent
+  href: https://artifacts.apis.io/xrpldashboard-com/agentic-access/xrpldashboard-com-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/xrpldashboard-com-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/xrpldashboard-com/rules/xrpldashboard-com-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/xrpldashboard-com-rules.yml
+- group: design
+  href: https://artifacts.apis.io/xrpldashboard-com/json-ld/xrpldashboard-com-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/xrpldashboard-com-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/xrpldashboard-com/vocabulary/xrpldashboard-com-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/xrpldashboard-com-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/xrpldashboard-com/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/xrpldashboard-com/data-model/xrpldashboard-com-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/xrpldashboard-com-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/xrpldashboard-com/conformance/xrpldashboard-com-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/xrpldashboard-com-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/xrpldashboard-com/llms/xrpldashboard-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/xrpldashboard-com-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/xrpldashboard-com/well-known/xrpldashboard-com-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/xrpldashboard-com-security.txt
+- group: agent
+  href: https://artifacts.apis.io/xrpldashboard-com/well-known/xrpldashboard-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/xrpldashboard-com-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/xrpldashboard-com/hosts/xrpldashboard-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/xrpldashboard-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/xrpldashboard-com/vendors/xrpldashboard-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/xrpldashboard-com-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://xrpldashboard.com/terms
+- group: auth
+  title: ''
+  type: Security
+  url: https://xrpldashboard.com/security
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://xrpldashboard.com/privacy
+- group: auth
+  href: https://artifacts.apis.io/xrpldashboard-com/security/xrpldashboard-com-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/xrpldashboard-com-vulnerability-disclosure.yml
+- group: auth
+  href: https://artifacts.apis.io/xrpldashboard-com/security/xrpldashboard-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/xrpldashboard-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://xrpldashboard.com/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://xrpldashboard.com/docs
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://xrpldashboard.com/openapi.json
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://xrpldashboard.com/learn
+created: '2026-11-28'
+description: xrpldashboard provides independent analytics and metrics for the XRP Ledger, offering free, transparent data visualizations, token, pool, whale, NFT, and real‑world asset tracking. The platform is run by developer Charlie Bruce, funded through community support, and aims to make XRP Ledger activity legible for retail users forever.
+image: https://xrpldashboard.com/og/home.png
+jsonld:
+- class_count: 3
+  name: Xrpldashboard Com Context
+  property_count: 14
+  slug: xrpldashboard-com-context
+layout: provider
+modified: '2026-11-28'
+name: xrpldashboard
+nav: Providers
+network: true
+overview: 'xrpldashboard publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Discovery API, Read API, and Signed Snapshots API. Tagged areas include Analytics, On-Chain Data, Token Tracking, and AMM.
+
+
+  The xrpldashboard catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+
+
+  xrpldashboard''s developer surface includes documentation, API reference, getting-started guide, and 19 more developer resources.'
+random_paper: 18
+rules:
+- authorship: generated
+  effective_rule_count: 83
+  extends:
+  - spectral:oas
+  name: xrpldashboard API Rules
+  rule_count: 42
+  severity_counts:
+    error: 39
+    hint: 0
+    info: 2
+    warn: 1
+  slug: xrpldashboard-com-rules
+score:
+  band: thin
+  composite: 38.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.6
+  coverage:
+    artifact_dirs: 18
+    catalog_earned: 45.8
+    catalog_earned_first_party: 0.0
+    catalog_gap: 69.3
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: -0.9
+  facets:
+    access_clarity: 17.0
+    contract_governance: 35.6
+    contract_quality: 58.6
+    developer_ergonomics: 34.2
+    discoverability: 75.0
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 39.5
+  provenance:
+    agentic_access: derived
+    conformance: first-party
+    contracts:
+      callable: 100.0
+      derived: 0
+      marker_coverage: 0.0
+      total: 3
+    mcp: derived
+    skills: unknown
+  regulatory:
+    applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    - jurisdiction: US
+      standard: ccpa
+    jurisdictions_satisfied: 2
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 24.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
+  upsert:
+    applies: true
+    score: 0.0
+security:
+- kind: domain-security
+  name: xrpldashboard Domain Security
+  slug: xrpldashboard-com-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: xrpldashboard Vulnerability Disclosure
+  slug: xrpldashboard-com-vulnerability-disclosure
+  summary_line: security.txt · contact published
+slug: xrpldashboard-com
+tags:
+- Analytics
+- On-Chain Data
+- Token Tracking
+- AMM
+website: https://xrpldashboard.com/
+---

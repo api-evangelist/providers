@@ -4,6 +4,6 @@ layout: provider
 name: microservices-design-patterns
 nav: Providers
 network: true
-random_paper: 21
+random_paper: 15
 slug: microservices-design-patterns
 ---

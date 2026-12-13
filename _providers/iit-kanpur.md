@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.4
-  scored_at: '2026-11-28'
+  score: 26.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 156
   human_in_the_loop: 0
@@ -74,7 +76,7 @@ apis:
   description: Handle two factor authentication flows
   name: Indian Institute of Technology Kanpur 2 FA API
   slug: iit-kanpur-2-fa-api
-artifact_total: 83
+artifact_total: 85
 collections:
 - collection_type: open
   name: Koha REST 2fa API
@@ -269,6 +271,55 @@ collections:
   name: Koha REST 2fa vendors API
   slug: open-iit-kanpur-vendors-api
 common:
+- group: design
+  href: https://artifacts.apis.io/iit-kanpur/rules/iit-kanpur-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/iit-kanpur-rules.yml
+- group: design
+  href: https://artifacts.apis.io/iit-kanpur/rules/iit-kanpur-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/iit-kanpur-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/iit-kanpur/json-ld/iit-kanpur-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/iit-kanpur-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/iit-kanpur/vocabulary/iit-kanpur-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/iit-kanpur-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/iit-kanpur/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/iit-kanpur/data-model/iit-kanpur-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/iit-kanpur-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/iit-kanpur/errors/iit-kanpur-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/iit-kanpur-problem-types.yml
+- group: other
+  href: https://artifacts.apis.io/iit-kanpur/hosts/iit-kanpur-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/iit-kanpur-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/iit-kanpur/vendors/iit-kanpur-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/iit-kanpur-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.iitk.ac.in/news
 - group: other
   href: https://artifacts.apis.io/iit-kanpur/capabilities/iit-kanpur-capability-edges.yml
   title: ''
@@ -378,12 +429,12 @@ overview: 'Indian Institute of Technology Kanpur publishes 2 API contracts, inde
   The Indian Institute of Technology Kanpur catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Indian Institute of Technology Kanpur''s developer surface includes documentation, API reference, and 11 more developer resources.'
+  Indian Institute of Technology Kanpur''s developer surface includes documentation, API reference, and 21 more developer resources.'
 plans:
 - name: Indian Institute of Technology Kanpur Plans Pricing
   plan_count: 2
   slug: iit-kanpur-plans-pricing
-random_paper: 14
+random_paper: 20
 rate_limits:
 - limit_count: 1
   name: Indian Institute of Technology Kanpur Rate Limits
@@ -414,7 +465,7 @@ rules:
   slug: iit-kanpur-rules
 score:
   band: thin
-  composite: 28.9
+  composite: 33.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -429,23 +480,23 @@ score:
       mean: 7.06
       score: 38.9
       weight: 0.1
-    base: 27.7
+    base: 31.86
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.86
+    uncapped: 33.02
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 53.5
+    artifact_dirs: 30
+    catalog_earned: 58.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 61.5
+    catalog_gap: 57.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 4.1
   facets:
     access_clarity: 4.3
-    contract_governance: 13.6
-    contract_quality: 61.4
-    developer_ergonomics: 13.1
-    discoverability: 66.1
+    contract_governance: 45.5
+    contract_quality: 60.9
+    developer_ergonomics: 14.5
+    discoverability: 67.9
     operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -460,17 +511,19 @@ score:
     conformance: first-party
     contracts:
       callable: 100.0
-      derived: 1
-      marker_coverage: 1.5
-      total: 65
+      derived: 2
+      marker_coverage: 3.0
+      total: 66
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
     score: 4.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -481,6 +534,12 @@ security:
   name: Indian Institute of Technology Kanpur Domain Security
   slug: iit-kanpur-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 2
+skills:
+- name: iit-kanpur-checkout-book
+  slug: iit-kanpur-checkout-book
+- name: iit-kanpur-create-and-view-order
+  slug: iit-kanpur-create-and-view-order
 slug: iit-kanpur
 tags:
 - Education

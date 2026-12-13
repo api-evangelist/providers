@@ -4,6 +4,6 @@ layout: provider
 name: customs-procedures
 nav: Providers
 network: true
-random_paper: 13
+random_paper: 7
 slug: customs-procedures
 ---

@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 23.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -156,6 +158,14 @@ common:
   title: ''
   type: FinOps
   url: finops/risingwave-finops.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/risingwavelabs/box0
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/risingwavelabs/wavelet
 created: '2026-06-12'
 description: RisingWave is a distributed SQL streaming platform that continuously ingests event streams from Kafka, Kinesis, and other sources, transforms them using PostgreSQL-compatible SQL, and serves low-latency results through incrementally maintained materialized views. It delivers sub-100ms freshness for operational workloads and supports streaming analytics via Apache Iceberg integration with exactly-once semantics. The platform offers a decoupled compute and storage architecture for cost efficiency, with transparent dynamic scaling and instant failure recovery. RisingWave is available as open-source (Apache 2.0), as a managed cloud service (RisingWave Cloud) on AWS, GCP, and Azure, and as a self-managed deployment on Kubernetes.
 examples:
@@ -194,12 +204,12 @@ overview: 'RisingWave is listed with 6 APIs on the [APIs.io](https://apis.io/) n
   The RisingWave catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  RisingWave''s developer surface includes documentation, engineering blog, pricing, changelog, and 12 more developer resources.'
+  RisingWave''s developer surface includes documentation, engineering blog, pricing, changelog, and 14 more developer resources.'
 plans:
 - name: RisingWave Plans Pricing
   plan_count: 4
   slug: risingwave-plans-pricing
-random_paper: 21
+random_paper: 23
 rate_limits:
 - limit_count: 3
   name: RisingWave Rate Limits
@@ -218,7 +228,7 @@ rules:
   slug: risingwave-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 32.8
+  composite: 32.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -233,9 +243,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 35.07
+    base: 34.97
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.83
+    uncapped: 32.73
   coverage:
     artifact_dirs: 20
     catalog_earned: 57.3
@@ -243,12 +253,12 @@ score:
     catalog_gap: 57.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 14.9
     contract_governance: 9.8
     contract_quality: 60.1
-    developer_ergonomics: 23.1
+    developer_ergonomics: 22.6
     discoverability: 78.6
     operational_transparency: 26.2
   previous_composite: 32.8
@@ -265,8 +275,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 4.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

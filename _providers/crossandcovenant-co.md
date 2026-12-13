@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - baseURL: https://crossandcovenant.co
@@ -169,7 +171,7 @@ overview: 'crossandcovenant-co publishes 2 API contracts, indexed on the [APIs.i
 
 
   The crossandcovenant-co catalog on APIs.io includes 1 Spectral governance ruleset.'
-random_paper: 2
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -200,9 +202,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 31.1
+    base: 31.06
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.8
+    uncapped: 31.76
   coverage:
     artifact_dirs: 20
     catalog_earned: 40.8
@@ -215,7 +217,7 @@ score:
     access_clarity: 31.9
     contract_governance: 15.9
     contract_quality: 44.7
-    developer_ergonomics: 9.5
+    developer_ergonomics: 9.3
     discoverability: 85.0
     operational_transparency: 9.5
   jurisdiction:
@@ -241,8 +243,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

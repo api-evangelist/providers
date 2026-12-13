@@ -4,9 +4,9 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium (free trial) · Self-serve signup
+  label: Enterprise (free trial) · Self-serve signup
   onboarding: self-serve
-  pricing: freemium
+  pricing: enterprise
   public: false
   source:
   - plans
@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 51
   human_in_the_loop: 6
@@ -59,51 +61,152 @@ apis:
   baseurl_source: declared
   description: The Authentication API from MetaMap — 2 operation(s) for authentication.
   name: MetaMap Authentication API
+  phrasing_intents:
+  - id: authentication-token
+    intent: Get an access token for the upload wait time API
+    question: How do I get an access token for the Skip Verification Upload Wait Time API?
+  - id: authentication
+    intent: Get an access token with client credentials
+    question: How do I get an access token using my client ID and secret?
+  phrasing_ops: 2
   slug: metamap-authentication-api
 - baseURL: https://api.prod.metamap.com
   baseurl_source: declared
   description: The Background Checks API from MetaMap — 2 operation(s) for background checks.
   name: MetaMap Background Checks API
+  phrasing_intents:
+  - id: brazil-court-records
+    intent: Check a person for Brazilian court records
+    question: How do I check someone for court records in Brazil?
+  - id: mexico-court-records
+    intent: Check a person for Mexican court records
+    question: How do I check someone for court records in Mexico?
+  phrasing_ops: 2
   slug: metamap-background-checks-api
 - baseURL: https://api.prod.metamap.com
   baseurl_source: declared
   description: The Credit Checks API from MetaMap — 1 operation(s) for credit checks.
   name: MetaMap Credit Checks API
+  phrasing_intents:
+  - id: brazil-credit-check
+    intent: Check a user's credit score in Brazil
+    question: How do I pull a Serasa credit score for a Brazilian user?
+  phrasing_ops: 1
   slug: metamap-credit-checks-api
 - baseURL: https://api.prod.metamap.com
   baseurl_source: declared
   description: The Custom Watchlists API from MetaMap — 1 operation(s) for custom watchlists.
   name: MetaMap Custom Watchlists API
+  phrasing_intents:
+  - id: upload-custom-watchlist
+    intent: Upload a custom watchlist
+    question: How do I upload my own list of watchlist names to MetaMap?
+  phrasing_ops: 1
   slug: metamap-custom-watchlists-api
 - baseURL: https://api.prod.metamap.com
   baseurl_source: declared
   description: The Email Checks API from MetaMap — 2 operation(s) for email checks.
   name: MetaMap Email Checks API
+  phrasing_intents:
+  - id: email-ownership
+    intent: Send an OTP to verify email ownership
+    question: How do I confirm a user actually owns the email address they gave?
+  - id: email-risk
+    intent: Get a behavioral risk score for an email address
+    question: How risky is a given email address based on its behavior?
+  phrasing_ops: 2
   slug: metamap-email-checks-api
 - baseURL: https://api.prod.metamap.com
   baseurl_source: declared
   description: The GovChecks API from MetaMap — 34 operation(s) for govchecks.
   name: MetaMap GovChecks API
+  phrasing_intents:
+  - id: govcheck-ghana-verify-card-facematch
+    intent: Verify a Ghana Card with face match
+    question: Can I verify a Ghana national ID and match the face to the photo?
+  - id: govcheck-ghana-verify-card
+    intent: Verify a Ghana Card number
+    question: Can I check a Ghana national ID against the NIA database?
+  - id: govcheck-mexico-pep
+    intent: Check if a Mexican person is a PEP
+    question: Is a Mexican national a Politically Exposed Person?
+  - id: govcheck-mexico-rfc
+    intent: Validate a Mexican RFC or CURP
+    question: Can I validate a Mexican taxpayer's RFC or CURP?
+  - id: govcheck-paraguay-rcp
+    intent: Verify a Paraguayan civil ID
+    question: Can I verify a Paraguayan national ID against the RCP database?
+  - id: govchecks-brazil-cnpj-extended-validation
+    intent: Validate a Brazilian CNPJ
+    question: Can I validate a Brazilian company's CNPJ number?
+  - id: govchecks-brazil-cpf-light
+    intent: Verify a Brazilian CPF number
+    question: Can I verify a Brazilian CPF number?
+  - id: govchecks-brazil-cpf-validation
+    intent: Validate a Brazilian CPF with full identity
+    question: Can I verify a Brazilian CPF with full name and birth date?
+  phrasing_ops: 34
   slug: metamap-govchecks-api
 - baseURL: https://api.prod.metamap.com
   baseurl_source: declared
   description: The Phone Checks API from MetaMap — 2 operation(s) for phone checks.
   name: MetaMap Phone Checks API
+  phrasing_intents:
+  - id: phone-ownership
+    intent: Send an SMS OTP to verify phone ownership
+    question: How do I confirm someone actually owns the phone number I have on file?
+  - id: phone-risk
+    intent: Assess behavioral risk from a phone number
+    question: Can I check whether a phone number is high-risk before verifying a user?
+  phrasing_ops: 2
   slug: metamap-phone-checks-api
 - baseURL: https://api.prod.metamap.com
   baseurl_source: declared
   description: The Verifications API from MetaMap — 7 operation(s) for verifications.
   name: MetaMap Verifications API
+  phrasing_intents:
+  - id: delete-verification
+    intent: Delete a verification
+    question: How do I delete a verification that was started by mistake?
+  - id: download-verifications
+    intent: Download verification results as PDF
+    question: How do I get verification results as a PDF file?
+  - id: get-verification-media
+    intent: Download verification media
+    question: How do I download the documents, photos or videos a user uploaded for verification?
+  - id: send-inputs
+    intent: Send documents or selfies for verification
+    question: How do I upload a selfie or ID document for a user's verification?
+  - id: skip-verification-upload
+    intent: Skip waiting for a document photo upload
+    question: How do I skip the wait time when a user uploads the back of their ID?
+  - id: start-verification
+    intent: Start a new verification
+    question: How do I start a new user verification?
+  - id: update-verification-status
+    intent: Update a verification's status
+    question: How do I mark a verification as rejected or postponed?
+  phrasing_ops: 7
   slug: metamap-verifications-api
 - baseURL: https://api.prod.metamap.com
   baseurl_source: declared
   description: The Watchlist Checks API from MetaMap — 1 operation(s) for watchlist checks.
   name: MetaMap Watchlist Checks API
+  phrasing_intents:
+  - id: comply-advantage
+    intent: Check a person or company against watchlists
+    question: Is this person on any sanctions or PEP watchlists?
+  phrasing_ops: 1
   slug: metamap-watchlist-checks-api
 - baseURL: https://api.prod.metamap.com
   baseurl_source: declared
   description: The Webhooks API from MetaMap — 1 operation(s) for webhooks.
   name: MetaMap Webhooks API
+  phrasing_intents:
+  - id: retrieve-webhook-resource-data-1
+    intent: Get webhook resource data
+    question: How do I fetch the webhook resource data for a verification?
+  phrasing_ops: 1
   slug: metamap-webhooks-api
 artifact_total: 87
 collections:
@@ -696,7 +799,7 @@ rules:
   slug: metamap-rules
 score:
   band: developing
-  composite: 49.8
+  composite: 47.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -711,22 +814,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 50.33
+    base: 48.31
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.76
+    uncapped: 47.74
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 25
     catalog_earned: 54.5
     catalog_earned_first_party: 0.0
     catalog_gap: 60.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: -2.1
   facets:
-    access_clarity: 38.3
+    access_clarity: 29.8
     contract_governance: 13.6
     contract_quality: 61.6
-    developer_ergonomics: 67.9
+    developer_ergonomics: 66.3
     discoverability: 67.9
     operational_transparency: 40.5
   jurisdiction:
@@ -735,7 +838,7 @@ score:
     regions:
     - africa
     - latin-america
-  previous_composite: 49.1
+  previous_composite: 49.8
   provenance:
     agentic_access: derived
     contracts:
@@ -749,8 +852,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 14.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: deployed
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -46,13 +48,13 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 36.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Screenshot API
   name: CurlShot API
   slug: curlshot-api
-artifact_total: 10
+artifact_total: 9
 asyncapis:
 - description: ''
   name: Curlshot Com Webhooks
@@ -205,6 +207,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/curlshot-com-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://curlshot.com/.well-known/agent-skills/index.json
 created: '2026-10-30'
 description: CurlShot provides a simple screenshot API that lets developers capture full-page screenshots of any website as images or PDFs. The service offers a free tier with 100 screenshots per month, no installation required, and paid plans for higher volume. Users can try the API directly from the homepage, view documentation, pricing, blog, and contact pages. The platform is built on a web interface and offers tools, pricing, and support.
 finops:
@@ -231,35 +237,30 @@ overview: 'curlshot-com is listed with 1 API on the [APIs.io](https://apis.io/) 
   The curlshot-com catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  curlshot-com''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, engineering blog, signup flow, and 25 more developer resources.'
+  curlshot-com''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, engineering blog, signup flow, and 26 more developer resources.'
 plans:
 - name: curlshot-com Plans Pricing
   plan_count: 4
   slug: curlshot-com-plans-pricing
-random_paper: 0
+random_paper: 16
 rate_limits:
 - limit_count: 1
   name: curlshot-com Rate Limits
   slug: curlshot-com-rate-limits
-scopes:
-- name: curlshot-com Scopes
-  scope_count: 0
-  slug: curlshot-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 50.9
+  composite: 49.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 0.53
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 18.6
       weight: 0.15
-    base: 48.87
+    base: 48.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.86
+    uncapped: 49.13
   coverage:
     artifact_dirs: 33
     catalog_earned: 53.3
@@ -267,12 +268,12 @@ score:
     catalog_gap: 61.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.8
   facets:
     access_clarity: 74.5
     contract_governance: 8.3
     contract_quality: 39.0
-    developer_ergonomics: 57.6
+    developer_ergonomics: 56.3
     discoverability: 76.7
     operational_transparency: 31.0
   needs_work:
@@ -291,9 +292,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

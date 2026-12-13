@@ -16,13 +16,13 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.3
-  scored_at: '2026-11-28'
+  score: 38.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 59
   human_in_the_loop: 5
@@ -60,66 +61,266 @@ apis:
   baseurl_source: declared
   description: Operations on databases within instances
   name: Google Cloud SQL Databases API
+  phrasing_intents:
+  - id: sql.databases.insert
+    intent: Create a database in a Cloud SQL instance
+    question: How do I create a new database in a Cloud SQL instance?
+  - id: sql.databases.list
+    intent: List databases in a Cloud SQL instance
+    question: Which databases exist in my Cloud SQL instance?
+  - id: sql.databases.get
+    intent: Get a Cloud SQL database
+    question: What character set and collation does a specific database have?
+  - id: sql.databases.delete
+    intent: Delete a Cloud SQL database
+    question: How do I drop a database from a Cloud SQL instance?
+  - id: sql.databases.update
+    intent: Replace a Cloud SQL database
+    question: How do I overwrite a database's character set and collation?
+  - id: sql.databases.patch
+    intent: Change a Cloud SQL database's collation
+    question: Can I change just the collation of a database without replacing it?
+  phrasing_ops: 6
   slug: google-cloud-sql-databases-api
 - baseURL: https://sqladmin.googleapis.com/v1
   baseurl_source: declared
   description: Operations on Cloud SQL instances
   name: Google Cloud SQL Instances API
+  phrasing_intents:
+  - id: sql.instances.ListEntraIdCertificates
+    intent: List Entra ID certificates for an instance
+    question: Which Entra ID certificates are issued for my Cloud SQL instance?
+  - id: sql.instances.promoteReplica
+    intent: Promote a read replica to a primary
+    question: How do I promote a read replica to a primary instance?
+  - id: sql.instances.reencrypt
+    intent: Reencrypt a CMEK instance with the latest key version
+    question: How do I reencrypt a CMEK-protected instance with the newest key version?
+  - id: sql.instances.ListServerCertificates
+    intent: List a Cloud SQL instance's server certificates
+    question: Which server certificates and certificate authorities are configured on my Cloud SQL instance?
+  - id: sql.instances.pointInTimeRestore
+    intent: Point-in-time restore for a DR-managed instance
+    question: How do I restore a Cloud SQL instance to a point in time using Backup and Disaster Recovery?
+  - id: sql.instances.rotateServerCa
+    intent: Rotate the server certificate signed by the CA
+    question: How do I rotate the server certificate to one signed by the Certificate Authority?
+  - id: sql.instances.executeSql
+    intent: Run SQL statements on a Cloud SQL instance
+    question: How do I run SQL statements on a Cloud SQL instance?
+  - id: sql.instances.list
+    intent: List Cloud SQL instances in a project
+    question: Which Cloud SQL instances exist in my project?
+  phrasing_ops: 35
   slug: google-cloud-sql-instances-api
 - baseURL: https://sqladmin.googleapis.com/v1
   baseurl_source: declared
   description: Operations on database users
   name: Google Cloud SQL Users API
+  phrasing_intents:
+  - id: sql.users.update
+    intent: Update a Cloud SQL user
+    question: How do I change a user's password on a Cloud SQL instance?
+  - id: sql.users.insert
+    intent: Create a user in a Cloud SQL instance
+    question: How do I add a new database user to a Cloud SQL instance?
+  - id: sql.users.delete
+    intent: Delete a user from a Cloud SQL instance
+    question: How do I remove a user from a Cloud SQL instance?
+  - id: sql.users.list
+    intent: List users in a Cloud SQL instance
+    question: Which database users exist on my Cloud SQL instance?
+  - id: sql.users.get
+    intent: Get a Cloud SQL user
+    question: What host and roles does a specific user have on my instance?
+  phrasing_ops: 5
   slug: google-cloud-sql-users-api
 - baseURL: https://sqladmin.googleapis.com
   baseurl_source: declared
   description: The Cloud Sql Backups API from Google Cloud SQL — 2 operation(s) for cloud sql backups.
   name: Google Cloud SQL Cloud Sql Backups API
+  phrasing_intents:
+  - id: sql.Backups.UpdateBackup
+    intent: Update a backup's retention
+    question: Can I change how long a backup is kept?
+  - id: sql.Backups.DeleteBackup
+    intent: Delete a backup
+    question: How do I delete an old backup?
+  - id: sql.Backups.GetBackup
+    intent: Get a backup
+    question: What details are stored about a Cloud SQL backup?
+  - id: sql.Backups.CreateBackup
+    intent: Create an on-demand backup
+    question: How do I take a one-off backup of an instance?
+  - id: sql.Backups.ListBackups
+    intent: List backups
+    question: Which backups exist in my project?
+  phrasing_ops: 5
   slug: google-cloud-sql-backups-api
 - baseURL: https://sqladmin.googleapis.com
   baseurl_source: declared
   description: The Cloud Sql Connect API from Google Cloud SQL — 3 operation(s) for cloud sql connect.
   name: Google Cloud SQL Cloud Sql Connect API
+  phrasing_intents:
+  - id: sql.connect.get
+    intent: Get connect settings for an instance
+    question: How do I get the connect settings for a Cloud SQL instance?
+  - id: sql.connect.resolve
+    intent: Resolve connect settings from a DNS name
+    question: Can I look up connect settings using an instance's DNS name?
+  - id: sql.connect.generateEphemeral
+    intent: Generate an ephemeral certificate for connect
+    question: How do I generate a short-lived certificate to connect to a Cloud SQL instance?
+  phrasing_ops: 3
   slug: google-cloud-sql-connect-api
 - baseURL: https://sqladmin.googleapis.com
   baseurl_source: declared
   description: The Cloud Sql Flags API from Google Cloud SQL — 1 operation(s) for cloud sql flags.
   name: Google Cloud SQL Cloud Sql Flags API
+  phrasing_intents:
+  - id: sql.flags.list
+    intent: List database flags for Cloud SQL
+    question: Which database flags can I set on a Cloud SQL instance?
+  phrasing_ops: 1
   slug: google-cloud-sql-flags-api
 - baseURL: https://sqladmin.googleapis.com
   baseurl_source: declared
   description: The Cloud Sql Operations API from Google Cloud SQL — 3 operation(s) for cloud sql operations.
   name: Google Cloud SQL Cloud Sql Operations API
+  phrasing_intents:
+  - id: sql.operations.cancel
+    intent: Cancel a Cloud SQL instance operation
+    question: How do I cancel an operation that is still running on my Cloud SQL instance?
+  - id: sql.operations.get
+    intent: Get a Cloud SQL instance operation
+    question: Has a particular Cloud SQL instance operation finished?
+  - id: sql.operations.list
+    intent: List operations on a Cloud SQL instance
+    question: Which operations have been performed on my Cloud SQL instance?
+  phrasing_ops: 3
   slug: google-cloud-sql-operations-api
 - baseURL: https://sqladmin.googleapis.com
   baseurl_source: declared
   description: The Cloud Sql Projects API from Google Cloud SQL — 7 operation(s) for cloud sql projects.
   name: Google Cloud SQL Cloud Sql Projects API
+  phrasing_intents:
+  - id: sql.projects.instances.rescheduleMaintenance
+    intent: Reschedule an instance's maintenance window
+    question: Can I move my Cloud SQL instance's maintenance window to a different time?
+  - id: sql.projects.instances.resetReplicaSize
+    intent: Reset a replica's replica size
+    question: How do I make a read replica's replica size match the primary's disk size?
+  - id: sql.projects.instances.startExternalSync
+    intent: Start an external sync to a Cloud SQL instance
+    question: How do I start migrating a MySQL instance into Cloud SQL as an external sync?
+  - id: sql.projects.instances.getLatestRecoveryTime
+    intent: Get the latest recovery time for an instance
+    question: When is the latest point I can recover my Cloud SQL instance to?
+  - id: sql.projects.instances.getDiskShrinkConfig
+    intent: Get a disk shrink configuration
+    question: What disk shrink configuration does a Cloud SQL instance have?
+  - id: sql.projects.instances.performDiskShrink
+    intent: Perform a disk shrink on a primary instance
+    question: How do I shrink the disk of a Cloud SQL primary instance?
+  - id: sql.projects.instances.verifyExternalSyncSettings
+    intent: Verify external sync settings
+    question: How do I check that external sync settings are correct before starting the sync?
+  phrasing_ops: 7
   slug: google-cloud-sql-projects-api
 - baseURL: https://sqladmin.googleapis.com
   baseurl_source: declared
   description: The Cloud Sql Tiers API from Google Cloud SQL — 1 operation(s) for cloud sql tiers.
   name: Google Cloud SQL Cloud Sql Tiers API
+  phrasing_intents:
+  - id: sql.tiers.list
+    intent: List Cloud SQL machine tiers
+    question: Which machine types can I use for Cloud SQL instances?
+  phrasing_ops: 1
   slug: google-cloud-sql-tiers-api
 - baseURL: https://sqladmin.googleapis.com
   baseurl_source: declared
   description: The BackupRuns API from Google Cloud SQL — 2 operation(s) for backupruns.
   name: Google Cloud SQL Backup Runs API
+  phrasing_intents:
+  - id: sql.backupRuns.get
+    intent: Get a backup run
+    question: What state is a specific backup run in?
+  - id: sql.backupRuns.delete
+    intent: Delete a backup run
+    question: How do I delete a backup run so it can't be restored?
+  - id: sql.backupRuns.insert
+    intent: Take an on-demand backup
+    question: How do I force a backup of my instance right now?
+  - id: sql.backupRuns.list
+    intent: List backup runs
+    question: What backups have been taken on my instance?
+  phrasing_ops: 4
   slug: google-cloud-sql-backupruns-api
 - baseURL: https://sqladmin.googleapis.com
   baseurl_source: declared
   description: The BlueGreenDeployments API from Google Cloud SQL — 3 operation(s) for bluegreendeployments.
   name: Google Cloud SQL Blue Green Deployments API
+  phrasing_intents:
+  - id: sql.blueGreenDeployments.create
+    intent: Create a blue-green deployment
+    question: How do I set up a blue-green deployment to promote a green instance?
+  - id: sql.blueGreenDeployments.list
+    intent: List blue-green deployments
+    question: Which blue-green deployments exist in my Cloud SQL project?
+  - id: sql.blueGreenDeployments.delete
+    intent: Delete a blue-green deployment
+    question: How do I remove a blue-green deployment?
+  - id: sql.blueGreenDeployments.get
+    intent: Get a blue-green deployment
+    question: What state is a particular blue-green deployment in?
+  - id: sql.blueGreenDeployments.switchover
+    intent: Switch over to the green instance
+    question: How do I promote the green instance in a blue-green deployment?
+  phrasing_ops: 5
   slug: google-cloud-sql-bluegreendeployments-api
 - baseURL: https://sqladmin.googleapis.com
   baseurl_source: declared
   description: The SslCerts API from Google Cloud SQL — 3 operation(s) for sslcerts.
   name: Google Cloud SQL Ssl Certs API
+  phrasing_intents:
+  - id: sql.sslCerts.createEphemeral
+    intent: Generate an ephemeral SSL certificate
+    question: How do I get a short-lived certificate to authenticate a client against Cloud SQL?
+  - id: sql.sslCerts.get
+    intent: Get an SSL certificate
+    question: How do I fetch one SSL certificate for an instance?
+  - id: sql.sslCerts.delete
+    intent: Delete an SSL certificate
+    question: How do I remove an SSL certificate from an instance?
+  - id: sql.sslCerts.list
+    intent: List SSL certificates for an instance
+    question: Which SSL certificates are installed on my Cloud SQL instance?
+  - id: sql.sslCerts.insert
+    intent: Create an SSL certificate
+    question: How do I create a new SSL certificate for client authentication?
+  phrasing_ops: 5
   slug: google-cloud-sql-sslcerts-api
 - baseURL: https://sqladmin.googleapis.com
   baseurl_source: declared
   description: The WorkloadCaptures API from Google Cloud SQL — 5 operation(s) for workloadcaptures.
   name: Google Cloud SQL Workload Captures API
+  phrasing_intents:
+  - id: sql.workloadCaptures.start
+    intent: Start capturing SQL queries on an instance
+    question: How do I capture the SQL queries and transactions running on my Cloud SQL instance?
+  - id: sql.workloadCaptures.list
+    intent: List captured workloads on an instance
+    question: Which captured workloads exist for my Cloud SQL instance?
+  - id: sql.workloadCaptures.stop
+    intent: Stop capturing SQL queries on an instance
+    question: How do I stop recording SQL queries on my Cloud SQL instance?
+  - id: sql.workloadCaptures.startReplay
+    intent: Start replaying a captured workload
+    question: How do I replay a captured workload on a separate instance?
+  - id: sql.workloadCaptures.stopReplay
+    intent: Stop a running workload replay
+    question: How do I stop a workload replay that is currently running?
+  phrasing_ops: 5
   slug: google-cloud-sql-workloadcaptures-api
 artifact_total: 65
 collections:
@@ -479,7 +680,7 @@ plans:
 - name: Google Cloud SQL Plans Pricing
   plan_count: 18
   slug: google-cloud-sql-plans-pricing
-random_paper: 12
+random_paper: 2
 rate_limits:
 - limit_count: 5
   name: Google Cloud SQL Rate Limits
@@ -515,7 +716,7 @@ scopes:
   summary_line: 2 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 70.1
+  composite: 70.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -530,22 +731,22 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 65.93
+    base: 66.29
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 70.1
+    uncapped: 70.46
   coverage:
-    artifact_dirs: 42
+    artifact_dirs: 43
     catalog_earned: 80.8
     catalog_earned_first_party: 12.0
     catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
     access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 75.8
-    developer_ergonomics: 72.6
+    contract_quality: 76.7
+    developer_ergonomics: 73.3
     discoverability: 80.0
     operational_transparency: 50.0
   previous_composite: 70.1
@@ -555,8 +756,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 86.7
-      total: 15
+      marker_coverage: 100.0
+      total: 13
     mcp: first-party
   regulatory:
     applies: true
@@ -564,8 +765,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

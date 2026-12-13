@@ -36,11 +36,10 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 api_count: 1
 apis:
 - description: 'Marcus by Goldman Sachs does not publish a first-party consumer developer API. Consumer-permissioned account data is available only through third-party open-finance aggregators. Plaid supports Marcus '
@@ -106,7 +105,7 @@ overview: 'Marcus by Goldman Sachs is listed with 1 API on the [APIs.io](https:/
 
 
   Marcus by Goldman Sachs'' developer surface includes support and 9 more developer resources.'
-random_paper: 1
+random_paper: 7
 score:
   band: emerging
   composite: 12.4
@@ -144,15 +143,14 @@ score:
     regions:
     - north-america
   previous_composite: 12.4
-  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 6.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: false

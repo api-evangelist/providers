@@ -21,12 +21,13 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.8
-  scored_at: '2026-11-28'
+  score: 28.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -85,7 +87,7 @@ apis:
   description: Endpoints for retrieving newspaper title bibliographic metadata.
   name: Chronicling America Titles API
   slug: chroniclingamerica-titles-api
-artifact_total: 20
+artifact_total: 30
 collections:
 - collection_type: open
   name: Chronicling America Batches API
@@ -106,6 +108,65 @@ collections:
   name: Chronicling America Batches Titles API
   slug: open-chroniclingamerica-titles-api
 common:
+- group: design
+  href: https://artifacts.apis.io/chroniclingamerica/rules/chroniclingamerica-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/chroniclingamerica-rules.yml
+- group: design
+  href: https://artifacts.apis.io/chroniclingamerica/json-ld/chroniclingamerica-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/chroniclingamerica-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/chroniclingamerica/vocabulary/chroniclingamerica-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/chroniclingamerica-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/chroniclingamerica/data-model/chroniclingamerica-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/chroniclingamerica-data-model.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.loc.gov/legal/vulnerability-disclosure-program/
+- group: design
+  href: https://artifacts.apis.io/chroniclingamerica/errors/chroniclingamerica-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/chroniclingamerica-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/chroniclingamerica/conformance/chroniclingamerica-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/chroniclingamerica-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/chroniclingamerica/overlays/chroniclingamerica-search-api-certification-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/chroniclingamerica-search-api-certification-overlay.yaml
+- group: auth
+  href: https://artifacts.apis.io/chroniclingamerica/well-known/chroniclingamerica-www-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/chroniclingamerica-www-security.txt
+- group: agent
+  href: https://artifacts.apis.io/chroniclingamerica/well-known/chroniclingamerica-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/chroniclingamerica-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/chroniclingamerica/hosts/chroniclingamerica-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/chroniclingamerica-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/chroniclingamerica/vendors/chroniclingamerica-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/chroniclingamerica-vendors.yml
 - group: agent
   href: https://artifacts.apis.io/chroniclingamerica/agentic-access/chroniclingamerica-agentic-access.yml
   title: ''
@@ -168,10 +229,6 @@ common:
   title: ''
   type: FinOps
   url: finops/chroniclingamerica-finops.yml
-- group: design
-  title: ''
-  type: JSONLD
-  url: https://raw.githubusercontent.com/api-evangelist/chroniclingamerica/refs/heads/main/json-ld/chroniclingamerica.jsonld
 - group: commercial
   href: https://artifacts.apis.io/chroniclingamerica/terms/chroniclingamerica-terms-of-service.yml
   title: ''
@@ -203,7 +260,39 @@ finops:
   slug: chroniclingamerica-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/chroniclingamerica.png
+json_schemas:
+- name: BatchDetail
+  property_count: 6
+  slug: chroniclingamerica-batch-detail
+- name: BatchesListResponse
+  property_count: 1
+  slug: chroniclingamerica-batches-list-response
+- name: IssueDetail
+  property_count: 9
+  slug: chroniclingamerica-issue-detail
+- name: IssuesListResponse
+  property_count: 1
+  slug: chroniclingamerica-issues-list-response
+- name: PageDetail
+  property_count: 12
+  slug: chroniclingamerica-page-detail
+- name: SearchPagesResponse
+  property_count: 5
+  slug: chroniclingamerica-search-pages-response
+- name: SearchTitlesResponse
+  property_count: 5
+  slug: chroniclingamerica-search-titles-response
+- name: TitleDetail
+  property_count: 17
+  slug: chroniclingamerica-title-detail
+- name: TitlesListResponse
+  property_count: 1
+  slug: chroniclingamerica-titles-list-response
 jsonld:
+- class_count: 15
+  name: Chroniclingamerica Context
+  property_count: 52
+  slug: chroniclingamerica-context
 - class_count: 0
   name: Chroniclingamerica Context
   property_count: 0
@@ -216,15 +305,15 @@ network: true
 overview: 'Chronicling America publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Batches API, Issues API, OCR API, and 3 more. Tagged areas include Newspapers, Historical, Archives, Library of Congress, and Government.
 
 
-  The Chronicling America catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Chronicling America catalog on APIs.io includes 2 JSON-LD contexts and 1 Spectral governance ruleset.
 
 
-  Chronicling America''s developer surface includes documentation and 18 more developer resources.'
+  Chronicling America''s developer surface includes documentation and 29 more developer resources.'
 plans:
 - name: Chronicling America Plans Pricing
   plan_count: 1
   slug: chroniclingamerica-plans-pricing
-random_paper: 18
+random_paper: 14
 rate_limits:
 - limit_count: 3
   name: Chronicling America Rate Limits
@@ -243,8 +332,8 @@ rules:
     warn: 4
   slug: chroniclingamerica-rules
 score:
-  band: thin
-  composite: 34.4
+  band: developing
+  composite: 39.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -253,40 +342,42 @@ score:
       mean: 13.3
       score: 24.5
       weight: 0.15
-    base: 32.75
+    base: 37.6
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.43
+    uncapped: 39.28
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 46.5
+    artifact_dirs: 29
+    catalog_earned: 62.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 68.5
+    catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 4.9
   facets:
     access_clarity: 34.0
-    contract_governance: 13.6
-    contract_quality: 55.7
-    developer_ergonomics: 9.5
-    discoverability: 57.1
+    contract_governance: 22.0
+    contract_quality: 66.9
+    developer_ergonomics: 9.3
+    discoverability: 67.9
     operational_transparency: 21.4
   previous_composite: 34.4
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 6
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
     score: 24.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

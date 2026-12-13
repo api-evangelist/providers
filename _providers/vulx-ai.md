@@ -1,0 +1,185 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    cli: na
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 0.0
+  scored_at: '2026-12-12'
+api_count: 1
+apis:
+- description: VulX provides an autonomous AI‑driven security research platform with an API for developers. Documentation is currently paused and no machine‑readable spec is available.
+  name: VulX API
+  slug: vulx-api
+artifact_total: 2
+common:
+- group: other
+  href: https://artifacts.apis.io/vulx-ai/hosts/vulx-ai-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/vulx-ai-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/vulx-ai/vendors/vulx-ai-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/vulx-ai-vendors.yml
+- group: auth
+  href: https://artifacts.apis.io/vulx-ai/security/vulx-ai-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/vulx-ai-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://vulx.ai/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://vulx.ai/research
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://vulx.ai/pricing
+- group: company
+  title: ''
+  type: Blog
+  url: https://vulx.ai/blog
+- group: other
+  title: ''
+  type: Coverage
+  url: '#'
+- group: auth
+  href: https://artifacts.apis.io/vulx-ai/security/vulx-ai-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/vulx-ai-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://vulx.ai/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://vulx.ai/research
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://vulx.ai/pricing
+- group: company
+  title: ''
+  type: Blog
+  url: https://vulx.ai/blog
+created: '2026-11-28'
+description: Vulx provides an autonomous AI‑driven security research platform that automatically hunts for vulnerabilities across web applications. Its Cyclon engine scans, exploits, and validates findings, delivering reproducible proof‑of‑concept exploits and detailed reports. Vulx aims to accelerate vulnerability discovery while minimizing false positives, supporting integrations with common self‑hosted services and offering a research‑focused API for developers.
+image: https://vulx.ai/cyclon/assets/hero-2000.webp
+layout: provider
+modified: '2026-11-28'
+name: Vulx
+nav: Providers
+network: true
+overview: 'Vulx is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Security, Vulnerability-Research, and Autonomous.
+
+
+  Vulx''s developer surface includes documentation, pricing, engineering blog, and 10 more developer resources.'
+random_paper: 10
+score:
+  band: minimal
+  composite: 5.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 7.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 5.31
+  coverage:
+    artifact_dirs: 6
+    catalog_earned: 32.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 83.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: -2.2
+  facets:
+    access_clarity: 0.0
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 9.3
+    discoverability: 57.1
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 7.5
+  provenance: null
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 0.0
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Vulx Domain Security
+  slug: vulx-ai-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: vulx-ai
+tags:
+- Company
+- Artificial Intelligence
+- Security
+- Vulnerability-Research
+- Autonomous
+website: https://vulx.ai/
+---

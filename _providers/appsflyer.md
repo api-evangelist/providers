@@ -18,10 +18,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 53.4
-  scored_at: '2026-11-28'
+  score: 53.1
+  scored_at: '2026-12-12'
 api_count: 40
 apis:
 - description: The Creative External API uploads creative assets and publishes ads to ad networks programmatically, bypassing the AppsFlyer Creative Dashboard UI. It is asynchronous — a batch is submitted for upload
@@ -863,7 +865,307 @@ apis:
     question: Can I test whether my endpoint is reachable before using it for Push API?
   phrasing_ops: 1
   slug: appsflyer-url-validation-api
-artifact_total: 126
+- baseURL: https://mcp.appsflyer.com/api
+  baseurl_source: declared
+  description: The Create Onelink Link API from AppsFlyer, for create onelink link.
+  name: AppsFlyer Create Onelink Link API
+  phrasing_intents:
+  - id: create-onelink-link
+    intent: Create a short OneLink
+    question: How do I create a branded short link from an existing OneLink template?
+  phrasing_ops: 1
+  slug: appsflyer-create-onelink-link-api
+- baseURL: https://mcp.appsflyer.com/api
+  baseurl_source: declared
+  description: The Discover Onelink API from AppsFlyer, for discover onelink.
+  name: AppsFlyer Discover Onelink API
+  phrasing_intents:
+  - id: discover-onelink
+    intent: Discover the OneLink behind a short link
+    question: What template and attribution settings does a OneLink short link point to?
+  phrasing_ops: 1
+  slug: appsflyer-discover-onelink-api
+- baseURL: https://mcp.appsflyer.com/api
+  baseurl_source: declared
+  description: The Fetch Aggregated Data API from AppsFlyer, for fetch aggregated data.
+  name: AppsFlyer Fetch Aggregated Data API
+  phrasing_intents:
+  - id: fetch-aggregated-data
+    intent: Get aggregated dashboard data
+    question: How do I pull aggregated dashboard data for a campaign?
+  phrasing_ops: 1
+  slug: appsflyer-fetch-aggregated-data-api
+- baseURL: https://mcp.appsflyer.com/api
+  baseurl_source: declared
+  description: The Get Active Adrevenue Integrations API from AppsFlyer, for get active adrevenue integrations.
+  name: AppsFlyer Get Active Adrevenue Integrations API
+  phrasing_intents:
+  - id: get-active-adrevenue-integrations
+    intent: List active ad revenue integrations
+    question: Which ad revenue integrations are active on my account?
+  phrasing_ops: 1
+  slug: appsflyer-get-active-adrevenue-integrations-api
+- baseURL: https://mcp.appsflyer.com/api
+  baseurl_source: declared
+  description: The Get Active Cost Integrations API from AppsFlyer, for get active cost integrations.
+  name: AppsFlyer Get Active Cost Integrations API
+  phrasing_intents:
+  - id: get-active-cost-integrations
+    intent: List active cost integrations
+    question: Which media sources have cost integrations turned on?
+  phrasing_ops: 1
+  slug: appsflyer-get-active-cost-integrations-api
+- baseURL: https://mcp.appsflyer.com/api
+  baseurl_source: declared
+  description: The Get App Settings API from AppsFlyer, for get app settings.
+  name: AppsFlyer Get App Settings API
+  phrasing_intents:
+  - id: get-app-settings
+    intent: Get an app's attribution and privacy settings
+    question: How long does re-attribution stay on after install for an app?
+  phrasing_ops: 1
+  slug: appsflyer-get-app-settings-api
+- baseURL: https://mcp.appsflyer.com/api
+  baseurl_source: declared
+  description: The Get Apps API from AppsFlyer, for get apps.
+  name: AppsFlyer Get Apps API
+  phrasing_intents:
+  - id: get-apps
+    intent: List my permitted apps
+    question: Which apps can I access in my AppsFlyer account?
+  phrasing_ops: 1
+  slug: appsflyer-get-apps-api
+- baseURL: https://mcp.appsflyer.com/api
+  baseurl_source: declared
+  description: The Get Audience Connections API from AppsFlyer, for get audience connections.
+  name: AppsFlyer Get Audience Connections API
+  phrasing_intents:
+  - id: get-audience-connections
+    intent: List a specific audience's partner connections
+    question: Which advertising partners are connected to a particular audience?
+  phrasing_ops: 1
+  slug: appsflyer-get-audience-connections-api
+- baseURL: https://mcp.appsflyer.com/api
+  baseurl_source: declared
+  description: The Get Creative Performance API from AppsFlyer, for get creative performance.
+  name: AppsFlyer Get Creative Performance API
+  phrasing_intents:
+  - id: get-creative-performance
+    intent: Get aggregated creative performance data
+    question: How do I get aggregated performance data for my creatives?
+  phrasing_ops: 1
+  slug: appsflyer-get-creative-performance-api
+- baseURL: https://mcp.appsflyer.com/api
+  baseurl_source: declared
+  description: The Get Onelink Details API from AppsFlyer, for get onelink details.
+  name: AppsFlyer Get Onelink Details API
+  phrasing_intents:
+  - id: get-onelink-details
+    intent: Get a OneLink's full configuration
+    question: What attribution and deep linking settings does a OneLink have?
+  phrasing_ops: 1
+  slug: appsflyer-get-onelink-details-api
+- baseURL: https://mcp.appsflyer.com/api
+  baseurl_source: declared
+  description: The Get Onelink Template Links API from AppsFlyer, for get onelink template links.
+  name: AppsFlyer Get Onelink Template Links API
+  phrasing_intents:
+  - id: get-onelink-template-links
+    intent: Get short links from a OneLink template
+    question: How do I get the short links created from a OneLink template?
+  phrasing_ops: 1
+  slug: appsflyer-get-onelink-template-links-api
+- baseURL: https://mcp.appsflyer.com/api
+  baseurl_source: declared
+  description: The Get Onelink Templates API from AppsFlyer, for get onelink templates.
+  name: AppsFlyer Get Onelink Templates API
+  phrasing_intents:
+  - id: get-onelink-templates
+    intent: Get OneLink templates
+    question: What foundational OneLink templates does my account have?
+  phrasing_ops: 1
+  slug: appsflyer-get-onelink-templates-api
+- baseURL: https://mcp.appsflyer.com/api
+  baseurl_source: declared
+  description: The Get P360 Available Filters API from AppsFlyer, for get p360 available filters.
+  name: AppsFlyer Get P360 Available Filters API
+  phrasing_intents:
+  - id: get-p360-available-filters
+    intent: Discover valid Protect360 filters
+    question: What date range and groupings does Protect360 accept for my account?
+  phrasing_ops: 1
+  slug: appsflyer-get-p360-available-filters-api
+- baseURL: https://mcp.appsflyer.com/api
+  baseurl_source: declared
+  description: The Get P360 Breakdown API from AppsFlyer, for get p360 breakdown.
+  name: AppsFlyer Get P360 Breakdown API
+  phrasing_intents:
+  - id: get-p360-breakdown
+    intent: Get Protect360 fraud metrics grouped by a dimension
+    question: How do I see Protect360 fraud metrics grouped by a dimension?
+  phrasing_ops: 1
+  slug: appsflyer-get-p360-breakdown-api
+- baseURL: https://mcp.appsflyer.com/api
+  baseurl_source: declared
+  description: The Get P360 Kpis API from AppsFlyer, for get p360 kpis.
+  name: AppsFlyer Get P360 Kpis API
+  phrasing_intents:
+  - id: get-p360-kpis
+    intent: Get Protect360 KPI headline metrics
+    question: What are the Protect360 KPI cards for a date range?
+  phrasing_ops: 1
+  slug: appsflyer-get-p360-kpis-api
+- baseURL: https://mcp.appsflyer.com/api
+  baseurl_source: declared
+  description: The Get P360 Over Time API from AppsFlyer, for get p360 over time.
+  name: AppsFlyer Get P360 Over Time API
+  phrasing_intents:
+  - id: get-p360-over-time
+    intent: Get Protect360 fraud trends over time
+    question: How has Protect360 fraud protection changed day by day?
+  phrasing_ops: 1
+  slug: appsflyer-get-p360-over-time-api
+- baseURL: https://mcp.appsflyer.com/api
+  baseurl_source: declared
+  description: The Get P360 Top Fraud API from AppsFlyer, for get p360 top fraud.
+  name: AppsFlyer Get P360 Top Fraud API
+  phrasing_intents:
+  - id: get-p360-top-fraud
+    intent: Get Protect360 top fraud rankings
+    question: Which apps rank highest for fraud over a date range?
+  phrasing_ops: 1
+  slug: appsflyer-get-p360-top-fraud-api
+- baseURL: https://mcp.appsflyer.com/api
+  baseurl_source: declared
+  description: The Get Public Knowledge API from AppsFlyer, for get public knowledge.
+  name: AppsFlyer Get Public Knowledge API
+  phrasing_intents:
+  - id: get-public-knowledge
+    intent: Search AppsFlyer product knowledge
+    question: How do I find the official AppsFlyer product documentation?
+  phrasing_ops: 1
+  slug: appsflyer-get-public-knowledge-api
+- baseURL: https://mcp.appsflyer.com/api
+  baseurl_source: declared
+  description: The Get Smart Banner Performance API from AppsFlyer, for get smart banner performance.
+  name: AppsFlyer Get Smart Banner Performance API
+  phrasing_intents:
+  - id: get-smart-banner-performance
+    intent: Get smart banner performance
+    question: How many impressions and clicks did my smart banner get?
+  phrasing_ops: 1
+  slug: appsflyer-get-smart-banner-performance-api
+- baseURL: https://mcp.appsflyer.com/api
+  baseurl_source: declared
+  description: The Get Users API from AppsFlyer, for get users.
+  name: AppsFlyer Get Users API
+  phrasing_intents:
+  - id: get-users
+    intent: List users and roles
+    question: Who has access to our AppsFlyer account and what roles do they hold?
+  phrasing_ops: 1
+  slug: appsflyer-get-users-api
+- baseURL: https://mcp.appsflyer.com/api
+  baseurl_source: declared
+  description: The Incrementality Get Experiment Results API from AppsFlyer, for incrementality get experiment results.
+  name: AppsFlyer Incrementality Get Experiment Results API
+  phrasing_intents:
+  - id: incrementality-get-experiment-results
+    intent: Get incrementality results for a UA experiment
+    question: What lift and incremental installs did my UA experiment show?
+  phrasing_ops: 1
+  slug: appsflyer-incrementality-get-experiment-results-api
+- baseURL: https://mcp.appsflyer.com/api
+  baseurl_source: declared
+  description: The Incrementality List Experiments API from AppsFlyer, for incrementality list experiments.
+  name: AppsFlyer Incrementality List Experiments API
+  phrasing_intents:
+  - id: incrementality-list-experiments
+    intent: List UA incrementality experiments
+    question: Which UA incrementality experiments are running on my account?
+  phrasing_ops: 1
+  slug: appsflyer-incrementality-list-experiments-api
+- baseURL: https://mcp.appsflyer.com/api
+  baseurl_source: declared
+  description: The List Active Audiences API from AppsFlyer, for list active audiences.
+  name: AppsFlyer List Active Audiences API
+  phrasing_intents:
+  - id: list-active-audiences
+    intent: List active audiences
+    question: Which audience segments are currently active and being updated daily?
+  phrasing_ops: 1
+  slug: appsflyer-list-active-audiences-api
+- baseURL: https://mcp.appsflyer.com/api
+  baseurl_source: declared
+  description: The List Adrevenue Supported Media Sources API from AppsFlyer, for list adrevenue supported media sources.
+  name: AppsFlyer List Adrevenue Supported Media Sources API
+  phrasing_intents:
+  - id: list-adrevenue-supported-media-sources
+    intent: List ad revenue media sources and integration types
+    question: Which ad networks can I integrate for ad revenue reporting?
+  phrasing_ops: 1
+  slug: appsflyer-list-adrevenue-supported-media-sources-api
+- baseURL: https://mcp.appsflyer.com/api
+  baseurl_source: declared
+  description: The List Audiences Connections API from AppsFlyer, for list audiences connections.
+  name: AppsFlyer List Audiences Connections API
+  phrasing_intents:
+  - id: list-audiences-connections
+    intent: List audience connections
+    question: Which audience connections exist for uploading segments to ad partners?
+  phrasing_ops: 1
+  slug: appsflyer-list-audiences-connections-api
+- baseURL: https://mcp.appsflyer.com/api
+  baseurl_source: declared
+  description: The List Cost Connections API from AppsFlyer, for list cost connections.
+  name: AppsFlyer List Cost Connections API
+  phrasing_intents:
+  - id: list-cost-connections
+    intent: List cost connections
+    question: Which cost connections are configured for my account?
+  phrasing_ops: 1
+  slug: appsflyer-list-cost-connections-api
+- baseURL: https://mcp.appsflyer.com/api
+  baseurl_source: declared
+  description: The List Cost Supported Media Sources API from AppsFlyer, for list cost supported media sources.
+  name: AppsFlyer List Cost Supported Media Sources API
+  phrasing_intents:
+  - id: list-cost-supported-media-sources
+    intent: List media sources that support cost reporting
+    question: Which media sources can I integrate with cost reporting?
+  phrasing_ops: 1
+  slug: appsflyer-list-cost-supported-media-sources-api
+- baseURL: https://mcp.appsflyer.com/api
+  baseurl_source: declared
+  description: The List Smart Banners API from AppsFlyer, for list smart banners.
+  name: AppsFlyer List Smart Banners API
+  phrasing_intents:
+  - id: list-smart-banners
+    intent: List smart banners
+    question: Which smart banners exist on my account?
+  phrasing_ops: 1
+  slug: appsflyer-list-smart-banners-api
+- baseURL: https://mcp.appsflyer.com/api
+  baseurl_source: declared
+  description: The Reasoning Search API from AppsFlyer, for reasoning search.
+  name: AppsFlyer Reasoning Search API
+  phrasing_intents:
+  - id: reasoning-search
+    intent: Search an agent run's reasoning history
+    question: Why did my agent make a particular decision in a run?
+  phrasing_ops: 1
+  slug: appsflyer-reasoning-search-api
+- baseURL: https://mcp.appsflyer.com/api
+  baseurl_source: declared
+  description: The Skan Get App Data API from AppsFlyer, for skan get app data.
+  name: AppsFlyer Skan Get App Data API
+  phrasing_intents:
+  - id: skan-get-app-data
+    intent: Get SKAdNetwork attribution data for an app
+    question: How do I pull SKAdNetwork attribution data for my iOS campaigns?
+  phrasing_ops: 1
+  slug: appsflyer-skan-get-app-data-api
+artifact_total: 156
 asyncapis:
 - description: ''
   name: Appsflyer Push Api Webhooks
@@ -1407,6 +1709,34 @@ common:
   title: ''
   type: DataLicense
   url: data-license/appsflyer-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/appsflyersdk/appsflyer-react-native-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/appsflyersdk/appsflyer-flutter-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/appsflyersdk/appsflyer-unity-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/appsflyersdk/appsflyer-cordova-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/appsflyersdk/appsflyer-capacitor-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/appsflyersdk/appsflyer-cocos2dx-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/appsflyersdk/appsflyer-maui-plugin
 created: '2026-07-31'
 description: 'AppsFlyer is a mobile marketing analytics and attribution platform used by app marketers to measure, attribute and optimize user acquisition across mobile, web, CTV, console and PC. Its developer surface spans mobile and platform SDKs (iOS, Android, Unity, React Native, Flutter, Cordova, Unreal, Roku, Tizen, webOS) and a large REST API estate published on the AppsFlyer developer hub: Pull APIs for raw and aggregate report export, the Master and Cohort reporting APIs, server-to-server and client-to-server event ingestion APIs, the OneLink deep-linking API, audience import/activation APIs, SKAdNetwork conversion-value and postback APIs, app and user management APIs, the Protect360 click-signing anti-fraud API, the ROI360 net-revenue API, and an OpenDSR privacy-request API. AppsFlyer also runs a Push API webhook surface for real-time postbacks and a hosted Model Context Protocol (MCP) server for agent access.'
 finops:
@@ -1427,18 +1757,18 @@ modified: '2026-10-06'
 name: AppsFlyer
 nav: Providers
 network: true
-overview: 'AppsFlyer publishes 40 API contracts, indexed on the [APIs.io](https://apis.io/) network as 68 APIs, including Account connections API, Account Integration API, Account splits API, and 65 more. Tagged areas include Company, Mobile Attribution, Marketing Analytics, Mobile Measurement, and Deep Linking.
+overview: 'AppsFlyer publishes 40 API contracts, indexed on the [APIs.io](https://apis.io/) network as 98 APIs, including Account connections API, Account Integration API, Account splits API, and 95 more. Tagged areas include Company, Mobile Attribution, Marketing Analytics, Mobile Measurement, and Deep Linking.
 
 
   The AppsFlyer catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  AppsFlyer''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 81 more developer resources.'
+  AppsFlyer''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 88 more developer resources.'
 plans:
 - name: AppsFlyer Plans Pricing
   plan_count: 3
   slug: appsflyer-plans-pricing
-random_paper: 20
+random_paper: 2
 rate_limits:
 - limit_count: 11
   name: AppsFlyer Rate Limits
@@ -1458,7 +1788,7 @@ rules:
   slug: appsflyer-rules
 score:
   band: exemplar
-  composite: 71.8
+  composite: 71.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1473,9 +1803,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 67.27
+    base: 66.99
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 71.81
+    uncapped: 71.54
   coverage:
     artifact_dirs: 40
     catalog_earned: 68.5
@@ -1483,12 +1813,12 @@ score:
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.8
   facets:
     access_clarity: 91.5
     contract_governance: 18.2
-    contract_quality: 59.3
-    developer_ergonomics: 63.7
+    contract_quality: 59.4
+    developer_ergonomics: 62.2
     discoverability: 90.0
     operational_transparency: 78.6
   jurisdiction:
@@ -1502,13 +1832,13 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 71.8
+  previous_composite: 72.3
   provenance:
     conformance: derived
     contracts:
       callable: 99.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 31.3
       total: 96
     mcp: first-party
     skills: derived
@@ -1526,8 +1856,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

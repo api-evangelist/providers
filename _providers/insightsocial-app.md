@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 52.3
-  scored_at: '2026-11-28'
+  score: 55.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -172,6 +174,11 @@ apis:
   slug: insightsocial-app-tiktok-shop-api
 artifact_total: 35
 common:
+- group: other
+  href: https://artifacts.apis.io/insightsocial-app/capabilities/insightsocial-app-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/insightsocial-app-capability-edges.yml
 - group: commercial
   title: ''
   type: PrivacyPolicy
@@ -298,6 +305,14 @@ common:
   title: ''
   type: Blog
   url: https://www.insightsocial.app/blog
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/insightsocial/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/insightsocial/cli
 created: '2026-11-12'
 description: InsightSocial provides a free browser extension and API that scrapes reviews and social media data from platforms like TikTok, LinkedIn, Twitter, and more. Users can export data to CSV, JSON, or Excel, with a credit‑based pricing model offering free monthly credits and paid plans for higher volume. The service emphasizes privacy‑friendly, read‑only scraping without posting or interacting on behalf of users.
 image: https://www.insightsocial.app/opengraph-image
@@ -336,12 +351,12 @@ overview: 'InsightSocial publishes 1 API contract, indexed on the [APIs.io](http
   The InsightSocial catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  InsightSocial''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, pricing, engineering blog, and 20 more developer resources.'
+  InsightSocial''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, pricing, engineering blog, and 23 more developer resources.'
 plans:
 - name: InsightSocial Plans Pricing
   plan_count: 3
   slug: insightsocial-app-plans-pricing
-random_paper: 17
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 98
@@ -357,7 +372,7 @@ rules:
   slug: insightsocial-app-rules
 score:
   band: developing
-  composite: 50.3
+  composite: 53.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -366,22 +381,22 @@ score:
       mean: 15.1
       score: 14.7
       weight: 0.15
-    base: 50.37
+    base: 53.06
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.31
+    uncapped: 53.0
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 26
     catalog_earned: 69.8
     catalog_earned_first_party: 12.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.0
   facets:
     access_clarity: 42.6
     contract_governance: 35.6
-    contract_quality: 74.7
-    developer_ergonomics: 50.0
+    contract_quality: 81.4
+    developer_ergonomics: 55.1
     discoverability: 64.3
     operational_transparency: 19.0
   needs_work:
@@ -390,14 +405,14 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 50.3
+  previous_composite: 52.0
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 100.0
       total: 23
     mcp: derived
   regulatory:
@@ -412,13 +427,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 14.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
     reason: read_only
+screenshot: https://apis.io/screenshots/insightsocial-app/insightsocial-app-2026-12-08T220735.png
 security:
 - kind: authentication
   name: InsightSocial Authentication

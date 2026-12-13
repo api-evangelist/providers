@@ -16,16 +16,17 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 57.2
-  scored_at: '2026-11-28'
+  score: 57.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -57,21 +59,122 @@ apis:
   baseurl_source: declared
   description: Ten Instagram endpoints covering profiles, posts, reels, tagged media, story highlights, post comments, location feeds and trending media search, normalized to ActivityStreams 2.0.
   name: KonbiniAPI Instagram API
+  phrasing_intents:
+  - id: instagramGetUser
+    intent: Get an Instagram user's profile
+    question: What bio and follower count does a public Instagram account have?
+  - id: instagramGetUserPosts
+    intent: List an Instagram user's posts
+    question: How do I see the photos and videos a public Instagram account has posted?
+  - id: instagramGetUserReels
+    intent: List an Instagram user's reels
+    question: Where can I see the reels a public Instagram account has posted?
+  - id: instagramGetUserTagged
+    intent: List posts where a user is tagged
+    question: Which posts have a public Instagram account been tagged in?
+  - id: instagramGetUserHighlights
+    intent: List a user's story highlights
+    question: What story highlights does a public Instagram account have?
+  - id: instagramGetPost
+    intent: Get an Instagram post
+    question: How do I see the media, caption and engagement on a single Instagram post?
+  - id: instagramGetPostComments
+    intent: Get comments on an Instagram post
+    question: How many comments does an Instagram post have, and who wrote them?
+  - id: instagramSearchMedia
+    intent: Search trending Instagram reels and videos
+    question: What trending reels and videos are currently popular on Instagram?
+  phrasing_ops: 10
   slug: konbiniapi-instagram-api
 - baseURL: https://api.konbiniapi.com/v1
   baseurl_source: declared
   description: Twenty-one TikTok endpoints covering profiles, videos, likes, reposts, collections, stories, following and follower lists, live streams, comments and replies, WebVTT transcripts, hashtags, audio track
   name: KonbiniAPI TikTok API
+  phrasing_intents:
+  - id: tiktokGetUser
+    intent: Get a TikTok user profile
+    question: What is the bio, follower count and verification status of a TikTok user?
+  - id: tiktokGetUserVideos
+    intent: List a TikTok user's videos
+    question: How do I get the latest videos from a TikTok user?
+  - id: tiktokGetUserLikes
+    intent: List videos a TikTok user liked
+    question: What videos has a TikTok user liked?
+  - id: tiktokGetUserReposts
+    intent: List videos a TikTok user reposted
+    question: Which videos has a TikTok user reposted?
+  - id: tiktokGetUserCollections
+    intent: List a TikTok user's video collections
+    question: What playlists and mixes does a TikTok user have?
+  - id: tiktokGetUserStories
+    intent: List a TikTok user's active stories
+    question: What stories are currently active for a TikTok user?
+  - id: tiktokGetUserFollowing
+    intent: List accounts a TikTok user follows
+    question: Who is a TikTok user following?
+  - id: tiktokGetUserFollowers
+    intent: List the followers of a TikTok user
+    question: Who are the followers of a TikTok account?
+  phrasing_ops: 21
   slug: konbiniapi-tiktok-api
 - baseURL: https://api.konbiniapi.com/v1
   baseurl_source: declared
   description: Seven X (Twitter) endpoints covering public profiles, user post timelines, the Highlights tab, single posts, and X Communities including community metadata, posts and media — all as visible to a logge
   name: KonbiniAPI X API
+  phrasing_intents:
+  - id: xGetUser
+    intent: Get an X user's profile
+    question: How do I see the bio and follower count of an X account?
+  - id: xGetUserPosts
+    intent: Get a user's public X posts
+    question: How do I pull the public posts from an X profile as an unauthenticated visitor?
+  - id: xGetUserHighlights
+    intent: Get an X user's highlights
+    question: What posts has an X user pinned in their highlights?
+  - id: xGetPost
+    intent: Get an X post
+    question: How do I read the text, author and engagement of a public X post?
+  - id: xGetCommunity
+    intent: Get an X community
+    question: How do I see the description, topic and member count of an X community?
+  - id: xGetCommunityPosts
+    intent: Get public posts from an X community
+    question: What public posts are on an X community's timeline?
+  - id: xGetCommunityMedia
+    intent: Get an X community's media tab
+    question: What media posts are on an X community's media tab?
+  phrasing_ops: 7
   slug: konbiniapi-x-api
 - baseURL: https://api.konbiniapi.com/v1
   baseurl_source: declared
   description: Twenty-two Reddit endpoints — the provider's deepest surface — covering users, subreddits and their structured rules, posts, comments and reply threads, duplicates and crossposts, site-wide feeds, thr
   name: KonbiniAPI Reddit API
+  phrasing_intents:
+  - id: redditGetUser
+    intent: Get a Reddit user's profile
+    question: What's the bio and verification status of a Reddit user?
+  - id: redditGetUserPosts
+    intent: List a Reddit user's posts
+    question: What has a Reddit user posted publicly?
+  - id: redditGetUserComments
+    intent: List a Reddit user's comments
+    question: What has a Reddit user commented on?
+  - id: redditGetUserOverview
+    intent: Get a Reddit user's mixed activity feed
+    question: What has a Reddit user posted and commented on in one feed?
+  - id: redditGetSubreddit
+    intent: Get a subreddit's metadata
+    question: What is the title, description and subscriber count of a subreddit?
+  - id: redditGetSubredditPosts
+    intent: List a subreddit's posts
+    question: What posts are in a subreddit right now?
+  - id: redditGetSubredditComments
+    intent: List a subreddit's comments
+    question: What comments are in a subreddit right now?
+  - id: redditGetSubredditSticky
+    intent: Get a subreddit's sticky posts
+    question: Which posts are pinned to the top of a subreddit?
+  phrasing_ops: 22
   slug: konbiniapi-reddit-api
 - description: Hosted remote MCP server exposing one typed tool for every one of the 67 REST operations, over streamable HTTP with OAuth 2.1 (authorization code + PKCE) or a Bearer API key. Adds three MCP-only proje
   name: KonbiniAPI MCP Server
@@ -80,8 +183,62 @@ apis:
   baseurl_source: declared
   description: LinkedIn data endpoints
   name: KonbiniAPI Linked In API
+  phrasing_intents:
+  - id: linkedinGetUser
+    intent: Get a public LinkedIn profile
+    question: What headline and job titles does a public LinkedIn member have?
+  - id: linkedinGetUserArticles
+    intent: Get a public LinkedIn member's articles
+    question: What articles has a public LinkedIn member published?
+  - id: linkedinGetUserPosts
+    intent: Get a public LinkedIn member's posts
+    question: What recent posts and shares has a public LinkedIn member made?
+  - id: linkedinGetCompany
+    intent: Get a public LinkedIn company page
+    question: What is the description and employee count of a public LinkedIn company page?
+  - id: linkedinGetCompanyPosts
+    intent: Get recent posts from a company page
+    question: What are the most recent posts from a public company page?
+  - id: linkedinGetPost
+    intent: Get a public LinkedIn post
+    question: Who posted a given LinkedIn post and how many likes did it get?
+  - id: linkedinGetPostTranscript
+    intent: Get the caption transcript of a video post
+    question: Where can I get the captions for a video post on LinkedIn?
+  phrasing_ops: 7
   slug: konbiniapi-linked-in-api
-artifact_total: 110
+- baseURL: https://api.konbiniapi.com
+  baseurl_source: declared
+  description: YouTube data endpoints
+  name: KonbiniAPI YouTube API
+  phrasing_intents:
+  - id: youtubeGetChannel
+    intent: Get a YouTube channel's profile
+    question: What are the name, handle and subscriber count of a YouTube channel?
+  - id: youtubeGetChannelAbout
+    intent: Get a YouTube channel's About page
+    question: What is the full description and country of a YouTube channel?
+  - id: youtubeGetChannelVideos
+    intent: List a YouTube channel's uploaded videos
+    question: What videos has a YouTube channel uploaded?
+  - id: youtubeGetChannelShorts
+    intent: List a YouTube channel's Shorts
+    question: What Shorts has a YouTube channel posted?
+  - id: youtubeGetChannelStreams
+    intent: List a YouTube channel's live and past streams
+    question: Is a YouTube channel currently live?
+  - id: youtubeGetChannelPlaylists
+    intent: List a YouTube channel's playlists
+    question: What playlists has a YouTube channel created?
+  - id: youtubeGetChannelPosts
+    intent: List a YouTube channel's community posts
+    question: What community posts has a YouTube channel shared?
+  - id: youtubeGetPlaylist
+    intent: List the videos in a YouTube playlist
+    question: What videos are in a YouTube playlist?
+  phrasing_ops: 17
+  slug: konbiniapi-youtube-api
+artifact_total: 111
 collections:
 - collection_type: open
   name: Konbini Instagram API
@@ -634,7 +791,7 @@ modified: '2026-08-13'
 name: KonbiniAPI
 nav: Providers
 network: true
-overview: 'KonbiniAPI publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Instagram API, TikTok API, X API, and 3 more. Tagged areas include Social Media, Instagram, TikTok, X, and Reddit.
+overview: 'KonbiniAPI publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Instagram API, TikTok API, X API, and 4 more. Tagged areas include Social Media, Instagram, TikTok, X, and Reddit.
 
 
   The KonbiniAPI catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -648,7 +805,7 @@ plans:
 - name: KonbiniAPI Price Estimates
   plan_count: 0
   slug: konbiniapi-price-estimates
-random_paper: 20
+random_paper: 24
 rate_limits:
 - limit_count: 0
   name: KonbiniAPI Rate Limits
@@ -684,7 +841,7 @@ scopes:
   summary_line: 5 scopes
 score:
   band: exemplar
-  composite: 66.9
+  composite: 67.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -699,9 +856,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 63.54
+    base: 63.94
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.87
+    uncapped: 67.27
   coverage:
     artifact_dirs: 41
     catalog_earned: 69.0
@@ -709,12 +866,12 @@ score:
     catalog_gap: 46.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
     access_clarity: 76.6
     contract_governance: 31.8
-    contract_quality: 76.7
-    developer_ergonomics: 66.7
+    contract_quality: 79.6
+    developer_ergonomics: 65.1
     discoverability: 81.7
     operational_transparency: 28.6
   previous_composite: 66.9
@@ -724,8 +881,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 41.7
-      total: 12
+      marker_coverage: 83.3
+      total: 6
     mcp: first-party
     skills: first-party
   regulatory:
@@ -734,8 +891,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.6
-  scored_at: '2026-11-28'
+  score: 25.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 131
   human_in_the_loop: 8
@@ -56,256 +58,910 @@ apis:
   baseurl_source: spec_template
   description: Robotic arms — joint and end-effector control.
   name: Viam Arm API
+  phrasing_intents:
+  - id: armGetEndPosition
+    intent: Get the end effector pose of an arm
+    question: Where is the robot arm's end effector right now?
+  - id: armMoveToPosition
+    intent: Move an arm's end effector to a pose
+    question: How do I move the robot arm to a target position?
+  - id: armGetJointPositions
+    intent: Get the current joint positions of an arm
+    question: What joint angles is the robot arm currently at?
+  - id: armMoveToJointPositions
+    intent: Move an arm to joint positions
+    question: How do I move the robot arm to a specific joint configuration?
+  - id: armStop
+    intent: Stop a robot arm
+    question: How do I stop a robot arm that is moving?
+  phrasing_ops: 5
   slug: viam-arm-api
 - baseURL_template: https://{machine_address}
   baseurl_source: spec_template
   description: Audio capture devices.
   name: Viam Audio In API
+  phrasing_intents:
+  - id: audioInGetAudio
+    intent: Capture audio from an input device
+    question: How do I capture audio from a microphone or audio input device?
+  phrasing_ops: 1
   slug: viam-audio-in-api
 - baseURL_template: https://{machine_address}
   baseurl_source: spec_template
   description: Audio playback devices.
   name: Viam Audio Out API
+  phrasing_intents:
+  - id: audioOutPlay
+    intent: Play audio on an audio output device
+    question: How do I play a sound on a robot's audio output?
+  phrasing_ops: 1
   slug: viam-audio-out-api
 - baseURL_template: https://{machine_address}
   baseurl_source: spec_template
   description: Mobile platforms (wheeled, tracked).
   name: Viam Base API
+  phrasing_intents:
+  - id: baseMoveStraight
+    intent: Move a mobile base forward
+    question: How do I drive a mobile base forward a set distance?
+  - id: baseSpin
+    intent: Spin a mobile base
+    question: How do I turn a mobile base in place?
+  - id: baseSetPower
+    intent: Set power to a mobile base
+    question: How do I set the base's linear and angular power?
+  - id: baseSetVelocity
+    intent: Set velocity for a mobile base
+    question: How do I set the base's linear and angular velocity?
+  - id: baseStop
+    intent: Stop a mobile base
+    question: How do I stop a mobile base that is moving?
+  phrasing_ops: 5
   slug: viam-base-api
 - baseURL: https://app.viam.com
   baseurl_source: spec
   description: Available billing tiers for end-customer billing.
   name: Viam Billing Tiers API
+  phrasing_intents:
+  - id: getAvailableBillingTiers
+    intent: List billing tiers available to an org
+    question: Which billing tiers can I subscribe an organization to?
+  - id: updateOrganizationBillingTier
+    intent: Change an organization's billing tier
+    question: How do I upgrade an organization to a higher billing tier?
+  - id: getLocationBillingOrganization
+    intent: Find which org bills a location
+    question: Which billing organization is charged for a given location?
+  - id: updateLocationBillingOrganization
+    intent: Reassign a location's billing organization
+    question: How do I bill a location's usage to a different organization?
+  phrasing_ops: 4
   slug: viam-billing-tiers-api
 - baseURL: https://app.viam.com
   baseurl_source: spec
   description: Images, video, audio, and other binary blobs captured by cameras and audio components.
   name: Viam Binary Data API
+  phrasing_intents:
+  - id: binaryDataByFilter
+    intent: Query binary data with a filter
+    question: How do I fetch binary data items by a filter?
+  - id: binaryDataByIDs
+    intent: Get binary data items by id
+    question: How do I fetch several binary data items at once by their ids?
+  - id: deleteBinaryDataByFilter
+    intent: Delete binary data items matching a filter
+    question: How do I delete binary data items that match a filter?
+  - id: deleteBinaryDataByIDs
+    intent: Delete binary data items by id
+    question: How do I delete specific binary data items by id?
+  - id: createBinaryDataSignedURL
+    intent: Generate a signed upload URL for binary data
+    question: How do I upload a binary file captured on a robot?
+  phrasing_ops: 5
   slug: viam-binary-data-api
 - baseURL_template: https://{machine_address}
   baseurl_source: spec_template
   description: GPIO boards (Raspberry Pi, Jetson, ESP32).
   name: Viam Board API
+  phrasing_intents:
+  - id: boardSetGPIO
+    intent: Set a GPIO pin high or low
+    question: How do I turn a GPIO pin on or off?
+  - id: boardGetGPIO
+    intent: Read a GPIO pin's value
+    question: What value is a GPIO pin currently reporting?
+  - id: boardSetPWM
+    intent: Set a PWM duty cycle on a pin
+    question: How do I control a servo with a PWM signal?
+  - id: boardReadAnalogReader
+    intent: Read an analog reader value
+    question: How do I read a voltage from an analog sensor?
+  - id: boardStreamTicks
+    intent: Stream digital interrupt ticks for pins
+    question: How do I count interrupts on digital pins?
+  phrasing_ops: 5
   slug: viam-board-api
 - baseURL_template: https://{machine_address}
   baseurl_source: spec_template
   description: Physical buttons.
   name: Viam Button API
+  phrasing_intents:
+  - id: buttonPush
+    intent: Trigger a button press
+    question: How do I trigger a button press on a robot remotely?
+  phrasing_ops: 1
   slug: viam-button-api
 - baseURL_template: https://{machine_address}
   baseurl_source: spec_template
   description: 2D image and 3D point cloud sources.
   name: Viam Camera API
+  phrasing_intents:
+  - id: cameraGetImages
+    intent: Capture images from a camera
+    question: How do I take a picture with a camera?
+  - id: cameraGetPointCloud
+    intent: Capture a 3D point cloud from a camera
+    question: Can I get a 3D point cloud of what a camera sees?
+  - id: cameraGetProperties
+    intent: Get a camera's intrinsics and MIME types
+    question: What are the intrinsic properties of a camera?
+  phrasing_ops: 3
   slug: viam-camera-api
 - baseURL: https://app.viam.com
   baseurl_source: spec
   description: Charge an organization or create-and-charge an invoice.
   name: Viam Charges API
+  phrasing_intents:
+  - id: chargeOrganization
+    intent: Charge an organization for usage
+    question: How do I bill an end-customer organization for usage outside the standard cycle?
+  - id: createInvoiceAndChargeImmediately
+    intent: Create an invoice and charge immediately
+    question: How do I issue an invoice and charge a customer right away?
+  phrasing_ops: 2
   slug: viam-charges-api
 - baseURL: https://app.viam.com
   baseurl_source: spec
   description: Direct database connection (MongoDB) for advanced analytics.
   name: Viam Database API
+  phrasing_intents:
+  - id: getDatabaseConnection
+    intent: Get the MongoDB connection string
+    question: How do I connect analytics tools to my organization's data database?
+  - id: configureDatabaseUser
+    intent: Create or rotate a database user
+    question: How do I create a new database user for analytics access?
+  phrasing_ops: 2
   slug: viam-database-api
 - baseURL: https://app.viam.com
   baseurl_source: spec
   description: Curated collections of binary data used for ML training.
   name: Viam Datasets API
+  phrasing_intents:
+  - id: addBinaryDataToDatasetByIDs
+    intent: Add binary data to a dataset
+    question: How do I add several images or videos to a dataset at once?
+  - id: removeBinaryDataFromDatasetByIDs
+    intent: Remove binary data from a dataset
+    question: How do I take images out of a dataset without deleting them?
+  phrasing_ops: 2
   slug: viam-datasets-api
 - baseURL_template: https://{machine_address}
   baseurl_source: spec_template
   description: Position encoders.
   name: Viam Encoder API
+  phrasing_intents:
+  - id: encoderGetPosition
+    intent: Read an encoder's position
+    question: What is the current position of an encoder?
+  - id: encoderResetPosition
+    intent: Reset an encoder's zero position
+    question: How do I zero an encoder back to zero?
+  phrasing_ops: 2
   slug: viam-encoder-api
 - baseURL: https://app.viam.com
   baseurl_source: spec
   description: Reusable machine configuration snippets, versioned and shareable across orgs.
   name: Viam Fragments API
+  phrasing_intents:
+  - id: listFragments
+    intent: List configuration fragments
+    question: Which configuration fragments exist in my organization?
+  - id: createFragment
+    intent: Create a configuration fragment
+    question: How do I create a reusable configuration fragment?
+  - id: getFragment
+    intent: Get a configuration fragment
+    question: How do I read one fragment's configuration?
+  - id: updateFragment
+    intent: Update a configuration fragment
+    question: Can I change a fragment's configuration?
+  - id: deleteFragment
+    intent: Delete a configuration fragment
+    question: How do I delete a fragment?
+  phrasing_ops: 5
   slug: viam-fragments-api
 - baseURL_template: https://{machine_address}
   baseurl_source: spec_template
   description: Frame system config and pose transformations.
   name: Viam Frame System API
+  phrasing_intents:
+  - id: frameSystemConfig
+    intent: Get the frame system configuration
+    question: What is the current frame system configuration of my robot?
+  - id: getPose
+    intent: Get a component's pose relative to a frame
+    question: How do I get the pose of a component relative to a frame?
+  - id: transformPose
+    intent: Transform a pose from one frame to another
+    question: How do I transform a pose from one frame to another?
+  - id: transformPCD
+    intent: Transform a point cloud between frames
+    question: How do I transform a point cloud from one frame to another?
+  phrasing_ops: 4
   slug: viam-frame-system-api
 - baseURL_template: https://{machine_address}
   baseurl_source: spec_template
   description: Linear actuator coordination.
   name: Viam Gantry API
+  phrasing_intents:
+  - id: gantryMoveToPosition
+    intent: Move gantry axes to positions
+    question: How do I move a gantry's axes to specific positions in millimetres?
+  - id: gantryHome
+    intent: Home a gantry
+    question: How do I home a gantry back to its reference position?
+  phrasing_ops: 2
   slug: viam-gantry-api
 - baseURL_template: https://{machine_address}
   baseurl_source: spec_template
   description: Custom component with DoCommand-only interface.
   name: Viam Generic API
+  phrasing_intents:
+  - id: genericDoCommand
+    intent: Send a custom command to a generic component
+    question: Can I send a custom model-specific command to a generic component?
+  phrasing_ops: 1
   slug: viam-generic-api
 - baseURL_template: https://{machine_address}
   baseurl_source: spec_template
   description: End-effector grippers.
   name: Viam Gripper API
+  phrasing_intents:
+  - id: gripperOpen
+    intent: Open the robot gripper
+    question: How do I open a robot gripper?
+  - id: gripperGrab
+    intent: Close the gripper and report a grasp
+    question: How do I close a robot gripper and check whether it grabbed something?
+  - id: gripperIsHoldingSomething
+    intent: Check whether the gripper holds something
+    question: Is the robot gripper currently holding an object?
+  phrasing_ops: 3
   slug: viam-gripper-api
 - baseURL: https://app.viam.com
   baseurl_source: spec
   description: Cloud-hosted inference against registry-deployed models.
   name: Viam Inference API
+  phrasing_intents:
+  - id: getInference
+    intent: Run inference on a registry model
+    question: How do I run inference against a model I deployed to the ML registry?
+  phrasing_ops: 1
   slug: viam-inference-api
 - baseURL: https://app.viam.com
   baseurl_source: spec
   description: Invoices and invoice PDFs.
   name: Viam Invoices API
+  phrasing_intents:
+  - id: getInvoicesSummary
+    intent: Summarize an organization's invoices
+    question: What invoices has my organization been billed for this month?
+  - id: getInvoicePdf
+    intent: Download an invoice as a PDF
+    question: How do I download an invoice as a PDF?
+  - id: sendPaymentRequiredEmail
+    intent: Email a payment required notice to an org owner
+    question: How do I remind an organization owner that a payment is overdue?
+  phrasing_ops: 3
   slug: viam-invoices-api
 - baseURL: https://app.viam.com
   baseurl_source: spec
   description: Logical grouping of machines (e.g., a building, site, or robot fleet).
   name: Viam Locations API
+  phrasing_intents:
+  - id: listLocations
+    intent: List locations in an organization
+    question: Which robot locations exist under my organization?
+  - id: getLocation
+    intent: Get a location
+    question: What is the name and parent of a specific location?
+  - id: createLocation
+    intent: Create a location
+    question: How do I add a new location to an organization?
+  - id: updateLocation
+    intent: Rename or re-parent a location
+    question: Can I rename an existing location?
+  - id: deleteLocation
+    intent: Delete a location and its machines
+    question: Does deleting a location also remove all the machines under it?
+  phrasing_ops: 5
   slug: viam-locations-api
 - baseURL: https://app.viam.com
   baseurl_source: spec
   description: A single viam-server process running on a device. A machine can have multiple parts.
   name: Viam Machine Parts API
+  phrasing_intents:
+  - id: getRobotParts
+    intent: List the parts of a machine
+    question: Which viam-server processes make up a particular robot?
+  - id: getRobotPart
+    intent: Get one machine part
+    question: How do I look up a single part on a robot?
+  - id: newRobotPart
+    intent: Create a part on a machine
+    question: How do I add a new process to a robot?
+  - id: markPartForRestart
+    intent: Restart a machine part
+    question: How do I restart a single process on a robot?
+  - id: getRobotPartLogs
+    intent: Get logs from a machine part
+    question: Where do I read the logs of one robot process?
+  phrasing_ops: 5
   slug: viam-machine-parts-api
 - baseURL: https://app.viam.com
   baseurl_source: spec
   description: A robot or smart machine running viam-server. Composed of one or more parts.
   name: Viam Machines API
+  phrasing_intents:
+  - id: listRobots
+    intent: List the robots in a location
+    question: Which robots are in a given location?
+  - id: getRobot
+    intent: Get a robot by id
+    question: How do I look up one robot by its id?
+  - id: newRobot
+    intent: Create a robot in a location
+    question: How do I add a new robot to a location?
+  - id: updateRobot
+    intent: Rename or move a robot
+    question: Can I rename an existing robot?
+  - id: deleteRobot
+    intent: Delete a robot
+    question: How do I remove a robot from a location?
+  phrasing_ops: 5
   slug: viam-machines-api
 - baseURL: https://app.viam.com
   baseurl_source: spec
   description: Organization membership, invites, and authorizations (RBAC).
   name: Viam Members API
+  phrasing_intents:
+  - id: listOrganizationMembers
+    intent: List members and pending invites of an organization
+    question: Who are the members of my organization and which invites are still pending?
+  - id: createOrganizationInvite
+    intent: Invite a user to an organization
+    question: How do I invite a colleague to my organization?
+  - id: deleteOrganizationMember
+    intent: Remove a member from an organization
+    question: How do I remove someone from my organization?
+  phrasing_ops: 3
   slug: viam-members-api
 - baseURL_template: https://{machine_address}
   baseurl_source: spec_template
   description: Device-side ML inference.
   name: Viam ML Model API
+  phrasing_intents:
+  - id: infer
+    intent: Run inference on a deployed ML model
+    question: How do I run inference on a model deployed on a robot?
+  - id: metadata
+    intent: Get a model's input and output tensor schema
+    question: What input and output tensors does a deployed model expect?
+  phrasing_ops: 2
   slug: viam-ml-model-api
 - baseURL_template: https://{machine_address}
   baseurl_source: spec_template
   description: Modular component and service lifecycle.
   name: Viam Modules API
+  phrasing_intents:
+  - id: getModelsFromModules
+    intent: List resource models from loaded modules
+    question: Which resource models are registered by the modules on my robot?
+  - id: restartModule
+    intent: Restart a loaded module
+    question: Can I restart just one module without rebooting the whole server?
+  phrasing_ops: 2
   slug: viam-modules-api
 - baseURL_template: https://{machine_address}
   baseurl_source: spec_template
   description: Plan and execute motion across components.
   name: Viam Motion API
+  phrasing_intents:
+  - id: move
+    intent: Move a robot base to a pose
+    question: How do I drive a robot base to a specific pose?
+  - id: moveOnMap
+    intent: Move a robot base on a SLAM map
+    question: How do I move a robot base to a goal on a SLAM map?
+  - id: moveOnGlobe
+    intent: Move a robot base to GPS coordinates
+    question: How do I drive a robot base to a GPS location?
+  - id: getPose
+    intent: Get a component's pose relative to a frame
+    question: What is the current pose of a robot component?
+  - id: stopPlan
+    intent: Stop a running motion plan
+    question: How do I stop a robot base that is currently moving?
+  - id: listPlanStatuses
+    intent: List motion plan statuses
+    question: Which motion plans are currently running on my robot?
+  - id: getPlan
+    intent: Get a motion plan by execution id
+    question: How do I retrieve a motion plan by its execution id?
+  - id: doCommand
+    intent: Send a custom command to the motion service
+    question: Can I send a model-specific custom command to the motion service?
+  phrasing_ops: 8
   slug: viam-motion-api
 - baseURL_template: https://{machine_address}
   baseurl_source: spec_template
   description: DC, servo, and stepper motors.
   name: Viam Motor API
+  phrasing_intents:
+  - id: motorSetPower
+    intent: Set a motor's power as a percentage
+    question: How do I spin a motor at a fraction of its full power?
+  - id: motorGoFor
+    intent: Spin a motor for a number of revolutions
+    question: How do I make a motor spin for a set number of revolutions at a given RPM?
+  - id: motorGoTo
+    intent: Move a motor to a target position
+    question: How do I move a motor to a specific position in revolutions?
+  - id: motorSetRPM
+    intent: Spin a motor continuously at a set RPM
+    question: How do I make a motor spin continuously at a fixed RPM?
+  - id: motorStop
+    intent: Stop a motor
+    question: How do I stop a motor that is spinning?
+  - id: motorIsPowered
+    intent: Check whether a motor is powered
+    question: Is a motor currently powered on?
+  phrasing_ops: 6
   slug: viam-motor-api
 - baseURL_template: https://{machine_address}
   baseurl_source: spec_template
   description: GPS, IMU, odometry.
   name: Viam Movement Sensor API
+  phrasing_intents:
+  - id: movementSensorGetPosition
+    intent: Get a movement sensor's GPS position
+    question: What latitude, longitude and altitude does my robot's movement sensor report?
+  - id: movementSensorGetLinearVelocity
+    intent: Get a movement sensor's linear velocity
+    question: How fast is my robot moving in m/s according to the movement sensor?
+  - id: movementSensorGetAngularVelocity
+    intent: Get a movement sensor's angular velocity
+    question: How fast is my robot rotating in deg/s?
+  - id: movementSensorGetCompassHeading
+    intent: Get a movement sensor's compass heading
+    question: Which way is my robot facing according to the movement sensor?
+  - id: movementSensorGetOrientation
+    intent: Get a movement sensor's orientation vector
+    question: What orientation vector does my movement sensor report?
+  phrasing_ops: 5
   slug: viam-movement-sensor-api
 - baseURL: https://app.viam.com
   baseurl_source: spec
   description: OAuth applications registered against a Viam organization for third-party integrations.
   name: Viam OAuth Apps API
+  phrasing_intents:
+  - id: createOAuthApp
+    intent: Register an OAuth app for an organization
+    question: How do I register a new OAuth application for my organization?
+  - id: listOAuthApps
+    intent: List an organization's OAuth apps
+    question: Which OAuth applications are registered under my organization?
+  phrasing_ops: 2
   slug: viam-oauth-apps-api
 - baseURL_template: https://{machine_address}
   baseurl_source: spec_template
   description: Long-running operations executing on the machine.
   name: Viam Operations API
+  phrasing_intents:
+  - id: getOperations
+    intent: List operations running on the machine
+    question: Which long-running operations are currently running on my robot?
+  - id: cancelOperation
+    intent: Cancel a running operation
+    question: How do I cancel an operation that is still running on the robot?
+  - id: blockForOperation
+    intent: Wait for an operation to complete
+    question: Can I pause my client until a specific operation finishes?
+  phrasing_ops: 3
   slug: viam-operations-api
 - baseURL: https://app.viam.com
   baseurl_source: spec
   description: Tenant boundary for Viam — owns locations, machines, members, billing, and registry items.
   name: Viam Organizations API
+  phrasing_intents:
+  - id: listOrganizations
+    intent: List organizations I can access
+    question: Which Viam organizations can I see?
+  - id: getOrganization
+    intent: Get an organization
+    question: How do I look up one organization by id?
+  - id: createOrganization
+    intent: Create an organization
+    question: How do I create a new organization?
+  - id: updateOrganization
+    intent: Rename or rename the public namespace of an organization
+    question: How do I rename an organization?
+  - id: deleteOrganization
+    intent: Delete an organization
+    question: How do I delete an organization?
+  phrasing_ops: 5
   slug: viam-organizations-api
 - baseURL: https://app.viam.com
   baseurl_source: spec
   description: Scheduled MQL aggregation pipelines.
   name: Viam Pipelines API
+  phrasing_intents:
+  - id: getDataPipeline
+    intent: Get a data pipeline
+    question: How do I see the schedule and MQL of one data pipeline?
+  - id: listDataPipelines
+    intent: List data pipelines in an organization
+    question: Which data pipelines are scheduled to run in my organization?
+  - id: createDataPipeline
+    intent: Create a scheduled MQL data pipeline
+    question: How do I schedule a machine data pipeline to run every night?
+  - id: renameDataPipeline
+    intent: Rename a data pipeline
+    question: Can I change the name of an existing data pipeline?
+  - id: deleteDataPipeline
+    intent: Delete a data pipeline
+    question: How do I permanently remove a data pipeline?
+  - id: enableDataPipeline
+    intent: Enable a paused data pipeline
+    question: How do I restart a data pipeline that was paused?
+  - id: disableDataPipeline
+    intent: Disable a running data pipeline
+    question: How do I stop a data pipeline from running for now?
+  - id: listDataPipelineRuns
+    intent: List historical runs of a data pipeline
+    question: Did my data pipeline runs succeed or fail in the past?
+  phrasing_ops: 8
   slug: viam-pipelines-api
 - baseURL_template: https://{machine_address}
   baseurl_source: spec_template
   description: Voltage, current, and power measurements.
   name: Viam Power Sensor API
+  phrasing_intents:
+  - id: powerSensorGetVoltage
+    intent: Read a power sensor's voltage
+    question: How do I read the voltage from a power sensor on my robot?
+  - id: powerSensorGetCurrent
+    intent: Read a power sensor's current
+    question: How do I read the current a power sensor is measuring?
+  - id: powerSensorGetPower
+    intent: Read power usage in watts
+    question: How many watts is this power sensor reporting right now?
+  phrasing_ops: 3
   slug: viam-power-sensor-api
 - baseURL_template: https://{machine_address}
   baseurl_source: spec_template
   description: Resources (components and services) registered on the machine.
   name: Viam Resources API
+  phrasing_intents:
+  - id: resourceNames
+    intent: List resources registered on the machine
+    question: Which robot resources are registered on this machine?
+  - id: resourceRPCSubtypes
+    intent: List supported resource RPC subtypes
+    question: Which resource subtypes does the machine implement?
+  phrasing_ops: 2
   slug: viam-resources-api
 - baseURL: https://app.viam.com
   baseurl_source: spec
   description: Reusable SQL/MQL queries stored in the cloud.
   name: Viam Saved Queries API
+  phrasing_intents:
+  - id: createSavedQuery
+    intent: Save a SQL or MQL query
+    question: How do I save a SQL query so I can run it again later?
+  - id: listSavedQueries
+    intent: List saved queries in an organization
+    question: Which saved queries exist in my organization?
+  - id: getSavedQuery
+    intent: Get a saved query
+    question: How do I retrieve a saved query by its id?
+  - id: updateSavedQuery
+    intent: Update a saved query
+    question: Can I rename a saved query or change its SQL?
+  - id: deleteSavedQuery
+    intent: Delete a saved query
+    question: How do I delete a saved query I no longer need?
+  phrasing_ops: 5
   slug: viam-saved-queries-api
 - baseURL: https://app.viam.com
   baseurl_source: spec
   description: Location and machine-part secrets used by SDKs to authenticate.
   name: Viam Secrets API
+  phrasing_intents:
+  - id: createLocationSecret
+    intent: Create a location-level secret
+    question: How do I give a robot SDK a secret to connect to its location?
+  - id: deleteLocationSecret
+    intent: Revoke a location secret
+    question: How do I revoke a location secret so SDKs can no longer connect?
+  - id: getRobotAPIKeys
+    intent: List API keys for a robot
+    question: Which API keys have access to a particular robot?
+  phrasing_ops: 3
   slug: viam-secrets-api
 - baseURL_template: https://{machine_address}
   baseurl_source: spec_template
   description: Generic sensor readings.
   name: Viam Sensor API
+  phrasing_intents:
+  - id: sensorGetReadings
+    intent: Get readings from a generic sensor
+    question: How do I read the latest values from a generic sensor?
+  phrasing_ops: 1
   slug: viam-sensor-api
 - baseURL: https://app.viam.com
   baseurl_source: spec
   description: Ordered sequences of dataset items for time-series training.
   name: Viam Sequences API
+  phrasing_intents:
+  - id: createSequence
+    intent: Create a sequence of dataset items
+    question: How do I group several dataset items into one sequence?
+  - id: listSequences
+    intent: List sequences in an organization
+    question: What sequences have I created in my organization?
+  phrasing_ops: 2
   slug: viam-sequences-api
 - baseURL_template: https://{machine_address}
   baseurl_source: spec_template
   description: Angular-position servos.
   name: Viam Servo API
+  phrasing_intents:
+  - id: servoMove
+    intent: Move a servo to an angle
+    question: How do I turn a servo to a specific angle in degrees?
+  - id: servoGetPosition
+    intent: Get a servo's current position
+    question: What angle is a servo currently at?
+  phrasing_ops: 2
   slug: viam-servo-api
 - baseURL_template: https://{machine_address}
   baseurl_source: spec_template
   description: Client sessions with safety-timeout heartbeats.
   name: Viam Sessions API
+  phrasing_intents:
+  - id: startSession
+    intent: Open a session with the machine
+    question: How do I open a new session with my robot?
+  - id: sendSessionHeartbeat
+    intent: Keep a session alive
+    question: How do I keep my robot session alive?
+  - id: getSessions
+    intent: List active machine sessions
+    question: Which sessions are currently active on my robot?
+  phrasing_ops: 3
   slug: viam-sessions-api
 - baseURL_template: https://{machine_address}
   baseurl_source: spec_template
   description: Simultaneous Localization And Mapping.
   name: Viam SLAM API
+  phrasing_intents:
+  - id: getPosition
+    intent: Get the robot's pose in the SLAM map
+    question: Where is my robot located within its SLAM map?
+  - id: getPointCloudMap
+    intent: Stream the live point cloud map
+    question: Can I stream the live point cloud map from SLAM?
+  - id: getInternalState
+    intent: Stream the internal SLAM state
+    question: Can I stream the internal SLAM state for resume or offline analysis?
+  - id: getProperties
+    intent: Get SLAM service properties
+    question: Is the SLAM service doing mapping or just localization?
+  - id: doCommand
+    intent: Send a custom command to SLAM
+    question: Can I send a model-specific custom command to the SLAM service?
+  phrasing_ops: 5
   slug: viam-slam-api
 - baseURL_template: https://{machine_address}
   baseurl_source: spec_template
   description: Status, version, cloud metadata, and machine state.
   name: Viam Status API
+  phrasing_intents:
+  - id: getMachineStatus
+    intent: Get the machine's overall status
+    question: Is my robot running and what state are its resources in?
+  - id: getVersion
+    intent: Get the viam-server version
+    question: Which version of viam-server is running on my device?
+  - id: getCloudMetadata
+    intent: Get the device's cloud registration
+    question: Which organization, location and machine ID is my device registered to?
+  - id: shutdown
+    intent: Shut down the viam-server
+    question: How do I cleanly shut down viam-server on the device?
+  - id: stopAll
+    intent: Stop all components on the machine
+    question: How do I stop every component on my robot at once?
+  - id: log
+    intent: Submit log entries to the server
+    question: How do I send log entries to viam-server?
+  phrasing_ops: 6
   slug: viam-status-api
 - baseURL_template: https://{machine_address}
   baseurl_source: spec_template
   description: Multi-position switches.
   name: Viam Switch API
+  phrasing_intents:
+  - id: switchSetPosition
+    intent: Set a switch's position
+    question: How do I turn a switch on or off remotely?
+  - id: switchGetPosition
+    intent: Get a switch's current position
+    question: What position is a switch currently in?
+  phrasing_ops: 2
   slug: viam-switch-api
 - baseURL: https://app.viam.com
   baseurl_source: spec
   description: Time-series and structured data captured by sensor and movement-sensor components.
   name: Viam Tabular Data API
+  phrasing_intents:
+  - id: tabularDataByFilter
+    intent: Query tabular data with filters
+    question: How do I download tabular data for a component between two times?
+  - id: tabularDataBySQL
+    intent: Query tabular data with SQL
+    question: Can I run a SQL query against the hot data store to get tabular data?
+  - id: tabularDataByMQL
+    intent: Query tabular data with MongoDB Query Language
+    question: Can I use MongoDB Query Language to fetch tabular data?
+  - id: exportTabularData
+    intent: Stream-export tabular data
+    question: How do I export tabular data from a component method as a stream?
+  - id: getLatestTabularData
+    intent: Get the latest tabular data point
+    question: What was the most recent tabular data point for a component method?
+  - id: deleteTabularData
+    intent: Delete tabular data older than a number of days
+    question: How do I purge tabular data older than a certain number of days?
+  phrasing_ops: 6
   slug: viam-tabular-data-api
 - baseURL: https://app.viam.com
   baseurl_source: spec
   description: Bounding boxes and labels applied to binary data items.
   name: Viam Tags API
+  phrasing_intents:
+  - id: addTagsToBinaryDataByIDs
+    intent: Add tags to binary data items
+    question: How do I tag several binary data items with a label?
+  - id: removeTagsFromBinaryDataByIDs
+    intent: Remove tags from binary data items
+    question: How do I untag binary data items?
+  - id: tagsByFilter
+    intent: List unique tags matching a filter
+    question: What tags have been used across my data?
+  - id: addBoundingBoxToImageByID
+    intent: Add a bounding box annotation to an image
+    question: How do I draw a bounding box around an object in an image?
+  - id: removeBoundingBoxFromImageByID
+    intent: Remove a bounding box annotation from an image
+    question: How do I remove a bounding box annotation from an image?
+  phrasing_ops: 5
   slug: viam-tags-api
 - baseURL: https://app.viam.com
   baseurl_source: spec
   description: Built-in TFLite trainers and custom containerized trainers.
   name: Viam Training Jobs API
+  phrasing_intents:
+  - id: submitTrainingJob
+    intent: Train a TFLite model on a dataset
+    question: How do I train a TFLite model on my dataset?
+  - id: submitCustomTrainingJob
+    intent: Submit a custom container training job
+    question: Can I run my own containerized training job on a dataset?
+  - id: getTrainingJob
+    intent: Get a training job
+    question: What is the status of a training job I submitted?
+  - id: listTrainingJobs
+    intent: List training jobs in an organization
+    question: Which training jobs have run in my organization?
+  - id: cancelTrainingJob
+    intent: Cancel a training job
+    question: How do I stop a training job that is still running?
+  - id: deleteCompletedTrainingJob
+    intent: Permanently delete a completed training job
+    question: Can I permanently delete a training job and its artifacts once it's done?
+  - id: getTrainingJobLogs
+    intent: Get logs for a training job
+    question: Where can I see the training logs for a job?
+  - id: listSupportedContainers
+    intent: List supported custom training containers
+    question: Which container images can I use for custom training?
+  phrasing_ops: 8
   slug: viam-training-jobs-api
 - baseURL_template: https://{machine_address}
   baseurl_source: spec_template
   description: TCP tunneling through the machine.
   name: Viam Tunneling API
+  phrasing_intents:
+  - id: tunnel
+    intent: Tunnel TCP traffic through viam-server
+    question: How do I tunnel TCP traffic to a robot through viam-server?
+  - id: listTunnels
+    intent: List active tunnels
+    question: Which tunnels are currently active on my robot?
+  phrasing_ops: 2
   slug: viam-tunneling-api
 - baseURL: https://app.viam.com
   baseurl_source: spec
   description: Streaming and one-shot uploads of captured data.
   name: Viam Upload API
+  phrasing_intents:
+  - id: dataCaptureUpload
+    intent: Upload a batch of captured data
+    question: How do I send tabular or binary data captured during a method call to the cloud?
+  - id: fileUpload
+    intent: Upload an arbitrary file
+    question: How do I upload a diagnostics file from a robot?
+  - id: streamingDataCaptureUpload
+    intent: Stream a large binary capture
+    question: How do I stream a long-running video capture over a single upload session?
+  phrasing_ops: 3
   slug: viam-upload-api
 - baseURL: https://app.viam.com
   baseurl_source: spec
   description: Current-month usage reporting.
   name: Viam Usage API
+  phrasing_intents:
+  - id: getCurrentMonthUsage
+    intent: Get current-month usage and cost
+    question: How much usage has my organization racked up this month and what is the projected cost?
+  - id: getOrgBillingInformation
+    intent: Get an organization's billing information
+    question: What is the billing address and contact for my organization?
+  phrasing_ops: 2
   slug: viam-usage-api
 - baseURL_template: https://{machine_address}
   baseurl_source: spec_template
   description: Detections, classifications, and 3D segmentation.
   name: Viam Vision API
+  phrasing_intents:
+  - id: getDetectionsFromCamera
+    intent: Run object detection on a camera
+    question: How do I detect objects in real time from a camera on my robot?
+  - id: getDetections
+    intent: Run object detection on a provided image
+    question: How do I detect objects in a picture I already have?
+  - id: getClassificationsFromCamera
+    intent: Classify images from a camera
+    question: Can I get top classifications from a camera's stream instead of a saved image?
+  - id: getClassifications
+    intent: Classify an image
+    question: How do I run image classification on a photo I already have?
+  - id: getObjectPointClouds
+    intent: Segment 3D objects from a camera
+    question: How do I segment 3D point clouds into separate objects?
+  - id: captureAllFromCamera
+    intent: Capture images and detections from a camera
+    question: Can I get an image, detections and classifications back from a camera in one call?
+  - id: getProperties
+    intent: Get properties of the vision service
+    question: What properties does the vision service report?
+  - id: doCommand
+    intent: Send a model-specific custom command
+    question: How do I send a custom command to a model behind the vision service?
+  phrasing_ops: 8
   slug: viam-vision-api
 arazzos:
 - description: Create a machine in an existing location and add a viam-server part to it.
@@ -867,6 +1523,10 @@ common:
   title: ''
   type: FinOps
   url: finops/viam-finops.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/viamrobotics/viam-agentic-kit
 created: '2026-05-25'
 description: Viam is a robotics and edge AI platform founded in 2020 by Eliot Horowitz (MongoDB co-founder and former CTO). It pairs viam-server — a gRPC-based runtime that runs on Linux single-board computers (RDK) and ESP32-class microcontrollers (micro-rdk) — with viam.app, a multi-tenant cloud for fleet management, data capture, ML training, and remote operations. Every hardware component (motors, cameras, sensors, arms) and every machine-level service (motion, vision, SLAM, ML inference, navigation) is exposed through a uniform gRPC contract defined in viamrobotics/api with first-class SDKs for Python, Go, Rust, TypeScript, C++, Java, .NET, and Flutter. A modular registry lets vendors and community contributors publish new hardware drivers, vision models, and services as OCI images or packages that any Viam machine can pull at config time, making physical-world control feel like building a microservice.
 examples:
@@ -961,7 +1621,7 @@ overview: 'Viam publishes 13 API contracts, indexed on the [APIs.io](https://api
   The Viam catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Viam''s developer surface includes pricing, authentication, developer portal, documentation, signup flow, sandbox, changelog, and 59 more developer resources.'
+  Viam''s developer surface includes pricing, authentication, developer portal, documentation, signup flow, sandbox, changelog, and 60 more developer resources.'
 plans:
 - name: Viam Plans Pricing
   plan_count: 9
@@ -969,7 +1629,7 @@ plans:
 - name: Viam Price Estimates
   plan_count: 0
   slug: viam-price-estimates
-random_paper: 13
+random_paper: 9
 rate_limits:
 - limit_count: 0
   name: Viam Rate Limits
@@ -993,14 +1653,14 @@ rules:
   name: Viam API Rules
   rule_count: 4
   severity_counts:
-    error: 1
+    error: 3
     hint: 0
     info: 0
-    warn: 3
+    warn: 7
   slug: viam-rules
 score:
   band: strong
-  composite: 58.6
+  composite: 59.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1015,22 +1675,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 58.26
+    base: 59.22
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.55
+    uncapped: 59.51
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 27
     catalog_earned: 71.5
     catalog_earned_first_party: 12.0
     catalog_gap: 43.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.9
   facets:
     access_clarity: 74.5
     contract_governance: 13.6
     contract_quality: 71.6
-    developer_ergonomics: 63.1
+    developer_ergonomics: 67.9
     discoverability: 62.5
     operational_transparency: 38.1
   previous_composite: 58.6
@@ -1040,15 +1700,15 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 52
+      total: 51
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 21.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

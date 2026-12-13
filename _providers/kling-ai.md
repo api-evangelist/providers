@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.8
-  scored_at: '2026-11-28'
+  score: 46.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -93,7 +95,13 @@ apis:
   description: Composite a garment onto a person image.
   name: Kling AI Virtual Try-On API
   slug: kling-ai-virtual-try-on-api
-artifact_total: 43
+- description: Official hosted Streamable HTTP MCP endpoint for the Global region, https://kling.ai/mcp/plugin, as configured by the official plugin (@klingai/plugin-global). OAuth sign-in with a Global Kling accoun
+  name: Kling AI MCP Server (Global)
+  slug: kling-ai-mcp-plugin-global
+- description: Official hosted Streamable HTTP MCP endpoint for the China region, https://klingai.com/mcp/plugin, as configured by the official China plugin (@klingai/plugin-cn). OAuth sign-in with a China-region Kl
+  name: Kling AI MCP Server (China)
+  slug: kling-ai-mcp-plugin-china
+artifact_total: 46
 collections:
 - collection_type: open
   name: Kling AI Open Platform Account API
@@ -123,6 +131,11 @@ collections:
   name: Kling AI Open Platform API
   slug: open-kling-ai
 common:
+- group: build
+  href: https://artifacts.apis.io/kling-ai/integrations/kling-ai-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/kling-ai-integration-edges.yml
 - group: design
   href: https://artifacts.apis.io/kling-ai/rules/kling-ai-rules.yml
   title: ''
@@ -185,7 +198,7 @@ common:
 - group: start
   title: ''
   type: Login
-  url: https://klingai.com/app/login
+  url: https://kling.ai/app/login
 - group: operate
   title: ''
   type: ChangeLog
@@ -209,10 +222,10 @@ common:
   type: MCPServer
   url: mcp/kling-ai-global-mcp.yml
 - group: agent
-  href: https://artifacts.apis.io/kling-ai/mcp/kling-ai-mcp.yml
+  href: https://artifacts.apis.io/kling-ai/mcp/kling-ai-china-mcp.yml
   title: ''
   type: MCPServer
-  url: mcp/kling-ai-mcp.yml
+  url: mcp/kling-ai-china-mcp.yml
 - group: other
   href: https://artifacts.apis.io/kling-ai/capabilities/kling-ai-capability-edges.yml
   title: ''
@@ -235,7 +248,7 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://klingai.com
+  url: https://kling.ai
 - group: docs
   title: ''
   type: Documentation
@@ -255,6 +268,18 @@ common:
   title: ''
   type: FinOps
   url: finops/kling-ai-finops.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/klingai-tech/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/klingai-tech/workbuddy-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/klingai-tech/cursor-plugin
 created: '2026-07-11'
 description: Kling AI, part of Kuaishou, provides a cloud‑based generative video and image platform. Its developer API lets developers submit text, images or multi‑image inputs to create AI‑generated videos, image‑to‑video, video extensions, lip‑sync, visual effects, and Kolors image generation including virtual try‑on. The service operates via an asynchronous task model (create then poll) and uses JWT authentication with access‑key credentials, billed through prepaid resource packs. The platform targets professional creators, marketers and enterprises seeking scalable AI‑driven media production.
 finops:
@@ -313,42 +338,45 @@ mcp_servers:
 - description: Official Kling AI hosted MCP service, Global region (kling.ai). OAuth sign-in with a Global Kling account; generation consumes that account's credits. Accounts, authorizations, credits and task IDs ar
   name: Kling AI MCP Server
   slug: kling-ai-global
-modified: '2026-07-11'
+- description: Official Kling AI hosted MCP service, China region (klingai.com). OAuth sign-in with a China-region Kling account; accounts, authorizations, credits and task IDs are separate from the Global region.
+  name: Kling AI MCP Server
+  slug: kling-ai-china
+modified: '2026-12-06'
 name: Kling AI
 nav: Providers
 network: true
-overview: 'Kling AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Account API, Image Generation API, Image-to-Video API, and 5 more. Tagged areas include Video Generation, AI Video, Generative AI, Image-to-Video, and Artificial Intelligence.
+overview: 'Kling AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Account API, Image Generation API, Image-to-Video API, and 7 more. Tagged areas include Video Generation, AI Video, Generative AI, Image-to-Video, and Artificial Intelligence.
 
 
   The Kling AI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Kling AI''s developer surface includes changelog, engineering blog, getting-started guide, pricing, authentication, documentation, and 22 more developer resources.'
+  Kling AI''s developer surface includes changelog, engineering blog, getting-started guide, pricing, authentication, documentation, and 26 more developer resources.'
 plans:
 - name: Kling AI Plans Pricing
   plan_count: 9
   slug: kling-ai-plans-pricing
-random_paper: 0
+random_paper: 24
 rate_limits:
 - limit_count: 4
   name: Kling AI Rate Limits
   slug: kling-ai-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 103
+  effective_rule_count: 102
   extends:
   - spectral:oas
   name: Kling AI API Rules
-  rule_count: 62
+  rule_count: 61
   severity_counts:
-    error: 60
+    error: 59
     hint: 0
     info: 1
     warn: 1
   slug: kling-ai-rules
 score:
   band: developing
-  composite: 47.5
+  composite: 48.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -363,25 +391,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 48.9
+    base: 49.32
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.55
+    uncapped: 47.97
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 29
     catalog_earned: 77.8
     catalog_earned_first_party: 12.0
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 14.2
+  delta: -0.2
   facets:
     access_clarity: 53.2
     contract_governance: 22.0
     contract_quality: 64.7
-    developer_ergonomics: 45.8
+    developer_ergonomics: 44.8
     discoverability: 75.0
-    operational_transparency: 21.4
-  previous_composite: 33.3
+    operational_transparency: 26.2
+  previous_composite: 48.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -398,9 +426,9 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 13.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: rising
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -437,5 +465,5 @@ tags:
 - Lip Sync
 - Virtual Try-On
 - Image Generation
-website: https://klingai.com
+website: https://kling.ai
 ---

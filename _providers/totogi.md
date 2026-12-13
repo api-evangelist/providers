@@ -17,10 +17,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.0
-  scored_at: '2026-11-28'
+  score: 39.4
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Totogi Charging-as-a-Service is a serverless, multi-tenant 5G Standalone and 5G Advanced converged charging system delivered as SaaS on AWS, with built-in policy control. Its account-management surfac
@@ -257,7 +259,7 @@ overview: 'Totogi is listed with 2 APIs on the [APIs.io](https://apis.io/) netwo
 
 
   Totogi''s developer surface includes FAQ, engineering blog, support, YouTube channel, authentication, changelog, and 34 more developer resources.'
-random_paper: 12
+random_paper: 18
 scopes:
 - name: Totogi Scopes
   scope_count: 0
@@ -265,7 +267,7 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 51.9
+  composite: 51.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -274,9 +276,9 @@ score:
       mean: 20.4
       score: 39.2
       weight: 0.15
-    base: 49.06
+    base: 48.72
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.88
+    uncapped: 51.54
   coverage:
     artifact_dirs: 29
     catalog_earned: 37.0
@@ -284,12 +286,12 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.4
   facets:
     access_clarity: 38.3
     contract_governance: 18.2
     contract_quality: 51.0
-    developer_ergonomics: 73.2
+    developer_ergonomics: 71.5
     discoverability: 75.0
     operational_transparency: 33.3
   jurisdiction:
@@ -310,8 +312,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 39.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

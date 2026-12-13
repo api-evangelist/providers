@@ -35,6 +35,11 @@ apis:
   slug: fitouto-com-mcp-api
 artifact_total: 10
 common:
+- group: other
+  href: https://artifacts.apis.io/fitouto-com/capabilities/fitouto-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/fitouto-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/fitouto-com/agentic-access/fitouto-com-agentic-access.yml
   title: ''
@@ -171,12 +176,12 @@ overview: 'Fitouto publishes 1 API contract, indexed on the [APIs.io](https://ap
   The Fitouto catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Fitouto''s developer surface includes support, authentication, pricing, getting-started guide, and 21 more developer resources.'
+  Fitouto''s developer surface includes support, authentication, pricing, getting-started guide, and 22 more developer resources.'
 plans:
 - name: Fitouto Plans Pricing
   plan_count: 2
   slug: fitouto-com-plans-pricing
-random_paper: 24
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 90

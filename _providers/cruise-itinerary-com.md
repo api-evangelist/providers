@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: false
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.3
-  scored_at: '2026-11-28'
+  score: 36.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -59,11 +61,24 @@ apis:
   baseurl_source: declared
   description: The Bulk exports API from cruise-itinerary-com — 2 operation(s) for bulk exports.
   name: cruise-itinerary-com Bulk exports API
+  phrasing_intents:
+  - id: listExports
+    intent: List weekly itinerary exports
+    question: What weekly itinerary exports are available?
+  - id: downloadExport
+    intent: Download an itinerary export file
+    question: How do I download a gzipped CSV itinerary export?
+  phrasing_ops: 2
   slug: cruise-itinerary-com-bulk-exports-api
 - baseURL: https://cruise-itinerary.com
   baseurl_source: declared
   description: The Changes API from cruise-itinerary-com — 1 operation(s) for changes.
   name: cruise-itinerary-com Changes API
+  phrasing_intents:
+  - id: listChanges
+    intent: List itinerary and fare changes
+    question: What changed in cruise itineraries and fares between weekly loads?
+  phrasing_ops: 1
   slug: cruise-itinerary-com-changes-api
 - baseURL: https://cruise-itinerary.com
   baseurl_source: declared
@@ -74,38 +89,118 @@ apis:
   baseurl_source: declared
   description: The Price index API from cruise-itinerary-com — 2 operation(s) for price index.
   name: cruise-itinerary-com Price index API
+  phrasing_intents:
+  - id: getPriceIndexLatest
+    intent: Get the latest cruise price index
+    question: What is the latest cruise price index across all lines?
+  - id: getPriceIndex
+    intent: Get the cruise price index series
+    question: Can I get the full price index series for one line?
+  phrasing_ops: 2
   slug: cruise-itinerary-com-price-index-api
 - baseURL: https://cruise-itinerary.com
   baseurl_source: declared
   description: The Reference data API from cruise-itinerary-com — 8 operation(s) for reference data.
   name: cruise-itinerary-com Reference data API
+  phrasing_intents:
+  - id: listLines
+    intent: List cruise lines
+    question: Which cruise lines are offered, and how many ships and sailings does each have?
+  - id: getLine
+    intent: Get a cruise line
+    question: How many ships and sailings does a specific cruise line have?
+  - id: listShips
+    intent: List ships
+    question: Which ships does a cruise line have?
+  - id: getShip
+    intent: Get a ship
+    question: What are the details of one ship?
+  - id: listPorts
+    intent: List ports and scenic stops
+    question: Which ports and scenic stops are on a cruise itinerary?
+  - id: getPort
+    intent: Get a port
+    question: What are the details of one port?
+  - id: listDestinations
+    intent: List destinations
+    question: What destinations are covered by the itinerary data?
+  - id: listRegions
+    intent: List top-level regions
+    question: What are the 18 top-level regions?
+  phrasing_ops: 8
   slug: cruise-itinerary-com-reference-data-api
 - baseURL: https://cruise-itinerary.com
   baseurl_source: declared
   description: The Resolver API from cruise-itinerary-com — 1 operation(s) for resolver.
   name: cruise-itinerary-com Resolver API
+  phrasing_intents:
+  - id: resolve
+    intent: Match a place name to a port, ship or line
+    question: How do I find the port or ship that matches a name like Port Canaveral?
+  - id: resolveBatch
+    intent: Match many place names in one request
+    question: Can I resolve up to 100 port or ship names in a single request?
+  phrasing_ops: 2
   slug: cruise-itinerary-com-resolver-api
 - baseURL: https://cruise-itinerary.com
   baseurl_source: declared
   description: The Sailings API from cruise-itinerary-com — 4 operation(s) for sailings.
   name: cruise-itinerary-com Sailings API
+  phrasing_intents:
+  - id: listSailings
+    intent: Search upcoming sailings with fares
+    question: What sailings are coming up on a given ship with fares under a price?
+  - id: getSailing
+    intent: Get a sailing's itinerary
+    question: What is the day-by-day itinerary of a sailing?
+  - id: getSailingPrices
+    intent: Get a sailing's fare history
+    question: How have the fares on a sailing changed over time?
+  - id: getCruise
+    intent: Get a cruise's product details
+    question: What ship and stops does a cruise offer?
+  phrasing_ops: 4
   slug: cruise-itinerary-com-sailings-api
 - baseURL: https://cruise-itinerary.com
   baseurl_source: declared
   description: The Service API from cruise-itinerary-com — 2 operation(s) for service.
   name: cruise-itinerary-com Service API
+  phrasing_intents:
+  - id: getRoot
+    intent: Get the service root
+    question: What version and links does the itinerary service advertise?
+  - id: getStatus
+    intent: Check data freshness and load schedule
+    question: When was the itinerary data last loaded and when is the next scheduled load?
+  phrasing_ops: 2
   slug: cruise-itinerary-com-service-api
 - baseURL: https://cruise-itinerary.com
   baseurl_source: declared
   description: The Ships and ports API from cruise-itinerary-com — 3 operation(s) for ships and ports.
   name: cruise-itinerary-com Ships and ports API
+  phrasing_intents:
+  - id: getShipSchedule
+    intent: Get a ship's daily schedule
+    question: Where is a ship scheduled each day, including sea days?
+  - id: getPortCalendar
+    intent: See a port's daily ship traffic
+    question: Which ships call at a port each day?
+  - id: getPortDay
+    intent: Get one day's ships at a port
+    question: Which ships called at a port on a given day?
+  phrasing_ops: 3
   slug: cruise-itinerary-com-ships-and-ports-api
-artifact_total: 36
+artifact_total: 35
 asyncapis:
 - description: ''
   name: Cruise Itinerary Com Webhooks
   slug: cruise-itinerary-com-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/cruise-itinerary-com/capabilities/cruise-itinerary-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/cruise-itinerary-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/cruise-itinerary-com/agentic-access/cruise-itinerary-com-agentic-access.yml
   title: ''
@@ -319,12 +414,12 @@ overview: 'cruise-itinerary-com publishes 1 API contract, indexed on the [APIs.i
   The cruise-itinerary-com catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  cruise-itinerary-com''s developer surface includes authentication, documentation, pricing, and 23 more developer resources.'
+  cruise-itinerary-com''s developer surface includes authentication, documentation, pricing, and 24 more developer resources.'
 plans:
 - name: cruise-itinerary-com Plans Pricing
   plan_count: 5
   slug: cruise-itinerary-com-plans-pricing
-random_paper: 15
+random_paper: 27
 rate_limits:
 - limit_count: 0
   name: cruise-itinerary-com Rate Limits
@@ -342,21 +437,16 @@ rules:
     info: 1
     warn: 2
   slug: cruise-itinerary-com-rules
-scopes:
-- name: cruise-itinerary-com Scopes
-  scope_count: 0
-  slug: cruise-itinerary-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 51.4
+  composite: 49.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 0.53
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 18.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -364,22 +454,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 50.1
+    base: 50.0
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.39
+    uncapped: 49.82
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 42
     catalog_earned: 72.8
     catalog_earned_first_party: 12.0
     catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: -1.6
   facets:
     access_clarity: 83.0
     contract_governance: 22.0
     contract_quality: 76.9
-    developer_ergonomics: 21.4
+    developer_ergonomics: 20.9
     discoverability: 64.3
     operational_transparency: 7.1
   needs_work:
@@ -388,7 +478,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 50.1
+  previous_composite: 51.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -403,9 +493,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

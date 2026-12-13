@@ -15,20 +15,22 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
     mcp_server: false
@@ -36,16 +38,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.7
-  scored_at: '2026-11-28'
+  score: 47.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 1
@@ -90,7 +93,11 @@ apis:
   description: Short-lived tokens authorizing Corbado Connect frontend flows.
   name: Corbado Connect Tokens API
   slug: corbado-connect-tokens-api
-artifact_total: 24
+artifact_total: 56
+asyncapis:
+- description: ''
+  name: Corbado Webhooks
+  slug: corbado-webhooks
 collections:
 - collection_type: open
   name: Corbado Backend ConnectTokens API
@@ -117,6 +124,123 @@ collections:
   name: Corbado Backend API
   slug: open-corbado
 common:
+- group: design
+  href: https://artifacts.apis.io/corbado/asyncapi/corbado-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/corbado-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/corbado/rules/corbado-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/corbado-rules.yml
+- group: design
+  href: https://artifacts.apis.io/corbado/json-ld/corbado-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/corbado-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/corbado/vocabulary/corbado-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/corbado-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/corbado/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/corbado/data-model/corbado-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/corbado-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/corbado/conventions/corbado-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/corbado-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://trust.corbado.com/
+- group: design
+  href: https://artifacts.apis.io/corbado/errors/corbado-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/corbado-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/corbado/conformance/corbado-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/corbado-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/corbado/llms/corbado-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/corbado-llms.txt
+- group: other
+  href: https://artifacts.apis.io/corbado/a2a/corbado-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/corbado-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/corbado/well-known/corbado-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/corbado-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/corbado/hosts/corbado-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/corbado-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/corbado/integrations/corbado-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/corbado-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/corbado/vendors/corbado-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/corbado-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/corbado/packages/corbado-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/corbado-packages.yml
+- group: build
+  href: https://artifacts.apis.io/corbado/packages/corbado-packages.yml
+  title: ''
+  type: Packages
+  url: packages/corbado-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.corbado.com/terms
+- group: start
+  title: ''
+  type: SignUp
+  url: https://www.corbado.com/observe/sign-up-and-recovery
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.corbado.com/security
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.corbado.com/privacy-policy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.corbado.com/pricing
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.corbado.com/corbado-connect/overview/getting-started
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.corbado.com/api-reference/overview
 - group: other
   href: https://artifacts.apis.io/corbado/capabilities/corbado-capability-edges.yml
   title: ''
@@ -198,6 +322,90 @@ finops:
   slug: corbado-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/corbado.png
+json_schemas:
+- name: ConnectTokenCreateReq
+  property_count: 3
+  slug: corbado-connect-token-create-req
+- name: ConnectTokenList
+  property_count: 2
+  slug: corbado-connect-token-list
+- name: ConnectToken
+  property_count: 6
+  slug: corbado-connect-token
+- name: ConnectTokenUpdateReq
+  property_count: 1
+  slug: corbado-connect-token-update-req
+- name: CredentialList
+  property_count: 1
+  slug: corbado-credential-list
+- name: ExportDownloadLink
+  property_count: 2
+  slug: corbado-export-download-link
+- name: ExportList
+  property_count: 1
+  slug: corbado-export-list
+- name: GenericRsp
+  property_count: 4
+  slug: corbado-generic-rsp
+- name: IdentifierCreateReq
+  property_count: 3
+  slug: corbado-identifier-create-req
+- name: IdentifierList
+  property_count: 2
+  slug: corbado-identifier-list
+- name: Identifier
+  property_count: 6
+  slug: corbado-identifier
+- name: IdentifierUpdateReq
+  property_count: 1
+  slug: corbado-identifier-update-req
+- name: PasskeyAppendStartReq
+  property_count: 2
+  slug: corbado-passkey-append-start-req
+- name: PasskeyData
+  property_count: 8
+  slug: corbado-passkey-data
+- name: PasskeyEventCreateReq
+  property_count: 2
+  slug: corbado-passkey-event-create-req
+- name: PasskeyEventList
+  property_count: 1
+  slug: corbado-passkey-event-list
+- name: PasskeyEvent
+  property_count: 4
+  slug: corbado-passkey-event
+- name: PasskeyFinishReq
+  property_count: 2
+  slug: corbado-passkey-finish-req
+- name: PasskeyLoginStartReq
+  property_count: 2
+  slug: corbado-passkey-login-start-req
+- name: PasskeyStartRsp
+  property_count: 1
+  slug: corbado-passkey-start-rsp
+- name: PasskeyVerifySignedDataReq
+  property_count: 2
+  slug: corbado-passkey-verify-signed-data-req
+- name: SessionList
+  property_count: 2
+  slug: corbado-session-list
+- name: UserCreateReq
+  property_count: 3
+  slug: corbado-user-create-req
+- name: UserList
+  property_count: 2
+  slug: corbado-user-list
+- name: User
+  property_count: 6
+  slug: corbado-user
+- name: UserUpdateReq
+  property_count: 2
+  slug: corbado-user-update-req
+jsonld:
+- class_count: 33
+  name: Corbado Context
+  property_count: 53
+  slug: corbado-context
 layout: provider
 modified: '2026-06-20'
 name: Corbado
@@ -206,10 +414,10 @@ network: true
 overview: 'Corbado publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Exports API, Identifiers API, PasskeyEvents API, and 4 more. Tagged areas include Authentication, Passkeys, WebAuthn, Passwordless, and CIAM.
 
 
-  The Corbado catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Corbado catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Corbado''s developer surface includes authentication, documentation, engineering blog, and 12 more developer resources.'
+  Corbado''s developer surface includes signup flow, pricing, getting-started guide, API reference, authentication, documentation, engineering blog, and 33 more developer resources.'
 plans:
 - name: Corbado Plans Pricing
   plan_count: 4
@@ -233,15 +441,15 @@ rules:
     warn: 2
   slug: corbado-rules
 score:
-  band: thin
-  composite: 35.8
+  band: strong
+  composite: 54.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.11
+      contribution: 3.03
       facet: regulatory
       mean: 15.1
-      score: 22.5
+      score: 35.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -249,41 +457,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 35.35
+    base: 52.43
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.76
+    uncapped: 54.76
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 47.5
+    artifact_dirs: 35
+    catalog_earned: 68.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 67.5
+    catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 19.0
   facets:
-    access_clarity: 17.0
-    contract_governance: 13.6
-    contract_quality: 55.2
-    developer_ergonomics: 32.1
+    access_clarity: 59.6
+    contract_governance: 22.0
+    contract_quality: 71.5
+    developer_ergonomics: 44.8
     discoverability: 73.2
-    operational_transparency: 21.4
+    operational_transparency: 28.6
   previous_composite: 35.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 7
+    mcp: unknown
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 35.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -305,6 +516,16 @@ security:
   name: Corbado Trust Center
   slug: corbado-trust-center
   summary_line: SOC 2, ISO 27001, GDPR
+skill_count: 4
+skills:
+- name: corbado-manage-identifiers
+  slug: corbado-manage-identifiers
+- name: corbado-passkey-events-management
+  slug: corbado-passkey-events-management
+- name: corbado-sessions-revoke
+  slug: corbado-sessions-revoke
+- name: corbado-user-create-and-retrieve
+  slug: corbado-user-create-and-retrieve
 slug: corbado
 tags:
 - Authentication

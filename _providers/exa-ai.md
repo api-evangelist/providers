@@ -19,17 +19,18 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
     mcp_server: verified
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: derived
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 57.8
-  scored_at: '2026-11-28'
+  score: 62.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 33
   human_in_the_loop: 0
@@ -54,7 +56,7 @@ agentic_access:
   operation_count: 66
   slug: exa-ai-agentic-access
   summary_line: 66 operations · 33 acting
-api_count: 7
+api_count: 8
 apis:
 - baseURL: https://api.exa.ai
   baseurl_source: declared
@@ -375,6 +377,16 @@ apis:
     question: How will a search query be decomposed into a webset before I create it?
   phrasing_ops: 1
   slug: exa-ai-websets-preview-api
+- baseURL: https://api.exa.ai
+  baseurl_source: declared
+  description: The Batches API from Exa, for batches.
+  name: Exa Batches API
+  slug: exa-ai-batches-api
+- baseURL: https://api.exa.ai
+  baseurl_source: declared
+  description: The FindSimilar API from Exa, for findsimilar.
+  name: Exa Find Similar API
+  slug: exa-ai-findsimilar-api
 arazzos:
 - description: Get a cited answer to a question, then deep-fetch the top citation.
   name: Exa Answer with Deep Sources
@@ -409,7 +421,11 @@ arazzos:
 - description: Build a Webset, list its items, and deep-fetch the top item's contents.
   name: Exa Webset Item Deep Contents
   slug: exa-ai-webset-item-deep-contents-workflow
-artifact_total: 95
+artifact_total: 110
+asyncapis:
+- description: ''
+  name: Exa Ai Webhooks
+  slug: exa-ai-webhooks
 collections:
 - collection_type: postman
   name: Exa Agent API
@@ -508,6 +524,59 @@ collections:
   name: Exa Websets API
   slug: open-exa-websets-api
 common:
+- group: design
+  href: https://artifacts.apis.io/exa-ai/rules/exa-ai-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/exa-ai-rules.yml
+- group: design
+  href: https://artifacts.apis.io/exa-ai/rules/exa-ai-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/exa-ai-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/exa-ai/vocabulary/exa-ai-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/exa-ai-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/exa-ai/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/exa-ai/asyncapi/exa-ai-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/exa-ai-webhooks.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://trust.exa.ai/
+- group: operate
+  href: https://artifacts.apis.io/exa-ai/lifecycle/exa-ai-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/exa-ai-lifecycle.yml
+- group: other
+  href: https://artifacts.apis.io/exa-ai/hosts/exa-ai-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/exa-ai-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/exa-ai/integrations/exa-ai-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/exa-ai-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/exa-ai/vendors/exa-ai-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/exa-ai-vendors.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://exa.ai/security
 - group: other
   href: https://artifacts.apis.io/exa-ai/capabilities/exa-ai-capability-edges.yml
   title: ''
@@ -806,10 +875,6 @@ common:
   title: ''
   type: CodeExamples
   url: https://github.com/exa-labs/websets-news-monitor
-- group: auth
-  title: ''
-  type: Authentication
-  url: https://exa.ai/docs/getting-started/authentication
 - group: docs
   title: ''
   type: OpenAPI
@@ -843,6 +908,10 @@ common:
   title: ''
   type: Attestations
   url: compliance/exa-ai-compliance.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.exa.ai/.well-known/agent-skills/index.json
 created: '2026-05-25T00:00:00.000Z'
 description: Exa is a web search API and AI research platform built specifically for LLMs and agents — semantic and keyword search across the open web with token-efficient highlights, structured outputs, sub-200ms latency tiers, and verticals for code, companies, news, people, research, and financials. The platform pairs the core Search, Contents, and Answer endpoints with Research (asynchronous deep research), Agent (managed multi-step agents at four effort modes), Monitors (scheduled searches with webhooks), and Websets (curated, enrichable result collections). Customers include Cognition (Devin), HubSpot, Monday, Databricks, AWS, and Cursor; Exa raised a $250M Series C to build the search engine for AIs. Open SDKs in Python and JavaScript, an MCP server, Google Sheets and n8n integrations, and a free tier of 1,000 requests/month round out the surface.
 features:
@@ -875,6 +944,24 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/exa-ai.png
 json_schemas:
+- name: BatchList
+  property_count: 4
+  slug: exa-ai-batch-list
+- name: Batch
+  property_count: 9
+  slug: exa-ai-batch
+- name: CreateBatchRequest
+  property_count: 2
+  slug: exa-ai-create-batch-request
+- name: DeletedBatch
+  property_count: 3
+  slug: exa-ai-deleted-batch
+- name: FindSimilarRequest
+  property_count: 13
+  slug: exa-ai-find-similar-request
+- name: FindSimilarResponse
+  property_count: 5
+  slug: exa-ai-find-similar-response
 - name: Exa Search Result
   property_count: 13
   slug: exa-search-result
@@ -895,13 +982,13 @@ modified: '2026-06-20'
 name: Exa
 nav: Providers
 network: true
-overview: 'Exa publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Agent API, Answer API, Contents API, and 16 more. Tagged areas include Artificial Intelligence, Search, Web Search, Neural Search, and LLM.
+overview: 'Exa publishes 8 API contracts, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Agent API, Answer API, Contents API, and 18 more. Tagged areas include Artificial Intelligence, Search, Web Search, Neural Search, and LLM.
 
 
-  The Exa catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Exa catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Exa''s developer surface includes authentication, changelog, developer portal, documentation, getting-started guide, signup flow, sandbox, and 67 more developer resources.'
+  Exa''s developer surface includes authentication, changelog, developer portal, documentation, getting-started guide, signup flow, sandbox, and 78 more developer resources.'
 plans:
 - name: Exa Plans Pricing
   plan_count: 19
@@ -909,7 +996,7 @@ plans:
 - name: Exa Price Estimates
   plan_count: 0
   slug: exa-ai-price-estimates
-random_paper: 19
+random_paper: 5
 rate_limits:
 - limit_count: 6
   name: Exa Rate Limits
@@ -926,16 +1013,28 @@ rules:
     info: 2
     warn: 3
   slug: exa-ai-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 100
+  extends:
+  - spectral:oas
+  name: Exa API Rules
+  rule_count: 59
+  severity_counts:
+    error: 40
+    hint: 0
+    info: 5
+    warn: 14
+  slug: exa-ai-rules
 score:
-  band: strong
-  composite: 59.4
+  band: exemplar
+  composite: 73.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.1
+      contribution: 2.64
       facet: regulatory
       mean: 15.1
-      score: 29.1
+      score: 32.7
       weight: 0.15
     - against: peer mean
       contribution: 2.07
@@ -943,24 +1042,24 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 55.18
+    base: 68.77
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.35
+    uncapped: 73.48
   coverage:
-    artifact_dirs: 38
-    catalog_earned: 78.3
+    artifact_dirs: 45
+    catalog_earned: 80.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 36.8
+    catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 14.1
   facets:
-    access_clarity: 74.5
-    contract_governance: 14.4
-    contract_quality: 74.4
-    developer_ergonomics: 38.1
+    access_clarity: 89.4
+    contract_governance: 35.6
+    contract_quality: 81.8
+    developer_ergonomics: 50.6
     discoverability: 80.0
-    operational_transparency: 33.3
+    operational_transparency: 61.9
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
@@ -970,22 +1069,31 @@ score:
   previous_composite: 59.4
   provenance:
     agentic_access: derived
-    conformance: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 5.3
-      total: 19
+      marker_coverage: 95.2
+      total: 21
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    - jurisdiction: US
+      standard: ccpa
+    - jurisdiction: US
+      standard: hipaa
+    jurisdictions_satisfied: 2
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 32.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 27.8
@@ -1006,7 +1114,19 @@ security:
 - kind: trust-center
   name: Exa Trust Center
   slug: exa-ai-trust-center
-  summary_line: SOC 2 Type II, HIPAA, GDPR
+  summary_line: 'SOC 2 Type II (certified): Announced 2026; previously SOC 2 Type I (2024)., HIPAA (availability: Enterprise plans): Available on request via sales@exa.ai., GDPR: Data Processing Agreement available via the trust center.'
+skill_count: 5
+skills:
+- name: exa-ai-batch-workflow
+  slug: exa-ai-batch-workflow
+- name: exa-ai-imports-create-and-retrieve
+  slug: exa-ai-imports-create-and-retrieve
+- name: exa-ai-searches-workflow
+  slug: exa-ai-searches-workflow
+- name: exa-ai-webhooks-create-and-manage
+  slug: exa-ai-webhooks-create-and-manage
+- name: exa-ai-websets-create-and-retrieve
+  slug: exa-ai-websets-create-and-retrieve
 slug: exa-ai
 tags:
 - Artificial Intelligence

@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 15.4
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 4
 common:
@@ -145,7 +147,7 @@ overview: 'Seezo is profiled on the [APIs.io](https://apis.io/) network. Tagged 
 
 
   Seezo''s developer surface includes engineering blog, signup flow, authentication, and 16 more developer resources.'
-random_paper: 4
+random_paper: 18
 score:
   band: emerging
   composite: 23.2
@@ -157,9 +159,9 @@ score:
       mean: 15.1
       score: 32.7
       weight: 0.15
-    base: 20.6
+    base: 20.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 23.24
+    uncapped: 23.18
   coverage:
     artifact_dirs: 14
     catalog_earned: 27.0
@@ -172,7 +174,7 @@ score:
     access_clarity: 52.1
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 14.3
+    developer_ergonomics: 14.0
     discoverability: 55.4
     operational_transparency: 9.5
   previous_composite: 23.2
@@ -184,8 +186,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

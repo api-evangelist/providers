@@ -15,13 +15,14 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.2
-  scored_at: '2026-11-28'
+  score: 30.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 284
   human_in_the_loop: 9
@@ -53,7 +55,7 @@ agentic_access:
   operation_count: 466
   slug: agenta-agentic-access
   summary_line: 466 operations · 284 acting · 9 human-in-the-loop
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://cloud.agenta.ai/api
   baseurl_source: declared
@@ -241,7 +243,12 @@ apis:
   description: Test datasets — collections of input/output pairs used in evaluations.
   name: Agenta Test Sets API
   slug: agenta-test-sets-api
-artifact_total: 52
+- baseURL: https://cloud.agenta.ai/api
+  baseurl_source: declared
+  description: Fetch and deploy versioned prompt configurations.
+  name: Agenta Configs API
+  slug: agenta-configs-api
+artifact_total: 53
 collections:
 - collection_type: open
   name: Agenta Applications API
@@ -327,6 +334,14 @@ common:
   title: ''
   type: Blog
   url: https://agenta.ai/blog
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/agenta-ai/agenta
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/agenta-ai/agenta-skills
 created: '2026-06-20'
 description: Agenta is an open-source LLMOps platform that brings prompt management, LLM evaluation, and LLM observability together in one place. Its cloud REST API at https://cloud.agenta.ai/api exposes apps and variants, versioned prompt configurations, evaluations and evaluators, testsets, and OpenTelemetry-based tracing, all authenticated with a Bearer API key. The platform is MIT licensed and can be self-hosted or used via Agenta Cloud.
 finops:
@@ -343,18 +358,18 @@ modified: '2026-06-20'
 name: Agenta
 nav: Providers
 network: true
-overview: 'Agenta publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 37 APIs, including Applications API, Evaluations API, Evaluators API, and 34 more. Tagged areas include Artificial Intelligence, LLMOps, Prompt Management, LLM Evaluation, and Observability.
+overview: 'Agenta publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 38 APIs, including Applications API, Evaluations API, Evaluators API, and 35 more. Tagged areas include Artificial Intelligence, LLMOps, Prompt Management, LLM Evaluation, and Observability.
 
 
   The Agenta catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Agenta''s developer surface includes pricing, authentication, documentation, engineering blog, and 9 more developer resources.'
+  Agenta''s developer surface includes pricing, authentication, documentation, engineering blog, and 11 more developer resources.'
 plans:
 - name: Agenta Plans Pricing
   plan_count: 6
   slug: agenta-plans-pricing
-random_paper: 0
+random_paper: 8
 rate_limits:
 - limit_count: 5
   name: Agenta Rate Limits
@@ -374,7 +389,7 @@ rules:
   slug: agenta-rules
 score:
   band: developing
-  composite: 39.3
+  composite: 41.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -389,9 +404,9 @@ score:
       mean: 7.06
       score: 38.9
       weight: 0.1
-    base: 37.52
+    base: 40.16
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.26
+    uncapped: 41.91
   coverage:
     artifact_dirs: 17
     catalog_earned: 56.5
@@ -399,12 +414,12 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.4
   facets:
     access_clarity: 34.0
     contract_governance: 13.6
-    contract_quality: 55.2
-    developer_ergonomics: 32.1
+    contract_quality: 61.3
+    developer_ergonomics: 37.7
     discoverability: 73.2
     operational_transparency: 11.9
   needs_work:
@@ -413,22 +428,22 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 39.3
+  previous_composite: 40.5
   provenance:
     agentic_access: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 45
+      marker_coverage: 100.0
+      total: 38
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 5.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

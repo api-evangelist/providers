@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: true
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.8
-  scored_at: '2026-11-28'
+  score: 45.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 294
   human_in_the_loop: 2
@@ -7174,6 +7176,10 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/adyen-eligibility.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/adyen/agent-marketplace
 created: '2023-11-13'
 description: Adyen is a global payment company that provides businesses with a single platform to accept payments from customers worldwide. Their technology enables companies to accept a wide range of payment methods, including credit cards, digital wallets, and local payment methods, in multiple currencies and countries. Adyen also offers services such as fraud prevention, data analytics, and optimization tools to help businesses streamline their payment processes and improve their overall performance.
 examples:
@@ -28355,7 +28361,7 @@ overview: 'Adyen publishes 25 API contracts, indexed on the [APIs.io](https://ap
   The Adyen catalog on APIs.io includes 1 event-driven AsyncAPI specification, 855 JSON-LD contexts, and 4 Spectral governance rulesets.
 
 
-  Adyen''s developer surface includes API reference, pricing, authentication, sandbox, changelog, documentation, getting-started guide, and 951 more developer resources.'
+  Adyen''s developer surface includes API reference, pricing, authentication, sandbox, changelog, documentation, getting-started guide, and 952 more developer resources.'
 plans:
 - name: Adyen Plans Pricing
   plan_count: 5
@@ -28363,7 +28369,7 @@ plans:
 - name: Adyen Price Estimates
   plan_count: 0
   slug: adyen-price-estimates
-random_paper: 9
+random_paper: 25
 rate_limits:
 - limit_count: 0
   name: Adyen Rate Limits
@@ -28417,14 +28423,14 @@ rules:
   slug: adyen-spectral-rules
 score:
   band: exemplar
-  composite: 74.0
+  composite: 73.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.43
+      contribution: 1.77
       facet: regulatory
       mean: 19.5
-      score: 35.7
+      score: 31.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -28432,22 +28438,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 72.3
+    base: 71.93
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 74.03
+    uncapped: 72.99
   coverage:
-    artifact_dirs: 49
+    artifact_dirs: 50
     catalog_earned: 65.0
     catalog_earned_first_party: 12.0
     catalog_gap: 50.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.0
   facets:
-    access_clarity: 95.7
+    access_clarity: 89.4
     contract_governance: 31.8
     contract_quality: 73.9
-    developer_ergonomics: 82.1
+    developer_ergonomics: 86.5
     discoverability: 73.3
     operational_transparency: 54.8
   previous_composite: 74.0
@@ -28465,9 +28471,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 35.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 31.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

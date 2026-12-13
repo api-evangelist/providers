@@ -15,19 +15,20 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: na
-    dynamic_client_registration: false
-    error_semantics: false
+    dynamic_client_registration: true
+    error_semantics: derived
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
@@ -36,16 +37,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
-    unattended_agent_grants: na
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.3
-  scored_at: '2026-11-28'
+  score: 36.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -110,7 +112,7 @@ apis:
   description: Summoner profile operations
   name: Riot Games Summoner API
   slug: riot-games-summoner-api
-artifact_total: 53
+artifact_total: 65
 collections:
 - collection_type: open
   name: Riot Games League of Legends Champion API
@@ -140,6 +142,90 @@ collections:
   name: Riot Games League of Legends Champion Summoner API
   slug: open-riot-games-summoner-api
 common:
+- group: design
+  href: https://artifacts.apis.io/riot-games/rules/riot-games-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/riot-games-rules.yml
+- group: design
+  href: https://artifacts.apis.io/riot-games/rules/riot-games-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/riot-games-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/riot-games/json-ld/riot-games-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/riot-games-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/riot-games/vocabulary/riot-games-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/riot-games-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/riot-games/data-model/riot-games-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/riot-games-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/riot-games/lifecycle/riot-games-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/riot-games-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/riot-games/lifecycle/riot-games-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/riot-games-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/riot-games/errors/riot-games-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/riot-games-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/riot-games/conformance/riot-games-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/riot-games-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/riot-games/well-known/riot-games-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/riot-games-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/riot-games/hosts/riot-games-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/riot-games-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/riot-games/vendors/riot-games-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/riot-games-vendors.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://support.riotgames.com/en-us/riot/
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.riotgames.com/
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.riotgames.com/en/security
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.riotgames.com/en/press
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.riotgames.com/en/leadership
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.riotgames.com/getting-started.html
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -223,26 +309,6 @@ common:
   title: ''
   type: Website
   url: https://www.riotgames.com
-- group: design
-  title: ''
-  type: SpectralRules
-  url: https://raw.githubusercontent.com/api-evangelist/riot-games/refs/heads/main/rules/riot-games-rules.yml
-- group: docs
-  title: ''
-  type: JSONSchema
-  url: https://raw.githubusercontent.com/api-evangelist/riot-games/refs/heads/main/json-schema/riot-games-summoner-schema.json
-- group: docs
-  title: ''
-  type: JSONSchema
-  url: https://raw.githubusercontent.com/api-evangelist/riot-games/refs/heads/main/json-schema/riot-games-match-schema.json
-- group: design
-  title: ''
-  type: JSONLDContext
-  url: https://raw.githubusercontent.com/api-evangelist/riot-games/refs/heads/main/json-ld/riot-games-context.jsonld
-- group: design
-  title: ''
-  type: Vocabulary
-  url: https://raw.githubusercontent.com/api-evangelist/riot-games/refs/heads/main/vocabulary/riot-games-vocabulary.yml
 - group: commercial
   href: https://artifacts.apis.io/riot-games/terms/riot-games-terms-of-service.yml
   title: ''
@@ -258,13 +324,17 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/riot-games-eligibility.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://www.riotgames.com/en
 - group: commercial
   href: https://artifacts.apis.io/riot-games/data-license/riot-games-data-license.yml
   title: ''
   type: DataLicense
   url: data-license/riot-games-data-license.yml
 created: '2025-02-08'
-description: Riot Games provides a comprehensive developer platform for accessing game data across League of Legends, VALORANT, Teamfight Tactics, Legends of Runeterra, and other titles. The Riot Developer Portal offers REST APIs for match history, ranked standings, champion mastery, live spectator data, tournament management, and player account data.
+description: Riot Games is the developer and publisher behind popular titles such as League of Legends, VALORANT, Teamfight Tactics, Legends of Runeterra, Wild Rift, and more, offering a comprehensive developer platform with REST APIs for game data, match history, rankings, champion mastery, live spectator info, tournament management, and player account details. game data across League of Legends, VALORANT, Teamfight Tactics, Legends of Runeterra, and other titles. The Riot Developer Portal offers REST APIs for match history, ranked standings, champion mastery, live spectator data, tournament management, and player account data.
 examples:
 - key_count: 2
   name: Riot Games Get Match Example
@@ -288,7 +358,16 @@ image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/riot-games
 json_schemas:
 - name: AccountDTO
   property_count: 3
+  slug: riot-games-account-dto
+- name: AccountDTO
+  property_count: 3
   slug: riot-games-accountdto
+- name: ChampionInfoDTO
+  property_count: 3
+  slug: riot-games-champion-info-dto
+- name: ChampionMasteryDTO
+  property_count: 9
+  slug: riot-games-champion-mastery-dto
 - name: ChampionInfoDTO
   property_count: 3
   slug: riot-games-championinfodto
@@ -297,7 +376,13 @@ json_schemas:
   slug: riot-games-championmasterydto
 - name: ClashPlayerDTO
   property_count: 4
+  slug: riot-games-clash-player-dto
+- name: ClashPlayerDTO
+  property_count: 4
   slug: riot-games-clashplayerdto
+- name: CurrentGameInfoDTO
+  property_count: 9
+  slug: riot-games-current-game-info-dto
 - name: CurrentGameInfoDTO
   property_count: 9
   slug: riot-games-currentgameinfodto
@@ -306,16 +391,31 @@ json_schemas:
   slug: riot-games-currentgameparticipantdto
 - name: FeaturedGamesDTO
   property_count: 2
+  slug: riot-games-featured-games-dto
+- name: FeaturedGamesDTO
+  property_count: 2
   slug: riot-games-featuredgamesdto
+- name: LeagueEntryDTO
+  property_count: 13
+  slug: riot-games-league-entry-dto
+- name: LeagueListDTO
+  property_count: 5
+  slug: riot-games-league-list-dto
 - name: LeagueEntryDTO
   property_count: 13
   slug: riot-games-leagueentrydto
 - name: LeagueListDTO
   property_count: 5
   slug: riot-games-leaguelistdto
+- name: MatchDTO
+  property_count: 2
+  slug: riot-games-match-dto
 - name: Riot Games Match
   property_count: 2
   slug: riot-games-match
+- name: MatchTimelineDTO
+  property_count: 2
+  slug: riot-games-match-timeline-dto
 - name: MatchDTO
   property_count: 2
   slug: riot-games-matchdto
@@ -327,7 +427,13 @@ json_schemas:
   slug: riot-games-participantdto
 - name: PlatformDataDTO
   property_count: 5
+  slug: riot-games-platform-data-dto
+- name: PlatformDataDTO
+  property_count: 5
   slug: riot-games-platformdatadto
+- name: SummonerDTO
+  property_count: 7
+  slug: riot-games-summoner-dto
 - name: Riot Games Summoner
   property_count: 7
   slug: riot-games-summoner
@@ -357,12 +463,12 @@ overview: 'Riot Games publishes 1 API contract, indexed on the [APIs.io](https:/
   The Riot Games catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Riot Games'' developer surface includes engineering blog, authentication, documentation, signup flow, and 24 more developer resources.'
+  Riot Games'' developer surface includes support, getting-started guide, engineering blog, authentication, documentation, signup flow, and 36 more developer resources.'
 plans:
 - name: Riot Games Plans Pricing
   plan_count: 3
   slug: riot-games-plans-pricing
-random_paper: 2
+random_paper: 8
 rate_limits:
 - limit_count: 5
   name: Riot Games Rate Limits
@@ -392,7 +498,7 @@ rules:
   slug: riot-games-rules
 score:
   band: developing
-  composite: 44.1
+  composite: 50.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -401,41 +507,43 @@ score:
       mean: 15.1
       score: 30.4
       weight: 0.15
-    base: 41.85
+    base: 48.49
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.14
+    uncapped: 50.79
   coverage:
-    artifact_dirs: 27
-    catalog_earned: 58.8
+    artifact_dirs: 38
+    catalog_earned: 63.3
     catalog_earned_first_party: 0.0
-    catalog_gap: 56.3
+    catalog_gap: 51.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 6.7
   facets:
     access_clarity: 46.8
-    contract_governance: 23.5
-    contract_quality: 61.1
-    developer_ergonomics: 25.0
-    discoverability: 66.1
-    operational_transparency: 21.4
+    contract_governance: 14.4
+    contract_quality: 66.9
+    developer_ergonomics: 40.7
+    discoverability: 69.6
+    operational_transparency: 42.9
   previous_composite: 44.1
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 8
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

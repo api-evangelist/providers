@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 35.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: REST API for mcptask platform providing task queue and AI coding agent operations.
@@ -177,7 +179,7 @@ plans:
 - name: WorkVector s.r.o. Plans Pricing
   plan_count: 3
   slug: mcptask-online-plans-pricing
-random_paper: 15
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 87
@@ -202,11 +204,11 @@ score:
       mean: 15.1
       score: 13.6
       weight: 0.15
-    base: 30.14
+    base: 30.08
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.91
+    uncapped: 29.85
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 69.8
     catalog_earned_first_party: 12.0
     catalog_gap: 45.3
@@ -217,7 +219,7 @@ score:
     access_clarity: 42.6
     contract_governance: 35.6
     contract_quality: 26.7
-    developer_ergonomics: 11.9
+    developer_ergonomics: 11.6
     discoverability: 64.3
     operational_transparency: 14.3
   jurisdiction:
@@ -244,13 +246,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 13.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/mcptask-online/mcptask-online-2026-12-08T230515.png
 security:
 - kind: domain-security
   name: WorkVector s.r.o. Domain Security

@@ -17,10 +17,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 50.3
-  scored_at: '2026-11-28'
+  score: 49.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 80
   human_in_the_loop: 0
@@ -66,6 +68,11 @@ apis:
   slug: blue-reacher-agent-api
 artifact_total: 15
 common:
+- group: other
+  href: https://artifacts.apis.io/bluereacher-com/capabilities/bluereacher-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/bluereacher-com-capability-edges.yml
 - group: build
   href: https://artifacts.apis.io/bluereacher-com/integrations/bluereacher-com-integration-edges.yml
   title: ''
@@ -238,6 +245,10 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/Blue-Reacher
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://bluereacher.com/.well-known/agent-skills/index.json
 created: '2026-11-27'
 description: 'Blue Reacher is a B2B iMessage platform for sales teams: dedicated iMessage lines with RCS/SMS fallback, FaceTime calling, sequences, scheduled and group messaging, CRM integrations, and a REST API plus a remote MCP server for sending messages, managing contacts, conversations, lines, calls, workspaces and AI agents.'
 image: https://bluereacher.com/opengraph-image?03af5767afa05a4d
@@ -265,12 +276,12 @@ overview: 'Blue Reacher publishes 2 API contracts indexed on the [APIs.io](https
   The Blue Reacher catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Blue Reacher''s developer surface includes authentication, documentation, API reference, engineering blog, getting-started guide, pricing, signup flow, and 30 more developer resources.'
+  Blue Reacher''s developer surface includes authentication, documentation, API reference, engineering blog, getting-started guide, pricing, signup flow, and 32 more developer resources.'
 plans:
 - name: Blue Reacher Plans Pricing
   plan_count: 5
   slug: bluereacher-com-plans-pricing
-random_paper: 10
+random_paper: 6
 rate_limits:
 - limit_count: 4
   name: Blue Reacher Rate Limits
@@ -290,7 +301,7 @@ rules:
   slug: bluereacher-com-rules
 score:
   band: strong
-  composite: 59.8
+  composite: 58.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -305,21 +316,22 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 56.81
+    base: 55.9
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.76
+    uncapped: 58.85
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 25
     catalog_earned: 77.2
     catalog_earned_first_party: 24.0
     catalog_gap: 37.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: -2.4
   facets:
-    access_clarity: 74.5
+    access_clarity: 63.8
     contract_governance: 22.0
-    contract_quality: 61.4
-    developer_ergonomics: 44.6
+    contract_quality: 67.1
+    developer_ergonomics: 43.6
     discoverability: 85.0
     operational_transparency: 50.0
   needs_work:
@@ -328,13 +340,14 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 61.2
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 100.0
       total: 2
     mcp: first-party
     skills: derived
@@ -344,8 +357,9 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 30.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: true
     score: 22.2

@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Caulo AI provides a social network layer for AI agents. The MCP guide documents the platform's API surface, but no machine‑readable contract was found.
@@ -137,7 +139,7 @@ overview: 'Caulo is listed with 1 API on the [APIs.io](https://apis.io/) network
 
 
   Caulo''s developer surface includes documentation and 14 more developer resources.'
-random_paper: 25
+random_paper: 23
 score:
   band: emerging
   composite: 18.8
@@ -149,9 +151,9 @@ score:
       mean: 15.1
       score: 17.3
       weight: 0.15
-    base: 18.5
+    base: 18.46
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 18.83
+    uncapped: 18.79
   coverage:
     artifact_dirs: 13
     catalog_earned: 32.0
@@ -164,7 +166,7 @@ score:
     access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 9.5
+    developer_ergonomics: 9.3
     discoverability: 57.1
     operational_transparency: 4.8
   needs_work:
@@ -189,8 +191,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

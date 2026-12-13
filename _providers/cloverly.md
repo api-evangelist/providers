@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.9
-  scored_at: '2026-11-28'
+  score: 28.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -75,7 +77,7 @@ apis:
   description: Retrieve the authenticated account record including the configured currency, default offset type preferences, and the public/private API key context. Useful for confirming which environment (sandbox v
   name: Cloverly Account API
   slug: cloverly-account-api
-artifact_total: 23
+artifact_total: 26
 collections:
 - collection_type: open
   name: Cloverly Account API
@@ -90,6 +92,71 @@ collections:
   name: Cloverly Account Purchases API
   slug: open-cloverly-purchases-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/cloverly/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.cloverly.com/#quick-start
+- group: design
+  href: https://artifacts.apis.io/cloverly/rules/cloverly-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/cloverly-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/cloverly/data-model/cloverly-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/cloverly-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/cloverly/errors/cloverly-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/cloverly-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/cloverly/conformance/cloverly-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/cloverly-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/cloverly/hosts/cloverly-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/cloverly-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/cloverly/integrations/cloverly-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/cloverly-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/cloverly/vendors/cloverly-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/cloverly-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/cloverly/packages/cloverly-packages.yml
+  title: ''
+  type: Packages
+  url: packages/cloverly-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://cloverly.com/terms-of-service
+- group: operate
+  title: ''
+  type: Support
+  url: https://help.cloverly.com/knowledge
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://cloverly.com/privacy-policy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://cloverly.com/news
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -232,8 +299,17 @@ common:
   title: ''
   type: Spectral
   url: rules/cloverly-rules.yml
+coverage:
+  checked: '2026-12-08'
+  detail: Docs at https://docs.cloverly.com are rendered via Stoplight and provide no downloadable OpenAPI spec.
+  evidence:
+  - status: 200
+    url: https://docs.cloverly.com
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-05-24'
-description: Cloverly is an Atlanta-headquartered climate technology company that operates a developer-first carbon-credit infrastructure platform. The Cloverly API estimates and purchases verified carbon offsets in real time across a curated portfolio of reforestation, biochar, direct air capture, renewable energy, and methane-abatement projects sourced from registries such as Verra, Gold Standard, ACR, Climate Action Reserve, and Puro.earth. The Catalyst product extends the same platform to project developers managing inventory, pricing, content, payments, and omnichannel distribution. In 2024 Cloverly was acquired by Climate Impact X (CIX), the Singapore-based carbon exchange, and has since operated as the technology arm powering CIX-aligned voluntary carbon market infrastructure.
+description: Cloverly is an Atlanta-headquartered climate technology company that operates a developer‑first carbon‑credit infrastructure platform. The Cloverly API estimates and purchases verified carbon offsets in real time across a curated portfolio of reforestation, biochar, direct‑air‑capture, renewable energy, and methane‑abatement projects sourced from registries such as Verra, Gold Standard, ACR, Climate Action Reserve, and Puro.earth. The Catalyst product extends the same platform to project developers managing inventory, pricing, content, payments, and omnichannel distribution. In 2024 Cloverly was acquired by Climate Impact X (CIX), the Singapore‑based carbon exchange, and has since operated as the technology arm powering CIX‑aligned voluntary carbon market infrastructure. Cloverly’s services enable businesses to automatically calculate, offset, and report their carbon footprints, supporting sustainability goals and compliance with emerging ESG regulations while providing transparent,
+  verifiable impact data to end‑users.
 examples:
 - key_count: 2
   name: Cloverly Estimate Shipping Example
@@ -254,9 +330,15 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/cloverly.png
 json_schemas:
+- name: Account
+  property_count: 7
+  slug: cloverly-account
 - name: Cloverly Estimate
   property_count: 9
   slug: cloverly-estimate
+- name: Offset
+  property_count: 13
+  slug: cloverly-offset
 - name: Cloverly Purchase
   property_count: 11
   slug: cloverly-purchase
@@ -280,12 +362,12 @@ overview: 'Cloverly is listed with 4 APIs on the [APIs.io](https://apis.io/) net
   The Cloverly catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Cloverly''s developer surface includes authentication, developer portal, documentation, signup flow, engineering blog, YouTube channel, API reference, and 26 more developer resources.'
+  Cloverly''s developer surface includes getting-started guide, support, authentication, developer portal, documentation, signup flow, engineering blog, and 40 more developer resources.'
 plans:
 - name: Cloverly Plans Pricing
   plan_count: 3
   slug: cloverly-plans-pricing
-random_paper: 22
+random_paper: 12
 rate_limits:
 - limit_count: 2
   name: Cloverly Rate Limits
@@ -316,14 +398,14 @@ rules:
   slug: cloverly-rules
 score:
   band: developing
-  composite: 41.8
+  composite: 50.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.63
+      contribution: 0.36
       facet: regulatory
       mean: 13.2
-      score: 9.0
+      score: 15.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -331,23 +413,23 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 43.09
+    base: 50.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.76
+    uncapped: 50.25
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 35
     catalog_earned: 67.4
     catalog_earned_first_party: 0.0
     catalog_gap: 47.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 8.4
   facets:
-    access_clarity: 23.4
-    contract_governance: 27.3
+    access_clarity: 40.4
+    contract_governance: 31.8
     contract_quality: 68.0
-    developer_ergonomics: 48.8
-    discoverability: 71.4
+    developer_ergonomics: 65.7
+    discoverability: 73.2
     operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -359,20 +441,23 @@ score:
   previous_composite: 41.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 4
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 9.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 15.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -386,6 +471,10 @@ security:
   name: Cloverly Domain Security
   slug: cloverly-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+skill_count: 1
+skills:
+- name: cloverly-estimate-carbon
+  slug: cloverly-estimate-carbon
 slug: cloverly
 tags:
 - Carbon

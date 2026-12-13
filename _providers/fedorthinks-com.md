@@ -63,7 +63,7 @@ overview: 'Fedor Chishchin is profiled on the [APIs.io](https://apis.io/) networ
 
 
   Fedor Chishchin''s developer surface includes documentation, engineering blog, and 5 more developer resources.'
-random_paper: 15
+random_paper: 9
 security:
 - kind: domain-security
   name: Fedor Chishchin Domain Security

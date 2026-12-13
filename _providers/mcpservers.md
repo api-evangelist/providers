@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 17.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'mcpservers.org API as documented publicly: 15 operations. Contract generated from the documentation by API Evangelist (2026-10-18); not the provider''s own document.'
@@ -48,6 +50,11 @@ apis:
   slug: mcpservers-api
 artifact_total: 10
 common:
+- group: other
+  href: https://artifacts.apis.io/mcpservers/capabilities/mcpservers-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/mcpservers-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/mcpservers/rules/mcpservers-rules.yml
   title: ''
@@ -143,7 +150,7 @@ overview: 'mcpservers.org is listed with 1 API on the [APIs.io](https://apis.io/
   The mcpservers.org catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  mcpservers.org''s developer surface includes engineering blog, documentation, and 10 more developer resources.'
+  mcpservers.org''s developer surface includes engineering blog, documentation, and 11 more developer resources.'
 random_paper: 6
 rules:
 - authorship: generated
@@ -169,11 +176,11 @@ score:
       mean: 15.1
       score: 4.5
       weight: 0.15
-    base: 18.3
+    base: 18.24
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 16.71
+    uncapped: 16.65
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
@@ -184,7 +191,7 @@ score:
     access_clarity: 0.0
     contract_governance: 22.0
     contract_quality: 27.4
-    developer_ergonomics: 11.9
+    developer_ergonomics: 11.6
     discoverability: 64.3
     operational_transparency: 0.0
   previous_composite: 16.7
@@ -202,8 +209,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 4.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 25.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -105,6 +107,11 @@ apis:
   slug: clearmarket-fyi-status-api
 artifact_total: 16
 common:
+- group: other
+  href: https://artifacts.apis.io/clearmarket-fyi/capabilities/clearmarket-fyi-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/clearmarket-fyi-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/clearmarket-fyi/agentic-access/clearmarket-fyi-agentic-access.yml
   title: ''
@@ -201,7 +208,7 @@ overview: 'ClearMarket publishes 1 API contract, indexed on the [APIs.io](https:
 
 
   The ClearMarket catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.'
-random_paper: 2
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 86
@@ -236,7 +243,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 24.32
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 59.8
     catalog_earned_first_party: 0.0
     catalog_gap: 55.3
@@ -266,8 +273,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 4.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

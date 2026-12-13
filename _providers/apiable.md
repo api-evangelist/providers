@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.6
-  scored_at: '2026-11-28'
+  score: 35.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 36
   human_in_the_loop: 1
@@ -60,61 +62,247 @@ apis:
   baseurl_source: declared
   description: Companies, similar to teams are a way to group users together. Companies are a way to manage multiple teams and users together. An example being a company that has teams for different departments, suc
   name: Apiable Companies API
+  phrasing_intents:
+  - id: findCompanyById
+    intent: Get a company by ID
+    question: How do I look up a company's details from its ID?
+  - id: updateCompany
+    intent: Update a company
+    question: How do I change a company's name or details?
+  - id: findAllCompanies
+    intent: List companies
+    question: Which companies exist on the platform?
+  phrasing_ops: 3
   slug: apiable-companies-api
 - baseURL: https://developer.apiable.io
   baseurl_source: declared
   description: Custom properties are additional fields that can be used to store extra information about the subscription.
   name: Apiable Custom Properties API
+  phrasing_intents:
+  - id: getCustomPropertyForSubscription
+    intent: Get one custom property on a subscription
+    question: What value is set for a custom property on a subscription?
+  - id: updateCustomPropertyForSubscription
+    intent: Update one custom property on a subscription
+    question: How do I change a custom property value on a single subscription?
+  - id: updateCustomPropertyForAllSubscription
+    intent: Update one custom property across all subscriptions
+    question: Can I set the same custom property value on every subscription that has it?
+  - id: getCustomPropertiesForSubscription
+    intent: List custom properties on a subscription
+    question: Which custom properties are set on a subscription?
+  phrasing_ops: 4
   slug: apiable-custom-properties-api
 - baseURL: https://developer.apiable.io
   baseurl_source: declared
   description: Docs are a way to store documentation in the system. The documentation can be used to store API and Plan level API documentations in the system.A documentation entry is always associated with either p
   name: Apiable Docs API
+  phrasing_intents:
+  - id: findDocById
+    intent: Get an API documentation page
+    question: How do I fetch a single API documentation page by its id?
+  - id: patchDocById
+    intent: Update an API documentation page
+    question: Can I edit a single API documentation page?
+  - id: patchFullApiDocConfiguration
+    intent: Update the full API reference
+    question: How do I update the configuration of the full API reference?
+  phrasing_ops: 3
   slug: apiable-docs-api
 - baseURL: https://developer.apiable.io
   baseurl_source: declared
   description: Files are a way to store files in the system. All uploaded files are stored in an S3 bucket.
   name: Apiable Files API
+  phrasing_intents:
+  - id: uploadFile
+    intent: Upload a file to the portal
+    question: How do I upload a file to the Apiable portal?
+  phrasing_ops: 1
   slug: apiable-files-api
 - baseURL: https://developer.apiable.io
   baseurl_source: declared
   description: Invitations are a way to invite new users to join the platform and team of the inviter. Invitations are typically sent by team members to new users, and can be accepted or ignored by the invitee.
   name: Apiable Invitations API
+  phrasing_intents:
+  - id: findAllInvitations
+    intent: List team invitations
+    question: Which team invitations have been sent out?
+  - id: createInvitation
+    intent: Invite a user to a team
+    question: How do I invite someone to join a team?
+  - id: findInvitationById
+    intent: Get a team invitation
+    question: What are the details of a specific invitation?
+  - id: updateInvitation
+    intent: Update a team invitation
+    question: Can I change an invitation after it has been sent?
+  phrasing_ops: 4
   slug: apiable-invitations-api
 - baseURL: https://developer.apiable.io
   baseurl_source: declared
   description: Plans are a way to group APIs and their documentation.
   name: Apiable Plans API
+  phrasing_intents:
+  - id: getDocsOfPlanById_1
+    intent: List a plan's documentation
+    question: What documentation is attached to a specific plan?
+  - id: createDocByPlanIntegrationId_1
+    intent: Add documentation to a plan
+    question: How do I attach a new documentation URL to a plan?
+  - id: getDocsOfApiByIntegrationIdAndPlanId_1
+    intent: List a plan's API documentation
+    question: What API documentation is attached to a plan for one API?
+  - id: createDocByPlanIdAndApiIntegrationId_1
+    intent: Add API documentation to a plan
+    question: How do I attach API documentation to a plan for one API?
+  - id: getDocsOfApiByIntegrationId_1
+    intent: List API documentation across all plans
+    question: What documentation is published for an API across every plan?
+  - id: createDocByApiIntegrationId_1
+    intent: Add API documentation across all plans
+    question: How do I publish API documentation so every plan can see it?
+  - id: getDocOfPlanById_1
+    intent: Get a plan's documentation
+    question: How do I fetch one doc attached to a plan?
+  - id: deletePlanDocumentationByPlanId
+    intent: Delete a plan's documentation
+    question: How do I remove a doc from a plan?
+  phrasing_ops: 18
   slug: apiable-plans-api
 - baseURL: https://developer.apiable.io
   baseurl_source: declared
   description: Products are a high-level abstraction of your API products, they are used to group plans together and to provide a high level overview of the product.
   name: Apiable Products API
+  phrasing_intents:
+  - id: findAllProducts
+    intent: List portal products
+    question: Which products are available on my Apiable portal?
+  - id: findProductById
+    intent: Get a product
+    question: How do I look up one product by id?
+  phrasing_ops: 2
   slug: apiable-products-api
 - baseURL: https://developer.apiable.io
   baseurl_source: declared
   description: 'Operations related to managing subscriptions, including retrieval, update, approval, rejection, and refreshing the status of connected monetization. For security reasons, API keys, secrets, and other '
   name: Apiable Subscriptions API
+  phrasing_intents:
+  - id: updateCustomProperties
+    intent: Set custom properties on a subscription
+    question: How do I store extra metadata on a subscription?
+  - id: findAllSubscriptions
+    intent: List all subscriptions
+    question: Which subscriptions do I have access to?
+  - id: createSubscription
+    intent: Create a subscription
+    question: How do I create a subscription for a user or team?
+  - id: rejectSubscription
+    intent: Reject a subscription
+    question: How do I turn down a subscription that needs approval?
+  - id: refreshSubscriptionBillingStatus
+    intent: Refresh a subscription's billing status
+    question: How do I check a subscription's billing status against the monetization platform?
+  - id: approveSubscription
+    intent: Approve a subscription
+    question: How do I approve a subscription that is waiting on approval?
+  - id: meterSubscriptionUsage
+    intent: Meter usage for a subscription
+    question: How do I record usage for metered billing?
+  - id: findSubscriptionById
+    intent: Get a subscription
+    question: What are the details of one subscription?
+  phrasing_ops: 10
   slug: apiable-subscriptions-api
 - baseURL: https://developer.apiable.io
   baseurl_source: declared
   description: Teams are a way to group users together. Teams are used to manage team-based access to subscriptions on the platform with internal roles and permissions. Teams typically consist of one to a handful of
   name: Apiable Teams API
+  phrasing_intents:
+  - id: assignUserToTeam
+    intent: Add a user to a team
+    question: How do I put a user on a team?
+  - id: removeUserFromTeam
+    intent: Remove a user from a team
+    question: How do I take a user off a team?
+  - id: findAllTeams
+    intent: List teams
+    question: Which teams exist on the platform?
+  - id: createTeam
+    intent: Create a team
+    question: How do I create a new team with a name and domain joining?
+  - id: findTeamById
+    intent: Get a team
+    question: What are the details of a specific team?
+  - id: updateTeam
+    intent: Update a team
+    question: How do I rename a team or change its settings?
+  phrasing_ops: 6
   slug: apiable-teams-api
 - baseURL: https://developer.apiable.io
   baseurl_source: declared
   description: Users are the people who use the platform. Users can be invited to join the platform by an admin or they can sign up themselves. Users can be assigned to teams and have roles and permissions within th
   name: Apiable Users API
+  phrasing_intents:
+  - id: updateUserRoles
+    intent: Assign roles to a user
+    question: How do I give a team admin role to a user?
+  - id: rejectUser
+    intent: Reject a pending user
+    question: How do I turn down an invited user who hasn't joined yet?
+  - id: approveUser
+    intent: Approve a pending user
+    question: How do I let an invited user join the platform?
+  - id: readUser
+    intent: Get a user's profile
+    question: What details are stored for a user on the platform?
+  - id: updateUser
+    intent: Update a user's profile
+    question: How do I change a user's email or name?
+  - id: findAllUsers
+    intent: List platform users
+    question: Who are all the users on my platform?
+  phrasing_ops: 6
   slug: apiable-users-api
 - baseURL: https://developer.apiable.io
   baseurl_source: declared
   description: '# How Webhooks Work Webhooks are a way for services to communicate with each other in real time. When an event occurs, the Webhook sends an HTTP POST request to the URL that you''ve configured. The Web'
   name: Apiable Webhooks API
+  phrasing_intents:
+  - id: getWebhookById
+    intent: Get a webhook's configuration
+    question: How do I see which events and URL a webhook is subscribed to?
+  - id: updateWebhook
+    intent: Change a webhook's URL or events
+    question: Can I point an existing webhook at a new URL?
+  - id: unregisterWebhook
+    intent: Unsubscribe and delete a webhook
+    question: How do I stop a webhook from receiving events?
+  - id: findAllWebhooks
+    intent: List all registered webhooks
+    question: Which webhooks are currently registered on my platform?
+  - id: registerWebhook
+    intent: Subscribe a URL to webhook events
+    question: How do I start receiving subscription events at my own URL?
+  - id: testWebhookById
+    intent: Send a test event to a webhook
+    question: Can I send a test event to a webhook without waiting for the real event?
+  - id: getWebhookHistory
+    intent: See a webhook's delivery history
+    question: Did my webhook actually receive events in the last 24 hours?
+  phrasing_ops: 7
   slug: apiable-webhooks-api
 - baseURL: https://developer.apiable.io
   baseurl_source: declared
   description: Serverinfo is a way to get information about the server.
   name: Apiable Server Info API
+  phrasing_intents:
+  - id: versions
+    intent: List available API versions
+    question: Which versions of the API are available?
+  - id: health
+    intent: Check the server health status
+    question: Is the server running and healthy?
+  phrasing_ops: 2
   slug: apiable-server-info-api
 artifact_total: 37
 asyncapis:
@@ -374,7 +562,7 @@ plans:
 - name: Apiable Plans Pricing
   plan_count: 0
   slug: apiable-plans-pricing
-random_paper: 16
+random_paper: 18
 rate_limits:
 - limit_count: 0
   name: Apiable Rate Limits
@@ -399,7 +587,7 @@ scopes:
   summary_line: 3 scopes · clientCredentials
 score:
   band: strong
-  composite: 58.7
+  composite: 58.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -414,9 +602,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 55.81
+    base: 55.49
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.72
+    uncapped: 58.4
   coverage:
     artifact_dirs: 41
     catalog_earned: 37.8
@@ -424,12 +612,12 @@ score:
     catalog_gap: 77.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 53.2
     contract_governance: 35.6
     contract_quality: 64.0
-    developer_ergonomics: 70.7
+    developer_ergonomics: 69.1
     discoverability: 64.3
     operational_transparency: 33.3
   previous_composite: 58.7
@@ -453,8 +641,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 39.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

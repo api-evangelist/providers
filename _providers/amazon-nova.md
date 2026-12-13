@@ -17,10 +17,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.0
-  scored_at: '2026-11-28'
+  score: 45.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -61,11 +63,33 @@ apis:
   baseurl_source: spec_template
   description: Asynchronous invocation for long-running Amazon Nova generation jobs, principally Amazon Nova Reel video generation. StartAsyncInvoke returns an invocationArn, GetAsyncInvoke polls it, and output medi
   name: Amazon Nova Async API
+  phrasing_intents:
+  - id: startAsyncInvoke
+    intent: Start a long-running Nova Reel generation
+    question: How do I kick off a Nova Reel video generation asynchronously?
+  - id: getAsyncInvoke
+    intent: Check an async Nova invocation
+    question: Has my async Nova Reel generation finished?
+  phrasing_ops: 2
   slug: amazon-nova-async-api
 - baseURL_template: https://bedrock-runtime.{region}.amazonaws.com
   baseurl_source: spec_template
   description: Synchronous and streaming inference against the Amazon Nova understanding and generation models through the Amazon Bedrock Runtime endpoint — InvokeModel, InvokeModelWithResponseStream, Converse and C
   name: Amazon Nova Inference API
+  phrasing_intents:
+  - id: invokeModel
+    intent: Invoke a Nova model synchronously
+    question: How do I send a prompt to a Nova model and get the answer back right away?
+  - id: invokeModelWithResponseStream
+    intent: Invoke a Nova model with streaming output
+    question: Can I stream the output of a Nova model as it generates it?
+  - id: converse
+    intent: Chat with a Nova model
+    question: How do I have a chat-style conversation with a Nova model?
+  - id: converseStream
+    intent: Chat with a Nova model streaming
+    question: Can I stream chat responses from a Nova model?
+  phrasing_ops: 4
   slug: amazon-nova-inference-api
 artifact_total: 44
 asyncapis:
@@ -418,7 +442,7 @@ plans:
 - name: Amazon Nova Plans Pricing
   plan_count: 0
   slug: amazon-nova-plans-pricing
-random_paper: 9
+random_paper: 7
 rate_limits:
 - limit_count: 20
   name: Amazon Nova Rate Limits
@@ -438,7 +462,7 @@ rules:
   slug: amazon-nova-rules
 score:
   band: strong
-  composite: 64.8
+  composite: 64.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -453,9 +477,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 63.26
+    base: 63.34
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.78
+    uncapped: 64.86
   coverage:
     artifact_dirs: 44
     catalog_earned: 47.8
@@ -463,12 +487,12 @@ score:
     catalog_gap: 67.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 57.4
     contract_governance: 35.6
     contract_quality: 57.6
-    developer_ergonomics: 80.4
+    developer_ergonomics: 80.8
     discoverability: 65.0
     operational_transparency: 81.0
   jurisdiction:
@@ -484,7 +508,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 3
+      total: 2
     mcp: first-party
     skills: derived
   regulatory:
@@ -493,8 +517,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 32.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

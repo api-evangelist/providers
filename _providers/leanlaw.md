@@ -18,10 +18,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 46.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: LeanLaw operates a remote Model Context Protocol server at https://api.leanlaw.io/mcp that lets an AI assistant work with a firm's clients, matters, time entries, expenses, fixed fees and invoices. It
@@ -253,6 +255,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/leanlaw-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/leanlaw/agent-skills
 created: '2026-08-25'
 description: LeanLaw is legal billing and revenue-operations software for small and mid-sized law firms, built natively on QuickBooks Online. It runs the full law-firm revenue lifecycle — time and expense tracking, matter management, trust/IOLTA accounting, flat-fee and contingency billing, invoicing, e-payments, LEDES output and compensation reporting — and keeps a real-time two-way sync with QuickBooks Online so invoices, payments, trust deposits and expenses post automatically. LeanLaw publishes a public REST API (v2) at api.leanlaw.io covering clients, matters, time entries, expenses, fixed fees, invoices, practice areas, custom fields, users and LEDES billing codes, with an OpenAPI 3.0.4 specification, a Zudoku-powered developer portal at platform.leanlaw.io, and a remote MCP server for AI assistants that is currently in private beta.
 finops:
@@ -275,7 +281,7 @@ overview: 'LeanLaw publishes 1 API contract, indexed on the [APIs.io](https://ap
   The LeanLaw catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  LeanLaw''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 26 more developer resources.'
+  LeanLaw''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 27 more developer resources.'
 plans:
 - name: LeanLaw Plans Pricing
   plan_count: 4
@@ -308,7 +314,7 @@ scopes:
   summary_line: 17 scopes · authorization_code/refresh_token
 score:
   band: strong
-  composite: 58.5
+  composite: 58.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -323,9 +329,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 58.28
+    base: 58.02
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.53
+    uncapped: 58.27
   coverage:
     artifact_dirs: 36
     catalog_earned: 56.5
@@ -333,12 +339,12 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 83.0
     contract_governance: 31.8
     contract_quality: 57.0
-    developer_ergonomics: 58.9
+    developer_ergonomics: 57.6
     discoverability: 75.0
     operational_transparency: 33.3
   previous_composite: 58.5
@@ -357,8 +363,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 25.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

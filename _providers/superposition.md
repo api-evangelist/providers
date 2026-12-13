@@ -14,12 +14,14 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -42,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.8
-  scored_at: '2026-11-28'
+  score: 39.7
+  scored_at: '2026-12-12'
 api_count: 4
 apis:
 - description: Authenticated API for managing jobs, candidates, pipelines, and agents.
@@ -233,6 +236,26 @@ common:
   title: ''
   type: DataLicense
   url: data-license/superposition-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/superpositionhq/ai-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/superpositionhq/anson-alpha
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/superpositionhq/anson
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/superpositionhq/blender-film-factory
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/superpositionhq/nose-to-tail
 coverage:
   checked: '2026-10-29'
   detail: Docs provide API reference but no public OpenAPI/AsyncAPI/GraphQL spec.
@@ -285,8 +308,8 @@ overview: 'Superposition is listed with 4 APIs on the [APIs.io](https://apis.io/
   The Superposition catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Superposition''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, engineering blog, pricing, and 29 more developer resources.'
-random_paper: 14
+  Superposition''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, engineering blog, pricing, and 34 more developer resources.'
+random_paper: 16
 rate_limits:
 - limit_count: 2
   name: Superposition Rate Limits
@@ -306,12 +329,12 @@ rules:
   slug: superposition-rules
 scopes:
 - name: Superposition Scopes
-  scope_count: 0
+  scope_count: 33
   slug: superposition-scopes
-  summary_line: OAuth 2.0 · no documented scopes
+  summary_line: 33 scopes
 score:
   band: developing
-  composite: 51.4
+  composite: 52.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -320,9 +343,9 @@ score:
       mean: 15.1
       score: 37.3
       weight: 0.15
-    base: 48.07
+    base: 49.07
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.4
+    uncapped: 52.4
   coverage:
     artifact_dirs: 33
     catalog_earned: 73.8
@@ -330,12 +353,12 @@ score:
     catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.0
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
     contract_quality: 28.5
-    developer_ergonomics: 52.4
+    developer_ergonomics: 57.4
     discoverability: 89.3
     operational_transparency: 66.7
   needs_work:
@@ -359,8 +382,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 37.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

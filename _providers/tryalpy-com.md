@@ -1,22 +1,24 @@
 ---
 access_model:
   confidence: low
-  label: Unknown
+  label: Paid
   onboarding: unknown
-  pricing: unknown
+  pricing: paid
   public: false
   source:
+  - plans
   - security
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -26,24 +28,55 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
-    mcp_server: false
+    mcp_server: documented
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-28'
+  score: 6.9
+  scored_at: '2026-12-12'
 api_count: 0
-artifact_total: 1
+artifact_total: 3
 common:
+- group: commercial
+  href: https://artifacts.apis.io/tryalpy-com/plans/tryalpy-com-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/tryalpy-com-plans-pricing.yml
+- group: agent
+  href: https://artifacts.apis.io/tryalpy-com/llms/tryalpy-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/tryalpy-com-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/tryalpy-com/mcp/tryalpy-com-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/tryalpy-com-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/tryalpy-com/well-known/tryalpy-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/tryalpy-com-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/tryalpy-com/hosts/tryalpy-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/tryalpy-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/tryalpy-com/vendors/tryalpy-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/tryalpy-com-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/tryalpy-com/security/tryalpy-com-domain-security.yml
   title: ''
@@ -53,63 +86,107 @@ common:
   title: ''
   type: Website
   url: https://tryalpy.com/
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://tryalpy.com/pricing
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://tryalpy.com/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://tryalpy.com/privacy
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://tryalpy.com/about
+coverage:
+  checked: '2026-11-27'
+  detail: No machine‑readable API contract (OpenAPI/AsyncAPI/GraphQL) was found despite the site being publicly accessible.
+  evidence:
+  - status: 200
+    url: https://tryalpy.com/
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-11-27'
-description: 'tryalpy-com is a company surfaced via the API Evangelist harvest backlog (source: mcp-registry) and added to the network as a stub for full-pipeline profiling.'
+description: Alpy AI provides an automated service that transforms text scripts into illustrated, faceless YouTube videos using AI-generated voices and simple hand‑drawn‑style animations. Users input a script, choose an AI voice or upload their own, and receive a complete video with consistent characters, title, description, and thumbnail, ready for publishing without any animation skills or camera work.
+image: https://tryalpy.com/og/alpy-hero.jpg
 layout: provider
+mcp_servers:
+- description: Remote MCP server at tryalpy.com.
+  name: Alpy AI MCP Server
+  slug: tryalpy-com-mcp-yml
 modified: '2026-11-27'
-name: tryalpy-com
+name: Alpy AI
 nav: Providers
 network: true
-overview: tryalpy-com is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
-random_paper: 9
+overview: 'Alpy AI is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Video Generation, Automation, No-Code, and Faceless You Tube.
+
+
+  Alpy AI''s developer surface includes pricing, getting-started guide, and 10 more developer resources.'
+plans:
+- name: Alpy AI Plans Pricing
+  plan_count: 3
+  slug: tryalpy-com-plans-pricing
+random_paper: 5
 score:
-  band: minimal
-  composite: 1.1
+  band: emerging
+  composite: 16.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: -1.59
       facet: regulatory
-      mean: 15.1
-      score: 0.0
+      mean: 17.9
+      score: 7.3
       weight: 0.15
-    base: 3.39
+    base: 18.37
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 1.13
+    uncapped: 16.78
   coverage:
-    artifact_dirs: 3
-    catalog_earned: 15.0
-    catalog_earned_first_party: 0.0
-    catalog_gap: 100.0
+    artifact_dirs: 9
+    catalog_earned: 39.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.3
   facets:
-    access_clarity: 0.0
+    access_clarity: 51.1
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 0.0
-    discoverability: 33.9
+    developer_ergonomics: 11.6
+    discoverability: 58.3
     operational_transparency: 0.0
-  provenance: null
+  previous_composite: 16.5
+  provenance:
+    mcp: first-party
   regulatory:
     applies: true
-    matched_via: fallback
-    regime: Horizontal (data, software, accessibility, platform)
-    regime_id: horizontal
-    score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    matched_via: residual_tags
+    regime: AI & Biometrics
+    regime_id: ai_biometrics
+    score: 7.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: tryalpy-com Domain Security
+  name: Alpy AI Domain Security
   slug: tryalpy-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: tryalpy-com
 tags:
-- Company
+- Artificial Intelligence
+- Video Generation
+- Automation
+- No-Code
+- Faceless You Tube
 website: https://tryalpy.com/
 ---

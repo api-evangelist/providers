@@ -11,18 +11,18 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: served
+    delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: verified
     idempotency: false
@@ -32,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.8
-  scored_at: '2026-11-28'
+  score: 38.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 1
@@ -76,46 +77,124 @@ apis:
   baseurl_source: declared
   description: Operations for managing order lifecycle (cancel, refund, fulfill, chargeback)
   name: Riskified Automation Endpoints API
+  phrasing_intents:
+  - id: cancel
+    intent: Cancel an order
+    question: How do I mark an order as cancelled so it is no longer reviewed?
+  - id: chargeback
+    intent: Report a chargeback
+    question: How do I notify Riskified that a chargeback was submitted for an order?
+  - id: decision
+    intent: Report the merchant's final decision on an order
+    question: How do I tell Riskified whether the merchant declined, canceled or captured an order?
+  - id: fulfill
+    intent: Report order fulfillment
+    question: How do I tell Riskified an order was shipped?
+  - id: refund
+    intent: Refund an order
+    question: How do I refund an order after submission?
+  phrasing_ops: 5
   slug: riskified-automation-endpoints-api
 - baseURL: https://wh.riskified.com/
   baseurl_source: declared
   description: Operations related to customer activity, including login, password resets, customer verification attempts, and customer-merchant contact events.
   name: Riskified Customer Actions API
+  phrasing_intents:
+  - id: login
+    intent: Send a login attempt for a decision
+    question: How do I send a login attempt so Riskified can decide whether to allow, notify or challenge it?
+  - id: reset_password
+    intent: Report a password reset request
+    question: How do I tell Riskified that a customer reset their password?
+  phrasing_ops: 2
   slug: riskified-customer-actions-api
 - baseURL: https://wh.riskified.com/
   baseurl_source: declared
   description: Operations related to account management, including customer creation and updates.
   name: Riskified Customer Management API
+  phrasing_intents:
+  - id: customer_create
+    intent: Create a customer account with fraud review
+    question: How do I create a new customer account and get a fraud review?
+  - id: customer_update
+    intent: Update a customer account with fraud review
+    question: How do I check a customer's updated email or address for fraud?
+  phrasing_ops: 2
   slug: riskified-customer-management-api
 - baseURL: https://wh.riskified.com/
   baseurl_source: declared
   description: Riskified's PSD2 Optimization product, which is complementary to our Chargeback Guarantee product, is designed to minimize the friction associated with SCA and maximize conversions - all while meeting
   name: Riskified Order Pre-Auth Review and PSD2/3DS/CVV Recommendations API
+  phrasing_intents:
+  - id: advise
+    intent: Get a pre-authorization fraud review
+    question: Can Riskified tell me before authorization whether a checkout is fraud?
+  phrasing_ops: 1
   slug: riskified-order-pre-auth-review-and-psd2-3ds-cvv-recommendations-api
 - baseURL: https://wh.riskified.com/
   baseurl_source: declared
   description: Operations for initiating and verifying one-time password recovery requests.
   name: Riskified OTP Recover (Sync flow) API
+  phrasing_intents:
+  - id: initiateOtp
+    intent: Send an OTP to recover a declined order
+    question: How do I trigger an SMS OTP to recover a declined order?
+  phrasing_ops: 1
   slug: riskified-otp-recover-sync-flow-api
 - baseURL: https://wh.riskified.com/
   baseurl_source: declared
   description: Operations that allow you to send orders to Riskified for fraud review after payment authorization
   name: Riskified Post-Authorization Flow API
+  phrasing_intents:
+  - id: checkout_denied
+    intent: Report a payment authorization decline
+    question: What should I send to Riskified when the payment gateway declines an authorization?
+  - id: decide
+    intent: Get a synchronous fraud review after authorization
+    question: Can Riskified decide whether an order is fraudulent right after the customer pays?
+  - id: submit
+    intent: Submit an order for asynchronous fraud review
+    question: How do I send an authorized transaction to Riskified for fraud analysis when I can't wait for a synchronous response?
+  phrasing_ops: 3
   slug: riskified-post-authorization-flow-api
 - baseURL: https://wh.riskified.com/
   baseurl_source: declared
   description: Operations that allow you to send orders to Riskified for fraud review before payment authorization
   name: Riskified Pre-Authorization Flow API
+  phrasing_intents:
+  - id: checkout_denied
+    intent: Report a payment gateway decline
+    question: How do I tell Riskified a payment was declined by the gateway?
+  - id: decide
+    intent: Get a fraud decision on an order
+    question: Can Riskified decide whether a completed order is fraudulent?
+  - id: decision
+    intent: Confirm or update an order's external status
+    question: How do I confirm a successful authorization to Riskified?
+  phrasing_ops: 3
   slug: riskified-pre-authorization-flow-api
 - baseURL: https://wh.riskified.com/
   baseurl_source: declared
   description: The Refunds API from Riskified — 2 operation(s) for refunds.
   name: Riskified Refunds API
+  phrasing_intents:
+  - id: postClaimCreate
+    intent: Submit a chargeback claim for analysis
+    question: How do I send a chargeback claim to Riskified for an analysis?
+  - id: postClaimDecision
+    intent: Report the final status of a claim
+    question: How do I tell Riskified whether a claim was approved or denied?
+  phrasing_ops: 2
   slug: riskified-refunds-api
 - baseURL: https://wh.riskified.com/
   baseurl_source: declared
   description: The Returns API from Riskified — 1 operation(s) for returns.
   name: Riskified Returns API
+  phrasing_intents:
+  - id: postClaimUpdate
+    intent: Update a return claim
+    question: How do I tell Riskified the return shipment is on its way?
+  phrasing_ops: 1
   slug: riskified-returns-api
 artifact_total: 92
 asyncapis:
@@ -123,6 +202,16 @@ asyncapis:
   name: Riskified Webhooks
   slug: riskified-webhooks
 common:
+- group: operate
+  href: https://artifacts.apis.io/riskified/changelog/riskified-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/riskified-changelog.yml
+- group: other
+  href: https://artifacts.apis.io/riskified/overlays/riskified-automation-endpoints-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/riskified-automation-endpoints-api-phrasing-overlay.yaml
 - group: commercial
   href: https://artifacts.apis.io/riskified/finops/riskified-finops.yml
   title: ''
@@ -213,6 +302,7 @@ common:
   type: Vendors
   url: vendors/riskified-vendors.yml
 - group: operate
+  href: https://support.riskified.com/hc/en-us
   title: ''
   type: Support
   url: https://support.riskified.com/hc/en-us?_gl=1*h5db4w*_gcl_au*NTY1ODg5MDI2LjE3ODEyNzE2ODkuLS4tLjE3ODQzMTI0MzAuNjY5OTE5ODU0LjE3ODQ3NDQ4MTAuMTc4NDc1MDQ4MQ..*_ga*MTM0Mzk3ODAyNy4xNzgxMjcxNjkz*_ga_L8RV3KLX8W*czE3ODQ3Mzg2NTQkbzc4JGcxJHQxNzg0NzUzMTM1JGo0MyRsMCRoMTM2NzU4NzA1Ng..
@@ -580,28 +670,28 @@ overview: 'Riskified publishes 10 API contracts, indexed on the [APIs.io](https:
   The Riskified catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Riskified''s developer surface includes support, developer portal, API reference, getting-started guide, authentication, documentation, engineering blog, and 67 more developer resources.'
+  Riskified''s developer surface includes changelog, support, developer portal, API reference, getting-started guide, authentication, documentation, and 69 more developer resources.'
 plans:
 - name: Riskified Plans Pricing
   plan_count: 0
   slug: riskified-plans-pricing
-random_paper: 18
+random_paper: 2
 rules:
 - authorship: generated
-  effective_rule_count: 95
+  effective_rule_count: 96
   extends:
   - spectral:oas
   name: Riskified API Rules
-  rule_count: 54
+  rule_count: 55
   severity_counts:
-    error: 43
+    error: 44
     hint: 0
     info: 2
     warn: 9
   slug: riskified-rules
 score:
   band: strong
-  composite: 64.0
+  composite: 62.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -616,23 +706,23 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 64.47
+    base: 63.06
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.03
+    uncapped: 62.62
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 37
     catalog_earned: 60.8
     catalog_earned_first_party: 0.0
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.4
   facets:
     access_clarity: 63.8
     contract_governance: 22.0
     contract_quality: 78.4
-    developer_ergonomics: 73.8
-    discoverability: 82.1
+    developer_ergonomics: 72.1
+    discoverability: 71.4
     operational_transparency: 50.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -655,8 +745,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 22.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -666,7 +756,7 @@ security:
 - kind: domain-security
   name: Riskified Domain Security
   slug: riskified-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 - kind: trust-center
   name: Riskified Trust Center
   slug: riskified-trust-center

@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: deployed
     delegated_identity: served
     dns_aid_index: true
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -43,7 +45,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 60.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Read-only course catalogue API for online CPR and first aid courses.
@@ -166,6 +168,10 @@ common:
   title: ''
   type: Contact
   url: https://getmandatorytraining.com/contact
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://getmandatorytraining.com/.well-known/agent-skills/index.json
 created: '2026-11-09'
 description: Mandatory Training offers online CPR, AED and first aid courses for the United States, Canada, the United Kingdom and New Zealand. Courses are based on AHA/ECC and ILCOR guidelines, with free learning and paid certificates. The company is an independent Australian provider (AWFA Projects Pty Ltd) and does not provide medical services.
 image: https://getmandatorytraining.com/static/hero.jpg
@@ -195,12 +201,12 @@ overview: 'Mandatory Training publishes 1 API contract, indexed on the [APIs.io]
   The Mandatory Training catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Mandatory Training''s developer surface includes sandbox, documentation, getting-started guide, pricing, and 20 more developer resources.'
+  Mandatory Training''s developer surface includes sandbox, documentation, getting-started guide, pricing, and 21 more developer resources.'
 plans:
 - name: Mandatory Training Plans Pricing
   plan_count: 15
   slug: getmandatorytraining-com-plans-pricing
-random_paper: 23
+random_paper: 27
 rules:
 - authorship: generated
   effective_rule_count: 86
@@ -216,7 +222,7 @@ rules:
   slug: getmandatorytraining-com-rules
 score:
   band: developing
-  composite: 47.8
+  composite: 47.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -225,22 +231,22 @@ score:
       mean: 12.1
       score: 14.8
       weight: 0.15
-    base: 47.38
+    base: 47.2
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.78
+    uncapped: 47.6
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
     contract_quality: 64.1
-    developer_ergonomics: 39.9
+    developer_ergonomics: 39.0
     discoverability: 83.9
     operational_transparency: 0.0
   jurisdiction:
@@ -267,13 +273,14 @@ score:
     regime: Health
     regime_id: health
     score: 14.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
     reason: read_only
+screenshot: https://apis.io/screenshots/getmandatorytraining-com/getmandatorytraining-com-2026-12-08T212122.png
 security:
 - kind: domain-security
   name: Mandatory Training Domain Security

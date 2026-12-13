@@ -10,13 +10,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-28'
+  score: 7.0
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'Hypura is a storage-tier-aware LLM inference scheduler for Apple Silicon that places model tensors across GPU, RAM, and NVMe tiers so models larger than physical memory can run. Running `hypura serve '
@@ -107,6 +109,10 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/community-labs-llms.txt
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/labscommunity/yeschef
 created: '2026-07-17'
 description: 'Community Labs is an independent research organization founded in 2022 by Tate Berenbaum, oriented toward a single belief: access to the future of intelligence should not be gate kept by the hardware people can afford. The company raised a $30M seed round led by Lightspeed Venture Partners, originally operating as a native software development company and venture studio accelerating developer tools and adoption of the Arweave permaweb, and has since refocused on local and consumer-hardware AI inference research. Its open source surface spans Hypura, a storage-tier-aware LLM inference scheduler for Apple Silicon that exposes an Ollama-compatible HTTP API, Autolab, an autonomous research orchestration framework, and the labscommunity GitHub organization of Arweave developer libraries including ArweaveKit, Arweave Wallet Kit, and the Arweave Storage SDK.'
 image: https://www.communitylabs.com/assets/Favicon.png
@@ -118,11 +124,11 @@ network: true
 overview: 'Community Labs is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Machine Learning, Inference, and Developer Tools.
 
 
-  Community Labs'' developer surface includes CLI, changelog, and 11 more developer resources.'
+  Community Labs'' developer surface includes CLI, changelog, and 12 more developer resources.'
 random_paper: 4
 score:
   band: emerging
-  composite: 19.0
+  composite: 20.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -131,9 +137,9 @@ score:
       mean: 15.1
       score: 4.5
       weight: 0.15
-    base: 20.55
+    base: 22.07
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 18.96
+    uncapped: 20.48
   coverage:
     artifact_dirs: 10
     catalog_earned: 37.0
@@ -141,12 +147,12 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.5
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 42.9
+    developer_ergonomics: 50.5
     discoverability: 73.2
     operational_transparency: 19.0
   previous_composite: 19.0
@@ -158,8 +164,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 4.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

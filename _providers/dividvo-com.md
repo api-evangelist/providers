@@ -160,7 +160,7 @@ plans:
 - name: Dividvo Plans Pricing
   plan_count: 2
   slug: dividvo-com-plans-pricing
-random_paper: 3
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 91

@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 9.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Sierra Agent OS is the enterprise platform for building, deploying, and operating customer-facing AI agents. It includes Agent Studio, Ghostwriter, Insights, the Agent Data Platform, Voice Agents, and
@@ -49,6 +51,61 @@ apis:
   slug: agent-os
 artifact_total: 29
 common:
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://sierra.ai/terms-and-conditions
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://sierra.ai/privacy-policy
+- group: auth
+  title: ''
+  type: Security
+  url: https://sierra.ai/responsible-disclosure
+- group: agent
+  href: https://artifacts.apis.io/sierra/mcp/sierra-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/sierra-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/sierra/well-known/sierra-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/sierra-security.txt
+- group: auth
+  href: https://artifacts.apis.io/sierra/well-known/sierra-dev-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/sierra-dev-security.txt
+- group: agent
+  href: https://artifacts.apis.io/sierra/well-known/sierra-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/sierra-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/sierra/hosts/sierra-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/sierra-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/sierra/integrations/sierra-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/sierra-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/sierra/vendors/sierra-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/sierra-vendors.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.sierra.ai/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://sierra.ai/industries/media
 - group: commercial
   href: https://artifacts.apis.io/sierra/plans/sierra-plans-pricing.yml
   title: ''
@@ -91,22 +148,6 @@ common:
   title: ''
   type: Customers
   url: https://sierra.ai/customers
-- group: commercial
-  title: ''
-  type: Pricing
-  url: https://sierra.ai/contact
-- group: commercial
-  title: ''
-  type: TermsOfService
-  url: https://sierra.ai/legal/terms-of-service
-- group: commercial
-  title: ''
-  type: PrivacyPolicy
-  url: https://sierra.ai/legal/privacy-policy
-- group: operate
-  title: ''
-  type: Support
-  url: https://sierra.ai/contact
 - group: build
   title: ''
   type: GitHubOrganization
@@ -143,18 +184,18 @@ common:
   title: ''
   type: Careers
   url: https://sierra.ai/careers
-- group: operate
-  title: ''
-  type: Contact
-  url: https://sierra.ai/contact
-- group: other
-  title: ''
-  type: Events
-  url: https://sierra.ai/summit
 - group: other
   title: ''
   type: X
   url: https://twitter.com/sierraplatform
+coverage:
+  checked: '2026-12-11'
+  detail: Documentation site https://docs.sierra.ai returns a JavaScript challenge preventing machine-readable access.
+  evidence:
+  - status: 403
+    url: https://docs.sierra.ai
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-05-23'
 description: Sierra is an enterprise conversational AI platform co-founded by Bret Taylor that builds and operates customer-facing AI agents across chat, SMS, WhatsApp, email, voice, and ChatGPT. Its Agent OS includes Agent Studio for building agents, Ghostwriter for agent generation from SOPs and transcripts, Insights for analytics, an Agent Data Platform for personalization, Voice Agents, and Live Assist for human handoff. Sierra is enterprise sales-led with no self-serve public developer API; integrations and Agent SDK access are provisioned through customer engagements.
 features:
@@ -202,19 +243,19 @@ network: true
 overview: 'Sierra is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Agents, Artificial Intelligence, Chat, Conversational AI, and Customer Experience.
 
 
-  Sierra''s developer surface includes engineering blog, pricing, support, developer portal, documentation, and 18 more developer resources.'
+  Sierra''s developer surface includes engineering blog, developer portal, documentation, and 26 more developer resources.'
 plans:
 - name: Sierra Plans Pricing
   plan_count: 1
   slug: sierra-plans-pricing
-random_paper: 22
+random_paper: 2
 rate_limits:
 - limit_count: 2
   name: Sierra Rate Limits
   slug: sierra-rate-limits
 score:
   band: emerging
-  composite: 17.9
+  composite: 20.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -223,24 +264,24 @@ score:
       mean: 17.9
       score: 15.5
       weight: 0.15
-    base: 18.29
+    base: 21.22
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 17.93
+    uncapped: 20.86
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 14
     catalog_earned: 36.0
     catalog_earned_first_party: 0.0
     catalog_gap: 79.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.0
   facets:
     access_clarity: 27.7
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 21.4
-    discoverability: 60.0
-    operational_transparency: 19.0
+    developer_ergonomics: 20.9
+    discoverability: 71.7
+    operational_transparency: 33.3
   previous_composite: 17.9
   provenance:
     mcp: first-party
@@ -250,8 +291,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 15.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -12,13 +12,13 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,7 +33,8 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
-    pagination_ratio: na
+    oss_agent_tooling: na
+    pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: verified
@@ -41,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.0
-  scored_at: '2026-11-28'
+  score: 37.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 7536
   human_in_the_loop: 41
@@ -52,2552 +53,6 @@ agentic_access:
   summary_line: 15941 operations · 7536 acting · 41 human-in-the-loop
 api_count: 72
 apis:
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  conformant_ops: 0
-  description: The Admin.admin API from Microsoft Graph — 1 operation(s) for admin.admin.
-  name: Microsoft Graph Admin.admin API
-  slug: microsoft-graph-admin-admin-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The admin.adminMicrosoft365Apps API from Microsoft Graph — 2 operation(s) for admin.adminmicrosoft365apps.
-  name: Microsoft Graph admin.adminMicrosoft365Apps API
-  slug: microsoft-graph-admin-adminmicrosoft365apps-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The admin.adminReportSettings API from Microsoft Graph — 1 operation(s) for admin.adminreportsettings.
-  name: Microsoft Graph admin.adminReportSettings API
-  slug: microsoft-graph-admin-adminreportsettings-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Admin.edge API from Microsoft Graph — 12 operation(s) for admin.edge.
-  name: Microsoft Graph Admin.edge API
-  slug: microsoft-graph-admin-edge-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The admin.peopleAdminSettings API from Microsoft Graph — 6 operation(s) for admin.peopleadminsettings.
-  name: Microsoft Graph Admin.people Admin Settings API
-  slug: microsoft-graph-admin-peopleadminsettings-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The admin.serviceAnnouncement API from Microsoft Graph — 26 operation(s) for admin.serviceannouncement.
-  name: Microsoft Graph Admin.service Announcement API
-  slug: microsoft-graph-admin-serviceannouncement-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Admin.sharepoint API from Microsoft Graph — 2 operation(s) for admin.sharepoint.
-  name: Microsoft Graph Admin.sharepoint API
-  slug: microsoft-graph-admin-sharepoint-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The agreementAcceptances.agreementAcceptance API from Microsoft Graph — 2 operation(s) for agreementacceptances.agreementacceptance.
-  name: Microsoft Graph Agreement Acceptances.agreement Acceptance API
-  slug: microsoft-graph-agreementacceptances-agreementacceptance-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Agreements.agreement API from Microsoft Graph — 2 operation(s) for agreements.agreement.
-  name: Microsoft Graph Agreements.agreement API
-  slug: microsoft-graph-agreements-agreement-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The agreements.agreementAcceptance API from Microsoft Graph — 3 operation(s) for agreements.agreementacceptance.
-  name: Microsoft Graph Agreements.agreement Acceptance API
-  slug: microsoft-graph-agreements-agreementacceptance-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The agreements.agreementFile API from Microsoft Graph — 7 operation(s) for agreements.agreementfile.
-  name: Microsoft Graph Agreements.agreement File API
-  slug: microsoft-graph-agreements-agreementfile-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The agreements.agreementFileLocalization API from Microsoft Graph — 6 operation(s) for agreements.agreementfilelocalization.
-  name: Microsoft Graph Agreements.agreement File Localization API
-  slug: microsoft-graph-agreements-agreementfilelocalization-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The appCatalogs.appCatalogs API from Microsoft Graph — 1 operation(s) for appcatalogs.appcatalogs.
-  name: Microsoft Graph App Catalogs.app Catalogs API
-  slug: microsoft-graph-appcatalogs-appcatalogs-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The appCatalogs.teamsApp API from Microsoft Graph — 7 operation(s) for appcatalogs.teamsapp.
-  name: Microsoft Graph App Catalogs.teams App API
-  slug: microsoft-graph-appcatalogs-teamsapp-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The applications.application.Actions API from Microsoft Graph — 14 operation(s) for applications.application.actions.
-  name: Microsoft Graph Applications.application.Actions API
-  slug: microsoft-graph-applications-application-actions-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  conformant_ops: 0
-  description: The Applications.application API from Microsoft Graph — 6 operation(s) for applications.application.
-  name: Microsoft Graph Applications.application API
-  slug: microsoft-graph-applications-application-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The applications.application.Functions API from Microsoft Graph — 1 operation(s) for applications.application.functions.
-  name: Microsoft Graph Applications.application.Functions API
-  slug: microsoft-graph-applications-application-functions-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The applications.appManagementPolicy API from Microsoft Graph — 4 operation(s) for applications.appmanagementpolicy.
-  name: Microsoft Graph Applications.app Management Policy API
-  slug: microsoft-graph-applications-appmanagementpolicy-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The applications.directoryObject API from Microsoft Graph — 17 operation(s) for applications.directoryobject.
-  name: Microsoft Graph Applications.directory Object API
-  slug: microsoft-graph-applications-directoryobject-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The applications.extensionProperty API from Microsoft Graph — 3 operation(s) for applications.extensionproperty.
-  name: Microsoft Graph Applications.extension Property API
-  slug: microsoft-graph-applications-extensionproperty-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The applications.federatedIdentityCredential API from Microsoft Graph — 4 operation(s) for applications.federatedidentitycredential.
-  name: Microsoft Graph Applications.federated Identity Credential API
-  slug: microsoft-graph-applications-federatedidentitycredential-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The applications.homeRealmDiscoveryPolicy API from Microsoft Graph — 3 operation(s) for applications.homerealmdiscoverypolicy.
-  name: Microsoft Graph Applications.home Realm Discovery Policy API
-  slug: microsoft-graph-applications-homerealmdiscoverypolicy-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: Operations for managing application registrations
-  name: Microsoft Graph Applications Synchronization API
-  slug: microsoft-graph-applications-synchronization-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The applications.tokenIssuancePolicy API from Microsoft Graph — 4 operation(s) for applications.tokenissuancepolicy.
-  name: Microsoft Graph Applications.token Issuance Policy API
-  slug: microsoft-graph-applications-tokenissuancepolicy-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The applications.tokenLifetimePolicy API from Microsoft Graph — 4 operation(s) for applications.tokenlifetimepolicy.
-  name: Microsoft Graph Applications.token Lifetime Policy API
-  slug: microsoft-graph-applications-tokenlifetimepolicy-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The applicationTemplates.applicationTemplate.Actions API from Microsoft Graph — 1 operation(s) for applicationtemplates.applicationtemplate.actions.
-  name: Microsoft Graph Application Templates.application Template.Actions API
-  slug: microsoft-graph-applicationtemplates-applicationtemplate-actions-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The applicationTemplates.applicationTemplate API from Microsoft Graph — 3 operation(s) for applicationtemplates.applicationtemplate.
-  name: Microsoft Graph Application Templates.application Template API
-  slug: microsoft-graph-applicationtemplates-applicationtemplate-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  conformant_ops: 0
-  description: The auditLogs.auditLogRoot API from Microsoft Graph — 1 operation(s) for auditlogs.auditlogroot.
-  name: Microsoft Graph Audit Logs.audit Log Root API
-  slug: microsoft-graph-auditlogs-auditlogroot-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The auditLogs.directoryAudit API from Microsoft Graph — 3 operation(s) for auditlogs.directoryaudit.
-  name: Microsoft Graph Audit Logs.directory Audit API
-  slug: microsoft-graph-auditlogs-directoryaudit-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The auditLogs.provisioningObjectSummary API from Microsoft Graph — 3 operation(s) for auditlogs.provisioningobjectsummary.
-  name: Microsoft Graph Audit Logs.provisioning Object Summary API
-  slug: microsoft-graph-auditlogs-provisioningobjectsummary-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The auditLogs.signIn API from Microsoft Graph — 6 operation(s) for auditlogs.signin.
-  name: Microsoft Graph Audit Logs.sign In API
-  slug: microsoft-graph-auditlogs-signin-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The authenticationMethodConfigurations.authenticationMethodConfiguration API from Microsoft Graph — 3 operation(s) for authenticationmethodconfigurations.authenticationmethodconfiguration.
-  name: Microsoft Graph Authentication Method Configurations.authentication Method Configuration API
-  slug: microsoft-graph-authenticationmethodconfigurations-authenticationmethodconfiguration-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The authenticationMethodsPolicy.authenticationMethodConfiguration API from Microsoft Graph — 3 operation(s) for authenticationmethodspolicy.authenticationmethodconfiguration.
-  name: Microsoft Graph Authentication Methods Policy.authentication Method Configuration API
-  slug: microsoft-graph-authenticationmethodspolicy-authenticationmethodconfiguration-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The authenticationMethodsPolicy.authenticationMethodsPolicy API from Microsoft Graph — 1 operation(s) for authenticationmethodspolicy.authenticationmethodspolicy.
-  name: Microsoft Graph Authentication Methods Policy.authentication Methods Policy API
-  slug: microsoft-graph-authenticationmethodspolicy-authenticationmethodspolicy-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The certificateBasedAuthConfiguration.certificateBasedAuthConfiguration API from Microsoft Graph — 3 operation(s) for certificatebasedauthconfiguration.certificatebasedauthconfiguration.
-  name: Microsoft Graph Certificate Based Auth Configuration.certificate Based Auth Configuration API
-  slug: microsoft-graph-certificatebasedauthconfiguration-certificatebasedauthconfiguration-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The chats.chat.Actions API from Microsoft Graph — 6 operation(s) for chats.chat.actions.
-  name: Microsoft Graph Chats.chat.Actions API
-  slug: microsoft-graph-chats-chat-actions-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Chats.chat API from Microsoft Graph — 3 operation(s) for chats.chat.
-  name: Microsoft Graph Chats.chat API
-  slug: microsoft-graph-chats-chat-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The chats.chat.Functions API from Microsoft Graph — 2 operation(s) for chats.chat.functions.
-  name: Microsoft Graph Chats.chat.Functions API
-  slug: microsoft-graph-chats-chat-functions-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The chats.chatMessage API from Microsoft Graph — 24 operation(s) for chats.chatmessage.
-  name: Microsoft Graph Chats.chat Message API
-  slug: microsoft-graph-chats-chatmessage-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The chats.chatMessageInfo API from Microsoft Graph — 1 operation(s) for chats.chatmessageinfo.
-  name: Microsoft Graph Chats.chat Message Info API
-  slug: microsoft-graph-chats-chatmessageinfo-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The chats.conversationMember API from Microsoft Graph — 5 operation(s) for chats.conversationmember.
-  name: Microsoft Graph Chats.conversation Member API
-  slug: microsoft-graph-chats-conversationmember-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The chats.pinnedChatMessageInfo API from Microsoft Graph — 4 operation(s) for chats.pinnedchatmessageinfo.
-  name: Microsoft Graph Chats.pinned Chat Message Info API
-  slug: microsoft-graph-chats-pinnedchatmessageinfo-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The chats.resourceSpecificPermissionGrant API from Microsoft Graph — 3 operation(s) for chats.resourcespecificpermissiongrant.
-  name: Microsoft Graph Chats.resource Specific Permission Grant API
-  slug: microsoft-graph-chats-resourcespecificpermissiongrant-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The chats.teamsAppInstallation API from Microsoft Graph — 6 operation(s) for chats.teamsappinstallation.
-  name: Microsoft Graph Chats.teams App Installation API
-  slug: microsoft-graph-chats-teamsappinstallation-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The chats.teamsTab API from Microsoft Graph — 4 operation(s) for chats.teamstab.
-  name: Microsoft Graph Chats.teams Tab API
-  slug: microsoft-graph-chats-teamstab-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Communications.call API from Microsoft Graph — 35 operation(s) for communications.call.
-  name: Microsoft Graph Communications.call API
-  slug: microsoft-graph-communications-call-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The communications.callRecord API from Microsoft Graph — 15 operation(s) for communications.callrecord.
-  name: Microsoft Graph Communications.call Record API
-  slug: microsoft-graph-communications-callrecord-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The communications.cloudCommunications.Actions API from Microsoft Graph — 1 operation(s) for communications.cloudcommunications.actions.
-  name: Microsoft Graph Communications.cloud Communications.Actions API
-  slug: microsoft-graph-communications-cloudcommunications-actions-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  conformant_ops: 0
-  description: The communications.cloudCommunications API from Microsoft Graph — 1 operation(s) for communications.cloudcommunications.
-  name: Microsoft Graph Communications.cloud Communications API
-  slug: microsoft-graph-communications-cloudcommunications-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The communications.cloudCommunications.Functions API from Microsoft Graph — 1 operation(s) for communications.cloudcommunications.functions.
-  name: Microsoft Graph Communications.cloud Communications.Functions API
-  slug: microsoft-graph-communications-cloudcommunications-functions-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The communications.onlineMeeting API from Microsoft Graph — 27 operation(s) for communications.onlinemeeting.
-  name: Microsoft Graph Communications.online Meeting API
-  slug: microsoft-graph-communications-onlinemeeting-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The communications.onlineMeetingEngagementConversation API from Microsoft Graph — 35 operation(s) for communications.onlinemeetingengagementconversation.
-  name: Microsoft Graph Communications.online Meeting Engagement Conversation API
-  slug: microsoft-graph-communications-onlinemeetingengagementconversation-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Communications.presence API from Microsoft Graph — 8 operation(s) for communications.presence.
-  name: Microsoft Graph Communications.presence API
-  slug: microsoft-graph-communications-presence-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  conformant_ops: 0
-  description: The Compliance.compliance API from Microsoft Graph — 1 operation(s) for compliance.compliance.
-  name: Microsoft Graph Compliance.compliance API
-  slug: microsoft-graph-compliance-compliance-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The connections.connectionOperation API from Microsoft Graph — 3 operation(s) for connections.connectionoperation.
-  name: Microsoft Graph Connections.connection Operation API
-  slug: microsoft-graph-connections-connectionoperation-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The connections.externalConnection API from Microsoft Graph — 3 operation(s) for connections.externalconnection.
-  name: Microsoft Graph Connections.external Connection API
-  slug: microsoft-graph-connections-externalconnection-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The connections.externalGroup API from Microsoft Graph — 6 operation(s) for connections.externalgroup.
-  name: Microsoft Graph Connections.external Group API
-  slug: microsoft-graph-connections-externalgroup-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The connections.externalItem API from Microsoft Graph — 8 operation(s) for connections.externalitem.
-  name: Microsoft Graph Connections.external Item API
-  slug: microsoft-graph-connections-externalitem-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Connections.schema API from Microsoft Graph — 1 operation(s) for connections.schema.
-  name: Microsoft Graph Connections.schema API
-  slug: microsoft-graph-connections-schema-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The contacts.directoryObject API from Microsoft Graph — 28 operation(s) for contacts.directoryobject.
-  name: Microsoft Graph Contacts.directory Object API
-  slug: microsoft-graph-contacts-directoryobject-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The contacts.onPremisesSyncBehavior API from Microsoft Graph — 1 operation(s) for contacts.onpremisessyncbehavior.
-  name: Microsoft Graph Contacts.on Premises Sync Behavior API
-  slug: microsoft-graph-contacts-onpremisessyncbehavior-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The contacts.orgContact.Actions API from Microsoft Graph — 9 operation(s) for contacts.orgcontact.actions.
-  name: Microsoft Graph Contacts.org Contact.Actions API
-  slug: microsoft-graph-contacts-orgcontact-actions-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The contacts.orgContact API from Microsoft Graph — 3 operation(s) for contacts.orgcontact.
-  name: Microsoft Graph Contacts.org Contact API
-  slug: microsoft-graph-contacts-orgcontact-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The contacts.orgContact.Functions API from Microsoft Graph — 1 operation(s) for contacts.orgcontact.functions.
-  name: Microsoft Graph Contacts.org Contact.Functions API
-  slug: microsoft-graph-contacts-orgcontact-functions-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The contacts.serviceProvisioningError API from Microsoft Graph — 2 operation(s) for contacts.serviceprovisioningerror.
-  name: Microsoft Graph Contacts.service Provisioning Error API
-  slug: microsoft-graph-contacts-serviceprovisioningerror-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The contracts.contract.Actions API from Microsoft Graph — 8 operation(s) for contracts.contract.actions.
-  name: Microsoft Graph Contracts.contract.Actions API
-  slug: microsoft-graph-contracts-contract-actions-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Contracts.contract API from Microsoft Graph — 3 operation(s) for contracts.contract.
-  name: Microsoft Graph Contracts.contract API
-  slug: microsoft-graph-contracts-contract-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The contracts.contract.Functions API from Microsoft Graph — 1 operation(s) for contracts.contract.functions.
-  name: Microsoft Graph Contracts.contract.Functions API
-  slug: microsoft-graph-contracts-contract-functions-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The copilot.aiInteractionHistory API from Microsoft Graph — 2 operation(s) for copilot.aiinteractionhistory.
-  name: Microsoft Graph Copilot.ai Interaction History API
-  slug: microsoft-graph-copilot-aiinteractionhistory-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The copilot.aiUser API from Microsoft Graph — 5 operation(s) for copilot.aiuser.
-  name: Microsoft Graph Copilot.ai User API
-  slug: microsoft-graph-copilot-aiuser-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The copilot.copilotAdmin API from Microsoft Graph — 3 operation(s) for copilot.copilotadmin.
-  name: Microsoft Graph Copilot.copilot Admin API
-  slug: microsoft-graph-copilot-copilotadmin-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The copilot.copilotReportRoot API from Microsoft Graph — 1 operation(s) for copilot.copilotreportroot.
-  name: Microsoft Graph Copilot.copilot Report Root API
-  slug: microsoft-graph-copilot-copilotreportroot-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The copilot.copilotRoot.Actions API from Microsoft Graph — 1 operation(s) for copilot.copilotroot.actions.
-  name: Microsoft Graph Copilot.copilot Root.Actions API
-  slug: microsoft-graph-copilot-copilotroot-actions-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  conformant_ops: 0
-  description: The copilot.copilotRoot API from Microsoft Graph — 1 operation(s) for copilot.copilotroot.
-  name: Microsoft Graph Copilot.copilot Root API
-  slug: microsoft-graph-copilot-copilotroot-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The dataPolicyOperations.dataPolicyOperation API from Microsoft Graph — 3 operation(s) for datapolicyoperations.datapolicyoperation.
-  name: Microsoft Graph Data Policy Operations.data Policy Operation API
-  slug: microsoft-graph-datapolicyoperations-datapolicyoperation-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceAppManagement.androidManagedAppProtection API from Microsoft Graph — 10 operation(s) for deviceappmanagement.androidmanagedappprotection.
-  name: Microsoft Graph Device App Management.android Managed App Protection API
-  slug: microsoft-graph-deviceappmanagement-androidmanagedappprotection-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceAppManagement.defaultManagedAppProtection API from Microsoft Graph — 7 operation(s) for deviceappmanagement.defaultmanagedappprotection.
-  name: Microsoft Graph Device App Management.default Managed App Protection API
-  slug: microsoft-graph-deviceappmanagement-defaultmanagedappprotection-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceAppManagement.deviceAppManagement.Actions API from Microsoft Graph — 1 operation(s) for deviceappmanagement.deviceappmanagement.actions.
-  name: Microsoft Graph Device App Management.device App Management.Actions API
-  slug: microsoft-graph-deviceappmanagement-deviceappmanagement-actions-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceAppManagement.deviceAppManagement API from Microsoft Graph — 1 operation(s) for deviceappmanagement.deviceappmanagement.
-  name: Microsoft Graph Device App Management.device App Management API
-  slug: microsoft-graph-deviceappmanagement-deviceappmanagement-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceAppManagement.iosManagedAppProtection API from Microsoft Graph — 10 operation(s) for deviceappmanagement.iosmanagedappprotection.
-  name: Microsoft Graph Device App Management.ios Managed App Protection API
-  slug: microsoft-graph-deviceappmanagement-iosmanagedappprotection-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceAppManagement.managedAppPolicy API from Microsoft Graph — 4 operation(s) for deviceappmanagement.managedapppolicy.
-  name: Microsoft Graph Device App Management.managed App Policy API
-  slug: microsoft-graph-deviceappmanagement-managedapppolicy-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceAppManagement.managedAppRegistration API from Microsoft Graph — 15 operation(s) for deviceappmanagement.managedappregistration.
-  name: Microsoft Graph Device App Management.managed App Registration API
-  slug: microsoft-graph-deviceappmanagement-managedappregistration-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceAppManagement.managedAppStatus API from Microsoft Graph — 3 operation(s) for deviceappmanagement.managedappstatus.
-  name: Microsoft Graph Device App Management.managed App Status API
-  slug: microsoft-graph-deviceappmanagement-managedappstatus-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceAppManagement.managedDeviceMobileAppConfiguration API from Microsoft Graph — 15 operation(s) for deviceappmanagement.manageddevicemobileappconfiguration.
-  name: Microsoft Graph Device App Management.managed Device Mobile App Configuration API
-  slug: microsoft-graph-deviceappmanagement-manageddevicemobileappconfiguration-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceAppManagement.managedEBook API from Microsoft Graph — 17 operation(s) for deviceappmanagement.managedebook.
-  name: Microsoft Graph Device App Management.managed E Book API
-  slug: microsoft-graph-deviceappmanagement-managedebook-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceAppManagement.mdmWindowsInformationProtectionPolicy API from Microsoft Graph — 12 operation(s) for deviceappmanagement.mdmwindowsinformationprotectionpolicy.
-  name: Microsoft Graph Device App Management.mdm Windows Information Protection Policy API
-  slug: microsoft-graph-deviceappmanagement-mdmwindowsinformationprotectionpolicy-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceAppManagement.mobileApp API from Microsoft Graph — 278 operation(s) for deviceappmanagement.mobileapp.
-  name: Microsoft Graph Device App Management.mobile App API
-  slug: microsoft-graph-deviceappmanagement-mobileapp-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceAppManagement.mobileAppCategory API from Microsoft Graph — 3 operation(s) for deviceappmanagement.mobileappcategory.
-  name: Microsoft Graph Device App Management.mobile App Category API
-  slug: microsoft-graph-deviceappmanagement-mobileappcategory-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceAppManagement.mobileAppRelationship API from Microsoft Graph — 3 operation(s) for deviceappmanagement.mobileapprelationship.
-  name: Microsoft Graph Device App Management.mobile App Relationship API
-  slug: microsoft-graph-deviceappmanagement-mobileapprelationship-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceAppManagement.targetedManagedAppConfiguration API from Microsoft Graph — 12 operation(s) for deviceappmanagement.targetedmanagedappconfiguration.
-  name: Microsoft Graph Device App Management.targeted Managed App Configuration API
-  slug: microsoft-graph-deviceappmanagement-targetedmanagedappconfiguration-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceAppManagement.vppToken API from Microsoft Graph — 4 operation(s) for deviceappmanagement.vpptoken.
-  name: Microsoft Graph Device App Management.vpp Token API
-  slug: microsoft-graph-deviceappmanagement-vpptoken-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceAppManagement.windowsInformationProtectionPolicy API from Microsoft Graph — 12 operation(s) for deviceappmanagement.windowsinformationprotectionpolicy.
-  name: Microsoft Graph Device App Management.windows Information Protection Policy API
-  slug: microsoft-graph-deviceappmanagement-windowsinformationprotectionpolicy-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceManagement.applePushNotificationCertificate API from Microsoft Graph — 2 operation(s) for devicemanagement.applepushnotificationcertificate.
-  name: Microsoft Graph Device Management.apple Push Notification Certificate API
-  slug: microsoft-graph-devicemanagement-applepushnotificationcertificate-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceManagement.auditEvent API from Microsoft Graph — 5 operation(s) for devicemanagement.auditevent.
-  name: Microsoft Graph Device Management.audit Event API
-  slug: microsoft-graph-devicemanagement-auditevent-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceManagement.complianceManagementPartner API from Microsoft Graph — 3 operation(s) for devicemanagement.compliancemanagementpartner.
-  name: Microsoft Graph Device Management.compliance Management Partner API
-  slug: microsoft-graph-devicemanagement-compliancemanagementpartner-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceManagement.detectedApp API from Microsoft Graph — 6 operation(s) for devicemanagement.detectedapp.
-  name: Microsoft Graph Device Management.detected App API
-  slug: microsoft-graph-devicemanagement-detectedapp-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceManagement.deviceAndAppManagementRoleAssignment API from Microsoft Graph — 4 operation(s) for devicemanagement.deviceandappmanagementroleassignment.
-  name: Microsoft Graph Device Management.device And App Management Role Assignment API
-  slug: microsoft-graph-devicemanagement-deviceandappmanagementroleassignment-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceManagement.deviceCategory API from Microsoft Graph — 3 operation(s) for devicemanagement.devicecategory.
-  name: Microsoft Graph Device Management.device Category API
-  slug: microsoft-graph-devicemanagement-devicecategory-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceManagement.deviceCompliancePolicy API from Microsoft Graph — 25 operation(s) for devicemanagement.devicecompliancepolicy.
-  name: Microsoft Graph Device Management.device Compliance Policy API
-  slug: microsoft-graph-devicemanagement-devicecompliancepolicy-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceManagement.deviceCompliancePolicyDeviceStateSummary API from Microsoft Graph — 1 operation(s) for devicemanagement.devicecompliancepolicydevicestatesummary.
-  name: Microsoft Graph Device Management.device Compliance Policy Device State Summary API
-  slug: microsoft-graph-devicemanagement-devicecompliancepolicydevicestatesummary-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceManagement.deviceCompliancePolicySettingStateSummary API from Microsoft Graph — 6 operation(s) for devicemanagement.devicecompliancepolicysettingstatesummary.
-  name: Microsoft Graph Device Management.device Compliance Policy Setting State Summary API
-  slug: microsoft-graph-devicemanagement-devicecompliancepolicysettingstatesummary-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceManagement.deviceConfiguration API from Microsoft Graph — 19 operation(s) for devicemanagement.deviceconfiguration.
-  name: Microsoft Graph Device Management.device Configuration API
-  slug: microsoft-graph-devicemanagement-deviceconfiguration-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceManagement.deviceConfigurationDeviceStateSummary API from Microsoft Graph — 1 operation(s) for devicemanagement.deviceconfigurationdevicestatesummary.
-  name: Microsoft Graph Device Management.device Configuration Device State Summary API
-  slug: microsoft-graph-devicemanagement-deviceconfigurationdevicestatesummary-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceManagement.deviceEnrollmentConfiguration API from Microsoft Graph — 8 operation(s) for devicemanagement.deviceenrollmentconfiguration.
-  name: Microsoft Graph Device Management.device Enrollment Configuration API
-  slug: microsoft-graph-devicemanagement-deviceenrollmentconfiguration-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceManagement.deviceManagement API from Microsoft Graph — 1 operation(s) for devicemanagement.devicemanagement.
-  name: Microsoft Graph Device Management.device Management API
-  slug: microsoft-graph-devicemanagement-devicemanagement-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceManagement.deviceManagement.Functions API from Microsoft Graph — 3 operation(s) for devicemanagement.devicemanagement.functions.
-  name: Microsoft Graph Device Management.device Management.Functions API
-  slug: microsoft-graph-devicemanagement-devicemanagement-functions-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceManagement.deviceManagementExchangeConnector API from Microsoft Graph — 4 operation(s) for devicemanagement.devicemanagementexchangeconnector.
-  name: Microsoft Graph Device Management.device Management Exchange Connector API
-  slug: microsoft-graph-devicemanagement-devicemanagementexchangeconnector-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceManagement.deviceManagementPartner API from Microsoft Graph — 4 operation(s) for devicemanagement.devicemanagementpartner.
-  name: Microsoft Graph Device Management.device Management Partner API
-  slug: microsoft-graph-devicemanagement-devicemanagementpartner-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceManagement.deviceManagementReports API from Microsoft Graph — 23 operation(s) for devicemanagement.devicemanagementreports.
-  name: Microsoft Graph Device Management.device Management Reports API
-  slug: microsoft-graph-devicemanagement-devicemanagementreports-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceManagement.deviceManagementTroubleshootingEvent API from Microsoft Graph — 3 operation(s) for devicemanagement.devicemanagementtroubleshootingevent.
-  name: Microsoft Graph Device Management.device Management Troubleshooting Event API
-  slug: microsoft-graph-devicemanagement-devicemanagementtroubleshootingevent-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceManagement.importedWindowsAutopilotDeviceIdentity API from Microsoft Graph — 4 operation(s) for devicemanagement.importedwindowsautopilotdeviceidentity.
-  name: Microsoft Graph Device Management.imported Windows Autopilot Device Identity API
-  slug: microsoft-graph-devicemanagement-importedwindowsautopilotdeviceidentity-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceManagement.iosUpdateDeviceStatus API from Microsoft Graph — 3 operation(s) for devicemanagement.iosupdatedevicestatus.
-  name: Microsoft Graph Device Management.ios Update Device Status API
-  slug: microsoft-graph-devicemanagement-iosupdatedevicestatus-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceManagement.managedDevice API from Microsoft Graph — 38 operation(s) for devicemanagement.manageddevice.
-  name: Microsoft Graph Device Management.managed Device API
-  slug: microsoft-graph-devicemanagement-manageddevice-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceManagement.managedDeviceOverview API from Microsoft Graph — 1 operation(s) for devicemanagement.manageddeviceoverview.
-  name: Microsoft Graph Device Management.managed Device Overview API
-  slug: microsoft-graph-devicemanagement-manageddeviceoverview-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceManagement.mobileAppTroubleshootingEvent API from Microsoft Graph — 7 operation(s) for devicemanagement.mobileapptroubleshootingevent.
-  name: Microsoft Graph Device Management.mobile App Troubleshooting Event API
-  slug: microsoft-graph-devicemanagement-mobileapptroubleshootingevent-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceManagement.mobileThreatDefenseConnector API from Microsoft Graph — 3 operation(s) for devicemanagement.mobilethreatdefenseconnector.
-  name: Microsoft Graph Device Management.mobile Threat Defense Connector API
-  slug: microsoft-graph-devicemanagement-mobilethreatdefenseconnector-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceManagement.notificationMessageTemplate API from Microsoft Graph — 7 operation(s) for devicemanagement.notificationmessagetemplate.
-  name: Microsoft Graph Device Management.notification Message Template API
-  slug: microsoft-graph-devicemanagement-notificationmessagetemplate-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceManagement.onPremisesConditionalAccessSettings API from Microsoft Graph — 1 operation(s) for devicemanagement.onpremisesconditionalaccesssettings.
-  name: Microsoft Graph Device Management.on Premises Conditional Access Settings API
-  slug: microsoft-graph-devicemanagement-onpremisesconditionalaccesssettings-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceManagement.remoteAssistancePartner API from Microsoft Graph — 5 operation(s) for devicemanagement.remoteassistancepartner.
-  name: Microsoft Graph Device Management.remote Assistance Partner API
-  slug: microsoft-graph-devicemanagement-remoteassistancepartner-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceManagement.resourceOperation API from Microsoft Graph — 3 operation(s) for devicemanagement.resourceoperation.
-  name: Microsoft Graph Device Management.resource Operation API
-  slug: microsoft-graph-devicemanagement-resourceoperation-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceManagement.roleDefinition API from Microsoft Graph — 7 operation(s) for devicemanagement.roledefinition.
-  name: Microsoft Graph Device Management.role Definition API
-  slug: microsoft-graph-devicemanagement-roledefinition-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceManagement.softwareUpdateStatusSummary API from Microsoft Graph — 1 operation(s) for devicemanagement.softwareupdatestatussummary.
-  name: Microsoft Graph Device Management.software Update Status Summary API
-  slug: microsoft-graph-devicemanagement-softwareupdatestatussummary-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceManagement.termsAndConditions API from Microsoft Graph — 10 operation(s) for devicemanagement.termsandconditions.
-  name: Microsoft Graph Device Management.terms And Conditions API
-  slug: microsoft-graph-devicemanagement-termsandconditions-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceManagement.userExperienceAnalyticsAppHealthApplicationPerformance API from Microsoft Graph — 3 operation(s) for devicemanagement.userexperienceanalyticsapphealthapplicationperformance.
-  name: Microsoft Graph deviceManagement.userExperienceAnalyticsAppHealthApplicationPerformance API
-  slug: microsoft-graph-devicemanagement-userexperienceanalyticsapphealthapplicationperformance-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceManagement.userExperienceAnalyticsAppHealthAppPerformanceByAppVersionDetails API from Microsoft Graph — 3 operation(s) for devicemanagement.userexperienceanalyticsapphealthappperformancebyap
-  name: Microsoft Graph deviceManagement.userExperienceAnalyticsAppHealthAppPerformanceByAppVersionDetails API
-  slug: microsoft-graph-devicemanagement-userexperienceanalyticsapphealthappperformancebyappversiondetails-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceManagement.userExperienceAnalyticsAppHealthAppPerformanceByAppVersionDeviceId API from Microsoft Graph — 3 operation(s) for devicemanagement.userexperienceanalyticsapphealthappperformancebya
-  name: Microsoft Graph deviceManagement.userExperienceAnalyticsAppHealthAppPerformanceByAppVersionDeviceId API
-  slug: microsoft-graph-devicemanagement-userexperienceanalyticsapphealthappperformancebyappversiondeviceid-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceManagement.userExperienceAnalyticsAppHealthAppPerformanceByOSVersion API from Microsoft Graph — 3 operation(s) for devicemanagement.userexperienceanalyticsapphealthappperformancebyosversion.
-  name: Microsoft Graph deviceManagement.userExperienceAnalyticsAppHealthAppPerformanceByOSVersion API
-  slug: microsoft-graph-devicemanagement-userexperienceanalyticsapphealthappperformancebyosversion-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceManagement.userExperienceAnalyticsAppHealthDeviceModelPerformance API from Microsoft Graph — 3 operation(s) for devicemanagement.userexperienceanalyticsapphealthdevicemodelperformance.
-  name: Microsoft Graph deviceManagement.userExperienceAnalyticsAppHealthDeviceModelPerformance API
-  slug: microsoft-graph-devicemanagement-userexperienceanalyticsapphealthdevicemodelperformance-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceManagement.userExperienceAnalyticsAppHealthDevicePerformance API from Microsoft Graph — 3 operation(s) for devicemanagement.userexperienceanalyticsapphealthdeviceperformance.
-  name: Microsoft Graph Device Management.user Experience Analytics App Health Device Performance API
-  slug: microsoft-graph-devicemanagement-userexperienceanalyticsapphealthdeviceperformance-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceManagement.userExperienceAnalyticsAppHealthDevicePerformanceDetails API from Microsoft Graph — 3 operation(s) for devicemanagement.userexperienceanalyticsapphealthdeviceperformancedetails.
-  name: Microsoft Graph deviceManagement.userExperienceAnalyticsAppHealthDevicePerformanceDetails API
-  slug: microsoft-graph-devicemanagement-userexperienceanalyticsapphealthdeviceperformancedetails-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceManagement.userExperienceAnalyticsAppHealthOSVersionPerformance API from Microsoft Graph — 3 operation(s) for devicemanagement.userexperienceanalyticsapphealthosversionperformance.
-  name: Microsoft Graph deviceManagement.userExperienceAnalyticsAppHealthOSVersionPerformance API
-  slug: microsoft-graph-devicemanagement-userexperienceanalyticsapphealthosversionperformance-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceManagement.userExperienceAnalyticsBaseline API from Microsoft Graph — 10 operation(s) for devicemanagement.userexperienceanalyticsbaseline.
-  name: Microsoft Graph Device Management.user Experience Analytics Baseline API
-  slug: microsoft-graph-devicemanagement-userexperienceanalyticsbaseline-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceManagement.userExperienceAnalyticsCategory API from Microsoft Graph — 10 operation(s) for devicemanagement.userexperienceanalyticscategory.
-  name: Microsoft Graph Device Management.user Experience Analytics Category API
-  slug: microsoft-graph-devicemanagement-userexperienceanalyticscategory-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceManagement.userExperienceAnalyticsDevicePerformance API from Microsoft Graph — 4 operation(s) for devicemanagement.userexperienceanalyticsdeviceperformance.
-  name: Microsoft Graph Device Management.user Experience Analytics Device Performance API
-  slug: microsoft-graph-devicemanagement-userexperienceanalyticsdeviceperformance-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceManagement.userExperienceAnalyticsDeviceScores API from Microsoft Graph — 3 operation(s) for devicemanagement.userexperienceanalyticsdevicescores.
-  name: Microsoft Graph Device Management.user Experience Analytics Device Scores API
-  slug: microsoft-graph-devicemanagement-userexperienceanalyticsdevicescores-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceManagement.userExperienceAnalyticsDeviceStartupHistory API from Microsoft Graph — 3 operation(s) for devicemanagement.userexperienceanalyticsdevicestartuphistory.
-  name: Microsoft Graph Device Management.user Experience Analytics Device Startup History API
-  slug: microsoft-graph-devicemanagement-userexperienceanalyticsdevicestartuphistory-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceManagement.userExperienceAnalyticsDeviceStartupProcess API from Microsoft Graph — 3 operation(s) for devicemanagement.userexperienceanalyticsdevicestartupprocess.
-  name: Microsoft Graph Device Management.user Experience Analytics Device Startup Process API
-  slug: microsoft-graph-devicemanagement-userexperienceanalyticsdevicestartupprocess-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceManagement.userExperienceAnalyticsDeviceStartupProcessPerformance API from Microsoft Graph — 3 operation(s) for devicemanagement.userexperienceanalyticsdevicestartupprocessperformance.
-  name: Microsoft Graph deviceManagement.userExperienceAnalyticsDeviceStartupProcessPerformance API
-  slug: microsoft-graph-devicemanagement-userexperienceanalyticsdevicestartupprocessperformance-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceManagement.userExperienceAnalyticsMetricHistory API from Microsoft Graph — 3 operation(s) for devicemanagement.userexperienceanalyticsmetrichistory.
-  name: Microsoft Graph Device Management.user Experience Analytics Metric History API
-  slug: microsoft-graph-devicemanagement-userexperienceanalyticsmetrichistory-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceManagement.userExperienceAnalyticsModelScores API from Microsoft Graph — 3 operation(s) for devicemanagement.userexperienceanalyticsmodelscores.
-  name: Microsoft Graph Device Management.user Experience Analytics Model Scores API
-  slug: microsoft-graph-devicemanagement-userexperienceanalyticsmodelscores-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceManagement.userExperienceAnalyticsOverview API from Microsoft Graph — 1 operation(s) for devicemanagement.userexperienceanalyticsoverview.
-  name: Microsoft Graph Device Management.user Experience Analytics Overview API
-  slug: microsoft-graph-devicemanagement-userexperienceanalyticsoverview-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceManagement.userExperienceAnalyticsScoreHistory API from Microsoft Graph — 3 operation(s) for devicemanagement.userexperienceanalyticsscorehistory.
-  name: Microsoft Graph Device Management.user Experience Analytics Score History API
-  slug: microsoft-graph-devicemanagement-userexperienceanalyticsscorehistory-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceManagement.userExperienceAnalyticsWorkFromAnywhereHardwareReadinessMetric API from Microsoft Graph — 1 operation(s) for devicemanagement.userexperienceanalyticsworkfromanywherehardwarereadin
-  name: Microsoft Graph deviceManagement.userExperienceAnalyticsWorkFromAnywhereHardwareReadinessMetric API
-  slug: microsoft-graph-devicemanagement-userexperienceanalyticsworkfromanywherehardwarereadinessmetric-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceManagement.userExperienceAnalyticsWorkFromAnywhereMetric API from Microsoft Graph — 6 operation(s) for devicemanagement.userexperienceanalyticsworkfromanywheremetric.
-  name: Microsoft Graph Device Management.user Experience Analytics Work From Anywhere Metric API
-  slug: microsoft-graph-devicemanagement-userexperienceanalyticsworkfromanywheremetric-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceManagement.userExperienceAnalyticsWorkFromAnywhereModelPerformance API from Microsoft Graph — 3 operation(s) for devicemanagement.userexperienceanalyticsworkfromanywheremodelperformance.
-  name: Microsoft Graph deviceManagement.userExperienceAnalyticsWorkFromAnywhereModelPerformance API
-  slug: microsoft-graph-devicemanagement-userexperienceanalyticsworkfromanywheremodelperformance-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceManagement.virtualEndpoint API from Microsoft Graph — 46 operation(s) for devicemanagement.virtualendpoint.
-  name: Microsoft Graph Device Management.virtual Endpoint API
-  slug: microsoft-graph-devicemanagement-virtualendpoint-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceManagement.windowsAutopilotDeviceIdentity API from Microsoft Graph — 6 operation(s) for devicemanagement.windowsautopilotdeviceidentity.
-  name: Microsoft Graph Device Management.windows Autopilot Device Identity API
-  slug: microsoft-graph-devicemanagement-windowsautopilotdeviceidentity-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceManagement.windowsInformationProtectionAppLearningSummary API from Microsoft Graph — 3 operation(s) for devicemanagement.windowsinformationprotectionapplearningsummary.
-  name: Microsoft Graph Device Management.windows Information Protection App Learning Summary API
-  slug: microsoft-graph-devicemanagement-windowsinformationprotectionapplearningsummary-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceManagement.windowsInformationProtectionNetworkLearningSummary API from Microsoft Graph — 3 operation(s) for devicemanagement.windowsinformationprotectionnetworklearningsummary.
-  name: Microsoft Graph Device Management.windows Information Protection Network Learning Summary API
-  slug: microsoft-graph-devicemanagement-windowsinformationprotectionnetworklearningsummary-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The deviceManagement.windowsMalwareInformation API from Microsoft Graph — 6 operation(s) for devicemanagement.windowsmalwareinformation.
-  name: Microsoft Graph Device Management.windows Malware Information API
-  slug: microsoft-graph-devicemanagement-windowsmalwareinformation-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The devices.device.Actions API from Microsoft Graph — 8 operation(s) for devices.device.actions.
-  name: Microsoft Graph Devices.device.Actions API
-  slug: microsoft-graph-devices-device-actions-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Devices.device API from Microsoft Graph — 4 operation(s) for devices.device.
-  name: Microsoft Graph Devices.device API
-  slug: microsoft-graph-devices-device-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The devices.device.Functions API from Microsoft Graph — 1 operation(s) for devices.device.functions.
-  name: Microsoft Graph Devices.device.Functions API
-  slug: microsoft-graph-devices-device-functions-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The devices.directoryObject API from Microsoft Graph — 50 operation(s) for devices.directoryobject.
-  name: Microsoft Graph Devices.directory Object API
-  slug: microsoft-graph-devices-directoryobject-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Devices.extension API from Microsoft Graph — 3 operation(s) for devices.extension.
-  name: Microsoft Graph Devices.extension API
-  slug: microsoft-graph-devices-extension-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The directory.administrativeUnit API from Microsoft Graph — 32 operation(s) for directory.administrativeunit.
-  name: Microsoft Graph Directory.administrative Unit API
-  slug: microsoft-graph-directory-administrativeunit-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The directory.attributeSet API from Microsoft Graph — 3 operation(s) for directory.attributeset.
-  name: Microsoft Graph Directory.attribute Set API
-  slug: microsoft-graph-directory-attributeset-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The directory.companySubscription API from Microsoft Graph — 4 operation(s) for directory.companysubscription.
-  name: Microsoft Graph Directory.company Subscription API
-  slug: microsoft-graph-directory-companysubscription-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The directory.customSecurityAttributeDefinition API from Microsoft Graph — 6 operation(s) for directory.customsecurityattributedefinition.
-  name: Microsoft Graph Directory.custom Security Attribute Definition API
-  slug: microsoft-graph-directory-customsecurityattributedefinition-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The directory.deviceLocalCredentialInfo API from Microsoft Graph — 3 operation(s) for directory.devicelocalcredentialinfo.
-  name: Microsoft Graph Directory.device Local Credential Info API
-  slug: microsoft-graph-directory-devicelocalcredentialinfo-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Directory.directory API from Microsoft Graph — 1 operation(s) for directory.directory.
-  name: Microsoft Graph Directory.directory API
-  slug: microsoft-graph-directory-directory-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The directory.directoryObject API from Microsoft Graph — 29 operation(s) for directory.directoryobject.
-  name: Microsoft Graph Directory.directory Object API
-  slug: microsoft-graph-directory-directoryobject-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The directory.identityProviderBase API from Microsoft Graph — 4 operation(s) for directory.identityproviderbase.
-  name: Microsoft Graph Directory.identity Provider Base API
-  slug: microsoft-graph-directory-identityproviderbase-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The directory.onPremisesDirectorySynchronization API from Microsoft Graph — 3 operation(s) for directory.onpremisesdirectorysynchronization.
-  name: Microsoft Graph Directory.on Premises Directory Synchronization API
-  slug: microsoft-graph-directory-onpremisesdirectorysynchronization-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The directory.publicKeyInfrastructureRoot API from Microsoft Graph — 8 operation(s) for directory.publickeyinfrastructureroot.
-  name: Microsoft Graph Directory.public Key Infrastructure Root API
-  slug: microsoft-graph-directory-publickeyinfrastructureroot-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The directoryObjects.directoryObject.Actions API from Microsoft Graph — 8 operation(s) for directoryobjects.directoryobject.actions.
-  name: Microsoft Graph Directory Objects.directory Object.Actions API
-  slug: microsoft-graph-directoryobjects-directoryobject-actions-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The directoryObjects.directoryObject API from Microsoft Graph — 3 operation(s) for directoryobjects.directoryobject.
-  name: Microsoft Graph Directory Objects.directory Object API
-  slug: microsoft-graph-directoryobjects-directoryobject-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The directoryObjects.directoryObject.Functions API from Microsoft Graph — 1 operation(s) for directoryobjects.directoryobject.functions.
-  name: Microsoft Graph Directory Objects.directory Object.Functions API
-  slug: microsoft-graph-directoryobjects-directoryobject-functions-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The directoryRoles.directoryObject API from Microsoft Graph — 22 operation(s) for directoryroles.directoryobject.
-  name: Microsoft Graph Directory Roles.directory Object API
-  slug: microsoft-graph-directoryroles-directoryobject-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The directoryRoles.directoryRole.Actions API from Microsoft Graph — 8 operation(s) for directoryroles.directoryrole.actions.
-  name: Microsoft Graph Directory Roles.directory Role.Actions API
-  slug: microsoft-graph-directoryroles-directoryrole-actions-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The directoryRoles.directoryRole API from Microsoft Graph — 4 operation(s) for directoryroles.directoryrole.
-  name: Microsoft Graph Directory Roles.directory Role API
-  slug: microsoft-graph-directoryroles-directoryrole-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The directoryRoles.directoryRole.Functions API from Microsoft Graph — 1 operation(s) for directoryroles.directoryrole.functions.
-  name: Microsoft Graph Directory Roles.directory Role.Functions API
-  slug: microsoft-graph-directoryroles-directoryrole-functions-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The directoryRoles.scopedRoleMembership API from Microsoft Graph — 3 operation(s) for directoryroles.scopedrolemembership.
-  name: Microsoft Graph Directory Roles.scoped Role Membership API
-  slug: microsoft-graph-directoryroles-scopedrolemembership-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The directoryRoleTemplates.directoryRoleTemplate.Actions API from Microsoft Graph — 8 operation(s) for directoryroletemplates.directoryroletemplate.actions.
-  name: Microsoft Graph Directory Role Templates.directory Role Template.Actions API
-  slug: microsoft-graph-directoryroletemplates-directoryroletemplate-actions-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The directoryRoleTemplates.directoryRoleTemplate API from Microsoft Graph — 3 operation(s) for directoryroletemplates.directoryroletemplate.
-  name: Microsoft Graph Directory Role Templates.directory Role Template API
-  slug: microsoft-graph-directoryroletemplates-directoryroletemplate-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The directoryRoleTemplates.directoryRoleTemplate.Functions API from Microsoft Graph — 1 operation(s) for directoryroletemplates.directoryroletemplate.functions.
-  name: Microsoft Graph Directory Role Templates.directory Role Template.Functions API
-  slug: microsoft-graph-directoryroletemplates-directoryroletemplate-functions-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The domainDnsRecords.domainDnsRecord API from Microsoft Graph — 3 operation(s) for domaindnsrecords.domaindnsrecord.
-  name: Microsoft Graph Domain Dns Records.domain Dns Record API
-  slug: microsoft-graph-domaindnsrecords-domaindnsrecord-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The domains.directoryObject API from Microsoft Graph — 3 operation(s) for domains.directoryobject.
-  name: Microsoft Graph Domains.directory Object API
-  slug: microsoft-graph-domains-directoryobject-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The domains.domain.Actions API from Microsoft Graph — 3 operation(s) for domains.domain.actions.
-  name: Microsoft Graph Domains.domain.Actions API
-  slug: microsoft-graph-domains-domain-actions-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Domains.domain API from Microsoft Graph — 4 operation(s) for domains.domain.
-  name: Microsoft Graph Domains.domain API
-  slug: microsoft-graph-domains-domain-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The domains.domainDnsRecord API from Microsoft Graph — 6 operation(s) for domains.domaindnsrecord.
-  name: Microsoft Graph Domains.domain Dns Record API
-  slug: microsoft-graph-domains-domaindnsrecord-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The domains.internalDomainFederation API from Microsoft Graph — 3 operation(s) for domains.internaldomainfederation.
-  name: Microsoft Graph Domains.internal Domain Federation API
-  slug: microsoft-graph-domains-internaldomainfederation-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The drives.drive.Actions API from Microsoft Graph — 135 operation(s) for drives.drive.actions.
-  name: Microsoft Graph Drives.drive.Actions API
-  slug: microsoft-graph-drives-drive-actions-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Drives.drive API from Microsoft Graph — 2 operation(s) for drives.drive.
-  name: Microsoft Graph Drives.drive API
-  slug: microsoft-graph-drives-drive-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The drives.drive.Functions API from Microsoft Graph — 599 operation(s) for drives.drive.functions.
-  name: Microsoft Graph Drives.drive.Functions API
-  slug: microsoft-graph-drives-drive-functions-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The drives.driveItem API from Microsoft Graph — 790 operation(s) for drives.driveitem.
-  name: Microsoft Graph Drives.drive Item API
-  slug: microsoft-graph-drives-driveitem-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Drives.list API from Microsoft Graph — 76 operation(s) for drives.list.
-  name: Microsoft Graph Drives.list API
-  slug: microsoft-graph-drives-list-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Drives.user API from Microsoft Graph — 8 operation(s) for drives.user.
-  name: Microsoft Graph Drives.user API
-  slug: microsoft-graph-drives-user-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The education.educationClass API from Microsoft Graph — 90 operation(s) for education.educationclass.
-  name: Microsoft Graph Education.education Class API
-  slug: microsoft-graph-education-educationclass-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The education.educationRoot API from Microsoft Graph — 1 operation(s) for education.educationroot.
-  name: Microsoft Graph Education.education Root API
-  slug: microsoft-graph-education-educationroot-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The education.educationSchool API from Microsoft Graph — 13 operation(s) for education.educationschool.
-  name: Microsoft Graph Education.education School API
-  slug: microsoft-graph-education-educationschool-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The education.educationUser API from Microsoft Graph — 133 operation(s) for education.educationuser.
-  name: Microsoft Graph Education.education User API
-  slug: microsoft-graph-education-educationuser-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The education.reportsRoot API from Microsoft Graph — 13 operation(s) for education.reportsroot.
-  name: Microsoft Graph Education.reports Root API
-  slug: microsoft-graph-education-reportsroot-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The employeeExperience.community API from Microsoft Graph — 13 operation(s) for employeeexperience.community.
-  name: Microsoft Graph Employee Experience.community API
-  slug: microsoft-graph-employeeexperience-community-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The employeeExperience.employeeExperience API from Microsoft Graph — 1 operation(s) for employeeexperience.employeeexperience.
-  name: Microsoft Graph Employee Experience.employee Experience API
-  slug: microsoft-graph-employeeexperience-employeeexperience-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The employeeExperience.engagementAsyncOperation API from Microsoft Graph — 3 operation(s) for employeeexperience.engagementasyncoperation.
-  name: Microsoft Graph Employee Experience.engagement Async Operation API
-  slug: microsoft-graph-employeeexperience-engagementasyncoperation-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The employeeExperience.engagementRole API from Microsoft Graph — 10 operation(s) for employeeexperience.engagementrole.
-  name: Microsoft Graph Employee Experience.engagement Role API
-  slug: microsoft-graph-employeeexperience-engagementrole-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The employeeExperience.learningCourseActivity API from Microsoft Graph — 4 operation(s) for employeeexperience.learningcourseactivity.
-  name: Microsoft Graph Employee Experience.learning Course Activity API
-  slug: microsoft-graph-employeeexperience-learningcourseactivity-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The employeeExperience.learningProvider API from Microsoft Graph — 11 operation(s) for employeeexperience.learningprovider.
-  name: Microsoft Graph Employee Experience.learning Provider API
-  slug: microsoft-graph-employeeexperience-learningprovider-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The External.external API from Microsoft Graph — 1 operation(s) for external.external.
-  name: Microsoft Graph External.external API
-  slug: microsoft-graph-external-external-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The external.externalConnection API from Microsoft Graph — 21 operation(s) for external.externalconnection.
-  name: Microsoft Graph External.external Connection API
-  slug: microsoft-graph-external-externalconnection-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The filterOperators.filterOperatorSchema API from Microsoft Graph — 3 operation(s) for filteroperators.filteroperatorschema.
-  name: Microsoft Graph Filter Operators.filter Operator Schema API
-  slug: microsoft-graph-filteroperators-filteroperatorschema-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The functions.attributeMappingFunctionSchema API from Microsoft Graph — 3 operation(s) for functions.attributemappingfunctionschema.
-  name: Microsoft Graph Functions.attribute Mapping Function Schema API
-  slug: microsoft-graph-functions-attributemappingfunctionschema-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The groupLifecyclePolicies.groupLifecyclePolicy.Actions API from Microsoft Graph — 2 operation(s) for grouplifecyclepolicies.grouplifecyclepolicy.actions.
-  name: Microsoft Graph Group Lifecycle Policies.group Lifecycle Policy.Actions API
-  slug: microsoft-graph-grouplifecyclepolicies-grouplifecyclepolicy-actions-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The groupLifecyclePolicies.groupLifecyclePolicy API from Microsoft Graph — 3 operation(s) for grouplifecyclepolicies.grouplifecyclepolicy.
-  name: Microsoft Graph Group Lifecycle Policies.group Lifecycle Policy API
-  slug: microsoft-graph-grouplifecyclepolicies-grouplifecyclepolicy-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The groups.appRoleAssignment API from Microsoft Graph — 3 operation(s) for groups.approleassignment.
-  name: Microsoft Graph Groups.app Role Assignment API
-  slug: microsoft-graph-groups-approleassignment-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Groups.calendar API from Microsoft Graph — 31 operation(s) for groups.calendar.
-  name: Microsoft Graph Groups.calendar API
-  slug: microsoft-graph-groups-calendar-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Groups.conversation API from Microsoft Graph — 29 operation(s) for groups.conversation.
-  name: Microsoft Graph Groups.conversation API
-  slug: microsoft-graph-groups-conversation-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The groups.conversationThread API from Microsoft Graph — 26 operation(s) for groups.conversationthread.
-  name: Microsoft Graph Groups.conversation Thread API
-  slug: microsoft-graph-groups-conversationthread-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The groups.directoryObject API from Microsoft Graph — 113 operation(s) for groups.directoryobject.
-  name: Microsoft Graph Groups.directory Object API
-  slug: microsoft-graph-groups-directoryobject-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Groups.drive API from Microsoft Graph — 4 operation(s) for groups.drive.
-  name: Microsoft Graph Groups.drive API
-  slug: microsoft-graph-groups-drive-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Groups.event API from Microsoft Graph — 24 operation(s) for groups.event.
-  name: Microsoft Graph Groups.event API
-  slug: microsoft-graph-groups-event-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Groups.extension API from Microsoft Graph — 3 operation(s) for groups.extension.
-  name: Microsoft Graph Groups.extension API
-  slug: microsoft-graph-groups-extension-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The groups.group.Actions API from Microsoft Graph — 18 operation(s) for groups.group.actions.
-  name: Microsoft Graph Groups.group.Actions API
-  slug: microsoft-graph-groups-group-actions-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Groups.group API from Microsoft Graph — 4 operation(s) for groups.group.
-  name: Microsoft Graph Groups.group API
-  slug: microsoft-graph-groups-group-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The groups.group.Functions API from Microsoft Graph — 4 operation(s) for groups.group.functions.
-  name: Microsoft Graph Groups.group.Functions API
-  slug: microsoft-graph-groups-group-functions-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The groups.groupLifecyclePolicy API from Microsoft Graph — 5 operation(s) for groups.grouplifecyclepolicy.
-  name: Microsoft Graph Groups.group Lifecycle Policy API
-  slug: microsoft-graph-groups-grouplifecyclepolicy-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The groups.groupSetting API from Microsoft Graph — 3 operation(s) for groups.groupsetting.
-  name: Microsoft Graph Groups.group Setting API
-  slug: microsoft-graph-groups-groupsetting-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Groups.onenote API from Microsoft Graph — 103 operation(s) for groups.onenote.
-  name: Microsoft Graph Groups.onenote API
-  slug: microsoft-graph-groups-onenote-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The groups.onPremisesSyncBehavior API from Microsoft Graph — 1 operation(s) for groups.onpremisessyncbehavior.
-  name: Microsoft Graph Groups.on Premises Sync Behavior API
-  slug: microsoft-graph-groups-onpremisessyncbehavior-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The groups.plannerGroup API from Microsoft Graph — 22 operation(s) for groups.plannergroup.
-  name: Microsoft Graph Groups.planner Group API
-  slug: microsoft-graph-groups-plannergroup-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The groups.profilePhoto API from Microsoft Graph — 5 operation(s) for groups.profilephoto.
-  name: Microsoft Graph Groups.profile Photo API
-  slug: microsoft-graph-groups-profilephoto-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The groups.resourceSpecificPermissionGrant API from Microsoft Graph — 3 operation(s) for groups.resourcespecificpermissiongrant.
-  name: Microsoft Graph Groups.resource Specific Permission Grant API
-  slug: microsoft-graph-groups-resourcespecificpermissiongrant-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The groups.serviceProvisioningError API from Microsoft Graph — 2 operation(s) for groups.serviceprovisioningerror.
-  name: Microsoft Graph Groups.service Provisioning Error API
-  slug: microsoft-graph-groups-serviceprovisioningerror-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Groups.site API from Microsoft Graph — 626 operation(s) for groups.site.
-  name: Microsoft Graph Groups.site API
-  slug: microsoft-graph-groups-site-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Groups.team API from Microsoft Graph — 193 operation(s) for groups.team.
-  name: Microsoft Graph Groups.team API
-  slug: microsoft-graph-groups-team-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The groupSettings.groupSetting API from Microsoft Graph — 3 operation(s) for groupsettings.groupsetting.
-  name: Microsoft Graph Group Settings.group Setting API
-  slug: microsoft-graph-groupsettings-groupsetting-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The groupSettingTemplates.groupSettingTemplate.Actions API from Microsoft Graph — 8 operation(s) for groupsettingtemplates.groupsettingtemplate.actions.
-  name: Microsoft Graph Group Setting Templates.group Setting Template.Actions API
-  slug: microsoft-graph-groupsettingtemplates-groupsettingtemplate-actions-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The groupSettingTemplates.groupSettingTemplate API from Microsoft Graph — 3 operation(s) for groupsettingtemplates.groupsettingtemplate.
-  name: Microsoft Graph Group Setting Templates.group Setting Template API
-  slug: microsoft-graph-groupsettingtemplates-groupsettingtemplate-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The groupSettingTemplates.groupSettingTemplate.Functions API from Microsoft Graph — 1 operation(s) for groupsettingtemplates.groupsettingtemplate.functions.
-  name: Microsoft Graph Group Setting Templates.group Setting Template.Functions API
-  slug: microsoft-graph-groupsettingtemplates-groupsettingtemplate-functions-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The identity.authenticationEventListener API from Microsoft Graph — 3 operation(s) for identity.authenticationeventlistener.
-  name: Microsoft Graph Identity.authentication Event Listener API
-  slug: microsoft-graph-identity-authenticationeventlistener-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The identity.authenticationEventsFlow API from Microsoft Graph — 26 operation(s) for identity.authenticationeventsflow.
-  name: Microsoft Graph Identity.authentication Events Flow API
-  slug: microsoft-graph-identity-authenticationeventsflow-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The identity.b2xIdentityUserFlow API from Microsoft Graph — 34 operation(s) for identity.b2xidentityuserflow.
-  name: Microsoft Graph Identity.b2x Identity User Flow API
-  slug: microsoft-graph-identity-b2xidentityuserflow-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The identity.conditionalAccessRoot API from Microsoft Graph — 25 operation(s) for identity.conditionalaccessroot.
-  name: Microsoft Graph Identity.conditional Access Root API
-  slug: microsoft-graph-identity-conditionalaccessroot-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The identity.customAuthenticationExtension API from Microsoft Graph — 5 operation(s) for identity.customauthenticationextension.
-  name: Microsoft Graph Identity.custom Authentication Extension API
-  slug: microsoft-graph-identity-customauthenticationextension-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The identity.identityApiConnector API from Microsoft Graph — 4 operation(s) for identity.identityapiconnector.
-  name: Microsoft Graph Identity.identity API Connector API
-  slug: microsoft-graph-identity-identityapiconnector-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The identity.identityContainer API from Microsoft Graph — 1 operation(s) for identity.identitycontainer.
-  name: Microsoft Graph Identity.identity Container API
-  slug: microsoft-graph-identity-identitycontainer-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The identity.identityProviderBase API from Microsoft Graph — 4 operation(s) for identity.identityproviderbase.
-  name: Microsoft Graph Identity.identity Provider Base API
-  slug: microsoft-graph-identity-identityproviderbase-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The identity.identityUserFlowAttribute API from Microsoft Graph — 3 operation(s) for identity.identityuserflowattribute.
-  name: Microsoft Graph Identity.identity User Flow Attribute API
-  slug: microsoft-graph-identity-identityuserflowattribute-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The identity.riskPreventionContainer API from Microsoft Graph — 12 operation(s) for identity.riskpreventioncontainer.
-  name: Microsoft Graph Identity.risk Prevention Container API
-  slug: microsoft-graph-identity-riskpreventioncontainer-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The identityGovernance.accessReviewSet API from Microsoft Graph — 45 operation(s) for identitygovernance.accessreviewset.
-  name: Microsoft Graph Identity Governance.access Review Set API
-  slug: microsoft-graph-identitygovernance-accessreviewset-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The identityGovernance.appConsentApprovalRoute API from Microsoft Graph — 13 operation(s) for identitygovernance.appconsentapprovalroute.
-  name: Microsoft Graph Identity Governance.app Consent Approval Route API
-  slug: microsoft-graph-identitygovernance-appconsentapprovalroute-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The identityGovernance.entitlementManagement API from Microsoft Graph — 390 operation(s) for identitygovernance.entitlementmanagement.
-  name: Microsoft Graph Identity Governance.entitlement Management API
-  slug: microsoft-graph-identitygovernance-entitlementmanagement-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The identityGovernance.identityGovernance API from Microsoft Graph — 1 operation(s) for identitygovernance.identitygovernance.
-  name: Microsoft Graph Identity Governance.identity Governance API
-  slug: microsoft-graph-identitygovernance-identitygovernance-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The identityGovernance.lifecycleWorkflowsContainer API from Microsoft Graph — 285 operation(s) for identitygovernance.lifecycleworkflowscontainer.
-  name: Microsoft Graph Identity Governance.lifecycle Workflows Container API
-  slug: microsoft-graph-identitygovernance-lifecycleworkflowscontainer-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The identityGovernance.privilegedAccessRoot API from Microsoft Graph — 64 operation(s) for identitygovernance.privilegedaccessroot.
-  name: Microsoft Graph Identity Governance.privileged Access Root API
-  slug: microsoft-graph-identitygovernance-privilegedaccessroot-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The identityGovernance.termsOfUseContainer API from Microsoft Graph — 23 operation(s) for identitygovernance.termsofusecontainer.
-  name: Microsoft Graph Identity Governance.terms Of Use Container API
-  slug: microsoft-graph-identitygovernance-termsofusecontainer-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The identityProtection.identityProtectionRoot API from Microsoft Graph — 1 operation(s) for identityprotection.identityprotectionroot.
-  name: Microsoft Graph Identity Protection.identity Protection Root API
-  slug: microsoft-graph-identityprotection-identityprotectionroot-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The identityProtection.riskDetection API from Microsoft Graph — 3 operation(s) for identityprotection.riskdetection.
-  name: Microsoft Graph Identity Protection.risk Detection API
-  slug: microsoft-graph-identityprotection-riskdetection-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The identityProtection.riskyServicePrincipal API from Microsoft Graph — 8 operation(s) for identityprotection.riskyserviceprincipal.
-  name: Microsoft Graph Identity Protection.risky Service Principal API
-  slug: microsoft-graph-identityprotection-riskyserviceprincipal-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The identityProtection.riskyUser API from Microsoft Graph — 9 operation(s) for identityprotection.riskyuser.
-  name: Microsoft Graph Identity Protection.risky User API
-  slug: microsoft-graph-identityprotection-riskyuser-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The identityProtection.servicePrincipalRiskDetection API from Microsoft Graph — 3 operation(s) for identityprotection.serviceprincipalriskdetection.
-  name: Microsoft Graph Identity Protection.service Principal Risk Detection API
-  slug: microsoft-graph-identityprotection-serviceprincipalriskdetection-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The identityProviders.identityProvider API from Microsoft Graph — 3 operation(s) for identityproviders.identityprovider.
-  name: Microsoft Graph Identity Providers.identity Provider API
-  slug: microsoft-graph-identityproviders-identityprovider-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The identityProviders.identityProvider.Functions API from Microsoft Graph — 1 operation(s) for identityproviders.identityprovider.functions.
-  name: Microsoft Graph Identity Providers.identity Provider.Functions API
-  slug: microsoft-graph-identityproviders-identityprovider-functions-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The informationProtection.bitlocker API from Microsoft Graph — 4 operation(s) for informationprotection.bitlocker.
-  name: Microsoft Graph Information Protection.bitlocker API
-  slug: microsoft-graph-informationprotection-bitlocker-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The informationProtection.informationProtection API from Microsoft Graph — 1 operation(s) for informationprotection.informationprotection.
-  name: Microsoft Graph Information Protection.information Protection API
-  slug: microsoft-graph-informationprotection-informationprotection-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The informationProtection.threatAssessmentRequest API from Microsoft Graph — 6 operation(s) for informationprotection.threatassessmentrequest.
-  name: Microsoft Graph Information Protection.threat Assessment Request API
-  slug: microsoft-graph-informationprotection-threatassessmentrequest-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The invitations.directoryObject API from Microsoft Graph — 3 operation(s) for invitations.directoryobject.
-  name: Microsoft Graph Invitations.directory Object API
-  slug: microsoft-graph-invitations-directoryobject-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Invitations.invitation API from Microsoft Graph — 2 operation(s) for invitations.invitation.
-  name: Microsoft Graph Invitations.invitation API
-  slug: microsoft-graph-invitations-invitation-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Invitations.user API from Microsoft Graph — 4 operation(s) for invitations.user.
-  name: Microsoft Graph Invitations.user API
-  slug: microsoft-graph-invitations-user-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The me.agreementAcceptance API from Microsoft Graph — 3 operation(s) for me.agreementacceptance.
-  name: Microsoft Graph Me.agreement Acceptance API
-  slug: microsoft-graph-me-agreementacceptance-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The me.appRoleAssignment API from Microsoft Graph — 3 operation(s) for me.approleassignment.
-  name: Microsoft Graph Me.app Role Assignment API
-  slug: microsoft-graph-me-approleassignment-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Me.authentication API from Microsoft Graph — 40 operation(s) for me.authentication.
-  name: Microsoft Graph Me.authentication API
-  slug: microsoft-graph-me-authentication-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Me.calendar API from Microsoft Graph — 64 operation(s) for me.calendar.
-  name: Microsoft Graph Me.calendar API
-  slug: microsoft-graph-me-calendar-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The me.calendarGroup API from Microsoft Graph — 36 operation(s) for me.calendargroup.
-  name: Microsoft Graph Me.calendar Group API
-  slug: microsoft-graph-me-calendargroup-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Me.chat API from Microsoft Graph — 58 operation(s) for me.chat.
-  name: Microsoft Graph Me.chat API
-  slug: microsoft-graph-me-chat-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The me.cloudClipboardRoot API from Microsoft Graph — 4 operation(s) for me.cloudclipboardroot.
-  name: Microsoft Graph Me.cloud Clipboard Root API
-  slug: microsoft-graph-me-cloudclipboardroot-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The me.cloudPC API from Microsoft Graph — 9 operation(s) for me.cloudpc.
-  name: Microsoft Graph Me.cloud PC API
-  slug: microsoft-graph-me-cloudpc-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Me.contact API from Microsoft Graph — 10 operation(s) for me.contact.
-  name: Microsoft Graph Me.contact API
-  slug: microsoft-graph-me-contact-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The me.contactFolder API from Microsoft Graph — 30 operation(s) for me.contactfolder.
-  name: Microsoft Graph Me.contact Folder API
-  slug: microsoft-graph-me-contactfolder-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The me.deviceManagementTroubleshootingEvent API from Microsoft Graph — 3 operation(s) for me.devicemanagementtroubleshootingevent.
-  name: Microsoft Graph Me.device Management Troubleshooting Event API
-  slug: microsoft-graph-me-devicemanagementtroubleshootingevent-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The me.directoryObject API from Microsoft Graph — 80 operation(s) for me.directoryobject.
-  name: Microsoft Graph Me.directory Object API
-  slug: microsoft-graph-me-directoryobject-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Me.drive API from Microsoft Graph — 4 operation(s) for me.drive.
-  name: Microsoft Graph Me.drive API
-  slug: microsoft-graph-me-drive-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The me.employeeExperienceUser API from Microsoft Graph — 15 operation(s) for me.employeeexperienceuser.
-  name: Microsoft Graph Me.employee Experience User API
-  slug: microsoft-graph-me-employeeexperienceuser-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Me.event API from Microsoft Graph — 24 operation(s) for me.event.
-  name: Microsoft Graph Me.event API
-  slug: microsoft-graph-me-event-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Me.extension API from Microsoft Graph — 3 operation(s) for me.extension.
-  name: Microsoft Graph Me.extension API
-  slug: microsoft-graph-me-extension-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The me.inferenceClassification API from Microsoft Graph — 4 operation(s) for me.inferenceclassification.
-  name: Microsoft Graph Me.inference Classification API
-  slug: microsoft-graph-me-inferenceclassification-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The me.itemInsights API from Microsoft Graph — 14 operation(s) for me.iteminsights.
-  name: Microsoft Graph Me.item Insights API
-  slug: microsoft-graph-me-iteminsights-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The me.licenseDetails API from Microsoft Graph — 4 operation(s) for me.licensedetails.
-  name: Microsoft Graph Me.license Details API
-  slug: microsoft-graph-me-licensedetails-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The me.mailboxSettings API from Microsoft Graph — 1 operation(s) for me.mailboxsettings.
-  name: Microsoft Graph Me.mailbox Settings API
-  slug: microsoft-graph-me-mailboxsettings-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The me.mailFolder API from Microsoft Graph — 64 operation(s) for me.mailfolder.
-  name: Microsoft Graph Me.mail Folder API
-  slug: microsoft-graph-me-mailfolder-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The me.managedAppRegistration API from Microsoft Graph — 3 operation(s) for me.managedappregistration.
-  name: Microsoft Graph Me.managed App Registration API
-  slug: microsoft-graph-me-managedappregistration-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The me.managedDevice API from Microsoft Graph — 38 operation(s) for me.manageddevice.
-  name: Microsoft Graph Me.managed Device API
-  slug: microsoft-graph-me-manageddevice-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Me.message API from Microsoft Graph — 22 operation(s) for me.message.
-  name: Microsoft Graph Me.message API
-  slug: microsoft-graph-me-message-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The me.oAuth2PermissionGrant API from Microsoft Graph — 3 operation(s) for me.oauth2permissiongrant.
-  name: Microsoft Graph Me.o Auth2 Permission Grant API
-  slug: microsoft-graph-me-oauth2permissiongrant-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Me.onenote API from Microsoft Graph — 103 operation(s) for me.onenote.
-  name: Microsoft Graph Me.onenote API
-  slug: microsoft-graph-me-onenote-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The me.onlineMeeting API from Microsoft Graph — 27 operation(s) for me.onlinemeeting.
-  name: Microsoft Graph Me.online Meeting API
-  slug: microsoft-graph-me-onlinemeeting-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The me.outlookUser API from Microsoft Graph — 7 operation(s) for me.outlookuser.
-  name: Microsoft Graph Me.outlook User API
-  slug: microsoft-graph-me-outlookuser-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Me.person API from Microsoft Graph — 3 operation(s) for me.person.
-  name: Microsoft Graph Me.person API
-  slug: microsoft-graph-me-person-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The me.plannerUser API from Microsoft Graph — 29 operation(s) for me.planneruser.
-  name: Microsoft Graph Me.planner User API
-  slug: microsoft-graph-me-planneruser-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Me.presence API from Microsoft Graph — 6 operation(s) for me.presence.
-  name: Microsoft Graph Me.presence API
-  slug: microsoft-graph-me-presence-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The me.profilePhoto API from Microsoft Graph — 5 operation(s) for me.profilephoto.
-  name: Microsoft Graph Me.profile Photo API
-  slug: microsoft-graph-me-profilephoto-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The me.resourceSpecificPermissionGrant API from Microsoft Graph — 3 operation(s) for me.resourcespecificpermissiongrant.
-  name: Microsoft Graph Me.resource Specific Permission Grant API
-  slug: microsoft-graph-me-resourcespecificpermissiongrant-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The me.scopedRoleMembership API from Microsoft Graph — 3 operation(s) for me.scopedrolemembership.
-  name: Microsoft Graph Me.scoped Role Membership API
-  slug: microsoft-graph-me-scopedrolemembership-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The me.serviceProvisioningError API from Microsoft Graph — 2 operation(s) for me.serviceprovisioningerror.
-  name: Microsoft Graph Me.service Provisioning Error API
-  slug: microsoft-graph-me-serviceprovisioningerror-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Me.site API from Microsoft Graph — 5 operation(s) for me.site.
-  name: Microsoft Graph Me.site API
-  slug: microsoft-graph-me-site-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Me.team API from Microsoft Graph — 196 operation(s) for me.team.
-  name: Microsoft Graph Me.team API
-  slug: microsoft-graph-me-team-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Me.todo API from Microsoft Graph — 30 operation(s) for me.todo.
-  name: Microsoft Graph Me.todo API
-  slug: microsoft-graph-me-todo-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The me.user.Actions API from Microsoft Graph — 17 operation(s) for me.user.actions.
-  name: Microsoft Graph Me.user.Actions API
-  slug: microsoft-graph-me-user-actions-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Me.user API from Microsoft Graph — 1 operation(s) for me.user.
-  name: Microsoft Graph Me.user API
-  slug: microsoft-graph-me-user-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The me.user.Functions API from Microsoft Graph — 6 operation(s) for me.user.functions.
-  name: Microsoft Graph Me.user.Functions API
-  slug: microsoft-graph-me-user-functions-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The me.userActivity API from Microsoft Graph — 8 operation(s) for me.useractivity.
-  name: Microsoft Graph Me.user Activity API
-  slug: microsoft-graph-me-useractivity-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The me.userDataSecurityAndGovernance API from Microsoft Graph — 20 operation(s) for me.userdatasecurityandgovernance.
-  name: Microsoft Graph Me.user Data Security And Governance API
-  slug: microsoft-graph-me-userdatasecurityandgovernance-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The me.userSettings API from Microsoft Graph — 14 operation(s) for me.usersettings.
-  name: Microsoft Graph Me.user Settings API
-  slug: microsoft-graph-me-usersettings-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The me.userSolutionRoot API from Microsoft Graph — 4 operation(s) for me.usersolutionroot.
-  name: Microsoft Graph Me.user Solution Root API
-  slug: microsoft-graph-me-usersolutionroot-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The me.userTeamwork API from Microsoft Graph — 12 operation(s) for me.userteamwork.
-  name: Microsoft Graph Me.user Teamwork API
-  slug: microsoft-graph-me-userteamwork-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The oauth2PermissionGrants.oAuth2PermissionGrant API from Microsoft Graph — 3 operation(s) for oauth2permissiongrants.oauth2permissiongrant.
-  name: Microsoft Graph Oauth2 Permission Grants.o Auth2 Permission Grant API
-  slug: microsoft-graph-oauth2permissiongrants-oauth2permissiongrant-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The oauth2PermissionGrants.oAuth2PermissionGrant.Functions API from Microsoft Graph — 1 operation(s) for oauth2permissiongrants.oauth2permissiongrant.functions.
-  name: Microsoft Graph Oauth2 Permission Grants.o Auth2 Permission Grant.Functions API
-  slug: microsoft-graph-oauth2permissiongrants-oauth2permissiongrant-functions-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The organization.certificateBasedAuthConfiguration API from Microsoft Graph — 3 operation(s) for organization.certificatebasedauthconfiguration.
-  name: Microsoft Graph Organization.certificate Based Auth Configuration API
-  slug: microsoft-graph-organization-certificatebasedauthconfiguration-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Organization.extension API from Microsoft Graph — 3 operation(s) for organization.extension.
-  name: Microsoft Graph Organization.extension API
-  slug: microsoft-graph-organization-extension-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The organization.organization.Actions API from Microsoft Graph — 9 operation(s) for organization.organization.actions.
-  name: Microsoft Graph Organization.organization.Actions API
-  slug: microsoft-graph-organization-organization-actions-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Organization.organization API from Microsoft Graph — 3 operation(s) for organization.organization.
-  name: Microsoft Graph Organization.organization API
-  slug: microsoft-graph-organization-organization-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The organization.organization.Functions API from Microsoft Graph — 1 operation(s) for organization.organization.functions.
-  name: Microsoft Graph Organization.organization.Functions API
-  slug: microsoft-graph-organization-organization-functions-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The organization.organizationalBranding API from Microsoft Graph — 18 operation(s) for organization.organizationalbranding.
-  name: Microsoft Graph Organization.organizational Branding API
-  slug: microsoft-graph-organization-organizationalbranding-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The permissionGrants.resourceSpecificPermissionGrant.Actions API from Microsoft Graph — 8 operation(s) for permissiongrants.resourcespecificpermissiongrant.actions.
-  name: Microsoft Graph Permission Grants.resource Specific Permission Grant.Actions API
-  slug: microsoft-graph-permissiongrants-resourcespecificpermissiongrant-actions-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The permissionGrants.resourceSpecificPermissionGrant API from Microsoft Graph — 2 operation(s) for permissiongrants.resourcespecificpermissiongrant.
-  name: Microsoft Graph Permission Grants.resource Specific Permission Grant API
-  slug: microsoft-graph-permissiongrants-resourcespecificpermissiongrant-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The permissionGrants.resourceSpecificPermissionGrant.Functions API from Microsoft Graph — 1 operation(s) for permissiongrants.resourcespecificpermissiongrant.functions.
-  name: Microsoft Graph Permission Grants.resource Specific Permission Grant.Functions API
-  slug: microsoft-graph-permissiongrants-resourcespecificpermissiongrant-functions-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The places.buildingMap API from Microsoft Graph — 16 operation(s) for places.buildingmap.
-  name: Microsoft Graph Places.building Map API
-  slug: microsoft-graph-places-buildingmap-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The places.checkInClaim API from Microsoft Graph — 24 operation(s) for places.checkinclaim.
-  name: Microsoft Graph Places.check In Claim API
-  slug: microsoft-graph-places-checkinclaim-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Places.place API from Microsoft Graph — 24 operation(s) for places.place.
-  name: Microsoft Graph Places.place API
-  slug: microsoft-graph-places-place-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The places.place.Functions API from Microsoft Graph — 1 operation(s) for places.place.functions.
-  name: Microsoft Graph Places.place.Functions API
-  slug: microsoft-graph-places-place-functions-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Places.room API from Microsoft Graph — 6 operation(s) for places.room.
-  name: Microsoft Graph Places.room API
-  slug: microsoft-graph-places-room-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Places.workspace API from Microsoft Graph — 6 operation(s) for places.workspace.
-  name: Microsoft Graph Places.workspace API
-  slug: microsoft-graph-places-workspace-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Planner.planner API from Microsoft Graph — 1 operation(s) for planner.planner.
-  name: Microsoft Graph Planner.planner API
-  slug: microsoft-graph-planner-planner-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The planner.plannerBucket API from Microsoft Graph — 10 operation(s) for planner.plannerbucket.
-  name: Microsoft Graph Planner.planner Bucket API
-  slug: microsoft-graph-planner-plannerbucket-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The planner.plannerPlan API from Microsoft Graph — 21 operation(s) for planner.plannerplan.
-  name: Microsoft Graph Planner.planner Plan API
-  slug: microsoft-graph-planner-plannerplan-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The planner.plannerTask API from Microsoft Graph — 7 operation(s) for planner.plannertask.
-  name: Microsoft Graph Planner.planner Task API
-  slug: microsoft-graph-planner-plannertask-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The policies.activityBasedTimeoutPolicy API from Microsoft Graph — 6 operation(s) for policies.activitybasedtimeoutpolicy.
-  name: Microsoft Graph Policies.activity Based Timeout Policy API
-  slug: microsoft-graph-policies-activitybasedtimeoutpolicy-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The policies.adminConsentRequestPolicy API from Microsoft Graph — 1 operation(s) for policies.adminconsentrequestpolicy.
-  name: Microsoft Graph Policies.admin Consent Request Policy API
-  slug: microsoft-graph-policies-adminconsentrequestpolicy-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The policies.appManagementPolicy API from Microsoft Graph — 6 operation(s) for policies.appmanagementpolicy.
-  name: Microsoft Graph Policies.app Management Policy API
-  slug: microsoft-graph-policies-appmanagementpolicy-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The policies.authenticationFlowsPolicy API from Microsoft Graph — 1 operation(s) for policies.authenticationflowspolicy.
-  name: Microsoft Graph Policies.authentication Flows Policy API
-  slug: microsoft-graph-policies-authenticationflowspolicy-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The policies.authenticationMethodsPolicy API from Microsoft Graph — 4 operation(s) for policies.authenticationmethodspolicy.
-  name: Microsoft Graph Policies.authentication Methods Policy API
-  slug: microsoft-graph-policies-authenticationmethodspolicy-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The policies.authenticationStrengthPolicy API from Microsoft Graph — 8 operation(s) for policies.authenticationstrengthpolicy.
-  name: Microsoft Graph Policies.authentication Strength Policy API
-  slug: microsoft-graph-policies-authenticationstrengthpolicy-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The policies.authorizationPolicy API from Microsoft Graph — 1 operation(s) for policies.authorizationpolicy.
-  name: Microsoft Graph Policies.authorization Policy API
-  slug: microsoft-graph-policies-authorizationpolicy-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The policies.claimsMappingPolicy API from Microsoft Graph — 6 operation(s) for policies.claimsmappingpolicy.
-  name: Microsoft Graph Policies.claims Mapping Policy API
-  slug: microsoft-graph-policies-claimsmappingpolicy-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The policies.conditionalAccessPolicy API from Microsoft Graph — 3 operation(s) for policies.conditionalaccesspolicy.
-  name: Microsoft Graph Policies.conditional Access Policy API
-  slug: microsoft-graph-policies-conditionalaccesspolicy-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The policies.crossTenantAccessPolicy API from Microsoft Graph — 10 operation(s) for policies.crosstenantaccesspolicy.
-  name: Microsoft Graph Policies.cross Tenant Access Policy API
-  slug: microsoft-graph-policies-crosstenantaccesspolicy-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The policies.deviceRegistrationPolicy API from Microsoft Graph — 1 operation(s) for policies.deviceregistrationpolicy.
-  name: Microsoft Graph Policies.device Registration Policy API
-  slug: microsoft-graph-policies-deviceregistrationpolicy-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The policies.featureRolloutPolicy API from Microsoft Graph — 7 operation(s) for policies.featurerolloutpolicy.
-  name: Microsoft Graph Policies.feature Rollout Policy API
-  slug: microsoft-graph-policies-featurerolloutpolicy-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The policies.homeRealmDiscoveryPolicy API from Microsoft Graph — 6 operation(s) for policies.homerealmdiscoverypolicy.
-  name: Microsoft Graph Policies.home Realm Discovery Policy API
-  slug: microsoft-graph-policies-homerealmdiscoverypolicy-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The policies.identitySecurityDefaultsEnforcementPolicy API from Microsoft Graph — 1 operation(s) for policies.identitysecuritydefaultsenforcementpolicy.
-  name: Microsoft Graph Policies.identity Security Defaults Enforcement Policy API
-  slug: microsoft-graph-policies-identitysecuritydefaultsenforcementpolicy-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The policies.permissionGrantPolicy API from Microsoft Graph — 9 operation(s) for policies.permissiongrantpolicy.
-  name: Microsoft Graph Policies.permission Grant Policy API
-  slug: microsoft-graph-policies-permissiongrantpolicy-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The policies.policyRoot API from Microsoft Graph — 1 operation(s) for policies.policyroot.
-  name: Microsoft Graph Policies.policy Root API
-  slug: microsoft-graph-policies-policyroot-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The policies.tenantAppManagementPolicy API from Microsoft Graph — 1 operation(s) for policies.tenantappmanagementpolicy.
-  name: Microsoft Graph Policies.tenant App Management Policy API
-  slug: microsoft-graph-policies-tenantappmanagementpolicy-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The policies.tokenIssuancePolicy API from Microsoft Graph — 6 operation(s) for policies.tokenissuancepolicy.
-  name: Microsoft Graph Policies.token Issuance Policy API
-  slug: microsoft-graph-policies-tokenissuancepolicy-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The policies.tokenLifetimePolicy API from Microsoft Graph — 6 operation(s) for policies.tokenlifetimepolicy.
-  name: Microsoft Graph Policies.token Lifetime Policy API
-  slug: microsoft-graph-policies-tokenlifetimepolicy-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The policies.unifiedRoleManagementPolicy API from Microsoft Graph — 9 operation(s) for policies.unifiedrolemanagementpolicy.
-  name: Microsoft Graph Policies.unified Role Management Policy API
-  slug: microsoft-graph-policies-unifiedrolemanagementpolicy-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The policies.unifiedRoleManagementPolicyAssignment API from Microsoft Graph — 4 operation(s) for policies.unifiedrolemanagementpolicyassignment.
-  name: Microsoft Graph Policies.unified Role Management Policy Assignment API
-  slug: microsoft-graph-policies-unifiedrolemanagementpolicyassignment-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Print.print API from Microsoft Graph — 1 operation(s) for print.print.
-  name: Microsoft Graph Print.print API
-  slug: microsoft-graph-print-print-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The print.printConnector API from Microsoft Graph — 3 operation(s) for print.printconnector.
-  name: Microsoft Graph Print.print Connector API
-  slug: microsoft-graph-print-printconnector-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Print.printer API from Microsoft Graph — 32 operation(s) for print.printer.
-  name: Microsoft Graph Print.printer API
-  slug: microsoft-graph-print-printer-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The print.printerShare API from Microsoft Graph — 34 operation(s) for print.printershare.
-  name: Microsoft Graph Print.printer Share API
-  slug: microsoft-graph-print-printershare-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The print.printOperation API from Microsoft Graph — 3 operation(s) for print.printoperation.
-  name: Microsoft Graph Print.print Operation API
-  slug: microsoft-graph-print-printoperation-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The print.printService API from Microsoft Graph — 6 operation(s) for print.printservice.
-  name: Microsoft Graph Print.print Service API
-  slug: microsoft-graph-print-printservice-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The print.printTaskDefinition API from Microsoft Graph — 8 operation(s) for print.printtaskdefinition.
-  name: Microsoft Graph Print.print Task Definition API
-  slug: microsoft-graph-print-printtaskdefinition-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Privacy.privacy API from Microsoft Graph — 1 operation(s) for privacy.privacy.
-  name: Microsoft Graph Privacy.privacy API
-  slug: microsoft-graph-privacy-privacy-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The privacy.subjectRightsRequest API from Microsoft Graph — 23 operation(s) for privacy.subjectrightsrequest.
-  name: Microsoft Graph Privacy.subject Rights Request API
-  slug: microsoft-graph-privacy-subjectrightsrequest-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The reports.authenticationMethodsRoot API from Microsoft Graph — 8 operation(s) for reports.authenticationmethodsroot.
-  name: Microsoft Graph Reports.authentication Methods Root API
-  slug: microsoft-graph-reports-authenticationmethodsroot-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Reports.partners API from Microsoft Graph — 18 operation(s) for reports.partners.
-  name: Microsoft Graph Reports.partners API
-  slug: microsoft-graph-reports-partners-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The reports.printUsageByPrinter API from Microsoft Graph — 6 operation(s) for reports.printusagebyprinter.
-  name: Microsoft Graph Reports.print Usage By Printer API
-  slug: microsoft-graph-reports-printusagebyprinter-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The reports.printUsageByUser API from Microsoft Graph — 6 operation(s) for reports.printusagebyuser.
-  name: Microsoft Graph Reports.print Usage By User API
-  slug: microsoft-graph-reports-printusagebyuser-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The reports.reportRoot API from Microsoft Graph — 1 operation(s) for reports.reportroot.
-  name: Microsoft Graph Reports.report Root API
-  slug: microsoft-graph-reports-reportroot-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The reports.reportRoot.Functions API from Microsoft Graph — 102 operation(s) for reports.reportroot.functions.
-  name: Microsoft Graph Reports.report Root.Functions API
-  slug: microsoft-graph-reports-reportroot-functions-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The reports.securityReportsRoot API from Microsoft Graph — 4 operation(s) for reports.securityreportsroot.
-  name: Microsoft Graph Reports.security Reports Root API
-  slug: microsoft-graph-reports-securityreportsroot-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The roleManagement.rbacApplication API from Microsoft Graph — 150 operation(s) for rolemanagement.rbacapplication.
-  name: Microsoft Graph Role Management.rbac Application API
-  slug: microsoft-graph-rolemanagement-rbacapplication-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The roleManagement.roleManagement API from Microsoft Graph — 1 operation(s) for rolemanagement.rolemanagement.
-  name: Microsoft Graph Role Management.role Management API
-  slug: microsoft-graph-rolemanagement-rolemanagement-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The schemaExtensions.schemaExtension API from Microsoft Graph — 3 operation(s) for schemaextensions.schemaextension.
-  name: Microsoft Graph Schema Extensions.schema Extension API
-  slug: microsoft-graph-schemaextensions-schemaextension-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The scopedRoleMemberships.scopedRoleMembership API from Microsoft Graph — 3 operation(s) for scopedrolememberships.scopedrolemembership.
-  name: Microsoft Graph Scoped Role Memberships.scoped Role Membership API
-  slug: microsoft-graph-scopedrolememberships-scopedrolemembership-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Search.acronym API from Microsoft Graph — 3 operation(s) for search.acronym.
-  name: Microsoft Graph Search.acronym API
-  slug: microsoft-graph-search-acronym-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Search.bookmark API from Microsoft Graph — 3 operation(s) for search.bookmark.
-  name: Microsoft Graph Search.bookmark API
-  slug: microsoft-graph-search-bookmark-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Search.qna API from Microsoft Graph — 3 operation(s) for search.qna.
-  name: Microsoft Graph Search.qna API
-  slug: microsoft-graph-search-qna-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The search.searchEntity.Actions API from Microsoft Graph — 1 operation(s) for search.searchentity.actions.
-  name: Microsoft Graph Search.search Entity.Actions API
-  slug: microsoft-graph-search-searchentity-actions-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The search.searchEntity API from Microsoft Graph — 1 operation(s) for search.searchentity.
-  name: Microsoft Graph Search.search Entity API
-  slug: microsoft-graph-search-searchentity-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Security.alert API from Microsoft Graph — 8 operation(s) for security.alert.
-  name: Microsoft Graph Security.alert API
-  slug: microsoft-graph-security-alert-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The security.attackSimulationRoot API from Microsoft Graph — 40 operation(s) for security.attacksimulationroot.
-  name: Microsoft Graph Security.attack Simulation Root API
-  slug: microsoft-graph-security-attacksimulationroot-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The security.casesRoot API from Microsoft Graph — 82 operation(s) for security.casesroot.
-  name: Microsoft Graph Security.cases Root API
-  slug: microsoft-graph-security-casesroot-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The security.identityContainer API from Microsoft Graph — 22 operation(s) for security.identitycontainer.
-  name: Microsoft Graph Security.identity Container API
-  slug: microsoft-graph-security-identitycontainer-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Security.incident API from Microsoft Graph — 8 operation(s) for security.incident.
-  name: Microsoft Graph Security.incident API
-  slug: microsoft-graph-security-incident-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The security.labelsRoot API from Microsoft Graph — 32 operation(s) for security.labelsroot.
-  name: Microsoft Graph Security.labels Root API
-  slug: microsoft-graph-security-labelsroot-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The security.secureScore API from Microsoft Graph — 3 operation(s) for security.securescore.
-  name: Microsoft Graph Security.secure Score API
-  slug: microsoft-graph-security-securescore-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The security.secureScoreControlProfile API from Microsoft Graph — 3 operation(s) for security.securescorecontrolprofile.
-  name: Microsoft Graph Security.secure Score Control Profile API
-  slug: microsoft-graph-security-securescorecontrolprofile-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The security.security.Actions API from Microsoft Graph — 1 operation(s) for security.security.actions.
-  name: Microsoft Graph Security.security.Actions API
-  slug: microsoft-graph-security-security-actions-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Security.security API from Microsoft Graph — 1 operation(s) for security.security.
-  name: Microsoft Graph Security.security API
-  slug: microsoft-graph-security-security-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The security.subjectRightsRequest API from Microsoft Graph — 23 operation(s) for security.subjectrightsrequest.
-  name: Microsoft Graph Security.subject Rights Request API
-  slug: microsoft-graph-security-subjectrightsrequest-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The security.tenantDataSecurityAndGovernance API from Microsoft Graph — 16 operation(s) for security.tenantdatasecurityandgovernance.
-  name: Microsoft Graph Security.tenant Data Security And Governance API
-  slug: microsoft-graph-security-tenantdatasecurityandgovernance-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The security.threatIntelligence API from Microsoft Graph — 121 operation(s) for security.threatintelligence.
-  name: Microsoft Graph Security.threat Intelligence API
-  slug: microsoft-graph-security-threatintelligence-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The security.triggersRoot API from Microsoft Graph — 5 operation(s) for security.triggersroot.
-  name: Microsoft Graph Security.triggers Root API
-  slug: microsoft-graph-security-triggersroot-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The security.triggerTypesRoot API from Microsoft Graph — 4 operation(s) for security.triggertypesroot.
-  name: Microsoft Graph Security.trigger Types Root API
-  slug: microsoft-graph-security-triggertypesroot-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The servicePrincipals.appManagementPolicy API from Microsoft Graph — 3 operation(s) for serviceprincipals.appmanagementpolicy.
-  name: Microsoft Graph Service Principals.app Management Policy API
-  slug: microsoft-graph-serviceprincipals-appmanagementpolicy-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The servicePrincipals.appRoleAssignment API from Microsoft Graph — 6 operation(s) for serviceprincipals.approleassignment.
-  name: Microsoft Graph Service Principals.app Role Assignment API
-  slug: microsoft-graph-serviceprincipals-approleassignment-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The servicePrincipals.claimsMappingPolicy API from Microsoft Graph — 4 operation(s) for serviceprincipals.claimsmappingpolicy.
-  name: Microsoft Graph Service Principals.claims Mapping Policy API
-  slug: microsoft-graph-serviceprincipals-claimsmappingpolicy-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The servicePrincipals.delegatedPermissionClassification API from Microsoft Graph — 3 operation(s) for serviceprincipals.delegatedpermissionclassification.
-  name: Microsoft Graph Service Principals.delegated Permission Classification API
-  slug: microsoft-graph-serviceprincipals-delegatedpermissionclassification-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The servicePrincipals.directoryObject API from Microsoft Graph — 64 operation(s) for serviceprincipals.directoryobject.
-  name: Microsoft Graph Service Principals.directory Object API
-  slug: microsoft-graph-serviceprincipals-directoryobject-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The servicePrincipals.endpoint API from Microsoft Graph — 3 operation(s) for serviceprincipals.endpoint.
-  name: Microsoft Graph Service Principals.endpoint API
-  slug: microsoft-graph-serviceprincipals-endpoint-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The servicePrincipals.federatedIdentityCredential API from Microsoft Graph — 4 operation(s) for serviceprincipals.federatedidentitycredential.
-  name: Microsoft Graph Service Principals.federated Identity Credential API
-  slug: microsoft-graph-serviceprincipals-federatedidentitycredential-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The servicePrincipals.homeRealmDiscoveryPolicy API from Microsoft Graph — 4 operation(s) for serviceprincipals.homerealmdiscoverypolicy.
-  name: Microsoft Graph Service Principals.home Realm Discovery Policy API
-  slug: microsoft-graph-serviceprincipals-homerealmdiscoverypolicy-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The servicePrincipals.oAuth2PermissionGrant API from Microsoft Graph — 3 operation(s) for serviceprincipals.oauth2permissiongrant.
-  name: Microsoft Graph Service Principals.o Auth2 Permission Grant API
-  slug: microsoft-graph-serviceprincipals-oauth2permissiongrant-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The servicePrincipals.remoteDesktopSecurityConfiguration API from Microsoft Graph — 4 operation(s) for serviceprincipals.remotedesktopsecurityconfiguration.
-  name: Microsoft Graph Service Principals.remote Desktop Security Configuration API
-  slug: microsoft-graph-serviceprincipals-remotedesktopsecurityconfiguration-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The servicePrincipals.servicePrincipal.Actions API from Microsoft Graph — 13 operation(s) for serviceprincipals.serviceprincipal.actions.
-  name: Microsoft Graph Service Principals.service Principal.Actions API
-  slug: microsoft-graph-serviceprincipals-serviceprincipal-actions-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The servicePrincipals.servicePrincipal API from Microsoft Graph — 4 operation(s) for serviceprincipals.serviceprincipal.
-  name: Microsoft Graph Service Principals.service Principal API
-  slug: microsoft-graph-serviceprincipals-serviceprincipal-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The servicePrincipals.servicePrincipal.Functions API from Microsoft Graph — 1 operation(s) for serviceprincipals.serviceprincipal.functions.
-  name: Microsoft Graph Service Principals.service Principal.Functions API
-  slug: microsoft-graph-serviceprincipals-serviceprincipal-functions-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The servicePrincipals.synchronization API from Microsoft Graph — 34 operation(s) for serviceprincipals.synchronization.
-  name: Microsoft Graph Service Principals.synchronization API
-  slug: microsoft-graph-serviceprincipals-synchronization-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The servicePrincipals.tokenIssuancePolicy API from Microsoft Graph — 4 operation(s) for serviceprincipals.tokenissuancepolicy.
-  name: Microsoft Graph Service Principals.token Issuance Policy API
-  slug: microsoft-graph-serviceprincipals-tokenissuancepolicy-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The servicePrincipals.tokenLifetimePolicy API from Microsoft Graph — 4 operation(s) for serviceprincipals.tokenlifetimepolicy.
-  name: Microsoft Graph Service Principals.token Lifetime Policy API
-  slug: microsoft-graph-serviceprincipals-tokenlifetimepolicy-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The shares.driveItem API from Microsoft Graph — 8 operation(s) for shares.driveitem.
-  name: Microsoft Graph Shares.drive Item API
-  slug: microsoft-graph-shares-driveitem-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Shares.list API from Microsoft Graph — 75 operation(s) for shares.list.
-  name: Microsoft Graph Shares.list API
-  slug: microsoft-graph-shares-list-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The shares.listItem API from Microsoft Graph — 1 operation(s) for shares.listitem.
-  name: Microsoft Graph Shares.list Item API
-  slug: microsoft-graph-shares-listitem-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Shares.permission API from Microsoft Graph — 2 operation(s) for shares.permission.
-  name: Microsoft Graph Shares.permission API
-  slug: microsoft-graph-shares-permission-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The shares.sharedDriveItem API from Microsoft Graph — 3 operation(s) for shares.shareddriveitem.
-  name: Microsoft Graph Shares.shared Drive Item API
-  slug: microsoft-graph-shares-shareddriveitem-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Shares.site API from Microsoft Graph — 1 operation(s) for shares.site.
-  name: Microsoft Graph Shares.site API
-  slug: microsoft-graph-shares-site-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Shares.user API from Microsoft Graph — 8 operation(s) for shares.user.
-  name: Microsoft Graph Shares.user API
-  slug: microsoft-graph-shares-user-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The sites.baseItem API from Microsoft Graph — 4 operation(s) for sites.baseitem.
-  name: Microsoft Graph Sites.base Item API
-  slug: microsoft-graph-sites-baseitem-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The sites.baseSitePage API from Microsoft Graph — 43 operation(s) for sites.basesitepage.
-  name: Microsoft Graph Sites.base Site Page API
-  slug: microsoft-graph-sites-basesitepage-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The sites.columnDefinition API from Microsoft Graph — 9 operation(s) for sites.columndefinition.
-  name: Microsoft Graph Sites.column Definition API
-  slug: microsoft-graph-sites-columndefinition-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The sites.contentType API from Microsoft Graph — 26 operation(s) for sites.contenttype.
-  name: Microsoft Graph Sites.content Type API
-  slug: microsoft-graph-sites-contenttype-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Sites.drive API from Microsoft Graph — 6 operation(s) for sites.drive.
-  name: Microsoft Graph Sites.drive API
-  slug: microsoft-graph-sites-drive-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The sites.itemAnalytics API from Microsoft Graph — 12 operation(s) for sites.itemanalytics.
-  name: Microsoft Graph Sites.item Analytics API
-  slug: microsoft-graph-sites-itemanalytics-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Sites.list API from Microsoft Graph — 78 operation(s) for sites.list.
-  name: Microsoft Graph Sites.list API
-  slug: microsoft-graph-sites-list-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Sites.onenote API from Microsoft Graph — 104 operation(s) for sites.onenote.
-  name: Microsoft Graph Sites.onenote API
-  slug: microsoft-graph-sites-onenote-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Sites.permission API from Microsoft Graph — 5 operation(s) for sites.permission.
-  name: Microsoft Graph Sites.permission API
-  slug: microsoft-graph-sites-permission-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The sites.richLongRunningOperation API from Microsoft Graph — 4 operation(s) for sites.richlongrunningoperation.
-  name: Microsoft Graph Sites.rich Long Running Operation API
-  slug: microsoft-graph-sites-richlongrunningoperation-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The sites.site.Actions API from Microsoft Graph — 2 operation(s) for sites.site.actions.
-  name: Microsoft Graph Sites.site.Actions API
-  slug: microsoft-graph-sites-site-actions-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Sites.site API from Microsoft Graph — 7 operation(s) for sites.site.
-  name: Microsoft Graph Sites.site API
-  slug: microsoft-graph-sites-site-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The sites.site.Functions API from Microsoft Graph — 9 operation(s) for sites.site.functions.
-  name: Microsoft Graph Sites.site.Functions API
-  slug: microsoft-graph-sites-site-functions-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Sites.store API from Microsoft Graph — 310 operation(s) for sites.store.
-  name: Microsoft Graph Sites.store API
-  slug: microsoft-graph-sites-store-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Sites.user API from Microsoft Graph — 10 operation(s) for sites.user.
-  name: Microsoft Graph Sites.user API
-  slug: microsoft-graph-sites-user-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The solutions.backupRestoreRoot API from Microsoft Graph — 132 operation(s) for solutions.backuprestoreroot.
-  name: Microsoft Graph Solutions.backup Restore Root API
-  slug: microsoft-graph-solutions-backuprestoreroot-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The solutions.bookingBusiness API from Microsoft Graph — 26 operation(s) for solutions.bookingbusiness.
-  name: Microsoft Graph Solutions.booking Business API
-  slug: microsoft-graph-solutions-bookingbusiness-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The solutions.bookingCurrency API from Microsoft Graph — 3 operation(s) for solutions.bookingcurrency.
-  name: Microsoft Graph Solutions.booking Currency API
-  slug: microsoft-graph-solutions-bookingcurrency-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The solutions.solutionsRoot API from Microsoft Graph — 1 operation(s) for solutions.solutionsroot.
-  name: Microsoft Graph Solutions.solutions Root API
-  slug: microsoft-graph-solutions-solutionsroot-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The solutions.virtualEventsRoot API from Microsoft Graph — 68 operation(s) for solutions.virtualeventsroot.
-  name: Microsoft Graph Solutions.virtual Events Root API
-  slug: microsoft-graph-solutions-virtualeventsroot-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The storage.fileStorage API from Microsoft Graph — 89 operation(s) for storage.filestorage.
-  name: Microsoft Graph Storage.file Storage API
-  slug: microsoft-graph-storage-filestorage-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Storage.storage API from Microsoft Graph — 1 operation(s) for storage.storage.
-  name: Microsoft Graph Storage.storage API
-  slug: microsoft-graph-storage-storage-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The storage.storageSettings API from Microsoft Graph — 5 operation(s) for storage.storagesettings.
-  name: Microsoft Graph Storage.storage Settings API
-  slug: microsoft-graph-storage-storagesettings-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The subscribedSkus.subscribedSku API from Microsoft Graph — 2 operation(s) for subscribedskus.subscribedsku.
-  name: Microsoft Graph Subscribed Skus.subscribed Sku API
-  slug: microsoft-graph-subscribedskus-subscribedsku-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The subscriptions.subscription.Actions API from Microsoft Graph — 1 operation(s) for subscriptions.subscription.actions.
-  name: Microsoft Graph Subscriptions.subscription.Actions API
-  slug: microsoft-graph-subscriptions-subscription-actions-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Subscriptions.subscription API from Microsoft Graph — 2 operation(s) for subscriptions.subscription.
-  name: Microsoft Graph Subscriptions.subscription API
-  slug: microsoft-graph-subscriptions-subscription-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Teams.channel API from Microsoft Graph — 118 operation(s) for teams.channel.
-  name: Microsoft Graph Teams.channel API
-  slug: microsoft-graph-teams-channel-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The teams.conversationMember API from Microsoft Graph — 5 operation(s) for teams.conversationmember.
-  name: Microsoft Graph Teams.conversation Member API
-  slug: microsoft-graph-teams-conversationmember-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Teams.group API from Microsoft Graph — 3 operation(s) for teams.group.
-  name: Microsoft Graph Teams.group API
-  slug: microsoft-graph-teams-group-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The teams.profilePhoto API from Microsoft Graph — 2 operation(s) for teams.profilephoto.
-  name: Microsoft Graph Teams.profile Photo API
-  slug: microsoft-graph-teams-profilephoto-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The teams.resourceSpecificPermissionGrant API from Microsoft Graph — 3 operation(s) for teams.resourcespecificpermissiongrant.
-  name: Microsoft Graph Teams.resource Specific Permission Grant API
-  slug: microsoft-graph-teams-resourcespecificpermissiongrant-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Teams.schedule API from Microsoft Graph — 40 operation(s) for teams.schedule.
-  name: Microsoft Graph Teams.schedule API
-  slug: microsoft-graph-teams-schedule-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The teams.team.Actions API from Microsoft Graph — 5 operation(s) for teams.team.actions.
-  name: Microsoft Graph Teams.team.Actions API
-  slug: microsoft-graph-teams-team-actions-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Teams.team API from Microsoft Graph — 3 operation(s) for teams.team.
-  name: Microsoft Graph Teams.team API
-  slug: microsoft-graph-teams-team-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The teams.team.Functions API from Microsoft Graph — 1 operation(s) for teams.team.functions.
-  name: Microsoft Graph Teams.team.Functions API
-  slug: microsoft-graph-teams-team-functions-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The teams.teamsAppInstallation API from Microsoft Graph — 6 operation(s) for teams.teamsappinstallation.
-  name: Microsoft Graph Teams.teams App Installation API
-  slug: microsoft-graph-teams-teamsappinstallation-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The teams.teamsAsyncOperation API from Microsoft Graph — 3 operation(s) for teams.teamsasyncoperation.
-  name: Microsoft Graph Teams.teams Async Operation API
-  slug: microsoft-graph-teams-teamsasyncoperation-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The teams.teamsTemplate API from Microsoft Graph — 1 operation(s) for teams.teamstemplate.
-  name: Microsoft Graph Teams.teams Template API
-  slug: microsoft-graph-teams-teamstemplate-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The teams.teamworkTag API from Microsoft Graph — 6 operation(s) for teams.teamworktag.
-  name: Microsoft Graph Teams.teamwork Tag API
-  slug: microsoft-graph-teams-teamworktag-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The teamsTemplates.teamsTemplate API from Microsoft Graph — 3 operation(s) for teamstemplates.teamstemplate.
-  name: Microsoft Graph Teams Templates.teams Template API
-  slug: microsoft-graph-teamstemplates-teamstemplate-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The teamwork.deletedChat API from Microsoft Graph — 4 operation(s) for teamwork.deletedchat.
-  name: Microsoft Graph Teamwork.deleted Chat API
-  slug: microsoft-graph-teamwork-deletedchat-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The teamwork.deletedTeam API from Microsoft Graph — 62 operation(s) for teamwork.deletedteam.
-  name: Microsoft Graph Teamwork.deleted Team API
-  slug: microsoft-graph-teamwork-deletedteam-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The teamwork.teamsAppSettings API from Microsoft Graph — 1 operation(s) for teamwork.teamsappsettings.
-  name: Microsoft Graph Teamwork.teams App Settings API
-  slug: microsoft-graph-teamwork-teamsappsettings-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The teamwork.teamwork.Actions API from Microsoft Graph — 1 operation(s) for teamwork.teamwork.actions.
-  name: Microsoft Graph Teamwork.teamwork.Actions API
-  slug: microsoft-graph-teamwork-teamwork-actions-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Teamwork.teamwork API from Microsoft Graph — 1 operation(s) for teamwork.teamwork.
-  name: Microsoft Graph Teamwork.teamwork API
-  slug: microsoft-graph-teamwork-teamwork-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The teamwork.workforceIntegration API from Microsoft Graph — 3 operation(s) for teamwork.workforceintegration.
-  name: Microsoft Graph Teamwork.workforce Integration API
-  slug: microsoft-graph-teamwork-workforceintegration-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The tenantRelationships.delegatedAdminCustomer API from Microsoft Graph — 6 operation(s) for tenantrelationships.delegatedadmincustomer.
-  name: Microsoft Graph Tenant Relationships.delegated Admin Customer API
-  slug: microsoft-graph-tenantrelationships-delegatedadmincustomer-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The tenantRelationships.delegatedAdminRelationship API from Microsoft Graph — 12 operation(s) for tenantrelationships.delegatedadminrelationship.
-  name: Microsoft Graph Tenant Relationships.delegated Admin Relationship API
-  slug: microsoft-graph-tenantrelationships-delegatedadminrelationship-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The tenantRelationships.multiTenantOrganization API from Microsoft Graph — 5 operation(s) for tenantrelationships.multitenantorganization.
-  name: Microsoft Graph Tenant Relationships.multi Tenant Organization API
-  slug: microsoft-graph-tenantrelationships-multitenantorganization-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The tenantRelationships.tenantRelationship API from Microsoft Graph — 1 operation(s) for tenantrelationships.tenantrelationship.
-  name: Microsoft Graph Tenant Relationships.tenant Relationship API
-  slug: microsoft-graph-tenantrelationships-tenantrelationship-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The tenantRelationships.tenantRelationship.Functions API from Microsoft Graph — 2 operation(s) for tenantrelationships.tenantrelationship.functions.
-  name: Microsoft Graph Tenant Relationships.tenant Relationship.Functions API
-  slug: microsoft-graph-tenantrelationships-tenantrelationship-functions-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The users.agreementAcceptance API from Microsoft Graph — 3 operation(s) for users.agreementacceptance.
-  name: Microsoft Graph Users.agreement Acceptance API
-  slug: microsoft-graph-users-agreementacceptance-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The users.appRoleAssignment API from Microsoft Graph — 3 operation(s) for users.approleassignment.
-  name: Microsoft Graph Users.app Role Assignment API
-  slug: microsoft-graph-users-approleassignment-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Users.authentication API from Microsoft Graph — 40 operation(s) for users.authentication.
-  name: Microsoft Graph Users.authentication API
-  slug: microsoft-graph-users-authentication-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Users.calendar API from Microsoft Graph — 64 operation(s) for users.calendar.
-  name: Microsoft Graph Users.calendar API
-  slug: microsoft-graph-users-calendar-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The users.calendarGroup API from Microsoft Graph — 36 operation(s) for users.calendargroup.
-  name: Microsoft Graph Users.calendar Group API
-  slug: microsoft-graph-users-calendargroup-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Users.chat API from Microsoft Graph — 58 operation(s) for users.chat.
-  name: Microsoft Graph Users.chat API
-  slug: microsoft-graph-users-chat-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The users.cloudClipboardRoot API from Microsoft Graph — 4 operation(s) for users.cloudclipboardroot.
-  name: Microsoft Graph Users.cloud Clipboard Root API
-  slug: microsoft-graph-users-cloudclipboardroot-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The users.cloudPC API from Microsoft Graph — 9 operation(s) for users.cloudpc.
-  name: Microsoft Graph Users.cloud PC API
-  slug: microsoft-graph-users-cloudpc-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Users.contact API from Microsoft Graph — 10 operation(s) for users.contact.
-  name: Microsoft Graph Users.contact API
-  slug: microsoft-graph-users-contact-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The users.contactFolder API from Microsoft Graph — 30 operation(s) for users.contactfolder.
-  name: Microsoft Graph Users.contact Folder API
-  slug: microsoft-graph-users-contactfolder-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The users.deviceManagementTroubleshootingEvent API from Microsoft Graph — 3 operation(s) for users.devicemanagementtroubleshootingevent.
-  name: Microsoft Graph Users.device Management Troubleshooting Event API
-  slug: microsoft-graph-users-devicemanagementtroubleshootingevent-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The users.directoryObject API from Microsoft Graph — 80 operation(s) for users.directoryobject.
-  name: Microsoft Graph Users.directory Object API
-  slug: microsoft-graph-users-directoryobject-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Users.drive API from Microsoft Graph — 4 operation(s) for users.drive.
-  name: Microsoft Graph Users.drive API
-  slug: microsoft-graph-users-drive-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The users.employeeExperienceUser API from Microsoft Graph — 15 operation(s) for users.employeeexperienceuser.
-  name: Microsoft Graph Users.employee Experience User API
-  slug: microsoft-graph-users-employeeexperienceuser-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Users.event API from Microsoft Graph — 24 operation(s) for users.event.
-  name: Microsoft Graph Users.event API
-  slug: microsoft-graph-users-event-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Users.extension API from Microsoft Graph — 3 operation(s) for users.extension.
-  name: Microsoft Graph Users.extension API
-  slug: microsoft-graph-users-extension-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The users.inferenceClassification API from Microsoft Graph — 4 operation(s) for users.inferenceclassification.
-  name: Microsoft Graph Users.inference Classification API
-  slug: microsoft-graph-users-inferenceclassification-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The users.itemInsights API from Microsoft Graph — 14 operation(s) for users.iteminsights.
-  name: Microsoft Graph Users.item Insights API
-  slug: microsoft-graph-users-iteminsights-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The users.licenseDetails API from Microsoft Graph — 4 operation(s) for users.licensedetails.
-  name: Microsoft Graph Users.license Details API
-  slug: microsoft-graph-users-licensedetails-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The users.mailboxSettings API from Microsoft Graph — 1 operation(s) for users.mailboxsettings.
-  name: Microsoft Graph Users.mailbox Settings API
-  slug: microsoft-graph-users-mailboxsettings-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The users.mailFolder API from Microsoft Graph — 64 operation(s) for users.mailfolder.
-  name: Microsoft Graph Users.mail Folder API
-  slug: microsoft-graph-users-mailfolder-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The users.managedAppRegistration API from Microsoft Graph — 3 operation(s) for users.managedappregistration.
-  name: Microsoft Graph Users.managed App Registration API
-  slug: microsoft-graph-users-managedappregistration-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The users.managedDevice API from Microsoft Graph — 38 operation(s) for users.manageddevice.
-  name: Microsoft Graph Users.managed Device API
-  slug: microsoft-graph-users-manageddevice-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Users.message API from Microsoft Graph — 22 operation(s) for users.message.
-  name: Microsoft Graph Users.message API
-  slug: microsoft-graph-users-message-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The users.oAuth2PermissionGrant API from Microsoft Graph — 3 operation(s) for users.oauth2permissiongrant.
-  name: Microsoft Graph Users.o Auth2 Permission Grant API
-  slug: microsoft-graph-users-oauth2permissiongrant-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Users.onenote API from Microsoft Graph — 103 operation(s) for users.onenote.
-  name: Microsoft Graph Users.onenote API
-  slug: microsoft-graph-users-onenote-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The users.onlineMeeting API from Microsoft Graph — 27 operation(s) for users.onlinemeeting.
-  name: Microsoft Graph Users.online Meeting API
-  slug: microsoft-graph-users-onlinemeeting-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The users.outlookUser API from Microsoft Graph — 7 operation(s) for users.outlookuser.
-  name: Microsoft Graph Users.outlook User API
-  slug: microsoft-graph-users-outlookuser-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Users.person API from Microsoft Graph — 3 operation(s) for users.person.
-  name: Microsoft Graph Users.person API
-  slug: microsoft-graph-users-person-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The users.plannerUser API from Microsoft Graph — 29 operation(s) for users.planneruser.
-  name: Microsoft Graph Users.planner User API
-  slug: microsoft-graph-users-planneruser-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Users.presence API from Microsoft Graph — 6 operation(s) for users.presence.
-  name: Microsoft Graph Users.presence API
-  slug: microsoft-graph-users-presence-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The users.profilePhoto API from Microsoft Graph — 5 operation(s) for users.profilephoto.
-  name: Microsoft Graph Users.profile Photo API
-  slug: microsoft-graph-users-profilephoto-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The users.resourceSpecificPermissionGrant API from Microsoft Graph — 3 operation(s) for users.resourcespecificpermissiongrant.
-  name: Microsoft Graph Users.resource Specific Permission Grant API
-  slug: microsoft-graph-users-resourcespecificpermissiongrant-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The users.scopedRoleMembership API from Microsoft Graph — 3 operation(s) for users.scopedrolemembership.
-  name: Microsoft Graph Users.scoped Role Membership API
-  slug: microsoft-graph-users-scopedrolemembership-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The users.serviceProvisioningError API from Microsoft Graph — 2 operation(s) for users.serviceprovisioningerror.
-  name: Microsoft Graph Users.service Provisioning Error API
-  slug: microsoft-graph-users-serviceprovisioningerror-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Users.site API from Microsoft Graph — 5 operation(s) for users.site.
-  name: Microsoft Graph Users.site API
-  slug: microsoft-graph-users-site-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Users.team API from Microsoft Graph — 196 operation(s) for users.team.
-  name: Microsoft Graph Users.team API
-  slug: microsoft-graph-users-team-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Users.todo API from Microsoft Graph — 30 operation(s) for users.todo.
-  name: Microsoft Graph Users.todo API
-  slug: microsoft-graph-users-todo-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The users.user.Actions API from Microsoft Graph — 20 operation(s) for users.user.actions.
-  name: Microsoft Graph Users.user.Actions API
-  slug: microsoft-graph-users-user-actions-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Users.user API from Microsoft Graph — 4 operation(s) for users.user.
-  name: Microsoft Graph Users.user API
-  slug: microsoft-graph-users-user-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The users.user.Functions API from Microsoft Graph — 7 operation(s) for users.user.functions.
-  name: Microsoft Graph Users.user.Functions API
-  slug: microsoft-graph-users-user-functions-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The users.userActivity API from Microsoft Graph — 8 operation(s) for users.useractivity.
-  name: Microsoft Graph Users.user Activity API
-  slug: microsoft-graph-users-useractivity-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The users.userDataSecurityAndGovernance API from Microsoft Graph — 20 operation(s) for users.userdatasecurityandgovernance.
-  name: Microsoft Graph Users.user Data Security And Governance API
-  slug: microsoft-graph-users-userdatasecurityandgovernance-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The users.userSettings API from Microsoft Graph — 14 operation(s) for users.usersettings.
-  name: Microsoft Graph Users.user Settings API
-  slug: microsoft-graph-users-usersettings-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The users.userSolutionRoot API from Microsoft Graph — 4 operation(s) for users.usersolutionroot.
-  name: Microsoft Graph Users.user Solution Root API
-  slug: microsoft-graph-users-usersolutionroot-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The users.userTeamwork API from Microsoft Graph — 12 operation(s) for users.userteamwork.
-  name: Microsoft Graph Users.user Teamwork API
-  slug: microsoft-graph-users-userteamwork-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The admin.configurationManagement API from Microsoft Graph — 14 operation(s) for admin.configurationmanagement.
@@ -2753,6 +208,2552 @@ apis:
   description: Operations for managing agreement acceptances for specific users
   name: Microsoft Graph User Acceptances API
   slug: microsoft-graph-user-acceptances-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  conformant_ops: 0
+  description: The Admin.admin API from Microsoft Graph, for admin.admin.
+  name: Microsoft Graph Admin.admin API
+  slug: microsoft-graph-admin-admin-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The admin.adminMicrosoft365Apps API from Microsoft Graph, for admin.adminmicrosoft365apps.
+  name: Microsoft Graph Admin.admin Microsoft365 Apps API
+  slug: microsoft-graph-admin-adminmicrosoft365apps-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The admin.adminReportSettings API from Microsoft Graph, for admin.adminreportsettings.
+  name: Microsoft Graph Admin.admin Report Settings API
+  slug: microsoft-graph-admin-adminreportsettings-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Admin.edge API from Microsoft Graph, for admin.edge.
+  name: Microsoft Graph Admin.edge API
+  slug: microsoft-graph-admin-edge-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The admin.peopleAdminSettings API from Microsoft Graph, for admin.peopleadminsettings.
+  name: Microsoft Graph Admin.people Admin Settings API
+  slug: microsoft-graph-admin-peopleadminsettings-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The admin.serviceAnnouncement API from Microsoft Graph, for admin.serviceannouncement.
+  name: Microsoft Graph Admin.service Announcement API
+  slug: microsoft-graph-admin-serviceannouncement-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Admin.sharepoint API from Microsoft Graph, for admin.sharepoint.
+  name: Microsoft Graph Admin.sharepoint API
+  slug: microsoft-graph-admin-sharepoint-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The agreementAcceptances.agreementAcceptance API from Microsoft Graph, for agreementacceptances.agreementacceptance.
+  name: Microsoft Graph Agreement Acceptances.agreement Acceptance API
+  slug: microsoft-graph-agreementacceptances-agreementacceptance-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Agreements agreement API from Microsoft Graph, for agreements agreement.
+  name: Microsoft Graph Agreements agreement API
+  slug: microsoft-graph-agreements-agreement-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The agreements.agreementAcceptance API from Microsoft Graph, for agreements.agreementacceptance.
+  name: Microsoft Graph Agreements.agreement Acceptance API
+  slug: microsoft-graph-agreements-agreementacceptance-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The agreements.agreementFile API from Microsoft Graph, for agreements.agreementfile.
+  name: Microsoft Graph Agreements.agreement File API
+  slug: microsoft-graph-agreements-agreementfile-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The agreements.agreementFileLocalization API from Microsoft Graph, for agreements.agreementfilelocalization.
+  name: Microsoft Graph Agreements.agreement File Localization API
+  slug: microsoft-graph-agreements-agreementfilelocalization-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The appCatalogs.appCatalogs API from Microsoft Graph, for appcatalogs.appcatalogs.
+  name: Microsoft Graph App Catalogs.app Catalogs API
+  slug: microsoft-graph-appcatalogs-appcatalogs-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The appCatalogs.teamsApp API from Microsoft Graph, for appcatalogs.teamsapp.
+  name: Microsoft Graph App Catalogs.teams App API
+  slug: microsoft-graph-appcatalogs-teamsapp-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The applications.application.Actions API from Microsoft Graph, for applications.application.actions.
+  name: Microsoft Graph Applications.application.Actions API
+  slug: microsoft-graph-applications-application-actions-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  conformant_ops: 0
+  description: The Applications application API from Microsoft Graph, for applications application.
+  name: Microsoft Graph Applications application API
+  slug: microsoft-graph-applications-application-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The applications.application.Functions API from Microsoft Graph, for applications.application.functions.
+  name: Microsoft Graph Applications.application.Functions API
+  slug: microsoft-graph-applications-application-functions-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The applications.appManagementPolicy API from Microsoft Graph, for applications.appmanagementpolicy.
+  name: Microsoft Graph Applications.app Management Policy API
+  slug: microsoft-graph-applications-appmanagementpolicy-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The applications.directoryObject API from Microsoft Graph, for applications.directoryobject.
+  name: Microsoft Graph Applications.directory Object API
+  slug: microsoft-graph-applications-directoryobject-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The applications.extensionProperty API from Microsoft Graph, for applications.extensionproperty.
+  name: Microsoft Graph Applications.extension Property API
+  slug: microsoft-graph-applications-extensionproperty-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The applications.federatedIdentityCredential API from Microsoft Graph, for applications.federatedidentitycredential.
+  name: Microsoft Graph Applications.federated Identity Credential API
+  slug: microsoft-graph-applications-federatedidentitycredential-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The applications.homeRealmDiscoveryPolicy API from Microsoft Graph, for applications.homerealmdiscoverypolicy.
+  name: Microsoft Graph Applications.home Realm Discovery Policy API
+  slug: microsoft-graph-applications-homerealmdiscoverypolicy-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Applications synchronization API from Microsoft Graph, for applications synchronization.
+  name: Microsoft Graph Applications synchronization API
+  slug: microsoft-graph-applications-synchronization-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The applications.tokenIssuancePolicy API from Microsoft Graph, for applications.tokenissuancepolicy.
+  name: Microsoft Graph Applications.token Issuance Policy API
+  slug: microsoft-graph-applications-tokenissuancepolicy-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The applications.tokenLifetimePolicy API from Microsoft Graph, for applications.tokenlifetimepolicy.
+  name: Microsoft Graph Applications.token Lifetime Policy API
+  slug: microsoft-graph-applications-tokenlifetimepolicy-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The applicationTemplates.applicationTemplate.Actions API from Microsoft Graph, for applicationtemplates.applicationtemplate.actions.
+  name: Microsoft Graph Application Templates.application Template.Actions API
+  slug: microsoft-graph-applicationtemplates-applicationtemplate-actions-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The applicationTemplates.applicationTemplate API from Microsoft Graph, for applicationtemplates.applicationtemplate.
+  name: Microsoft Graph Application Templates.application Template API
+  slug: microsoft-graph-applicationtemplates-applicationtemplate-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  conformant_ops: 0
+  description: The auditLogs.auditLogRoot API from Microsoft Graph, for auditlogs.auditlogroot.
+  name: Microsoft Graph Audit Logs.audit Log Root API
+  slug: microsoft-graph-auditlogs-auditlogroot-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The auditLogs.directoryAudit API from Microsoft Graph, for auditlogs.directoryaudit.
+  name: Microsoft Graph Audit Logs.directory Audit API
+  slug: microsoft-graph-auditlogs-directoryaudit-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The auditLogs.provisioningObjectSummary API from Microsoft Graph, for auditlogs.provisioningobjectsummary.
+  name: Microsoft Graph Audit Logs.provisioning Object Summary API
+  slug: microsoft-graph-auditlogs-provisioningobjectsummary-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The auditLogs.signIn API from Microsoft Graph, for auditlogs.signin.
+  name: Microsoft Graph Audit Logs.sign In API
+  slug: microsoft-graph-auditlogs-signin-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The authenticationMethodConfigurations.authenticationMethodConfiguration API from Microsoft Graph, for authenticationmethodconfigurations.authenticationmethodconfiguration.
+  name: Microsoft Graph Authentication Method Configurations.authentication Method Configuration API
+  slug: microsoft-graph-authenticationmethodconfigurations-authenticationmethodconfiguration-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The authenticationMethodsPolicy.authenticationMethodConfiguration API from Microsoft Graph, for authenticationmethodspolicy.authenticationmethodconfiguration.
+  name: Microsoft Graph Authentication Methods Policy.authentication Method Configuration API
+  slug: microsoft-graph-authenticationmethodspolicy-authenticationmethodconfiguration-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The authenticationMethodsPolicy.authenticationMethodsPolicy API from Microsoft Graph, for authenticationmethodspolicy.authenticationmethodspolicy.
+  name: Microsoft Graph Authentication Methods Policy.authentication Methods Policy API
+  slug: microsoft-graph-authenticationmethodspolicy-authenticationmethodspolicy-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The certificateBasedAuthConfiguration.certificateBasedAuthConfiguration API from Microsoft Graph, for certificatebasedauthconfiguration.certificatebasedauthconfiguration.
+  name: Microsoft Graph Certificate Based Auth Configuration.certificate Based Auth Configuration API
+  slug: microsoft-graph-certificatebasedauthconfiguration-certificatebasedauthconfiguration-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The chats.chat.Actions API from Microsoft Graph, for chats.chat.actions.
+  name: Microsoft Graph Chats.chat.Actions API
+  slug: microsoft-graph-chats-chat-actions-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Chats.chat API from Microsoft Graph, for chats.chat.
+  name: Microsoft Graph Chats.chat API
+  slug: microsoft-graph-chats-chat-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The chats.chat.Functions API from Microsoft Graph, for chats.chat.functions.
+  name: Microsoft Graph Chats.chat.Functions API
+  slug: microsoft-graph-chats-chat-functions-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The chats.chatMessage API from Microsoft Graph, for chats.chatmessage.
+  name: Microsoft Graph Chats.chat Message API
+  slug: microsoft-graph-chats-chatmessage-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The chats.chatMessageInfo API from Microsoft Graph, for chats.chatmessageinfo.
+  name: Microsoft Graph Chats.chat Message Info API
+  slug: microsoft-graph-chats-chatmessageinfo-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The chats.conversationMember API from Microsoft Graph, for chats.conversationmember.
+  name: Microsoft Graph Chats.conversation Member API
+  slug: microsoft-graph-chats-conversationmember-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The chats.pinnedChatMessageInfo API from Microsoft Graph, for chats.pinnedchatmessageinfo.
+  name: Microsoft Graph Chats.pinned Chat Message Info API
+  slug: microsoft-graph-chats-pinnedchatmessageinfo-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The chats.resourceSpecificPermissionGrant API from Microsoft Graph, for chats.resourcespecificpermissiongrant.
+  name: Microsoft Graph Chats.resource Specific Permission Grant API
+  slug: microsoft-graph-chats-resourcespecificpermissiongrant-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The chats.teamsAppInstallation API from Microsoft Graph, for chats.teamsappinstallation.
+  name: Microsoft Graph Chats.teams App Installation API
+  slug: microsoft-graph-chats-teamsappinstallation-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The chats.teamsTab API from Microsoft Graph, for chats.teamstab.
+  name: Microsoft Graph Chats.teams Tab API
+  slug: microsoft-graph-chats-teamstab-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Communications.call API from Microsoft Graph, for communications.call.
+  name: Microsoft Graph Communications.call API
+  slug: microsoft-graph-communications-call-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The communications.callRecord API from Microsoft Graph, for communications.callrecord.
+  name: Microsoft Graph Communications.call Record API
+  slug: microsoft-graph-communications-callrecord-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The communications.cloudCommunications.Actions API from Microsoft Graph, for communications.cloudcommunications.actions.
+  name: Microsoft Graph Communications.cloud Communications.Actions API
+  slug: microsoft-graph-communications-cloudcommunications-actions-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  conformant_ops: 0
+  description: The communications.cloudCommunications API from Microsoft Graph, for communications.cloudcommunications.
+  name: Microsoft Graph Communications.cloud Communications API
+  slug: microsoft-graph-communications-cloudcommunications-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The communications.cloudCommunications.Functions API from Microsoft Graph, for communications.cloudcommunications.functions.
+  name: Microsoft Graph Communications.cloud Communications.Functions API
+  slug: microsoft-graph-communications-cloudcommunications-functions-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The communications.onlineMeeting API from Microsoft Graph, for communications.onlinemeeting.
+  name: Microsoft Graph Communications.online Meeting API
+  slug: microsoft-graph-communications-onlinemeeting-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The communications.onlineMeetingEngagementConversation API from Microsoft Graph, for communications.onlinemeetingengagementconversation.
+  name: Microsoft Graph Communications.online Meeting Engagement Conversation API
+  slug: microsoft-graph-communications-onlinemeetingengagementconversation-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Communications.presence API from Microsoft Graph, for communications.presence.
+  name: Microsoft Graph Communications.presence API
+  slug: microsoft-graph-communications-presence-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  conformant_ops: 0
+  description: The Compliance.compliance API from Microsoft Graph, for compliance.compliance.
+  name: Microsoft Graph Compliance.compliance API
+  slug: microsoft-graph-compliance-compliance-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The connections.connectionOperation API from Microsoft Graph, for connections.connectionoperation.
+  name: Microsoft Graph Connections.connection Operation API
+  slug: microsoft-graph-connections-connectionoperation-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The connections.externalConnection API from Microsoft Graph, for connections.externalconnection.
+  name: Microsoft Graph Connections.external Connection API
+  slug: microsoft-graph-connections-externalconnection-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The connections.externalGroup API from Microsoft Graph, for connections.externalgroup.
+  name: Microsoft Graph Connections.external Group API
+  slug: microsoft-graph-connections-externalgroup-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The connections.externalItem API from Microsoft Graph, for connections.externalitem.
+  name: Microsoft Graph Connections.external Item API
+  slug: microsoft-graph-connections-externalitem-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Connections.schema API from Microsoft Graph, for connections.schema.
+  name: Microsoft Graph Connections.schema API
+  slug: microsoft-graph-connections-schema-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The contacts.directoryObject API from Microsoft Graph, for contacts.directoryobject.
+  name: Microsoft Graph Contacts.directory Object API
+  slug: microsoft-graph-contacts-directoryobject-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The contacts.onPremisesSyncBehavior API from Microsoft Graph, for contacts.onpremisessyncbehavior.
+  name: Microsoft Graph Contacts.on Premises Sync Behavior API
+  slug: microsoft-graph-contacts-onpremisessyncbehavior-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The contacts.orgContact.Actions API from Microsoft Graph, for contacts.orgcontact.actions.
+  name: Microsoft Graph Contacts.org Contact.Actions API
+  slug: microsoft-graph-contacts-orgcontact-actions-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The contacts.orgContact API from Microsoft Graph, for contacts.orgcontact.
+  name: Microsoft Graph Contacts.org Contact API
+  slug: microsoft-graph-contacts-orgcontact-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The contacts.orgContact.Functions API from Microsoft Graph, for contacts.orgcontact.functions.
+  name: Microsoft Graph Contacts.org Contact.Functions API
+  slug: microsoft-graph-contacts-orgcontact-functions-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The contacts.serviceProvisioningError API from Microsoft Graph, for contacts.serviceprovisioningerror.
+  name: Microsoft Graph Contacts.service Provisioning Error API
+  slug: microsoft-graph-contacts-serviceprovisioningerror-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The contracts.contract.Actions API from Microsoft Graph, for contracts.contract.actions.
+  name: Microsoft Graph Contracts.contract.Actions API
+  slug: microsoft-graph-contracts-contract-actions-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Contracts contract API from Microsoft Graph, for contracts contract.
+  name: Microsoft Graph Contracts contract API
+  slug: microsoft-graph-contracts-contract-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The contracts.contract.Functions API from Microsoft Graph, for contracts.contract.functions.
+  name: Microsoft Graph Contracts.contract.Functions API
+  slug: microsoft-graph-contracts-contract-functions-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The copilot.aiInteractionHistory API from Microsoft Graph, for copilot.aiinteractionhistory.
+  name: Microsoft Graph Copilot.ai Interaction History API
+  slug: microsoft-graph-copilot-aiinteractionhistory-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The copilot.aiUser API from Microsoft Graph, for copilot.aiuser.
+  name: Microsoft Graph Copilot.ai User API
+  slug: microsoft-graph-copilot-aiuser-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The copilot.copilotAdmin API from Microsoft Graph, for copilot.copilotadmin.
+  name: Microsoft Graph Copilot.copilot Admin API
+  slug: microsoft-graph-copilot-copilotadmin-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The copilot.copilotReportRoot API from Microsoft Graph, for copilot.copilotreportroot.
+  name: Microsoft Graph Copilot.copilot Report Root API
+  slug: microsoft-graph-copilot-copilotreportroot-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The copilot.copilotRoot.Actions API from Microsoft Graph, for copilot.copilotroot.actions.
+  name: Microsoft Graph Copilot.copilot Root.Actions API
+  slug: microsoft-graph-copilot-copilotroot-actions-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  conformant_ops: 0
+  description: The copilot.copilotRoot API from Microsoft Graph, for copilot.copilotroot.
+  name: Microsoft Graph Copilot.copilot Root API
+  slug: microsoft-graph-copilot-copilotroot-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The dataPolicyOperations.dataPolicyOperation API from Microsoft Graph, for datapolicyoperations.datapolicyoperation.
+  name: Microsoft Graph Data Policy Operations.data Policy Operation API
+  slug: microsoft-graph-datapolicyoperations-datapolicyoperation-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceAppManagement.androidManagedAppProtection API from Microsoft Graph, for deviceappmanagement.androidmanagedappprotection.
+  name: Microsoft Graph Device App Management.android Managed App Protection API
+  slug: microsoft-graph-deviceappmanagement-androidmanagedappprotection-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceAppManagement.defaultManagedAppProtection API from Microsoft Graph, for deviceappmanagement.defaultmanagedappprotection.
+  name: Microsoft Graph Device App Management.default Managed App Protection API
+  slug: microsoft-graph-deviceappmanagement-defaultmanagedappprotection-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceAppManagement.deviceAppManagement.Actions API from Microsoft Graph, for deviceappmanagement.deviceappmanagement.actions.
+  name: Microsoft Graph Device App Management.device App Management.Actions API
+  slug: microsoft-graph-deviceappmanagement-deviceappmanagement-actions-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceAppManagement.deviceAppManagement API from Microsoft Graph, for deviceappmanagement.deviceappmanagement.
+  name: Microsoft Graph Device App Management.device App Management API
+  slug: microsoft-graph-deviceappmanagement-deviceappmanagement-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceAppManagement.iosManagedAppProtection API from Microsoft Graph, for deviceappmanagement.iosmanagedappprotection.
+  name: Microsoft Graph Device App Management.ios Managed App Protection API
+  slug: microsoft-graph-deviceappmanagement-iosmanagedappprotection-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceAppManagement.managedAppPolicy API from Microsoft Graph, for deviceappmanagement.managedapppolicy.
+  name: Microsoft Graph Device App Management.managed App Policy API
+  slug: microsoft-graph-deviceappmanagement-managedapppolicy-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceAppManagement.managedAppRegistration API from Microsoft Graph, for deviceappmanagement.managedappregistration.
+  name: Microsoft Graph Device App Management.managed App Registration API
+  slug: microsoft-graph-deviceappmanagement-managedappregistration-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceAppManagement.managedAppStatus API from Microsoft Graph, for deviceappmanagement.managedappstatus.
+  name: Microsoft Graph Device App Management.managed App Status API
+  slug: microsoft-graph-deviceappmanagement-managedappstatus-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceAppManagement.managedDeviceMobileAppConfiguration API from Microsoft Graph, for deviceappmanagement.manageddevicemobileappconfiguration.
+  name: Microsoft Graph Device App Management.managed Device Mobile App Configuration API
+  slug: microsoft-graph-deviceappmanagement-manageddevicemobileappconfiguration-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceAppManagement.managedEBook API from Microsoft Graph, for deviceappmanagement.managedebook.
+  name: Microsoft Graph Device App Management.managed E Book API
+  slug: microsoft-graph-deviceappmanagement-managedebook-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceAppManagement.mdmWindowsInformationProtectionPolicy API from Microsoft Graph, for deviceappmanagement.mdmwindowsinformationprotectionpolicy.
+  name: Microsoft Graph Device App Management.mdm Windows Information Protection Policy API
+  slug: microsoft-graph-deviceappmanagement-mdmwindowsinformationprotectionpolicy-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceAppManagement.mobileApp API from Microsoft Graph, for deviceappmanagement.mobileapp.
+  name: Microsoft Graph Device App Management.mobile App API
+  slug: microsoft-graph-deviceappmanagement-mobileapp-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceAppManagement.mobileAppCategory API from Microsoft Graph, for deviceappmanagement.mobileappcategory.
+  name: Microsoft Graph Device App Management.mobile App Category API
+  slug: microsoft-graph-deviceappmanagement-mobileappcategory-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceAppManagement.mobileAppRelationship API from Microsoft Graph, for deviceappmanagement.mobileapprelationship.
+  name: Microsoft Graph Device App Management.mobile App Relationship API
+  slug: microsoft-graph-deviceappmanagement-mobileapprelationship-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceAppManagement.targetedManagedAppConfiguration API from Microsoft Graph, for deviceappmanagement.targetedmanagedappconfiguration.
+  name: Microsoft Graph Device App Management.targeted Managed App Configuration API
+  slug: microsoft-graph-deviceappmanagement-targetedmanagedappconfiguration-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceAppManagement.vppToken API from Microsoft Graph, for deviceappmanagement.vpptoken.
+  name: Microsoft Graph Device App Management.vpp Token API
+  slug: microsoft-graph-deviceappmanagement-vpptoken-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceAppManagement.windowsInformationProtectionPolicy API from Microsoft Graph, for deviceappmanagement.windowsinformationprotectionpolicy.
+  name: Microsoft Graph Device App Management.windows Information Protection Policy API
+  slug: microsoft-graph-deviceappmanagement-windowsinformationprotectionpolicy-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceManagement.applePushNotificationCertificate API from Microsoft Graph, for devicemanagement.applepushnotificationcertificate.
+  name: Microsoft Graph Device Management.apple Push Notification Certificate API
+  slug: microsoft-graph-devicemanagement-applepushnotificationcertificate-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceManagement.auditEvent API from Microsoft Graph, for devicemanagement.auditevent.
+  name: Microsoft Graph Device Management.audit Event API
+  slug: microsoft-graph-devicemanagement-auditevent-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceManagement.complianceManagementPartner API from Microsoft Graph, for devicemanagement.compliancemanagementpartner.
+  name: Microsoft Graph Device Management.compliance Management Partner API
+  slug: microsoft-graph-devicemanagement-compliancemanagementpartner-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceManagement.detectedApp API from Microsoft Graph, for devicemanagement.detectedapp.
+  name: Microsoft Graph Device Management.detected App API
+  slug: microsoft-graph-devicemanagement-detectedapp-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceManagement.deviceAndAppManagementRoleAssignment API from Microsoft Graph, for devicemanagement.deviceandappmanagementroleassignment.
+  name: Microsoft Graph Device Management.device And App Management Role Assignment API
+  slug: microsoft-graph-devicemanagement-deviceandappmanagementroleassignment-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceManagement.deviceCategory API from Microsoft Graph, for devicemanagement.devicecategory.
+  name: Microsoft Graph Device Management.device Category API
+  slug: microsoft-graph-devicemanagement-devicecategory-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceManagement.deviceCompliancePolicy API from Microsoft Graph, for devicemanagement.devicecompliancepolicy.
+  name: Microsoft Graph Device Management.device Compliance Policy API
+  slug: microsoft-graph-devicemanagement-devicecompliancepolicy-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceManagement.deviceCompliancePolicyDeviceStateSummary API from Microsoft Graph, for devicemanagement.devicecompliancepolicydevicestatesummary.
+  name: Microsoft Graph Device Management.device Compliance Policy Device State Summary API
+  slug: microsoft-graph-devicemanagement-devicecompliancepolicydevicestatesummary-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceManagement.deviceCompliancePolicySettingStateSummary API from Microsoft Graph, for devicemanagement.devicecompliancepolicysettingstatesummary.
+  name: Microsoft Graph Device Management.device Compliance Policy Setting State Summary API
+  slug: microsoft-graph-devicemanagement-devicecompliancepolicysettingstatesummary-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceManagement.deviceConfiguration API from Microsoft Graph, for devicemanagement.deviceconfiguration.
+  name: Microsoft Graph Device Management.device Configuration API
+  slug: microsoft-graph-devicemanagement-deviceconfiguration-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceManagement.deviceConfigurationDeviceStateSummary API from Microsoft Graph, for devicemanagement.deviceconfigurationdevicestatesummary.
+  name: Microsoft Graph Device Management.device Configuration Device State Summary API
+  slug: microsoft-graph-devicemanagement-deviceconfigurationdevicestatesummary-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceManagement.deviceEnrollmentConfiguration API from Microsoft Graph, for devicemanagement.deviceenrollmentconfiguration.
+  name: Microsoft Graph Device Management.device Enrollment Configuration API
+  slug: microsoft-graph-devicemanagement-deviceenrollmentconfiguration-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceManagement.deviceManagement API from Microsoft Graph, for devicemanagement.devicemanagement.
+  name: Microsoft Graph Device Management.device Management API
+  slug: microsoft-graph-devicemanagement-devicemanagement-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceManagement.deviceManagement.Functions API from Microsoft Graph, for devicemanagement.devicemanagement.functions.
+  name: Microsoft Graph Device Management.device Management.Functions API
+  slug: microsoft-graph-devicemanagement-devicemanagement-functions-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceManagement.deviceManagementExchangeConnector API from Microsoft Graph, for devicemanagement.devicemanagementexchangeconnector.
+  name: Microsoft Graph Device Management.device Management Exchange Connector API
+  slug: microsoft-graph-devicemanagement-devicemanagementexchangeconnector-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceManagement.deviceManagementPartner API from Microsoft Graph, for devicemanagement.devicemanagementpartner.
+  name: Microsoft Graph Device Management.device Management Partner API
+  slug: microsoft-graph-devicemanagement-devicemanagementpartner-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceManagement.deviceManagementReports API from Microsoft Graph, for devicemanagement.devicemanagementreports.
+  name: Microsoft Graph Device Management.device Management Reports API
+  slug: microsoft-graph-devicemanagement-devicemanagementreports-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceManagement.deviceManagementTroubleshootingEvent API from Microsoft Graph, for devicemanagement.devicemanagementtroubleshootingevent.
+  name: Microsoft Graph Device Management.device Management Troubleshooting Event API
+  slug: microsoft-graph-devicemanagement-devicemanagementtroubleshootingevent-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceManagement.importedWindowsAutopilotDeviceIdentity API from Microsoft Graph, for devicemanagement.importedwindowsautopilotdeviceidentity.
+  name: Microsoft Graph Device Management.imported Windows Autopilot Device Identity API
+  slug: microsoft-graph-devicemanagement-importedwindowsautopilotdeviceidentity-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceManagement.iosUpdateDeviceStatus API from Microsoft Graph, for devicemanagement.iosupdatedevicestatus.
+  name: Microsoft Graph Device Management.ios Update Device Status API
+  slug: microsoft-graph-devicemanagement-iosupdatedevicestatus-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceManagement.managedDevice API from Microsoft Graph, for devicemanagement.manageddevice.
+  name: Microsoft Graph Device Management.managed Device API
+  slug: microsoft-graph-devicemanagement-manageddevice-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceManagement.managedDeviceOverview API from Microsoft Graph, for devicemanagement.manageddeviceoverview.
+  name: Microsoft Graph Device Management.managed Device Overview API
+  slug: microsoft-graph-devicemanagement-manageddeviceoverview-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceManagement.mobileAppTroubleshootingEvent API from Microsoft Graph, for devicemanagement.mobileapptroubleshootingevent.
+  name: Microsoft Graph Device Management.mobile App Troubleshooting Event API
+  slug: microsoft-graph-devicemanagement-mobileapptroubleshootingevent-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceManagement.mobileThreatDefenseConnector API from Microsoft Graph, for devicemanagement.mobilethreatdefenseconnector.
+  name: Microsoft Graph Device Management.mobile Threat Defense Connector API
+  slug: microsoft-graph-devicemanagement-mobilethreatdefenseconnector-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceManagement.notificationMessageTemplate API from Microsoft Graph, for devicemanagement.notificationmessagetemplate.
+  name: Microsoft Graph Device Management.notification Message Template API
+  slug: microsoft-graph-devicemanagement-notificationmessagetemplate-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceManagement.onPremisesConditionalAccessSettings API from Microsoft Graph, for devicemanagement.onpremisesconditionalaccesssettings.
+  name: Microsoft Graph Device Management.on Premises Conditional Access Settings API
+  slug: microsoft-graph-devicemanagement-onpremisesconditionalaccesssettings-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceManagement.remoteAssistancePartner API from Microsoft Graph, for devicemanagement.remoteassistancepartner.
+  name: Microsoft Graph Device Management.remote Assistance Partner API
+  slug: microsoft-graph-devicemanagement-remoteassistancepartner-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceManagement.resourceOperation API from Microsoft Graph, for devicemanagement.resourceoperation.
+  name: Microsoft Graph Device Management.resource Operation API
+  slug: microsoft-graph-devicemanagement-resourceoperation-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceManagement.roleDefinition API from Microsoft Graph, for devicemanagement.roledefinition.
+  name: Microsoft Graph Device Management.role Definition API
+  slug: microsoft-graph-devicemanagement-roledefinition-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceManagement.softwareUpdateStatusSummary API from Microsoft Graph, for devicemanagement.softwareupdatestatussummary.
+  name: Microsoft Graph Device Management.software Update Status Summary API
+  slug: microsoft-graph-devicemanagement-softwareupdatestatussummary-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceManagement.termsAndConditions API from Microsoft Graph, for devicemanagement.termsandconditions.
+  name: Microsoft Graph Device Management.terms And Conditions API
+  slug: microsoft-graph-devicemanagement-termsandconditions-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceManagement.userExperienceAnalyticsAppHealthApplicationPerformance API from Microsoft Graph, for devicemanagement.userexperienceanalyticsapphealthapplicationperformance.
+  name: Microsoft Graph Device Management.user Experience Analytics App Health Application Performance API
+  slug: microsoft-graph-devicemanagement-userexperienceanalyticsapphealthapplicationperformance-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceManagement.userExperienceAnalyticsAppHealthAppPerformanceByAppVersionDetails API from Microsoft Graph, for devicemanagement.userexperienceanalyticsapphealthappperformancebyappversiondetails.
+  name: Microsoft Graph Device Management.user Experience Analytics App Health App Performance By App Version Details API
+  slug: microsoft-graph-devicemanagement-userexperienceanalyticsapphealthappperformancebyappversiondetails-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceManagement.userExperienceAnalyticsAppHealthAppPerformanceByAppVersionDeviceId API from Microsoft Graph, for devicemanagement.userexperienceanalyticsapphealthappperformancebyappversiondevicei
+  name: Microsoft Graph Device Management.user Experience Analytics App Health App Performance By App Version Device ID API
+  slug: microsoft-graph-devicemanagement-userexperienceanalyticsapphealthappperformancebyappversiondeviceid-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceManagement.userExperienceAnalyticsAppHealthAppPerformanceByOSVersion API from Microsoft Graph, for devicemanagement.userexperienceanalyticsapphealthappperformancebyosversion.
+  name: Microsoft Graph Device Management.user Experience Analytics App Health App Performance By OS Version API
+  slug: microsoft-graph-devicemanagement-userexperienceanalyticsapphealthappperformancebyosversion-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceManagement.userExperienceAnalyticsAppHealthDeviceModelPerformance API from Microsoft Graph, for devicemanagement.userexperienceanalyticsapphealthdevicemodelperformance.
+  name: Microsoft Graph Device Management.user Experience Analytics App Health Device Model Performance API
+  slug: microsoft-graph-devicemanagement-userexperienceanalyticsapphealthdevicemodelperformance-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceManagement.userExperienceAnalyticsAppHealthDevicePerformance API from Microsoft Graph, for devicemanagement.userexperienceanalyticsapphealthdeviceperformance.
+  name: Microsoft Graph Device Management.user Experience Analytics App Health Device Performance API
+  slug: microsoft-graph-devicemanagement-userexperienceanalyticsapphealthdeviceperformance-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceManagement.userExperienceAnalyticsAppHealthDevicePerformanceDetails API from Microsoft Graph, for devicemanagement.userexperienceanalyticsapphealthdeviceperformancedetails.
+  name: Microsoft Graph Device Management.user Experience Analytics App Health Device Performance Details API
+  slug: microsoft-graph-devicemanagement-userexperienceanalyticsapphealthdeviceperformancedetails-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceManagement.userExperienceAnalyticsAppHealthOSVersionPerformance API from Microsoft Graph, for devicemanagement.userexperienceanalyticsapphealthosversionperformance.
+  name: Microsoft Graph Device Management.user Experience Analytics App Health OS Version Performance API
+  slug: microsoft-graph-devicemanagement-userexperienceanalyticsapphealthosversionperformance-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceManagement.userExperienceAnalyticsBaseline API from Microsoft Graph, for devicemanagement.userexperienceanalyticsbaseline.
+  name: Microsoft Graph Device Management.user Experience Analytics Baseline API
+  slug: microsoft-graph-devicemanagement-userexperienceanalyticsbaseline-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceManagement.userExperienceAnalyticsCategory API from Microsoft Graph, for devicemanagement.userexperienceanalyticscategory.
+  name: Microsoft Graph Device Management.user Experience Analytics Category API
+  slug: microsoft-graph-devicemanagement-userexperienceanalyticscategory-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceManagement.userExperienceAnalyticsDevicePerformance API from Microsoft Graph, for devicemanagement.userexperienceanalyticsdeviceperformance.
+  name: Microsoft Graph Device Management.user Experience Analytics Device Performance API
+  slug: microsoft-graph-devicemanagement-userexperienceanalyticsdeviceperformance-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceManagement.userExperienceAnalyticsDeviceScores API from Microsoft Graph, for devicemanagement.userexperienceanalyticsdevicescores.
+  name: Microsoft Graph Device Management.user Experience Analytics Device Scores API
+  slug: microsoft-graph-devicemanagement-userexperienceanalyticsdevicescores-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceManagement.userExperienceAnalyticsDeviceStartupHistory API from Microsoft Graph, for devicemanagement.userexperienceanalyticsdevicestartuphistory.
+  name: Microsoft Graph Device Management.user Experience Analytics Device Startup History API
+  slug: microsoft-graph-devicemanagement-userexperienceanalyticsdevicestartuphistory-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceManagement.userExperienceAnalyticsDeviceStartupProcess API from Microsoft Graph, for devicemanagement.userexperienceanalyticsdevicestartupprocess.
+  name: Microsoft Graph Device Management.user Experience Analytics Device Startup Process API
+  slug: microsoft-graph-devicemanagement-userexperienceanalyticsdevicestartupprocess-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceManagement.userExperienceAnalyticsDeviceStartupProcessPerformance API from Microsoft Graph, for devicemanagement.userexperienceanalyticsdevicestartupprocessperformance.
+  name: Microsoft Graph Device Management.user Experience Analytics Device Startup Process Performance API
+  slug: microsoft-graph-devicemanagement-userexperienceanalyticsdevicestartupprocessperformance-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceManagement.userExperienceAnalyticsMetricHistory API from Microsoft Graph, for devicemanagement.userexperienceanalyticsmetrichistory.
+  name: Microsoft Graph Device Management.user Experience Analytics Metric History API
+  slug: microsoft-graph-devicemanagement-userexperienceanalyticsmetrichistory-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceManagement.userExperienceAnalyticsModelScores API from Microsoft Graph, for devicemanagement.userexperienceanalyticsmodelscores.
+  name: Microsoft Graph Device Management.user Experience Analytics Model Scores API
+  slug: microsoft-graph-devicemanagement-userexperienceanalyticsmodelscores-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceManagement.userExperienceAnalyticsOverview API from Microsoft Graph, for devicemanagement.userexperienceanalyticsoverview.
+  name: Microsoft Graph Device Management.user Experience Analytics Overview API
+  slug: microsoft-graph-devicemanagement-userexperienceanalyticsoverview-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceManagement.userExperienceAnalyticsScoreHistory API from Microsoft Graph, for devicemanagement.userexperienceanalyticsscorehistory.
+  name: Microsoft Graph Device Management.user Experience Analytics Score History API
+  slug: microsoft-graph-devicemanagement-userexperienceanalyticsscorehistory-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceManagement.userExperienceAnalyticsWorkFromAnywhereHardwareReadinessMetric API from Microsoft Graph, for devicemanagement.userexperienceanalyticsworkfromanywherehardwarereadinessmetric.
+  name: Microsoft Graph Device Management.user Experience Analytics Work From Anywhere Hardware Readiness Metric API
+  slug: microsoft-graph-devicemanagement-userexperienceanalyticsworkfromanywherehardwarereadinessmetric-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceManagement.userExperienceAnalyticsWorkFromAnywhereMetric API from Microsoft Graph, for devicemanagement.userexperienceanalyticsworkfromanywheremetric.
+  name: Microsoft Graph Device Management.user Experience Analytics Work From Anywhere Metric API
+  slug: microsoft-graph-devicemanagement-userexperienceanalyticsworkfromanywheremetric-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceManagement.userExperienceAnalyticsWorkFromAnywhereModelPerformance API from Microsoft Graph, for devicemanagement.userexperienceanalyticsworkfromanywheremodelperformance.
+  name: Microsoft Graph Device Management.user Experience Analytics Work From Anywhere Model Performance API
+  slug: microsoft-graph-devicemanagement-userexperienceanalyticsworkfromanywheremodelperformance-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceManagement.virtualEndpoint API from Microsoft Graph, for devicemanagement.virtualendpoint.
+  name: Microsoft Graph Device Management.virtual Endpoint API
+  slug: microsoft-graph-devicemanagement-virtualendpoint-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceManagement.windowsAutopilotDeviceIdentity API from Microsoft Graph, for devicemanagement.windowsautopilotdeviceidentity.
+  name: Microsoft Graph Device Management.windows Autopilot Device Identity API
+  slug: microsoft-graph-devicemanagement-windowsautopilotdeviceidentity-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceManagement.windowsInformationProtectionAppLearningSummary API from Microsoft Graph, for devicemanagement.windowsinformationprotectionapplearningsummary.
+  name: Microsoft Graph Device Management.windows Information Protection App Learning Summary API
+  slug: microsoft-graph-devicemanagement-windowsinformationprotectionapplearningsummary-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceManagement.windowsInformationProtectionNetworkLearningSummary API from Microsoft Graph, for devicemanagement.windowsinformationprotectionnetworklearningsummary.
+  name: Microsoft Graph Device Management.windows Information Protection Network Learning Summary API
+  slug: microsoft-graph-devicemanagement-windowsinformationprotectionnetworklearningsummary-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceManagement.windowsMalwareInformation API from Microsoft Graph, for devicemanagement.windowsmalwareinformation.
+  name: Microsoft Graph Device Management.windows Malware Information API
+  slug: microsoft-graph-devicemanagement-windowsmalwareinformation-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The devices.device.Actions API from Microsoft Graph, for devices.device.actions.
+  name: Microsoft Graph Devices.device.Actions API
+  slug: microsoft-graph-devices-device-actions-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Devices device API from Microsoft Graph, for devices device.
+  name: Microsoft Graph Devices device API
+  slug: microsoft-graph-devices-device-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The devices.device.Functions API from Microsoft Graph, for devices.device.functions.
+  name: Microsoft Graph Devices.device.Functions API
+  slug: microsoft-graph-devices-device-functions-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The devices.directoryObject API from Microsoft Graph, for devices.directoryobject.
+  name: Microsoft Graph Devices.directory Object API
+  slug: microsoft-graph-devices-directoryobject-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Devices extension API from Microsoft Graph, for devices extension.
+  name: Microsoft Graph Devices extension API
+  slug: microsoft-graph-devices-extension-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The directory.administrativeUnit API from Microsoft Graph, for directory.administrativeunit.
+  name: Microsoft Graph Directory.administrative Unit API
+  slug: microsoft-graph-directory-administrativeunit-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The directory.attributeSet API from Microsoft Graph, for directory.attributeset.
+  name: Microsoft Graph Directory.attribute Set API
+  slug: microsoft-graph-directory-attributeset-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The directory.companySubscription API from Microsoft Graph, for directory.companysubscription.
+  name: Microsoft Graph Directory.company Subscription API
+  slug: microsoft-graph-directory-companysubscription-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The directory.customSecurityAttributeDefinition API from Microsoft Graph, for directory.customsecurityattributedefinition.
+  name: Microsoft Graph Directory.custom Security Attribute Definition API
+  slug: microsoft-graph-directory-customsecurityattributedefinition-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The directory.deviceLocalCredentialInfo API from Microsoft Graph, for directory.devicelocalcredentialinfo.
+  name: Microsoft Graph Directory.device Local Credential Info API
+  slug: microsoft-graph-directory-devicelocalcredentialinfo-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Directory directory API from Microsoft Graph, for directory directory.
+  name: Microsoft Graph Directory directory API
+  slug: microsoft-graph-directory-directory-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The directory.directoryObject API from Microsoft Graph, for directory.directoryobject.
+  name: Microsoft Graph Directory.directory Object API
+  slug: microsoft-graph-directory-directoryobject-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The directory.identityProviderBase API from Microsoft Graph, for directory.identityproviderbase.
+  name: Microsoft Graph Directory.identity Provider Base API
+  slug: microsoft-graph-directory-identityproviderbase-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The directory.onPremisesDirectorySynchronization API from Microsoft Graph, for directory.onpremisesdirectorysynchronization.
+  name: Microsoft Graph Directory.on Premises Directory Synchronization API
+  slug: microsoft-graph-directory-onpremisesdirectorysynchronization-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The directory.publicKeyInfrastructureRoot API from Microsoft Graph, for directory.publickeyinfrastructureroot.
+  name: Microsoft Graph Directory.public Key Infrastructure Root API
+  slug: microsoft-graph-directory-publickeyinfrastructureroot-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The directoryObjects.directoryObject.Actions API from Microsoft Graph, for directoryobjects.directoryobject.actions.
+  name: Microsoft Graph Directory Objects.directory Object.Actions API
+  slug: microsoft-graph-directoryobjects-directoryobject-actions-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The directoryObjects.directoryObject API from Microsoft Graph, for directoryobjects.directoryobject.
+  name: Microsoft Graph Directory Objects.directory Object API
+  slug: microsoft-graph-directoryobjects-directoryobject-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The directoryObjects.directoryObject.Functions API from Microsoft Graph, for directoryobjects.directoryobject.functions.
+  name: Microsoft Graph Directory Objects.directory Object.Functions API
+  slug: microsoft-graph-directoryobjects-directoryobject-functions-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The directoryRoles.directoryObject API from Microsoft Graph, for directoryroles.directoryobject.
+  name: Microsoft Graph Directory Roles.directory Object API
+  slug: microsoft-graph-directoryroles-directoryobject-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The directoryRoles.directoryRole.Actions API from Microsoft Graph, for directoryroles.directoryrole.actions.
+  name: Microsoft Graph Directory Roles.directory Role.Actions API
+  slug: microsoft-graph-directoryroles-directoryrole-actions-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The directoryRoles.directoryRole API from Microsoft Graph, for directoryroles.directoryrole.
+  name: Microsoft Graph Directory Roles.directory Role API
+  slug: microsoft-graph-directoryroles-directoryrole-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The directoryRoles.directoryRole.Functions API from Microsoft Graph, for directoryroles.directoryrole.functions.
+  name: Microsoft Graph Directory Roles.directory Role.Functions API
+  slug: microsoft-graph-directoryroles-directoryrole-functions-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The directoryRoles.scopedRoleMembership API from Microsoft Graph, for directoryroles.scopedrolemembership.
+  name: Microsoft Graph Directory Roles.scoped Role Membership API
+  slug: microsoft-graph-directoryroles-scopedrolemembership-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The directoryRoleTemplates.directoryRoleTemplate.Actions API from Microsoft Graph, for directoryroletemplates.directoryroletemplate.actions.
+  name: Microsoft Graph Directory Role Templates.directory Role Template.Actions API
+  slug: microsoft-graph-directoryroletemplates-directoryroletemplate-actions-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The directoryRoleTemplates.directoryRoleTemplate API from Microsoft Graph, for directoryroletemplates.directoryroletemplate.
+  name: Microsoft Graph Directory Role Templates.directory Role Template API
+  slug: microsoft-graph-directoryroletemplates-directoryroletemplate-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The directoryRoleTemplates.directoryRoleTemplate.Functions API from Microsoft Graph, for directoryroletemplates.directoryroletemplate.functions.
+  name: Microsoft Graph Directory Role Templates.directory Role Template.Functions API
+  slug: microsoft-graph-directoryroletemplates-directoryroletemplate-functions-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The domainDnsRecords.domainDnsRecord API from Microsoft Graph, for domaindnsrecords.domaindnsrecord.
+  name: Microsoft Graph Domain Dns Records.domain Dns Record API
+  slug: microsoft-graph-domaindnsrecords-domaindnsrecord-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The domains.directoryObject API from Microsoft Graph, for domains.directoryobject.
+  name: Microsoft Graph Domains.directory Object API
+  slug: microsoft-graph-domains-directoryobject-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The domains.domain.Actions API from Microsoft Graph, for domains.domain.actions.
+  name: Microsoft Graph Domains.domain.Actions API
+  slug: microsoft-graph-domains-domain-actions-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Domains domain API from Microsoft Graph, for domains domain.
+  name: Microsoft Graph Domains domain API
+  slug: microsoft-graph-domains-domain-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The domains.domainDnsRecord API from Microsoft Graph, for domains.domaindnsrecord.
+  name: Microsoft Graph Domains.domain Dns Record API
+  slug: microsoft-graph-domains-domaindnsrecord-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The domains.internalDomainFederation API from Microsoft Graph, for domains.internaldomainfederation.
+  name: Microsoft Graph Domains.internal Domain Federation API
+  slug: microsoft-graph-domains-internaldomainfederation-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The drives.drive.Actions API from Microsoft Graph, for drives.drive.actions.
+  name: Microsoft Graph Drives.drive.Actions API
+  slug: microsoft-graph-drives-drive-actions-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Drives.drive API from Microsoft Graph, for drives.drive.
+  name: Microsoft Graph Drives.drive API
+  slug: microsoft-graph-drives-drive-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The drives.drive.Functions API from Microsoft Graph, for drives.drive.functions.
+  name: Microsoft Graph Drives.drive.Functions API
+  slug: microsoft-graph-drives-drive-functions-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The drives.driveItem API from Microsoft Graph, for drives.driveitem.
+  name: Microsoft Graph Drives.drive Item API
+  slug: microsoft-graph-drives-driveitem-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Drives.list API from Microsoft Graph, for drives.list.
+  name: Microsoft Graph Drives.list API
+  slug: microsoft-graph-drives-list-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Drives.user API from Microsoft Graph, for drives.user.
+  name: Microsoft Graph Drives.user API
+  slug: microsoft-graph-drives-user-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The education.educationClass API from Microsoft Graph, for education.educationclass.
+  name: Microsoft Graph Education.education Class API
+  slug: microsoft-graph-education-educationclass-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The education.educationRoot API from Microsoft Graph, for education.educationroot.
+  name: Microsoft Graph Education.education Root API
+  slug: microsoft-graph-education-educationroot-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The education.educationSchool API from Microsoft Graph, for education.educationschool.
+  name: Microsoft Graph Education.education School API
+  slug: microsoft-graph-education-educationschool-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The education.educationUser API from Microsoft Graph, for education.educationuser.
+  name: Microsoft Graph Education.education User API
+  slug: microsoft-graph-education-educationuser-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The education.reportsRoot API from Microsoft Graph, for education.reportsroot.
+  name: Microsoft Graph Education.reports Root API
+  slug: microsoft-graph-education-reportsroot-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The employeeExperience.community API from Microsoft Graph, for employeeexperience.community.
+  name: Microsoft Graph Employee Experience.community API
+  slug: microsoft-graph-employeeexperience-community-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The employeeExperience.employeeExperience API from Microsoft Graph, for employeeexperience.employeeexperience.
+  name: Microsoft Graph Employee Experience.employee Experience API
+  slug: microsoft-graph-employeeexperience-employeeexperience-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The employeeExperience.engagementAsyncOperation API from Microsoft Graph, for employeeexperience.engagementasyncoperation.
+  name: Microsoft Graph Employee Experience.engagement Async Operation API
+  slug: microsoft-graph-employeeexperience-engagementasyncoperation-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The employeeExperience.engagementRole API from Microsoft Graph, for employeeexperience.engagementrole.
+  name: Microsoft Graph Employee Experience.engagement Role API
+  slug: microsoft-graph-employeeexperience-engagementrole-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The employeeExperience.learningCourseActivity API from Microsoft Graph, for employeeexperience.learningcourseactivity.
+  name: Microsoft Graph Employee Experience.learning Course Activity API
+  slug: microsoft-graph-employeeexperience-learningcourseactivity-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The employeeExperience.learningProvider API from Microsoft Graph, for employeeexperience.learningprovider.
+  name: Microsoft Graph Employee Experience.learning Provider API
+  slug: microsoft-graph-employeeexperience-learningprovider-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The External.external API from Microsoft Graph, for external.external.
+  name: Microsoft Graph External.external API
+  slug: microsoft-graph-external-external-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The external.externalConnection API from Microsoft Graph, for external.externalconnection.
+  name: Microsoft Graph External.external Connection API
+  slug: microsoft-graph-external-externalconnection-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The filterOperators.filterOperatorSchema API from Microsoft Graph, for filteroperators.filteroperatorschema.
+  name: Microsoft Graph Filter Operators.filter Operator Schema API
+  slug: microsoft-graph-filteroperators-filteroperatorschema-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The functions.attributeMappingFunctionSchema API from Microsoft Graph, for functions.attributemappingfunctionschema.
+  name: Microsoft Graph Functions.attribute Mapping Function Schema API
+  slug: microsoft-graph-functions-attributemappingfunctionschema-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The groupLifecyclePolicies.groupLifecyclePolicy.Actions API from Microsoft Graph, for grouplifecyclepolicies.grouplifecyclepolicy.actions.
+  name: Microsoft Graph Group Lifecycle Policies.group Lifecycle Policy.Actions API
+  slug: microsoft-graph-grouplifecyclepolicies-grouplifecyclepolicy-actions-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The groupLifecyclePolicies.groupLifecyclePolicy API from Microsoft Graph, for grouplifecyclepolicies.grouplifecyclepolicy.
+  name: Microsoft Graph Group Lifecycle Policies.group Lifecycle Policy API
+  slug: microsoft-graph-grouplifecyclepolicies-grouplifecyclepolicy-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The groups.appRoleAssignment API from Microsoft Graph, for groups.approleassignment.
+  name: Microsoft Graph Groups.app Role Assignment API
+  slug: microsoft-graph-groups-approleassignment-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Groups.calendar API from Microsoft Graph, for groups.calendar.
+  name: Microsoft Graph Groups.calendar API
+  slug: microsoft-graph-groups-calendar-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Groups conversation API from Microsoft Graph, for groups conversation.
+  name: Microsoft Graph Groups conversation API
+  slug: microsoft-graph-groups-conversation-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The groups.conversationThread API from Microsoft Graph, for groups.conversationthread.
+  name: Microsoft Graph Groups.conversation Thread API
+  slug: microsoft-graph-groups-conversationthread-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The groups.directoryObject API from Microsoft Graph, for groups.directoryobject.
+  name: Microsoft Graph Groups.directory Object API
+  slug: microsoft-graph-groups-directoryobject-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Groups.drive API from Microsoft Graph, for groups.drive.
+  name: Microsoft Graph Groups.drive API
+  slug: microsoft-graph-groups-drive-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Groups.event API from Microsoft Graph, for groups.event.
+  name: Microsoft Graph Groups.event API
+  slug: microsoft-graph-groups-event-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Groups extension API from Microsoft Graph, for groups extension.
+  name: Microsoft Graph Groups extension API
+  slug: microsoft-graph-groups-extension-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The groups.group.Actions API from Microsoft Graph, for groups.group.actions.
+  name: Microsoft Graph Groups.group.Actions API
+  slug: microsoft-graph-groups-group-actions-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Groups group API from Microsoft Graph, for groups group.
+  name: Microsoft Graph Groups group API
+  slug: microsoft-graph-groups-group-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The groups.group.Functions API from Microsoft Graph, for groups.group.functions.
+  name: Microsoft Graph Groups.group.Functions API
+  slug: microsoft-graph-groups-group-functions-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The groups.groupLifecyclePolicy API from Microsoft Graph, for groups.grouplifecyclepolicy.
+  name: Microsoft Graph Groups.group Lifecycle Policy API
+  slug: microsoft-graph-groups-grouplifecyclepolicy-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The groups.groupSetting API from Microsoft Graph, for groups.groupsetting.
+  name: Microsoft Graph Groups.group Setting API
+  slug: microsoft-graph-groups-groupsetting-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Groups.onenote API from Microsoft Graph, for groups.onenote.
+  name: Microsoft Graph Groups.onenote API
+  slug: microsoft-graph-groups-onenote-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The groups.onPremisesSyncBehavior API from Microsoft Graph, for groups.onpremisessyncbehavior.
+  name: Microsoft Graph Groups.on Premises Sync Behavior API
+  slug: microsoft-graph-groups-onpremisessyncbehavior-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The groups.plannerGroup API from Microsoft Graph, for groups.plannergroup.
+  name: Microsoft Graph Groups.planner Group API
+  slug: microsoft-graph-groups-plannergroup-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The groups.profilePhoto API from Microsoft Graph, for groups.profilephoto.
+  name: Microsoft Graph Groups.profile Photo API
+  slug: microsoft-graph-groups-profilephoto-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The groups.resourceSpecificPermissionGrant API from Microsoft Graph, for groups.resourcespecificpermissiongrant.
+  name: Microsoft Graph Groups.resource Specific Permission Grant API
+  slug: microsoft-graph-groups-resourcespecificpermissiongrant-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The groups.serviceProvisioningError API from Microsoft Graph, for groups.serviceprovisioningerror.
+  name: Microsoft Graph Groups.service Provisioning Error API
+  slug: microsoft-graph-groups-serviceprovisioningerror-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Groups.site API from Microsoft Graph, for groups.site.
+  name: Microsoft Graph Groups.site API
+  slug: microsoft-graph-groups-site-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Groups.team API from Microsoft Graph, for groups.team.
+  name: Microsoft Graph Groups.team API
+  slug: microsoft-graph-groups-team-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The groupSettings.groupSetting API from Microsoft Graph, for groupsettings.groupsetting.
+  name: Microsoft Graph Group Settings.group Setting API
+  slug: microsoft-graph-groupsettings-groupsetting-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The groupSettingTemplates.groupSettingTemplate.Actions API from Microsoft Graph, for groupsettingtemplates.groupsettingtemplate.actions.
+  name: Microsoft Graph Group Setting Templates.group Setting Template.Actions API
+  slug: microsoft-graph-groupsettingtemplates-groupsettingtemplate-actions-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The groupSettingTemplates.groupSettingTemplate API from Microsoft Graph, for groupsettingtemplates.groupsettingtemplate.
+  name: Microsoft Graph Group Setting Templates.group Setting Template API
+  slug: microsoft-graph-groupsettingtemplates-groupsettingtemplate-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The groupSettingTemplates.groupSettingTemplate.Functions API from Microsoft Graph, for groupsettingtemplates.groupsettingtemplate.functions.
+  name: Microsoft Graph Group Setting Templates.group Setting Template.Functions API
+  slug: microsoft-graph-groupsettingtemplates-groupsettingtemplate-functions-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The identity.authenticationEventListener API from Microsoft Graph, for identity.authenticationeventlistener.
+  name: Microsoft Graph Identity.authentication Event Listener API
+  slug: microsoft-graph-identity-authenticationeventlistener-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The identity.authenticationEventsFlow API from Microsoft Graph, for identity.authenticationeventsflow.
+  name: Microsoft Graph Identity.authentication Events Flow API
+  slug: microsoft-graph-identity-authenticationeventsflow-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The identity.b2xIdentityUserFlow API from Microsoft Graph, for identity.b2xidentityuserflow.
+  name: Microsoft Graph Identity.b2x Identity User Flow API
+  slug: microsoft-graph-identity-b2xidentityuserflow-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The identity.conditionalAccessRoot API from Microsoft Graph, for identity.conditionalaccessroot.
+  name: Microsoft Graph Identity.conditional Access Root API
+  slug: microsoft-graph-identity-conditionalaccessroot-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The identity.customAuthenticationExtension API from Microsoft Graph, for identity.customauthenticationextension.
+  name: Microsoft Graph Identity.custom Authentication Extension API
+  slug: microsoft-graph-identity-customauthenticationextension-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The identity.identityApiConnector API from Microsoft Graph, for identity.identityapiconnector.
+  name: Microsoft Graph Identity.identity API Connector API
+  slug: microsoft-graph-identity-identityapiconnector-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The identity.identityContainer API from Microsoft Graph, for identity.identitycontainer.
+  name: Microsoft Graph Identity.identity Container API
+  slug: microsoft-graph-identity-identitycontainer-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The identity.identityProviderBase API from Microsoft Graph, for identity.identityproviderbase.
+  name: Microsoft Graph Identity.identity Provider Base API
+  slug: microsoft-graph-identity-identityproviderbase-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The identity.identityUserFlowAttribute API from Microsoft Graph, for identity.identityuserflowattribute.
+  name: Microsoft Graph Identity.identity User Flow Attribute API
+  slug: microsoft-graph-identity-identityuserflowattribute-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The identity.riskPreventionContainer API from Microsoft Graph, for identity.riskpreventioncontainer.
+  name: Microsoft Graph Identity.risk Prevention Container API
+  slug: microsoft-graph-identity-riskpreventioncontainer-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The identityGovernance.accessReviewSet API from Microsoft Graph, for identitygovernance.accessreviewset.
+  name: Microsoft Graph Identity Governance.access Review Set API
+  slug: microsoft-graph-identitygovernance-accessreviewset-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The identityGovernance.appConsentApprovalRoute API from Microsoft Graph, for identitygovernance.appconsentapprovalroute.
+  name: Microsoft Graph Identity Governance.app Consent Approval Route API
+  slug: microsoft-graph-identitygovernance-appconsentapprovalroute-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The identityGovernance.entitlementManagement API from Microsoft Graph, for identitygovernance.entitlementmanagement.
+  name: Microsoft Graph Identity Governance.entitlement Management API
+  slug: microsoft-graph-identitygovernance-entitlementmanagement-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The identityGovernance.identityGovernance API from Microsoft Graph, for identitygovernance.identitygovernance.
+  name: Microsoft Graph Identity Governance.identity Governance API
+  slug: microsoft-graph-identitygovernance-identitygovernance-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The identityGovernance.lifecycleWorkflowsContainer API from Microsoft Graph, for identitygovernance.lifecycleworkflowscontainer.
+  name: Microsoft Graph Identity Governance.lifecycle Workflows Container API
+  slug: microsoft-graph-identitygovernance-lifecycleworkflowscontainer-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The identityGovernance.privilegedAccessRoot API from Microsoft Graph, for identitygovernance.privilegedaccessroot.
+  name: Microsoft Graph Identity Governance.privileged Access Root API
+  slug: microsoft-graph-identitygovernance-privilegedaccessroot-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The identityGovernance.termsOfUseContainer API from Microsoft Graph, for identitygovernance.termsofusecontainer.
+  name: Microsoft Graph Identity Governance.terms Of Use Container API
+  slug: microsoft-graph-identitygovernance-termsofusecontainer-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The identityProtection.identityProtectionRoot API from Microsoft Graph, for identityprotection.identityprotectionroot.
+  name: Microsoft Graph Identity Protection.identity Protection Root API
+  slug: microsoft-graph-identityprotection-identityprotectionroot-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The identityProtection.riskDetection API from Microsoft Graph, for identityprotection.riskdetection.
+  name: Microsoft Graph Identity Protection.risk Detection API
+  slug: microsoft-graph-identityprotection-riskdetection-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The identityProtection.riskyServicePrincipal API from Microsoft Graph, for identityprotection.riskyserviceprincipal.
+  name: Microsoft Graph Identity Protection.risky Service Principal API
+  slug: microsoft-graph-identityprotection-riskyserviceprincipal-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The identityProtection.riskyUser API from Microsoft Graph, for identityprotection.riskyuser.
+  name: Microsoft Graph Identity Protection.risky User API
+  slug: microsoft-graph-identityprotection-riskyuser-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The identityProtection.servicePrincipalRiskDetection API from Microsoft Graph, for identityprotection.serviceprincipalriskdetection.
+  name: Microsoft Graph Identity Protection.service Principal Risk Detection API
+  slug: microsoft-graph-identityprotection-serviceprincipalriskdetection-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The identityProviders.identityProvider API from Microsoft Graph, for identityproviders.identityprovider.
+  name: Microsoft Graph Identity Providers.identity Provider API
+  slug: microsoft-graph-identityproviders-identityprovider-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The identityProviders.identityProvider.Functions API from Microsoft Graph, for identityproviders.identityprovider.functions.
+  name: Microsoft Graph Identity Providers.identity Provider.Functions API
+  slug: microsoft-graph-identityproviders-identityprovider-functions-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The informationProtection.bitlocker API from Microsoft Graph, for informationprotection.bitlocker.
+  name: Microsoft Graph Information Protection.bitlocker API
+  slug: microsoft-graph-informationprotection-bitlocker-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The informationProtection.informationProtection API from Microsoft Graph, for informationprotection.informationprotection.
+  name: Microsoft Graph Information Protection.information Protection API
+  slug: microsoft-graph-informationprotection-informationprotection-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The informationProtection.threatAssessmentRequest API from Microsoft Graph, for informationprotection.threatassessmentrequest.
+  name: Microsoft Graph Information Protection.threat Assessment Request API
+  slug: microsoft-graph-informationprotection-threatassessmentrequest-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The invitations.directoryObject API from Microsoft Graph, for invitations.directoryobject.
+  name: Microsoft Graph Invitations.directory Object API
+  slug: microsoft-graph-invitations-directoryobject-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Invitations invitation API from Microsoft Graph, for invitations invitation.
+  name: Microsoft Graph Invitations invitation API
+  slug: microsoft-graph-invitations-invitation-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Invitations user API from Microsoft Graph, for invitations user.
+  name: Microsoft Graph Invitations user API
+  slug: microsoft-graph-invitations-user-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The me.agreementAcceptance API from Microsoft Graph, for me.agreementacceptance.
+  name: Microsoft Graph Me.agreement Acceptance API
+  slug: microsoft-graph-me-agreementacceptance-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The me.appRoleAssignment API from Microsoft Graph, for me.approleassignment.
+  name: Microsoft Graph Me.app Role Assignment API
+  slug: microsoft-graph-me-approleassignment-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Me.authentication API from Microsoft Graph, for me.authentication.
+  name: Microsoft Graph Me.authentication API
+  slug: microsoft-graph-me-authentication-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Me.calendar API from Microsoft Graph, for me.calendar.
+  name: Microsoft Graph Me.calendar API
+  slug: microsoft-graph-me-calendar-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The me.calendarGroup API from Microsoft Graph, for me.calendargroup.
+  name: Microsoft Graph Me.calendar Group API
+  slug: microsoft-graph-me-calendargroup-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Me.chat API from Microsoft Graph, for me.chat.
+  name: Microsoft Graph Me.chat API
+  slug: microsoft-graph-me-chat-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The me.cloudClipboardRoot API from Microsoft Graph, for me.cloudclipboardroot.
+  name: Microsoft Graph Me.cloud Clipboard Root API
+  slug: microsoft-graph-me-cloudclipboardroot-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The me.cloudPC API from Microsoft Graph, for me.cloudpc.
+  name: Microsoft Graph Me.cloud PC API
+  slug: microsoft-graph-me-cloudpc-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Me.contact API from Microsoft Graph, for me.contact.
+  name: Microsoft Graph Me.contact API
+  slug: microsoft-graph-me-contact-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The me.contactFolder API from Microsoft Graph, for me.contactfolder.
+  name: Microsoft Graph Me.contact Folder API
+  slug: microsoft-graph-me-contactfolder-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The me.deviceManagementTroubleshootingEvent API from Microsoft Graph, for me.devicemanagementtroubleshootingevent.
+  name: Microsoft Graph Me.device Management Troubleshooting Event API
+  slug: microsoft-graph-me-devicemanagementtroubleshootingevent-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The me.directoryObject API from Microsoft Graph, for me.directoryobject.
+  name: Microsoft Graph Me.directory Object API
+  slug: microsoft-graph-me-directoryobject-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Me.drive API from Microsoft Graph, for me.drive.
+  name: Microsoft Graph Me.drive API
+  slug: microsoft-graph-me-drive-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The me.employeeExperienceUser API from Microsoft Graph, for me.employeeexperienceuser.
+  name: Microsoft Graph Me.employee Experience User API
+  slug: microsoft-graph-me-employeeexperienceuser-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Me.event API from Microsoft Graph, for me.event.
+  name: Microsoft Graph Me.event API
+  slug: microsoft-graph-me-event-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Me.extension API from Microsoft Graph, for me.extension.
+  name: Microsoft Graph Me.extension API
+  slug: microsoft-graph-me-extension-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The me.inferenceClassification API from Microsoft Graph, for me.inferenceclassification.
+  name: Microsoft Graph Me.inference Classification API
+  slug: microsoft-graph-me-inferenceclassification-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The me.itemInsights API from Microsoft Graph, for me.iteminsights.
+  name: Microsoft Graph Me.item Insights API
+  slug: microsoft-graph-me-iteminsights-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The me.licenseDetails API from Microsoft Graph, for me.licensedetails.
+  name: Microsoft Graph Me.license Details API
+  slug: microsoft-graph-me-licensedetails-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The me.mailboxSettings API from Microsoft Graph, for me.mailboxsettings.
+  name: Microsoft Graph Me.mailbox Settings API
+  slug: microsoft-graph-me-mailboxsettings-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The me.mailFolder API from Microsoft Graph, for me.mailfolder.
+  name: Microsoft Graph Me.mail Folder API
+  slug: microsoft-graph-me-mailfolder-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The me.managedAppRegistration API from Microsoft Graph, for me.managedappregistration.
+  name: Microsoft Graph Me.managed App Registration API
+  slug: microsoft-graph-me-managedappregistration-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The me.managedDevice API from Microsoft Graph, for me.manageddevice.
+  name: Microsoft Graph Me.managed Device API
+  slug: microsoft-graph-me-manageddevice-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Me.message API from Microsoft Graph, for me.message.
+  name: Microsoft Graph Me.message API
+  slug: microsoft-graph-me-message-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The me.oAuth2PermissionGrant API from Microsoft Graph, for me.oauth2permissiongrant.
+  name: Microsoft Graph Me.o Auth2 Permission Grant API
+  slug: microsoft-graph-me-oauth2permissiongrant-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Me.onenote API from Microsoft Graph, for me.onenote.
+  name: Microsoft Graph Me.onenote API
+  slug: microsoft-graph-me-onenote-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The me.onlineMeeting API from Microsoft Graph, for me.onlinemeeting.
+  name: Microsoft Graph Me.online Meeting API
+  slug: microsoft-graph-me-onlinemeeting-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The me.outlookUser API from Microsoft Graph, for me.outlookuser.
+  name: Microsoft Graph Me.outlook User API
+  slug: microsoft-graph-me-outlookuser-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Me.person API from Microsoft Graph, for me.person.
+  name: Microsoft Graph Me.person API
+  slug: microsoft-graph-me-person-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The me.plannerUser API from Microsoft Graph, for me.planneruser.
+  name: Microsoft Graph Me.planner User API
+  slug: microsoft-graph-me-planneruser-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Me.presence API from Microsoft Graph, for me.presence.
+  name: Microsoft Graph Me.presence API
+  slug: microsoft-graph-me-presence-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The me.profilePhoto API from Microsoft Graph, for me.profilephoto.
+  name: Microsoft Graph Me.profile Photo API
+  slug: microsoft-graph-me-profilephoto-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The me.resourceSpecificPermissionGrant API from Microsoft Graph, for me.resourcespecificpermissiongrant.
+  name: Microsoft Graph Me.resource Specific Permission Grant API
+  slug: microsoft-graph-me-resourcespecificpermissiongrant-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The me.scopedRoleMembership API from Microsoft Graph, for me.scopedrolemembership.
+  name: Microsoft Graph Me.scoped Role Membership API
+  slug: microsoft-graph-me-scopedrolemembership-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The me.serviceProvisioningError API from Microsoft Graph, for me.serviceprovisioningerror.
+  name: Microsoft Graph Me.service Provisioning Error API
+  slug: microsoft-graph-me-serviceprovisioningerror-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Me.site API from Microsoft Graph, for me.site.
+  name: Microsoft Graph Me.site API
+  slug: microsoft-graph-me-site-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Me.team API from Microsoft Graph, for me.team.
+  name: Microsoft Graph Me.team API
+  slug: microsoft-graph-me-team-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Me.todo API from Microsoft Graph, for me.todo.
+  name: Microsoft Graph Me.todo API
+  slug: microsoft-graph-me-todo-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The me.user.Actions API from Microsoft Graph, for me.user.actions.
+  name: Microsoft Graph Me.user.Actions API
+  slug: microsoft-graph-me-user-actions-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Me.user API from Microsoft Graph, for me.user.
+  name: Microsoft Graph Me.user API
+  slug: microsoft-graph-me-user-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The me.user.Functions API from Microsoft Graph, for me.user.functions.
+  name: Microsoft Graph Me.user.Functions API
+  slug: microsoft-graph-me-user-functions-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The me.userActivity API from Microsoft Graph, for me.useractivity.
+  name: Microsoft Graph Me.user Activity API
+  slug: microsoft-graph-me-useractivity-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The me.userDataSecurityAndGovernance API from Microsoft Graph, for me.userdatasecurityandgovernance.
+  name: Microsoft Graph Me.user Data Security And Governance API
+  slug: microsoft-graph-me-userdatasecurityandgovernance-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The me.userSettings API from Microsoft Graph, for me.usersettings.
+  name: Microsoft Graph Me.user Settings API
+  slug: microsoft-graph-me-usersettings-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The me.userSolutionRoot API from Microsoft Graph, for me.usersolutionroot.
+  name: Microsoft Graph Me.user Solution Root API
+  slug: microsoft-graph-me-usersolutionroot-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The me.userTeamwork API from Microsoft Graph, for me.userteamwork.
+  name: Microsoft Graph Me.user Teamwork API
+  slug: microsoft-graph-me-userteamwork-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The oauth2PermissionGrants.oAuth2PermissionGrant API from Microsoft Graph, for oauth2permissiongrants.oauth2permissiongrant.
+  name: Microsoft Graph Oauth2 Permission Grants.o Auth2 Permission Grant API
+  slug: microsoft-graph-oauth2permissiongrants-oauth2permissiongrant-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The oauth2PermissionGrants.oAuth2PermissionGrant.Functions API from Microsoft Graph, for oauth2permissiongrants.oauth2permissiongrant.functions.
+  name: Microsoft Graph Oauth2 Permission Grants.o Auth2 Permission Grant.Functions API
+  slug: microsoft-graph-oauth2permissiongrants-oauth2permissiongrant-functions-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The organization.certificateBasedAuthConfiguration API from Microsoft Graph, for organization.certificatebasedauthconfiguration.
+  name: Microsoft Graph Organization.certificate Based Auth Configuration API
+  slug: microsoft-graph-organization-certificatebasedauthconfiguration-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Organization extension API from Microsoft Graph, for organization extension.
+  name: Microsoft Graph Organization extension API
+  slug: microsoft-graph-organization-extension-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The organization.organization.Actions API from Microsoft Graph, for organization.organization.actions.
+  name: Microsoft Graph Organization.organization.Actions API
+  slug: microsoft-graph-organization-organization-actions-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Organization organization API from Microsoft Graph, for organization organization.
+  name: Microsoft Graph Organization organization API
+  slug: microsoft-graph-organization-organization-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The organization.organization.Functions API from Microsoft Graph, for organization.organization.functions.
+  name: Microsoft Graph Organization.organization.Functions API
+  slug: microsoft-graph-organization-organization-functions-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The organization.organizationalBranding API from Microsoft Graph, for organization.organizationalbranding.
+  name: Microsoft Graph Organization.organizational Branding API
+  slug: microsoft-graph-organization-organizationalbranding-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The permissionGrants.resourceSpecificPermissionGrant.Actions API from Microsoft Graph, for permissiongrants.resourcespecificpermissiongrant.actions.
+  name: Microsoft Graph Permission Grants.resource Specific Permission Grant.Actions API
+  slug: microsoft-graph-permissiongrants-resourcespecificpermissiongrant-actions-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The permissionGrants.resourceSpecificPermissionGrant API from Microsoft Graph, for permissiongrants.resourcespecificpermissiongrant.
+  name: Microsoft Graph Permission Grants.resource Specific Permission Grant API
+  slug: microsoft-graph-permissiongrants-resourcespecificpermissiongrant-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The permissionGrants.resourceSpecificPermissionGrant.Functions API from Microsoft Graph, for permissiongrants.resourcespecificpermissiongrant.functions.
+  name: Microsoft Graph Permission Grants.resource Specific Permission Grant.Functions API
+  slug: microsoft-graph-permissiongrants-resourcespecificpermissiongrant-functions-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The places.buildingMap API from Microsoft Graph, for places.buildingmap.
+  name: Microsoft Graph Places.building Map API
+  slug: microsoft-graph-places-buildingmap-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The places.checkInClaim API from Microsoft Graph, for places.checkinclaim.
+  name: Microsoft Graph Places.check In Claim API
+  slug: microsoft-graph-places-checkinclaim-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Places.place API from Microsoft Graph, for places.place.
+  name: Microsoft Graph Places.place API
+  slug: microsoft-graph-places-place-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The places.place.Functions API from Microsoft Graph, for places.place.functions.
+  name: Microsoft Graph Places.place.Functions API
+  slug: microsoft-graph-places-place-functions-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Places.room API from Microsoft Graph, for places.room.
+  name: Microsoft Graph Places.room API
+  slug: microsoft-graph-places-room-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Places.workspace API from Microsoft Graph, for places.workspace.
+  name: Microsoft Graph Places.workspace API
+  slug: microsoft-graph-places-workspace-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Planner.planner API from Microsoft Graph, for planner.planner.
+  name: Microsoft Graph Planner.planner API
+  slug: microsoft-graph-planner-planner-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The planner.plannerBucket API from Microsoft Graph, for planner.plannerbucket.
+  name: Microsoft Graph Planner.planner Bucket API
+  slug: microsoft-graph-planner-plannerbucket-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The planner.plannerPlan API from Microsoft Graph, for planner.plannerplan.
+  name: Microsoft Graph Planner.planner Plan API
+  slug: microsoft-graph-planner-plannerplan-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The planner.plannerTask API from Microsoft Graph, for planner.plannertask.
+  name: Microsoft Graph Planner.planner Task API
+  slug: microsoft-graph-planner-plannertask-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The policies.activityBasedTimeoutPolicy API from Microsoft Graph, for policies.activitybasedtimeoutpolicy.
+  name: Microsoft Graph Policies.activity Based Timeout Policy API
+  slug: microsoft-graph-policies-activitybasedtimeoutpolicy-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The policies.adminConsentRequestPolicy API from Microsoft Graph, for policies.adminconsentrequestpolicy.
+  name: Microsoft Graph Policies.admin Consent Request Policy API
+  slug: microsoft-graph-policies-adminconsentrequestpolicy-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The policies.appManagementPolicy API from Microsoft Graph, for policies.appmanagementpolicy.
+  name: Microsoft Graph Policies.app Management Policy API
+  slug: microsoft-graph-policies-appmanagementpolicy-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The policies.authenticationFlowsPolicy API from Microsoft Graph, for policies.authenticationflowspolicy.
+  name: Microsoft Graph Policies.authentication Flows Policy API
+  slug: microsoft-graph-policies-authenticationflowspolicy-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The policies.authenticationMethodsPolicy API from Microsoft Graph, for policies.authenticationmethodspolicy.
+  name: Microsoft Graph Policies.authentication Methods Policy API
+  slug: microsoft-graph-policies-authenticationmethodspolicy-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The policies.authenticationStrengthPolicy API from Microsoft Graph, for policies.authenticationstrengthpolicy.
+  name: Microsoft Graph Policies.authentication Strength Policy API
+  slug: microsoft-graph-policies-authenticationstrengthpolicy-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The policies.authorizationPolicy API from Microsoft Graph, for policies.authorizationpolicy.
+  name: Microsoft Graph Policies.authorization Policy API
+  slug: microsoft-graph-policies-authorizationpolicy-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The policies.claimsMappingPolicy API from Microsoft Graph, for policies.claimsmappingpolicy.
+  name: Microsoft Graph Policies.claims Mapping Policy API
+  slug: microsoft-graph-policies-claimsmappingpolicy-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The policies.conditionalAccessPolicy API from Microsoft Graph, for policies.conditionalaccesspolicy.
+  name: Microsoft Graph Policies.conditional Access Policy API
+  slug: microsoft-graph-policies-conditionalaccesspolicy-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The policies.crossTenantAccessPolicy API from Microsoft Graph, for policies.crosstenantaccesspolicy.
+  name: Microsoft Graph Policies.cross Tenant Access Policy API
+  slug: microsoft-graph-policies-crosstenantaccesspolicy-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The policies.deviceRegistrationPolicy API from Microsoft Graph, for policies.deviceregistrationpolicy.
+  name: Microsoft Graph Policies.device Registration Policy API
+  slug: microsoft-graph-policies-deviceregistrationpolicy-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The policies.featureRolloutPolicy API from Microsoft Graph, for policies.featurerolloutpolicy.
+  name: Microsoft Graph Policies.feature Rollout Policy API
+  slug: microsoft-graph-policies-featurerolloutpolicy-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The policies.homeRealmDiscoveryPolicy API from Microsoft Graph, for policies.homerealmdiscoverypolicy.
+  name: Microsoft Graph Policies.home Realm Discovery Policy API
+  slug: microsoft-graph-policies-homerealmdiscoverypolicy-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The policies.identitySecurityDefaultsEnforcementPolicy API from Microsoft Graph, for policies.identitysecuritydefaultsenforcementpolicy.
+  name: Microsoft Graph Policies.identity Security Defaults Enforcement Policy API
+  slug: microsoft-graph-policies-identitysecuritydefaultsenforcementpolicy-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The policies.permissionGrantPolicy API from Microsoft Graph, for policies.permissiongrantpolicy.
+  name: Microsoft Graph Policies.permission Grant Policy API
+  slug: microsoft-graph-policies-permissiongrantpolicy-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The policies.policyRoot API from Microsoft Graph, for policies.policyroot.
+  name: Microsoft Graph Policies.policy Root API
+  slug: microsoft-graph-policies-policyroot-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The policies.tenantAppManagementPolicy API from Microsoft Graph, for policies.tenantappmanagementpolicy.
+  name: Microsoft Graph Policies.tenant App Management Policy API
+  slug: microsoft-graph-policies-tenantappmanagementpolicy-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The policies.tokenIssuancePolicy API from Microsoft Graph, for policies.tokenissuancepolicy.
+  name: Microsoft Graph Policies.token Issuance Policy API
+  slug: microsoft-graph-policies-tokenissuancepolicy-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The policies.tokenLifetimePolicy API from Microsoft Graph, for policies.tokenlifetimepolicy.
+  name: Microsoft Graph Policies.token Lifetime Policy API
+  slug: microsoft-graph-policies-tokenlifetimepolicy-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The policies.unifiedRoleManagementPolicy API from Microsoft Graph, for policies.unifiedrolemanagementpolicy.
+  name: Microsoft Graph Policies.unified Role Management Policy API
+  slug: microsoft-graph-policies-unifiedrolemanagementpolicy-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The policies.unifiedRoleManagementPolicyAssignment API from Microsoft Graph, for policies.unifiedrolemanagementpolicyassignment.
+  name: Microsoft Graph Policies.unified Role Management Policy Assignment API
+  slug: microsoft-graph-policies-unifiedrolemanagementpolicyassignment-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Print.print API from Microsoft Graph, for print.print.
+  name: Microsoft Graph Print.print API
+  slug: microsoft-graph-print-print-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The print.printConnector API from Microsoft Graph, for print.printconnector.
+  name: Microsoft Graph Print.print Connector API
+  slug: microsoft-graph-print-printconnector-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Print.printer API from Microsoft Graph, for print.printer.
+  name: Microsoft Graph Print.printer API
+  slug: microsoft-graph-print-printer-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The print.printerShare API from Microsoft Graph, for print.printershare.
+  name: Microsoft Graph Print.printer Share API
+  slug: microsoft-graph-print-printershare-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The print.printOperation API from Microsoft Graph, for print.printoperation.
+  name: Microsoft Graph Print.print Operation API
+  slug: microsoft-graph-print-printoperation-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The print.printService API from Microsoft Graph, for print.printservice.
+  name: Microsoft Graph Print.print Service API
+  slug: microsoft-graph-print-printservice-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The print.printTaskDefinition API from Microsoft Graph, for print.printtaskdefinition.
+  name: Microsoft Graph Print.print Task Definition API
+  slug: microsoft-graph-print-printtaskdefinition-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Privacy.privacy API from Microsoft Graph, for privacy.privacy.
+  name: Microsoft Graph Privacy.privacy API
+  slug: microsoft-graph-privacy-privacy-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The privacy.subjectRightsRequest API from Microsoft Graph, for privacy.subjectrightsrequest.
+  name: Microsoft Graph Privacy.subject Rights Request API
+  slug: microsoft-graph-privacy-subjectrightsrequest-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The reports.authenticationMethodsRoot API from Microsoft Graph, for reports.authenticationmethodsroot.
+  name: Microsoft Graph Reports.authentication Methods Root API
+  slug: microsoft-graph-reports-authenticationmethodsroot-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Reports.partners API from Microsoft Graph, for reports.partners.
+  name: Microsoft Graph Reports.partners API
+  slug: microsoft-graph-reports-partners-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The reports.printUsageByPrinter API from Microsoft Graph, for reports.printusagebyprinter.
+  name: Microsoft Graph Reports.print Usage By Printer API
+  slug: microsoft-graph-reports-printusagebyprinter-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The reports.printUsageByUser API from Microsoft Graph, for reports.printusagebyuser.
+  name: Microsoft Graph Reports.print Usage By User API
+  slug: microsoft-graph-reports-printusagebyuser-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The reports.reportRoot API from Microsoft Graph, for reports.reportroot.
+  name: Microsoft Graph Reports.report Root API
+  slug: microsoft-graph-reports-reportroot-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The reports.reportRoot.Functions API from Microsoft Graph, for reports.reportroot.functions.
+  name: Microsoft Graph Reports.report Root.Functions API
+  slug: microsoft-graph-reports-reportroot-functions-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The reports.securityReportsRoot API from Microsoft Graph, for reports.securityreportsroot.
+  name: Microsoft Graph Reports.security Reports Root API
+  slug: microsoft-graph-reports-securityreportsroot-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The roleManagement.rbacApplication API from Microsoft Graph, for rolemanagement.rbacapplication.
+  name: Microsoft Graph Role Management.rbac Application API
+  slug: microsoft-graph-rolemanagement-rbacapplication-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The roleManagement.roleManagement API from Microsoft Graph, for rolemanagement.rolemanagement.
+  name: Microsoft Graph Role Management.role Management API
+  slug: microsoft-graph-rolemanagement-rolemanagement-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The schemaExtensions.schemaExtension API from Microsoft Graph, for schemaextensions.schemaextension.
+  name: Microsoft Graph Schema Extensions.schema Extension API
+  slug: microsoft-graph-schemaextensions-schemaextension-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The scopedRoleMemberships.scopedRoleMembership API from Microsoft Graph, for scopedrolememberships.scopedrolemembership.
+  name: Microsoft Graph Scoped Role Memberships.scoped Role Membership API
+  slug: microsoft-graph-scopedrolememberships-scopedrolemembership-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Search.acronym API from Microsoft Graph, for search.acronym.
+  name: Microsoft Graph Search.acronym API
+  slug: microsoft-graph-search-acronym-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Search.bookmark API from Microsoft Graph, for search.bookmark.
+  name: Microsoft Graph Search.bookmark API
+  slug: microsoft-graph-search-bookmark-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Search.qna API from Microsoft Graph, for search.qna.
+  name: Microsoft Graph Search.qna API
+  slug: microsoft-graph-search-qna-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The search.searchEntity.Actions API from Microsoft Graph, for search.searchentity.actions.
+  name: Microsoft Graph Search.search Entity.Actions API
+  slug: microsoft-graph-search-searchentity-actions-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The search.searchEntity API from Microsoft Graph, for search.searchentity.
+  name: Microsoft Graph Search.search Entity API
+  slug: microsoft-graph-search-searchentity-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Security alert API from Microsoft Graph, for security alert.
+  name: Microsoft Graph Security alert API
+  slug: microsoft-graph-security-alert-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The security.attackSimulationRoot API from Microsoft Graph, for security.attacksimulationroot.
+  name: Microsoft Graph Security.attack Simulation Root API
+  slug: microsoft-graph-security-attacksimulationroot-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The security.casesRoot API from Microsoft Graph, for security.casesroot.
+  name: Microsoft Graph Security.cases Root API
+  slug: microsoft-graph-security-casesroot-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The security.identityContainer API from Microsoft Graph, for security.identitycontainer.
+  name: Microsoft Graph Security.identity Container API
+  slug: microsoft-graph-security-identitycontainer-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Security.incident API from Microsoft Graph, for security.incident.
+  name: Microsoft Graph Security.incident API
+  slug: microsoft-graph-security-incident-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The security.labelsRoot API from Microsoft Graph, for security.labelsroot.
+  name: Microsoft Graph Security.labels Root API
+  slug: microsoft-graph-security-labelsroot-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The security.secureScore API from Microsoft Graph, for security.securescore.
+  name: Microsoft Graph Security.secure Score API
+  slug: microsoft-graph-security-securescore-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The security.secureScoreControlProfile API from Microsoft Graph, for security.securescorecontrolprofile.
+  name: Microsoft Graph Security.secure Score Control Profile API
+  slug: microsoft-graph-security-securescorecontrolprofile-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The security.security.Actions API from Microsoft Graph, for security.security.actions.
+  name: Microsoft Graph Security.security.Actions API
+  slug: microsoft-graph-security-security-actions-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Security.security API from Microsoft Graph, for security.security.
+  name: Microsoft Graph Security.security API
+  slug: microsoft-graph-security-security-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The security.subjectRightsRequest API from Microsoft Graph, for security.subjectrightsrequest.
+  name: Microsoft Graph Security.subject Rights Request API
+  slug: microsoft-graph-security-subjectrightsrequest-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The security.tenantDataSecurityAndGovernance API from Microsoft Graph, for security.tenantdatasecurityandgovernance.
+  name: Microsoft Graph Security.tenant Data Security And Governance API
+  slug: microsoft-graph-security-tenantdatasecurityandgovernance-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The security.threatIntelligence API from Microsoft Graph, for security.threatintelligence.
+  name: Microsoft Graph Security.threat Intelligence API
+  slug: microsoft-graph-security-threatintelligence-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The security.triggersRoot API from Microsoft Graph, for security.triggersroot.
+  name: Microsoft Graph Security.triggers Root API
+  slug: microsoft-graph-security-triggersroot-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The security.triggerTypesRoot API from Microsoft Graph, for security.triggertypesroot.
+  name: Microsoft Graph Security.trigger Types Root API
+  slug: microsoft-graph-security-triggertypesroot-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The servicePrincipals.appManagementPolicy API from Microsoft Graph, for serviceprincipals.appmanagementpolicy.
+  name: Microsoft Graph Service Principals.app Management Policy API
+  slug: microsoft-graph-serviceprincipals-appmanagementpolicy-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The servicePrincipals.appRoleAssignment API from Microsoft Graph, for serviceprincipals.approleassignment.
+  name: Microsoft Graph Service Principals.app Role Assignment API
+  slug: microsoft-graph-serviceprincipals-approleassignment-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The servicePrincipals.claimsMappingPolicy API from Microsoft Graph, for serviceprincipals.claimsmappingpolicy.
+  name: Microsoft Graph Service Principals.claims Mapping Policy API
+  slug: microsoft-graph-serviceprincipals-claimsmappingpolicy-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The servicePrincipals.delegatedPermissionClassification API from Microsoft Graph, for serviceprincipals.delegatedpermissionclassification.
+  name: Microsoft Graph Service Principals.delegated Permission Classification API
+  slug: microsoft-graph-serviceprincipals-delegatedpermissionclassification-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The servicePrincipals.directoryObject API from Microsoft Graph, for serviceprincipals.directoryobject.
+  name: Microsoft Graph Service Principals.directory Object API
+  slug: microsoft-graph-serviceprincipals-directoryobject-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The servicePrincipals.endpoint API from Microsoft Graph, for serviceprincipals.endpoint.
+  name: Microsoft Graph Service Principals.endpoint API
+  slug: microsoft-graph-serviceprincipals-endpoint-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The servicePrincipals.federatedIdentityCredential API from Microsoft Graph, for serviceprincipals.federatedidentitycredential.
+  name: Microsoft Graph Service Principals.federated Identity Credential API
+  slug: microsoft-graph-serviceprincipals-federatedidentitycredential-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The servicePrincipals.homeRealmDiscoveryPolicy API from Microsoft Graph, for serviceprincipals.homerealmdiscoverypolicy.
+  name: Microsoft Graph Service Principals.home Realm Discovery Policy API
+  slug: microsoft-graph-serviceprincipals-homerealmdiscoverypolicy-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The servicePrincipals.oAuth2PermissionGrant API from Microsoft Graph, for serviceprincipals.oauth2permissiongrant.
+  name: Microsoft Graph Service Principals.o Auth2 Permission Grant API
+  slug: microsoft-graph-serviceprincipals-oauth2permissiongrant-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The servicePrincipals.remoteDesktopSecurityConfiguration API from Microsoft Graph, for serviceprincipals.remotedesktopsecurityconfiguration.
+  name: Microsoft Graph Service Principals.remote Desktop Security Configuration API
+  slug: microsoft-graph-serviceprincipals-remotedesktopsecurityconfiguration-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The servicePrincipals.servicePrincipal.Actions API from Microsoft Graph, for serviceprincipals.serviceprincipal.actions.
+  name: Microsoft Graph Service Principals.service Principal.Actions API
+  slug: microsoft-graph-serviceprincipals-serviceprincipal-actions-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The servicePrincipals.servicePrincipal API from Microsoft Graph, for serviceprincipals.serviceprincipal.
+  name: Microsoft Graph Service Principals.service Principal API
+  slug: microsoft-graph-serviceprincipals-serviceprincipal-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The servicePrincipals.servicePrincipal.Functions API from Microsoft Graph, for serviceprincipals.serviceprincipal.functions.
+  name: Microsoft Graph Service Principals.service Principal.Functions API
+  slug: microsoft-graph-serviceprincipals-serviceprincipal-functions-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The servicePrincipals.synchronization API from Microsoft Graph, for serviceprincipals.synchronization.
+  name: Microsoft Graph Service Principals.synchronization API
+  slug: microsoft-graph-serviceprincipals-synchronization-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The servicePrincipals.tokenIssuancePolicy API from Microsoft Graph, for serviceprincipals.tokenissuancepolicy.
+  name: Microsoft Graph Service Principals.token Issuance Policy API
+  slug: microsoft-graph-serviceprincipals-tokenissuancepolicy-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The servicePrincipals.tokenLifetimePolicy API from Microsoft Graph, for serviceprincipals.tokenlifetimepolicy.
+  name: Microsoft Graph Service Principals.token Lifetime Policy API
+  slug: microsoft-graph-serviceprincipals-tokenlifetimepolicy-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The shares.driveItem API from Microsoft Graph, for shares.driveitem.
+  name: Microsoft Graph Shares.drive Item API
+  slug: microsoft-graph-shares-driveitem-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Shares.list API from Microsoft Graph, for shares.list.
+  name: Microsoft Graph Shares.list API
+  slug: microsoft-graph-shares-list-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The shares.listItem API from Microsoft Graph, for shares.listitem.
+  name: Microsoft Graph Shares.list Item API
+  slug: microsoft-graph-shares-listitem-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Shares.permission API from Microsoft Graph, for shares.permission.
+  name: Microsoft Graph Shares.permission API
+  slug: microsoft-graph-shares-permission-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The shares.sharedDriveItem API from Microsoft Graph, for shares.shareddriveitem.
+  name: Microsoft Graph Shares.shared Drive Item API
+  slug: microsoft-graph-shares-shareddriveitem-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Shares.site API from Microsoft Graph, for shares.site.
+  name: Microsoft Graph Shares.site API
+  slug: microsoft-graph-shares-site-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Shares.user API from Microsoft Graph, for shares.user.
+  name: Microsoft Graph Shares.user API
+  slug: microsoft-graph-shares-user-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The sites.baseItem API from Microsoft Graph, for sites.baseitem.
+  name: Microsoft Graph Sites.base Item API
+  slug: microsoft-graph-sites-baseitem-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The sites.baseSitePage API from Microsoft Graph, for sites.basesitepage.
+  name: Microsoft Graph Sites.base Site Page API
+  slug: microsoft-graph-sites-basesitepage-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The sites.columnDefinition API from Microsoft Graph, for sites.columndefinition.
+  name: Microsoft Graph Sites.column Definition API
+  slug: microsoft-graph-sites-columndefinition-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The sites.contentType API from Microsoft Graph, for sites.contenttype.
+  name: Microsoft Graph Sites.content Type API
+  slug: microsoft-graph-sites-contenttype-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Sites.drive API from Microsoft Graph, for sites.drive.
+  name: Microsoft Graph Sites.drive API
+  slug: microsoft-graph-sites-drive-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The sites.itemAnalytics API from Microsoft Graph, for sites.itemanalytics.
+  name: Microsoft Graph Sites.item Analytics API
+  slug: microsoft-graph-sites-itemanalytics-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Sites.list API from Microsoft Graph, for sites.list.
+  name: Microsoft Graph Sites.list API
+  slug: microsoft-graph-sites-list-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Sites.onenote API from Microsoft Graph, for sites.onenote.
+  name: Microsoft Graph Sites.onenote API
+  slug: microsoft-graph-sites-onenote-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Sites.permission API from Microsoft Graph, for sites.permission.
+  name: Microsoft Graph Sites.permission API
+  slug: microsoft-graph-sites-permission-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The sites.richLongRunningOperation API from Microsoft Graph, for sites.richlongrunningoperation.
+  name: Microsoft Graph Sites.rich Long Running Operation API
+  slug: microsoft-graph-sites-richlongrunningoperation-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The sites.site.Actions API from Microsoft Graph, for sites.site.actions.
+  name: Microsoft Graph Sites.site.Actions API
+  slug: microsoft-graph-sites-site-actions-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Sites.site API from Microsoft Graph, for sites.site.
+  name: Microsoft Graph Sites.site API
+  slug: microsoft-graph-sites-site-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The sites.site.Functions API from Microsoft Graph, for sites.site.functions.
+  name: Microsoft Graph Sites.site.Functions API
+  slug: microsoft-graph-sites-site-functions-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Sites.store API from Microsoft Graph, for sites.store.
+  name: Microsoft Graph Sites.store API
+  slug: microsoft-graph-sites-store-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Sites.user API from Microsoft Graph, for sites.user.
+  name: Microsoft Graph Sites.user API
+  slug: microsoft-graph-sites-user-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The solutions.backupRestoreRoot API from Microsoft Graph, for solutions.backuprestoreroot.
+  name: Microsoft Graph Solutions.backup Restore Root API
+  slug: microsoft-graph-solutions-backuprestoreroot-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The solutions.bookingBusiness API from Microsoft Graph, for solutions.bookingbusiness.
+  name: Microsoft Graph Solutions.booking Business API
+  slug: microsoft-graph-solutions-bookingbusiness-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The solutions.bookingCurrency API from Microsoft Graph, for solutions.bookingcurrency.
+  name: Microsoft Graph Solutions.booking Currency API
+  slug: microsoft-graph-solutions-bookingcurrency-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The solutions.solutionsRoot API from Microsoft Graph, for solutions.solutionsroot.
+  name: Microsoft Graph Solutions.solutions Root API
+  slug: microsoft-graph-solutions-solutionsroot-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The solutions.virtualEventsRoot API from Microsoft Graph, for solutions.virtualeventsroot.
+  name: Microsoft Graph Solutions.virtual Events Root API
+  slug: microsoft-graph-solutions-virtualeventsroot-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The storage.fileStorage API from Microsoft Graph, for storage.filestorage.
+  name: Microsoft Graph Storage.file Storage API
+  slug: microsoft-graph-storage-filestorage-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Storage.storage API from Microsoft Graph, for storage.storage.
+  name: Microsoft Graph Storage.storage API
+  slug: microsoft-graph-storage-storage-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The storage.storageSettings API from Microsoft Graph, for storage.storagesettings.
+  name: Microsoft Graph Storage.storage Settings API
+  slug: microsoft-graph-storage-storagesettings-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The subscribedSkus.subscribedSku API from Microsoft Graph, for subscribedskus.subscribedsku.
+  name: Microsoft Graph Subscribed Skus.subscribed Sku API
+  slug: microsoft-graph-subscribedskus-subscribedsku-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The subscriptions.subscription.Actions API from Microsoft Graph, for subscriptions.subscription.actions.
+  name: Microsoft Graph Subscriptions.subscription.Actions API
+  slug: microsoft-graph-subscriptions-subscription-actions-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Subscriptions subscription API from Microsoft Graph, for subscriptions subscription.
+  name: Microsoft Graph Subscriptions subscription API
+  slug: microsoft-graph-subscriptions-subscription-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Teams channel API from Microsoft Graph, for teams channel.
+  name: Microsoft Graph Teams channel API
+  slug: microsoft-graph-teams-channel-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The teams.conversationMember API from Microsoft Graph, for teams.conversationmember.
+  name: Microsoft Graph Teams.conversation Member API
+  slug: microsoft-graph-teams-conversationmember-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Teams.group API from Microsoft Graph, for teams.group.
+  name: Microsoft Graph Teams.group API
+  slug: microsoft-graph-teams-group-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The teams.profilePhoto API from Microsoft Graph, for teams.profilephoto.
+  name: Microsoft Graph Teams.profile Photo API
+  slug: microsoft-graph-teams-profilephoto-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The teams.resourceSpecificPermissionGrant API from Microsoft Graph, for teams.resourcespecificpermissiongrant.
+  name: Microsoft Graph Teams.resource Specific Permission Grant API
+  slug: microsoft-graph-teams-resourcespecificpermissiongrant-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Teams.schedule API from Microsoft Graph, for teams.schedule.
+  name: Microsoft Graph Teams.schedule API
+  slug: microsoft-graph-teams-schedule-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The teams.team.Actions API from Microsoft Graph, for teams.team.actions.
+  name: Microsoft Graph Teams.team.Actions API
+  slug: microsoft-graph-teams-team-actions-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Teams.team API from Microsoft Graph, for teams.team.
+  name: Microsoft Graph Teams.team API
+  slug: microsoft-graph-teams-team-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The teams.team.Functions API from Microsoft Graph, for teams.team.functions.
+  name: Microsoft Graph Teams.team.Functions API
+  slug: microsoft-graph-teams-team-functions-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The teams.teamsAppInstallation API from Microsoft Graph, for teams.teamsappinstallation.
+  name: Microsoft Graph Teams.teams App Installation API
+  slug: microsoft-graph-teams-teamsappinstallation-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The teams.teamsAsyncOperation API from Microsoft Graph, for teams.teamsasyncoperation.
+  name: Microsoft Graph Teams.teams Async Operation API
+  slug: microsoft-graph-teams-teamsasyncoperation-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The teams.teamsTemplate API from Microsoft Graph, for teams.teamstemplate.
+  name: Microsoft Graph Teams.teams Template API
+  slug: microsoft-graph-teams-teamstemplate-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The teams.teamworkTag API from Microsoft Graph, for teams.teamworktag.
+  name: Microsoft Graph Teams.teamwork Tag API
+  slug: microsoft-graph-teams-teamworktag-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The teamsTemplates.teamsTemplate API from Microsoft Graph, for teamstemplates.teamstemplate.
+  name: Microsoft Graph Teams Templates.teams Template API
+  slug: microsoft-graph-teamstemplates-teamstemplate-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The teamwork.deletedChat API from Microsoft Graph, for teamwork.deletedchat.
+  name: Microsoft Graph Teamwork.deleted Chat API
+  slug: microsoft-graph-teamwork-deletedchat-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The teamwork.deletedTeam API from Microsoft Graph, for teamwork.deletedteam.
+  name: Microsoft Graph Teamwork.deleted Team API
+  slug: microsoft-graph-teamwork-deletedteam-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The teamwork.teamsAppSettings API from Microsoft Graph, for teamwork.teamsappsettings.
+  name: Microsoft Graph Teamwork.teams App Settings API
+  slug: microsoft-graph-teamwork-teamsappsettings-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The teamwork.teamwork.Actions API from Microsoft Graph, for teamwork.teamwork.actions.
+  name: Microsoft Graph Teamwork.teamwork.Actions API
+  slug: microsoft-graph-teamwork-teamwork-actions-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Teamwork.teamwork API from Microsoft Graph, for teamwork.teamwork.
+  name: Microsoft Graph Teamwork.teamwork API
+  slug: microsoft-graph-teamwork-teamwork-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The teamwork.workforceIntegration API from Microsoft Graph, for teamwork.workforceintegration.
+  name: Microsoft Graph Teamwork.workforce Integration API
+  slug: microsoft-graph-teamwork-workforceintegration-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The tenantRelationships.delegatedAdminCustomer API from Microsoft Graph, for tenantrelationships.delegatedadmincustomer.
+  name: Microsoft Graph Tenant Relationships.delegated Admin Customer API
+  slug: microsoft-graph-tenantrelationships-delegatedadmincustomer-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The tenantRelationships.delegatedAdminRelationship API from Microsoft Graph, for tenantrelationships.delegatedadminrelationship.
+  name: Microsoft Graph Tenant Relationships.delegated Admin Relationship API
+  slug: microsoft-graph-tenantrelationships-delegatedadminrelationship-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The tenantRelationships.multiTenantOrganization API from Microsoft Graph, for tenantrelationships.multitenantorganization.
+  name: Microsoft Graph Tenant Relationships.multi Tenant Organization API
+  slug: microsoft-graph-tenantrelationships-multitenantorganization-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The tenantRelationships.tenantRelationship API from Microsoft Graph, for tenantrelationships.tenantrelationship.
+  name: Microsoft Graph Tenant Relationships.tenant Relationship API
+  slug: microsoft-graph-tenantrelationships-tenantrelationship-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The tenantRelationships.tenantRelationship.Functions API from Microsoft Graph, for tenantrelationships.tenantrelationship.functions.
+  name: Microsoft Graph Tenant Relationships.tenant Relationship.Functions API
+  slug: microsoft-graph-tenantrelationships-tenantrelationship-functions-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The users.agreementAcceptance API from Microsoft Graph, for users.agreementacceptance.
+  name: Microsoft Graph Users.agreement Acceptance API
+  slug: microsoft-graph-users-agreementacceptance-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The users.appRoleAssignment API from Microsoft Graph, for users.approleassignment.
+  name: Microsoft Graph Users.app Role Assignment API
+  slug: microsoft-graph-users-approleassignment-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Users authentication API from Microsoft Graph, for users authentication.
+  name: Microsoft Graph Users authentication API
+  slug: microsoft-graph-users-authentication-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Users.calendar API from Microsoft Graph, for users.calendar.
+  name: Microsoft Graph Users.calendar API
+  slug: microsoft-graph-users-calendar-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The users.calendarGroup API from Microsoft Graph, for users.calendargroup.
+  name: Microsoft Graph Users.calendar Group API
+  slug: microsoft-graph-users-calendargroup-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Users.chat API from Microsoft Graph, for users.chat.
+  name: Microsoft Graph Users.chat API
+  slug: microsoft-graph-users-chat-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The users.cloudClipboardRoot API from Microsoft Graph, for users.cloudclipboardroot.
+  name: Microsoft Graph Users.cloud Clipboard Root API
+  slug: microsoft-graph-users-cloudclipboardroot-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The users.cloudPC API from Microsoft Graph, for users.cloudpc.
+  name: Microsoft Graph Users.cloud PC API
+  slug: microsoft-graph-users-cloudpc-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Users.contact API from Microsoft Graph, for users.contact.
+  name: Microsoft Graph Users.contact API
+  slug: microsoft-graph-users-contact-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The users.contactFolder API from Microsoft Graph, for users.contactfolder.
+  name: Microsoft Graph Users.contact Folder API
+  slug: microsoft-graph-users-contactfolder-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The users.deviceManagementTroubleshootingEvent API from Microsoft Graph, for users.devicemanagementtroubleshootingevent.
+  name: Microsoft Graph Users.device Management Troubleshooting Event API
+  slug: microsoft-graph-users-devicemanagementtroubleshootingevent-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The users.directoryObject API from Microsoft Graph, for users.directoryobject.
+  name: Microsoft Graph Users.directory Object API
+  slug: microsoft-graph-users-directoryobject-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Users.drive API from Microsoft Graph, for users.drive.
+  name: Microsoft Graph Users.drive API
+  slug: microsoft-graph-users-drive-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The users.employeeExperienceUser API from Microsoft Graph, for users.employeeexperienceuser.
+  name: Microsoft Graph Users.employee Experience User API
+  slug: microsoft-graph-users-employeeexperienceuser-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Users.event API from Microsoft Graph, for users.event.
+  name: Microsoft Graph Users.event API
+  slug: microsoft-graph-users-event-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Users extension API from Microsoft Graph, for users extension.
+  name: Microsoft Graph Users extension API
+  slug: microsoft-graph-users-extension-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The users.inferenceClassification API from Microsoft Graph, for users.inferenceclassification.
+  name: Microsoft Graph Users.inference Classification API
+  slug: microsoft-graph-users-inferenceclassification-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The users.itemInsights API from Microsoft Graph, for users.iteminsights.
+  name: Microsoft Graph Users.item Insights API
+  slug: microsoft-graph-users-iteminsights-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The users.licenseDetails API from Microsoft Graph, for users.licensedetails.
+  name: Microsoft Graph Users.license Details API
+  slug: microsoft-graph-users-licensedetails-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The users.mailboxSettings API from Microsoft Graph, for users.mailboxsettings.
+  name: Microsoft Graph Users.mailbox Settings API
+  slug: microsoft-graph-users-mailboxsettings-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The users.mailFolder API from Microsoft Graph, for users.mailfolder.
+  name: Microsoft Graph Users.mail Folder API
+  slug: microsoft-graph-users-mailfolder-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The users.managedAppRegistration API from Microsoft Graph, for users.managedappregistration.
+  name: Microsoft Graph Users.managed App Registration API
+  slug: microsoft-graph-users-managedappregistration-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The users.managedDevice API from Microsoft Graph, for users.manageddevice.
+  name: Microsoft Graph Users.managed Device API
+  slug: microsoft-graph-users-manageddevice-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Users.message API from Microsoft Graph, for users.message.
+  name: Microsoft Graph Users.message API
+  slug: microsoft-graph-users-message-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The users.oAuth2PermissionGrant API from Microsoft Graph, for users.oauth2permissiongrant.
+  name: Microsoft Graph Users.o Auth2 Permission Grant API
+  slug: microsoft-graph-users-oauth2permissiongrant-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Users.onenote API from Microsoft Graph, for users.onenote.
+  name: Microsoft Graph Users.onenote API
+  slug: microsoft-graph-users-onenote-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The users.onlineMeeting API from Microsoft Graph, for users.onlinemeeting.
+  name: Microsoft Graph Users.online Meeting API
+  slug: microsoft-graph-users-onlinemeeting-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The users.outlookUser API from Microsoft Graph, for users.outlookuser.
+  name: Microsoft Graph Users.outlook User API
+  slug: microsoft-graph-users-outlookuser-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Users.person API from Microsoft Graph, for users.person.
+  name: Microsoft Graph Users.person API
+  slug: microsoft-graph-users-person-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The users.plannerUser API from Microsoft Graph, for users.planneruser.
+  name: Microsoft Graph Users.planner User API
+  slug: microsoft-graph-users-planneruser-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Users.presence API from Microsoft Graph, for users.presence.
+  name: Microsoft Graph Users.presence API
+  slug: microsoft-graph-users-presence-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The users.profilePhoto API from Microsoft Graph, for users.profilephoto.
+  name: Microsoft Graph Users.profile Photo API
+  slug: microsoft-graph-users-profilephoto-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The users.resourceSpecificPermissionGrant API from Microsoft Graph, for users.resourcespecificpermissiongrant.
+  name: Microsoft Graph Users.resource Specific Permission Grant API
+  slug: microsoft-graph-users-resourcespecificpermissiongrant-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The users.scopedRoleMembership API from Microsoft Graph, for users.scopedrolemembership.
+  name: Microsoft Graph Users.scoped Role Membership API
+  slug: microsoft-graph-users-scopedrolemembership-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The users.serviceProvisioningError API from Microsoft Graph, for users.serviceprovisioningerror.
+  name: Microsoft Graph Users.service Provisioning Error API
+  slug: microsoft-graph-users-serviceprovisioningerror-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Users.site API from Microsoft Graph, for users.site.
+  name: Microsoft Graph Users.site API
+  slug: microsoft-graph-users-site-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Users.team API from Microsoft Graph, for users.team.
+  name: Microsoft Graph Users.team API
+  slug: microsoft-graph-users-team-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Users todo API from Microsoft Graph, for users todo.
+  name: Microsoft Graph Users todo API
+  slug: microsoft-graph-users-todo-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The users.user.Actions API from Microsoft Graph, for users.user.actions.
+  name: Microsoft Graph Users.user.Actions API
+  slug: microsoft-graph-users-user-actions-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Users user API from Microsoft Graph, for users user.
+  name: Microsoft Graph Users user API
+  slug: microsoft-graph-users-user-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The users.user.Functions API from Microsoft Graph, for users.user.functions.
+  name: Microsoft Graph Users.user.Functions API
+  slug: microsoft-graph-users-user-functions-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The users.userActivity API from Microsoft Graph, for users.useractivity.
+  name: Microsoft Graph Users.user Activity API
+  slug: microsoft-graph-users-useractivity-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The users.userDataSecurityAndGovernance API from Microsoft Graph, for users.userdatasecurityandgovernance.
+  name: Microsoft Graph Users.user Data Security And Governance API
+  slug: microsoft-graph-users-userdatasecurityandgovernance-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The users.userSettings API from Microsoft Graph, for users.usersettings.
+  name: Microsoft Graph Users.user Settings API
+  slug: microsoft-graph-users-usersettings-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The users.userSolutionRoot API from Microsoft Graph, for users.usersolutionroot.
+  name: Microsoft Graph Users.user Solution Root API
+  slug: microsoft-graph-users-usersolutionroot-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The users.userTeamwork API from Microsoft Graph, for users.userteamwork.
+  name: Microsoft Graph Users.user Teamwork API
+  slug: microsoft-graph-users-userteamwork-api
 artifact_total: 5919
 asyncapis:
 - description: Microsoft Graph change notifications enable applications to receive real-time notifications when data changes occur in Microsoft Graph resources. Applications create subscriptions specifying which res
@@ -5599,6 +5600,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/microsoft-graph-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/microsoftgraph/dev-skills
 created: '2025-08-20'
 description: Microsoft Graph is the gateway to data and intelligence in Microsoft 365. It provides a unified programmability model that you can use to access data in Microsoft 365, Windows 10, and Enterprise Mobility + Security.
 finops:
@@ -19214,18 +19219,18 @@ modified: '2026-05-19'
 name: Microsoft Graph
 nav: Providers
 network: true
-overview: 'Microsoft Graph publishes 72 API contracts, indexed on the [APIs.io](https://apis.io/) network as 539 APIs, including Admin.admin API, admin.adminMicrosoft365Apps API, admin.adminReportSettings API, and 536 more. Tagged areas include Microsoft Graph, Azure AD, Collaboration, Contacts, and Documents.
+overview: 'Microsoft Graph publishes 72 API contracts, indexed on the [APIs.io](https://apis.io/) network as 539 APIs, including Admin.configuration Management API, Admin.exchange Admin API, Admin.teams Admin Root API, and 536 more. Tagged areas include Microsoft Graph, Azure AD, Collaboration, Contacts, and Documents.
 
 
   The Microsoft Graph catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Microsoft Graph''s developer surface includes changelog, developer portal, getting-started guide, engineering blog, Stack Overflow tag, code examples, documentation, and 67 more developer resources.'
+  Microsoft Graph''s developer surface includes changelog, developer portal, getting-started guide, engineering blog, Stack Overflow tag, code examples, documentation, and 68 more developer resources.'
 plans:
 - name: Microsoft Graph Plans Pricing
   plan_count: 0
   slug: microsoft-graph-plans-pricing
-random_paper: 23
+random_paper: 17
 rate_limits:
 - limit_count: 18
   name: Microsoft Graph Rate Limits
@@ -19268,7 +19273,7 @@ rules:
   slug: microsoft-graph-rules
 score:
   band: exemplar
-  composite: 71.4
+  composite: 69.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -19283,22 +19288,22 @@ score:
       mean: 7.06
       score: 61.1
       weight: 0.1
-    base: 63.71
+    base: 62.11
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 71.41
+    uncapped: 69.81
   coverage:
     artifact_dirs: 46
-    catalog_earned: 77.8
+    catalog_earned: 68.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 37.3
+    catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: -0.3
   facets:
     access_clarity: 46.8
     contract_governance: 22.0
-    contract_quality: 75.9
-    developer_ergonomics: 63.7
+    contract_quality: 70.7
+    developer_ergonomics: 62.2
     discoverability: 91.7
     operational_transparency: 83.3
   previous_composite: 70.1
@@ -19306,10 +19311,10 @@ score:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 94.5
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 1149
+      total: 539
     mcp: first-party
     skills: derived
   regulatory:
@@ -19318,8 +19323,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

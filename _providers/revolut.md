@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bound
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -43,7 +45,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 50.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 135
   human_in_the_loop: 2
@@ -1064,7 +1066,27 @@ apis:
     question: How do I retire a pass template so no new passes can be created from it?
   phrasing_ops: 8
   slug: revolut-wallet-partner-api
-artifact_total: 271
+- baseURL: https://passes.partner.example/revolut-wallet
+  baseurl_source: declared
+  description: Auto-apply loyalty cards to Revolut-card transactions. :::warning [Pre-release preview] This is a pre-release preview of upcoming documentation. The features, workflows, and UI described here are subj
+  name: Revolut Loyalty API
+  slug: revolut-loyalty-api
+- baseURL: https://passes.partner.example/revolut-wallet
+  baseurl_source: declared
+  description: Return the current state of a pass on request. :::warning [Pre-release preview] This is a pre-release preview of upcoming documentation. The features, workflows, and UI described here are subject to c
+  name: Revolut [PREVIEW] Passes API
+  slug: revolut-preview-passes-api
+- baseURL: https://partner.wallet.revolut.com
+  baseurl_source: declared
+  description: Create, update, and manage the pass templates that give passes their branding, barcodes, layout, and default behaviour. :::warning [Pre-release preview] This is a pre-release preview of upcoming docum
+  name: Revolut [PREVIEW] Templates API
+  slug: revolut-preview-templates-api
+- baseURL: https://passes.partner.example/revolut-wallet
+  baseurl_source: declared
+  description: Return what a Revolut-card transaction produced. :::warning [Pre-release preview] This is a pre-release preview of upcoming documentation. The features, workflows, and UI described here are subject to
+  name: Revolut [PREVIEW] Transaction outcomes API
+  slug: revolut-preview-transaction-outcomes-api
+artifact_total: 275
 asyncapis:
 - description: ''
   name: Revolut Webhooks
@@ -1426,6 +1448,10 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/revolut-privacy-policy.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/revolut-engineering/revolut-agent-skills
 created: '2026-07-17'
 description: 'Revolut is a global financial technology company providing banking, payments, cards, foreign exchange, savings, and crypto services to retail and business customers. Its developer platform publishes several distinct REST APIs: the Business API (accounts, transfers, payments, counterparties, cards, webhooks), the Merchant API (online card acquiring, orders, captures, refunds, subscriptions), the Open Banking API (UK Open Banking / PSD2 account information and payment initiation, FAPI-secured with detached JWS), the Crypto Ramp API (fiat-to-crypto on/off ramp for partners), and the Revolut X crypto exchange API (balances, orders, trades, market data). Revolut publishes official OpenAPI specifications and Agent Skills on GitHub.'
 finops:
@@ -1946,13 +1972,13 @@ modified: '2026-10-06'
 name: Revolut
 nav: Providers
 network: true
-overview: 'Revolut publishes 8 API contracts, indexed on the [APIs.io](https://apis.io/) network as 47 APIs, including Accounting API, Accounting categories API, Accounts API, and 44 more. Tagged areas include Company, Fintech, Payments, Banking, and Open Banking.
+overview: 'Revolut publishes 8 API contracts, indexed on the [APIs.io](https://apis.io/) network as 51 APIs, including Accounting API, Accounting categories API, Accounts API, and 48 more. Tagged areas include Company, Fintech, Payments, Banking, and Open Banking.
 
 
   The Revolut catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Revolut''s developer surface includes support, engineering blog, pricing, documentation, API reference, getting-started guide, authentication, and 39 more developer resources.'
+  Revolut''s developer surface includes support, engineering blog, pricing, documentation, API reference, getting-started guide, authentication, and 40 more developer resources.'
 plans:
 - name: Revolut Plans Pricing
   plan_count: 4
@@ -1960,7 +1986,7 @@ plans:
 - name: Revolut Price Estimates
   plan_count: 0
   slug: revolut-price-estimates
-random_paper: 5
+random_paper: 1
 rate_limits:
 - limit_count: 0
   name: Revolut Rate Limits
@@ -2000,9 +2026,9 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 61.7
+    base: 61.71
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.58
+    uncapped: 69.59
   coverage:
     artifact_dirs: 40
     catalog_earned: 80.8
@@ -2014,8 +2040,8 @@ score:
   facets:
     access_clarity: 59.6
     contract_governance: 22.0
-    contract_quality: 77.7
-    developer_ergonomics: 75.0
+    contract_quality: 79.1
+    developer_ergonomics: 73.3
     discoverability: 71.4
     operational_transparency: 42.9
   jurisdiction:
@@ -2028,9 +2054,9 @@ score:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 90.2
+      callable: 93.9
       derived: 0
-      marker_coverage: 2.0
+      marker_coverage: 3.9
       total: 51
     mcp: derived
     skills: first-party
@@ -2044,8 +2070,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 59.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

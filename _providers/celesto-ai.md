@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   label: Paid
   onboarding: unknown
   pricing: paid
@@ -8,6 +8,8 @@ access_model:
   source:
   - plans
   - authentication
+  - scopes
+  - rate-limits
   - security
   trial: false
   try_now: false
@@ -16,10 +18,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: false
-    agentic_access: false
+    agent_skills: partial
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,16 +37,24 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
-    rate_limit_signal: false
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 41.1
-  scored_at: '2026-11-28'
+  score: 45.9
+  scored_at: '2026-12-12'
+agentic_access:
+- acting_count: 108
+  human_in_the_loop: 6
+  name: Celesto AI Agentic Access
+  operation_count: 195
+  slug: celesto-ai-agentic-access
+  summary_line: 195 operations · 108 acting · 6 human-in-the-loop
 api_count: 4
 apis:
 - description: API reference for Celesto AI cloud CLI
@@ -58,8 +69,13 @@ apis:
 - description: 'Celesto AI core API as documented publicly: 3 operations. Contract generated from the documentation by API Evangelist (2026-11-04); not the provider''s own document.'
   name: Celesto AI core API
   slug: core-api
-artifact_total: 19
+artifact_total: 36
 common:
+- group: other
+  href: https://artifacts.apis.io/celesto-ai/capabilities/celesto-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/celesto-ai-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/celesto-ai/plans/celesto-ai-plans-pricing.yml
   title: ''
@@ -194,6 +210,14 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/celesto-ai-eligibility.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.celesto.ai/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.celesto.ai/.well-known/skills/index.json
 coverage:
   checked: '2026-11-04'
   detail: Documentation pages exist but no OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contracts were found.
@@ -206,6 +230,27 @@ created: '2026-11-04'
 description: 'celesto-ai is a company surfaced via the API Evangelist harvest backlog (source: mcp-registry) and added to the network as a stub for full-pipeline profiling.'
 image: https://ik.imagekit.io/gradsflow/celestoai/meta-seo/cute-metatag_HcjF7UuBs.jpg
 json_schemas:
+- name: BrowserSessionResponse
+  property_count: 7
+  slug: celesto-ai-browser-session-response
+- name: CapabilitiesResponse
+  property_count: 2
+  slug: celesto-ai-capabilities-response
+- name: ComputerResponse
+  property_count: 23
+  slug: celesto-ai-computer-response
+- name: CreateBrowserSessionRequest
+  property_count: 12
+  slug: celesto-ai-create-browser-session-request
+- name: CreateComputerRequest
+  property_count: 7
+  slug: celesto-ai-create-computer-request
+- name: CreateSandboxRequest
+  property_count: 6
+  slug: celesto-ai-create-sandbox-request
+- name: CustomTemplateResponse
+  property_count: 18
+  slug: celesto-ai-custom-template-response
 - name: GetChatResponse
   property_count: 1
   slug: celesto-ai-get-chat-response
@@ -215,6 +260,9 @@ json_schemas:
 - name: GetSandboxesIdDesktopResponse
   property_count: 4
   slug: celesto-ai-get-sandboxes-id-desktop-response
+- name: OutboundGenerationRequest
+  property_count: 7
+  slug: celesto-ai-outbound-generation-request
 - name: PostChatRequest
   property_count: 1
   slug: celesto-ai-post-chat-request
@@ -236,6 +284,15 @@ json_schemas:
 - name: PostSandboxesResponse
   property_count: 2
   slug: celesto-ai-post-sandboxes-response
+- name: SecretCreateRequest
+  property_count: 9
+  slug: celesto-ai-secret-create-request
+- name: SessionRequest
+  property_count: 16
+  slug: celesto-ai-session-request
+- name: UsageOverviewResponse
+  property_count: 17
+  slug: celesto-ai-usage-overview-response
 jsonld:
 - class_count: 10
   name: Celesto Ai Context
@@ -252,12 +309,16 @@ overview: 'Celesto AI is listed with 4 APIs on the [APIs.io](https://apis.io/) n
   The Celesto AI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Celesto AI''s developer surface includes CLI, authentication, signup flow, pricing, engineering blog, getting-started guide, documentation, and 22 more developer resources.'
+  Celesto AI''s developer surface includes CLI, authentication, signup flow, pricing, engineering blog, getting-started guide, documentation, and 25 more developer resources.'
 plans:
 - name: Celesto AI Plans Pricing
   plan_count: 6
   slug: celesto-ai-plans-pricing
-random_paper: 10
+random_paper: 18
+rate_limits:
+- limit_count: 2
+  name: Celesto AI Rate Limits
+  slug: celesto-ai-rate-limits
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -271,37 +332,43 @@ rules:
     info: 1
     warn: 2
   slug: celesto-ai-rules
+scopes:
+- name: Celesto AI Scopes
+  scope_count: 3
+  slug: celesto-ai-scopes
+  summary_line: 3 scopes
 score:
   band: developing
-  composite: 44.4
+  composite: 47.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.14
+      contribution: 2.51
       facet: regulatory
       mean: 15.1
-      score: 22.7
+      score: 31.8
       weight: 0.15
-    base: 43.29
+    base: 45.3
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.43
+    uncapped: 47.8
   coverage:
-    artifact_dirs: 27
-    catalog_earned: 67.8
-    catalog_earned_first_party: 12.0
-    catalog_gap: 47.3
+    artifact_dirs: 38
+    catalog_earned: 75.8
+    catalog_earned_first_party: 20.0
+    catalog_gap: 39.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.4
   facets:
-    access_clarity: 72.3
+    access_clarity: 67.0
     contract_governance: 22.0
     contract_quality: 27.0
-    developer_ergonomics: 42.9
+    developer_ergonomics: 45.9
     discoverability: 71.4
-    operational_transparency: 28.6
+    operational_transparency: 47.6
   previous_composite: 44.4
   provenance:
+    agentic_access: derived
     conformance: derived
     contracts:
       callable: 0.0
@@ -309,19 +376,21 @@ score:
       marker_coverage: 100.0
       total: 4
     mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 31.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/celesto-ai/celesto-ai-2026-12-08T195841.png
 security:
 - kind: authentication
   name: Celesto AI Authentication
@@ -331,6 +400,14 @@ security:
   name: Celesto AI Domain Security
   slug: celesto-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+skill_count: 3
+skills:
+- name: celesto-build-custom-template
+  slug: celesto-ai-build-custom-template
+- name: celesto-publish-computer-port
+  slug: celesto-ai-publish-computer-port
+- name: celesto-run-commands-in-cloud-computer
+  slug: celesto-ai-run-commands-in-cloud-computer
 slug: celesto-ai
 tags:
 - Artificial Intelligence

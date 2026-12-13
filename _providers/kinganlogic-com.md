@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 19.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -108,7 +110,7 @@ overview: 'Kingan Logic publishes 1 API contract indexed on the [APIs.io](https:
 
 
   The Kingan Logic catalog on APIs.io includes 1 Spectral governance ruleset.'
-random_paper: 14
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 65
@@ -137,7 +139,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 20.27
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 12
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 58.5
@@ -173,13 +175,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 4.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
     reason: read_only
+screenshot: https://apis.io/screenshots/kinganlogic-com/kinganlogic-com-2026-12-08T222838.png
 security:
 - kind: domain-security
   name: Kingan Logic Domain Security

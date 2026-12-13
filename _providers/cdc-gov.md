@@ -1,15 +1,19 @@
 ---
 access_model:
-  confidence: low
-  label: Free
-  onboarding: unknown
+  confidence: medium
+  gated: none
+  gated_source:
+  - onboarding
+  label: Free · Self-serve signup
+  onboarding: self-serve
   pricing: free
   public: false
   source:
   - plans
+  - authentication
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-aware
   dimensions:
@@ -18,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
@@ -119,7 +125,7 @@ apis:
   description: The user API from CDC — 1 operation(s) for user.
   name: CDC User API
   slug: cdc-gov-user-api
-artifact_total: 32
+artifact_total: 53
 collections:
 - collection_type: open
   name: DIBBs eCR Refiner app-notifications API
@@ -152,6 +158,69 @@ collections:
   name: DIBBs eCR Refiner app-notifications user API
   slug: open-cdc-user-api
 common:
+- group: design
+  href: https://artifacts.apis.io/cdc-gov/rules/cdc-gov-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/cdc-gov-rules.yml
+- group: design
+  href: https://artifacts.apis.io/cdc-gov/json-ld/cdc-gov-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/cdc-gov-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/cdc-gov/vocabulary/cdc-gov-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/cdc-gov-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/cdc-gov/data-model/cdc-gov-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/cdc-gov-data-model.yml
+- group: auth
+  href: https://artifacts.apis.io/cdc-gov/authentication/cdc-gov-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/cdc-gov-authentication.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.socrata.com
+- group: design
+  href: https://artifacts.apis.io/cdc-gov/lifecycle/cdc-gov-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/cdc-gov-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/cdc-gov/errors/cdc-gov-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/cdc-gov-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/cdc-gov/conformance/cdc-gov-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/cdc-gov-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/cdc-gov/hosts/cdc-gov-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/cdc-gov-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/cdc-gov/vendors/cdc-gov-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/cdc-gov-vendors.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://dev.socrata.com/blog/2014/10/08/webinar-wrap-getting-started-civic-application-development.html
+- group: auth
+  href: https://artifacts.apis.io/cdc-gov/security/cdc-gov-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/cdc-gov-domain-security.yml
 - group: commercial
   href: https://artifacts.apis.io/cdc-gov/plans/plans.yml
   title: ''
@@ -205,10 +274,6 @@ common:
   title: ''
   type: Licensing
   url: https://www.cdc.gov/other/policies.html#linking
-- group: design
-  title: ''
-  type: JSONLD
-  url: https://raw.githubusercontent.com/api-evangelist/cdc-gov/refs/heads/main/json-ld/apis-jsonld.json
 - group: docs
   title: ''
   type: Documentation
@@ -222,6 +287,14 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/cdc-gov-privacy-policy.yml
+coverage:
+  checked: '2026-12-09'
+  detail: CDC provides HTML documentation but no machine‑readable OpenAPI/GraphQL/AsyncAPI contract was found.
+  evidence:
+  - status: 200
+    url: https://wonder.cdc.gov/wonder/help/wonder-api.html
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-06-13'
 description: The US Centers for Disease Control and Prevention (CDC) provides a suite of public APIs for accessing disease surveillance data, vaccination rates, health statistics, environmental public health tracking, and public health datasets. Key offerings include the CDC WONDER API for querying mortality and disease databases, the Open Data API powered by Socrata for thousands of datasets across categories such as flu vaccinations, STDs, injury, and NCHS statistics, the Environmental Public Health Tracking Network API for environmental health data, and the PHIN VADS vocabulary service for public health terminology.
 finops:
@@ -233,6 +306,66 @@ finops:
   slug: finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/cdc.png
+json_schemas:
+- name: Body_discoverConfigurations
+  property_count: 1
+  slug: cdc-gov-body-discover-configurations
+- name: Body_uploadEcr
+  property_count: 2
+  slug: cdc-gov-body-upload-ecr
+- name: CodeSystemsReponse
+  property_count: 4
+  slug: cdc-gov-code-systems-reponse
+- name: ConfigurationCustomCodeResponse
+  property_count: 4
+  slug: cdc-gov-configuration-custom-code-response
+- name: CustomCodeUploadEventResponse
+  property_count: 4
+  slug: cdc-gov-custom-code-upload-event-response
+- name: DiscoveredConfigurationsResponse
+  property_count: 1
+  slug: cdc-gov-discovered-configurations-response
+- name: EventsResponse
+  property_count: 3
+  slug: cdc-gov-events-response
+- name: GetConditionResponse
+  property_count: 5
+  slug: cdc-gov-get-condition-response
+- name: GetConditionsResponse
+  property_count: 2
+  slug: cdc-gov-get-conditions-response
+- name: GetConfigurationResponse
+  property_count: 19
+  slug: cdc-gov-get-configuration-response
+- name: ReleasesResponse
+  property_count: 1
+  slug: cdc-gov-releases-response
+- name: SectionUpdateInput
+  property_count: 6
+  slug: cdc-gov-section-update-input
+- name: SimulatorUploadResponse
+  property_count: 6
+  slug: cdc-gov-simulator-upload-response
+- name: UpdateCustomCodeInput
+  property_count: 6
+  slug: cdc-gov-update-custom-code-input
+- name: UpdateUserNotificationsRequest
+  property_count: 1
+  slug: cdc-gov-update-user-notifications-request
+- name: UploadCustomCodesPreviewResponse
+  property_count: 4
+  slug: cdc-gov-upload-custom-codes-preview-response
+- name: UploadCustomCodesResponse
+  property_count: 4
+  slug: cdc-gov-upload-custom-codes-response
+- name: UserResponse
+  property_count: 4
+  slug: cdc-gov-user-response
+jsonld:
+- class_count: 67
+  name: Cdc Gov Context
+  property_count: 107
+  slug: cdc-gov-context
 layout: provider
 modified: '2026-06-13'
 name: CDC
@@ -241,15 +374,15 @@ network: true
 overview: 'CDC publishes 12 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including App Notifications API, Code Systems API, Conditions API, and 13 more. Tagged areas include Public Health, Disease Surveillance, Vaccination, Health Statistics, and Government.
 
 
-  The CDC catalog on APIs.io includes 1 Spectral governance ruleset.
+  The CDC catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  CDC''s developer surface includes developer portal, GitHub presence, authentication, documentation, API reference, and 11 more developer resources.'
+  CDC''s developer surface includes authentication, getting-started guide, developer portal, GitHub presence, documentation, API reference, and 22 more developer resources.'
 plans:
 - name: Plans
   plan_count: 1
   slug: plans
-random_paper: 25
+random_paper: 3
 rate_limits:
 - limit_count: 0
   name: Rate Limits
@@ -268,15 +401,15 @@ rules:
     warn: 5
   slug: cdc-gov-rules
 score:
-  band: thin
-  composite: 32.8
+  band: developing
+  composite: 42.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.06
+      contribution: 0.8
       facet: regulatory
       mean: 13.3
-      score: 13.7
+      score: 18.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -284,24 +417,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 33.45
+    base: 42.15
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.81
+    uncapped: 42.23
   coverage:
-    artifact_dirs: 15
-    catalog_earned: 41.5
+    artifact_dirs: 29
+    catalog_earned: 62.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 73.5
+    catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 9.4
   facets:
     access_clarity: 25.5
-    contract_governance: 13.6
-    contract_quality: 48.9
-    developer_ergonomics: 38.1
+    contract_governance: 22.0
+    contract_quality: 63.7
+    developer_ergonomics: 48.8
     discoverability: 62.5
-    operational_transparency: 4.8
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
@@ -310,29 +443,39 @@ score:
   previous_composite: 32.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 10
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 13.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/cdc-gov/cdc-2026-06-20T174105.png
 security:
+- kind: authentication
+  name: CDC Authentication
+  slug: cdc-gov-authentication
+  summary_line: 2 schemes
 - kind: domain-security
   name: Cdc Domain Security
   slug: cdc-domain-security
   summary_line: TLSv1.2 · HSTS · DNSSEC · DMARC
+- kind: domain-security
+  name: CDC Domain Security
+  slug: cdc-gov-domain-security
+  summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: cdc-gov
 tags:
 - Public Health

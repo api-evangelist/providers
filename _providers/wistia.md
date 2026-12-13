@@ -21,10 +21,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: three_quarters
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -39,6 +40,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -47,8 +49,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 55.6
-  scored_at: '2026-11-28'
+  score: 56.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 120
   human_in_the_loop: 0
@@ -1204,6 +1206,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/wistia-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/wistia/agent-plugins
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://wistia.com/.well-known/agent-skills/index.json
 created: '2026-05-11'
 description: 'Wistia is an all-in-one video marketing platform for businesses that combines branded video hosting, webinars, video editing, webcam and screen recording, and deep viewer analytics for B2B marketing teams focused on lead generation, brand control, and content performance. Founded in 2006, Wistia is used by more than 425,000 businesses and integrates with major marketing automation and CRM platforms. Wistia ships an unusually complete developer surface for its category: a frozen evergreen Data API at https://api.wistia.com/v1 alongside a header-versioned modern API at https://api.wistia.com/modern with dated stable releases (2026-01), OpenAPI 3.1 descriptions made discoverable through an RFC 9727 api-catalog linkset, OAuth 2.0 with RFC 8414/9728 discovery and dynamic client registration, a hosted MCP server at https://api.wistia.com/mcp/api, a Go CLI, a Speakeasy-generated TypeScript SDK, and the Aurora `<wistia-player>` web component.'
 finops:
@@ -1230,7 +1240,7 @@ overview: 'Wistia publishes 4 API contracts, indexed on the [APIs.io](https://ap
   The Wistia catalog on APIs.io includes 2 event-driven AsyncAPI specifications and 1 Spectral governance ruleset.
 
 
-  Wistia''s developer surface includes authentication, CLI, changelog, documentation, API reference, getting-started guide, pricing, and 41 more developer resources.'
+  Wistia''s developer surface includes authentication, CLI, changelog, documentation, API reference, getting-started guide, pricing, and 43 more developer resources.'
 plans:
 - name: Wistia Plans Pricing
   plan_count: 4
@@ -1238,7 +1248,7 @@ plans:
 - name: Wistia Price Estimates
   plan_count: 0
   slug: wistia-price-estimates
-random_paper: 7
+random_paper: 13
 rate_limits:
 - limit_count: 4
   name: Wistia Rate Limits
@@ -1263,7 +1273,7 @@ scopes:
   summary_line: 7 scopes
 score:
   band: exemplar
-  composite: 76.0
+  composite: 76.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1278,9 +1288,9 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 72.85
+    base: 72.97
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 75.98
+    uncapped: 76.1
   coverage:
     artifact_dirs: 44
     catalog_earned: 70.8
@@ -1288,12 +1298,12 @@ score:
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 100.0
     contract_governance: 29.5
     contract_quality: 65.8
-    developer_ergonomics: 73.2
+    developer_ergonomics: 73.8
     discoverability: 80.0
     operational_transparency: 78.6
   jurisdiction:
@@ -1330,8 +1340,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 33.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

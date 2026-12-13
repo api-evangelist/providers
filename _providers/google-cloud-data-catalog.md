@@ -21,6 +21,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -44,7 +46,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 41.4
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 29
   human_in_the_loop: 0
@@ -406,7 +408,7 @@ plans:
 - name: Google Cloud Data Catalog Plans Pricing
   plan_count: 8
   slug: google-cloud-data-catalog-plans-pricing
-random_paper: 4
+random_paper: 12
 rate_limits:
 - limit_count: 4
   name: Google Cloud Data Catalog Rate Limits
@@ -442,7 +444,7 @@ scopes:
   summary_line: 3 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 69.0
+  composite: 72.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -457,9 +459,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 65.96
+    base: 68.9
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.02
+    uncapped: 71.96
   coverage:
     artifact_dirs: 40
     catalog_earned: 84.8
@@ -467,12 +469,12 @@ score:
     catalog_gap: 30.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.0
   facets:
     access_clarity: 74.5
     contract_governance: 22.0
-    contract_quality: 73.5
-    developer_ergonomics: 58.3
+    contract_quality: 77.0
+    developer_ergonomics: 68.6
     discoverability: 81.7
     operational_transparency: 78.6
   previous_composite: 69.0
@@ -482,8 +484,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 44.4
-      total: 9
+      marker_coverage: 100.0
+      total: 4
     mcp: first-party
   regulatory:
     applies: true
@@ -491,8 +493,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -4,6 +4,6 @@ layout: provider
 name: dongpincn
 nav: Providers
 network: true
-random_paper: 24
+random_paper: 8
 slug: dongpincn
 ---

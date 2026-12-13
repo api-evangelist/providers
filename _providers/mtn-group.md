@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.1
-  scored_at: '2026-11-28'
+  score: 37.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 213
   human_in_the_loop: 2
@@ -135,11 +137,6 @@ apis:
   description: The banktech API from MTN Group — 1 operation(s) for banktech.
   name: MTN Group Banktech API
   slug: mtn-group-banktech-api
-- baseURL: https://api.mtn.com/v1
-  baseurl_source: contract
-  description: The Callback API from MTN Group — 2 operation(s) for callback.
-  name: MTN Group Callback API
-  slug: mtn-group-callback-api
 - baseURL: https://za.api.mtn.com
   baseurl_source: contract
   description: The Callmeback API from MTN Group — 1 operation(s) for callmeback.
@@ -210,11 +207,6 @@ apis:
   description: The Create Customer PreApproval API from MTN Group — 1 operation(s) for create customer preapproval.
   name: MTN Group Create Customer PreApproval API
   slug: mtn-group-create-customer-preapproval-api
-- baseURL: https://api.mtn.com/v1/survey
-  baseurl_source: contract
-  description: The Customer API from MTN Group — 10 operation(s) for customer.
-  name: MTN Group Customer API
-  slug: mtn-group-customer-api
 - baseURL: https://coe.api.mtn.com/customerManagement/v1
   baseurl_source: contract
   description: The Customer Attribute API from MTN Group — 1 operation(s) for customer attribute.
@@ -245,11 +237,6 @@ apis:
   description: The customerBillOnDemand API from MTN Group — 2 operation(s) for customerbillondemand.
   name: MTN Group Customer Bill On Demand API
   slug: mtn-group-customerbillondemand-api
-- baseURL: https://api.mtn.com/v2
-  baseurl_source: contract
-  description: The Customers API from MTN Group — 21 operation(s) for customers.
-  name: MTN Group Customers API
-  slug: mtn-group-customers-api
 - baseURL: https://api.mtn.com/v1
   baseurl_source: contract
   description: The CustomerTransferService API from MTN Group — 3 operation(s) for customertransferservice.
@@ -290,11 +277,6 @@ apis:
   description: The event API from MTN Group — 2 operation(s) for event.
   name: MTN Group Event API
   slug: mtn-group-event-api
-- baseURL: http://api.mtn.com/v1
-  baseurl_source: contract
-  description: The events subscription API from MTN Group — 2 operation(s) for events subscription.
-  name: MTN Group events subscription API
-  slug: mtn-group-events-subscription-api
 - baseURL: https://api.mtn.com/v1/eec
   baseurl_source: contract
   description: The GENEYSIS-EEC-TOKENS API from MTN Group — 1 operation(s) for geneysis-eec-tokens.
@@ -375,11 +357,6 @@ apis:
   description: The netflix-integration-controller API from MTN Group — 4 operation(s) for netflix-integration-controller.
   name: MTN Group Netflix Integration Controller API
   slug: mtn-group-netflix-integration-controller-api
-- baseURL: http://api.mtn.com/v1
-  baseurl_source: contract
-  description: The notification listeners (client side) API from MTN Group — 15 operation(s) for notification listeners (client side).
-  name: MTN Group notification listeners (client side) API
-  slug: mtn-group-notification-listeners-client-side-api
 - baseURL: https://api.mtn.com/v1
   baseurl_source: contract
   description: Send Notifications
@@ -525,11 +502,6 @@ apis:
   description: The Refund API from MTN Group — 1 operation(s) for refund.
   name: MTN Group Refund API
   slug: mtn-group-refund-api
-- baseURL: https://api.mtn.com/v1/customer
-  baseurl_source: contract
-  description: The Registration API from MTN Group — 7 operation(s) for registration.
-  name: MTN Group Registration API
-  slug: mtn-group-registration-api
 - baseURL: https://api.mtn.com/v1
   baseurl_source: contract
   description: The Reporting API from MTN Group — 1 operation(s) for reporting.
@@ -605,11 +577,6 @@ apis:
   description: The SimManagementService API from MTN Group — 11 operation(s) for simmanagementservice.
   name: MTN Group Sim Management Service API
   slug: mtn-group-simmanagementservice-api
-- baseURL: https://api.mtn.com/v1
-  baseurl_source: contract
-  description: The status API from MTN Group — 3 operation(s) for status.
-  name: MTN Group Status API
-  slug: mtn-group-status-api
 - baseURL: https://api.mtn.com/accountDecisioning/v1
   baseurl_source: declared
   description: The Submit Withdrawal Request API from MTN Group — 1 operation(s) for submit withdrawal request.
@@ -730,47 +697,82 @@ apis:
   description: The Verify a Partner's FInancial Resources API from MTN Group — 1 operation(s) for verify a partner's financial resources.
   name: MTN Group Verify a Partner's FInancial Resources API
   slug: mtn-group-verify-a-partner-s-financial-resources-api
-- baseURL: https://sandbox.momodeveloper.mtn.com/collection
+- baseURL: https://api.mtn.com/v1
   baseurl_source: declared
-  description: The Channel Service API from MTN Group — 1 operation(s) for channel service.
+  description: The Callback API from MTN Group, for callback.
+  name: MTN Group Callback API
+  slug: mtn-group-callback-api
+- baseURL: https://api.mtn.com/tmf-api/productcatalog/v1
+  baseurl_source: declared
+  description: The Channel Service API from MTN Group, for channel service.
   name: MTN Group Channel Service API
   slug: mtn-group-channel-service-api
-- baseURL: https://sandbox.momodeveloper.mtn.com/collection
+- baseURL: https://api.mtn.com/v1/datagifting
   baseurl_source: declared
-  description: The Customer Bill API from MTN Group — 2 operation(s) for customer bill.
+  description: The Customer API from MTN Group, for customer.
+  name: MTN Group Customer API
+  slug: mtn-group-customer-api
+- baseURL: https://serverRoot/tmf-api/customerBillManagement/v4/
+  baseurl_source: declared
+  description: The Customer Bill API from MTN Group, for customer bill.
   name: MTN Group Customer Bill API
   slug: mtn-group-customer-bill-api
-- baseURL: https://sandbox.momodeveloper.mtn.com/collection
+- baseURL: https://api.mtn.com/v2
   baseurl_source: declared
-  description: The Financial Account API from MTN Group — 4 operation(s) for financial account.
+  description: The Customers API from MTN Group, for customers.
+  name: MTN Group Customers API
+  slug: mtn-group-customers-api
+- baseURL: https://serverRoot/tmf-api/customerBillManagement/v4/
+  baseurl_source: declared
+  description: The events subscription API from MTN Group, for events subscription.
+  name: MTN Group events subscription API
+  slug: mtn-group-events-subscription-api
+- baseURL: https://api.mtn.com/tmf-api/financialProfile/v1
+  baseurl_source: declared
+  description: The Financial Account API from MTN Group, for financial account.
   name: MTN Group Financial Account API
   slug: mtn-group-financial-account-api
-- baseURL: https://sandbox.momodeveloper.mtn.com/collection
+- baseURL: https://za.api.mtn.com/v1/riskManagement
   baseurl_source: declared
-  description: The Fraud Management API from MTN Group — 2 operation(s) for fraud management.
+  description: The Fraud Management API from MTN Group, for fraud management.
   name: MTN Group Fraud Management API
   slug: mtn-group-fraud-management-api
-- baseURL: https://sandbox.momodeveloper.mtn.com/collection
+- baseURL: https://api.mtn.com/mtn-id
   baseurl_source: declared
-  description: The Get Info API from MTN Group — 1 operation(s) for get info.
+  description: The Get Info API from MTN Group, for get info.
   name: MTN Group Get Info API
   slug: mtn-group-get-info-api
-- baseURL: https://sandbox.momodeveloper.mtn.com/collection
+- baseURL: https://serverRoot/tmf-api/event/v4/
   baseurl_source: declared
-  description: The Order Fulfillment API from MTN Group — 1 operation(s) for order fulfillment.
+  description: The notification listeners (client side) API from MTN Group, for notification listeners (client side).
+  name: MTN Group notification listeners (client side) API
+  slug: mtn-group-notification-listeners-client-side-api
+- baseURL: https://api.mtn.com/v1
+  baseurl_source: declared
+  description: The Order Fulfillment API from MTN Group, for order fulfillment.
   name: MTN Group Order Fulfillment API
   slug: mtn-group-order-fulfillment-api
-- baseURL: https://sandbox.momodeveloper.mtn.com/collection
+- baseURL: https://api.mtn.com/v1/customer
   baseurl_source: declared
-  description: The Service Order API from MTN Group — 2 operation(s) for service order.
+  description: The Registration API from MTN Group, for registration.
+  name: MTN Group Registration API
+  slug: mtn-group-registration-api
+- baseURL: https://serverRoot/tmf-api/serviceOrdering/v4
+  baseurl_source: declared
+  description: The Service Order API from MTN Group, for service order.
   name: MTN Group Service Order API
   slug: mtn-group-service-order-api
-- baseURL: https://sandbox.momodeveloper.mtn.com/collection
+- baseURL: https://api.mtn.com/tmf-api/shoppingCart/v1/
   baseurl_source: declared
-  description: The Shopping Cart API from MTN Group — 6 operation(s) for shopping cart.
+  description: The Shopping Cart API from MTN Group, for shopping cart.
   name: MTN Group Shopping Cart API
   slug: mtn-group-shopping-cart-api
-artifact_total: 263
+- baseURL: https://api.mtn.com/v1/customer
+  baseurl_source: declared
+  description: The Status API from MTN Group, for status.
+  name: MTN Group Status API
+  slug: mtn-group-status-api
+artifact_total: 549
 asyncapis:
 - description: ''
   name: Mtn Group Webhooks
@@ -1098,6 +1100,48 @@ collections:
   name: Mobile Money Withdrawals v1
   slug: open-mtn-group-withdrawals-v1
 common:
+- group: design
+  href: https://artifacts.apis.io/mtn-group/rules/mtn-group-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/mtn-group-rules.yml
+- group: design
+  href: https://artifacts.apis.io/mtn-group/json-ld/mtn-group-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/mtn-group-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/mtn-group/vocabulary/mtn-group-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/mtn-group-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/mtn-group/errors/mtn-group-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/mtn-group-problem-types.yml
+- group: other
+  href: https://artifacts.apis.io/mtn-group/hosts/mtn-group-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/mtn-group-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/mtn-group/vendors/mtn-group-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/mtn-group-vendors.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://www.mtn.com
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.mtn.com/newsroom/
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.mtn.com/leadership
 - group: company
   title: ''
   type: Blog
@@ -1806,26 +1850,11 @@ common:
   title: ''
   type: ErrorCodes
   url: https://developers.mtn.com/getting-started/response-and-error-codes
-- group: build
-  href: https://artifacts.apis.io/mtn-group/packages/mtn-group-packages.yml
-  title: ''
-  type: Packages
-  url: packages/mtn-group-packages.yml
 - group: agent
   href: https://artifacts.apis.io/mtn-group/mcp/mtn-group-mcp.yml
   title: ''
   type: X-MCPServerCandidate
   url: mcp/mtn-group-mcp.yml
-- group: build
-  href: https://artifacts.apis.io/mtn-group/mcp/mtn-group-tool-crosswalk.yml
-  title: ''
-  type: ToolCrosswalk
-  url: mcp/mtn-group-tool-crosswalk.yml
-- group: agent
-  href: https://artifacts.apis.io/mtn-group/llms/mtn-group-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/mtn-group-llms.txt
 - group: design
   href: https://artifacts.apis.io/mtn-group/conformance/mtn-group-conformance.yml
   title: ''
@@ -1940,10 +1969,879 @@ common:
   title: ''
   type: DataLicense
   url: data-license/mtn-group-data-license.yml
+coverage:
+  checked: '2026-12-11'
+  detail: OpenAPI spec downloads require login, blocking unauthenticated access.
+  evidence:
+  - status: 302
+    url: https://developers.mtn.com/products/mtn-advertising-api-v1/download/swagger
+  reason: auth-required
+  state: gated
 created: '2026-07-25'
 description: 'MTN Group is Africa''s largest mobile network operator, headquartered in Johannesburg, South Africa, serving roughly 290 million subscribers across around 16 markets in Africa. Beyond mobile voice, data and enterprise connectivity it runs MoMo, one of the continent''s largest mobile-money platforms. Unusually for a carrier, MTN publishes a genuinely open developer surface: the MTN Developer Platform (MADAPI) at developers.mtn.com lists 221 API products across 15 African markets and lets anyone download the OpenAPI/Swagger definition for a product without an account, and momodeveloper.mtn.com is a self-serve Azure API Management portal with a sandbox for the MoMo Collection, Disbursements and Remittance APIs. Its catalogue is heavily TM Forum Open API shaped (TMF620, TMF621, TMF622, TMF629, TMF632, TMF633, TMF635, TMF637, TMF639, TMF652, TMF654, TMF658, TMF666, TMF667, TMF676, TMF677, TMF678, TMF681, TMF683, TMF685, TMF688, TMF720). MTN South Africa is a GSMA Open Gateway participant
   — it announced Number Verification and SIM Swap with Cell C and Telkom in February 2024 — but nothing in its published catalogue is CAMARA-shaped: its SIM Swap and Device Swap APIs are MTN-proprietary designs secured with OAuth2 client-credentials rather than the CAMARA OIDC/CIBA profile, and no CAMARA API is callable from either portal. MTN is not an Aduna shareholder. Sandbox access is self-serve; production access is vetted and commercially negotiated.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/apis-json-logo.jpg
+json_schemas:
+- name: AccountDecisioningDetails
+  property_count: 3
+  slug: mtn-group-account-decisioning-details
+- name: AccountStatusResponse
+  property_count: 3
+  slug: mtn-group-account-status-response
+- name: AccountholderStatus
+  property_count: 6
+  slug: mtn-group-accountholder-status
+- name: ActHLRfresh
+  property_count: 2
+  slug: mtn-group-act-hlrfresh
+- name: ActivateTokenRequest
+  property_count: 2
+  slug: mtn-group-activate-token-request
+- name: Add_User_Response
+  property_count: 6
+  slug: mtn-group-add-user-response
+- name: Add_User
+  property_count: 6
+  slug: mtn-group-add-user
+- name: Admin_Suspend_Response
+  property_count: 1
+  slug: mtn-group-admin-suspend-response
+- name: Admin_Suspend
+  property_count: 1
+  slug: mtn-group-admin-suspend
+- name: AffordabilityRequest
+  property_count: 4
+  slug: mtn-group-affordability-request
+- name: agentFLAG
+  property_count: 6
+  slug: mtn-group-agent-flag
+- name: AgentLinks
+  property_count: 1
+  slug: mtn-group-agent-links
+- name: Agent
+  property_count: 6
+  slug: mtn-group-agent
+- name: ApiResponse
+  property_count: 6
+  slug: mtn-group-api-response
+- name: APIResponse
+  property_count: 1
+  slug: mtn-group-apiresponse
+- name: ApplicationRequest
+  property_count: 6
+  slug: mtn-group-application-request
+- name: ApplicationResponse
+  property_count: 4
+  slug: mtn-group-application-response
+- name: AppliedCustomerBillingRate
+  property_count: 18
+  slug: mtn-group-applied-customer-billing-rate
+- name: assetDetailsResponse
+  property_count: 4
+  slug: mtn-group-asset-details-response
+- name: AuthResponse
+  property_count: 6
+  slug: mtn-group-auth-response
+- name: ayoSummaryResponse
+  property_count: 6
+  slug: mtn-group-ayo-summary-response
+- name: BalanceTopUpRequest
+  property_count: 5
+  slug: mtn-group-balance-top-up-request
+- name: BalanceTopUpResponse
+  property_count: 3
+  slug: mtn-group-balance-top-up-response
+- name: BalanceTransferBody
+  property_count: 6
+  slug: mtn-group-balance-transfer-body
+- name: bankDetails
+  property_count: 5
+  slug: mtn-group-bank-details
+- name: BasicKYCRequestData
+  property_count: 14
+  slug: mtn-group-basic-kycrequest-data
+- name: BokuCallbackResponse
+  property_count: 5
+  slug: mtn-group-boku-callback-response
+- name: BokuCallback
+  property_count: 9
+  slug: mtn-group-boku-callback
+- name: bookingAvailabilityResponse
+  property_count: 5
+  slug: mtn-group-booking-availability-response
+- name: BucketBalance
+  property_count: 13
+  slug: mtn-group-bucket-balance
+- name: CallMeBackRequest
+  property_count: 3
+  slug: mtn-group-call-me-back-request
+- name: CallbackInfo
+  property_count: 3
+  slug: mtn-group-callback-info
+- name: CallbackResponse
+  property_count: 4
+  slug: mtn-group-callback-response
+- name: callmeback_response
+  property_count: 4
+  slug: mtn-group-callmeback-response
+- name: cancelBookingRequest
+  property_count: 5
+  slug: mtn-group-cancel-booking-request
+- name: cancelPreapprovalRequest
+  property_count: 3
+  slug: mtn-group-cancel-preapproval-request
+- name: cancelPreapprovalResponse
+  property_count: 2
+  slug: mtn-group-cancel-preapproval-response
+- name: CancelProductOrderResponse
+  property_count: 6
+  slug: mtn-group-cancel-product-order-response
+- name: ChangePinResponse
+  property_count: 5
+  slug: mtn-group-change-pin-response
+- name: checkResponse
+  property_count: 4
+  slug: mtn-group-check-response
+- name: CommunicationMessage_2
+  property_count: 5
+  slug: mtn-group-communication-message-2
+- name: CommunicationMessage_Create2
+  property_count: 9
+  slug: mtn-group-communication-message-create2
+- name: CommunicationMessage_outboundMessageWithMedia
+  property_count: 5
+  slug: mtn-group-communication-message-outbound-message-with-media
+- name: CommunicationMessage
+  property_count: 4
+  slug: mtn-group-communication-message
+- name: ConsentRequest
+  property_count: 4
+  slug: mtn-group-consent-request
+- name: ConsumerInformation
+  property_count: 8
+  slug: mtn-group-consumer-information
+- name: ConsumersListResponse
+  property_count: 5
+  slug: mtn-group-consumers-list-response
+- name: createCaseRequest
+  property_count: 4
+  slug: mtn-group-create-case-request
+- name: createCaseResponse
+  property_count: 3
+  slug: mtn-group-create-case-response
+- name: CreateLoyaltyBurn
+  property_count: 2
+  slug: mtn-group-create-loyalty-burn
+- name: CreateLoyaltyMember
+  property_count: 6
+  slug: mtn-group-create-loyalty-member-ref
+- name: CreateOrderResponse
+  property_count: 4
+  slug: mtn-group-create-order-response
+- name: CreatePinResponse
+  property_count: 4
+  slug: mtn-group-create-pin-response
+- name: CreateRequest
+  property_count: 13
+  slug: mtn-group-create-request
+- name: createSalesLeadResponse
+  property_count: 5
+  slug: mtn-group-create-sales-lead-response
+- name: createUrlRequest
+  property_count: 3
+  slug: mtn-group-create-url-request
+- name: createUrlResponse
+  property_count: 4
+  slug: mtn-group-create-url-response
+- name: createVASRequestV4
+  property_count: 16
+  slug: mtn-group-create-vasrequest-v4
+- name: createVASRequestV5
+  property_count: 17
+  slug: mtn-group-create-vasrequest-v5
+- name: createVASRequestV6
+  property_count: 19
+  slug: mtn-group-create-vasrequest-v6
+- name: Credential
+  property_count: 2
+  slug: mtn-group-credential
+- name: CreditInfoRequest
+  property_count: 1
+  slug: mtn-group-credit-info-request
+- name: CustomerBillOnDemand_Create
+  property_count: 10
+  slug: mtn-group-customer-bill-on-demand-create
+- name: CustomerBillOnDemand
+  property_count: 12
+  slug: mtn-group-customer-bill-on-demand
+- name: CustomerBill
+  property_count: 25
+  slug: mtn-group-customer-bill
+- name: CustomerBill_Update
+  property_count: 4
+  slug: mtn-group-customer-bill-update
+- name: Customer_Create_Response
+  property_count: 5
+  slug: mtn-group-customer-create-response
+- name: Customer_Create
+  property_count: 8
+  slug: mtn-group-customer-create
+- name: customerDetails_Request
+  property_count: 11
+  slug: mtn-group-customer-details-request
+- name: CustomerPremium
+  property_count: 3
+  slug: mtn-group-customer-premium
+- name: Customer
+  property_count: 18
+  slug: mtn-group-customer
+- name: CustomerSetLangResponse
+  property_count: 7
+  slug: mtn-group-customer-set-lang-response
+- name: Customer_Update_Response
+  property_count: 2
+  slug: mtn-group-customer-update-response
+- name: Customer_Update
+  property_count: 15
+  slug: mtn-group-customer-update
+- name: CustomerVerificationResponse
+  property_count: 7
+  slug: mtn-group-customer-verification-response
+- name: DataGiftingResponse
+  property_count: 5
+  slug: mtn-group-data-gifting-response
+- name: DataResponse
+  property_count: 6
+  slug: mtn-group-data-response
+- name: DeactivateTokenRequest
+  property_count: 10
+  slug: mtn-group-deactivate-token-request
+- name: debitRequest
+  property_count: 11
+  slug: mtn-group-debit-request
+- name: debitResponse
+  property_count: 5
+  slug: mtn-group-debit-response
+- name: deliveryStatusResponse
+  property_count: 5
+  slug: mtn-group-delivery-status-response
+- name: deviceSwapRequest
+  property_count: 3
+  slug: mtn-group-device-swap-request
+- name: deviceSwapResponse
+  property_count: 5
+  slug: mtn-group-device-swap-response
+- name: Devices
+  property_count: 1
+  slug: mtn-group-devices
+- name: Document_Create
+  property_count: 16
+  slug: mtn-group-document-create
+- name: Document
+  property_count: 19
+  slug: mtn-group-document
+- name: Document_Update
+  property_count: 5
+  slug: mtn-group-document-update
+- name: Document2
+  property_count: 18
+  slug: mtn-group-document2
+- name: DynamicProductOffering
+  property_count: 4
+  slug: mtn-group-dynamic-product-offering
+- name: EecTokenResponse
+  property_count: 5
+  slug: mtn-group-eec-token-response
+- name: eligibilityCheckResponse
+  property_count: 10
+  slug: mtn-group-eligibility-check-response
+- name: Eligibility
+  property_count: 3
+  slug: mtn-group-eligibility
+- name: Error
+  property_count: 5
+  slug: mtn-group-error
+- name: Event_Create
+  property_count: 17
+  slug: mtn-group-event-create
+- name: Event
+  property_count: 17
+  slug: mtn-group-event
+- name: EventSubscriptionInput
+  property_count: 2
+  slug: mtn-group-event-subscription-input
+- name: EventSubscription
+  property_count: 3
+  slug: mtn-group-event-subscription
+- name: externalBookingRequest
+  property_count: 38
+  slug: mtn-group-external-booking-request
+- name: FaceMatchingRequest
+  property_count: 7
+  slug: mtn-group-face-matching-request
+- name: FinancialTransactionList
+  property_count: 1
+  slug: mtn-group-financial-transaction-list
+- name: FinancialTransaction
+  property_count: 35
+  slug: mtn-group-financial-transaction
+- name: findBookingResponse
+  property_count: 5
+  slug: mtn-group-find-booking-response
+- name: fraudRiskAssessment
+  property_count: 5
+  slug: mtn-group-fraud-risk-assessment
+- name: fullVetAssessmentResponse
+  property_count: 5
+  slug: mtn-group-full-vet-assessment-response
+- name: GenerateOTPResponse
+  property_count: 5
+  slug: mtn-group-generate-otpresponse
+- name: generateQAResponse
+  property_count: 6
+  slug: mtn-group-generate-qaresponse
+- name: geoTagging
+  property_count: 4
+  slug: mtn-group-geo-tagging
+- name: getBalancesResponse
+  property_count: 12
+  slug: mtn-group-get-balances-response
+- name: getBookingResponse
+  property_count: 5
+  slug: mtn-group-get-booking-response
+- name: GetDealsResponse
+  property_count: 4
+  slug: mtn-group-get-deals-response
+- name: GetProfileDetailsResponse
+  property_count: 4
+  slug: mtn-group-get-profile-details-response
+- name: getUserResponse
+  property_count: 5
+  slug: mtn-group-get-user-response
+- name: Hub_Create
+  property_count: 5
+  slug: mtn-group-hub-create
+- name: Hub
+  property_count: 6
+  slug: mtn-group-hub
+- name: identityStatusResponse
+  property_count: 5
+  slug: mtn-group-identity-status-response
+- name: InboundRequest
+  property_count: 8
+  slug: mtn-group-inbound-request
+- name: InboundResponse
+  property_count: 5
+  slug: mtn-group-inbound-response
+- name: inboundSMSMessageResponse
+  property_count: 5
+  slug: mtn-group-inbound-smsmessage-response
+- name: Individual
+  property_count: 36
+  slug: mtn-group-individual
+- name: installationConfirmationDetailsRequest
+  property_count: 7
+  slug: mtn-group-installation-confirmation-details-request
+- name: InvitationReqObject
+  property_count: 9
+  slug: mtn-group-invitation-req-object
+- name: InvitationRespObject
+  property_count: 5
+  slug: mtn-group-invitation-resp-object
+- name: KYCRequestDataScore
+  property_count: 9
+  slug: mtn-group-kycrequest-data-score
+- name: KYCVerificationResponse
+  property_count: 7
+  slug: mtn-group-kycverification-response
+- name: lastChangeDateResponse
+  property_count: 5
+  slug: mtn-group-last-change-date-response
+- name: leaveBalanceResponse
+  property_count: 5
+  slug: mtn-group-leave-balance-response
+- name: LicenseRequest
+  property_count: 16
+  slug: mtn-group-license-request
+- name: LinkAccountData
+  property_count: 5
+  slug: mtn-group-link-account-data
+- name: Loan
+  property_count: 3
+  slug: mtn-group-loan
+- name: LoyaltyBurn
+  property_count: 9
+  slug: mtn-group-loyalty-burn-create-ref
+- name: LoyaltyBalanceTransferResponse
+  property_count: 3
+  slug: mtn-group-loyalty-success-response
+- name: LoyaltyTransaction
+  property_count: 13
+  slug: mtn-group-loyalty-transaction-ref
+- name: MediaResponse
+  property_count: 3
+  slug: mtn-group-media-response
+- name: MessageMediaResponse
+  property_count: 4
+  slug: mtn-group-message-media-response
+- name: MessageSentResponse
+  property_count: 1
+  slug: mtn-group-message-sent-response-sms
+- name: MomoRegistrationResponse
+  property_count: 4
+  slug: mtn-group-momo-registration-response
+- name: MonitorAttributeValueChangeEvent
+  property_count: 11
+  slug: mtn-group-monitor-attribute-value-change-event
+- name: Monitor
+  property_count: 9
+  slug: mtn-group-monitor
+- name: newTicket
+  property_count: 21
+  slug: mtn-group-new-ticket
+- name: OfferCategoryResponse
+  property_count: 6
+  slug: mtn-group-offer-category-response
+- name: OfferResponse
+  property_count: 6
+  slug: mtn-group-offer-response
+- name: openOrdersResponse
+  property_count: 4
+  slug: mtn-group-open-orders-response
+- name: optinRequest
+  property_count: 3
+  slug: mtn-group-optin-request
+- name: optinResponse
+  property_count: 4
+  slug: mtn-group-optin-response
+- name: orderVetAssessmentResponse
+  property_count: 5
+  slug: mtn-group-order-vet-assessment-response
+- name: Organization_Create
+  property_count: 16
+  slug: mtn-group-organization-create
+- name: Organization
+  property_count: 25
+  slug: mtn-group-organization
+- name: Organization_Update
+  property_count: 21
+  slug: mtn-group-organization-update
+- name: OutboundPollResponse
+  property_count: 4
+  slug: mtn-group-outbound-poll-response
+- name: OutboundRequest
+  property_count: 5
+  slug: mtn-group-outbound-request
+- name: OutboundResponse
+  property_count: 5
+  slug: mtn-group-outbound-response
+- name: outboundSMSMessageRequest
+  property_count: 4
+  slug: mtn-group-outbound-smsmessage-request
+- name: outboundSubscriptionDeleteResponse
+  property_count: 5
+  slug: mtn-group-outbound-subscription-delete-response
+- name: OutstandingAmount
+  property_count: 5
+  slug: mtn-group-outstanding-amount
+- name: PartyAccount
+  property_count: 5
+  slug: mtn-group-party-account
+- name: PartyInteraction_Create
+  property_count: 18
+  slug: mtn-group-party-interaction-create
+- name: PartyInteraction
+  property_count: 21
+  slug: mtn-group-party-interaction
+- name: PartyRoleRiskAssessment_Create
+  property_count: 7
+  slug: mtn-group-party-role-risk-assessment-create
+- name: PaymentMethodType
+  property_count: 3
+  slug: mtn-group-payment-method-type
+- name: PCMData
+  property_count: 1
+  slug: mtn-group-pcmdata
+- name: PostVASRequestV3
+  property_count: 8
+  slug: mtn-group-post-vasrequest-v3
+- name: PostVASResponseV2
+  property_count: 4
+  slug: mtn-group-post-vasresponse-v2
+- name: preapprovalRequest
+  property_count: 8
+  slug: mtn-group-preapproval-request
+- name: preapprovalResponse
+  property_count: 4
+  slug: mtn-group-preapproval-response
+- name: PremiumRequest
+  property_count: 8
+  slug: mtn-group-premium-request
+- name: ProductEligibilityResponse
+  property_count: 11
+  slug: mtn-group-product-eligibility-response
+- name: ProductOrder_Create2
+  property_count: 9
+  slug: mtn-group-product-order-create2
+- name: productOrderDelete
+  property_count: 5
+  slug: mtn-group-product-order-delete
+- name: ProductProgramUpdate
+  property_count: 5
+  slug: mtn-group-product-program-categories-response-data
+- name: ProductProgram
+  property_count: 10
+  slug: mtn-group-product-program-ref
+- name: Product
+  property_count: 2
+  slug: mtn-group-product
+- name: ProviderEligibilityResponse
+  property_count: 4
+  slug: mtn-group-provider-eligibility-response
+- name: ProviderShareResponse
+  property_count: 5
+  slug: mtn-group-provider-share-response
+- name: provinceResponse
+  property_count: 5
+  slug: mtn-group-province-response
+- name: provisionResponse
+  property_count: 6
+  slug: mtn-group-provision-response
+- name: PurchaseCustomerRequest
+  property_count: 22
+  slug: mtn-group-purchase-customer-request
+- name: QnABody
+  property_count: 1
+  slug: mtn-group-qn-abody
+- name: queryData
+  property_count: 3
+  slug: mtn-group-query-data
+- name: queryResponse
+  property_count: 4
+  slug: mtn-group-query-response
+- name: QuotationRequest
+  property_count: 3
+  slug: mtn-group-quotation-request
+- name: QuotationResponse
+  property_count: 4
+  slug: mtn-group-quotation-response
+- name: ReceivePollResponse
+  property_count: 2
+  slug: mtn-group-receive-poll-response
+- name: ReconRequest
+  property_count: 3
+  slug: mtn-group-recon-request
+- name: ReconResponse
+  property_count: 4
+  slug: mtn-group-recon-response
+- name: refundRequest
+  property_count: 9
+  slug: mtn-group-refund-request
+- name: refundResponse
+  property_count: 5
+  slug: mtn-group-refund-response
+- name: RegistrationRequestBody
+  property_count: 4
+  slug: mtn-group-registration-request-body
+- name: reportWrapper
+  property_count: 2
+  slug: mtn-group-report-wrapper
+- name: resetPinResponse
+  property_count: 4
+  slug: mtn-group-reset-pin-response
+- name: ResourceAttributeValueChangeEvent
+  property_count: 11
+  slug: mtn-group-resource-attribute-value-change-event
+- name: Resource_Create
+  property_count: 21
+  slug: mtn-group-resource-create
+- name: ResourceFunction
+  property_count: 21
+  slug: mtn-group-resource-function
+- name: ResourceOrder_Create
+  property_count: 20
+  slug: mtn-group-resource-order-create
+- name: ResourceOrder
+  property_count: 22
+  slug: mtn-group-resource-order
+- name: resourceReference
+  property_count: 5
+  slug: mtn-group-resource-reference
+- name: resourceReferencev3
+  property_count: 4
+  slug: mtn-group-resource-referencev3
+- name: Resource
+  property_count: 23
+  slug: mtn-group-resource
+- name: Resource_Update
+  property_count: 21
+  slug: mtn-group-resource-update
+- name: Response_Catalog
+  property_count: 4
+  slug: mtn-group-response-catalog
+- name: Response_Catalog2
+  property_count: 4
+  slug: mtn-group-response-catalog2
+- name: Response_Category_ID
+  property_count: 4
+  slug: mtn-group-response-category-id
+- name: Response_LinkedNumber
+  property_count: 4
+  slug: mtn-group-response-linked-number
+- name: Response_ProductCatalogue
+  property_count: 6
+  slug: mtn-group-response-product-catalogue
+- name: Response_ProductOffering
+  property_count: 9
+  slug: mtn-group-response-product-offering
+- name: response
+  property_count: 3
+  slug: mtn-group-response
+- name: Response_Subscriber
+  property_count: 4
+  slug: mtn-group-response-subscriber
+- name: ResponseUsageConsumptionDetailedReport
+  property_count: 4
+  slug: mtn-group-response-usage-consumption-detailed-report
+- name: ResponseUsageConsumptionSummary
+  property_count: 4
+  slug: mtn-group-response-usage-consumption-summary
+- name: Result
+  property_count: 3
+  slug: mtn-group-result
+- name: returnToSender_Response
+  property_count: 5
+  slug: mtn-group-return-to-sender-response
+- name: RevisionPatchResponse
+  property_count: 9
+  slug: mtn-group-revision-patch-response
+- name: RevisionRequest
+  property_count: 3
+  slug: mtn-group-revision-request
+- name: RevisionResponse
+  property_count: 7
+  slug: mtn-group-revision-response
+- name: roamingProductOffering
+  property_count: 6
+  slug: mtn-group-roaming-product-offering
+- name: RoleRequest
+  property_count: 1
+  slug: mtn-group-role-request
+- name: Header
+  property_count: 6
+  slug: mtn-group-rw-co-mtn-usage-aggregator-model-banktech-crb-record-header
+- name: PersonalProfile
+  property_count: 10
+  slug: mtn-group-rw-co-mtn-usage-aggregator-model-banktech-crb-record-personal-profile
+- name: ScoreOutput
+  property_count: 7
+  slug: mtn-group-rw-co-mtn-usage-aggregator-model-banktech-crb-record-score-output
+- name: Summary
+  property_count: 7
+  slug: mtn-group-rw-co-mtn-usage-aggregator-model-banktech-crb-record-summary
+- name: UsageDataResponse
+  property_count: 69
+  slug: mtn-group-rw-co-mtn-usage-aggregator-model-data-usage-data-response
+- name: MomoTransactionResponse
+  property_count: 12
+  slug: mtn-group-rw-co-mtn-usage-aggregator-model-res-momo-transaction-response
+- name: RechargeResponse
+  property_count: 13
+  slug: mtn-group-rw-co-mtn-usage-aggregator-model-res-recharge-response
+- name: UsageChargeResponse
+  property_count: 11
+  slug: mtn-group-rw-co-mtn-usage-aggregator-model-res-usage-charge-response
+- name: UsageResponse
+  property_count: 23
+  slug: mtn-group-rw-co-mtn-usage-aggregator-model-res-usage-response
+- name: SalesLead_Create
+  property_count: 4
+  slug: mtn-group-sales-lead-create
+- name: ScoreReportResponse
+  property_count: 5
+  slug: mtn-group-score-report-response
+- name: SendInvitaionResponse
+  property_count: 4
+  slug: mtn-group-send-invitaion-response
+- name: SendSMS
+  property_count: 5
+  slug: mtn-group-send-sms
+- name: ServiceAttributeValueChangeEvent
+  property_count: 11
+  slug: mtn-group-service-attribute-value-change-event
+- name: Service_Create
+  property_count: 27
+  slug: mtn-group-service-create
+- name: Service
+  property_count: 14
+  slug: mtn-group-service
+- name: Service_Update
+  property_count: 26
+  slug: mtn-group-service-update
+- name: ShortCodeSubscription
+  property_count: 4
+  slug: mtn-group-short-code-subscription
+- name: SIMActivationStatus
+  property_count: 6
+  slug: mtn-group-simactivation-status
+- name: SIMRecycleStatus
+  property_count: 6
+  slug: mtn-group-simrecycle-status
+- name: simswapIndicatorResponse
+  property_count: 5
+  slug: mtn-group-simswap-indicator-response
+- name: simswapResponse
+  property_count: 5
+  slug: mtn-group-simswap-response
+- name: SIMSwapStatus
+  property_count: 6
+  slug: mtn-group-simswap-status
+- name: SMSData
+  property_count: 1
+  slug: mtn-group-smsdata
+- name: SubscriberAttributeV2Response
+  property_count: 22
+  slug: mtn-group-subscriber-attribute-v2-response
+- name: SubscriberAttributeV3Response
+  property_count: 7
+  slug: mtn-group-subscriber-attribute-v3-response
+- name: subscriberTypeResponse
+  property_count: 6
+  slug: mtn-group-subscriber-type-response
+- name: SubscriptionRequest
+  property_count: 3
+  slug: mtn-group-subscription-request
+- name: SubscriptionResponse
+  property_count: 5
+  slug: mtn-group-subscription-response
+- name: subscription
+  property_count: 15
+  slug: mtn-group-subscription
+- name: suburbResponse
+  property_count: 5
+  slug: mtn-group-suburb-response
+- name: SuccessConsentResponse
+  property_count: 4
+  slug: mtn-group-success-consent-response
+- name: SuccessResponse
+  property_count: 6
+  slug: mtn-group-success-response
+- name: Success
+  property_count: 4
+  slug: mtn-group-success
+- name: SuccessToken
+  property_count: 14
+  slug: mtn-group-success-token
+- name: surveyInvitationResponse
+  property_count: 5
+  slug: mtn-group-survey-invitation-response
+- name: ticketResponse
+  property_count: 6
+  slug: mtn-group-ticket-response
+- name: TicketTrackResponse
+  property_count: 4
+  slug: mtn-group-ticket-track-response
+- name: TopicChangeEvent
+  property_count: 14
+  slug: mtn-group-topic-change-event
+- name: TopicCreateEvent
+  property_count: 12
+  slug: mtn-group-topic-create-event
+- name: Topic_Create
+  property_count: 6
+  slug: mtn-group-topic-create
+- name: TopicDeleteEvent
+  property_count: 12
+  slug: mtn-group-topic-delete-event
+- name: Topic
+  property_count: 8
+  slug: mtn-group-topic
+- name: townResponse
+  property_count: 5
+  slug: mtn-group-town-response
+- name: TransferBalance
+  property_count: 27
+  slug: mtn-group-transfer-balance
+- name: TroubleTicketResponse
+  property_count: 51
+  slug: mtn-group-trouble-ticket-response
+- name: unsubscribe
+  property_count: 5
+  slug: mtn-group-unsubscribe
+- name: updateBookingRequest
+  property_count: 39
+  slug: mtn-group-update-booking-request
+- name: UpdateFRIResponse
+  property_count: 4
+  slug: mtn-group-update-friresponse
+- name: UpdateIncidentRequest
+  property_count: 6
+  slug: mtn-group-update-incident-request
+- name: UpdateSubscriptionRequest
+  property_count: 5
+  slug: mtn-group-update-subscription-request
+- name: UpdateTicketRequest
+  property_count: 9
+  slug: mtn-group-update-ticket-request
+- name: updateTicket
+  property_count: 26
+  slug: mtn-group-update-ticket
+- name: usageLimitRequest
+  property_count: 7
+  slug: mtn-group-usage-limit-request
+- name: usageLimitResponse
+  property_count: 4
+  slug: mtn-group-usage-limit-response
+- name: userIdentityResponse
+  property_count: 5
+  slug: mtn-group-user-identity-response
+- name: UserReqObject
+  property_count: 2
+  slug: mtn-group-user-req-object
+- name: ValidateCustomerRequest
+  property_count: 8
+  slug: mtn-group-validate-customer-request
+- name: ValidateCustomerResponse
+  property_count: 4
+  slug: mtn-group-validate-customer-response
+- name: ValidatePinResponse
+  property_count: 4
+  slug: mtn-group-validate-pin-response
+- name: ValidateQnAResponse
+  property_count: 4
+  slug: mtn-group-validate-qn-aresponse
+- name: ValidateSecurityAnswerResponse
+  property_count: 4
+  slug: mtn-group-validate-security-answer-response
+- name: VASResponseV9
+  property_count: 8
+  slug: mtn-group-vasresponse-v9
+- name: VerifyOTPResponse
+  property_count: 5
+  slug: mtn-group-verify-otpresponse
+- name: VerifyRequest
+  property_count: 3
+  slug: mtn-group-verify-request
+- name: ViewActiveVAS
+  property_count: 4
+  slug: mtn-group-view-active-vas
+- name: WebData
+  property_count: 1
+  slug: mtn-group-web-data
+- name: wigPushResponse
+  property_count: 5
+  slug: mtn-group-wig-push-response
+- name: WithdrawalRequest
+  property_count: 12
+  slug: mtn-group-withdrawal-request
+- name: WithdrawalResponse
+  property_count: 3
+  slug: mtn-group-withdrawal-response
+jsonld:
+- class_count: 120
+  name: Mtn Group Context
+  property_count: 154
+  slug: mtn-group-context
 layout: provider
 modified: '2026-10-06'
 name: MTN Group
@@ -1952,11 +2850,11 @@ network: true
 overview: 'MTN Group publishes 111 API contracts, indexed on the [APIs.io](https://apis.io/) network as 145 APIs, including Accessible to 3PP API, Accessible to USSD Gateway API, Activation API, and 142 more. Tagged areas include Telecommunications, South Africa, Africa, Mobile Network Operator, and Network APIs.
 
 
-  The MTN Group catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The MTN Group catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  MTN Group''s developer surface includes engineering blog, authentication, documentation, API reference, signup flow, FAQ, support, and 167 more developer resources.'
-random_paper: 1
+  MTN Group''s developer surface includes engineering blog, authentication, documentation, API reference, signup flow, FAQ, support, and 173 more developer resources.'
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 104
@@ -1977,7 +2875,7 @@ scopes:
   summary_line: 2 scopes · clientCredentials
 score:
   band: strong
-  composite: 55.7
+  composite: 58.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1992,23 +2890,23 @@ score:
       mean: 7.06
       score: 38.9
       weight: 0.1
-    base: 50.36
+    base: 52.7
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.73
+    uncapped: 58.07
   coverage:
-    artifact_dirs: 38
-    catalog_earned: 44.5
+    artifact_dirs: 44
+    catalog_earned: 56.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 70.5
+    catalog_gap: 58.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.4
   facets:
     access_clarity: 42.6
-    contract_governance: 31.8
-    contract_quality: 55.4
-    developer_ergonomics: 66.1
-    discoverability: 78.6
+    contract_governance: 35.6
+    contract_quality: 62.8
+    developer_ergonomics: 64.5
+    discoverability: 82.1
     operational_transparency: 23.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -2028,7 +2926,7 @@ score:
     agentic_access: derived
     conformance: first-party
     contracts:
-      callable: 90.7
+      callable: 89.3
       derived: 0
       marker_coverage: 0.0
       total: 141
@@ -2040,8 +2938,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 35.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -2086,5 +2984,5 @@ tags:
 - SIM Swap
 - Identity Verification
 - Payments
-website: https://www.mtn.com/
+website: https://www.mtn.com
 ---

@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.1
-  scored_at: '2026-11-28'
+  score: 26.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -127,6 +129,10 @@ common:
   title: ''
   type: Blog
   url: https://blog.coursera.org/feed/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/coursera/skills
 created: '2026-05-08'
 description: Coursera is a global online learning platform offering courses, specializations, professional certificates, and degrees. The Catalog API provides public, read-only access to courses, instructors, partners, and categories; the Affiliate API supports partner programs.
 finops:
@@ -149,12 +155,12 @@ overview: 'Coursera publishes 1 API contract, indexed on the [APIs.io](https://a
   The Coursera catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Coursera''s developer surface includes engineering blog and 10 more developer resources.'
+  Coursera''s developer surface includes engineering blog and 11 more developer resources.'
 plans:
 - name: Coursera Plans Pricing
   plan_count: 2
   slug: coursera-plans-pricing
-random_paper: 10
+random_paper: 0
 rate_limits:
 - limit_count: 1
   name: Coursera Rate Limits
@@ -174,7 +180,7 @@ rules:
   slug: coursera-rules
 score:
   band: emerging
-  composite: 20.6
+  composite: 22.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -183,9 +189,9 @@ score:
       mean: 18.4
       score: 0.0
       weight: 0.15
-    base: 23.32
+    base: 25.17
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 20.56
+    uncapped: 22.41
   coverage:
     artifact_dirs: 16
     catalog_earned: 35.5
@@ -193,12 +199,12 @@ score:
     catalog_gap: 79.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.5
   facets:
     access_clarity: 4.3
     contract_governance: 13.6
-    contract_quality: 46.7
-    developer_ergonomics: 11.9
+    contract_quality: 49.3
+    developer_ergonomics: 17.9
     discoverability: 55.4
     operational_transparency: 9.5
   needs_work:
@@ -207,22 +213,22 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 20.6
+  previous_composite: 20.9
   provenance:
     agentic_access: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 4
+      marker_coverage: 50.0
+      total: 2
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

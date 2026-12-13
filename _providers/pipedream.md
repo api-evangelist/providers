@@ -16,18 +16,20 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
-    agent_card: false
-    agent_skills: false
+    agent_card: conformant
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
@@ -36,16 +38,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 31.1
-  scored_at: '2026-11-28'
+  score: 39.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 31
   human_in_the_loop: 0
@@ -399,7 +402,7 @@ arazzos:
 - description: List a user's accounts and deployed triggers, then delete the user and all their resources.
   name: Pipedream Offboard an External User
   slug: pipedream-user-offboarding-workflow
-artifact_total: 250
+artifact_total: 254
 collections:
 - collection_type: postman
   name: Pipedream MCP Server Accounts API
@@ -504,6 +507,94 @@ collections:
   name: Pipedream API
   slug: open-pipedream
 common:
+- group: design
+  href: https://artifacts.apis.io/pipedream/rules/pipedream-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/pipedream-rules.yml
+- group: design
+  href: https://artifacts.apis.io/pipedream/rules/pipedream-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/pipedream-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/pipedream/json-ld/pipedream-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/pipedream-context.jsonld
+- group: agent
+  href: https://artifacts.apis.io/pipedream/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/pipedream/data-model/pipedream-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/pipedream-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/pipedream/changelog/pipedream-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/pipedream-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/pipedream/errors/pipedream-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/pipedream-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/pipedream/conformance/pipedream-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/pipedream-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/pipedream/overlays/pipedream-accounts-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/pipedream-accounts-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/pipedream/llms/pipedream-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/pipedream-llms.txt
+- group: other
+  href: https://artifacts.apis.io/pipedream/a2a/pipedream-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/pipedream-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/pipedream/well-known/pipedream-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/pipedream-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/pipedream/hosts/pipedream-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/pipedream-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/pipedream/integrations/pipedream-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/pipedream-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/pipedream/vendors/pipedream-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/pipedream-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/pipedream/packages/pipedream-packages.yml
+  title: ''
+  type: Packages
+  url: packages/pipedream-packages.yml
+- group: auth
+  title: ''
+  type: TrustCenter
+  url: https://pipedream.com/apps/trust
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://pipedream.com/docs/connect/api-reference/introduction
 - group: other
   href: https://artifacts.apis.io/pipedream/capabilities/pipedream-capability-edges.yml
   title: ''
@@ -1289,7 +1380,7 @@ overview: 'Pipedream publishes 2 API contracts, indexed on the [APIs.io](https:/
   The Pipedream catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Pipedream''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, changelog, support, and 55 more developer resources.'
+  Pipedream''s developer surface includes changelog, API reference, authentication, developer portal, documentation, getting-started guide, engineering blog, and 73 more developer resources.'
 plans:
 - name: Pipedream Plans Pricing
   plan_count: 5
@@ -1297,7 +1388,7 @@ plans:
 - name: Pipedream Price Estimates
   plan_count: 0
   slug: pipedream-price-estimates
-random_paper: 15
+random_paper: 27
 rate_limits:
 - limit_count: 4
   name: Pipedream Rate Limits
@@ -1333,14 +1424,14 @@ scopes:
   summary_line: 16 scopes · clientCredentials
 score:
   band: exemplar
-  composite: 67.0
+  composite: 72.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.88
+      contribution: 3.62
       facet: regulatory
       mean: 15.1
-      score: 34.3
+      score: 39.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1348,41 +1439,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 64.83
+    base: 69.31
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.01
+    uncapped: 72.22
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 44
     catalog_earned: 81.0
     catalog_earned_first_party: 12.0
     catalog_gap: 34.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 5.2
   facets:
-    access_clarity: 72.3
-    contract_governance: 27.3
-    contract_quality: 73.1
-    developer_ergonomics: 75.0
+    access_clarity: 78.7
+    contract_governance: 31.8
+    contract_quality: 76.3
+    developer_ergonomics: 84.3
     discoverability: 73.2
     operational_transparency: 50.0
   previous_composite: 67.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
-      callable: 6.3
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 16
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 39.2
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -1395,7 +1489,17 @@ security:
 - kind: domain-security
   name: Pipedream Domain Security
   slug: pipedream-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
+skill_count: 4
+skills:
+- name: pipedream-create-retrieve-delete-account
+  slug: pipedream-create-retrieve-delete-account
+- name: pipedream-deploy-trigger
+  slug: pipedream-deploy-trigger
+- name: pipedream-manage-project-environment-webhook
+  slug: pipedream-manage-project-environment-webhook
+- name: pipedream-run-action
+  slug: pipedream-run-action
 slug: pipedream
 tags:
 - Pipedream

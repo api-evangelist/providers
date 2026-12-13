@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 50.8
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 283
   human_in_the_loop: 22
@@ -292,6 +294,11 @@ apis:
   slug: hlix-ai-workspaces-api
 artifact_total: 57
 common:
+- group: other
+  href: https://artifacts.apis.io/hlix-ai/capabilities/hlix-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/hlix-ai-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/hlix-ai/agentic-access/hlix-ai-agentic-access.yml
   title: ''
@@ -444,6 +451,10 @@ common:
   title: ''
   type: Contact
   url: mailto:hello@hlix.ai
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/hlix-ai/claude-plugins
 created: '2026-11-11'
 description: Hlix provides an Agent Operating System for AI-native businesses and teams, offering client operations, solution engineering, autonomous delivery, cloud machines, project economics and management within a unified workspace. The platform streamlines requirements to production delivery, enabling teams to build, deploy, and manage AI-driven solutions efficiently.
 image: https://hlix.ai/og.png
@@ -463,12 +474,12 @@ overview: 'Hlix publishes 1 API contract, indexed on the [APIs.io](https://apis.
   The Hlix catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Hlix''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, pricing, signup flow, and 26 more developer resources.'
+  Hlix''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, pricing, signup flow, and 28 more developer resources.'
 plans:
 - name: Hlix Plans Pricing
   plan_count: 4
   slug: hlix-ai-plans-pricing
-random_paper: 8
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -483,8 +494,8 @@ rules:
     warn: 6
   slug: hlix-ai-rules
 score:
-  band: strong
-  composite: 57.4
+  band: developing
+  composite: 52.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -499,22 +510,22 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 52.77
+    base: 47.71
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.36
+    uncapped: 52.3
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 24
     catalog_earned: 60.8
     catalog_earned_first_party: 12.0
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -5.1
   facets:
-    access_clarity: 61.7
+    access_clarity: 46.8
     contract_governance: 22.0
     contract_quality: 68.7
-    developer_ergonomics: 47.0
+    developer_ergonomics: 36.6
     discoverability: 75.0
     operational_transparency: 28.6
   needs_work:
@@ -540,12 +551,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: true
     score: 33.3
+screenshot: https://apis.io/screenshots/hlix-ai/hlix-ai-2026-12-08T214822.png
 security:
 - kind: authentication
   name: Hlix Authentication

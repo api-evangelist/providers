@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 57.5
-  scored_at: '2026-11-28'
+  score: 54.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 30
   human_in_the_loop: 1
@@ -59,88 +61,338 @@ apis:
   conformant_ops: 1
   description: Compute-bearing 13F filer endpoints (D.8 Phase 1). Mirror the funds surface but partition by `filer_type × aum_tier` rather than `equity_style_9box`, and include a portfolio-derived 9-box style attrib
   name: riskmodels-app 13F Filers API
+  phrasing_intents:
+  - id: searchFilers
+    intent: Search 13F filers
+    question: Which institutional investors file 13F forms, and what are their AUM tiers?
+  - id: getFilerMetrics
+    intent: Get latest 13F metrics for a filer
+    question: What is the latest AUM and ERM3 coverage of a 13F filer?
+  - id: getFilerHoldings
+    intent: Get a 13F filer's top holdings
+    question: What are the top holdings of a 13F filer?
+  - id: getFilerPortfolioHistory
+    intent: Get a 13F filer's portfolio history
+    question: How has a 13F filer's portfolio changed over time?
+  - id: getFilerConcentration
+    intent: Get a 13F filer's concentration metrics
+    question: What is the top-5 and top-10 weight share of a 13F filer?
+  - id: getFilerSnapshot
+    intent: Get a 13F filer's full snapshot
+    question: Can I get a 13F filer's registry, metrics, holdings and attribution in one call?
+  - id: getFilerSnapshotPdf
+    intent: Render a 13F filer's F1 tearsheet PDF
+    question: Can I download a 13F filer's F1 tearsheet as a PDF?
+  phrasing_ops: 7
   slug: riskmodels-app-13f-filers-api
 - baseURL: https://riskmodels.app/api
   baseurl_source: declared
   description: Balance, billing, and invoice management.
   name: riskmodels-app Account API
+  phrasing_intents:
+  - id: getBalance
+    intent: Check prepaid balance and rate limits
+    question: How much prepaid credit is left on my account?
+  - id: patchBalanceAutoRefill
+    intent: Turn on auto-refill for prepaid balance
+    question: How do I top up my prepaid balance automatically when it runs low?
+  - id: getUserBillingConfig
+    intent: Get auto-refill billing settings
+    question: What auto-refill settings are saved on my account?
+  - id: patchUserBillingConfig
+    intent: Update auto-refill billing settings
+    question: How do I change the auto-refill amount on my account?
+  - id: getInvoices
+    intent: List invoices and spend summary
+    question: What have I spent this month, quarter and year?
+  phrasing_ops: 5
   slug: riskmodels-app-account-api
 - baseURL: https://riskmodels.app/api
   baseurl_source: declared
   description: API key provisioning and OAuth2 token management.
   name: riskmodels-app Authentication API
+  phrasing_intents:
+  - id: registerOAuthClient
+    intent: Register an OAuth client for machine-to-machine auth
+    question: How do I register an OAuth client for my agent to use the RiskModels API?
+  - id: exchangeOAuthToken
+    intent: Exchange an OAuth code or refresh token for access
+    question: How do I turn an authorization code from the OAuth flow into an API key?
+  - id: revokeOAuthToken
+    intent: Revoke an access or refresh token
+    question: How do I revoke an access token so it stops working?
+  - id: provisionToken
+    intent: Provision a long-lived API key for an agent
+    question: How do I exchange my session JWT for a stable API key?
+  - id: provisionFreeToken
+    intent: Provision a free-tier API key
+    question: Can I get a free API key without giving my email or payment?
+  - id: getFreeTierStatus
+    intent: Check free-tier usage quota
+    question: How many requests are left on my free-tier key?
+  phrasing_ops: 6
   slug: riskmodels-app-authentication-api
 - baseURL: https://riskmodels.app/api
   baseurl_source: declared
   description: The Billing API from riskmodels-app — 1 operation(s) for billing.
   name: riskmodels-app Billing API
+  phrasing_intents:
+  - id: estimateCost
+    intent: Estimate the cost of a request
+    question: How much will a batch decomposition request cost before I run it?
+  phrasing_ops: 1
   slug: riskmodels-app-billing-api
 - baseURL: https://riskmodels.app/api
   baseurl_source: declared
   description: AI marketplace compliance and discovery manifests.
   name: riskmodels-app Compliance API
+  phrasing_intents:
+  - id: getAIPluginManifest
+    intent: Get the GPT Store plugin manifest
+    question: How do I make RiskModels available to ChatGPT?
+  - id: getAgenticDisclosure
+    intent: Get the agentic privacy disclosure
+    question: What encryption and retention does RiskModels use for AI agents?
+  phrasing_ops: 2
   slug: riskmodels-app-compliance-api
 - baseURL: https://riskmodels.app/api
   baseurl_source: declared
   description: The Deprecated API from riskmodels-app — 2 operation(s) for deprecated.
   name: riskmodels-app Deprecated API
+  phrasing_intents:
+  - id: getReturns
+    intent: Get daily returns for a stock (deprecated)
+    question: Is the old /returns endpoint still available for daily stock returns?
+  - id: getEtfReturns
+    intent: Get daily returns for an ETF (deprecated)
+    question: Can I still get daily ETF returns through the old /etf-returns endpoint?
+  phrasing_ops: 2
   slug: riskmodels-app-deprecated-api
 - baseURL: https://riskmodels.app/api
   baseurl_source: declared
   conformant_ops: 1
   description: Service discovery and capability manifests.
   name: riskmodels-app Discovery API
+  phrasing_intents:
+  - id: getAIPluginManifest
+    intent: Get the OpenAI plugin manifest
+    question: How does ChatGPT discover the RiskModels API?
+  - id: getMCPManifest
+    intent: Get the MCP server manifest
+    question: How do AI models connect to the RiskModels MCP server?
+  - id: getArtifactCapability
+    intent: List renderable artifact types
+    question: Which subject kinds can be rendered for a given slug?
+  - id: getArtifactAsOf
+    intent: List pre-rendered artifact vintages
+    question: When were pre-rendered vintages of an artifact available?
+  - id: getPricingManifest
+    intent: Get public capability pricing
+    question: What does each capability cost?
+  phrasing_ops: 5
   slug: riskmodels-app-discovery-api
 - baseURL: https://riskmodels.app/api
   baseurl_source: declared
   description: The Fundamentals API from riskmodels-app — 1 operation(s) for fundamentals.
   name: riskmodels-app Fundamentals API
+  phrasing_intents:
+  - id: getFundamentals
+    intent: Get quarterly fundamentals for a stock
+    question: What is the ROE and ROA of a company for its most recent quarter?
+  phrasing_ops: 1
   slug: riskmodels-app-fundamentals-api
 - baseURL: https://riskmodels.app/api
   baseurl_source: declared
   conformant_ops: 1
   description: Compute-bearing fund endpoints. Latest metrics (Stage B.1) join `public.funds` with `public.funds_latest` and return a shaped response with bitemporal lineage. Per-fund time series, holdings, and hedg
   name: riskmodels-app Funds API
+  phrasing_intents:
+  - id: searchFunds
+    intent: Find a fund by ticker or name
+    question: How do I resolve a fund's bw_fund_id from its ticker?
+  - id: getFundSnapshotJson
+    intent: Get a fund's full snapshot as JSON
+    question: Can I get a fund's holdings, metrics and portfolio history bundled as JSON?
+  - id: getFundSnapshotPdf
+    intent: Download a fund's tearsheet as a PDF
+    question: Is there a single-page PDF of a fund's holdings and metrics?
+  - id: getStyleCohortSnapshotJson
+    intent: Get a style cell's snapshot as JSON
+    question: Can I get the top holdings and metrics for a style cell as JSON?
+  - id: getStyleCohortSnapshotPdf
+    intent: Download a style cell's cohort tearsheet as PDF
+    question: Is there a PDF of a style cell's top holdings and cohort funds?
+  - id: getStyleCohortPortfolioHistory
+    intent: Get a style cell's portfolio time series
+    question: How has a style cell's portfolio changed over time?
+  - id: getStyleCohortHoldings
+    intent: Get a style cell's top holdings
+    question: What are the top holdings in a style cell?
+  - id: getStyleCohortMetrics
+    intent: Get a style cell's latest metrics
+    question: What are the latest return decomposition metrics for a style cell?
+  phrasing_ops: 14
   slug: riskmodels-app-funds-api
 - baseURL: https://riskmodels.app/api
   baseurl_source: declared
   conformant_ops: 3
   description: Raw-shape reads against the funds Supabase tables (`funds`, `funds_latest`). Latest knowledge-mode snapshot only — history reads via the per-fund Zarr endpoints in later stages. Public; soft Bearer au
   name: riskmodels-app Funds Data Plane API
+  phrasing_intents:
+  - id: getFundDataPlane
+    intent: Get a fund's registry and latest snapshot
+    question: What does a fund's registry row and latest knowledge-mode snapshot show?
+  - id: getFundLatestDataPlane
+    intent: Get just a fund's latest metrics row
+    question: Can I get only a fund's latest wide-row metrics without its registry?
+  - id: postFundsBatchDataPlane
+    intent: Look up many funds in one call
+    question: Can I resolve a batch of fund IDs in a single request?
+  - id: getFundsSearchDataPlane
+    intent: Search funds by ticker or name
+    question: How do I find a fund by its ticker or name?
+  - id: getStyleCellMembersDataPlane
+    intent: List funds in a 9-box style cell
+    question: Which funds belong to a given 9-box style cell?
+  - id: searchEtfs
+    intent: Search the ETF discovery universe
+    question: What's the free discovery endpoint for ETFs?
+  - id: getEtfUniverse
+    intent: List every known ETF with its capabilities
+    question: Which ETFs have cascade, priced or holdings capabilities?
+  - id: getEtfMetricsDataPlane
+    intent: Get an ETF's capabilities and identifiers
+    question: What capabilities does a given ETF have?
+  phrasing_ops: 13
   slug: riskmodels-app-funds-data-plane-api
 - baseURL: https://riskmodels.app/api
   baseurl_source: declared
   description: Model Context Protocol server endpoints for AI agents.
   name: riskmodels-app MCP API
+  phrasing_intents:
+  - id: mcpServerSSE
+    intent: Open a stream to the MCP server
+    question: How do I connect to the MCP server over Streamable HTTP?
+  - id: mcpServerRPC
+    intent: Call an MCP tool over JSON-RPC
+    question: Can my agent invoke an MCP tool through JSON-RPC?
+  - id: getMCPManifest
+    intent: Get the MCP server manifest
+    question: Where is the MCP server manifest published?
+  phrasing_ops: 3
   slug: riskmodels-app-mcp-api
 - baseURL: https://riskmodels.app/api
   baseurl_source: declared
   description: Live portfolio synchronization via Plaid Investments API.
   name: riskmodels-app Plaid Integration API
+  phrasing_intents:
+  - id: createPlaidLinkToken
+    intent: Create a Plaid Link token for Investments
+    question: How do I start a Plaid Link session for a user's investment accounts?
+  - id: exchangePlaidPublicToken
+    intent: Exchange a Plaid public token for an access token
+    question: How do I turn the public token from Plaid Link into an access token?
+  - id: getPlaidHoldings
+    intent: Get risk-enriched holdings from Plaid accounts
+    question: What are the risk-adjusted holdings in a user's Plaid-synced investment accounts?
+  phrasing_ops: 3
   slug: riskmodels-app-plaid-integration-api
 - baseURL: https://riskmodels.app/api
   baseurl_source: declared
   description: Data handling and privacy disclosure.
   name: riskmodels-app Privacy API
+  phrasing_intents:
+  - id: getAgenticDisclosure
+    intent: Read the agentic privacy disclosure
+    question: What encryption and retention does the agentic disclosure document describe?
+  phrasing_ops: 1
   slug: riskmodels-app-privacy-api
 - baseURL: https://riskmodels.app/api
   baseurl_source: declared
   description: ERM3 factor hedge ratios, explained risk, and return decompositions.
   name: riskmodels-app Risk Metrics API
+  phrasing_intents:
+  - id: getMetrics
+    intent: Get the latest risk metrics for a ticker
+    question: What are the latest L3 hedge ratios and explained risk for a stock?
+  - id: decomposePositionV4
+    intent: Decompose a position into market, industry and style layers
+    question: How do I break a position into market, industry and style bets?
+  - id: getHedgeBasket
+    intent: Get a hedge basket recommendation for a ticker
+    question: What ETFs should I hold to hedge a stock?
+  - id: getBatchLatestMetrics
+    intent: Get latest L3 metrics for up to 100 tickers
+    question: Can I get the latest hedge ratios for a whole list of stocks at once?
+  - id: getTickerSnapshotPng
+    intent: Get a risk snapshot image for a ticker
+    question: Can I get a PNG image of a stock's risk snapshot?
+  - id: getDeepDiveSnapshot
+    intent: Get a stock deep dive snapshot as image or PDF
+    question: Can I download a deep dive snapshot of a stock as a PDF?
+  - id: decomposePosition
+    intent: Decompose a stock position into hedge layers
+    question: How much of a stock's risk is market, sector and subsector, and how do I hedge each layer?
+  - id: getTickerReturns
+    intent: Get daily returns and rolling hedge ratios for a stock
+    question: Can I get a stock's daily returns and rolling hedge ratios over a number of years?
+  phrasing_ops: 43
   slug: riskmodels-app-risk-metrics-api
 - baseURL: https://riskmodels.app/api
   baseurl_source: declared
   conformant_ops: 1
   description: Ticker search, health, and service discovery.
   name: riskmodels-app Utility API
+  phrasing_intents:
+  - id: getPeers
+    intent: Find a stock's sector peers
+    question: Which stocks are in the same subsector as NVDA?
+  - id: resolveSecurityIdentity
+    intent: Track a security through corporate actions
+    question: What did a stock become after a merger or spin-off?
+  - id: getTickers
+    intent: Search the ticker universe
+    question: What tickers match a company name?
+  - id: getHealth
+    intent: Check service health
+    question: Is the service up right now?
+  - id: getStatus
+    intent: Get aggregate reliability metrics
+    question: How reliable is the service over the last 24 hours?
+  - id: postFeedback
+    intent: Rate an API result
+    question: Can I flag a bad result so it gets reviewed?
+  - id: cliQuery
+    intent: Run a raw SQL query on the database
+    question: Can I run a raw SELECT against the RiskModels database?
+  - id: getTelemetry
+    intent: Get performance telemetry for a capability
+    question: How has a specific capability performed over the last 30 days?
+  phrasing_ops: 9
   slug: riskmodels-app-utility-api
 - baseURL: https://riskmodels.app/api
   baseurl_source: declared
   description: Outbound webhook subscriptions (e.g. batch completion).
   name: riskmodels-app Webhooks API
+  phrasing_intents:
+  - id: listWebhookSubscriptions
+    intent: List my webhook subscriptions
+    question: Which URLs am I currently receiving RiskModels events at?
+  - id: createWebhookSubscription
+    intent: Subscribe a URL to events
+    question: How do I get RiskModels events sent to my own HTTPS endpoint?
+  - id: deleteWebhookSubscription
+    intent: Delete a webhook subscription
+    question: How do I stop events going to a URL I no longer use?
+  phrasing_ops: 3
   slug: riskmodels-app-webhooks-api
-artifact_total: 52
+artifact_total: 51
 common:
+- group: other
+  href: https://artifacts.apis.io/riskmodels-app/capabilities/riskmodels-app-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/riskmodels-app-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/riskmodels-app/agentic-access/riskmodels-app-agentic-access.yml
   title: ''
@@ -400,12 +652,12 @@ overview: 'riskmodels-app publishes 1 API contract, indexed on the [APIs.io](htt
   The riskmodels-app catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  riskmodels-app''s developer surface includes CLI, changelog, authentication, documentation, API reference, pricing, and 25 more developer resources.'
+  riskmodels-app''s developer surface includes CLI, changelog, authentication, documentation, API reference, pricing, and 26 more developer resources.'
 plans:
 - name: riskmodels-app Plans Pricing
   plan_count: 2
   slug: riskmodels-app-plans-pricing
-random_paper: 21
+random_paper: 23
 rate_limits:
 - limit_count: 2
   name: riskmodels-app Rate Limits
@@ -423,21 +675,16 @@ rules:
     info: 1
     warn: 3
   slug: riskmodels-app-rules
-scopes:
-- name: riskmodels-app Scopes
-  scope_count: 0
-  slug: riskmodels-app-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 51.1
+  composite: 49.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.41
+      contribution: -0.06
       facet: regulatory
       mean: 15.1
-      score: 24.5
+      score: 14.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -445,22 +692,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 50.44
+    base: 50.68
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.15
+    uncapped: 49.92
   coverage:
-    artifact_dirs: 42
+    artifact_dirs: 43
     catalog_earned: 73.8
     catalog_earned_first_party: 16.0
     catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.2
   facets:
     access_clarity: 42.6
     contract_governance: 22.0
     contract_quality: 71.2
-    developer_ergonomics: 49.3
+    developer_ergonomics: 50.5
     discoverability: 66.7
     operational_transparency: 38.1
   needs_work:
@@ -485,9 +732,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 14.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

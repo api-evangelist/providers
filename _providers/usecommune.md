@@ -20,10 +20,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -38,7 +39,8 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
-    pagination_ratio: na
+    oss_agent_tooling: na
+    pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 66.7
-  scored_at: '2026-11-28'
+  score: 67.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 1
@@ -61,82 +63,285 @@ apis:
   baseurl_source: declared
   description: 'An article is one thing a newsletter published: written in Commune and sent, or imported from the newsletter''s provider. Two rules gate every article read and are described on each operation. First, a'
   name: Commune Articles API
+  phrasing_intents:
+  - id: listNewsletterArticles
+    intent: List a newsletter's articles
+    question: What articles has a newsletter published?
+  - id: createArticle
+    intent: Write a new newsletter article
+    question: How do I write a new article for a newsletter?
+  - id: getArticle
+    intent: Read an article's full content
+    question: How do I read the full text of a newsletter article?
+  - id: updateArticle
+    intent: Edit an existing newsletter article
+    question: How do I change the subject line or cover image of an article?
+  - id: listArticleAuthors
+    intent: List the authors credited on an article
+    question: Who wrote a particular newsletter article?
+  - id: createArticleImage
+    intent: Store an image for an article
+    question: How do I upload an image to an article?
+  - id: sendArticleTest
+    intent: Send a test copy of an article
+    question: How do I preview an article before sending it to the list?
+  - id: scheduleArticle
+    intent: Schedule an article to go out later
+    question: How do I queue an article to go out at a future time?
+  phrasing_ops: 12
   slug: usecommune-articles-api
 - baseURL: https://api.usecommune.com
   baseurl_source: declared
   description: 'What Commune knows about one subscriber that a newsletter''s email provider cannot answer: engagement scored across the inbox and the community together, and the raw event stream those scores are summe'
   name: Commune Engagement API
+  phrasing_intents:
+  - id: listNewsletterInsights
+    intent: Score subscribers' engagement in a newsletter
+    question: How do I see which subscribers are engaged with my newsletter?
+  - id: listNewsletterEvents
+    intent: List a newsletter's engagement events
+    question: What did readers actually do in my newsletter's community?
+  phrasing_ops: 2
   slug: usecommune-engagement-api
 - baseURL: https://api.usecommune.com
   baseurl_source: declared
   description: Where a newsletter's events go, and how a creator changes it. Commune hands every event it publishes to a delivery service that owns fan out, retries, signing and the delivery log, and a destination i
   name: Commune Event delivery API
+  phrasing_intents:
+  - id: listNewsletterDestinations
+    intent: List where a newsletter's events are delivered
+    question: Which destinations are my newsletter's events delivered to?
+  - id: listNewsletterDeliveryAttempts
+    intent: List delivery attempts for a newsletter
+    question: Did my endpoint receive each event my newsletter sent?
+  - id: getDeliveryAttempt
+    intent: Get one delivery attempt
+    question: What happened when a specific event was delivered to a destination?
+  - id: replayDeliveryAttempt
+    intent: Redeliver an event to a destination
+    question: Can I retry delivering an event to a destination that failed?
+  - id: createPortalSession
+    intent: Open the event delivery portal
+    question: How do I add or edit a destination for my newsletter?
+  phrasing_ops: 5
   slug: usecommune-event-delivery-api
 - baseURL: https://api.usecommune.com
   baseurl_source: declared
   description: A highlight is a passage of an article a reader marked. It anchors a comment to the exact sentence that prompted it.
   name: Commune Highlights API
+  phrasing_intents:
+  - id: listArticleHighlights
+    intent: List the highlights readers made in an article
+    question: Which passages did readers highlight in a particular article?
+  - id: getHighlight
+    intent: Retrieve one highlight
+    question: How do I read a single highlighted passage from an article?
+  phrasing_ops: 2
   slug: usecommune-highlights-api
 - baseURL: https://api.usecommune.com
   baseurl_source: declared
   description: A message is a reply inside a thread, up to two levels deep. Reactions hang off a message.
   name: Commune Messages API
+  phrasing_intents:
+  - id: listThreadMessages
+    intent: List the replies in a thread
+    question: What replies have been posted in a thread, oldest first?
+  - id: getMessage
+    intent: Read one message in a thread
+    question: How do I read a single reply in a thread?
+  phrasing_ops: 2
   slug: usecommune-messages-api
 - baseURL: https://api.usecommune.com
   baseurl_source: declared
   description: 'The rolled up numbers for a newsletter and for one article: headline stats for a period, acquisition attribution, bucketed series for charting, and one article''s email performance beside its community'
   name: Commune Metrics API
+  phrasing_intents:
+  - id: getNewsletterStats
+    intent: Get headline numbers for a newsletter
+    question: How did a newsletter's audience, publishing and email perform over a period?
+  - id: getNewsletterGrowth
+    intent: Break down a newsletter's subscriber growth
+    question: Where did a newsletter's new subscribers come from?
+  - id: getNewsletterTimeseries
+    intent: Bucket a newsletter metric over time
+    question: How has a newsletter's subscriber count changed day by day?
+  - id: getArticleStats
+    intent: Get an article's email and community performance
+    question: How did one article perform in the email and in the community?
+  phrasing_ops: 4
   slug: usecommune-metrics-api
 - baseURL: https://api.usecommune.com
   baseurl_source: declared
   description: A newsletter is the top level object in Commune. It owns its articles, its chat, its subscribers and its team. Everything else in this API hangs off one.
   name: Commune Newsletters API
+  phrasing_intents:
+  - id: listNewsletters
+    intent: List newsletters my credential reaches
+    question: Which newsletters does my credential have access to?
+  - id: getNewsletter
+    intent: Get a newsletter by handle
+    question: What does a newsletter look like, and who writes it?
+  phrasing_ops: 2
   slug: usecommune-newsletters-api
 - baseURL: https://api.usecommune.com
   baseurl_source: declared
   conformant_ops: 1
   description: 'The API''s own machinery rather than any newsletter''s data: the readiness probe, what a credential has left of its rate limit budgets, what its newsletter''s plan allows, and the newsletter''s API keys. '
   name: Commune Platform API
+  phrasing_intents:
+  - id: getStatus
+    intent: Check the API service status
+    question: Is the API up and routing right now?
+  - id: getRateLimit
+    intent: Check my rate limit state
+    question: How many requests do I have left on each budget?
+  - id: getNewsletterEntitlements
+    intent: See what I'm allowed to do with a newsletter
+    question: What can my credential do with this newsletter?
+  - id: listNewsletterApiKeys
+    intent: List a newsletter's API keys
+    question: Which API keys can reach this newsletter?
+  - id: getApiKey
+    intent: Retrieve an API key
+    question: What does one API key look like?
+  - id: revokeApiKey
+    intent: Revoke an API key
+    question: How do I stop a credential from working?
+  phrasing_ops: 6
   slug: usecommune-platform-api
 - baseURL: https://api.usecommune.com
   baseurl_source: declared
   description: One query across newsletters, articles, people and chat. Where a reader starts who does not yet have an identifier for any of them.
   name: Commune Search API
+  phrasing_intents:
+  - id: search
+    intent: Search newsletters, articles and chat
+    question: How do I search the newsletters and articles my credential can see?
+  phrasing_ops: 1
   slug: usecommune-search-api
 - baseURL: https://api.usecommune.com
   baseurl_source: declared
   description: The addresses a newsletter sends from, and the state of the DNS that has to be in place for them to work. The sending half of the pair; Website domains is the other. Needs `sending`.
   name: Commune Senders API
+  phrasing_intents:
+  - id: listNewsletterSenders
+    intent: List a newsletter's sending addresses
+    question: Which email addresses can a newsletter send from?
+  - id: getSender
+    intent: Get a sending address
+    question: What DNS records does a sender need to verify?
+  phrasing_ops: 2
   slug: usecommune-senders-api
 - baseURL: https://api.usecommune.com
   baseurl_source: declared
   description: 'A send is one dispatch of one article to a newsletter''s list: when it started, when it finished, and the three numbers it finished on. Not to be confused with Senders, one heading below: a sender is t'
   name: Commune Sends API
+  phrasing_intents:
+  - id: listNewsletterSends
+    intent: List a newsletter's dispatches
+    question: How do I see every run a newsletter has been sent out?
+  - id: getSend
+    intent: Retrieve a newsletter send
+    question: How do I look up one send by its ID?
+  phrasing_ops: 2
   slug: usecommune-sends-api
 - baseURL: https://api.usecommune.com
   baseurl_source: declared
   description: A tag segments a newsletter's audience. Sending an article to a tag stamps that article with an audience, which is what makes it invisible to everyone outside it. Named for the subscribers it is appli
   name: Commune Subscriber tags API
+  phrasing_intents:
+  - id: listNewsletterTags
+    intent: List a newsletter's audience tags
+    question: Which tags are used to segment my newsletter's audience?
+  - id: createTag
+    intent: Create a newsletter audience tag
+    question: How do I create a new segment of my newsletter's audience?
+  - id: getTag
+    intent: Retrieve a tag
+    question: What name and status does a particular tag have?
+  - id: updateTag
+    intent: Rename an audience tag
+    question: Can I rename a tag that an article was addressed to?
+  - id: deleteTag
+    intent: Retire or delete a tag
+    question: How do I retire a tag that articles were sent to?
+  - id: addTagSubscribers
+    intent: Apply a tag to many subscribers
+    question: How do I add a list of subscribers to a tag in one request?
+  - id: addSubscriberTag
+    intent: Apply a tag to one subscriber
+    question: How does a single subscriber gain access to articles addressed to a tag?
+  - id: removeSubscriberTag
+    intent: Take a tag off a subscriber
+    question: How do I revoke a subscriber's access to articles addressed to a tag?
+  phrasing_ops: 8
   slug: usecommune-subscriber-tags-api
 - baseURL: https://api.usecommune.com
   baseurl_source: declared
   description: 'Who receives a newsletter. Needs `audience`, and never a public surface: a newsletter''s list belongs to its creator. `GET /subscriptions` is that edge read from the other end, the lists one account is'
   name: Commune Subscribers API
+  phrasing_intents:
+  - id: listNewsletterSubscribers
+    intent: List a newsletter's subscribers
+    question: Who is subscribed to my newsletter?
+  - id: getSubscriber
+    intent: Retrieve a subscriber
+    question: How do I look up one subscriber's details?
+  - id: listSubscriptions
+    intent: List newsletters a user subscribes to
+    question: Which newsletters is this account subscribed to?
+  - id: listNewsletterCommunity
+    intent: List a newsletter's community members
+    question: Who are the people in my newsletter's community?
+  phrasing_ops: 4
   slug: usecommune-subscribers-api
 - baseURL: https://api.usecommune.com
   baseurl_source: declared
   description: 'Who may act on behalf of a newsletter: its owner, plus the members the owner added as admins, editors or guests. Both sides of that edge are here. A newsletter''s roster answers "who is on this team" a'
   name: Commune Team API
+  phrasing_intents:
+  - id: listNewsletterMembers
+    intent: List a newsletter's team members
+    question: Who is on a newsletter's team, oldest first?
+  - id: listMemberships
+    intent: List newsletters I am a member of
+    question: Which newsletters is my account a member of?
+  phrasing_ops: 2
   slug: usecommune-team-api
 - baseURL: https://api.usecommune.com
   baseurl_source: declared
   description: 'A thread is a conversation inside a newsletter''s community. Commune has no separate posts or comments stack: a creator''s broadcast, a reader''s question and the discussion under an article are all thre'
   name: Commune Threads API
+  phrasing_intents:
+  - id: listNewsletterThreads
+    intent: List a newsletter's community threads
+    question: What conversations are happening in a newsletter's community?
+  - id: createThread
+    intent: Start a community thread in a newsletter
+    question: How do I start a new conversation in a newsletter's community?
+  - id: getThread
+    intent: Read a community thread
+    question: What is the opening message of a community thread?
+  - id: publishThread
+    intent: Put a thread on the global feed
+    question: How do I promote a newsletter thread to the global feed?
+  - id: createMessage
+    intent: Reply in a community thread
+    question: How do I reply to a conversation in a newsletter's community?
+  phrasing_ops: 5
   slug: usecommune-threads-api
 - baseURL: https://api.usecommune.com
   baseurl_source: declared
   description: 'A person with a Commune account: the readers who join a community and the writers who are credited on an article. Looked up by identifier or by username, and only ever as a public profile: never an em'
   name: Commune Users API
+  phrasing_intents:
+  - id: getMe
+    intent: Get my own account profile
+    question: Which account does this credential belong to?
+  - id: getUser
+    intent: Get a public user profile
+    question: How do I read someone's public profile by username?
+  phrasing_ops: 2
   slug: usecommune-users-api
 - baseURL: https://api.usecommune.com
   baseurl_source: declared
@@ -147,6 +352,14 @@ apis:
   baseurl_source: declared
   description: A creator's own domain pointed at their Commune site, so their community lives at their address rather than at ours. The same prove you own this hostname flow as Senders, pointed at the site rather th
   name: Commune Website domains API
+  phrasing_intents:
+  - id: listNewsletterDomains
+    intent: List a newsletter's website domains
+    question: Which domains point at my newsletter's site?
+  - id: getDomain
+    intent: Get a website domain's records and reachability
+    question: What DNS records does Commune publish for a domain?
+  phrasing_ops: 2
   slug: usecommune-website-domains-api
 artifact_total: 42
 asyncapis:
@@ -436,7 +649,7 @@ plans:
 - name: Commune Price Estimates
   plan_count: 0
   slug: usecommune-price-estimates
-random_paper: 23
+random_paper: 25
 rate_limits:
 - limit_count: 5
   name: Commune Rate Limits
@@ -461,7 +674,7 @@ scopes:
   summary_line: 14 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 67.3
+  composite: 67.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -476,9 +689,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 65.86
+    base: 65.6
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.34
+    uncapped: 67.08
   coverage:
     artifact_dirs: 41
     catalog_earned: 89.8
@@ -486,12 +699,12 @@ score:
     catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 80.9
     contract_governance: 22.0
     contract_quality: 78.0
-    developer_ergonomics: 56.5
+    developer_ergonomics: 55.2
     discoverability: 85.0
     operational_transparency: 59.5
   previous_composite: 67.3
@@ -511,8 +724,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 35.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

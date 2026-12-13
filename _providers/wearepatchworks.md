@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 21.1
-  scored_at: '2026-11-28'
+  score: 23.0
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 2
 common:
@@ -136,6 +138,10 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/wearepatchworks-eligibility.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://wearepatchworks.com/.well-known/agent-skills/index.json
 coverage:
   checked: '2026-10-21'
   detail: The provider offers a webmcp manifest but no OpenAPI/GraphQL/AsyncAPI spec.
@@ -155,15 +161,15 @@ network: true
 overview: 'Patchworks is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Integration, E-Commerce, ERP, Automation, and Artificial Intelligence.
 
 
-  Patchworks'' developer surface includes pricing, API reference, getting-started guide, documentation, and 16 more developer resources.'
+  Patchworks'' developer surface includes pricing, API reference, getting-started guide, documentation, and 17 more developer resources.'
 plans:
 - name: Patchworks Plans Pricing
   plan_count: 3
   slug: wearepatchworks-plans-pricing
-random_paper: 14
+random_paper: 2
 score:
   band: thin
-  composite: 27.6
+  composite: 28.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -172,9 +178,9 @@ score:
       mean: 15.1
       score: 17.3
       weight: 0.15
-    base: 27.23
+    base: 28.31
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.56
+    uncapped: 28.64
   coverage:
     artifact_dirs: 14
     catalog_earned: 39.0
@@ -182,12 +188,12 @@ score:
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.0
   facets:
     access_clarity: 53.2
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 38.1
+    developer_ergonomics: 43.5
     discoverability: 67.9
     operational_transparency: 0.0
   needs_work:
@@ -206,8 +212,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

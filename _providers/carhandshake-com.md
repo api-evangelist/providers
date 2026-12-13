@@ -10,13 +10,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: conformant
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 27.6
-  scored_at: '2026-11-28'
+  score: 30.7
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'Car Handshake API as documented publicly: 4 operations. Contract generated from the documentation by API Evangelist (2026-11-03); not the provider''s own document.'
@@ -182,6 +184,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/carhandshake-com-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://carhandshake.com/.well-known/agent-skills/index.json
 created: '2026-11-03'
 description: Car Handshake is a consumer-facing platform that aggregates new and used car listings from participating dealerships across the United States and Canada. It allows shoppers to compare vehicles, filter by price, make, model, and location, and directly contact dealers. The service also offers a public API (https://api.carhandshake.com/v1) providing vehicle inventory data for developers. Operated by Dealer Handshake Inc., Car Handshake emphasizes transparent pricing and a no‑login shopping experience.
 image: https://carhandshake.com/assets/hero-marketplace/hero-marketplace-1774.c7976bde55c56923.jpg
@@ -218,8 +224,8 @@ overview: 'Car Handshake is listed with 1 API on the [APIs.io](https://apis.io/)
   The Car Handshake catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Car Handshake''s developer surface includes support, documentation, API reference, and 25 more developer resources.'
-random_paper: 23
+  Car Handshake''s developer surface includes support, documentation, API reference, and 26 more developer resources.'
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 77
@@ -235,7 +241,7 @@ rules:
   slug: carhandshake-com-rules
 score:
   band: thin
-  composite: 28.1
+  composite: 29.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -244,9 +250,9 @@ score:
       mean: 15.1
       score: 24.5
       weight: 0.15
-    base: 26.64
+    base: 27.8
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.05
+    uncapped: 29.21
   coverage:
     artifact_dirs: 22
     catalog_earned: 46.8
@@ -254,12 +260,12 @@ score:
     catalog_gap: 68.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 31.9
     contract_governance: 22.0
     contract_quality: 21.1
-    developer_ergonomics: 21.4
+    developer_ergonomics: 27.2
     discoverability: 68.3
     operational_transparency: 9.5
   previous_composite: 28.1
@@ -277,8 +283,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

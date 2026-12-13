@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.8
-  scored_at: '2026-11-28'
+  score: 14.6
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 2
 common:
@@ -101,6 +103,14 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/moaicash-eligibility.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.moai.cash/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://moai.cash/.well-known/agent-skills/index.json
 created: '2026-07-17'
 description: Moai.cash is a Telegram-native cryptocurrency super app operated by Sloika Industries, Inc. that bundles digital-wallet, payments, and Web3 financial services into a familiar messaging interface. It advertises zero-fee transactions, support for 1,000+ tokens, multi-chain deposits, token swapping, peer-to-peer money transfers, prediction markets for real-world events, and an on-chain lottery (Megapot). The company promotes an embedded-apps "API" that lets third-party applications run inside the Moai experience (payment processing, wallet management, token operations, lending/borrowing, real-world assets, Web3 gaming, and tokenized stocks), but that API is gated behind an email access request with no public documentation, OpenAPI specification, base URL, or self-service developer portal at this time. Surfaced as a portfolio company of Point Nine and tracked in the API Evangelist network.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/moaicash.png
@@ -116,11 +126,11 @@ network: true
 overview: 'Moai.cash is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cryptocurrency, Payments, Digital Wallet, and Web3.
 
 
-  Moai.cash''s developer surface includes signup flow, support, and 11 more developer resources.'
-random_paper: 5
+  Moai.cash''s developer surface includes signup flow, support, and 13 more developer resources.'
+random_paper: 25
 score:
   band: emerging
-  composite: 13.2
+  composite: 14.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -129,9 +139,9 @@ score:
       mean: 19.5
       score: 7.1
       weight: 0.15
-    base: 15.07
+    base: 16.29
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 13.21
+    uncapped: 14.43
   coverage:
     artifact_dirs: 9
     catalog_earned: 27.0
@@ -139,12 +149,12 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.2
   facets:
     access_clarity: 38.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 4.8
+    developer_ergonomics: 10.9
     discoverability: 58.3
     operational_transparency: 4.8
   previous_composite: 13.2
@@ -156,8 +166,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 7.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

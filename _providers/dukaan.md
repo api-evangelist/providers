@@ -13,10 +13,11 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-28'
+  score: 3.2
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 1
 common:
@@ -128,6 +130,10 @@ common:
   title: ''
   type: AIPreferences
   url: ai-preferences/dukaan-ai-preferences.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/teamdukaan/uncloud-skill
 created: '2026-07-17'
 description: 'Dukaan is an enterprise e-commerce platform, built by Growthpond Technology Private Limited (India), that lets businesses launch and run online stores without code. The platform bundles a store builder with curated themes, catalog and order management, pan-India logistics via Dukaan Delivery, payments, and an extendable plugin ecosystem. Dukaan''s public developer surface is its Themes platform: a documented theming system (docs.mydukaan.io) built on HTML, CSS, JavaScript, and the Nunjucks templating language, with a "Dukaan Data" store-object model, "Dukaan Functions", and first-party plugins (wishlist, countdown timer, product scarcity). Dukaan does not publish a public REST/OpenAPI programmatic API; its extensibility is theme- and plugin-oriented rather than API-first. Added to the API Evangelist network from the Lightspeed Venture Partners portfolio.'
 image: https://mydukaan.io/images/og-images/og-selling-online.jpg
@@ -139,11 +145,11 @@ network: true
 overview: 'Dukaan is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, E-Commerce, Online Store, Store Builder, and Retail.
 
 
-  Dukaan''s developer surface includes documentation, support, engineering blog, pricing, signup flow, and 14 more developer resources.'
-random_paper: 4
+  Dukaan''s developer surface includes documentation, support, engineering blog, pricing, signup flow, and 15 more developer resources.'
+random_paper: 12
 score:
   band: emerging
-  composite: 17.5
+  composite: 18.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -152,9 +158,9 @@ score:
       mean: 15.1
       score: 7.8
       weight: 0.15
-    base: 18.58
+    base: 19.72
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 17.49
+    uncapped: 18.63
   coverage:
     artifact_dirs: 13
     catalog_earned: 27.0
@@ -162,12 +168,12 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 38.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 23.8
+    developer_ergonomics: 29.5
     discoverability: 55.4
     operational_transparency: 4.8
   jurisdiction:
@@ -185,8 +191,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 7.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

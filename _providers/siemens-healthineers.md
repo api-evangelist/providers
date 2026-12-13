@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 14
 apis:
 - description: Authentication and identity federation surface that lets partner applications running on the teamplay digital health platform, syngo.via OpenApps, and Cios mobile C-arm systems sign users in using the
@@ -171,7 +173,7 @@ overview: 'Siemens Healthineers is listed with 14 APIs on the [APIs.io](https://
 
 
   Siemens Healthineers'' developer surface includes signup flow, GitHub presence, and 13 more developer resources.'
-random_paper: 23
+random_paper: 5
 score:
   band: emerging
   composite: 17.3
@@ -183,9 +185,9 @@ score:
       mean: 12.1
       score: 13.3
       weight: 0.15
-    base: 17.12
+    base: 17.08
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 17.3
+    uncapped: 17.26
   coverage:
     artifact_dirs: 7
     catalog_earned: 47.5
@@ -198,7 +200,7 @@ score:
     access_clarity: 10.6
     contract_governance: 13.6
     contract_quality: 12.7
-    developer_ergonomics: 9.5
+    developer_ergonomics: 9.3
     discoverability: 64.3
     operational_transparency: 14.3
   jurisdiction:
@@ -214,8 +216,8 @@ score:
     regime: Health
     regime_id: health
     score: 13.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

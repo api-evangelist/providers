@@ -1,27 +1,29 @@
 ---
 access_model:
   confidence: low
-  label: Unknown
+  label: Free
   onboarding: unknown
-  pricing: unknown
+  pricing: free
   public: false
   source:
+  - plans
   - security
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
@@ -31,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,11 +42,65 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.7
-  scored_at: '2026-11-28'
+  score: 16.6
+  scored_at: '2026-12-12'
 api_count: 0
-artifact_total: 2
+artifact_total: 3
 common:
+- group: agent
+  href: https://artifacts.apis.io/truthifi-com/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/truthifi-com/plans/truthifi-com-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/truthifi-com-plans-pricing.yml
+- group: agent
+  href: https://artifacts.apis.io/truthifi-com/llms/truthifi-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/truthifi-com-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/truthifi-com/well-known/truthifi-com-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/truthifi-com-security.txt
+- group: agent
+  href: https://artifacts.apis.io/truthifi-com/well-known/truthifi-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/truthifi-com-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/truthifi-com/hosts/truthifi-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/truthifi-com-hosts.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://truthifi.com/terms
+- group: start
+  title: ''
+  type: SignUp
+  url: https://app.truthifi.com/register
+- group: auth
+  title: ''
+  type: Security
+  url: https://truthifi.com/security
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://truthifi.com/privacy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://truthifi.com/press
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/Truthifi
 - group: auth
   href: https://artifacts.apis.io/truthifi-com/security/truthifi-com-vulnerability-disclosure.yml
   title: ''
@@ -58,67 +115,101 @@ common:
   title: ''
   type: Website
   url: https://truthifi.com/
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://truthifi.com/pricing
+- group: operate
+  title: ''
+  type: Support
+  url: https://truthifi.com/contact
+coverage:
+  checked: '2026-11-27'
+  detail: No OpenAPI, AsyncAPI, GraphQL, or other contract was found; common endpoints on api.truthifi.com all returned 404.
+  evidence:
+  - status: 404
+    url: https://api.truthifi.com/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-11-27'
-description: 'truthifi-com is a company surfaced via the API Evangelist harvest backlog (source: mcp-registry) and added to the network as a stub for full-pipeline profiling.'
+description: Truthifi® is an AI‑powered financial intelligence platform that provides real‑time snapshots of users' financial health. It aggregates data from thousands of institutions, offering portfolio monitoring, wealth intelligence, and AI‑driven analysis to help individuals and advisors understand strengths and weaknesses instantly. The service emphasizes data accuracy, privacy, and actionable insights across web, iOS, and Android applications.
+image: https://framerusercontent.com/assets/kHnul9WUqzD3HiX6XGIWtNkEE.png
 layout: provider
 modified: '2026-11-27'
-name: truthifi-com
+name: Truthifi
 nav: Providers
 network: true
-overview: truthifi-com is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
-random_paper: 21
+overview: 'Truthifi is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Finance, Artificial Intelligence, Portfolio Monitoring, Wealth Intelligence, and Data Aggregation.
+
+
+  Truthifi''s developer surface includes signup flow, pricing, support, and 14 more developer resources.'
+plans:
+- name: Truthifi Plans Pricing
+  plan_count: 1
+  slug: truthifi-com-plans-pricing
+random_paper: 11
 score:
-  band: minimal
-  composite: 4.1
+  band: emerging
+  composite: 20.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.49
+      contribution: 1.28
       facet: regulatory
       mean: 15.1
-      score: 11.8
+      score: 23.6
       weight: 0.15
-    base: 4.63
+    base: 19.35
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 4.13
+    uncapped: 20.62
   coverage:
-    artifact_dirs: 3
-    catalog_earned: 15.0
-    catalog_earned_first_party: 0.0
-    catalog_gap: 100.0
+    artifact_dirs: 9
+    catalog_earned: 35.0
+    catalog_earned_first_party: 8.0
+    catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: -2.2
   facets:
-    access_clarity: 0.0
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 0.0
-    discoverability: 33.9
-    operational_transparency: 9.5
-  provenance: null
+    developer_ergonomics: 10.9
+    discoverability: 67.9
+    operational_transparency: 14.3
+  previous_composite: 22.8
+  provenance:
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 23.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: truthifi-com Domain Security
+  name: Truthifi Domain Security
   slug: truthifi-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: truthifi-com Vulnerability Disclosure
+  name: Truthifi Vulnerability Disclosure
   slug: truthifi-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: truthifi-com
 tags:
+- Finance
+- Artificial Intelligence
+- Portfolio Monitoring
+- Wealth Intelligence
+- Data Aggregation
 - Company
 website: https://truthifi.com/
 ---

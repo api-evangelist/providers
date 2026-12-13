@@ -17,10 +17,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.6
-  scored_at: '2026-11-28'
+  score: 45.3
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Goldmane is the Calico flow aggregation and network-observability service introduced in Calico Open Source 3.30. It exposes a gRPC API for querying aggregated flow data — List for point-in-time querie
@@ -60,6 +62,11 @@ apis:
   baseurl_source: declared
   description: The projectcalicoOrg API from Tigera — 1 operation(s) for projectcalicoorg.
   name: Tigera Projectcalico Org API
+  phrasing_intents:
+  - id: getProjectcalicoOrgAPIGroup
+    intent: Get the projectcalico.org API group
+    question: What does the projectcalico.org API group contain?
+  phrasing_ops: 1
   slug: tigera-projectcalicoorg-api
 - baseURL: https://kubernetes.default.svc/apis/projectcalico.org/v3
   baseurl_source: declared
@@ -70,11 +77,21 @@ apis:
   baseurl_source: declared
   description: The version API from Tigera — 1 operation(s) for version.
   name: Tigera Version API
+  phrasing_intents:
+  - id: getCodeVersion
+    intent: Get the code version
+    question: Which version of the code is running?
+  phrasing_ops: 1
   slug: tigera-version-api
 - baseURL: https://goldmane.calico-system.svc:7443
   baseurl_source: declared
   description: The apis API from Tigera — 1 operation(s) for apis.
   name: Tigera APIS API
+  phrasing_intents:
+  - id: getAPIVersions
+    intent: List the API versions available
+    question: Which versions of the API server's APIs are available?
+  phrasing_ops: 1
   slug: tigera-apis-api
 artifact_total: 24
 asyncapis:
@@ -372,7 +389,7 @@ plans:
 - name: Tigera Plans Pricing
   plan_count: 2
   slug: tigera-plans-pricing
-random_paper: 12
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 80
@@ -393,7 +410,7 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: strong
-  composite: 62.9
+  composite: 63.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -403,7 +420,7 @@ score:
       score: 45.1
       weight: 0.15
     - against: base
-      contribution: 2.88
+      contribution: 2.86
       facet: open_source
       score: 85.0
       weight: 0.1
@@ -413,9 +430,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 56.24
+    base: 56.36
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.91
+    uncapped: 63.01
   coverage:
     artifact_dirs: 40
     catalog_earned: 47.5
@@ -423,12 +440,12 @@ score:
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 78.7
     contract_governance: 18.2
     contract_quality: 45.7
-    developer_ergonomics: 73.2
+    developer_ergonomics: 73.8
     discoverability: 66.7
     operational_transparency: 42.9
   open_source:
@@ -450,8 +467,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

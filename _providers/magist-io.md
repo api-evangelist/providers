@@ -37,11 +37,10 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 16.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 api_count: 2
 apis:
 - description: Magist API provides access to regulatory requirement data via its MCP streaming endpoint.
@@ -226,7 +225,7 @@ plans:
 - name: Magist Plans Pricing
   plan_count: 1
   slug: magist-io-plans-pricing
-random_paper: 22
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -241,8 +240,8 @@ rules:
     warn: 4
   slug: magist-io-rules
 score:
-  band: developing
-  composite: 41.0
+  band: thin
+  composite: 39.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -251,9 +250,9 @@ score:
       mean: 15.1
       score: 29.4
       weight: 0.15
-    base: 38.86
+    base: 36.94
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.01
+    uncapped: 39.08
   coverage:
     artifact_dirs: 17
     catalog_earned: 65.8
@@ -261,21 +260,13 @@ score:
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
   facets:
     access_clarity: 48.9
     contract_governance: 35.6
-    contract_quality: 28.9
+    contract_quality: 25.2
     developer_ergonomics: 33.3
-    discoverability: 78.3
+    discoverability: 68.3
     operational_transparency: 23.8
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: not_a_repo
-  previous_composite: 41.0
   provenance:
     conformance: first-party
     contracts:
@@ -294,9 +285,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

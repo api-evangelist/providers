@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 379
   human_in_the_loop: 3
@@ -4690,7 +4692,7 @@ plans:
 - name: VTEX Plans Pricing
   plan_count: 2
   slug: vtex-plans-pricing
-random_paper: 13
+random_paper: 7
 rate_limits:
 - limit_count: 4
   name: VTEX Rate Limits
@@ -4721,7 +4723,7 @@ rules:
   slug: vtex-rules
 score:
   band: developing
-  composite: 49.3
+  composite: 49.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -4736,9 +4738,9 @@ score:
       mean: 7.06
       score: 61.1
       weight: 0.1
-    base: 43.79
+    base: 43.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.34
+    uncapped: 49.14
   coverage:
     artifact_dirs: 26
     catalog_earned: 65.0
@@ -4746,12 +4748,12 @@ score:
     catalog_gap: 50.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 4.3
     contract_governance: 27.3
     contract_quality: 62.5
-    developer_ergonomics: 45.2
+    developer_ergonomics: 44.2
     discoverability: 78.6
     operational_transparency: 54.8
   previous_composite: 49.3
@@ -4768,8 +4770,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 20.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

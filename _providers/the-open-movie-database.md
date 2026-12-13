@@ -22,12 +22,13 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.6
-  scored_at: '2026-11-28'
+  score: 22.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -53,19 +55,34 @@ agentic_access:
   operation_count: 2
   slug: the-open-movie-database-agentic-access
   summary_line: 2 operations
-api_count: 1
+api_count: 2
 apis:
-- baseURL: https://img.omdbapi.com
+- baseURL: http://omdbapi.com/
+  baseurl_source: declared
+  description: e.g. ?i=tt0000001
+  name: The Open Movie Database ID Parameter API
+  slug: the-open-movie-database-id-parameter-api
+- baseURL: https://www.omdbapi.com
   baseurl_source: declared
   description: Retrieve movie, series, and episode details by ID or title.
   name: The Open Movie Database Movies API
   slug: the-open-movie-database-movies-api
-- baseURL: https://img.omdbapi.com
+- baseURL: https://www.omdbapi.com
   baseurl_source: declared
   description: Search for movies and series by title.
   name: The Open Movie Database Search API
   slug: the-open-movie-database-search-api
-artifact_total: 17
+- baseURL: http://omdbapi.com/
+  baseurl_source: declared
+  description: e.g. ?s=title
+  name: The Open Movie Database Search Parameter API
+  slug: the-open-movie-database-search-parameter-api
+- baseURL: http://omdbapi.com/
+  baseurl_source: declared
+  description: e.g. ?t=title
+  name: The Open Movie Database Title Parameter API
+  slug: the-open-movie-database-title-parameter-api
+artifact_total: 20
 collections:
 - collection_type: open
   name: The Open Movie Database Movies API
@@ -77,6 +94,41 @@ collections:
   name: The Open Movie Database API
   slug: open-the-open-movie-database
 common:
+- group: design
+  href: https://artifacts.apis.io/the-open-movie-database/rules/the-open-movie-database-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/the-open-movie-database-rules.yml
+- group: design
+  href: https://artifacts.apis.io/the-open-movie-database/rules/the-open-movie-database-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/the-open-movie-database-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/the-open-movie-database/data-model/the-open-movie-database-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/the-open-movie-database-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/the-open-movie-database/errors/the-open-movie-database-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/the-open-movie-database-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/the-open-movie-database/conformance/the-open-movie-database-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/the-open-movie-database-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/the-open-movie-database/hosts/the-open-movie-database-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/the-open-movie-database-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/the-open-movie-database/vendors/the-open-movie-database-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/the-open-movie-database-vendors.yml
 - group: other
   href: https://artifacts.apis.io/the-open-movie-database/capabilities/the-open-movie-database-capability-edges.yml
   title: ''
@@ -119,10 +171,6 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://www.omdbapi.com/
-- group: docs
-  title: ''
-  type: Documentation
   url: https://www.omdbapi.com/
 - group: start
   title: ''
@@ -189,18 +237,18 @@ modified: '2026-05-19'
 name: The Open Movie Database
 nav: Providers
 network: true
-overview: 'The Open Movie Database publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Movies API and Search API. Tagged areas include Entertainment, Movies, Television, IMDb, and Metadata.
+overview: 'The Open Movie Database publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including ID Parameter API, Movies API, Search API, and 2 more. Tagged areas include Entertainment, Movies, Television, IMDb, and Metadata.
 
 
   The The Open Movie Database catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  The Open Movie Database''s developer surface includes authentication, documentation, signup flow, and 14 more developer resources.'
+  The Open Movie Database''s developer surface includes authentication, signup flow, and 21 more developer resources.'
 plans:
 - name: The Open Movie Database Plans Pricing
   plan_count: 3
   slug: the-open-movie-database-plans-pricing
-random_paper: 19
+random_paper: 15
 rate_limits:
 - limit_count: 5
   name: The Open Movie Database Rate Limits
@@ -230,7 +278,7 @@ rules:
   slug: the-open-movie-database-rules
 score:
   band: thin
-  composite: 39.2
+  composite: 38.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -239,40 +287,42 @@ score:
       mean: 15.1
       score: 14.7
       weight: 0.15
-    base: 39.3
+    base: 38.93
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.24
+    uncapped: 38.87
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 64.2
+    artifact_dirs: 32
+    catalog_earned: 58.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 50.9
+    catalog_gap: 56.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 36.2
-    contract_governance: 23.5
-    contract_quality: 67.2
-    developer_ergonomics: 21.4
+    contract_governance: 28.0
+    contract_quality: 60.2
+    developer_ergonomics: 25.6
     discoverability: 66.1
     operational_transparency: 11.9
   previous_composite: 39.2
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 2
+      total: 5
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 14.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

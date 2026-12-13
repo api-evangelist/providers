@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 32.6
-  scored_at: '2026-11-28'
+  score: 32.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -82,6 +84,11 @@ apis:
   slug: ibouniverse-com-order-api
 artifact_total: 10
 common:
+- group: other
+  href: https://artifacts.apis.io/ibouniverse-com/capabilities/ibouniverse-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/ibouniverse-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/ibouniverse-com/agentic-access/ibouniverse-com-agentic-access.yml
   title: ''
@@ -140,6 +147,10 @@ common:
   title: ''
   type: Website
   url: https://ibouniverse.com/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://ibouniverse.com/.well-known/agent-skills/index.json
 created: '2026-11-11'
 description: IBO AI is an AI-native film studio that creates cinematic campaign films and images for businesses and brands. From concept and storyboard through AI production, editing, sound, and delivery, IBO leverages artificial intelligence to streamline the creative process, offering fast, high‑quality visual content tailored to marketing needs.
 image: https://ibouniverse.com/og-image.png
@@ -152,7 +163,7 @@ overview: 'IBO AI publishes 1 API contract, indexed on the [APIs.io](https://api
 
 
   The IBO AI catalog on APIs.io includes 1 Spectral governance ruleset.'
-random_paper: 25
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 80
@@ -183,11 +194,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 24.96
+    base: 24.94
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 24.03
+    uncapped: 24.01
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 17
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -198,7 +209,7 @@ score:
     access_clarity: 8.5
     contract_governance: 18.2
     contract_quality: 49.3
-    developer_ergonomics: 1.8
+    developer_ergonomics: 1.7
     discoverability: 83.9
     operational_transparency: 0.0
   needs_work:
@@ -224,12 +235,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 13.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/ibouniverse-com/ibouniverse-com-2026-12-08T215742.png
 security:
 - kind: domain-security
   name: IBO AI Domain Security

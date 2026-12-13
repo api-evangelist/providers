@@ -42,6 +42,11 @@ apis:
   slug: contractorpaycalculator-co-uk-mcp-api
 artifact_total: 13
 common:
+- group: other
+  href: https://artifacts.apis.io/contractorpaycalculator-co-uk/capabilities/contractorpaycalculator-co-uk-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/contractorpaycalculator-co-uk-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/contractorpaycalculator-co-uk/agentic-access/contractorpaycalculator-co-uk-agentic-access.yml
   title: ''
@@ -210,12 +215,12 @@ overview: 'Contractor Pay Calculator publishes 1 API contract, indexed on the [A
   The Contractor Pay Calculator catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Contractor Pay Calculator''s developer surface includes authentication, support, and 29 more developer resources.'
+  Contractor Pay Calculator''s developer surface includes authentication, support, and 30 more developer resources.'
 plans:
 - name: Contractor Pay Calculator Plans Pricing
   plan_count: 2
   slug: contractorpaycalculator-co-uk-plans-pricing
-random_paper: 17
+random_paper: 11
 rate_limits:
 - limit_count: 1
   name: Contractor Pay Calculator Rate Limits

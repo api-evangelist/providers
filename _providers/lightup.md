@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.4
-  scored_at: '2026-11-28'
+  score: 25.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 30
   human_in_the_loop: 0
@@ -57,61 +59,244 @@ apis:
   baseurl_source: declared
   description: The API Credentials API from Lightup — 1 operation(s) for api credentials.
   name: Lightup API Credentials API
+  phrasing_intents:
+  - id: postApiV1TokenRefresh
+    intent: Get a new access token from a refresh token
+    question: How do I exchange a refresh token for a new access token?
+  phrasing_ops: 1
   slug: lightup-api-credentials-api
 - baseURL: https://app.demo.lightup.ai
   baseurl_source: declared
   description: The Catalogs API from Lightup — 2 operation(s) for catalogs.
   name: Lightup Catalogs API
+  phrasing_intents:
+  - id: getApiByApiVersionSystemIntegrations
+    intent: List the catalogs
+    question: Which catalogs are available in my Lightup account?
+  - id: postApiByApiVersionSystemIntegrations
+    intent: Create a catalog
+    question: How do I add a new catalog to an API version?
+  - id: deleteApiByApiVersionSystemIntegrationsByIntegrationId
+    intent: Delete a catalog
+    question: How do I remove a catalog?
+  - id: getApiByApiVersionSystemIntegrationsByIntegrationId
+    intent: Get a catalog
+    question: What are the details of one catalog?
+  - id: putApiByApiVersionSystemIntegrationsByIntegrationId
+    intent: Update a catalog
+    question: How do I change an existing catalog's settings?
+  phrasing_ops: 5
   slug: lightup-catalogs-api
 - baseURL: https://app.demo.lightup.ai
   baseurl_source: declared
   description: The Dashboard chart API from Lightup — 1 operation(s) for dashboard chart.
   name: Lightup Dashboard chart API
+  phrasing_intents:
+  - id: getApiByApiVersionWsByWorkspaceIdDashboard
+    intent: List a workspace's dashboard charts
+    question: Which charts are on a workspace's dashboard?
+  - id: postApiByApiVersionWsByWorkspaceIdDashboard
+    intent: Create a dashboard chart
+    question: How do I add a new chart to a workspace dashboard?
+  phrasing_ops: 2
   slug: lightup-dashboard-chart-api
 - baseURL: https://app.demo.lightup.ai
   baseurl_source: declared
   description: The Datapoints API from Lightup — 1 operation(s) for datapoints.
   name: Lightup Datapoints API
+  phrasing_intents:
+  - id: getApiByApiVersionWsByWorkspaceIdMetricsByMetricUuidDatapoints
+    intent: Get datapoints for a metric
+    question: How do I pull historical datapoints for one of my metrics in Lightup?
+  phrasing_ops: 1
   slug: lightup-datapoints-api
 - baseURL: https://app.demo.lightup.ai
   baseurl_source: declared
   description: The Health check API from Lightup — 1 operation(s) for health check.
   name: Lightup Health check API
+  phrasing_intents:
+  - id: getApiV0Healthz
+    intent: Check the API health endpoint
+    question: Is the Lightup API up and responding?
+  phrasing_ops: 1
   slug: lightup-health-check-api
 - baseURL: https://app.demo.lightup.ai
   baseurl_source: declared
   description: The Incidents API from Lightup — 4 operation(s) for incidents.
   name: Lightup Incidents API
+  phrasing_intents:
+  - id: getApiV0WsByWorkspaceIdIncidents
+    intent: List incidents in a workspace
+    question: Which incidents are showing up in my workspace?
+  - id: getApiV0WsByWorkspaceIdIncidentsByIncidentUuid
+    intent: Get an incident's details
+    question: What are the details of one incident?
+  - id: getApiV0WsByWorkspaceIdIncidentsByIncidentUuidComments
+    intent: List comments on an incident
+    question: What comments have been left on an incident?
+  - id: postApiV0WsByWorkspaceIdIncidentsByIncidentUuidComments
+    intent: Comment on an incident
+    question: How do I add a comment to an incident?
+  - id: deleteApiV0WsByWorkspaceIdIncidentsByIncidentUuidCommentsByCommentId
+    intent: Delete an incident comment
+    question: Can I delete a comment on an incident?
+  - id: getApiV0WsByWorkspaceIdIncidentsByIncidentUuidCommentsByCommentId
+    intent: Get one incident comment
+    question: Can I read a single comment on an incident?
+  - id: putApiV0WsByWorkspaceIdIncidentsByIncidentUuidCommentsByCommentId
+    intent: Edit an incident comment
+    question: Can I edit a comment I already left on an incident?
+  phrasing_ops: 7
   slug: lightup-incidents-api
 - baseURL: https://app.demo.lightup.ai
   baseurl_source: declared
   description: The Integrations API from Lightup — 2 operation(s) for integrations.
   name: Lightup Integrations API
+  phrasing_intents:
+  - id: getApiByApiVersionWsByWorkspaceIdIntegrations
+    intent: List integrations in a workspace
+    question: Which integrations are connected to my workspace?
+  - id: postApiByApiVersionWsByWorkspaceIdIntegrations
+    intent: Create a dashboard integration
+    question: How do I add a new email or webhook alert integration to my Lightup workspace?
+  - id: deleteApiByApiVersionWsByWorkspaceIdIntegrationsByPk
+    intent: Delete a dashboard integration
+    question: Can I remove an alert integration I no longer use?
+  - id: getApiByApiVersionWsByWorkspaceIdIntegrationsByPk
+    intent: Get a dashboard integration
+    question: What type and status is one of my workspace integrations?
+  - id: putApiByApiVersionWsByWorkspaceIdIntegrationsByPk
+    intent: Update a dashboard integration
+    question: How do I change the configuration of an existing integration?
+  phrasing_ops: 5
   slug: lightup-integrations-api
 - baseURL: https://app.demo.lightup.ai
   baseurl_source: declared
   description: The Metrics API from Lightup — 2 operation(s) for metrics.
   name: Lightup Metrics API
+  phrasing_intents:
+  - id: getApiByApiVersionWsByWorkspaceIdMetrics
+    intent: List metrics in a workspace
+    question: Which metrics have been created in my workspace?
+  - id: postApiByApiVersionWsByWorkspaceIdMetrics
+    intent: Create a metric
+    question: How do I add a new metric to my workspace?
+  - id: deleteApiByApiVersionWsByWorkspaceIdMetricsByPk
+    intent: Delete a metric
+    question: How do I delete a metric I no longer use?
+  - id: getApiByApiVersionWsByWorkspaceIdMetricsByPk
+    intent: Get a metric
+    question: What is the configuration of one specific metric?
+  - id: putApiByApiVersionWsByWorkspaceIdMetricsByPk
+    intent: Update a metric
+    question: How do I change an existing metric?
+  phrasing_ops: 5
   slug: lightup-metrics-api
 - baseURL: https://app.demo.lightup.ai
   baseurl_source: declared
   description: The Monitors API from Lightup — 3 operation(s) for monitors.
   name: Lightup Monitors API
+  phrasing_intents:
+  - id: getApiByApiVersionWsByWorkspaceIdMonitors
+    intent: List monitors in a workspace
+    question: Which monitors are running against metric sources in my workspace?
+  - id: postApiByApiVersionWsByWorkspaceIdMonitors
+    intent: Create a monitor
+    question: How do I create a new monitor that watches several metrics?
+  - id: deleteApiByApiVersionWsByWorkspaceIdMonitorsByFilterUuid
+    intent: Delete a monitor
+    question: How do I stop and remove a monitor?
+  - id: getApiByApiVersionWsByWorkspaceIdMonitorsByFilterUuid
+    intent: Get a monitor
+    question: What is the current configuration of one monitor?
+  - id: putApiByApiVersionWsByWorkspaceIdMonitorsByFilterUuid
+    intent: Update a monitor
+    question: How do I change the config of an existing monitor?
+  - id: getApiByApiVersionWsByWorkspaceIdMonitorsByFilterUuidSlices
+    intent: List slices of a monitor
+    question: Which slices belong to a given monitor?
+  phrasing_ops: 6
   slug: lightup-monitors-api
 - baseURL: https://app.demo.lightup.ai
   baseurl_source: declared
   description: The Users API from Lightup — 4 operation(s) for users.
   name: Lightup Users API
+  phrasing_intents:
+  - id: getApiV0Users
+    intent: List application users
+    question: Who are the users in my Lightup application?
+  - id: postApiV0Users
+    intent: Invite a user to the application
+    question: How do I invite a new person to the application?
+  - id: deleteApiV0UsersByUserId
+    intent: Delete a user from the application
+    question: How do I remove a user from the application entirely?
+  - id: getApiV0UsersByUserId
+    intent: Get a user's profile
+    question: What role and expiration does a specific user have?
+  - id: patchApiV0UsersByUserId
+    intent: Change a user's app role or expiration
+    question: Can I change a user's application-level role?
+  - id: getApiV0WsByWorkspaceIdUsers
+    intent: List users in a workspace
+    question: Who has access to a particular workspace?
+  - id: postApiV0WsByWorkspaceIdUsers
+    intent: Add a user to a workspace
+    question: How do I add a user to a workspace?
+  - id: deleteApiV0WsByWorkspaceIdUsersByUserId
+    intent: Remove a user from a workspace
+    question: How do I revoke someone's access to a workspace?
+  phrasing_ops: 9
   slug: lightup-users-api
 - baseURL: https://app.demo.lightup.ai
   baseurl_source: declared
   description: The Workspaces API from Lightup — 2 operation(s) for workspaces.
   name: Lightup Workspaces API
+  phrasing_intents:
+  - id: getApiByApiVersionWorkspaces
+    intent: List workspaces
+    question: Which workspaces exist in my Lightup account?
+  - id: postApiByApiVersionWorkspaces
+    intent: Create a workspace
+    question: How do I create a new workspace?
+  - id: deleteApiByApiVersionWorkspacesByWorkspaceId
+    intent: Deactivate a workspace
+    question: How do I deactivate a workspace?
+  - id: getApiByApiVersionWorkspacesByWorkspaceId
+    intent: Get a workspace
+    question: What are the details of one workspace?
+  - id: patchApiByApiVersionWorkspacesByWorkspaceId
+    intent: Rename or reconfigure a workspace
+    question: How do I rename an existing workspace?
+  phrasing_ops: 5
   slug: lightup-workspaces-api
 - baseURL: https://app.demo.lightup.ai
   baseurl_source: declared
   description: The Data Sources API from Lightup — 3 operation(s) for data sources.
   name: Lightup Data Sources API
+  phrasing_intents:
+  - id: getApiByApiVersionWsByWorkspaceIdSources
+    intent: List a workspace's datasources
+    question: Which datasources feed my Lightup workspace?
+  - id: postApiByApiVersionWsByWorkspaceIdSources
+    intent: Create a datasource
+    question: How do I add a new datasource to a dashboard workspace?
+  - id: getApiByApiVersionWsByWorkspaceIdSourcesByPkTrigger
+    intent: See a datasource's trigger details
+    question: What does a particular trigger on my datasource do?
+  - id: postApiByApiVersionWsByWorkspaceIdSourcesByPkTrigger
+    intent: Trigger a datasource to collect metrics
+    question: Can I trigger a datasource to collect metrics for specific tables?
+  - id: deleteApiByApiVersionWsByWorkspaceIdSourcesBySourceUuid
+    intent: Delete a datasource
+    question: How do I remove a datasource from a workspace?
+  - id: getApiByApiVersionWsByWorkspaceIdSourcesBySourceUuid
+    intent: Get a datasource
+    question: How do I look up one datasource's configuration?
+  - id: putApiByApiVersionWsByWorkspaceIdSourcesBySourceUuid
+    intent: Update a datasource
+    question: How do I change the config of an existing datasource?
+  phrasing_ops: 7
   slug: lightup-data-sources-api
 artifact_total: 37
 collections:
@@ -370,7 +555,7 @@ plans:
 - name: Lightup Plans Pricing
   plan_count: 2
   slug: lightup-plans-pricing
-random_paper: 11
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 85
@@ -386,7 +571,7 @@ rules:
   slug: lightup-rules
 score:
   band: strong
-  composite: 58.2
+  composite: 58.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -401,9 +586,9 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 53.85
+    base: 54.01
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.23
+    uncapped: 58.39
   coverage:
     artifact_dirs: 39
     catalog_earned: 49.5
@@ -411,12 +596,12 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 68.1
     contract_governance: 31.8
     contract_quality: 47.9
-    developer_ergonomics: 66.1
+    developer_ergonomics: 66.9
     discoverability: 75.0
     operational_transparency: 28.6
   previous_composite: 58.2
@@ -436,8 +621,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

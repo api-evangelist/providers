@@ -15,15 +15,16 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.6
-  scored_at: '2026-11-28'
+  score: 35.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -81,11 +83,14 @@ apis:
   description: Subscription lifecycle management
   name: Amdocs Subscriptions API
   slug: amdocs-subscriptions-api
-artifact_total: 92
+artifact_total: 104
 asyncapis:
 - description: The Amdocs connectX BSS Event API delivers real-time event notifications for telecom BSS operations including customer lifecycle events, subscription changes, billing events, and provisioning status u
   name: Amdocs connectX BSS Event API
   slug: amdocs-events-asyncapi
+- description: ''
+  name: Amdocs Webhooks
+  slug: amdocs-webhooks
 collections:
 - collection_type: open
   name: Amdocs connectX BSS Billing API
@@ -103,6 +108,131 @@ collections:
   name: Amdocs connectX BSS Billing Subscriptions API
   slug: open-amdocs-subscriptions-api
 common:
+- group: design
+  href: https://artifacts.apis.io/amdocs/rules/amdocs-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amdocs-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amdocs/rules/amdocs-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amdocs-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amdocs/rules/amdocs-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amdocs-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amdocs/rules/amdocs-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amdocs-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amdocs/json-ld/amdocs-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amdocs-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amdocs/json-ld/amdocs-connectx-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amdocs-connectx-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amdocs/json-ld/amdocs-amdocs-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amdocs-amdocs-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amdocs/vocabulary/amdocs-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amdocs-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/amdocs/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/amdocs/asyncapi/amdocs-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/amdocs-webhooks.yml
+- group: docs
+  href: https://artifacts.apis.io/amdocs/asyncapi/amdocs-events-asyncapi.yml
+  title: ''
+  type: AsyncAPI
+  url: asyncapi/amdocs-events-asyncapi.yml
+- group: design
+  href: https://artifacts.apis.io/amdocs/data-model/amdocs-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amdocs-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/amdocs/changelog/amdocs-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/amdocs-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/amdocs/conventions/amdocs-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amdocs-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amdocs/errors/amdocs-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amdocs-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amdocs/conformance/amdocs-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amdocs-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amdocs/llms/amdocs-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amdocs-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/amdocs/well-known/amdocs-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amdocs-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amdocs/hosts/amdocs-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amdocs-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/amdocs/integrations/amdocs-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/amdocs-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/amdocs/vendors/amdocs-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amdocs-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.amdocs.com/terms-conditions
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.amdocs.com/partners/security
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.amdocs.com/terms-conditions/privacy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.amdocs.com/partners/media
+- group: company
+  title: ''
+  type: Blog
+  url: https://www.amdocs.com/insights/blog/age-esim
 - group: commercial
   href: https://artifacts.apis.io/amdocs/plans/amdocs-plans-pricing.yml
   title: ''
@@ -167,14 +297,6 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/open-amdocs
-- group: docs
-  title: ''
-  type: JSONSchema
-  url: https://raw.githubusercontent.com/api-evangelist/amdocs/refs/heads/main/json-schema/amdocs-customer-schema.json
-- group: design
-  title: ''
-  type: JSONLD
-  url: https://raw.githubusercontent.com/api-evangelist/amdocs/refs/heads/main/json-ld/amdocs-context.jsonld
 created: '2026-03-18'
 description: Amdocs is a global technology company providing software and services to communications and media companies worldwide. Its connectX platform is a cloud-native SaaS BSS solution for telecom operators covering customer management, billing, provisioning, and subscription lifecycle. Amdocs also provides MarketONE for digital BSS, NetCracker for OSS network management, and an expanding suite of AI-powered telco solutions built on TM Forum Open APIs.
 examples:
@@ -259,9 +381,33 @@ integrations:
 - description: Integration with multi-vendor network management systems and OSS platforms via NetCracker APIs.
   name: Network Management Systems
 json_schemas:
+- name: CustomerList
+  property_count: 2
+  slug: amdocs-customer-list
+- name: CustomerRequest
+  property_count: 7
+  slug: amdocs-customer-request
 - name: Amdocs Customer
   property_count: 14
   slug: amdocs-customer
+- name: CustomerUpdate
+  property_count: 4
+  slug: amdocs-customer-update
+- name: InvoiceList
+  property_count: 2
+  slug: amdocs-invoice-list
+- name: ProductList
+  property_count: 1
+  slug: amdocs-product-list
+- name: SubscriptionList
+  property_count: 1
+  slug: amdocs-subscription-list
+- name: SubscriptionRequest
+  property_count: 3
+  slug: amdocs-subscription-request
+- name: Subscription
+  property_count: 10
+  slug: amdocs-subscription
 - name: Address
   property_count: 5
   slug: connectx-address
@@ -371,15 +517,15 @@ network: true
 overview: 'Amdocs publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Billing API, Customers API, Products API, and 3 more. Tagged areas include Telecommunications, BSS, OSS, Billing, and Customer Management.
 
 
-  The Amdocs catalog on APIs.io includes 1 event-driven AsyncAPI specification, 3 JSON-LD contexts, and 3 Spectral governance rulesets.
+  The Amdocs catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 3 JSON-LD contexts, and 4 Spectral governance rulesets.
 
 
-  Amdocs'' developer surface includes authentication, developer portal, documentation, getting-started guide, and 12 more developer resources.'
+  Amdocs'' developer surface includes changelog, engineering blog, authentication, developer portal, documentation, getting-started guide, and 34 more developer resources.'
 plans:
 - name: Amdocs Plans Pricing
   plan_count: 1
   slug: amdocs-plans-pricing
-random_paper: 7
+random_paper: 15
 rate_limits:
 - limit_count: 1
   name: Amdocs Rate Limits
@@ -409,6 +555,18 @@ rules:
     warn: 3
   slug: amdocs-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 99
+  extends:
+  - spectral:oas
+  name: Amdocs API Rules
+  rule_count: 58
+  severity_counts:
+    error: 56
+    hint: 0
+    info: 1
+    warn: 1
+  slug: amdocs-rules
+- authorship: generated
   effective_rule_count: 68
   extends:
   - spectral:oas
@@ -426,15 +584,15 @@ scopes:
   slug: amdocs-scopes
   summary_line: 4 scopes · clientCredentials
 score:
-  band: thin
-  composite: 35.5
+  band: developing
+  composite: 49.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.44
+      contribution: 2.19
       facet: regulatory
       mean: 20.4
-      score: 23.3
+      score: 35.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -442,41 +600,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 35.75
+    base: 47.66
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.48
+    uncapped: 49.15
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 56.5
+    artifact_dirs: 36
+    catalog_earned: 70.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 58.5
+    catalog_gap: 45.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 13.6
   facets:
-    access_clarity: 4.3
-    contract_governance: 13.6
-    contract_quality: 63.6
-    developer_ergonomics: 44.0
-    discoverability: 73.2
-    operational_transparency: 9.5
+    access_clarity: 21.3
+    contract_governance: 31.8
+    contract_quality: 69.6
+    developer_ergonomics: 47.1
+    discoverability: 75.0
+    operational_transparency: 40.5
   previous_composite: 35.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 4
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 23.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 35.0
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -490,6 +651,12 @@ security:
   name: Amdocs Domain Security
   slug: amdocs-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 2
+skills:
+- name: amdocs-list-and-manage-customers
+  slug: amdocs-list-and-manage-customers
+- name: amdocs-subscriptions-list-and-create
+  slug: amdocs-subscriptions-list-and-create
 slug: amdocs
 solutions:
 - description: All-in-one SaaS BSS platform for telcos and MVNOs with AI-powered customer management, billing, and monetization capabilities.

@@ -16,17 +16,18 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: false
-    event_surface_described: documented
+    error_semantics: derived
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
     mcp_server: verified
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.8
-  scored_at: '2026-11-28'
+  score: 48.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 1
@@ -176,7 +178,11 @@ apis:
     question: How do I add a new contract version for an employee?
   phrasing_ops: 30
   slug: factorial-hr-resources-api
-artifact_total: 60
+artifact_total: 69
+asyncapis:
+- description: ''
+  name: Factorial Hr Webhooks
+  slug: factorial-hr-webhooks
 collections:
 - collection_type: open
   name: Factorial Core::Employees::V2 API
@@ -188,6 +194,130 @@ collections:
   name: Factorial API
   slug: open-factorial
 common:
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://factorial.com/terms-of-use
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://factorial.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/factorial-hr/plans/factorial-hr-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/factorial-hr-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/factorial-hr/rules/factorial-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/factorial-rules.yml
+- group: design
+  href: https://artifacts.apis.io/factorial-hr/rules/factorial-hr-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/factorial-hr-rules.yml
+- group: design
+  href: https://artifacts.apis.io/factorial-hr/rules/factorial-hr-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/factorial-hr-jsonschema-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/factorial-hr/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/factorial-hr/asyncapi/factorial-hr-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/factorial-hr-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/factorial-hr/data-model/factorial-hr-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/factorial-hr-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/factorial-hr/changelog/factorial-hr-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/factorial-hr-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/factorial-hr/conventions/factorial-hr-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/factorial-hr-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://trust.factorial.co/
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://apidoc.factorialhr.com/docs/api-versioning.md
+- group: design
+  href: https://artifacts.apis.io/factorial-hr/lifecycle/factorial-hr-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/factorial-hr-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/factorial-hr/errors/factorial-hr-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/factorial-hr-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/factorial-hr/conformance/factorial-hr-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/factorial-hr-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/factorial-hr/overlays/factorial-hr-core-employees-v2-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/factorial-hr-core-employees-v2-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/factorial-hr/llms/factorial-hr-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/factorial-hr-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/factorial-hr/mcp/factorial-hr-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/factorial-hr-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/factorial-hr/well-known/factorial-hr-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/factorial-hr-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/factorial-hr/hosts/factorial-hr-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/factorial-hr-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/factorial-hr/integrations/factorial-hr-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/factorial-hr-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/factorial-hr/vendors/factorial-hr-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/factorial-hr-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/factorial-hr/packages/factorial-hr-packages.yml
+  title: ''
+  type: Packages
+  url: packages/factorial-hr-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://factorial.com/security
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://factorial.com/press
 - group: other
   href: https://artifacts.apis.io/factorial-hr/capabilities/factorial-hr-capability-edges.yml
   title: ''
@@ -368,18 +498,6 @@ common:
   type: Tools
   url: https://github.com/factorialco/f0
 - group: commercial
-  title: ''
-  type: PrivacyPolicy
-  url: https://factorialhr.com/privacy-policy
-- group: commercial
-  title: ''
-  type: TermsOfService
-  url: https://factorialhr.com/terms-and-conditions
-- group: company
-  title: ''
-  type: LinkedIn
-  url: https://www.linkedin.com/company/factorial-hr/
-- group: commercial
   href: https://artifacts.apis.io/factorial-hr/plans/factorial-plans-pricing.yml
   title: ''
   type: Plans
@@ -404,6 +522,16 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/factorial-hr-vocabulary.yml
+coverage:
+  checked: '2026-12-08'
+  detail: API documentation at apidoc.factorialhr.com returns HTTP 429 for spec endpoints, preventing retrieval of a machine‑readable contract.
+  evidence:
+  - status: 200
+    url: https://apidoc.factorialhr.com/docs/api-versioning
+  - status: 429
+    url: https://apidoc.factorialhr.com/docs/authentication
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-05-25'
 description: Factorial is an all-in-one HR, payroll, time, talent, finance, and IT management platform headquartered in Barcelona, Spain, used by 16,000+ companies worldwide. The Factorial public API is a date-versioned REST API (current major 2026-04-01 "Legendre") covering employees, contracts, attendance, time off, payroll, ATS, performance, trainings, projects, finance, banking, procurement, IT assets, documents, webhooks, and an Approvals workflow surface. Authentication uses OAuth2 (on behalf of a user) or an x-api-key header (on behalf of the company), with 30+ scopes for granular partner access. Factorial publishes the OpenAPI schema and generated SDKs (Ruby, Python, Java, PHP, TypeScript, Node.js) at github.com/factorialco/oas and exposes an llms.txt index for AI agents.
 examples:
@@ -442,6 +570,18 @@ json_schemas:
 - name: Factorial Employee
   property_count: 22
   slug: factorial-employee
+- name: Employee
+  property_count: 9
+  slug: factorial-hr-employee
+- name: Leave
+  property_count: 7
+  slug: factorial-hr-leave
+- name: Meta
+  property_count: 3
+  slug: factorial-hr-meta
+- name: Shift
+  property_count: 6
+  slug: factorial-hr-shift
 - name: Factorial Webhook Subscription
   property_count: 6
   slug: factorial-webhook-subscription
@@ -462,18 +602,21 @@ network: true
 overview: 'Factorial publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including Core::Employees::V2 API, Core::Me API, Resources API, and 21 more. Tagged areas include Human Resources, Payroll, Time Off, Time Tracking, and Applicant Tracking.
 
 
-  The Factorial catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Factorial catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Factorial''s developer surface includes authentication, developer portal, documentation, getting-started guide, changelog, pricing, signup flow, and 44 more developer resources.'
+  Factorial''s developer surface includes changelog, authentication, developer portal, documentation, getting-started guide, pricing, signup flow, and 67 more developer resources.'
 plans:
+- name: Factorial Plans Pricing
+  plan_count: 1
+  slug: factorial-hr-plans-pricing
 - name: Factorial Price Estimates
   plan_count: 0
   slug: factorial-hr-price-estimates
 - name: Factorial Plans Pricing
   plan_count: 2
   slug: factorial-plans-pricing
-random_paper: 16
+random_paper: 8
 rate_limits:
 - limit_count: 0
   name: Factorial Rate Limits
@@ -490,6 +633,18 @@ rules:
     info: 1
     warn: 4
   slug: factorial-hr-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 93
+  extends:
+  - spectral:oas
+  name: Factorial API Rules
+  rule_count: 52
+  severity_counts:
+    error: 49
+    hint: 0
+    info: 1
+    warn: 2
+  slug: factorial-hr-rules
 - authorship: unmarked
   effective_rule_count: 45
   extends:
@@ -509,7 +664,7 @@ scopes:
   summary_line: 2 scopes · authorizationCode
 score:
   band: strong
-  composite: 54.7
+  composite: 63.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -524,24 +679,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 52.64
+    base: 61.58
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.71
+    uncapped: 63.65
   coverage:
-    artifact_dirs: 28
-    catalog_earned: 57.4
-    catalog_earned_first_party: 0.0
-    catalog_gap: 57.6
+    artifact_dirs: 42
+    catalog_earned: 69.0
+    catalog_earned_first_party: 8.0
+    catalog_gap: 46.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 9.0
   facets:
-    access_clarity: 31.9
-    contract_governance: 27.3
-    contract_quality: 65.9
-    developer_ergonomics: 66.7
-    discoverability: 66.7
-    operational_transparency: 50.0
+    access_clarity: 55.3
+    contract_governance: 31.8
+    contract_quality: 76.3
+    developer_ergonomics: 66.9
+    discoverability: 68.3
+    operational_transparency: 57.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -553,21 +708,23 @@ score:
   previous_composite: 54.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 3
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 37.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -589,6 +746,12 @@ security:
   name: Factorial Trust Center
   slug: factorial-hr-trust-center
   summary_line: SOC 2, ISO 27001
+skill_count: 2
+skills:
+- name: factorial-hr-create-and-invite-employee
+  slug: factorial-hr-create-and-invite-employee
+- name: factorial-hr-list-employees
+  slug: factorial-hr-list-employees
 slug: factorial-hr
 tags:
 - Human Resources

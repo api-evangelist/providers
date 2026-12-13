@@ -17,10 +17,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: full
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.6
-  scored_at: '2026-11-28'
+  score: 44.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 49
   human_in_the_loop: 1
@@ -585,6 +587,10 @@ common:
   title: ''
   type: Video
   url: https://www.youtube.com/playlist?list=PL49BrgsjXg5qVeRVqlX9O74W02q3c8fow
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/agntcy/agentic-apps
 created: '2026-08-19'
 description: 'AGNTCY is the open collective for agent interoperability, initiated by Outshift — Cisco''s incubation group — and governed under the Linux Foundation (LF Projects, LLC), developed in the open across 52 public repositories. It publishes specifications rather than a product API: OASF (Open Agentic Schema Framework) for describing agents with a versioned record schema and skill/domain taxonomies, the Agent Directory (DIR) for announcing and discovering multi-agent systems over gRPC, SLIM (Secure Low-Latency Interactive Messaging) as a transport, the Agent Connect Protocol (ACP) as a REST interface for invoking remote agents, and an Identity layer that issues and verifies W3C Verifiable Credential badges for agents, MCP servers and tools. One AGNTCY-operated API exists — the OASF Schema Server at schema.oasf.outshift.com, unauthenticated and callable by anyone; everything else is a specification you implement or software you deploy yourself. It ships SDKs in Python, JavaScript,
   Go, Rust and .NET, a local-stdio MCP server for the Agent Directory, and SLIMRPC transports for the A2A SDKs in five languages. Everything is Apache-2.0; there is no pricing, no paid tier and no commercial plan.'
@@ -642,12 +648,12 @@ overview: 'AGNTCY publishes 4 API contracts, indexed on the [APIs.io](https://ap
   The AGNTCY catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  AGNTCY''s developer surface includes authentication, developer portal, documentation, API reference, sandbox, developer console, changelog, and 82 more developer resources.'
+  AGNTCY''s developer surface includes authentication, developer portal, documentation, API reference, sandbox, developer console, changelog, and 83 more developer resources.'
 plans:
 - name: AGNTCY Plans Pricing
   plan_count: 0
   slug: agntcy-plans-pricing
-random_paper: 22
+random_paper: 2
 rate_limits:
 - limit_count: 0
   name: AGNTCY Rate Limits
@@ -667,7 +673,7 @@ rules:
   slug: agntcy-rules
 score:
   band: strong
-  composite: 55.1
+  composite: 55.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -682,9 +688,9 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 52.4
+    base: 52.48
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.1
+    uncapped: 55.18
   coverage:
     artifact_dirs: 41
     catalog_earned: 60.8
@@ -692,15 +698,15 @@ score:
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.1
+  delta: 0.1
   facets:
     access_clarity: 17.0
     contract_governance: 22.0
     contract_quality: 71.5
-    developer_ergonomics: 80.4
+    developer_ergonomics: 80.8
     discoverability: 68.3
     operational_transparency: 42.9
-  previous_composite: 51.0
+  previous_composite: 55.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -717,8 +723,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

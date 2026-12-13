@@ -18,10 +18,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: true
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 61.5
-  scored_at: '2026-11-28'
+  score: 60.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 43
   human_in_the_loop: 0
@@ -59,46 +61,169 @@ apis:
   baseurl_source: declared
   description: The Assets API from Appcharge — 2 operation(s) for assets.
   name: Appcharge Assets API
+  phrasing_intents:
+  - id: postComponentsV1Asset
+    intent: Create an asset in the Assets Library
+    question: How do I add a new asset to the Assets Library?
+  - id: getComponentsV1Asset
+    intent: List assets in the Assets Library
+    question: What assets are in my Assets Library?
+  - id: deleteComponentsV1AssetName
+    intent: Delete an asset from the Assets Library
+    question: How do I remove an asset from the Assets Library?
+  - id: getComponentsV1AssetName
+    intent: Get an asset by name
+    question: How do I look up one asset by name?
+  - id: putComponentsV1AssetName
+    intent: Update an asset in the Assets Library
+    question: Can I change the image of an existing asset?
+  phrasing_ops: 5
   slug: appcharge-assets-api
 - baseURL: https://api.appcharge.com
   baseurl_source: declared
   description: The Authentication API from Appcharge — 2 operation(s) for authentication.
   name: Appcharge Authentication API
+  phrasing_intents:
+  - id: authenticate-player
+    intent: Authenticate a player logging in to my web store
+    question: What does Appcharge send to my server when a player logs in to my web store?
+  - id: game-authentication-endpoint
+    intent: Start a Game Redirect Login session
+    question: How does Game Redirect Login start an authentication session in my game?
+  phrasing_ops: 2
   slug: appcharge-authentication-api
 - baseURL: https://api.appcharge.com
   baseurl_source: declared
   description: The Badges API from Appcharge — 2 operation(s) for badges.
   name: Appcharge Badges API
+  phrasing_intents:
+  - id: postComponentsV1Badge
+    intent: Create a badge
+    question: How do I add a new badge to my account?
+  - id: getComponentsV1Badge
+    intent: List all badges
+    question: What badges are defined in my Appcharge account?
+  - id: deleteComponentsV1BadgeExternalid
+    intent: Delete a badge by external ID
+    question: How do I remove a badge I no longer use?
+  - id: getComponentsV1BadgeExternalid
+    intent: Get a badge by external ID
+    question: How do I look up one badge by the external ID I assigned?
+  - id: putComponentsV1BadgeExternalid
+    intent: Update a badge by external ID
+    question: How do I change the details of a badge I already created?
+  phrasing_ops: 5
   slug: appcharge-badges-api
 - baseURL: https://api.appcharge.com
   baseurl_source: declared
   description: The Coupons API from Appcharge — 2 operation(s) for coupons.
   name: Appcharge Coupons API
+  phrasing_intents:
+  - id: postCouponsCoupon
+    intent: Create a discount coupon
+    question: How do I create a coupon that gives players a percentage discount?
+  - id: getCouponsCouponCouponname
+    intent: Get a coupon
+    question: What discount and expiry does a particular coupon have?
+  - id: patchCouponsCouponCouponname
+    intent: Update a coupon
+    question: Can I extend the expiry of a coupon that is about to expire?
+  phrasing_ops: 3
   slug: appcharge-coupons-api
 - baseURL: https://api.appcharge.com
   baseurl_source: declared
   description: The General API from Appcharge — 9 operation(s) for general.
   name: Appcharge General API
+  phrasing_intents:
+  - id: cancelCheckoutSession
+    intent: Cancel a checkout session
+    question: How do I cancel a checkout session a player abandoned?
+  - id: createCheckoutSession
+    intent: Start a checkout session
+    question: How do I start a checkout session for a player?
+  - id: getTransactions
+    intent: Get financial transaction data
+    question: What transactions happened between two dates?
+  - id: createPricePoint
+    intent: Create a price point
+    question: How do I create a price point in USD cents?
+  - id: getAllPricePoints
+    intent: List all price points
+    question: What price points are available in USD cents?
+  - id: deletePricePoint
+    intent: Delete a price point
+    question: How do I remove a price point?
+  - id: getPricePoint
+    intent: Get a price point
+    question: What localized prices are set for a given base price?
+  - id: updatePricePoint
+    intent: Update a price point
+    question: How do I change the base price of an existing price point?
+  phrasing_ops: 12
   slug: appcharge-general-api
 - baseURL: https://api.appcharge.com
   baseurl_source: declared
   description: The Localization API from Appcharge — 1 operation(s) for localization.
   name: Appcharge Localization API
+  phrasing_intents:
+  - id: get-translations
+    intent: List translatable fields and their translations
+    question: Which fields can I translate for my offers?
+  - id: set-translations
+    intent: Set translations for an offer
+    question: How do I add a translated title and subtitle to an offer?
+  phrasing_ops: 2
   slug: appcharge-localization-api
 - baseURL: https://api.appcharge.com
   baseurl_source: declared
   description: The Offer Designs API from Appcharge — 2 operation(s) for offer designs.
   name: Appcharge Offer Designs API
+  phrasing_intents:
+  - id: postComponentsV1OfferDesign
+    intent: Create a post-purchase popup design
+    question: How do I create a popup that shows after a player buys an in-game offer?
+  - id: get-offer-designs
+    intent: List offer designs
+    question: Which offer designs are available to show in my game?
+  - id: deleteComponentsV1OfferDesignExternalid
+    intent: Delete a post-purchase popup design
+    question: How do I remove a popup design I no longer use?
+  - id: putComponentsV1OfferDesignExternalid
+    intent: Update a post-purchase popup design
+    question: Can I change the background image of an existing popup design?
+  phrasing_ops: 4
   slug: appcharge-offer-designs-api
 - baseURL: https://api.appcharge.com
   baseurl_source: declared
   description: The Offers API from Appcharge — 5 operation(s) for offers.
   name: Appcharge Offers API
+  phrasing_intents:
+  - id: create-offer
+    intent: Create an in-app purchase offer
+    question: How do I add a new in-app offer for my game?
+  - id: delete-offer
+    intent: Delete an in-app offer
+    question: How do I remove an offer I no longer sell?
+  - id: get-all-offers
+    intent: List all in-app offers
+    question: Which offers are currently live in my game?
+  - id: update-popup-by-Id
+    intent: Update a popup offer
+    question: How do I change the triggers on a popup offer?
+  - id: update-offer-by-Id
+    intent: Update a store offer
+    question: How do I deactivate a store offer without deleting it?
+  phrasing_ops: 5
   slug: appcharge-offers-api
 - baseURL: https://api.appcharge.com
   baseurl_source: declared
   description: The Orders API from Appcharge — 1 operation(s) for orders.
   name: Appcharge Orders API
+  phrasing_intents:
+  - id: grant-award
+    intent: Handle the grant award callback after a purchase
+    question: What does my server need to return when Appcharge calls the grant award callback?
+  phrasing_ops: 1
   slug: appcharge-orders-api
 - baseURL: https://api.appcharge.com
   baseurl_source: declared
@@ -109,42 +234,128 @@ apis:
   baseurl_source: declared
   description: The Popups API from Appcharge — 1 operation(s) for popups.
   name: Appcharge Popups API
+  phrasing_intents:
+  - id: create-post-purchase-popup
+    intent: Create a post-purchase popup
+    question: How do I show a daily bonus popup to players after they buy?
+  phrasing_ops: 1
   slug: appcharge-popups-api
 - baseURL: https://api.appcharge.com
   baseurl_source: declared
   description: The Portal Content API from Appcharge — 4 operation(s) for portal content.
   name: Appcharge Portal Content API
+  phrasing_intents:
+  - id: create-content
+    intent: Create a portal content item
+    question: How do I add a news post to my game's portal?
+  - id: get-content
+    intent: List all portal content items
+    question: What content is currently set up on my game's web store portal?
+  - id: delete-content
+    intent: Delete a portal content item
+    question: How do I remove a portal article I no longer need?
+  - id: get-content-by-id
+    intent: Get a portal content item
+    question: How do I view one portal article by its ID?
+  - id: update-content
+    intent: Update a portal content item
+    question: Can I change the body text of an existing portal article?
+  - id: get-content-translations
+    intent: List translations of a content item
+    question: Which languages has a portal article been translated into?
+  - id: upsert-content-translation
+    intent: Translate a portal article into a language
+    question: How do I translate a portal article into Spanish?
+  phrasing_ops: 7
   slug: appcharge-portal-content-api
 - baseURL: https://api.appcharge.com
   baseurl_source: declared
   description: The Products API from Appcharge — 2 operation(s) for products.
   name: Appcharge Products API
+  phrasing_intents:
+  - id: postComponentsV1Product
+    intent: Create a product
+    question: How do I create a new product with an image and font color?
+  - id: getComponentsV1Product
+    intent: List all products
+    question: What products have I created in Appcharge?
+  - id: deleteComponentsV1ProductExternalid
+    intent: Delete a product
+    question: How do I delete a product I no longer sell?
+  - id: getComponentsV1ProductExternalid
+    intent: Get a product
+    question: How do I look up one product by its external ID?
+  - id: putComponentsV1ProductExternalid
+    intent: Update a product
+    question: Can I change a product's image or font color?
+  phrasing_ops: 5
   slug: appcharge-products-api
 - baseURL: https://api.appcharge.com
   baseurl_source: declared
   description: The Promo Codes API from Appcharge — 3 operation(s) for promo codes.
   name: Appcharge Promo Codes API
+  phrasing_intents:
+  - id: postCouponsCouponCouponnamePromoCodes
+    intent: Create promo codes for a coupon
+    question: How do I generate a batch of promo codes for a coupon?
+  - id: getCouponsCouponCouponnamePromoCodes
+    intent: List a coupon's promo codes
+    question: How do I see all the promo codes issued for a coupon?
+  - id: patchCouponsCouponCouponnamePromoCodesSetActivation
+    intent: Activate or deactivate promo codes
+    question: How do I turn a batch of promo codes on or off?
+  - id: getCouponsCouponCouponnamePromoCodePromocodename
+    intent: Get a promo code
+    question: How do I look up one promo code for a coupon?
+  phrasing_ops: 4
   slug: appcharge-promo-codes-api
 - baseURL: https://api.appcharge.com
   baseurl_source: declared
   description: The Rolling Offers API from Appcharge — 2 operation(s) for rolling offers.
   name: Appcharge Rolling Offers API
+  phrasing_intents:
+  - id: createRollingOffer
+    intent: Create a rolling offer
+    question: How do I create a rotating offer of products for my game?
+  - id: updateRollingOffer
+    intent: Update a rolling offer
+    question: How do I change the products in an existing rolling offer?
+  phrasing_ops: 2
   slug: appcharge-rolling-offers-api
 - baseURL: https://api.appcharge.com
   baseurl_source: declared
   description: The Store Refresh Popups API from Appcharge — 2 operation(s) for store refresh popups.
   name: Appcharge Store Refresh Popups API
+  phrasing_intents:
+  - id: createStoreRefreshPopup
+    intent: Create a Store Refresh popup
+    question: How do I show a popup when a player refreshes the web store?
+  - id: updateStoreRefreshPopup
+    intent: Update a Store Refresh popup
+    question: Can I change the products shown in a Store Refresh popup?
+  phrasing_ops: 2
   slug: appcharge-store-refresh-popups-api
 - baseURL: https://api.appcharge.com
   baseurl_source: declared
   description: The Triggered Popups API from Appcharge — 2 operation(s) for triggered popups.
   name: Appcharge Triggered Popups API
+  phrasing_intents:
+  - id: getStoreRefreshPopup
+    intent: Get store refresh popups
+    question: How do I fetch the store refresh popup for a specific offer?
+  - id: deleteStoreRefreshPopup
+    intent: Delete a store refresh popup
+    question: How do I remove a store refresh popup?
+  phrasing_ops: 2
   slug: appcharge-triggered-popups-api
-artifact_total: 65
+artifact_total: 123
 asyncapis:
 - description: Appcharge sends real-time, structured webhook events (Events V2) to a publisher-registered HTTPS endpoint for order lifecycle, web store and game portal interactions, logins, and disputes. Each reques
   name: Appcharge Events (V2) Webhooks
   slug: appcharge-events-asyncapi
+- description: ''
+  name: Appcharge Webhooks
+  slug: appcharge-webhooks
 collections:
 - collection_type: postman
   name: Appcharge Assets API
@@ -249,6 +460,50 @@ collections:
   name: Appcharge Assets Triggered Popups API
   slug: open-appcharge-triggered-popups-api
 common:
+- group: design
+  href: https://artifacts.apis.io/appcharge/rules/appcharge-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/appcharge-rules.yml
+- group: design
+  href: https://artifacts.apis.io/appcharge/json-ld/appcharge-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/appcharge-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/appcharge/vocabulary/appcharge-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/appcharge-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/appcharge/asyncapi/appcharge-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/appcharge-webhooks.yml
+- group: other
+  href: https://artifacts.apis.io/appcharge/a2a/appcharge-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/appcharge-a2a.yml
+- group: other
+  href: https://artifacts.apis.io/appcharge/hosts/appcharge-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/appcharge-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/appcharge/integrations/appcharge-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/appcharge-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/appcharge/vendors/appcharge-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/appcharge-vendors.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.appcharge.com/sdks/payment-links/android/setup
 - group: operate
   href: https://artifacts.apis.io/appcharge/rate-limits/appcharge-rate-limits.yml
   title: ''
@@ -454,9 +709,195 @@ common:
   title: ''
   type: AgenticAccess
   url: agentic-access/appcharge-agentic-access.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/appcharge/appcharge-skills
+coverage:
+  checked: '2026-12-08'
+  detail: Documentation pages exist but no OpenAPI/AsyncAPI/GraphQL spec was found despite probing common spec URLs.
+  evidence:
+  - status: 200
+    url: https://docs.appcharge.com/api-reference/introduction
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-07-17'
 description: Appcharge is a monetization and payments platform (merchant of record) for mobile game publishers. It lets studios sell in-game offers direct-to-consumer outside the app stores through a hosted web store, a mobile Checkout SDK, and Payment Links — covering checkout sessions, price localization, coupons and promo codes, refunds, web-store offers (bundles, daily bonuses, rolling/special offers, progress bars, reward calendars, triggered popups), offer components, game-portal content, media assets, translations, financial and analytics reporting, and player personalization/authentication callbacks. The REST API authenticates with an x-publisher-token API-key header; webhooks and Appcharge-to-publisher callbacks are HMAC-SHA256 signed with a replay window; and a hosted MCP server exposes agent access over OAuth 2.0 (authorization_code + PKCE).
 image: https://appcharge.com/sharing-whatsapp.png
+json_schemas:
+- name: AssetResponse
+  property_count: 6
+  slug: appcharge-asset-response
+- name: AssetUpdate
+  property_count: 4
+  slug: appcharge-asset-update
+- name: Upload via File
+  property_count: 3
+  slug: appcharge-asset-upload-via-file
+- name: Upload via URL
+  property_count: 3
+  slug: appcharge-asset-upload-via-url
+- name: CheckoutSessionRequest
+  property_count: 9
+  slug: appcharge-checkout-session-request
+- name: CheckoutSessionResponse
+  property_count: 4
+  slug: appcharge-checkout-session-response
+- name: ContentItem
+  property_count: 17
+  slug: appcharge-content-item
+- name: CouponResponse
+  property_count: 9
+  slug: appcharge-coupon-response
+- name: CreateContentRequest
+  property_count: 14
+  slug: appcharge-create-content-request
+- name: CreateCouponRequest
+  property_count: 9
+  slug: appcharge-create-coupon-request
+- name: CreateOfferDto
+  property_count: 14
+  slug: appcharge-create-offer-dto
+- name: CreatePopupDto
+  property_count: 13
+  slug: appcharge-create-popup-dto
+- name: CreatePromoCodesRequest
+  property_count: 1
+  slug: appcharge-create-promo-codes-request
+- name: CreateRollingOfferDto
+  property_count: 10
+  slug: appcharge-create-rolling-offer-dto
+- name: CreateStoreRefreshPopupDto
+  property_count: 19
+  slug: appcharge-create-store-refresh-popup-dto
+- name: Emblem Badge
+  property_count: 5
+  slug: appcharge-emblem-badge-response
+- name: Emblem Badge
+  property_count: 4
+  slug: appcharge-emblem-badge-update
+- name: GetAllAssetsResponse
+  property_count: 1
+  slug: appcharge-get-all-assets-response
+- name: GetAllBadgesResponse
+  property_count: 1
+  slug: appcharge-get-all-badges-response
+- name: GetAllOfferDesignsResponse
+  property_count: 0
+  slug: appcharge-get-all-offer-designs-response
+- name: GetAllProductResponse
+  property_count: 1
+  slug: appcharge-get-all-product-response
+- name: GetContentResponse
+  property_count: 1
+  slug: appcharge-get-content-response
+- name: GetContentTranslationsResponse
+  property_count: 1
+  slug: appcharge-get-content-translations-response
+- name: GetOffersResponse
+  property_count: 3
+  slug: appcharge-get-offers-response
+- name: ListPromoCodesResponse
+  property_count: 6
+  slug: appcharge-list-promo-codes-response
+- name: LocalizedPricePointLookupResponse
+  property_count: 2
+  slug: appcharge-localized-price-point-lookup-response
+- name: OfferDtoResponse
+  property_count: 18
+  slug: appcharge-offer-dto-response
+- name: PlayerOrderReportRequest
+  property_count: 37
+  slug: appcharge-player-order-report-request
+- name: PlayerOrderReportSuccess
+  property_count: 1
+  slug: appcharge-player-order-report-success
+- name: PopupDtoResponse
+  property_count: 18
+  slug: appcharge-popup-dto-response
+- name: Post Purchase Popup Design
+  property_count: 6
+  slug: appcharge-post-purchase-popup-design-create
+- name: Post Purchase Popup Design
+  property_count: 8
+  slug: appcharge-post-purchase-popup-design-response
+- name: Post Purchase Popup Design
+  property_count: 6
+  slug: appcharge-post-purchase-popup-design-update
+- name: PricePointDetailed
+  property_count: 3
+  slug: appcharge-price-point-detailed
+- name: PricePoint
+  property_count: 3
+  slug: appcharge-price-point
+- name: ProductCreate
+  property_count: 10
+  slug: appcharge-product-create
+- name: ProductResponse
+  property_count: 12
+  slug: appcharge-product-response
+- name: ProductUpdate
+  property_count: 9
+  slug: appcharge-product-update
+- name: PromoCodeActivationRequest
+  property_count: 2
+  slug: appcharge-promo-code-activation-request
+- name: PromoCodeActivationResponse
+  property_count: 1
+  slug: appcharge-promo-code-activation-response
+- name: PromoCodeResponse
+  property_count: 6
+  slug: appcharge-promo-code-response
+- name: PromoCodesResponse
+  property_count: 1
+  slug: appcharge-promo-codes-response
+- name: Ribbon Badge
+  property_count: 7
+  slug: appcharge-ribbon-badge-create
+- name: Ribbon Badge
+  property_count: 8
+  slug: appcharge-ribbon-badge-response
+- name: Ribbon Badge
+  property_count: 7
+  slug: appcharge-ribbon-badge-update
+- name: RollingOfferDtoResponse
+  property_count: 12
+  slug: appcharge-rolling-offer-dto-response
+- name: StoreRefreshPopupDtoResponse
+  property_count: 20
+  slug: appcharge-store-refresh-popup-dto-response
+- name: Transaction
+  property_count: 8
+  slug: appcharge-transaction
+- name: TranslationRequest
+  property_count: 7
+  slug: appcharge-translation-request
+- name: TranslationResponse
+  property_count: 7
+  slug: appcharge-translation-response
+- name: UpdateContentRequest
+  property_count: 14
+  slug: appcharge-update-content-request
+- name: UpdateCouponRequest
+  property_count: 7
+  slug: appcharge-update-coupon-request
+- name: UpdateOfferDto
+  property_count: 13
+  slug: appcharge-update-offer-dto
+- name: UpdateRollingOfferDto
+  property_count: 10
+  slug: appcharge-update-rolling-offer-dto
+- name: UpdateStoreRefreshPopupDto
+  property_count: 18
+  slug: appcharge-update-store-refresh-popup-dto
+- name: UpsertContentTranslationRequest
+  property_count: 6
+  slug: appcharge-upsert-content-translation-request
+jsonld:
+- class_count: 90
+  name: Appcharge Context
+  property_count: 201
+  slug: appcharge-context
 layout: provider
 mcp_servers:
 - description: Appcharge ships an official hosted MCP server. It is declared in the public appcharge-skills repo (.mcp.json) and advertised by the Claude/Cursor plugin manifests. The endpoint is live (returns 401 "M
@@ -469,11 +910,11 @@ network: true
 overview: 'Appcharge publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Assets API, Authentication API, Badges API, and 14 more. Tagged areas include Company, Payments, Monetization, Merchant of Record, and Mobile Games.
 
 
-  The Appcharge catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Appcharge catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Appcharge''s developer surface includes documentation, API reference, support, engineering blog, signup flow, authentication, changelog, and 37 more developer resources.'
-random_paper: 3
+  Appcharge''s developer surface includes getting-started guide, documentation, API reference, support, engineering blog, signup flow, authentication, and 47 more developer resources.'
+random_paper: 15
 rate_limits:
 - limit_count: 1
   name: Appcharge Rate Limits
@@ -497,8 +938,8 @@ scopes:
   slug: appcharge-scopes
   summary_line: 2 scopes · authorizationCode
 score:
-  band: strong
-  composite: 66.1
+  band: exemplar
+  composite: 72.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -513,22 +954,22 @@ score:
       mean: 7.06
       score: 50.0
       weight: 0.1
-    base: 58.61
+    base: 64.42
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.15
+    uncapped: 71.95
   coverage:
-    artifact_dirs: 39
-    catalog_earned: 49.5
+    artifact_dirs: 47
+    catalog_earned: 70.8
     catalog_earned_first_party: 8.0
-    catalog_gap: 65.5
+    catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 5.9
   facets:
     access_clarity: 38.3
-    contract_governance: 31.8
-    contract_quality: 67.1
-    developer_ergonomics: 67.9
+    contract_governance: 35.6
+    contract_quality: 80.5
+    developer_ergonomics: 77.9
     discoverability: 75.0
     operational_transparency: 71.4
   previous_composite: 66.1
@@ -548,9 +989,9 @@ score:
     regime: Payments
     regime_id: payments
     score: 41.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 50.0

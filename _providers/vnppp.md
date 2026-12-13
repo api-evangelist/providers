@@ -6,6 +6,7 @@ access_model:
   pricing: unknown
   public: false
   source:
+  - authentication
   - security
   trial: false
   try_now: false
@@ -13,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,16 +33,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 22.6
-  scored_at: '2026-11-28'
+  score: 27.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -52,11 +55,21 @@ api_count: 1
 apis:
 - baseURL: https://relay.vnppp.com
   baseurl_source: declared
-  description: The Tasks API from Human Relay — 3 operation(s) for tasks.
+  description: Submit real-world task briefs for human review, read task status, events and evidence with the per-task bearer access token returned at submission, and fetch evidence photos.
   name: Human Relay Tasks API
   slug: vnppp-tasks-api
-artifact_total: 10
+artifact_total: 12
 common:
+- group: design
+  href: https://artifacts.apis.io/vnppp/json-ld/vnppp-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/vnppp-context.jsonld
+- group: auth
+  href: https://artifacts.apis.io/vnppp/authentication/vnppp-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/vnppp-authentication.yml
 - group: design
   href: https://artifacts.apis.io/vnppp/data-model/vnppp-data-model.yml
   title: ''
@@ -107,10 +120,6 @@ common:
   title: ''
   type: Hosts
   url: hosts/vnppp-hosts.yml
-- group: commercial
-  title: ''
-  type: PrivacyPolicy
-  url: https://relay.vnppp.com/examples/privacy-sensitive.zh.task.json
 - group: docs
   title: ''
   type: APIReference
@@ -136,56 +145,61 @@ created: '2026-11-25'
 description: Human Relay provides a task API that connects AI agents with human operators for real‑world verification, document handoff, professional review, local communication, and privacy‑sensitive steps. Agents submit task briefs, receive progress updates, and retrieve evidence such as photos, all via a REST interface without requiring API keys. The service emphasizes secure, consent‑driven interactions and clear pricing per task, supporting multilingual use cases and detailed compliance documentation.
 json_schemas:
 - name: DuplicateReceipt
-  property_count: 0
+  property_count: 2
   slug: vnppp-duplicate-receipt
 - name: PhotoOutput
   property_count: 0
   slug: vnppp-photo-output
 - name: TaskInput
-  property_count: 0
+  property_count: 11
   slug: vnppp-task-input
 - name: TaskOutput
-  property_count: 0
+  property_count: 17
   slug: vnppp-task-output
 - name: TaskReceipt
-  property_count: 0
+  property_count: 6
   slug: vnppp-task-receipt
+jsonld:
+- class_count: 8
+  name: Vnppp Context
+  property_count: 39
+  slug: vnppp-context
 layout: provider
-modified: '2026-11-25'
+modified: '2026-12-03'
 name: Human Relay
 nav: Providers
 network: true
 overview: 'Human Relay publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Tasks API. Tagged areas include Company, Artificial Intelligence, Automation, Human-in-the-loop, and Task Management.
 
 
-  The Human Relay catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Human Relay catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Human Relay''s developer surface includes API reference, documentation, pricing, and 13 more developer resources.'
-random_paper: 18
+  Human Relay''s developer surface includes authentication, API reference, documentation, pricing, and 13 more developer resources.'
+random_paper: 4
 rules:
 - authorship: generated
-  effective_rule_count: 79
+  effective_rule_count: 85
   extends:
   - spectral:oas
   name: Human Relay API Rules
-  rule_count: 38
+  rule_count: 44
   severity_counts:
-    error: 36
+    error: 42
     hint: 0
     info: 1
     warn: 1
   slug: vnppp-rules
 score:
   band: thin
-  composite: 30.0
+  composite: 33.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.04
+      contribution: -0.76
       facet: regulatory
       mean: 15.1
-      score: 8.2
+      score: 10.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -193,21 +207,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 31.74
+    base: 34.99
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.0
+    uncapped: 33.51
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 49.8
+    artifact_dirs: 19
+    catalog_earned: 60.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 65.3
+    catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: -0.2
   facets:
-    access_clarity: 17.0
+    access_clarity: 8.5
     contract_governance: 22.0
-    contract_quality: 57.3
-    developer_ergonomics: 18.5
+    contract_quality: 68.1
+    developer_ergonomics: 29.7
     discoverability: 76.8
     operational_transparency: 0.0
   needs_work:
@@ -216,6 +231,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 33.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -231,13 +247,18 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 8.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 10.0
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 security:
+- kind: authentication
+  name: Human Relay Authentication
+  slug: vnppp-authentication
+  summary_line: http · 1 scheme
 - kind: domain-security
   name: Human Relay Domain Security
   slug: vnppp-domain-security

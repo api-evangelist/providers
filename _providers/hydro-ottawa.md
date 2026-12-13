@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.8
-  scored_at: '2026-11-28'
+  score: 26.2
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://sandbox.greenbuttonalliance.org:8443/DataCustodian
@@ -244,7 +246,7 @@ overview: 'Hydro Ottawa publishes 1 API contract, indexed on the [APIs.io](https
 
 
   Hydro Ottawa''s developer surface includes authentication, getting-started guide, signup flow, engineering blog, documentation, support, YouTube channel, and 27 more developer resources.'
-random_paper: 3
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 103
@@ -265,18 +267,18 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 27.9
+  composite: 29.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.45
+      contribution: 4.05
       facet: regulatory
       mean: 13.2
-      score: 29.5
+      score: 40.2
       weight: 0.15
-    base: 25.43
+    base: 25.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.87
+    uncapped: 29.56
   coverage:
     artifact_dirs: 27
     catalog_earned: 36.5
@@ -284,12 +286,12 @@ score:
     catalog_gap: 78.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.7
   facets:
     access_clarity: 29.8
     contract_governance: 18.2
-    contract_quality: 12.1
-    developer_ergonomics: 30.4
+    contract_quality: 13.0
+    developer_ergonomics: 29.7
     discoverability: 57.1
     operational_transparency: 19.0
   jurisdiction:
@@ -303,7 +305,7 @@ score:
   provenance:
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 4
       marker_coverage: 100.0
       total: 4
@@ -313,9 +315,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 29.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 40.2
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

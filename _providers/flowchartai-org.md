@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Developer API for generating and managing flowchart diagrams.
@@ -214,7 +216,7 @@ plans:
 - name: FlowChart AI Plans Pricing
   plan_count: 5
   slug: flowchartai-org-plans-pricing
-random_paper: 11
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 88
@@ -245,11 +247,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 42.77
+    base: 42.73
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.39
+    uncapped: 42.35
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
@@ -260,7 +262,7 @@ score:
     access_clarity: 61.7
     contract_governance: 35.6
     contract_quality: 60.3
-    developer_ergonomics: 9.5
+    developer_ergonomics: 9.3
     discoverability: 73.2
     operational_transparency: 14.3
   needs_work:
@@ -285,12 +287,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/flowchartai-org/flowchartai-org-2026-12-08T210041.png
 security:
 - kind: domain-security
   name: FlowChart AI Domain Security

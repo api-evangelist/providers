@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.1
-  scored_at: '2026-11-28'
+  score: 36.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 22
   human_in_the_loop: 0
@@ -56,141 +58,314 @@ apis:
   baseurl_source: declared
   description: The Autocomplete API API from osrmroute-com — 1 operation(s) for autocomplete api.
   name: osrmroute-com Autocomplete API
+  phrasing_intents:
+  - id: get_autocomplete
+    intent: Suggest place names as the user types
+    question: How do I build a type-ahead place search box?
+  phrasing_ops: 1
   slug: osrmroute-com-autocomplete-api-api
 - baseURL: https://osrmroute.com
   baseurl_source: declared
   description: The Background Jobs API API from osrmroute-com — 2 operation(s) for background jobs api.
   name: osrmroute-com Background Jobs API
+  phrasing_intents:
+  - id: createBackgroundJob
+    intent: Queue a background job
+    question: How do I send a long-running job without waiting?
+  - id: listBackgroundJobs
+    intent: List my background jobs
+    question: Which long-running jobs have I queued?
+  - id: getBackgroundJob
+    intent: Check a background job's status or result
+    question: Has my background job finished?
+  - id: cancelQueuedJob
+    intent: Cancel a queued background job
+    question: Can I cancel a background job before it starts?
+  phrasing_ops: 4
   slug: osrmroute-com-background-jobs-api-api
 - baseURL: https://osrmroute.com
   baseurl_source: declared
   description: The Batch Geocoding API API from osrmroute-com — 1 operation(s) for batch geocoding api.
   name: osrmroute-com Batch Geocoding API
+  phrasing_intents:
+  - id: post_batch_geocoding
+    intent: Geocode a batch of addresses
+    question: How do I turn a list of addresses into coordinates in one request?
+  phrasing_ops: 1
   slug: osrmroute-com-batch-geocoding-api-api
 - baseURL: https://osrmroute.com
   baseurl_source: declared
   description: The Boundary Lookup API API from osrmroute-com — 1 operation(s) for boundary lookup api.
   name: osrmroute-com Boundary Lookup API
+  phrasing_intents:
+  - id: get_boundary
+    intent: Look up the administrative area a coordinate falls in
+    question: Which country, state and city is a given coordinate in?
+  phrasing_ops: 1
   slug: osrmroute-com-boundary-lookup-api-api
 - baseURL: https://osrmroute.com
   baseurl_source: declared
   description: The Coordinate Conversion API API from osrmroute-com — 1 operation(s) for coordinate conversion api.
   name: osrmroute-com Coordinate Conversion API
+  phrasing_intents:
+  - id: get_coordinate_conversion
+    intent: Convert coordinates between lat/lon, UTM and MGRS
+    question: How do I convert a latitude and longitude into a UTM northing and easting?
+  phrasing_ops: 1
   slug: osrmroute-com-coordinate-conversion-api-api
 - baseURL: https://osrmroute.com
   baseurl_source: declared
   description: The Country Info API API from osrmroute-com — 1 operation(s) for country info api.
   name: osrmroute-com Country Info API
+  phrasing_intents:
+  - id: get_country_info
+    intent: Look up country metadata
+    question: What currency, calling code and capital does a country have?
+  phrasing_ops: 1
   slug: osrmroute-com-country-info-api-api
 - baseURL: https://osrmroute.com
   baseurl_source: declared
   description: The Dataset Query API API from osrmroute-com — 1 operation(s) for dataset query api.
   name: osrmroute-com Dataset Query API
+  phrasing_intents:
+  - id: queryMapDataset
+    intent: Query a map dataset for nearby points
+    question: How do I find the nearest points to a coordinate in a map dataset?
+  phrasing_ops: 1
   slug: osrmroute-com-dataset-query-api-api
 - baseURL: https://osrmroute.com
   baseurl_source: declared
   description: The Directions API API from osrmroute-com — 1 operation(s) for directions api.
   name: osrmroute-com Directions API
+  phrasing_intents:
+  - id: get_directions
+    intent: Get turn-by-turn directions between points
+    question: How do I get driving directions between two waypoints?
+  phrasing_ops: 1
   slug: osrmroute-com-directions-api-api
 - baseURL: https://osrmroute.com
   baseurl_source: declared
   description: The Elevation API API from osrmroute-com — 1 operation(s) for elevation api.
   name: osrmroute-com Elevation API
+  phrasing_intents:
+  - id: get_elevation
+    intent: Get elevation for a point or route
+    question: How high is a given point above sea level?
+  phrasing_ops: 1
   slug: osrmroute-com-elevation-api-api
 - baseURL: https://osrmroute.com
   baseurl_source: declared
   description: The Elevation Profile API API from osrmroute-com — 1 operation(s) for elevation profile api.
   name: osrmroute-com Elevation Profile API
+  phrasing_intents:
+  - id: post_elevation_profile
+    intent: Get an elevation profile for a path
+    question: How do I get elevation and climb data for a cycling route?
+  phrasing_ops: 1
   slug: osrmroute-com-elevation-profile-api-api
 - baseURL: https://osrmroute.com
   baseurl_source: declared
   description: The Geocoding API API from osrmroute-com — 1 operation(s) for geocoding api.
   name: osrmroute-com Geocoding API
+  phrasing_intents:
+  - id: get_geocoding
+    intent: Geocode an address or reverse geocode a coordinate
+    question: How do I turn an address into latitude and longitude?
+  phrasing_ops: 1
   slug: osrmroute-com-geocoding-api-api
 - baseURL: https://osrmroute.com
   baseurl_source: declared
   description: The Geofencing API API from osrmroute-com — 1 operation(s) for geofencing api.
   name: osrmroute-com Geofencing API
+  phrasing_intents:
+  - id: post_geofencing
+    intent: Check which geofence a point is in
+    question: Which of my delivery zones contains a given GPS point?
+  phrasing_ops: 1
   slug: osrmroute-com-geofencing-api-api
 - baseURL: https://osrmroute.com
   baseurl_source: declared
   description: The Geometry Utilities API API from osrmroute-com — 1 operation(s) for geometry utilities api.
   name: osrmroute-com Geometry Utilities API
+  phrasing_intents:
+  - id: post_geometry
+    intent: Compute geometry utilities
+    question: How do I compute the distance between two points?
+  phrasing_ops: 1
   slug: osrmroute-com-geometry-utilities-api-api
 - baseURL: https://osrmroute.com
   baseurl_source: declared
   description: The Isochrones API API from osrmroute-com — 1 operation(s) for isochrones api.
   name: osrmroute-com Isochrones API
+  phrasing_intents:
+  - id: get_isochrones
+    intent: Draw reachability polygons
+    question: How far can I reach from a point in a given time?
+  phrasing_ops: 1
   slug: osrmroute-com-isochrones-api-api
 - baseURL: https://osrmroute.com
   baseurl_source: declared
   description: The Location Clustering API from osrmroute-com — 1 operation(s) for location clustering.
   name: osrmroute-com Location Clustering API
+  phrasing_intents:
+  - id: post_location_clustering
+    intent: Cluster a set of locations into groups
+    question: How do I split a large set of delivery stops into balanced clusters?
+  phrasing_ops: 1
   slug: osrmroute-com-location-clustering-api
 - baseURL: https://osrmroute.com
   baseurl_source: declared
   description: The Map Matching API API from osrmroute-com — 1 operation(s) for map matching api.
   name: osrmroute-com Map Matching API
+  phrasing_intents:
+  - id: get_map_matching
+    intent: Snap GPS coordinates to the road network
+    question: How do I turn a noisy GPS track into a clean road-aligned path?
+  phrasing_ops: 1
   slug: osrmroute-com-map-matching-api-api
 - baseURL: https://osrmroute.com
   baseurl_source: declared
   description: The Map Styles and Tiles API API from osrmroute-com — 5 operation(s) for map styles and tiles api.
   name: osrmroute-com Map Styles and Tiles API
+  phrasing_intents:
+  - id: getBasemapStyle
+    intent: Get a public basemap style
+    question: Where do I get the public MapLibre style JSON for a basemap preset?
+  - id: getPublishedMapStyle
+    intent: Get a published Studio map style
+    question: How do I get the public style of a Studio-published map?
+  - id: getPublishedDatasetTile
+    intent: Get a published dataset vector tile
+    question: How do I fetch a vector tile of a published dataset?
+  - id: getPrivateMapStyle
+    intent: Get an owned private draft style
+    question: How do I read an owned private draft map style?
+  - id: getPrivateDatasetTile
+    intent: Get an owned private dataset vector tile
+    question: How do I fetch a vector tile of an owned private dataset?
+  phrasing_ops: 5
   slug: osrmroute-com-map-styles-and-tiles-api-api
 - baseURL: https://osrmroute.com
   baseurl_source: declared
   description: The Matrix API API from osrmroute-com — 1 operation(s) for matrix api.
   name: osrmroute-com Matrix API
+  phrasing_intents:
+  - id: get_matrix
+    intent: Calculate travel times and distances between points
+    question: How do I get travel times and distances between a set of origins and destinations?
+  phrasing_ops: 1
   slug: osrmroute-com-matrix-api-api
 - baseURL: https://osrmroute.com
   baseurl_source: declared
   description: The MCP API API from osrmroute-com — 1 operation(s) for mcp api.
   name: osrmroute-com MCP API
+  phrasing_intents:
+  - id: mcpRequest
+    intent: Initialize MCP or call an MCP tool
+    question: How do I start an MCP session to call place details or get a route?
+  phrasing_ops: 1
   slug: osrmroute-com-mcp-api-api
 - baseURL: https://osrmroute.com
   baseurl_source: declared
   description: The Mobile Access API API from osrmroute-com — 2 operation(s) for mobile access api.
   name: osrmroute-com Mobile Access API
+  phrasing_intents:
+  - id: createMobileChallenge
+    intent: Start device verification for a mobile app
+    question: How does a mobile app register a device before using the OSRMRoute API?
+  - id: exchangeMobileProof
+    intent: Exchange a device attestation for a Bearer token
+    question: How does a mobile app turn a device attestation into a short-lived API token?
+  phrasing_ops: 2
   slug: osrmroute-com-mobile-access-api-api
 - baseURL: https://osrmroute.com
   baseurl_source: declared
   description: The Natural Language Search API from osrmroute-com — 1 operation(s) for natural language search.
   name: osrmroute-com Natural Language Search API
+  phrasing_intents:
+  - id: naturalSearch
+    intent: Search places by natural language
+    question: How do I find cafes or gas stations near a place using a sentence?
+  phrasing_ops: 1
   slug: osrmroute-com-natural-language-search-api
 - baseURL: https://osrmroute.com
   baseurl_source: declared
   description: The Nearest API API from osrmroute-com — 1 operation(s) for nearest api.
   name: osrmroute-com Nearest API
+  phrasing_intents:
+  - id: get_nearest
+    intent: Snap a coordinate to the nearest road
+    question: How do I find the closest road point to a user's address?
+  phrasing_ops: 1
   slug: osrmroute-com-nearest-api-api
 - baseURL: https://osrmroute.com
   baseurl_source: declared
   description: The Place details API from osrmroute-com — 1 operation(s) for place details.
   name: osrmroute-com Place details API
+  phrasing_intents:
+  - id: placeDetails
+    intent: Read attributes of a place from its search result ID
+    question: How do I read the attributes of a place from an OpenStreetMap search result ID?
+  phrasing_ops: 1
   slug: osrmroute-com-place-details-api
 - baseURL: https://osrmroute.com
   baseurl_source: declared
   description: The Places API API from osrmroute-com — 1 operation(s) for places api.
   name: osrmroute-com Places API
+  phrasing_intents:
+  - id: get_places
+    intent: Find points of interest near a location
+    question: How do I find cafes, shops or hotels near a point?
+  phrasing_ops: 1
   slug: osrmroute-com-places-api-api
 - baseURL: https://osrmroute.com
   baseurl_source: declared
   description: The Road Data API from osrmroute-com — 4 operation(s) for road data.
   name: osrmroute-com Road Data API
+  phrasing_intents:
+  - id: road_data_lookup
+    intent: Look up a road's speed limit
+    question: What is the posted speed limit on the road at a given latitude and longitude?
+  - id: road_data_batch
+    intent: Look up speed limits for many points
+    question: Can I fetch speed limits for up to 50 road points in one request?
+  - id: road_data_signs
+    intent: Read road sign observations
+    question: What speed signs have been observed in a country?
+  - id: road_data_usage
+    intent: Check Road Data quota usage
+    question: How many Road Data operations are left on my account?
+  phrasing_ops: 4
   slug: osrmroute-com-road-data-api
 - baseURL: https://osrmroute.com
   baseurl_source: declared
   description: The Road speed limits API from osrmroute-com — 1 operation(s) for road speed limits.
   name: osrmroute-com Road speed limits API
+  phrasing_intents:
+  - id: get_speed_limit
+    intent: Get the mapped speed limit for a road
+    question: What is the mapped speed limit for a passenger car near a point?
+  phrasing_ops: 1
   slug: osrmroute-com-road-speed-limits-api
 - baseURL: https://osrmroute.com
   baseurl_source: declared
   description: The Route Optimization API API from osrmroute-com — 1 operation(s) for route optimization api.
   name: osrmroute-com Route Optimization API
+  phrasing_intents:
+  - id: post_route_optimization
+    intent: Optimize a fleet's delivery routes
+    question: How do I assign delivery stops to a fleet of vehicles and order them to save drive time?
+  phrasing_ops: 1
   slug: osrmroute-com-route-optimization-api-api
 - baseURL: https://osrmroute.com
   baseurl_source: declared
   description: The Routing API API from osrmroute-com — 1 operation(s) for routing api.
   name: osrmroute-com Routing API
+  phrasing_intents:
+  - id: get_routing
+    intent: Calculate a route between points
+    question: How do I get a driving route between two coordinates?
+  phrasing_ops: 1
   slug: osrmroute-com-routing-api-api
 - baseURL: https://osrmroute.com
   baseurl_source: declared
@@ -201,64 +376,135 @@ apis:
   baseurl_source: declared
   description: The Search Along Route API API from osrmroute-com — 1 operation(s) for search along route api.
   name: osrmroute-com Search Along Route API
+  phrasing_intents:
+  - id: searchAlongRoute
+    intent: Find places along a route with detours
+    question: Can I find gas stations along a route with a maximum detour?
+  phrasing_ops: 1
   slug: osrmroute-com-search-along-route-api-api
 - baseURL: https://osrmroute.com
   baseurl_source: declared
   description: The Snap to Road API API from osrmroute-com — 1 operation(s) for snap to road api.
   name: osrmroute-com Snap to Road API
+  phrasing_intents:
+  - id: get_snap_to_road
+    intent: Snap GPS points to the road network
+    question: How do I clean up noisy GPS tracking data by snapping points to the nearest road?
+  phrasing_ops: 1
   slug: osrmroute-com-snap-to-road-api-api
 - baseURL: https://osrmroute.com
   baseurl_source: declared
   description: The Solar API API from osrmroute-com — 1 operation(s) for solar api.
   name: osrmroute-com Solar API
+  phrasing_intents:
+  - id: get_solar
+    intent: Get sunrise, sunset and solar times
+    question: When does the sun rise and set at a location on a given day?
+  phrasing_ops: 1
   slug: osrmroute-com-solar-api-api
 - baseURL: https://osrmroute.com
   baseurl_source: declared
   description: The Source Metadata API API from osrmroute-com — 1 operation(s) for source metadata api.
   name: osrmroute-com Source Metadata API
+  phrasing_intents:
+  - id: getSourceMetadata
+    intent: Read source metadata and review counts
+    question: What source metadata is recorded for my OSRMRoute key?
+  phrasing_ops: 1
   slug: osrmroute-com-source-metadata-api-api
 - baseURL: https://osrmroute.com
   baseurl_source: declared
   description: The Static Maps API API from osrmroute-com — 1 operation(s) for static maps api.
   name: osrmroute-com Static Maps API
+  phrasing_intents:
+  - id: createStaticMap
+    intent: Render a static map image
+    question: How do I get a PNG map centered on a location?
+  phrasing_ops: 1
   slug: osrmroute-com-static-maps-api-api
 - baseURL: https://osrmroute.com
   baseurl_source: declared
   description: The Structured Geocoding API API from osrmroute-com — 1 operation(s) for structured geocoding api.
   name: osrmroute-com Structured Geocoding API
+  phrasing_intents:
+  - id: structuredGeocode
+    intent: Geocode an address from its components
+    question: How do I turn a house number and street into a coordinate?
+  phrasing_ops: 1
   slug: osrmroute-com-structured-geocoding-api-api
 - baseURL: https://osrmroute.com
   baseurl_source: declared
   description: The Studio API API from osrmroute-com — 1 operation(s) for studio api.
   name: osrmroute-com Studio API
+  phrasing_intents:
+  - id: listStudioResources
+    intent: List Studio styles and datasets
+    question: Which styles and datasets do I own in Studio?
+  - id: manageStudioResource
+    intent: Create, save or publish a Studio style
+    question: How do I create a new style in Studio?
+  phrasing_ops: 2
   slug: osrmroute-com-studio-api-api
 - baseURL: https://osrmroute.com
   baseurl_source: declared
   description: The Suggest & Retrieve API API from osrmroute-com — 2 operation(s) for suggest & retrieve api.
   name: osrmroute-com Suggest & Retrieve API
+  phrasing_intents:
+  - id: suggestPlaces
+    intent: Get place suggestions and retrieval tokens
+    question: How do I get address suggestions for a place name?
+  - id: retrievePlace
+    intent: Retrieve a place suggestion snapshot
+    question: Can I fetch the full suggestion snapshot behind a retrieval token?
+  phrasing_ops: 2
   slug: osrmroute-com-suggest-retrieve-api-api
 - baseURL: https://osrmroute.com
   baseurl_source: declared
   description: The Text-to-style preview API from osrmroute-com — 1 operation(s) for text-to-style preview.
   name: osrmroute-com Text-to-style preview API
+  phrasing_intents:
+  - id: previewTextStyle
+    intent: Preview a map style from text commands
+    question: 'Can I see how a style command like dark or water #123456 renders before saving it?'
+  phrasing_ops: 1
   slug: osrmroute-com-text-to-style-preview-api
 - baseURL: https://osrmroute.com
   baseurl_source: declared
   description: The Timezone API API from osrmroute-com — 1 operation(s) for timezone api.
   name: osrmroute-com Timezone API
+  phrasing_intents:
+  - id: get_timezone
+    intent: Look up the time zone for a coordinate
+    question: What time zone is a given latitude and longitude in?
+  phrasing_ops: 1
   slug: osrmroute-com-timezone-api-api
 - baseURL: https://osrmroute.com
   baseurl_source: declared
   description: The Trip API (TSP) API from osrmroute-com — 1 operation(s) for trip api (tsp).
   name: osrmroute-com Trip API (TSP) API
+  phrasing_intents:
+  - id: get_trip
+    intent: Order stops into the shortest round trip
+    question: How do I sequence a delivery loop into the shortest round trip?
+  phrasing_ops: 1
   slug: osrmroute-com-trip-api-tsp-api
 - baseURL: https://osrmroute.com
   baseurl_source: declared
   description: The Truck Routing API API from osrmroute-com — 1 operation(s) for truck routing api.
   name: osrmroute-com Truck Routing API
+  phrasing_intents:
+  - id: truckRoute
+    intent: Route a truck with its dimensions and weight
+    question: How do I route a truck that is 12 metres long and weighs 20 tonnes?
+  phrasing_ops: 1
   slug: osrmroute-com-truck-routing-api-api
 artifact_total: 48
 common:
+- group: other
+  href: https://artifacts.apis.io/osrmroute-com/capabilities/osrmroute-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/osrmroute-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/osrmroute-com/agentic-access/osrmroute-com-agentic-access.yml
   title: ''
@@ -455,12 +701,12 @@ overview: 'osrmroute-com publishes 1 API contract, indexed on the [APIs.io](http
   The osrmroute-com catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  osrmroute-com''s developer surface includes CLI, changelog, authentication, documentation, API reference, getting-started guide, support, and 27 more developer resources.'
+  osrmroute-com''s developer surface includes CLI, changelog, authentication, documentation, API reference, getting-started guide, support, and 28 more developer resources.'
 plans:
 - name: osrmroute-com Plans Pricing
   plan_count: 5
   slug: osrmroute-com-plans-pricing
-random_paper: 20
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 58
@@ -476,7 +722,7 @@ rules:
   slug: osrmroute-com-rules
 score:
   band: strong
-  composite: 57.9
+  composite: 58.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -491,22 +737,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 58.09
+    base: 58.19
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.91
+    uncapped: 58.01
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 34
     catalog_earned: 52.8
     catalog_earned_first_party: 12.0
     catalog_gap: 62.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.1
   facets:
     access_clarity: 83.0
     contract_governance: 35.6
     contract_quality: 55.3
-    developer_ergonomics: 75.5
+    developer_ergonomics: 76.0
     discoverability: 64.3
     operational_transparency: 14.3
   needs_work:
@@ -515,7 +761,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 56.6
+  previous_composite: 57.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -538,8 +784,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.3
-  scored_at: '2026-11-28'
+  score: 31.7
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://data.1degree.org/v1
@@ -251,7 +253,7 @@ overview: 'One Degree publishes 1 API contract, indexed on the [APIs.io](https:/
 
 
   One Degree''s developer surface includes documentation, API reference, engineering blog, support, signup flow, authentication, and 23 more developer resources.'
-random_paper: 25
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 104
@@ -267,7 +269,7 @@ rules:
   slug: one-degree-rules
 score:
   band: developing
-  composite: 40.8
+  composite: 40.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -276,9 +278,9 @@ score:
       mean: 13.3
       score: 18.6
       weight: 0.15
-    base: 40.03
+    base: 39.81
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.83
+    uncapped: 40.61
   coverage:
     artifact_dirs: 28
     catalog_earned: 41.5
@@ -286,12 +288,12 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 37.2
     contract_governance: 18.2
     contract_quality: 51.3
-    developer_ergonomics: 48.2
+    developer_ergonomics: 47.1
     discoverability: 73.2
     operational_transparency: 4.8
   jurisdiction:
@@ -317,8 +319,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

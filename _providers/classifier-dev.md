@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: documented
     rate_limit_signal: verified
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 65.1
-  scored_at: '2026-11-28'
+  score: 63.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
@@ -60,37 +62,135 @@ apis:
   baseurl_source: declared
   description: Workspace balance and usage; requires a workspace API key and enabled account access.
   name: classifier-dev Account API
+  phrasing_intents:
+  - id: getAccountBalance
+    intent: Check workspace funds
+    question: How much money is left in my workspace?
+  - id: getAccountUsageSummary
+    intent: Summarize workspace usage
+    question: How many classifications has my workspace used?
+  - id: getAccountUsageTimeseries
+    intent: Chart workspace usage over time
+    question: How has my workspace usage trended hourly?
+  - id: getAccountUsageBreakdown
+    intent: Break down workspace usage
+    question: Which agents use the most classifications?
+  - id: getAccountActivity
+    intent: List recent workspace activity
+    question: What did my workspace do most recently?
+  phrasing_ops: 5
   slug: classifier-dev-account-api
 - baseURL: https://classifier.dev
   baseurl_source: declared
   description: The Classifier.dev API from classifier-dev — 2 operation(s) for classifier.dev.
   name: classifier-dev Classifier.dev API
+  phrasing_intents:
+  - id: classify
+    intent: Classify text into labels
+    question: How do I classify a batch of texts into categories?
+  - id: classifyByPath
+    intent: Classify text against labels
+    question: How do I get one label back for my text, like spam or ham?
+  phrasing_ops: 2
   slug: classifier-dev-classifier-dev-api
 - baseURL: https://classifier.dev
   baseurl_source: declared
   conformant_ops: 1
   description: Sort texts into labels, with a calibrated confidence.
   name: classifier-dev Classify API
+  phrasing_intents:
+  - id: classifySandbox
+    intent: Classify text in the sandbox
+    question: Can I try text classification in a sandbox that keeps my data for training?
+  - id: typeSafeSystemOne
+    intent: Classify text or images with typed answers
+    question: How do I get structured answers back when classifying text or images?
+  - id: listTypeSafeModels
+    intent: List models compatible with TypeSafe
+    question: Which models does the TypeSafe-compatible system one endpoint support?
+  - id: createLongContextJob
+    intent: Create a long-context classification job
+    question: How do I start a long-context classification job for a large document?
+  - id: uploadLongContextPart
+    intent: Upload a part of a long-context job
+    question: How do I upload the next part of a long-context classification job?
+  - id: getLongContextJob
+    intent: Check a long-context job's status
+    question: Has my long-context classification job finished?
+  - id: finishLongContextJob
+    intent: Run the final judgment on a long-context job
+    question: How do I settle the final charge on a long-context classification job?
+  - id: cancelLongContextJob
+    intent: Cancel a long-context job and refund it
+    question: Can I cancel a long-context classification job I started?
+  phrasing_ops: 11
   slug: classifier-dev-classify-api
 - baseURL: https://classifier.dev
   baseurl_source: declared
   conformant_ops: 5
   description: Documentation served over HTTP.
   name: classifier-dev Docs API
+  phrasing_intents:
+  - id: getHealth
+    intent: Check the API is up and running
+    question: Is the classifier API up and reachable?
+  - id: listDocSections
+    intent: List documentation sections
+    question: How do I walk through every section of the classifier documentation?
+  - id: getAgentIndex
+    intent: Get the machine-readable API index
+    question: Where can an agent find every endpoint, limit and document in one place?
+  - id: getDocs
+    intent: Read the classifier documentation
+    question: What does the classifier documentation say?
+  - id: getBenchmark
+    intent: Read the model accuracy and cost benchmark
+    question: How accurate and fast are the classifier models?
+  phrasing_ops: 5
   slug: classifier-dev-docs-api
 - baseURL: https://classifier.dev
   baseurl_source: declared
   conformant_ops: 1
   description: 'Structured feedback from agents (feedback.now protocol): submit, then poll a receipt.'
   name: classifier-dev Feedback API
+  phrasing_intents:
+  - id: submitFeedback
+    intent: Report a problem, suggestion or testimonial
+    question: How do I report a bug or feature suggestion from my agent?
+  - id: submitObservation
+    intent: Send a quick observation
+    question: Can I send a short note about an agent's behavior without attaching evidence?
+  - id: getFeedbackPolicy
+    intent: List accepted feedback categories and evidence types
+    question: What categories and severities does feedback now accept?
+  - id: addFeedbackAttachments
+    intent: Add evidence to a submitted feedback report
+    question: Can I add more evidence to a feedback report after it's submitted?
+  - id: getReceipt
+    intent: Poll a feedback receipt
+    question: Has my feedback report been scored yet?
+  phrasing_ops: 5
   slug: classifier-dev-feedback-api
 - baseURL: https://classifier.dev
   baseurl_source: declared
   description: The Subscribe API from classifier-dev — 2 operation(s) for subscribe.
   name: classifier-dev Subscribe API
+  phrasing_intents:
+  - id: subscribeToUpdates
+    intent: Subscribe an inbox to product updates
+    question: How do I get product roadmap updates sent to my inbox?
+  - id: confirmSubscription
+    intent: Confirm an inbox for product updates
+    question: How do I confirm my mailbox ownership for product updates?
+  phrasing_ops: 2
   slug: classifier-dev-subscribe-api
-artifact_total: 26
+artifact_total: 25
 common:
+- group: other
+  href: https://artifacts.apis.io/classifier-dev/capabilities/classifier-dev-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/classifier-dev-capability-edges.yml
 - group: auth
   href: https://artifacts.apis.io/classifier-dev/well-known/classifier-dev-cal-security.txt
   title: ''
@@ -286,6 +386,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/classifier-dev-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://classifier.dev/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://classifier.dev/.well-known/skills/index.json
 created: '2026-10-29'
 description: classifier.dev provides a zero‑shot text classification API over plain HTTP. Users can submit raw text, URLs, or structured questions and receive classification labels without any API key, account, or authentication. The service offers a free tier with per‑IP limits and paid plans for higher usage, workspace keys, and billing. An OpenAPI 3.1 description is available at /openapi.json and a short index at /llms.txt. Documentation and developer resources are at /developers, pricing at /pricing, terms at /terms, and privacy at /privacy. The platform supports data‑sharing opt‑out via request parameters or headers. Hosted at classifier.dev with source linked to a GitHub organization.
 finops:
@@ -342,12 +450,12 @@ overview: 'classifier-dev publishes 1 API contract, indexed on the [APIs.io](htt
   The classifier-dev catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  classifier-dev''s developer surface includes CLI, authentication, getting-started guide, documentation, API reference, pricing, and 35 more developer resources.'
+  classifier-dev''s developer surface includes CLI, authentication, getting-started guide, documentation, API reference, pricing, and 38 more developer resources.'
 plans:
 - name: classifier-dev Plans Pricing
   plan_count: 5
   slug: classifier-dev-plans-pricing
-random_paper: 21
+random_paper: 25
 rate_limits:
 - limit_count: 6
   name: classifier-dev Rate Limits
@@ -365,21 +473,16 @@ rules:
     info: 3
     warn: 12
   slug: classifier-dev-rules
-scopes:
-- name: classifier-dev Scopes
-  scope_count: 0
-  slug: classifier-dev-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: exemplar
-  composite: 68.7
+  composite: 67.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.33
+      contribution: 1.97
       facet: regulatory
       mean: 15.1
-      score: 37.3
+      score: 28.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -387,22 +490,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 66.11
+    base: 66.25
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.73
+    uncapped: 67.51
   coverage:
-    artifact_dirs: 43
+    artifact_dirs: 45
     catalog_earned: 89.8
     catalog_earned_first_party: 24.0
     catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: -1.2
   facets:
     access_clarity: 83.0
     contract_governance: 22.0
     contract_quality: 74.6
-    developer_ergonomics: 70.7
+    developer_ergonomics: 71.4
     discoverability: 85.0
     operational_transparency: 42.9
   needs_work:
@@ -411,7 +514,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 67.5
+  previous_composite: 68.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -427,9 +530,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 37.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 28.2
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

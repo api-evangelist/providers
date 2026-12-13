@@ -39,11 +39,10 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 17.8
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 api_count: 1
 apis:
 - description: 'MailTempo API as documented publicly: 8 operations. Contract generated from the documentation by API Evangelist (2026-11-17); not the provider''s own document.'
@@ -136,7 +135,7 @@ overview: 'MailTempo is listed with 1 API on the [APIs.io](https://apis.io/) net
 
 
   The MailTempo catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.'
-random_paper: 6
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 73
@@ -152,7 +151,7 @@ rules:
   slug: mailtempo-com-rules
 score:
   band: emerging
-  composite: 12.4
+  composite: 11.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -161,9 +160,9 @@ score:
       mean: 15.1
       score: 4.9
       weight: 0.15
-    base: 13.97
+    base: 13.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 12.44
+    uncapped: 11.61
   coverage:
     artifact_dirs: 16
     catalog_earned: 41.2
@@ -171,15 +170,13 @@ score:
     catalog_gap: 73.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 18.4
+    contract_quality: 16.4
     developer_ergonomics: 9.5
-    discoverability: 48.3
+    discoverability: 45.0
     operational_transparency: 0.0
-  previous_composite: 12.4
   provenance:
     conformance: derived
     contracts:
@@ -194,9 +191,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 4.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

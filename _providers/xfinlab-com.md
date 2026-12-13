@@ -1,0 +1,179 @@
+---
+access_model:
+  confidence: low
+  label: Free
+  onboarding: unknown
+  pricing: free
+  public: false
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    cli: na
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 0.0
+  scored_at: '2026-12-12'
+api_count: 0
+artifact_total: 2
+common:
+- group: commercial
+  href: https://artifacts.apis.io/xfinlab-com/plans/xfinlab-com-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/xfinlab-com-plans-pricing.yml
+- group: agent
+  href: https://artifacts.apis.io/xfinlab-com/llms/xfinlab-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/xfinlab-com-llms.txt
+- group: other
+  href: https://artifacts.apis.io/xfinlab-com/hosts/xfinlab-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/xfinlab-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/xfinlab-com/vendors/xfinlab-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/xfinlab-com-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.xfinlab.com/terms.html
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.xfinlab.com/privacy.html
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.xfinlab.com/pricing.html
+- group: auth
+  href: https://artifacts.apis.io/xfinlab-com/security/xfinlab-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/xfinlab-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://xfinlab.com/
+coverage:
+  checked: '2026-11-29'
+  detail: No public API documentation or machine-readable contract was found on the provider's sites.
+  evidence:
+  - status: 404
+    url: https://api.xfinlab.com/openapi.json
+  reason: no-developer-program
+  state: none
+created: '2026-11-28'
+description: XFINLAB provides AI-driven market data and analytics tools for investors and traders. The platform offers real-time AI analysis, chat-based insights, portfolio screening, chart analysis, and a suite of financial modeling engines. It aims to democratize advanced quantitative research with accessible web interfaces and API access for developers.
+layout: provider
+modified: '2026-11-28'
+name: XFINLAB
+nav: Providers
+network: true
+overview: 'XFINLAB is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Finance, Artificial Intelligence, Market Data, Analytics, and Trading.
+
+
+  XFINLAB''s developer surface includes pricing and 8 more developer resources.'
+plans:
+- name: XFINLAB Plans Pricing
+  plan_count: 1
+  slug: xfinlab-com-plans-pricing
+random_paper: 12
+score:
+  band: emerging
+  composite: 12.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.28
+      facet: regulatory
+      mean: 20.6
+      score: 12.1
+      weight: 0.15
+    base: 13.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.43
+  coverage:
+    artifact_dirs: 9
+    catalog_earned: 33.0
+    catalog_earned_first_party: 8.0
+    catalog_gap: 82.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 42.6
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 0.0
+    discoverability: 51.8
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 12.4
+  provenance:
+    mcp: derived
+  regulatory:
+    applies: true
+    matched_via: tags
+    regime: Securities & Market Data
+    regime_id: securities_market_data
+    score: 12.1
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: XFINLAB Domain Security
+  slug: xfinlab-com-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: xfinlab-com
+tags:
+- Finance
+- Artificial Intelligence
+- Market Data
+- Analytics
+- Trading
+website: https://xfinlab.com/
+---

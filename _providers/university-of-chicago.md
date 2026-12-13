@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.6
-  scored_at: '2026-11-28'
+  score: 33.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 95
   human_in_the_loop: 1
@@ -534,6 +536,18 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/university-of-chicago-privacy-policy.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/uchicago-library/Lib-Skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/uchicago-library/libapps-mcp
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/uchicago-library/Lib-Bot
 created: '2026-06-03'
 description: 'The University of Chicago is a private research university in Chicago, Illinois, founded in 1890. It operates no central developer portal and publishes no institution-wide API programme, and the one gated portal it does run — an Azure API Management front end for Azure OpenAI at ai-api-portal-dev.uchicago.edu — serves a certificate that does not match its own hostname and, with verification disabled, answers a bare Azure Application Gateway 404, so it is not a public surface. What it does operate is unusually real for a university, because UChicago is a genuine PRODUCER of open-source data infrastructure rather than only a buyer of it: the Center for Translational Data Science (CTDS, github.com/uc-cdis) authors the Gen3 data-commons platform and runs its own reference commons at gen3.datacommons.io, a domain registered to CDIS at the University. The OpenAPI documents in this repository are CTDS''s own contracts (info.contact cdis@uchicago.edu, termsOfService cdis.uchicago.edu),
   not a vendor''s running under the institution''s name. Alongside that the institution operates a Shibboleth identity provider whose InCommon SAML metadata is public (entityID urn:mace:incommon:uchicago.edu), Knowledge@UChicago on self-hosted InvenioRDM 13.1 with a live REST API and an OAI-PMH 2.0 responder advertising DataCite metadata, the OCHRE ancient-studies data service, and IIIF Presentation 3.0 and Image 2.0 endpoints for library digital collections. Course catalog and registrar data remain behind PeopleSoft authentication, the VuFind catalog API is deployed with its API permissions denied, and there is no open-data portal — data.uchicago.edu is the Office of Institutional Analysis''s reporting site, not a machine-readable catalog.'
@@ -593,12 +607,12 @@ overview: 'University of Chicago publishes 5 API contracts, indexed on the [APIs
   The University of Chicago catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  University of Chicago''s developer surface includes engineering blog, GitHub presence, support, documentation, API reference, authentication, and 27 more developer resources.'
+  University of Chicago''s developer surface includes engineering blog, GitHub presence, support, documentation, API reference, authentication, and 30 more developer resources.'
 plans:
 - name: University of Chicago Plans Pricing
   plan_count: 2
   slug: university-of-chicago-plans-pricing
-random_paper: 11
+random_paper: 15
 rate_limits:
 - limit_count: 1
   name: University of Chicago Rate Limits
@@ -633,7 +647,7 @@ scopes:
   summary_line: 3 scopes · authorizationCode
 score:
   band: thin
-  composite: 37.4
+  composite: 37.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -648,9 +662,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 35.6
+    base: 35.74
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.44
+    uncapped: 37.58
   coverage:
     artifact_dirs: 26
     catalog_earned: 59.8
@@ -658,12 +672,12 @@ score:
     catalog_gap: 55.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 8.5
     contract_governance: 23.5
     contract_quality: 58.4
-    developer_ergonomics: 40.5
+    developer_ergonomics: 41.2
     discoverability: 71.4
     operational_transparency: 9.5
   jurisdiction:
@@ -688,8 +702,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 20.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

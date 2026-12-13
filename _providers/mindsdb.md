@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.8
-  scored_at: '2026-11-28'
+  score: 9.0
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: SQL-over-HTTP query engine plus RESTful resources for projects, databases, knowledge bases, tables, views, files, jobs, and AI agents. Self-hosted by default (http://127.0.0.1:47334); MindsDB Cloud is
@@ -194,6 +196,18 @@ common:
   title: ''
   type: DataLicense
   url: data-license/mindsdb-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/mindsdb/anton
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/mindsdb/claude-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/mindsdb/cowork-server
 created: '2026-07-17'
 description: MindsDB is an open-source (MIT) AI data platform and semantic query engine that lets AI agents securely query, transform, and act on data from any datasource using SQL. It connects to 200+ databases, applications, and vector stores, builds knowledge bases for hybrid vector + keyword search, trains and serves models, and runs open-source AI agents and automated jobs — all through a SQL-over-HTTP REST API, the MySQL wire protocol, official Python and JavaScript SDKs, and a first-party Model Context Protocol (MCP) server. The company now operates as MindsHub (mindshub.ai), a unified AI workspace where knowledge workers delegate multi-step projects to agents, all built on the MindsDB engine. Originally surfaced as a Benchmark portfolio company; enriched by the API Evangelist pipeline.
 image: https://github.com/mindsdb.png
@@ -209,7 +223,7 @@ network: true
 overview: 'MindsDB is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Machine Learning, AI Agents, and Data.
 
 
-  MindsDB''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 24 more developer resources.'
+  MindsDB''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 27 more developer resources.'
 plans:
 - name: MindsDB Plans Pricing
   plan_count: 21
@@ -217,7 +231,7 @@ plans:
 random_paper: 9
 score:
   band: thin
-  composite: 33.6
+  composite: 34.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -226,9 +240,9 @@ score:
       mean: 15.1
       score: 17.3
       weight: 0.15
-    base: 33.26
+    base: 34.32
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.59
+    uncapped: 34.65
   coverage:
     artifact_dirs: 22
     catalog_earned: 49.0
@@ -236,12 +250,12 @@ score:
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 70.2
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 45.2
+    developer_ergonomics: 50.5
     discoverability: 71.7
     operational_transparency: 19.0
   previous_composite: 33.6
@@ -254,8 +268,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.0
-  scored_at: '2026-11-28'
+  score: 16.1
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Illustrated guides for connecting Casii remote MCP from various AI clients.
@@ -153,7 +155,7 @@ plans:
 - name: Casii Plans Pricing
   plan_count: 3
   slug: casii-io-plans-pricing
-random_paper: 2
+random_paper: 26
 score:
   band: emerging
   composite: 25.8
@@ -165,9 +167,9 @@ score:
       mean: 15.1
       score: 25.5
       weight: 0.15
-    base: 24.28
+    base: 24.2
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.83
+    uncapped: 25.76
   coverage:
     artifact_dirs: 11
     catalog_earned: 44.0
@@ -180,7 +182,7 @@ score:
     access_clarity: 61.7
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 16.0
+    developer_ergonomics: 15.6
     discoverability: 75.0
     operational_transparency: 9.5
   needs_work:
@@ -199,8 +201,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 25.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -16,12 +16,14 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
@@ -44,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.5
-  scored_at: '2026-11-28'
+  score: 39.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -164,6 +167,14 @@ common:
   title: ''
   type: Blog
   url: https://bonusly.com/blog
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/bonusly/bonusly-claude-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/bonusly/thingie
 created: '2026-07-10'
 description: Bonusly is an employee recognition and rewards platform that lets coworkers give each other small, frequent, public bonuses tied to company values, which recipients redeem for gift cards, custom rewards, donations, and more. The Bonusly REST API (base https://bonus.ly/api/v1) exposes the same surface the product is built on - bonuses, users, the reward catalog, redemptions, awards, company settings, and analytics - authenticated with a Bearer personal access token. API access is available on paid plans; tokens are minted by admins with fine-grained read / write / administer scopes.
 finops:
@@ -190,12 +201,12 @@ overview: 'Bonusly publishes 1 API contract, indexed on the [APIs.io](https://ap
   The Bonusly catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Bonusly''s developer surface includes authentication, documentation, engineering blog, and 9 more developer resources.'
+  Bonusly''s developer surface includes authentication, documentation, engineering blog, and 11 more developer resources.'
 plans:
 - name: Bonusly Plans Pricing
   plan_count: 4
   slug: bonusly-plans-pricing
-random_paper: 0
+random_paper: 24
 rate_limits:
 - limit_count: 3
   name: Bonusly Rate Limits
@@ -215,7 +226,7 @@ rules:
   slug: bonusly-rules
 score:
   band: thin
-  composite: 28.8
+  composite: 29.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -230,9 +241,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 31.41
+    base: 32.55
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.77
+    uncapped: 29.91
   coverage:
     artifact_dirs: 18
     catalog_earned: 47.5
@@ -240,12 +251,12 @@ score:
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 6.4
     contract_governance: 13.6
     contract_quality: 57.8
-    developer_ergonomics: 25.0
+    developer_ergonomics: 30.7
     discoverability: 75.0
     operational_transparency: 11.9
   previous_composite: 28.8
@@ -263,8 +274,8 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 5.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

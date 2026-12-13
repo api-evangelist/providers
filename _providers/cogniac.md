@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 8.8
-  scored_at: '2026-11-28'
+  score: 11.0
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'Multi-tenant REST API for the Cogniac computer-vision platform (CloudCore): manage tenants, applications, subjects, media, detections, EdgeFlow/CloudFlow appliances, network cameras, deployment groups'
@@ -177,6 +179,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/cogniac-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/cogniac/skills
 created: '2026-07-17'
 description: Cogniac is a low-code enterprise AI computer-vision platform that turns visual data from cameras and image/video streams into automated visual inspection and defect detection across manufacturing, transportation, logistics, and government operations. Its cloud platform (CloudCore) exposes a multi-tenant public REST API at api.cogniac.io covering tenants, applications (classification, box/point detection, http_input, camera_capture, and integration types), subjects, media, detections, on-premise EdgeFlow GPU appliances, cloud-hosted CloudFlow, network cameras, deployment groups, and workflows. Cogniac ships an official Python SDK and CLI (plus an archived C# SDK) and a provider-published agent skill, and is SOC 2 compliant.
 image: https://github.com/Cogniac.png
@@ -188,11 +194,11 @@ network: true
 overview: 'Cogniac is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Computer Vision, Artificial Intelligence, Machine Learning, and Visual Inspection.
 
 
-  Cogniac''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, CLI, authentication, and 21 more developer resources.'
-random_paper: 22
+  Cogniac''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, CLI, authentication, and 22 more developer resources.'
+random_paper: 24
 score:
   band: thin
-  composite: 29.5
+  composite: 29.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -201,9 +207,9 @@ score:
       mean: 15.1
       score: 17.3
       weight: 0.15
-    base: 29.13
+    base: 29.35
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.46
+    uncapped: 29.68
   coverage:
     artifact_dirs: 20
     catalog_earned: 37.0
@@ -211,12 +217,12 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 52.4
+    developer_ergonomics: 53.5
     discoverability: 73.2
     operational_transparency: 4.8
   previous_composite: 29.5
@@ -229,8 +235,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.3
-  scored_at: '2026-11-28'
+  score: 35.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -429,12 +431,47 @@ apis:
   description: workflow entity resources exposed by the NAIC JSON:API.
   name: NAIC Workflow API
   slug: naic-workflow-api
-artifact_total: 86
+artifact_total: 90
 collections:
 - collection_type: open
   name: NAIC Content JSON:API
   slug: open-naic-content-jsonapi
 common:
+- group: design
+  href: https://artifacts.apis.io/naic/rules/naic-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/naic-rules.yml
+- group: design
+  href: https://artifacts.apis.io/naic/json-ld/naic-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/naic-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/naic/vocabulary/naic-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/naic-vocabulary.yml
+- group: operate
+  href: https://artifacts.apis.io/naic/lifecycle/naic-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/naic-lifecycle.yml
+- group: other
+  href: https://artifacts.apis.io/naic/overlays/naic-base-field-override-api-certification-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/naic-base-field-override-api-certification-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/naic/hosts/naic-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/naic-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/naic/vendors/naic-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/naic-vendors.yml
 - group: agent
   href: https://artifacts.apis.io/naic/agentic-access/naic-agentic-access.yml
   title: ''
@@ -450,11 +487,6 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/naic-llms.txt
-- group: auth
-  href: https://artifacts.apis.io/naic/authentication/naic-authentication.yml
-  title: ''
-  type: Authentication
-  url: authentication/naic-authentication.yml
 - group: design
   href: https://artifacts.apis.io/naic/conventions/naic-conventions.yml
   title: ''
@@ -595,6 +627,21 @@ examples:
   name: NAIC Taxonomy States Alabama Example
   slug: naic-taxonomy-states-alabama-example
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/apis-json-logo.jpg
+json_schemas:
+- name: CollectionDocument
+  property_count: 5
+  slug: naic-collection-document
+- name: IndividualDocument
+  property_count: 4
+  slug: naic-individual-document
+- name: ResourceIndex
+  property_count: 3
+  slug: naic-resource-index
+jsonld:
+- class_count: 9
+  name: Naic Context
+  property_count: 15
+  slug: naic-context
 layout: provider
 modified: '2026-07-25'
 name: NAIC
@@ -603,11 +650,11 @@ network: true
 overview: 'NAIC is listed with 73 APIs on the [APIs.io](https://apis.io/) network, including Action API, Base Field Override API, Block API, and 70 more. Tagged areas include Insurance, United States, Regulator, Market Infrastructure, and Insurance Regulation.
 
 
-  The NAIC catalog on APIs.io includes 1 Spectral governance ruleset.
+  The NAIC catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  NAIC''s developer surface includes authentication, code examples, engineering blog, documentation, developer portal, support, and 25 more developer resources.'
-random_paper: 21
+  NAIC''s developer surface includes code examples, engineering blog, documentation, developer portal, support, and 32 more developer resources.'
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -623,33 +670,33 @@ rules:
   slug: naic-rules
 score:
   band: thin
-  composite: 34.3
+  composite: 37.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.01
+      contribution: -0.78
       facet: regulatory
       mean: 16.6
-      score: 16.7
+      score: 11.4
       weight: 0.15
-    base: 34.32
+    base: 37.8
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.34
+    uncapped: 37.02
   coverage:
-    artifact_dirs: 26
-    catalog_earned: 44.5
+    artifact_dirs: 33
+    catalog_earned: 65.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 55.5
+    catalog_gap: 34.3
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.7
   facets:
     access_clarity: 56.5
-    contract_governance: 18.2
-    contract_quality: 20.0
-    developer_ergonomics: 39.9
+    contract_governance: 22.0
+    contract_quality: 34.8
+    developer_ergonomics: 31.9
     discoverability: 78.6
-    operational_transparency: 0.0
+    operational_transparency: 7.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -667,15 +714,15 @@ score:
       marker_coverage: 100.0
       total: 73
     mcp: derived
-    skills: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 16.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 11.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
@@ -690,14 +737,14 @@ security:
 - kind: domain-security
   name: NAIC Domain Security
   slug: naic-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 skill_count: 3
 skills:
-- name: Discover and query the NAIC JSON:API safely
+- name: discover-and-query-the-naic-json-api-safely
   slug: naic-jsonapi-discovery
-- name: Look up an NAIC model law
+- name: look-up-an-naic-model-law
   slug: naic-model-law-lookup
-- name: Pull the state insurance regulator directory
+- name: pull-the-state-insurance-regulator-directory
   slug: naic-state-regulator-directory
 slug: naic
 tags:

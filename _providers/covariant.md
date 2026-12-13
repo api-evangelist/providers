@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,10 +42,35 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 2
 common:
+- group: design
+  href: https://artifacts.apis.io/covariant/json-ld/covariant-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/covariant-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/covariant/vocabulary/covariant-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/covariant-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/covariant/hosts/covariant-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/covariant-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/covariant/integrations/covariant-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/covariant-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/covariant/vendors/covariant-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/covariant-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/covariant/security/covariant-domain-security.yml
   title: ''
@@ -53,58 +80,6 @@ common:
   title: ''
   type: Website
   url: https://covariant.ai
-- group: other
-  title: ''
-  type: CovariantBrain
-  url: https://covariant.ai/covariant-brain/
-- group: other
-  title: ''
-  type: Research
-  url: https://covariant.ai/research/
-- group: company
-  title: ''
-  type: About
-  url: https://covariant.ai/about-us/
-- group: other
-  title: ''
-  type: Resources
-  url: https://covariant.ai/resources/
-- group: other
-  title: ''
-  type: AutomationSolutions
-  url: https://covariant.ai/resources/automation-solutions/
-- group: company
-  title: ''
-  type: Blog
-  url: https://covariant.ai/resources/blog/
-- group: other
-  title: ''
-  type: Insights
-  url: https://covariant.ai/insights/
-- group: other
-  title: ''
-  type: GoodsToPersonPicking
-  url: https://covariant.ai/robotic-goods-to-person-picking/
-- group: other
-  title: ''
-  type: Depalletization
-  url: https://covariant.ai/robotic-depalletization/
-- group: other
-  title: ''
-  type: RFM1Announcement
-  url: https://covariant.ai/covariant-introduces-rfm-1-to-give-robots-the-human-like-ability-to-reason/
-- group: company
-  title: ''
-  type: KNAPPPartnership
-  url: https://covariant.ai/knapp-and-covariant-extend-their-success-story/
-- group: operate
-  title: ''
-  type: Contact
-  url: https://covariant.ai/contact/
-- group: company
-  title: ''
-  type: LinkedIn
-  url: https://www.linkedin.com/company/covariantai
 - group: company
   title: ''
   type: Twitter
@@ -125,6 +100,14 @@ common:
   title: ''
   type: AmazonLicensingNews
   url: https://www.geekwire.com/2024/amazon-hires-covariant-founders-inks-licensing-deal-with-robotics-ai-startup-in-latest-reverse-acquihire-deal/
+coverage:
+  checked: '2026-12-08'
+  detail: No machine‑readable API specification was discovered on covariant.ai or api.covariant.ai.
+  evidence:
+  - status: 200
+    url: https://covariant.ai
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-05-24'
 description: Covariant is an Emeryville, California warehouse-robotics AI company founded in 2017 (originally as Embodied Intelligence) by UC Berkeley professor Pieter Abbeel and his former students Peter Chen, Rocky Duan, and Tianhao Zhang. The company builds the Covariant Brain, a universal AI platform that enables industrial picking robots to handle virtually any SKU regardless of shape, size, or packaging, and in March 2024 it introduced RFM-1 (Robotics Foundation Model 1), an 8-billion-parameter multimodal transformer trained on text, images, video, robot actions, and numerical sensor readings to give robots human-like reasoning over the physical world. Covariant ships AI-powered solutions for order picking, sortation, item induction, kitting, depalletization, and goods-to-person workflows, delivered through long-running integration partnerships with KNAPP (Pick-it-Easy Robot, since 2020) and ABB (warehouse robotics, since 2020), as well as deployments with retailers and logistics providers
   worldwide. In August 2024, Amazon announced a non-exclusive license to Covariant's robotic foundation models and hired its three co-founders along with roughly a quarter of its workforce in a reverse-acquihire arrangement; Covariant continues to operate independently under COO-turned-CEO Ted Stinson and co-founder Tianhao Zhang. The Covariant Brain and RFM-1 are proprietary, deployed on-premise on partner robotics hardware, and the company has no public developer API, SDK, open-source release, or third-party developer program.
@@ -142,14 +125,11 @@ network: true
 overview: 'Covariant is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Robotics, Warehouse Robotics, Warehouse Automation, Industrial Robotics, and AI Robotics.
 
 
-  The Covariant catalog on APIs.io includes 1 JSON-LD context.
-
-
-  Covariant''s developer surface includes engineering blog and 19 more developer resources.'
-random_paper: 5
+  The Covariant catalog on APIs.io includes 1 JSON-LD context.'
+random_paper: 15
 score:
   band: minimal
-  composite: 7.2
+  composite: 8.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -158,34 +138,35 @@ score:
       mean: 17.9
       score: 4.9
       weight: 0.15
-    base: 9.2
+    base: 10.83
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 7.25
+    uncapped: 8.88
   coverage:
-    artifact_dirs: 7
-    catalog_earned: 38.0
+    artifact_dirs: 12
+    catalog_earned: 42.5
     catalog_earned_first_party: 0.0
-    catalog_gap: 77.0
+    catalog_gap: 72.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.7
   facets:
     access_clarity: 0.0
-    contract_governance: 0.0
+    contract_governance: 13.6
     contract_quality: 17.5
     developer_ergonomics: 0.0
     discoverability: 48.2
     operational_transparency: 0.0
   previous_composite: 7.2
-  provenance: null
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 4.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

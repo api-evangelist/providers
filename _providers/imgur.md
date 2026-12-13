@@ -1,23 +1,28 @@
 ---
 access_model:
-  confidence: low
-  label: Freemium
-  onboarding: unknown
+  confidence: medium
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
   pricing: freemium
   public: false
   source:
   - plans
+  - authentication
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
-    agentic_access: false
+    agent_skills: documented
+    agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -32,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -40,8 +46,15 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.8
-  scored_at: '2026-11-28'
+  score: 26.6
+  scored_at: '2026-12-12'
+agentic_access:
+- acting_count: 18
+  human_in_the_loop: 0
+  name: Imgur Agentic Access
+  operation_count: 45
+  slug: imgur-agentic-access
+  summary_line: 45 operations · 18 acting
 api_count: 1
 apis:
 - baseURL: https://api.imgur.com/3/
@@ -240,7 +253,7 @@ apis:
     question: How do I see the gallery for a topic?
   phrasing_ops: 2
   slug: imgur-topic-api
-artifact_total: 68
+artifact_total: 74
 collections:
 - collection_type: open
   name: Imgur Account API
@@ -273,6 +286,75 @@ collections:
   name: Imgur Topic API
   slug: open-imgur-topic-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/imgur/agentic-access/imgur-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/imgur-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/imgur/rules/imgur-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/imgur-rules.yml
+- group: design
+  href: https://artifacts.apis.io/imgur/rules/imgur-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/imgur-jsonschema-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/imgur/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/imgur/data-model/imgur-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/imgur-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/imgur/conformance/imgur-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/imgur-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/imgur/overlays/imgur-account-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/imgur-account-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/imgur/well-known/imgur-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/imgur-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/imgur/hosts/imgur-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/imgur-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/imgur/integrations/imgur-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/imgur-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/imgur/vendors/imgur-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/imgur-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/imgur/packages/imgur-packages.yml
+  title: ''
+  type: Packages
+  url: packages/imgur-packages.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.imgur.com/
+- group: auth
+  href: https://artifacts.apis.io/imgur/authentication/imgur-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/imgur-authentication.yml
 - group: other
   href: https://artifacts.apis.io/imgur/capabilities/imgur-capability-edges.yml
   title: ''
@@ -402,6 +484,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/imgur-data-license.yml
+coverage:
+  checked: '2026-12-09'
+  detail: Imgur's developer documentation at https://apidocs.imgur.com/ is a JavaScript‑rendered Single Page Application, so no OpenAPI/GraphQL/etc. could be fetched.
+  evidence:
+  - status: 200
+    url: https://apidocs.imgur.com/
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-05-28'
 description: Imgur is a popular image and album hosting platform whose REST API (v3) exposes the full platform — upload, retrieve, vote, comment, gallery, account, tags, topics — over HTTP/JSON. Anonymous reads/writes are supported with a Client-ID; per-user actions use OAuth2 access tokens. Commercial use is routed through RapidAPI's metered tiers.
 examples:
@@ -520,12 +610,12 @@ overview: 'Imgur publishes 1 API contract, indexed on the [APIs.io](https://apis
   The Imgur catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Imgur''s developer surface includes developer portal, documentation, support, engineering blog, Stack Overflow tag, and 24 more developer resources.'
+  Imgur''s developer surface includes authentication, developer portal, documentation, support, engineering blog, Stack Overflow tag, and 37 more developer resources.'
 plans:
 - name: Imgur Plans Pricing
   plan_count: 4
   slug: imgur-plans-pricing
-random_paper: 2
+random_paper: 16
 rate_limits:
 - limit_count: 4
   name: Imgur Rate Limits
@@ -554,16 +644,21 @@ rules:
     info: 0
     warn: 5
   slug: imgur-rules
+scopes:
+- name: Imgur Scopes
+  scope_count: 0
+  slug: imgur-scopes
+  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 47.9
+  composite: 51.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 1.99
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 28.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -571,49 +666,65 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 48.09
+    base: 50.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.91
+    uncapped: 51.9
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 41
     catalog_earned: 72.0
     catalog_earned_first_party: 0.0
     catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 4.0
   facets:
     access_clarity: 48.9
-    contract_governance: 27.3
+    contract_governance: 31.8
     contract_quality: 67.5
-    developer_ergonomics: 50.0
+    developer_ergonomics: 50.6
     discoverability: 66.1
-    operational_transparency: 11.9
+    operational_transparency: 26.2
   previous_composite: 47.9
   provenance:
+    agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 10
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 28.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/imgur/imgur-2026-06-20T183301.png
 security:
+- kind: authentication
+  name: Imgur Authentication
+  slug: imgur-authentication
+  summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
   name: Imgur Domain Security
   slug: imgur-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
+skill_count: 3
+skills:
+- name: imgur-album-crud
+  slug: imgur-album-crud
+- name: imgur-gallery-search-and-view
+  slug: imgur-gallery-search-and-view
+- name: imgur-get-notifications
+  slug: imgur-get-notifications
 slug: imgur
 solutions:
 - description: Client-ID based, non-commercial use within daily/hourly quotas at $0.

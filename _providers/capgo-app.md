@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: deployed
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 53.5
-  scored_at: '2026-11-28'
+  score: 52.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 2
@@ -95,6 +97,11 @@ apis:
   slug: capgo-app-statistics-api
 artifact_total: 36
 common:
+- group: other
+  href: https://artifacts.apis.io/capgo-app/capabilities/capgo-app-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/capgo-app-capability-edges.yml
 - group: start
   title: ''
   type: GettingStarted
@@ -283,6 +290,22 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/capgo-app-eligibility.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/cap-go/capgo-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/cap-go/website
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/cap-go/cursor-capgo-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://capgo.app/.well-known/agent-skills/index.json
 created: '2026-11-04'
 description: Capgo provides a platform to build Capacitor and Ionic apps using AI agents, offering features such as native iOS and Android builds, store publishing, live updates, and integration with MCP skills. The service enables developers to streamline app development and deployment with AI-powered assistance, targeting modern mobile app workflows.
 finops:
@@ -362,12 +385,12 @@ overview: 'Capgo publishes 1 API contract, indexed on the [APIs.io](https://apis
   The Capgo catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Capgo''s developer surface includes getting-started guide, CLI, pricing, changelog, signup flow, authentication, documentation, and 34 more developer resources.'
+  Capgo''s developer surface includes getting-started guide, CLI, pricing, changelog, signup flow, authentication, documentation, and 39 more developer resources.'
 plans:
 - name: Capgo Plans Pricing
   plan_count: 8
   slug: capgo-app-plans-pricing
-random_paper: 4
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 107
@@ -388,7 +411,7 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: exemplar
-  composite: 74.2
+  composite: 74.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -403,25 +426,25 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 68.72
+    base: 68.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 74.24
+    uncapped: 74.4
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 36
     catalog_earned: 77.8
     catalog_earned_first_party: 12.0
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.2
   facets:
     access_clarity: 95.7
     contract_governance: 22.0
     contract_quality: 78.3
-    developer_ergonomics: 66.1
+    developer_ergonomics: 66.9
     discoverability: 85.7
     operational_transparency: 42.9
-  previous_composite: 73.0
+  previous_composite: 74.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -438,12 +461,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 41.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 22.2
+screenshot: https://apis.io/screenshots/capgo-app/capgo-app-2026-12-08T195334.png
 security:
 - kind: authentication
   name: Capgo Authentication

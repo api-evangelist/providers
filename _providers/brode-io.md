@@ -1,15 +1,15 @@
 ---
 access_model:
   confidence: low
-  label: Free · Open access
-  onboarding: open
+  label: Free
+  onboarding: unknown
   pricing: free
-  public: true
+  public: false
   source:
   - plans
   - security
   trial: false
-  try_now: true
+  try_now: false
 agent_readiness:
   band: human-only
   dimensions:
@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 2
 common:
@@ -134,7 +136,7 @@ plans:
 - name: Brode Plans Pricing
   plan_count: 4
   slug: brode-io-plans-pricing
-random_paper: 5
+random_paper: 1
 score:
   band: emerging
   composite: 19.8
@@ -146,9 +148,9 @@ score:
       mean: 15.1
       score: 7.8
       weight: 0.15
-    base: 20.92
+    base: 20.9
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 19.83
+    uncapped: 19.81
   coverage:
     artifact_dirs: 15
     catalog_earned: 39.0
@@ -161,7 +163,7 @@ score:
     access_clarity: 74.5
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
+    developer_ergonomics: 2.3
     discoverability: 55.4
     operational_transparency: 0.0
   needs_work:
@@ -179,8 +181,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 7.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

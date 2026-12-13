@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Anonymous read-only public trend API for BuzzRadr.
@@ -196,7 +198,7 @@ plans:
 - name: BuzzRadr Plans Pricing
   plan_count: 3
   slug: buzzradr-com-plans-pricing
-random_paper: 0
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 78
@@ -211,19 +213,19 @@ rules:
     warn: 1
   slug: buzzradr-com-rules
 score:
-  band: developing
-  composite: 43.1
+  band: thin
+  composite: 37.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.33
+      contribution: -0.22
       facet: regulatory
       mean: 15.1
-      score: 17.3
+      score: 13.6
       weight: 0.15
-    base: 42.73
+    base: 37.42
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.06
+    uncapped: 37.2
   coverage:
     artifact_dirs: 21
     catalog_earned: 71.8
@@ -231,14 +233,14 @@ score:
     catalog_gap: 43.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -5.9
   facets:
-    access_clarity: 72.3
+    access_clarity: 59.6
     contract_governance: 22.0
     contract_quality: 53.3
-    developer_ergonomics: 11.9
+    developer_ergonomics: 5.8
     discoverability: 68.3
-    operational_transparency: 23.8
+    operational_transparency: 11.9
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
@@ -254,10 +256,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 13.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

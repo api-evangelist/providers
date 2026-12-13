@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 30.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 0
@@ -166,6 +168,11 @@ apis:
   slug: model-spa-well-known-api
 artifact_total: 42
 common:
+- group: other
+  href: https://artifacts.apis.io/model-spa/capabilities/model-spa-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/model-spa-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/model-spa/agentic-access/model-spa-agentic-access.yml
   title: ''
@@ -247,7 +254,7 @@ overview: 'Binary Banya publishes 1 API contract, indexed on the [APIs.io](https
 
 
   The Binary Banya catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.'
-random_paper: 14
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 72
@@ -282,7 +289,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 17.7
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 42.8
     catalog_earned_first_party: 0.0
     catalog_gap: 72.3
@@ -318,8 +325,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 4.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

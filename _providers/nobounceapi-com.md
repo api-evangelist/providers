@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.4
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -82,6 +84,11 @@ apis:
   slug: nobounceapi-com-validate-bulk-api
 artifact_total: 14
 common:
+- group: other
+  href: https://artifacts.apis.io/nobounceapi-com/capabilities/nobounceapi-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/nobounceapi-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/nobounceapi-com/agentic-access/nobounceapi-com-agentic-access.yml
   title: ''
@@ -196,12 +203,12 @@ overview: 'NoBounce publishes 1 API contract, indexed on the [APIs.io](https://a
   The NoBounce catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  NoBounce''s developer surface includes pricing, authentication, and 16 more developer resources.'
+  NoBounce''s developer surface includes pricing, authentication, and 17 more developer resources.'
 plans:
 - name: NoBounce Plans Pricing
   plan_count: 8
   slug: nobounceapi-com-plans-pricing
-random_paper: 1
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -232,11 +239,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 39.42
+    base: 39.36
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.23
+    uncapped: 39.17
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 64.8
     catalog_earned_first_party: 12.0
     catalog_gap: 50.3
@@ -247,7 +254,7 @@ score:
     access_clarity: 61.7
     contract_governance: 22.0
     contract_quality: 62.9
-    developer_ergonomics: 11.9
+    developer_ergonomics: 11.6
     discoverability: 63.3
     operational_transparency: 0.0
   needs_work:
@@ -272,8 +279,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: false
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,7 +35,8 @@ agent_readiness:
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: verified
-    operation_distinctiveness: distinct
+    operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -43,16 +45,28 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 25.9
-  scored_at: '2026-11-28'
+  score: 21.2
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://api.530amodel.com
   baseurl_source: declared
-  description: 'Free, stateless projection API for 530A custodial accounts ("Trump Accounts"). Deterministic: identical requests return identical results (and cache at the edge). No auth, no PII, nothing stored. Plea'
-  name: 530A Model public API API
-  slug: 530a-model-public-api-api
-artifact_total: 14
+  description: The Project API from 530A Model, for project.
+  name: 530A Model Project API
+  slug: 530amodel-com-project-api
+- baseURL: https://api.530amodel.com
+  baseurl_source: declared
+  conformant_ops: 1
+  description: The Returns API from 530A Model, for returns.
+  name: 530A Model Returns API
+  slug: 530amodel-com-returns-api
+- baseURL: https://api.530amodel.com
+  baseurl_source: declared
+  conformant_ops: 1
+  description: The Rules API from 530A Model, for rules.
+  name: 530A Model Rules API
+  slug: 530amodel-com-rules-api
+artifact_total: 15
 common:
 - group: design
   href: https://artifacts.apis.io/530amodel-com/rules/530amodel-com-rules.yml
@@ -166,7 +180,7 @@ modified: '2026-11-01'
 name: 530A Model
 nav: Providers
 network: true
-overview: '530A Model publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: public API API. Tagged areas include Finance, Education, Open Source, Calculator, and Public Good.
+overview: '530A Model publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Project API, Returns API, and Rules API. Tagged areas include Finance, Education, Open Source, Calculator, and Public Good.
 
 
   The 530A Model catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.'
@@ -174,7 +188,7 @@ plans:
 - name: 530A Model Plans Pricing
   plan_count: 0
   slug: 530amodel-com-plans-pricing
-random_paper: 24
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -188,21 +202,16 @@ rules:
     info: 1
     warn: 1
   slug: 530amodel-com-rules
-scopes:
-- name: 530A Model Scopes
-  scope_count: 0
-  slug: 530amodel-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 32.0
+  composite: 31.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.62
+      contribution: -0.85
       facet: regulatory
       mean: 18.4
-      score: 22.5
+      score: 12.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -210,21 +219,21 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 32.08
+    base: 33.13
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.98
+    uncapped: 31.56
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 34
     catalog_earned: 59.8
     catalog_earned_first_party: 0.0
     catalog_gap: 55.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.4
   facets:
     access_clarity: 27.7
     contract_governance: 22.0
-    contract_quality: 61.3
+    contract_quality: 65.5
     developer_ergonomics: 0.0
     discoverability: 85.7
     operational_transparency: 0.0
@@ -243,13 +252,14 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 22.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 12.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/530amodel-com/530amodel-com-2026-12-08T090653.png
 security:
 - kind: authentication
   name: 530A Model Authentication

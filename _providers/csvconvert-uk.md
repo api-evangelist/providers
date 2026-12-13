@@ -37,6 +37,11 @@ apis:
   slug: csvconvert-uk-mcp-api
 artifact_total: 12
 common:
+- group: other
+  href: https://artifacts.apis.io/csvconvert-uk/capabilities/csvconvert-uk-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/csvconvert-uk-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/csvconvert-uk/agentic-access/csvconvert-uk-agentic-access.yml
   title: ''
@@ -195,12 +200,12 @@ overview: 'CSV Convert publishes 1 API contract, indexed on the [APIs.io](https:
   The CSV Convert catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  CSV Convert''s developer surface includes authentication, support, and 28 more developer resources.'
+  CSV Convert''s developer surface includes authentication, support, and 29 more developer resources.'
 plans:
 - name: CSV Convert Plans Pricing
   plan_count: 0
   slug: csvconvert-uk-plans-pricing
-random_paper: 18
+random_paper: 26
 rate_limits:
 - limit_count: 0
   name: CSV Convert Rate Limits

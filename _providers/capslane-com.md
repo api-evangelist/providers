@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.8
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -59,9 +61,25 @@ apis:
   baseurl_source: declared
   description: YouTube transcript extraction and generation
   name: capslane-com Transcript API
+  phrasing_intents:
+  - id: getAccount
+    intent: Check my API key and workspace plan
+    question: Is my API key valid and what plan is my workspace on?
+  - id: getYouTubeTranscript
+    intent: Get a YouTube transcript
+    question: How do I get the transcript of a public YouTube video?
+  - id: getTranscriptJob
+    intent: Check a YouTube transcript generation job
+    question: Has my YouTube transcript generation job finished?
+  phrasing_ops: 3
   slug: capslane-com-transcript-api
 artifact_total: 7
 common:
+- group: other
+  href: https://artifacts.apis.io/capslane-com/capabilities/capslane-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/capslane-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/capslane-com/agentic-access/capslane-com-agentic-access.yml
   title: ''
@@ -205,12 +223,12 @@ overview: 'capslane-com publishes 1 API contract indexed on the [APIs.io](https:
   The capslane-com catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  capslane-com''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, pricing, signup flow, and 17 more developer resources.'
+  capslane-com''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, pricing, signup flow, and 18 more developer resources.'
 plans:
 - name: capslane-com Plans Pricing
   plan_count: 4
   slug: capslane-com-plans-pricing
-random_paper: 7
+random_paper: 27
 rules:
 - authorship: generated
   effective_rule_count: 57
@@ -226,7 +244,7 @@ rules:
   slug: capslane-com-rules
 score:
   band: developing
-  composite: 51.1
+  composite: 50.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -235,22 +253,22 @@ score:
       mean: 15.1
       score: 17.3
       weight: 0.15
-    base: 50.74
+    base: 50.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.07
+    uncapped: 50.87
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 29
     catalog_earned: 52.8
     catalog_earned_first_party: 12.0
     catalog_gap: 62.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: -0.2
   facets:
     access_clarity: 80.9
     contract_governance: 22.0
     contract_quality: 54.7
-    developer_ergonomics: 40.5
+    developer_ergonomics: 39.5
     discoverability: 64.3
     operational_transparency: 28.6
   needs_work:
@@ -259,7 +277,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 49.8
+  previous_composite: 51.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -275,8 +293,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 4
 apis:
 - description: ITB's campus-wide single sign-on, built on the Apereo CAS (Central Authentication Service) protocol and running on ITB's own host login.itb.ac.id. The CAS 2.0 and CAS 3.0 ticket-validation endpoints a
@@ -145,14 +147,14 @@ plans:
 - name: Bandung Institute of Technology Plans Pricing
   plan_count: 2
   slug: itb-plans-pricing
-random_paper: 7
+random_paper: 11
 rate_limits:
 - limit_count: 1
   name: Bandung Institute of Technology Rate Limits
   slug: itb-rate-limits
 score:
   band: emerging
-  composite: 21.3
+  composite: 21.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -161,9 +163,9 @@ score:
       mean: 18.4
       score: 18.6
       weight: 0.15
-    base: 21.25
+    base: 21.15
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 21.28
+    uncapped: 21.18
   coverage:
     artifact_dirs: 10
     catalog_earned: 52.0
@@ -171,12 +173,12 @@ score:
     catalog_gap: 63.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 4.3
     contract_governance: 18.2
     contract_quality: 20.3
-    developer_ergonomics: 23.8
+    developer_ergonomics: 23.3
     discoverability: 71.4
     operational_transparency: 9.5
   jurisdiction:
@@ -195,8 +197,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

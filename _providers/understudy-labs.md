@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.5
-  scored_at: '2026-11-28'
+  score: 32.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 1
@@ -303,6 +305,22 @@ common:
   title: ''
   type: DataLicense
   url: data-license/understudy-labs-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/understudylabs/orchestra-agent-tools
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/understudylabs/lowermyaibill
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/understudylabs/usagectl
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/understudylabs/understudy-cli
 created: '2026-07-17'
 description: Understudy Labs (YC S26) is an LLM gateway and model-optimization platform that helps teams move repeated production LLM workloads onto open-weight models they own. The Understudy gateway is a drop-in replacement for the Anthropic and OpenAI API endpoints that captures request/response traces by project and workload, routes measured slices of traffic to managed open models, and falls back safely. A REST control plane manages keys, projects, workloads, routing, captures, evaluation cohorts, and reporting, while the MIT-licensed understudy-agent-tools repo ships a CLI, a coding-agent skill library, a local MCP server, and Understudy Desktop with a documented loopback OpenAPI 3.1 contract.
 image: https://bookface-images.s3.amazonaws.com/small_logos/034b1bab6d92bd99439aee47bf2312630046798c.png
@@ -321,8 +339,8 @@ overview: 'Understudy Labs publishes 1 API contract, indexed on the [APIs.io](ht
   The Understudy Labs catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Understudy Labs'' developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, CLI, and 27 more developer resources.'
-random_paper: 14
+  Understudy Labs'' developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, CLI, and 31 more developer resources.'
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 93
@@ -338,7 +356,7 @@ rules:
   slug: understudy-labs-rules
 score:
   band: developing
-  composite: 48.1
+  composite: 48.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -353,9 +371,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 48.46
+    base: 48.6
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.08
+    uncapped: 48.22
   coverage:
     artifact_dirs: 36
     catalog_earned: 41.5
@@ -363,12 +381,12 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 42.6
     contract_governance: 31.8
     contract_quality: 48.8
-    developer_ergonomics: 71.4
+    developer_ergonomics: 72.1
     discoverability: 71.7
     operational_transparency: 19.0
   previous_composite: 48.1
@@ -388,8 +406,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

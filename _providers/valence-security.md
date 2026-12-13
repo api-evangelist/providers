@@ -14,10 +14,11 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-28'
+  score: 3.8
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: The Valence Security REST API enables integration with the Valence platform for ingesting security data from custom sources, exporting alerts and audit logs, and configuring security monitoring via th
@@ -119,6 +121,10 @@ common:
   title: ''
   type: Attestations
   url: compliance/valence-security-compliance.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/valencesec/zenops-skills-lior-haruvi
 created: '2026-03-27'
 description: Valence Security is the leader in SaaS and AI Security, built for the agentic era. The platform provides SaaS security posture management (SSPM), AI security posture management (AI-SPM), identity threat detection and response (ITDR), and risk remediation across 175+ SaaS and AI applications including Microsoft 365, Google Workspace, Salesforce, Okta, GitHub, OpenAI, and Anthropic.
 examples:
@@ -161,12 +167,12 @@ overview: 'Valence Security is listed with 1 API on the [APIs.io](https://apis.i
   The Valence Security catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Valence Security''s developer surface includes engineering blog, documentation, and 14 more developer resources.'
+  Valence Security''s developer surface includes engineering blog, documentation, and 15 more developer resources.'
 plans:
 - name: Valence Security Plans Pricing
   plan_count: 3
   slug: valence-security-plans-pricing
-random_paper: 3
+random_paper: 15
 rate_limits:
 - limit_count: 5
   name: Valence Security Rate Limits
@@ -185,7 +191,7 @@ rules:
   slug: valence-security-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 19.0
+  composite: 18.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -194,22 +200,22 @@ score:
       mean: 15.1
       score: 9.8
       weight: 0.15
-    base: 19.75
+    base: 19.31
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 18.96
+    uncapped: 18.51
   coverage:
     artifact_dirs: 16
-    catalog_earned: 53.8
+    catalog_earned: 49.3
     catalog_earned_first_party: 0.0
-    catalog_gap: 61.3
+    catalog_gap: 65.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.5
   facets:
     access_clarity: 17.0
-    contract_governance: 23.5
+    contract_governance: 9.8
     contract_quality: 12.7
-    developer_ergonomics: 11.9
+    developer_ergonomics: 17.9
     discoverability: 64.3
     operational_transparency: 11.9
   previous_composite: 19.0
@@ -220,8 +226,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 9.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -1,48 +1,54 @@
 ---
 access_model:
-  confidence: low
-  label: Freemium
-  onboarding: unknown
+  confidence: medium
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
   pricing: freemium
   public: false
   source:
   - plans
+  - authentication
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-ready
   band_gated_from: agent-native
   dimensions:
-    agent_card: false
-    agent_skills: false
+    agent_card: conformant
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: verified
-    idempotency: false
+    idempotency: verified
     markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: derived
-    reversibility_documented: documented
+    reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 55.1
-  scored_at: '2026-11-28'
+  score: 73.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 236
   human_in_the_loop: 3
@@ -50,7 +56,7 @@ agentic_access:
   operation_count: 417
   slug: cal-com-agentic-access
   summary_line: 417 operations · 236 acting · 3 human-in-the-loop
-api_count: 1
+api_count: 3
 apis:
 - baseURL: https://api.cal.com/v2
   baseurl_source: declared
@@ -1658,6 +1664,31 @@ apis:
   slug: cal-com-workflows-api
 - baseURL: https://api.cal.com/v2
   baseurl_source: declared
+  description: The Contacts API from Cal.com, for contacts.
+  name: Cal.com Contacts API
+  slug: cal-com-contacts-api
+- baseURL: https://api.cal.com/v2
+  baseurl_source: declared
+  description: The Discover API from Cal.com, for discover.
+  name: Cal.com Discover API
+  slug: cal-com-discover-api
+- baseURL: https://api.cal.com/v2
+  baseurl_source: declared
+  description: The Event Type Sequences API from Cal.com, for event type sequences.
+  name: Cal.com Event Type Sequences API
+  slug: cal-com-event-type-sequences-api
+- baseURL: https://api.cal.com/v2
+  baseurl_source: declared
+  description: The Feedback API from Cal.com, for feedback.
+  name: Cal.com Feedback API
+  slug: cal-com-feedback-api
+- baseURL: https://api.cal.com/v2
+  baseurl_source: declared
+  description: The Orgs / Teams / Event Type Sequences API from Cal.com, for orgs / teams / event type sequences.
+  name: Cal.com Orgs / Teams / Event Type Sequences API
+  slug: cal-com-orgs-teams-event-type-sequences-api
+- baseURL: https://api.cal.com/v2
+  baseurl_source: declared
   description: The Allow Lists API from Cal.com — 2 operation(s) for allow lists.
   name: Cal.com Allow Lists API
   phrasing_intents:
@@ -1669,11 +1700,14 @@ apis:
     question: What IP ranges does Cal.com use for a single service?
   phrasing_ops: 2
   slug: cal-com-allow-lists-api
-artifact_total: 115
+artifact_total: 372
 asyncapis:
 - description: AsyncAPI definition for Cal.com's webhook surface. Cal.com webhooks are HTTP POST deliveries from Cal.com to a developer-defined `subscriberUrl` registered via the Cal.com Webhooks API (`/v2/webhooks`
   name: Cal.com Webhooks
   slug: cal-com-webhooks-asyncapi
+- description: ''
+  name: Cal Com Webhooks
+  slug: cal-com-webhooks
 collections:
 - collection_type: open
   name: Cal.diy API v2 Api Keys API
@@ -1745,6 +1779,160 @@ collections:
   name: Cal.diy API v2
   slug: open-cal-com
 common:
+- group: design
+  href: https://artifacts.apis.io/cal-com/rules/cal-com-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/cal-com-rules.yml
+- group: design
+  href: https://artifacts.apis.io/cal-com/rules/cal-com-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/cal-com-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/cal-com/json-ld/cal-com-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/cal-com-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/cal-com/vocabulary/cal-com-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/cal-com-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/cal-com/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/cal-com/asyncapi/cal-com-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/cal-com-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/cal-com/asyncapi/cal-com-webhooks-asyncapi.yaml
+  title: ''
+  type: Webhooks
+  url: asyncapi/cal-com-webhooks-asyncapi.yaml
+- group: design
+  href: https://artifacts.apis.io/cal-com/data-model/cal-com-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/cal-com-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/cal-com/conventions/cal-com-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/cal-com-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/cal-com/conventions/cal-com-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/cal-com-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://trust.cal.com/
+- group: auth
+  href: https://artifacts.apis.io/cal-com/authentication/cal-com-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/cal-com-authentication.yml
+- group: design
+  href: https://artifacts.apis.io/cal-com/errors/cal-com-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/cal-com-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/cal-com/conformance/cal-com-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/cal-com-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/cal-com/overlays/cal-com-allow-lists-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/cal-com-allow-lists-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/cal-com/llms/cal-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/cal-com-llms.txt
+- group: other
+  href: https://artifacts.apis.io/cal-com/a2a/cal-com-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/cal-com-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/cal-com/mcp/cal-com-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/cal-com-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/cal-com/well-known/cal-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/cal-com-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/cal-com/hosts/cal-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/cal-com-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/cal-com/integrations/cal-com-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/cal-com-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/cal-com/vendors/cal-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/cal-com-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/cal-com/packages/cal-com-packages.yml
+  title: ''
+  type: Packages
+  url: packages/cal-com-packages.yml
+- group: design
+  title: ''
+  type: Webhooks
+  url: https://cal.com/features/webhooks
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://cal.com/terms
+- group: operate
+  title: ''
+  type: Support
+  url: https://app.cal.com/support
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.cal.com
+- group: auth
+  title: ''
+  type: Security
+  url: https://cal.com/security
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://cal.com/privacy
+- group: start
+  title: ''
+  type: Login
+  url: https://app.cal.com/auth/login
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://cal.com/changelog
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://cal.com/docs/agent-quickstart
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://cal.com/docs/llms.txt
 - group: other
   href: https://artifacts.apis.io/cal-com/capabilities/cal-com-capability-edges.yml
   title: ''
@@ -1814,8 +2002,16 @@ common:
   title: ''
   type: Attestations
   url: compliance/cal-com-compliance.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/calcom/cursor-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://cal.com/.well-known/agent-skills/index.json
 created: '2026-05-08'
-description: Cal.com is open-source scheduling infrastructure (Calendly alternative) available as a managed cloud service or self-hosted deployment. The Cal.com API v2 exposes bookings, event types, schedules, availability, slots, webhooks, OAuth, teams, organizations, OOO, conferencing, destination calendars, and the Cal.com Atoms (Platform) for embedding scheduling primitives into other apps.
+description: Cal.com provides open-source scheduling infrastructure that serves as a flexible alternative to commercial solutions like Calendly. It offers both a managed cloud service and a self‑hosted deployment, enabling organizations of any size to integrate robust booking capabilities directly into their products. The Cal.com API v2 exposes a comprehensive set of resources—including bookings, event types, schedules, availability, slots, webhooks, OAuth, teams, organizations, out‑of‑office settings, conferencing integrations, destination calendars, and the Cal.com Atoms platform for embedding scheduling primitives—allowing developers to build custom workflows and seamless user experiences across a wide range of applications.
 finops:
 - has_sources: true
   method: generated
@@ -1825,6 +2021,753 @@ finops:
   slug: cal-com-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/cal-com.png
+json_schemas:
+- name: AddAttendeeInput_2024_08_13
+  property_count: 5
+  slug: cal-com-add-attendee-input-2024-08-13
+- name: AddAttendeeOutput_2024_08_13
+  property_count: 2
+  slug: cal-com-add-attendee-output-2024-08-13
+- name: AddGuestsInput_2024_08_13
+  property_count: 1
+  slug: cal-com-add-guests-input-2024-08-13
+- name: AddGuestsOutput_2024_08_13
+  property_count: 2
+  slug: cal-com-add-guests-output-2024-08-13
+- name: AssignOptionUserOutput
+  property_count: 2
+  slug: cal-com-assign-option-user-output
+- name: AssignOrganizationAttributeOptionToUserInput
+  property_count: 4
+  slug: cal-com-assign-organization-attribute-option-to-user-input
+- name: BlockOrgBookingInput
+  property_count: 2
+  slug: cal-com-block-org-booking-input
+- name: BlockOrgBookingOutput
+  property_count: 2
+  slug: cal-com-block-org-booking-output
+- name: BookingFieldsInput_2026_06_12
+  property_count: 1
+  slug: cal-com-booking-fields-input-2026-06-12
+- name: BookingInsightsInput
+  property_count: 4
+  slug: cal-com-booking-insights-input
+- name: BookingLimitPoolHostResponseOutput
+  property_count: 2
+  slug: cal-com-booking-limit-pool-host-response-output
+- name: BookingLimitPoolHostsOutput
+  property_count: 2
+  slug: cal-com-booking-limit-pool-hosts-output
+- name: BookingLimitsUsageInput
+  property_count: 7
+  slug: cal-com-booking-limits-usage-input
+- name: BookingReferencesOutput_2024_08_13
+  property_count: 2
+  slug: cal-com-booking-references-output-2024-08-13
+- name: CalendarInvitesInput
+  property_count: 2
+  slug: cal-com-calendar-invites-input
+- name: CancelBookingOutput_2024_08_13
+  property_count: 2
+  slug: cal-com-cancel-booking-output-2024-08-13
+- name: ChargeCreditsInput
+  property_count: 3
+  slug: cal-com-charge-credits-input
+- name: ConferencingAppOutputResponseDto
+  property_count: 2
+  slug: cal-com-conferencing-app-output-response-dto
+- name: ConferencingAppsOutputResponseDto
+  property_count: 2
+  slug: cal-com-conferencing-apps-output-response-dto
+- name: ConferencingAppsWithDefaultOutputResponseDto
+  property_count: 2
+  slug: cal-com-conferencing-apps-with-default-output-response-dto
+- name: ConnectedCalendarsOutput
+  property_count: 2
+  slug: cal-com-connected-calendars-output
+- name: CreateBookingInput_2024_08_13
+  property_count: 20
+  slug: cal-com-create-booking-input-2024-08-13
+- name: CreateBookingLimitPoolInput
+  property_count: 7
+  slug: cal-com-create-booking-limit-pool-input
+- name: CreateDelegationCredentialOutput
+  property_count: 2
+  slug: cal-com-create-delegation-credential-output
+- name: CreateEventInput
+  property_count: 25
+  slug: cal-com-create-event-input
+- name: CreateEventTypeInput_2026_06_12
+  property_count: 50
+  slug: cal-com-create-event-type-input-2026-06-12
+- name: CreateEventTypeWorkflowDto_2026_09_22
+  property_count: 4
+  slug: cal-com-create-event-type-workflow-dto-2026-09-22
+- name: CreateFormWorkflowDto
+  property_count: 4
+  slug: cal-com-create-form-workflow-dto
+- name: CreateIcsFeedInputDto
+  property_count: 2
+  slug: cal-com-create-ics-feed-input-dto
+- name: CreateIcsFeedOutputResponseDto
+  property_count: 2
+  slug: cal-com-create-ics-feed-output-response-dto
+- name: CreateInstantBookingInput_2024_08_13
+  property_count: 20
+  slug: cal-com-create-instant-booking-input-2024-08-13
+- name: CreateInviteOutputDto
+  property_count: 2
+  slug: cal-com-create-invite-output-dto
+- name: CreateManagedOrganizationOutput
+  property_count: 2
+  slug: cal-com-create-managed-organization-output
+- name: CreateManagedUserInput
+  property_count: 9
+  slug: cal-com-create-managed-user-input
+- name: CreateManagedUserOutput
+  property_count: 2
+  slug: cal-com-create-managed-user-output
+- name: CreateMicrosoftDelegationCredentialInput
+  property_count: 4
+  slug: cal-com-create-microsoft-delegation-credential-input
+- name: CreateOAuthClientInput
+  property_count: 10
+  slug: cal-com-create-oauth-client-input
+- name: CreateOAuthClientResponseDto
+  property_count: 2
+  slug: cal-com-create-oauth-client-response-dto
+- name: CreateOrgMembershipByEmailDto
+  property_count: 2
+  slug: cal-com-create-org-membership-by-email-dto
+- name: CreateOrgMembershipDto
+  property_count: 4
+  slug: cal-com-create-org-membership-dto
+- name: CreateOrgMembershipOutput
+  property_count: 2
+  slug: cal-com-create-org-membership-output
+- name: CreateOrgRoleInput
+  property_count: 4
+  slug: cal-com-create-org-role-input
+- name: CreateOrgRoleOutput
+  property_count: 2
+  slug: cal-com-create-org-role-output
+- name: CreateOrgRolePermissionsInput
+  property_count: 1
+  slug: cal-com-create-org-role-permissions-input
+- name: CreateOrgTeamDto
+  property_count: 20
+  slug: cal-com-create-org-team-dto
+- name: CreateOrgTeamMembershipDto
+  property_count: 4
+  slug: cal-com-create-org-team-membership-dto
+- name: CreateOrganizationAttributeInput
+  property_count: 5
+  slug: cal-com-create-organization-attribute-input
+- name: CreateOrganizationAttributesOutput
+  property_count: 2
+  slug: cal-com-create-organization-attributes-output
+- name: CreateOrganizationInput
+  property_count: 5
+  slug: cal-com-create-organization-input
+- name: CreateOrganizationSecondaryDomainInput
+  property_count: 2
+  slug: cal-com-create-organization-secondary-domain-input
+- name: CreateOrganizationUserInput
+  property_count: 19
+  slug: cal-com-create-organization-user-input
+- name: CreateOutOfOfficeEntryDto
+  property_count: 5
+  slug: cal-com-create-out-of-office-entry-dto
+- name: CreatePhoneCallInput
+  property_count: 11
+  slug: cal-com-create-phone-call-input
+- name: CreatePrivateLinkInput
+  property_count: 2
+  slug: cal-com-create-private-link-input
+- name: CreatePrivateLinkOutput
+  property_count: 2
+  slug: cal-com-create-private-link-output
+- name: CreateRecurringBookingInput_2024_08_13
+  property_count: 20
+  slug: cal-com-create-recurring-booking-input-2024-08-13
+- name: CreateRoutingFormResponseOutput
+  property_count: 2
+  slug: cal-com-create-routing-form-response-output
+- name: CreateScheduleInput_2024_06_11
+  property_count: 5
+  slug: cal-com-create-schedule-input-2024-06-11
+- name: CreateScheduleOutput_2024_06_11
+  property_count: 2
+  slug: cal-com-create-schedule-output-2024-06-11
+- name: CreateTeamEventTypeInput_2026_06_12
+  property_count: 56
+  slug: cal-com-create-team-event-type-input-2026-06-12
+- name: CreateTeamMembershipInput
+  property_count: 4
+  slug: cal-com-create-team-membership-input
+- name: CreateTeamMembershipOutput
+  property_count: 2
+  slug: cal-com-create-team-membership-output
+- name: CreateTeamRoleInput
+  property_count: 4
+  slug: cal-com-create-team-role-input
+- name: CreateTeamRoleOutput
+  property_count: 2
+  slug: cal-com-create-team-role-output
+- name: CreateTeamRolePermissionsInput
+  property_count: 1
+  slug: cal-com-create-team-role-permissions-input
+- name: CreateTeamRoutingFormInput
+  property_count: 2
+  slug: cal-com-create-team-routing-form-input
+- name: CreateWebhookInputDto
+  property_count: 9
+  slug: cal-com-create-webhook-input-dto
+- name: DeleteCalendarCredentialsInputBodyDto
+  property_count: 1
+  slug: cal-com-delete-calendar-credentials-input-body-dto
+- name: DeleteDelegationCredentialOutput
+  property_count: 2
+  slug: cal-com-delete-delegation-credential-output
+- name: DeleteManyWebhooksOutputResponseDto
+  property_count: 2
+  slug: cal-com-delete-many-webhooks-output-response-dto
+- name: DeleteOrgMembership
+  property_count: 2
+  slug: cal-com-delete-org-membership
+- name: DeleteOrgRoleOutput
+  property_count: 2
+  slug: cal-com-delete-org-role-output
+- name: DeleteOrganizationAttributesOutput
+  property_count: 2
+  slug: cal-com-delete-organization-attributes-output
+- name: DeletePrivateLinkOutput
+  property_count: 2
+  slug: cal-com-delete-private-link-output
+- name: DeleteTeamMembershipOutput
+  property_count: 2
+  slug: cal-com-delete-team-membership-output
+- name: DeleteTeamRoleOutput
+  property_count: 2
+  slug: cal-com-delete-team-role-output
+- name: DeletedCalendarCredentialsOutputResponseDto
+  property_count: 2
+  slug: cal-com-deleted-calendar-credentials-output-response-dto
+- name: DestinationCalendarsInputBodyDto
+  property_count: 3
+  slug: cal-com-destination-calendars-input-body-dto
+- name: DestinationCalendarsOutputResponseDto
+  property_count: 2
+  slug: cal-com-destination-calendars-output-response-dto
+- name: DisconnectConferencingAppOutputResponseDto
+  property_count: 1
+  slug: cal-com-disconnect-conferencing-app-output-response-dto
+- name: DuplicateTeamEventTypeInput
+  property_count: 5
+  slug: cal-com-duplicate-team-event-type-input
+- name: EditTeamRoutingFormFieldsInput
+  property_count: 3
+  slug: cal-com-edit-team-routing-form-fields-input
+- name: EditTeamRoutingFormFieldsOutput
+  property_count: 2
+  slug: cal-com-edit-team-routing-form-fields-output
+- name: EditTeamRoutingFormRoutesInput
+  property_count: 3
+  slug: cal-com-edit-team-routing-form-routes-input
+- name: EventIntegrationLocationInput
+  property_count: 7
+  slug: cal-com-event-integration-location-input
+- name: EventOutputResponseDto
+  property_count: 2
+  slug: cal-com-event-output-response-dto
+- name: EventTypeWebhookOutputResponseDto
+  property_count: 2
+  slug: cal-com-event-type-webhook-output-response-dto
+- name: EventTypeWebhooksOutputResponseDto
+  property_count: 2
+  slug: cal-com-event-type-webhooks-output-response-dto
+- name: EventsCursorOutputResponseDto
+  property_count: 3
+  slug: cal-com-events-cursor-output-response-dto
+- name: GetAllAttributeAssignedOptionOutput
+  property_count: 2
+  slug: cal-com-get-all-attribute-assigned-option-output
+- name: GetAllAttributeOptionOutput
+  property_count: 2
+  slug: cal-com-get-all-attribute-option-output
+- name: GetAllOrgMemberships
+  property_count: 2
+  slug: cal-com-get-all-org-memberships
+- name: GetAllOrgRolesOutput
+  property_count: 2
+  slug: cal-com-get-all-org-roles-output
+- name: GetAllTeamRolesOutput
+  property_count: 2
+  slug: cal-com-get-all-team-roles-output
+- name: GetAttributeAssignmentHistoryOutput
+  property_count: 2
+  slug: cal-com-get-attribute-assignment-history-output
+- name: GetAttributeSyncHistoryOutput
+  property_count: 3
+  slug: cal-com-get-attribute-sync-history-output
+- name: GetBookingAttendeeOutput_2024_08_13
+  property_count: 2
+  slug: cal-com-get-booking-attendee-output-2024-08-13
+- name: GetBookingAttendeesOutput_2024_08_13
+  property_count: 2
+  slug: cal-com-get-booking-attendees-output-2024-08-13
+- name: GetBookingLimitsOutput
+  property_count: 2
+  slug: cal-com-get-booking-limits-output
+- name: GetBookingRoutingTraceOutput_2024_08_13
+  property_count: 2
+  slug: cal-com-get-booking-routing-trace-output-2024-08-13
+- name: GetBookingsOutput_2024_08_13
+  property_count: 3
+  slug: cal-com-get-bookings-output-2024-08-13
+- name: GetBookingsOutput_2026_05_01
+  property_count: 3
+  slug: cal-com-get-bookings-output-2026-05-01
+- name: GetBusyTimesOutput
+  property_count: 2
+  slug: cal-com-get-busy-times-output
+- name: GetConferencingAppsOauthUrlResponseDto
+  property_count: 1
+  slug: cal-com-get-conferencing-apps-oauth-url-response-dto
+- name: GetCrmSyncErrorsOutput_2024_06_14
+  property_count: 3
+  slug: cal-com-get-crm-sync-errors-output-2024-06-14
+- name: GetDefaultConferencingAppOutputResponseDto
+  property_count: 2
+  slug: cal-com-get-default-conferencing-app-output-response-dto
+- name: GetDefaultScheduleOutput_2024_06_11
+  property_count: 2
+  slug: cal-com-get-default-schedule-output-2024-06-11
+- name: GetDelegationCredentialOutput
+  property_count: 2
+  slug: cal-com-get-delegation-credential-output
+- name: GetDelegationCredentialsOutput
+  property_count: 2
+  slug: cal-com-get-delegation-credentials-output
+- name: GetEventTypeHistoryOutput_2024_06_14
+  property_count: 3
+  slug: cal-com-get-event-type-history-output-2024-06-14
+- name: GetEventTypeWorkflowOutput_2026_09_22
+  property_count: 2
+  slug: cal-com-get-event-type-workflow-output-2026-09-22
+- name: GetEventTypeWorkflowsOutput_2026_09_22
+  property_count: 2
+  slug: cal-com-get-event-type-workflows-output-2026-09-22
+- name: GetLinkOutput
+  property_count: 2
+  slug: cal-com-get-link-output
+- name: GetManagedOrganizationOutput
+  property_count: 2
+  slug: cal-com-get-managed-organization-output
+- name: GetManagedOrganizationsOutput
+  property_count: 3
+  slug: cal-com-get-managed-organizations-output
+- name: GetManagedUserOutput
+  property_count: 2
+  slug: cal-com-get-managed-user-output
+- name: GetManagedUsersOutput
+  property_count: 2
+  slug: cal-com-get-managed-users-output
+- name: GetMeOutput
+  property_count: 2
+  slug: cal-com-get-me-output
+- name: GetOAuthClientResponseDto
+  property_count: 2
+  slug: cal-com-get-oauth-client-response-dto
+- name: GetOAuthClientsResponseDto
+  property_count: 2
+  slug: cal-com-get-oauth-clients-response-dto
+- name: GetOptionUserOutput
+  property_count: 2
+  slug: cal-com-get-option-user-output
+- name: GetOrgMembership
+  property_count: 2
+  slug: cal-com-get-org-membership
+- name: GetOrgRoleOutput
+  property_count: 2
+  slug: cal-com-get-org-role-output
+- name: GetOrgRolePermissionsOutput
+  property_count: 2
+  slug: cal-com-get-org-role-permissions-output
+- name: GetOrganizationAttributesOutput
+  property_count: 2
+  slug: cal-com-get-organization-attributes-output
+- name: GetOrganizationUserOutput
+  property_count: 2
+  slug: cal-com-get-organization-user-output
+- name: GetOrganizationUsersResponseDTO
+  property_count: 2
+  slug: cal-com-get-organization-users-response-dto
+- name: GetPrivateLinksOutput
+  property_count: 2
+  slug: cal-com-get-private-links-output
+- name: GetReservedSlotOutput_2024_09_04
+  property_count: 2
+  slug: cal-com-get-reserved-slot-output-2024-09-04
+- name: GetRoutingFormResponsesOutput
+  property_count: 2
+  slug: cal-com-get-routing-form-responses-output
+- name: GetRoutingFormWorkflowOutput
+  property_count: 2
+  slug: cal-com-get-routing-form-workflow-output
+- name: GetRoutingFormWorkflowsOutput
+  property_count: 2
+  slug: cal-com-get-routing-form-workflows-output
+- name: GetRoutingFormsOutput
+  property_count: 2
+  slug: cal-com-get-routing-forms-output
+- name: GetScheduleOutput_2024_06_11
+  property_count: 2
+  slug: cal-com-get-schedule-output-2024-06-11
+- name: GetSchedulesOutput_2024_06_11
+  property_count: 2
+  slug: cal-com-get-schedules-output-2024-06-11
+- name: GetSingleAttributeOutput
+  property_count: 2
+  slug: cal-com-get-single-attribute-output
+- name: GetTeamMembershipOutput
+  property_count: 2
+  slug: cal-com-get-team-membership-output
+- name: GetTeamMembershipsOutput
+  property_count: 2
+  slug: cal-com-get-team-memberships-output
+- name: GetTeamOutput
+  property_count: 2
+  slug: cal-com-get-team-output
+- name: GetTeamRoleOutput
+  property_count: 2
+  slug: cal-com-get-team-role-output
+- name: GetTeamRolePermissionsOutput
+  property_count: 2
+  slug: cal-com-get-team-role-permissions-output
+- name: GetTeamRoutingFormHistoryOutput
+  property_count: 3
+  slug: cal-com-get-team-routing-form-history-output
+- name: GetTeamsOutput
+  property_count: 2
+  slug: cal-com-get-teams-output
+- name: GetTimezonesOutput
+  property_count: 2
+  slug: cal-com-get-timezones-output
+- name: GetUnifiedCalendarEventOutput
+  property_count: 2
+  slug: cal-com-get-unified-calendar-event-output
+- name: KeysResponseDto
+  property_count: 2
+  slug: cal-com-keys-response-dto
+- name: OAuthClientWebhookOutputResponseDto
+  property_count: 2
+  slug: cal-com-oauth-client-webhook-output-response-dto
+- name: OAuthClientWebhooksOutputResponseDto
+  property_count: 2
+  slug: cal-com-oauth-client-webhooks-output-response-dto
+- name: OAuth2ClientResponseDto
+  property_count: 2
+  slug: cal-com-oauth2-client-response-dto
+- name: OAuth2ExchangeConfidentialInput
+  property_count: 5
+  slug: cal-com-oauth2-exchange-confidential-input
+- name: OAuth2ExchangePublicInput
+  property_count: 5
+  slug: cal-com-oauth2-exchange-public-input
+- name: OAuth2RefreshConfidentialInput
+  property_count: 4
+  slug: cal-com-oauth2-refresh-confidential-input
+- name: OAuth2RefreshPublicInput
+  property_count: 3
+  slug: cal-com-oauth2-refresh-public-input
+- name: OAuth2TokensDto
+  property_count: 5
+  slug: cal-com-oauth2-tokens-dto
+- name: OrgMeTeamsOutputResponseDto
+  property_count: 2
+  slug: cal-com-org-me-teams-output-response-dto
+- name: OrgTeamMembershipOutputResponseDto
+  property_count: 2
+  slug: cal-com-org-team-membership-output-response-dto
+- name: OrgTeamMembershipsOutputResponseDto
+  property_count: 2
+  slug: cal-com-org-team-memberships-output-response-dto
+- name: OrgTeamOutputResponseDto
+  property_count: 2
+  slug: cal-com-org-team-output-response-dto
+- name: OrgTeamsOutputResponseDto
+  property_count: 2
+  slug: cal-com-org-teams-output-response-dto
+- name: OrganizationCalendarInvitesInput
+  property_count: 2
+  slug: cal-com-organization-calendar-invites-input
+- name: OrganizationCalendarInvitesOutput
+  property_count: 2
+  slug: cal-com-organization-calendar-invites-output
+- name: OrganizationSecondaryDomainResponseOutput
+  property_count: 2
+  slug: cal-com-organization-secondary-domain-response-output
+- name: OrganizationSecondaryDomainsResponseOutput
+  property_count: 2
+  slug: cal-com-organization-secondary-domains-response-output
+- name: PatchBookingFieldsInput_2026_06_12
+  property_count: 1
+  slug: cal-com-patch-booking-fields-input-2026-06-12
+- name: RefreshApiKeyInput
+  property_count: 2
+  slug: cal-com-refresh-api-key-input
+- name: RefreshApiKeyOutput
+  property_count: 2
+  slug: cal-com-refresh-api-key-output
+- name: RegisterAppPushSubscriptionInput
+  property_count: 3
+  slug: cal-com-register-app-push-subscription-input
+- name: RemoveAppPushSubscriptionResponseDto
+  property_count: 2
+  slug: cal-com-remove-app-push-subscription-response-dto
+- name: RemoveChatSubscriptionInput
+  property_count: 3
+  slug: cal-com-remove-chat-subscription-input
+- name: RemoveImessageSubscriptionResponseDto
+  property_count: 2
+  slug: cal-com-remove-imessage-subscription-response-dto
+- name: RemoveSlackSubscriptionInput
+  property_count: 4
+  slug: cal-com-remove-slack-subscription-input
+- name: RemoveTelegramSubscriptionResponseDto
+  property_count: 2
+  slug: cal-com-remove-telegram-subscription-response-dto
+- name: ReportOrgBookingInput
+  property_count: 4
+  slug: cal-com-report-org-booking-input
+- name: ReportOrgBookingOutput
+  property_count: 2
+  slug: cal-com-report-org-booking-output
+- name: RescheduleBookingInput_2024_08_13
+  property_count: 9
+  slug: cal-com-reschedule-booking-input-2024-08-13
+- name: RescheduleSeatedBookingInput_2024_08_13
+  property_count: 7
+  slug: cal-com-reschedule-seated-booking-input-2024-08-13
+- name: ReserveSlotInput_2024_09_04
+  property_count: 4
+  slug: cal-com-reserve-slot-input-2024-09-04
+- name: ReserveSlotOutputResponse_2024_09_04
+  property_count: 2
+  slug: cal-com-reserve-slot-output-response-2024-09-04
+- name: ResponseSlotsOutput
+  property_count: 2
+  slug: cal-com-response-slots-output
+- name: RoutedToPerPeriodInput
+  property_count: 8
+  slug: cal-com-routed-to-per-period-input
+- name: RoutingFormFieldsInput
+  property_count: 3
+  slug: cal-com-routing-form-fields-input
+- name: RoutingInsightsBaseInput
+  property_count: 5
+  slug: cal-com-routing-insights-base-input
+- name: RoutingInsightsPaginatedInput
+  property_count: 8
+  slug: cal-com-routing-insights-paginated-input
+- name: SelectedCalendarOutputResponseDto
+  property_count: 2
+  slug: cal-com-selected-calendar-output-response-dto
+- name: SelectedCalendarsInputDto
+  property_count: 4
+  slug: cal-com-selected-calendars-input-dto
+- name: SendVerificationEmailInput
+  property_count: 5
+  slug: cal-com-send-verification-email-input
+- name: SendVerificationEmailOutput
+  property_count: 2
+  slug: cal-com-send-verification-email-output
+- name: SetBookingLimitPoolHostInput
+  property_count: 1
+  slug: cal-com-set-booking-limit-pool-host-input
+- name: SetDefaultConferencingAppInput
+  property_count: 1
+  slug: cal-com-set-default-conferencing-app-input
+- name: SetDefaultConferencingAppOutputResponseDto
+  property_count: 1
+  slug: cal-com-set-default-conferencing-app-output-response-dto
+- name: StripConnectOutputResponseDto
+  property_count: 2
+  slug: cal-com-strip-connect-output-response-dto
+- name: StripCredentialsCheckOutputResponseDto
+  property_count: 1
+  slug: cal-com-strip-credentials-check-output-response-dto
+- name: StripCredentialsSaveOutputResponseDto
+  property_count: 1
+  slug: cal-com-strip-credentials-save-output-response-dto
+- name: TeamVerifiedEmailOutput
+  property_count: 2
+  slug: cal-com-team-verified-email-output
+- name: TeamVerifiedEmailsOutput
+  property_count: 2
+  slug: cal-com-team-verified-emails-output
+- name: TeamVerifiedPhoneOutput
+  property_count: 2
+  slug: cal-com-team-verified-phone-output
+- name: TeamVerifiedPhonesOutput
+  property_count: 2
+  slug: cal-com-team-verified-phones-output
+- name: TeamWebhookOutputResponseDto
+  property_count: 2
+  slug: cal-com-team-webhook-output-response-dto
+- name: TeamWebhooksOutputResponseDto
+  property_count: 2
+  slug: cal-com-team-webhooks-output-response-dto
+- name: UpdateBookingLimitPoolHostInput
+  property_count: 1
+  slug: cal-com-update-booking-limit-pool-host-input
+- name: UpdateBookingLimitPoolInput
+  property_count: 7
+  slug: cal-com-update-booking-limit-pool-input
+- name: UpdateBookingLimitsInput
+  property_count: 4
+  slug: cal-com-update-booking-limits-input
+- name: UpdateBookingLimitsOutput
+  property_count: 2
+  slug: cal-com-update-booking-limits-output
+- name: UpdateContactInput
+  property_count: 3
+  slug: cal-com-update-contact-input
+- name: UpdateDelegationCredentialInput
+  property_count: 3
+  slug: cal-com-update-delegation-credential-input
+- name: UpdateEventAddressLocationInput
+  property_count: 6
+  slug: cal-com-update-event-address-location-input
+- name: UpdateEventInput
+  property_count: 24
+  slug: cal-com-update-event-input
+- name: UpdateEventIntegrationLocationInput
+  property_count: 7
+  slug: cal-com-update-event-integration-location-input
+- name: UpdateEventLinkLocationInput
+  property_count: 6
+  slug: cal-com-update-event-link-location-input
+- name: UpdateEventTypeInput_2026_06_12
+  property_count: 52
+  slug: cal-com-update-event-type-input-2026-06-12
+- name: UpdateEventTypeWorkflowDto_2026_09_22
+  property_count: 4
+  slug: cal-com-update-event-type-workflow-dto-2026-09-22
+- name: UpdateFormWorkflowDto
+  property_count: 4
+  slug: cal-com-update-form-workflow-dto
+- name: UpdateManagedUserInput
+  property_count: 10
+  slug: cal-com-update-managed-user-input
+- name: UpdateMeOutput
+  property_count: 2
+  slug: cal-com-update-me-output
+- name: UpdateOAuthClientInput
+  property_count: 9
+  slug: cal-com-update-oauth-client-input
+- name: UpdateOrgRoleInput
+  property_count: 4
+  slug: cal-com-update-org-role-input
+- name: UpdateOrgTeamDto
+  property_count: 20
+  slug: cal-com-update-org-team-dto
+- name: UpdateOrgTeamMembershipDto
+  property_count: 3
+  slug: cal-com-update-org-team-membership-dto
+- name: UpdateOrganizationAttributeInput
+  property_count: 4
+  slug: cal-com-update-organization-attribute-input
+- name: UpdateOrganizationInput
+  property_count: 2
+  slug: cal-com-update-organization-input
+- name: UpdateOrganizationUserInput
+  property_count: 16
+  slug: cal-com-update-organization-user-input
+- name: UpdateOutOfOfficeEntryDto
+  property_count: 5
+  slug: cal-com-update-out-of-office-entry-dto
+- name: UpdatePrivateLinkBody
+  property_count: 2
+  slug: cal-com-update-private-link-body
+- name: UpdatePrivateLinkOutput
+  property_count: 2
+  slug: cal-com-update-private-link-output
+- name: UpdateRoutingFormResponseInput
+  property_count: 1
+  slug: cal-com-update-routing-form-response-input
+- name: UpdateRoutingFormResponseOutput
+  property_count: 2
+  slug: cal-com-update-routing-form-response-output
+- name: UpdateScheduleInput_2024_06_11
+  property_count: 5
+  slug: cal-com-update-schedule-input-2024-06-11
+- name: UpdateScheduleOutput_2024_06_11
+  property_count: 2
+  slug: cal-com-update-schedule-output-2024-06-11
+- name: UpdateTeamEventTypeInput_2026_06_12
+  property_count: 58
+  slug: cal-com-update-team-event-type-input-2026-06-12
+- name: UpdateTeamMembershipOutput
+  property_count: 2
+  slug: cal-com-update-team-membership-output
+- name: UpdateTeamOutput
+  property_count: 2
+  slug: cal-com-update-team-output
+- name: UpdateTeamRoleInput
+  property_count: 4
+  slug: cal-com-update-team-role-input
+- name: UpdateUnifiedCalendarEventInput
+  property_count: 6
+  slug: cal-com-update-unified-calendar-event-input
+- name: UpdateWebhookInputDto
+  property_count: 9
+  slug: cal-com-update-webhook-input-dto
+- name: UserOooOutputResponseDto
+  property_count: 2
+  slug: cal-com-user-ooo-output-response-dto
+- name: UserOoosOutputResponseDto
+  property_count: 2
+  slug: cal-com-user-ooos-output-response-dto
+- name: UserVerifiedEmailOutput
+  property_count: 2
+  slug: cal-com-user-verified-email-output
+- name: UserVerifiedEmailsOutput
+  property_count: 2
+  slug: cal-com-user-verified-emails-output
+- name: UserVerifiedPhoneOutput
+  property_count: 2
+  slug: cal-com-user-verified-phone-output
+- name: UserVerifiedPhonesOutput
+  property_count: 2
+  slug: cal-com-user-verified-phones-output
+- name: UserWebhookOutputResponseDto
+  property_count: 2
+  slug: cal-com-user-webhook-output-response-dto
+- name: UserWebhooksOutputResponseDto
+  property_count: 2
+  slug: cal-com-user-webhooks-output-response-dto
+- name: VerifyEmailCodeInput
+  property_count: 2
+  slug: cal-com-verify-email-code-input
+- name: VerifyEmailCodeOutput
+  property_count: 2
+  slug: cal-com-verify-email-code-output
+- name: VerifyEmailInput
+  property_count: 2
+  slug: cal-com-verify-email-input
+- name: VerifyPhoneInput
+  property_count: 2
+  slug: cal-com-verify-phone-input
+- name: WorkflowConditionFieldsOutput
+  property_count: 2
+  slug: cal-com-workflow-condition-fields-output
+jsonld:
+- class_count: 120
+  name: Cal Com Context
+  property_count: 147
+  slug: cal-com-context
 layout: provider
 mcp_servers:
 - description: Remote MCP server at mcp.cal.com over HTTP.
@@ -1834,18 +2777,18 @@ modified: '2026-05-30'
 name: Cal.com
 nav: Providers
 network: true
-overview: 'Cal.com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 82 APIs, including Api Keys API, Bookings API, Bookings / Attendees API, and 79 more. Tagged areas include Productivity, Scheduling, Calendar, Open Source, and Booking.
+overview: 'Cal.com publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 87 APIs, including Api Keys API, Bookings API, Bookings / Attendees API, and 84 more. Tagged areas include Productivity, Scheduling, Calendar, Open Source, and Booking.
 
 
-  The Cal.com catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Cal.com catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Cal.com''s developer surface includes documentation, pricing, GitHub presence, engineering blog, and 11 more developer resources.'
+  Cal.com''s developer surface includes authentication, support, changelog, getting-started guide, API reference, documentation, pricing, and 43 more developer resources.'
 plans:
 - name: Cal.com Plans Pricing
   plan_count: 6
   slug: cal-com-plans-pricing
-random_paper: 18
+random_paper: 24
 rate_limits:
 - limit_count: 3
   name: Cal.com Rate Limits
@@ -1863,64 +2806,82 @@ rules:
     info: 1
     warn: 6
   slug: cal-com-asyncapi-spectral-rules
+- authorship: generated
+  effective_rule_count: 84
+  extends:
+  - spectral:oas
+  name: Cal.com API Rules
+  rule_count: 43
+  severity_counts:
+    error: 31
+    hint: 0
+    info: 2
+    warn: 10
+  slug: cal-com-rules
 score:
-  band: thin
-  composite: 39.0
+  band: exemplar
+  composite: 68.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.11
+      contribution: 3.03
       facet: regulatory
       mean: 15.1
-      score: 22.5
+      score: 35.3
       weight: 0.15
     - against: peer mean
-      contribution: 2.07
+      contribution: 5.96
       facet: upsert
       mean: 7.06
-      score: 27.8
+      score: 66.7
       weight: 0.1
-    base: 35.83
+    base: 58.99
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.01
+    uncapped: 67.99
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 47.5
+    artifact_dirs: 36
+    catalog_earned: 71.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 67.5
+    catalog_gap: 43.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 29.0
   facets:
-    access_clarity: 25.5
-    contract_governance: 13.6
-    contract_quality: 54.3
-    developer_ergonomics: 26.2
-    discoverability: 75.0
-    operational_transparency: 21.4
+    access_clarity: 59.6
+    contract_governance: 22.0
+    contract_quality: 68.2
+    developer_ergonomics: 59.8
+    discoverability: 80.0
+    operational_transparency: 57.1
   previous_composite: 39.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
-      marker_coverage: 77.9
-      total: 104
+      marker_coverage: 86.0
+      total: 86
     mcp: first-party
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 35.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
-    score: 27.8
+    score: 66.7
 screenshot: https://apis.io/screenshots/cal-com/cal-com-2026-06-20T173857.png
 security:
+- kind: authentication
+  name: Cal.com Authentication
+  slug: cal-com-authentication
+  summary_line: 2 schemes
 - kind: domain-security
   name: Cal.com Domain Security
   slug: cal-com-domain-security
@@ -1932,7 +2893,11 @@ security:
 - kind: trust-center
   name: Cal.com Trust Center
   slug: cal-com-trust-center
-  summary_line: SOC 2, ISO 27001, HIPAA, GDPR
+  summary_line: SOC 2, ISO 27001, HIPAA
+skill_count: 1
+skills:
+- name: cal-com-scheduling
+  slug: cal-com-scheduling
 slug: cal-com
 tags:
 - Productivity

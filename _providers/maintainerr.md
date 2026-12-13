@@ -36,11 +36,10 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 15.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 api_count: 2
 apis:
 - description: API for Maintainerr providing endpoints to manage media library automation.
@@ -162,7 +161,7 @@ overview: 'Maintainerr is listed with 2 APIs on the [APIs.io](https://apis.io/) 
 
 
   Maintainerr''s developer surface includes getting-started guide, changelog, documentation, API reference, support, engineering blog, pricing, and 11 more developer resources.'
-random_paper: 8
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -178,7 +177,7 @@ rules:
   slug: maintainerr-rules
 score:
   band: emerging
-  composite: 23.5
+  composite: 23.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -187,9 +186,9 @@ score:
       mean: 15.1
       score: 4.9
       weight: 0.15
-    base: 25.0
+    base: 24.8
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 23.47
+    uncapped: 23.27
   coverage:
     artifact_dirs: 17
     catalog_earned: 47.4
@@ -201,11 +200,11 @@ score:
   facets:
     access_clarity: 4.3
     contract_governance: 19.7
-    contract_quality: 18.4
+    contract_quality: 17.6
     developer_ergonomics: 35.7
     discoverability: 57.1
     operational_transparency: 33.3
-  previous_composite: 23.5
+  previous_composite: 23.3
   provenance:
     conformance: derived
     contracts:
@@ -220,8 +219,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 4.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: false

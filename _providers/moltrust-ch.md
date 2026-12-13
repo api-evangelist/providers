@@ -21,10 +21,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -39,6 +40,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -47,8 +49,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.0
-  scored_at: '2026-11-28'
+  score: 46.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 99
   human_in_the_loop: 2
@@ -1356,6 +1358,10 @@ common:
   title: ''
   type: AIPreferences
   url: ai-preferences/moltrust-ch-ai-preferences.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://moltrust.ch/.well-known/agent-skills/index.json
 created: '2026-09-19'
 description: 'CryptoKRI GmbH (Zurich, CHE-115.481.407) operates MolTrust, a trust registry for autonomous AI agents: W3C DID identity (did:moltrust, did:web), W3C Verifiable Credential issuance and verification, Agent Authorization Envelopes (AAE, an IETF Internet-Draft) with UCAN delegation and stateless mandate enforcement, behavioural trust scores signed with Ed25519, EU AI Act compliance endpoints (risk classification, Annex V declarations as VCs, Article 73 incidents), ERC-8004 on-chain registration and Merkle-batched evidence anchoring on Base L2. The MoltGuard sub-API adds wallet trust scoring, sybil detection, prediction-market integrity and vertical credentials (shopping, travel, skills, music, sports, brand provenance) paid per call in USDC via x402. Published surfaces: two OpenAPI 3.1 documents, a signed A2A agent card, a hosted MCP server with 53 tools, llms.txt on both hosts, JWKS / DID documents / x402 discovery under /.well-known, npm and PyPI SDKs, and an Upptime status page.'
 finops:
@@ -1382,7 +1388,7 @@ overview: 'MolTrust publishes 4 API contracts, indexed on the [APIs.io](https://
   The MolTrust catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  MolTrust''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 40 more developer resources.'
+  MolTrust''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 41 more developer resources.'
 plans:
 - name: MolTrust Plans Pricing
   plan_count: 8
@@ -1390,7 +1396,7 @@ plans:
 - name: MolTrust Price Estimates
   plan_count: 0
   slug: moltrust-ch-price-estimates
-random_paper: 10
+random_paper: 6
 rate_limits:
 - limit_count: 0
   name: MolTrust Rate Limits
@@ -1410,7 +1416,7 @@ rules:
   slug: moltrust-ch-rules
 score:
   band: exemplar
-  composite: 67.7
+  composite: 67.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1425,9 +1431,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 63.61
+    base: 63.27
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.71
+    uncapped: 67.37
   coverage:
     artifact_dirs: 41
     catalog_earned: 59.5
@@ -1435,12 +1441,12 @@ score:
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 85.1
     contract_governance: 31.8
     contract_quality: 55.8
-    developer_ergonomics: 73.2
+    developer_ergonomics: 71.5
     discoverability: 80.0
     operational_transparency: 47.6
   previous_composite: 67.7
@@ -1464,8 +1470,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 47.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

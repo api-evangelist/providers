@@ -15,8 +15,9 @@ agent_readiness:
     agent_card: false
     agent_skills: false
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.6
-  scored_at: '2026-11-28'
+  score: 26.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -67,6 +69,11 @@ apis:
   slug: x402supply-com-entity-resolve-api
 artifact_total: 7
 common:
+- group: other
+  href: https://artifacts.apis.io/x402supply-com/capabilities/x402supply-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/x402supply-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/x402supply-com/agentic-access/x402supply-com-agentic-access.yml
   title: ''
@@ -149,7 +156,7 @@ overview: 'x402supply-com publishes 3 API contracts indexed on the [APIs.io](htt
 
 
   The x402supply-com catalog on APIs.io includes 1 Spectral governance ruleset.'
-random_paper: 19
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -184,7 +191,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 20.66
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 16
     catalog_earned: 43.8
     catalog_earned_first_party: 0.0
     catalog_gap: 71.3
@@ -220,8 +227,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 4.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

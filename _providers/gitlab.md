@@ -20,10 +20,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: full
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 64.8
-  scored_at: '2026-11-28'
+  score: 66.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1078
   human_in_the_loop: 47
@@ -57,37 +59,9 @@ agentic_access:
   summary_line: 1960 operations · 1078 acting · 47 human-in-the-loop
 api_count: 14
 apis:
-- baseURL_template: https://{hostname}
-  baseurl_source: spec_template
-  description: GitLab Orbit knowledge graph gRPC service (package orbit.v1, OrbitService) that serves the Orbit dashboard, MCP agents and the glab CLI; published in GitLab's own gitlabhq/orbit-knowledge-graph reposi
+- description: GitLab Orbit knowledge graph gRPC service (package orbit.v1, OrbitService) that serves the Orbit dashboard, MCP agents and the glab CLI; published in GitLab's own gitlabhq/orbit-knowledge-graph reposi
   name: GitLab Orbit gRPC API
-  phrasing_intents:
-  - id: postApiV4OrbitQuery
-    intent: Run a raw Orbit query
-    question: How do I run a GraphQL query against the Orbit gRPC service?
-  - id: postApiV4OrbitQueryName
-    intent: Run a named Orbit query
-    question: How do I run a server-defined Orbit query by name?
-  - id: postApiV4OrbitContext
-    intent: Get entity context from Orbit
-    question: How do I get a PostgreSQL summary for a GitLab entity?
-  - id: getApiV4OrbitQueryTemplates
-    intent: List Orbit named query templates
-    question: What named queries are available to me in Orbit?
-  - id: getApiV4OrbitSchema
-    intent: Get the Orbit schema
-    question: What types and fields does the Orbit gRPC service expose?
-  - id: getApiV4OrbitStatus
-    intent: Check Orbit access and health
-    question: Is Orbit available to me right now?
-  - id: getApiV4OrbitSkills
-    intent: List deployed Orbit skills
-    question: Which Orbit skills are deployed on my instance?
-  - id: getApiV4OrbitSkillsName
-    intent: Get a deployed Orbit skill
-    question: How do I see the full tree of a deployed Orbit skill?
-  phrasing_ops: 10
-  slug: gitlab-orbit-api
+  slug: gitlab-orbit-grpc-api
 - description: 'GraphQL is a query language for APIs. You can use it to request the exact data you need, and therefore limit the number of requests you need. GraphQL data is arranged in types, so your client can use '
   name: GitLab GraphQL API
   slug: gitlab-graphql-api
@@ -4254,6 +4228,101 @@ apis:
     question: Is this user allowed to access the workspace through agentw?
   phrasing_ops: 2
   slug: gitlab-workspaces-api
+- baseURL: https://www.gitlab.com/api/
+  baseurl_source: declared
+  description: The Admin API from GitLab, for admin.
+  name: GitLab Admin API
+  phrasing_intents:
+  - id: getApiV4AdminBatchedBackgroundMigrationsId
+    intent: Get a batched background migration
+    question: How do I check the progress of one batched background migration on my instance?
+  - id: getApiV4AdminBatchedBackgroundMigrations
+    intent: List batched background migrations
+    question: Which batched background migrations are running or queued on my self-managed GitLab?
+  - id: putApiV4AdminBatchedBackgroundMigrationsIdResume
+    intent: Resume a paused background migration
+    question: How do I restart a batched background migration I paused?
+  - id: putApiV4AdminBatchedBackgroundMigrationsIdPause
+    intent: Pause a batched background migration
+    question: How do I temporarily halt a batched background migration that is loading the database?
+  - id: getApiV4AdminCiVariablesKey
+    intent: Get an instance-level CI variable
+    question: How do I read the value and settings of one instance-wide CI/CD variable?
+  - id: putApiV4AdminCiVariablesKey
+    intent: Update an instance-level CI variable
+    question: How do I change the value of an existing instance-wide CI variable?
+  - id: deleteApiV4AdminCiVariablesKey
+    intent: Delete an instance-level CI variable
+    question: How do I remove a CI/CD variable that applies to every project on the instance?
+  - id: getApiV4AdminCiVariables
+    intent: List instance-level CI variables
+    question: What CI/CD variables are defined at the instance level?
+  phrasing_ops: 16
+  slug: gitlab-admin-api
+- baseURL: https://www.gitlab.com/api/
+  baseurl_source: declared
+  description: The Application API from GitLab, for application.
+  name: GitLab Application API
+  phrasing_intents:
+  - id: getApiV4ApplicationAppearance
+    intent: Get the instance's appearance settings
+    question: What title, logo and header message is my GitLab instance currently using?
+  - id: putApiV4ApplicationAppearance
+    intent: Change the instance's branding and appearance
+    question: How do I set a custom logo and sign-in title for my self-managed GitLab?
+  - id: getApiV4ApplicationPlanLimits
+    intent: Get a plan's limits
+    question: What limits apply to a plan on my GitLab instance, like max pipeline size?
+  - id: putApiV4ApplicationPlanLimits
+    intent: Change a plan's limits
+    question: How do I raise the maximum npm package size for a plan?
+  phrasing_ops: 4
+  slug: gitlab-application-api
+- baseURL: https://www.gitlab.com/api/
+  baseurl_source: declared
+  description: The Avatar API from GitLab, for avatar.
+  name: GitLab Avatar API
+  phrasing_intents:
+  - id: getApiV4Avatar
+    intent: Look up a user's avatar URL by email
+    question: How do I get the profile picture URL for someone from their email address?
+  phrasing_ops: 1
+  slug: gitlab-avatar-api
+- baseURL: https://www.gitlab.com/api/
+  baseurl_source: declared
+  description: Operations about bulk_imports
+  name: GitLab Bulk Imports API
+  phrasing_intents:
+  - id: getApiV4BulkImportsImportIdEntitiesEntityId
+    intent: Get one entity from a group migration
+    question: How do I check the status of a single group or project inside a migration?
+  - id: getApiV4BulkImportsImportIdEntities
+    intent: List entities in one migration
+    question: Which groups and projects are part of a specific migration?
+  - id: getApiV4BulkImportsImportId
+    intent: Get a group migration
+    question: How do I check whether a GitLab-to-GitLab migration has finished?
+  - id: getApiV4BulkImportsEntities
+    intent: List entities across all migrations
+    question: Can I see every group and project I've migrated, across all my imports?
+  - id: getApiV4BulkImports
+    intent: List all group migrations
+    question: What GitLab migrations have I started?
+  - id: postApiV4BulkImports
+    intent: Start a group or project migration
+    question: How do I migrate a group from another GitLab instance by direct transfer?
+  phrasing_ops: 6
+  slug: gitlab-bulk-imports-api
+- baseURL: https://www.gitlab.com/api/
+  baseurl_source: declared
+  description: The Version API from GitLab, for version.
+  name: GitLab Version API
+  phrasing_intents:
+  - id: getApiV4Version
+    intent: Get the instance version (deprecated)
+    question: Which GitLab version is my server on, using the older version endpoint?
+  phrasing_ops: 1
+  slug: gitlab-version-api
 arazzos:
 - description: Render a group badge preview, add it to the group, and confirm the list.
   name: GitLab Add and Preview a Group Badge
@@ -4327,7 +4396,7 @@ arazzos:
 - description: Look up an instance CI variable and update it or create it if missing.
   name: GitLab Upsert an Instance-Level CI Variable
   slug: gitlab-upsert-instance-ci-variable-workflow
-artifact_total: 483
+artifact_total: 488
 asyncapis:
 - description: GitLab Webhooks deliver HTTP POST payloads to a configured URL whenever specified events occur in a GitLab project or group, such as pushes, merge requests, issues, pipeline status changes, and deploy
   name: GitLab Webhooks
@@ -4923,6 +4992,14 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/gitlab-eligibility.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/gitlabhq/gitlab-duo-setup-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/gitlabhq/orbit-knowledge-graph
 created: '2023-11-10'
 description: GitLab Inc. is an open-core company that develops GitLab, a DevOps software platform for building, securing, and managing applications. Created by Ukrainian developer Dmytro Zaporozhets and Dutch developer Sytse Sijbrandij, GitLab became the first partly-Ukrainian unicorn in 2018. Known for promoting remote work, it is one of the largest all-remote companies globally. GitLab has approximately 30 million registered users, including 1 million active licensed users.
 examples:
@@ -5545,13 +5622,13 @@ modified: '2026-11-05'
 name: GitLab
 nav: Providers
 network: true
-overview: 'GitLab publishes 14 API contracts, indexed on the [APIs.io](https://apis.io/) network as 184 APIs, including Orbit gRPC API, Applications API, Authorization API, and 181 more. Tagged areas include Code, Developer Tools, Platform, Software Development, and Version Control.
+overview: 'GitLab publishes 14 API contracts, indexed on the [APIs.io](https://apis.io/) network as 189 APIs, including Applications API, Authorization API, Broadcast Messages API, and 186 more. Tagged areas include Code, Developer Tools, Platform, Software Development, and Version Control.
 
 
   The GitLab catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 4 Spectral governance rulesets.
 
 
-  GitLab''s developer surface includes authentication, changelog, CLI, developer portal, documentation, engineering blog, pricing, and 100 more developer resources.'
+  GitLab''s developer surface includes authentication, changelog, CLI, developer portal, documentation, engineering blog, pricing, and 102 more developer resources.'
 plans:
 - name: GitLab Plans Pricing
   plan_count: 9
@@ -5559,7 +5636,7 @@ plans:
 - name: GitLab Price Estimates
   plan_count: 0
   slug: gitlab-price-estimates
-random_paper: 3
+random_paper: 11
 rate_limits:
 - limit_count: 67
   name: GitLab Rate Limits
@@ -5619,7 +5696,7 @@ scopes:
   summary_line: 25 scopes · authorizationCode/clientCredentials/deviceCode
 score:
   band: exemplar
-  composite: 83.4
+  composite: 83.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -5634,9 +5711,9 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 76.31
+    base: 76.43
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 83.43
+    uncapped: 83.55
   coverage:
     artifact_dirs: 52
     catalog_earned: 91.0
@@ -5644,12 +5721,12 @@ score:
     catalog_gap: 24.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 87.2
     contract_governance: 45.5
     contract_quality: 74.6
-    developer_ergonomics: 74.4
+    developer_ergonomics: 75.0
     discoverability: 75.0
     operational_transparency: 95.2
   jurisdiction:
@@ -5674,8 +5751,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

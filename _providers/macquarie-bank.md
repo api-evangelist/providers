@@ -33,18 +33,17 @@ agent_readiness:
     mcp_server: false
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: verified
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.1
-  scored_at: '2026-11-28'
+  score: 31.5
+  scored_at: '2026-11-21'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -374,7 +373,7 @@ modified: '2026-10-20'
 name: Macquarie Bank
 nav: Providers
 network: true
-overview: 'Macquarie Bank publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Banking Account Balances API, Banking Account Direct Debits API, Banking Account Scheduled Payments API, and 6 more. Tagged areas include Finance, Banks, Open Banking, CDR, and Consumer Data Right.
+overview: 'Macquarie Bank publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Banking Account Balances API, Banking Account Direct Debits API, Banking Account Scheduled Payments API, and 6 more. Tagged areas include Finance, Banks, Open Banking, CDR, and Consumer Data Right.
 
 
   The Macquarie Bank catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -385,7 +384,7 @@ plans:
 - name: Macquarie Bank Plans Pricing
   plan_count: 0
   slug: macquarie-bank-plans-pricing
-random_paper: 5
+random_paper: 9
 rate_limits:
 - limit_count: 13
   name: Macquarie Bank Rate Limits
@@ -410,7 +409,7 @@ scopes:
   summary_line: 10 scopes · authorizationCode
 score:
   band: strong
-  composite: 56.6
+  composite: 54.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -419,21 +418,21 @@ score:
       mean: 20.4
       score: 46.5
       weight: 0.15
-    base: 52.73
+    base: 50.78
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.64
+    uncapped: 54.69
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 38
     catalog_earned: 69.8
     catalog_earned_first_party: 12.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.7
   facets:
     access_clarity: 48.9
     contract_governance: 22.0
-    contract_quality: 66.1
+    contract_quality: 58.3
     developer_ergonomics: 51.8
     discoverability: 66.1
     operational_transparency: 52.4
@@ -444,7 +443,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 56.6
+  previous_composite: 54.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -461,8 +460,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 46.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: false

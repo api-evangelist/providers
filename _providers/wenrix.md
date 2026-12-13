@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.4
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 3
 apis:
 - description: Predictive price-assurance API that optimizes fares across EDIFACT, NDC, GDS, aggregators, and low-cost carriers, applying margin protection at both the search and post-booking stages.
@@ -137,7 +139,7 @@ overview: 'Wenrix is listed with 3 APIs on the [APIs.io](https://apis.io/) netwo
 
 
   Wenrix''s developer surface includes documentation, engineering blog, signup flow, and 12 more developer resources.'
-random_paper: 19
+random_paper: 25
 score:
   band: emerging
   composite: 15.2
@@ -149,9 +151,9 @@ score:
       mean: 15.1
       score: 7.3
       weight: 0.15
-    base: 16.4
+    base: 16.34
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 15.23
+    uncapped: 15.17
   coverage:
     artifact_dirs: 11
     catalog_earned: 40.0
@@ -164,7 +166,7 @@ score:
     access_clarity: 35.1
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 11.9
+    developer_ergonomics: 11.6
     discoverability: 70.0
     operational_transparency: 0.0
   previous_composite: 15.2
@@ -176,8 +178,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 7.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

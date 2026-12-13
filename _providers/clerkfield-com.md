@@ -4,9 +4,9 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Free · Self-serve signup
+  label: Freemium · Self-serve signup
   onboarding: self-serve
-  pricing: free
+  pricing: freemium
   public: false
   source:
   - plans
@@ -15,37 +15,40 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-native
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
-    dry_run_mode: na
+    dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
-    idempotency: na
+    idempotency: false
     markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
-    reversibility_documented: na
+    reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.0
-  scored_at: '2026-11-28'
+  score: 46.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -53,30 +56,59 @@ agentic_access:
   operation_count: 7
   slug: clerkfield-com-agentic-access
   summary_line: 7 operations
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://clerkfield.com
   baseurl_source: declared
-  description: The Account API from Clerkfield — 1 operation(s) for account.
+  description: Returns the authenticated Clerkfield account, its plan and usage.
   name: Clerkfield Account API
   slug: clerkfield-com-account-api
 - baseURL: https://clerkfield.com
   baseurl_source: declared
-  description: The Business verification API from Clerkfield — 2 operation(s) for business verification.
+  description: Checks a U.S. business against its Secretary of State registry by name or entity number, returning Pass, Review or Fail with reasons, plus full records, batch checks, OFAC screening, related businesse
   name: Clerkfield Business verification API
   slug: clerkfield-com-business-verification-api
 - baseURL: https://clerkfield.com
   baseurl_source: declared
-  description: The Coverage API from Clerkfield — 1 operation(s) for coverage.
+  description: Reports the live per-state coverage map for business checks, UCC lien search and lender search, and per-state response timings.
   name: Clerkfield Coverage API
   slug: clerkfield-com-coverage-api
 - baseURL: https://clerkfield.com
   baseurl_source: declared
-  description: The UCC liens API from Clerkfield — 3 operation(s) for ucc liens.
+  description: Searches UCC lien filings by debtor business name, retrieves a single filing, and searches by secured party (lender) in the states that support it.
   name: Clerkfield UCC liens API
   slug: clerkfield-com-ucc-liens-api
-artifact_total: 18
+artifact_total: 21
 common:
+- group: build
+  href: https://artifacts.apis.io/clerkfield-com/mcp/clerkfield-com-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/clerkfield-com-tool-crosswalk.yml
+- group: build
+  href: https://artifacts.apis.io/clerkfield-com/packages/clerkfield-com-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/clerkfield-com-packages.yml
+- group: build
+  href: https://artifacts.apis.io/clerkfield-com/packages/clerkfield-com-packages.yml
+  title: ''
+  type: Packages
+  url: packages/clerkfield-com-packages.yml
+- group: agent
+  href: https://artifacts.apis.io/clerkfield-com/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: build
+  href: https://artifacts.apis.io/clerkfield-com/integrations/clerkfield-com-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/clerkfield-com-integration-edges.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://clerkfield.com/registered-agent-lookup
 - group: agent
   href: https://artifacts.apis.io/clerkfield-com/agentic-access/clerkfield-com-agentic-access.yml
   title: ''
@@ -160,10 +192,6 @@ common:
   title: ''
   type: Website
   url: https://clerkfield.com
-- group: docs
-  title: ''
-  type: Documentation
-  url: https://clerkfield.com/openapi.json
 - group: commercial
   title: ''
   type: Pricing
@@ -190,12 +218,23 @@ common:
   url: https://clerkfield.com/docs
 - group: docs
   title: ''
+  type: Documentation
+  url: https://clerkfield.com/docs
+- group: docs
+  title: ''
   type: APIReference
   url: https://clerkfield.com/openapi.json
+- group: other
+  title: ''
+  type: APIsJSON
+  url: https://clerkfield.com/apis.json
 created: '2026-11-21'
-description: Clerkfield provides business verification and UCC lien search APIs for MCA funders, allowing underwriting systems to confirm a business is registered and active across 49 U.S. states and D.C., and to search UCC filings in 32 states. The platform offers sandbox mode, detailed source and date information for each record, and pricing plans for volume usage. It serves merchants and funders needing reliable official state records via a RESTful API.
+description: Clerkfield is a Secretary of State business search API and UCC lien search API. It checks a U.S. business against its state registry in all 50 states and D.C. (Pass, Review or Fail with the reasons), searches UCC filings by business name across the states on its live coverage map, and by lender in a subset of them. Every result names its official source and date. Access is self-serve and free during the beta, with no contract, card or minimum, through a REST API, a remote MCP server and an npm MCP package.
 image: https://clerkfield.com/assets/og-image.png
 json_schemas:
+- name: Account
+  property_count: 3
+  slug: clerkfield-com-account
 - name: BusinessRecord
   property_count: 23
   slug: clerkfield-com-business-record
@@ -221,41 +260,41 @@ jsonld:
   slug: clerkfield-com-context
 layout: provider
 mcp_servers:
-- description: ''
-  name: Clerkfield MCP Server
-  slug: clerkfield-com-mcp-yml
-modified: '2026-11-21'
+- description: Remote MCP server at clerkfield.com requiring OAuth; 4 tools listed.
+  name: Clerkfield MCP server
+  slug: clerkfield-mcp-server
+modified: '2026-12-11'
 name: Clerkfield
 nav: Providers
 network: true
-overview: 'Clerkfield publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Account API, Business verification API, Coverage API, and 1 more. Tagged areas include Business Verification, UCC lien search, MCA funding, Compliance, and Underwriting.
+overview: 'Clerkfield publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Account API, Business verification API, Coverage API, and 1 more. Tagged areas include Business Verification, UCC lien search, MCA funding, Compliance, and Underwriting.
 
 
   The Clerkfield catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Clerkfield''s developer surface includes authentication, documentation, pricing, support, engineering blog, API reference, and 19 more developer resources.'
+  Clerkfield''s developer surface includes signup flow, authentication, pricing, support, engineering blog, documentation, API reference, and 25 more developer resources.'
 plans:
 - name: Clerkfield Plans Pricing
-  plan_count: 1
+  plan_count: 2
   slug: clerkfield-com-plans-pricing
-random_paper: 5
+random_paper: 9
 rules:
 - authorship: generated
-  effective_rule_count: 101
+  effective_rule_count: 100
   extends:
   - spectral:oas
   name: Clerkfield API Rules
-  rule_count: 60
+  rule_count: 59
   severity_counts:
-    error: 55
+    error: 54
     hint: 0
-    info: 4
-    warn: 1
+    info: 3
+    warn: 2
   slug: clerkfield-com-rules
 score:
-  band: developing
-  composite: 49.3
+  band: strong
+  composite: 54.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -264,50 +303,53 @@ score:
       mean: 16.6
       score: 26.3
       weight: 0.15
-    base: 47.89
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.15
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.35
+    uncapped: 54.9
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 5.6
   facets:
-    access_clarity: 48.9
+    access_clarity: 59.6
     contract_governance: 22.0
-    contract_quality: 72.1
-    developer_ergonomics: 45.2
-    discoverability: 71.7
+    contract_quality: 77.5
+    developer_ergonomics: 57.4
+    discoverability: 75.0
     operational_transparency: 9.5
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: not_a_repo
+  previous_composite: 49.3
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 100.0
       total: 4
-    mcp: derived
+    mcp: first-party
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Insurance
     regime_id: insurance
     score: 26.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
-    applies: false
-    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
-    reason: read_only
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
   name: Clerkfield Authentication
@@ -321,6 +363,12 @@ security:
   name: Clerkfield Trust Center
   slug: clerkfield-com-trust-center
   summary_line: trust center published
+skill_count: 2
+skills:
+- name: clerkfield-com-business-verification
+  slug: clerkfield-com-business-verification
+- name: get-business
+  slug: clerkfield-com-get-business
 slug: clerkfield-com
 tags:
 - Business Verification
@@ -329,5 +377,7 @@ tags:
 - Compliance
 - Underwriting
 - State Records
+- KYB
+- MCP
 website: https://clerkfield.com
 ---

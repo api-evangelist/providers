@@ -17,10 +17,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.0
-  scored_at: '2026-11-28'
+  score: 39.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 226
   human_in_the_loop: 2
@@ -64,61 +66,190 @@ apis:
   baseurl_source: declared
   description: Project budget and cost management resources.
   name: Agave Budgets API
+  phrasing_intents:
+  - id: listBudgets
+    intent: List budget line items for a project
+    question: How do I see the budget line items for a construction project?
+  phrasing_ops: 1
   slug: agave-budgets-api
 - baseURL: https://api.agaveapi.com
   baseurl_source: declared
   description: Prime contracts and commitment management.
   name: Agave Contracts API
+  phrasing_intents:
+  - id: listContracts
+    intent: List prime contracts
+    question: What prime contracts are set up in my source system?
+  phrasing_ops: 1
   slug: agave-contracts-api
 - baseURL: https://api.agaveapi.com
   baseurl_source: declared
   description: Job cost codes and cost types.
   name: Agave Cost Codes API
+  phrasing_intents:
+  - id: listCostCodes
+    intent: List job cost codes
+    question: What cost codes are set up for a project?
+  phrasing_ops: 1
   slug: agave-cost-codes-api
 - baseURL: https://api.agaveapi.com
   baseurl_source: declared
   description: Employee records and workforce management.
   name: Agave Employees API
+  phrasing_intents:
+  - id: listEmployees
+    intent: List employees from a source system
+    question: How do I pull employee records from a connected construction accounting system?
+  phrasing_ops: 1
   slug: agave-employees-api
 - baseURL: https://api.agaveapi.com
   baseurl_source: declared
   description: Accounts payable invoices and billing.
   name: Agave Invoices API
+  phrasing_intents:
+  - id: listInvoices
+    intent: List accounts payable invoices
+    question: How do I pull the bills I owe from my accounting system?
+  - id: createInvoice
+    intent: Create an accounts payable invoice
+    question: How do I record a new bill from a vendor?
+  phrasing_ops: 2
   slug: agave-invoices-api
 - baseURL: https://api.agaveapi.com
   baseurl_source: declared
   description: Agave Link session management for user authentication.
   name: Agave Link Sessions API
+  phrasing_intents:
+  - id: createLinkSession
+    intent: Start a link session for a source system
+    question: How do I get a user's accounting system linked to Agave?
+  phrasing_ops: 1
   slug: agave-link-sessions-api
 - baseURL: https://api.agaveapi.com
   baseurl_source: declared
   description: Construction project management resources.
   name: Agave Projects API
+  phrasing_intents:
+  - id: listProjects
+    intent: List construction projects
+    question: Which construction projects are set up in my accounting system?
+  - id: getProject
+    intent: Get a construction project
+    question: How do I look up one construction project by ID?
+  phrasing_ops: 2
   slug: agave-projects-api
 - baseURL: https://api.agaveapi.com
   baseurl_source: declared
   description: Employee timesheet and labor tracking.
   name: Agave Timesheets API
+  phrasing_intents:
+  - id: listTimesheets
+    intent: List employee timesheets
+    question: How do I pull employee timesheets from a linked accounting system?
+  phrasing_ops: 1
   slug: agave-timesheets-api
 - baseURL: https://api.agaveapi.com
   baseurl_source: declared
   description: Vendor and subcontractor management.
   name: Agave Vendors API
+  phrasing_intents:
+  - id: listVendors
+    intent: List vendors and subcontractors
+    question: Which vendors and subcontractors are in my source accounting system?
+  phrasing_ops: 1
   slug: agave-vendors-api
 - baseURL: https://api.agaveapi.com
   baseurl_source: declared
   description: Common resources in the Agave unified construction API.
   name: Agave Common API
+  phrasing_intents:
+  - id: getPing
+    intent: Ping the Agave Link service
+    question: Is the Agave Link service up and responding?
+  - id: postLinkTokenCreate
+    intent: Create a link token
+    question: How do I get a link token for a user to connect their bank account?
+  - id: postLinkTokenExchange
+    intent: Exchange a link token for a connection
+    question: How do I turn a link token into a connected account?
+  - id: postLinkSessions
+    intent: Create a link session (Link Mode)
+    question: Can I create a link session so people can connect their bank accounts?
+  - id: getLinkSessions
+    intent: List active link sessions
+    question: Which account linking sessions are currently active?
+  - id: postLinkSessionsXxxExtend
+    intent: Extend a link session
+    question: Can I extend an existing link session?
+  - id: postLinkSessionsXxxExpire
+    intent: Expire a link session
+    question: How do I close an account linking session early?
+  - id: getLinkAccount
+    intent: Get the linked account
+    question: Which bank account is my user linked to?
+  phrasing_ops: 30
   slug: agave-common-api
 - baseURL: https://api.agaveapi.com
   baseurl_source: declared
   description: Customer Management resources in the Agave unified construction API.
   name: Agave Customer Management API
+  phrasing_intents:
+  - id: getActivities
+    intent: List customer activities
+    question: What activities have been logged for a customer?
+  - id: postActivities
+    intent: Log a new activity
+    question: How do I record a new activity against a customer?
+  - id: getActivitiesByActivityId
+    intent: Show a customer activity
+    question: What details are on a specific customer activity?
+  - id: putActivitiesByActivityId
+    intent: Update a customer activity
+    question: Can I edit an activity I already logged?
+  - id: deleteActivitiesByActivityId
+    intent: Delete a customer activity
+    question: Can I remove an old activity from a customer's record?
+  - id: postActivitiesByActivityIdAttachments
+    intent: Attach a file to an activity
+    question: How do I attach a document to a customer activity?
+  - id: getAppointments
+    intent: List customer appointments
+    question: What appointments are scheduled for a customer?
+  - id: getAppointmentsByAppointmentId
+    intent: Show a customer appointment
+    question: What are the details of a specific customer appointment?
+  phrasing_ops: 20
   slug: agave-customer-management-api
 - baseURL: https://api.agaveapi.com
   baseurl_source: declared
   description: File Management resources in the Agave unified construction API.
   name: Agave File Management API
+  phrasing_intents:
+  - id: getRootFolder
+    intent: List the root folder
+    question: What is the root folder of my Agave file storage?
+  - id: getFoldersByFolderId
+    intent: Show a folder
+    question: How do I look up a folder by its ID?
+  - id: putFoldersByFolderId
+    intent: Rename or update a folder
+    question: Can I rename a folder or change its details?
+  - id: deleteFoldersByFolderId
+    intent: Delete a folder
+    question: How do I delete a folder?
+  - id: postFolders
+    intent: Create a folder
+    question: How do I create a new folder in my storage?
+  - id: getFoldersByFolderIdFiles
+    intent: List files in a folder
+    question: Which files are inside a particular folder?
+  - id: postFoldersByFolderIdFiles
+    intent: Upload a file to a folder
+    question: How do I upload a file into a folder?
+  - id: getFilesByFileId
+    intent: Show a file
+    question: How do I look up a file by its ID?
+  phrasing_ops: 21
   slug: agave-file-management-api
 - baseURL: https://api.agaveapi.com
   baseurl_source: declared
@@ -129,16 +260,82 @@ apis:
   baseurl_source: declared
   description: Project Management resources in the Agave unified construction API.
   name: Agave Project Management API
+  phrasing_intents:
+  - id: getProjects
+    intent: List projects
+    question: Which construction projects exist in our Agave account?
+  - id: postProjects
+    intent: Create a construction project
+    question: How do I create a new construction project?
+  - id: getProjectsByProjectId
+    intent: Show a construction project
+    question: What are the details of one construction project?
+  - id: putProjectsByProjectId
+    intent: Update a construction project
+    question: Can I change the name or status of an existing project?
+  - id: deleteProjectsByProjectId
+    intent: Delete a construction project
+    question: How do I delete a construction project?
+  - id: getChecklists
+    intent: List checklists
+    question: Which checklists are available?
+  - id: getChecklistsByChecklistId
+    intent: Show a checklist
+    question: What does one checklist contain?
+  - id: getChecklistTemplates
+    intent: List checklist templates
+    question: What checklist templates can I reuse?
+  phrasing_ops: 73
   slug: agave-project-management-api
 - baseURL: https://api.agaveapi.com
   baseurl_source: declared
   description: Service Management resources in the Agave unified construction API.
   name: Agave Service Management API
+  phrasing_intents:
+  - id: getJobs
+    intent: List construction jobs
+    question: Which construction jobs are open on my Agave account?
+  - id: getJobsByJobId
+    intent: Show a construction job
+    question: What are the details of a specific construction job?
+  - id: getWorkOrders
+    intent: List work orders
+    question: Which work orders have been issued for my jobs?
+  - id: postWorkOrders
+    intent: Create a work order
+    question: How do I create a new work order for a job?
+  - id: getWorkOrdersByWorkOrderId
+    intent: Show a work order
+    question: What are the details of a specific work order?
+  - id: putWorkOrdersByWorkOrderId
+    intent: Update a work order
+    question: How do I change the status of an existing work order?
+  - id: deleteWorkOrdersByWorkOrderId
+    intent: Delete a work order
+    question: How do I cancel a work order I issued by mistake?
+  - id: getServiceSites
+    intent: List service sites
+    question: Which service sites are registered on my account?
+  phrasing_ops: 12
   slug: agave-service-management-api
 - baseURL: https://api.agaveapi.com
   baseurl_source: declared
   description: Webhooks resources in the Agave unified construction API.
   name: Agave Webhooks API
+  phrasing_intents:
+  - id: getWebhooks
+    intent: List webhooks
+    question: Which webhooks are configured on my account?
+  - id: postWebhooks
+    intent: Create a webhook
+    question: How do I send a webhook to a URL when a payment is captured?
+  - id: getWebhooksByWebhookId
+    intent: Show a webhook
+    question: What URL and events does a specific webhook send to?
+  - id: deleteWebhooksByWebhookId
+    intent: Delete a webhook
+    question: How do I stop a webhook from firing?
+  phrasing_ops: 4
   slug: agave-webhooks-api
 artifact_total: 115
 asyncapis:
@@ -965,7 +1162,7 @@ plans:
 - name: Agave Plans Pricing
   plan_count: 0
   slug: agave-plans-pricing
-random_paper: 22
+random_paper: 12
 rate_limits:
 - limit_count: 4
   name: Agave Rate Limits
@@ -996,7 +1193,7 @@ rules:
   slug: agave-spectral-rules
 score:
   band: strong
-  composite: 60.1
+  composite: 59.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1011,9 +1208,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 58.62
+    base: 58.26
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.06
+    uncapped: 59.7
   coverage:
     artifact_dirs: 44
     catalog_earned: 72.0
@@ -1021,12 +1218,12 @@ score:
     catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.4
   facets:
     access_clarity: 63.8
     contract_governance: 31.8
     contract_quality: 36.9
-    developer_ergonomics: 78.0
+    developer_ergonomics: 76.2
     discoverability: 70.0
     operational_transparency: 78.6
   previous_composite: 60.1
@@ -1050,8 +1247,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -20,10 +20,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 54.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://account.shieldlabs.ai/api
@@ -316,6 +318,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/shieldlabs-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/shieldlabs-ai/skills
 created: '2026-08-19'
 description: 'Anonymous visitor identification and fraud-prevention platform. A browser ES-module snippet loaded from cdn.shieldlabs.ai collects 100+ device and network signals and returns six persistent identifiers (DeviceID, VisitorID, CookieID, SessionID, RequestID and a caller-supplied hashed UserHID) plus an explainable 0-100 Risk Score built from weighted anonymity signals — VPN, proxy, Tor, privacy relay, datacenter, IP reputation, anti-detect browser, geolocation spoofing, OS mismatch, incognito, browser automation and suspicious paid clicks. ShieldLabs deliberately makes no allow/challenge/block decision: it returns the score and the signals behind it, and the customer''s own code owns the verdict. Delivery is a signed at-most-once webhook (identification.scored, HMAC-SHA256 in X-Shield-Signature, no retries), backed by two server-side REST surfaces on account.shieldlabs.ai and api.shieldlabs.ai — both read-only, neither consuming request balance — described by a public OpenAPI
   3.1 specification the company maintains in its own MIT-licensed GitHub repo and serves from its docs host. The Management API''s history path was deprecated on 2026-09-01 with a dated Sunset of 2027-01-01, a named successor, and RFC 8594 Deprecation/Sunset/Link headers. Self-serve and per-identification priced, with a 5,000-identification free tier and no sales gate.'
@@ -351,7 +357,7 @@ overview: 'ShieldLabs publishes 1 API contract, indexed on the [APIs.io](https:/
   The ShieldLabs catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  ShieldLabs'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 44 more developer resources.'
+  ShieldLabs'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 45 more developer resources.'
 plans:
 - name: ShieldLabs Plans Pricing
   plan_count: 7
@@ -359,7 +365,7 @@ plans:
 - name: ShieldLabs Price Estimates
   plan_count: 0
   slug: shieldlabs-price-estimates
-random_paper: 11
+random_paper: 15
 rate_limits:
 - limit_count: 7
   name: ShieldLabs Rate Limits
@@ -379,7 +385,7 @@ rules:
   slug: shieldlabs-rules
 score:
   band: exemplar
-  composite: 68.3
+  composite: 67.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -388,9 +394,9 @@ score:
       mean: 15.1
       score: 30.4
       weight: 0.15
-    base: 66.0
+    base: 65.62
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.3
+    uncapped: 67.92
   coverage:
     artifact_dirs: 40
     catalog_earned: 73.9
@@ -398,12 +404,12 @@ score:
     catalog_gap: 41.1
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.4
   facets:
     access_clarity: 70.2
     contract_governance: 18.2
     contract_quality: 69.1
-    developer_ergonomics: 78.6
+    developer_ergonomics: 76.7
     discoverability: 75.0
     operational_transparency: 71.4
   jurisdiction:
@@ -427,8 +433,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

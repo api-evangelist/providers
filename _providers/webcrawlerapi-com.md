@@ -20,10 +20,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 44.8
-  scored_at: '2026-11-28'
+  score: 47.0
+  scored_at: '2026-12-12'
 api_count: 3
 apis:
 - description: Official Model Context Protocol server distributed as the npm package webcrawler-mcp (npx -y webcrawler-mcp) and run locally over stdio - or self-hosted over streamable HTTP with USE_HTTP=true - by th
@@ -396,6 +398,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/webcrawlerapi-com-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/webcrawlerapi/skills
 created: '2026-09-19'
 description: 'WebCrawlerAPI is a web crawling and scraping API from 103 Labs (Netherlands) that turns websites into clean, LLM-ready markdown, cleaned text, HTML or link lists for AI agents, support bots and RAG pipelines. It offers asynchronous multi-page crawl jobs (POST /v1/crawl with polling or webhooks), single-page scraping (POST /v2/scrape, sync or async, with prompt-based structured outputs validated against a JSON Schema), scheduled change-detection Feeds delivered as Atom 1.0, JSON Feed 1.1 or webhooks, a prompt-driven autonomous crawling agent with a required per-run spend cap, and organization usage/balance endpoints. Requests authenticate with a Bearer API key; usage is metered per successfully crawled page on a $0/month pay-as-you-go tier or $29/$99/$499 monthly plans, with 7-day caching (cache hits free). Published surfaces: a Swagger 2.0 document behind a live Swagger UI, an Agent API OpenAPI 3.0.3, an A2A agent card and RFC 9727 API catalog at /.well-known/, llms.txt, SDKs
   for JavaScript, Python, PHP, .NET and Java, an npm MCP server (local stdio), the webcr CLI, a Claude Code Agent Skill, a public Postman collection and a dated changelog.'
@@ -426,7 +432,7 @@ overview: 'WebCrawlerAPI publishes 3 API contracts, indexed on the [APIs.io](htt
   The WebCrawlerAPI catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  WebCrawlerAPI''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, pricing, and 43 more developer resources.'
+  WebCrawlerAPI''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, pricing, and 44 more developer resources.'
 plans:
 - name: WebCrawlerAPI Plans Pricing
   plan_count: 3
@@ -434,7 +440,7 @@ plans:
 - name: WebCrawlerAPI Price Estimates
   plan_count: 0
   slug: webcrawlerapi-com-price-estimates
-random_paper: 6
+random_paper: 12
 rate_limits:
 - limit_count: 0
   name: WebCrawlerAPI Rate Limits
@@ -454,7 +460,7 @@ rules:
   slug: webcrawlerapi-com-rules
 score:
   band: strong
-  composite: 65.9
+  composite: 64.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -469,24 +475,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 65.15
+    base: 63.84
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.86
+    uncapped: 64.54
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 39
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.4
   facets:
     access_clarity: 80.9
     contract_governance: 31.8
     contract_quality: 57.6
-    developer_ergonomics: 83.3
+    developer_ergonomics: 81.4
     discoverability: 88.3
-    operational_transparency: 40.5
+    operational_transparency: 33.3
   previous_composite: 65.9
   provenance:
     conformance: first-party
@@ -503,8 +509,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

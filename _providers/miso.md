@@ -20,10 +20,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.8
-  scored_at: '2026-11-28'
+  score: 32.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 22
   human_in_the_loop: 4
@@ -128,16 +130,6 @@ apis:
   description: The CsatSupplyDemand API from MISO — 1 operation(s) for csatsupplydemand.
   name: MISO Csat Supply Demand API
   slug: miso-csatsupplydemand-api
-- baseURL: https://apim.misoenergy.org/lgi
-  baseurl_source: contract
-  description: The Day Ahead API from MISO — 11 operation(s) for day ahead.
-  name: MISO Day Ahead API
-  slug: miso-day-ahead-api
-- baseURL: https://apim.misoenergy.org/lgi
-  baseurl_source: contract
-  description: The Forecast API from MISO — 6 operation(s) for forecast.
-  name: MISO Forecast API
-  slug: miso-forecast-api
 - baseURL: https://public-api.misoenergy.org
   baseurl_source: declared
   conformant_ops: 3
@@ -242,12 +234,22 @@ apis:
   description: The WindSolar API from MISO — 7 operation(s) for windsolar.
   name: MISO Wind Solar API
   slug: miso-windsolar-api
-- baseURL: https://docs.misoenergy.org/marketreports
+- baseURL: https://apim.misoenergy.org/lgi
   baseurl_source: declared
-  description: The Realtime API from MISO — 17 operation(s) for realtime.
+  description: The Day Ahead API from MISO, for day ahead.
+  name: MISO Day Ahead API
+  slug: miso-day-ahead-api
+- baseURL: https://apim.misoenergy.org/lgi
+  baseurl_source: declared
+  description: The Forecast API from MISO, for forecast.
+  name: MISO Forecast API
+  slug: miso-forecast-api
+- baseURL: https://apim.misoenergy.org/lgi
+  baseurl_source: declared
+  description: The Realtime API from MISO, for realtime.
   name: MISO Realtime API
   slug: miso-realtime-api
-artifact_total: 144
+artifact_total: 210
 collections:
 - collection_type: open
   name: MISO Public Ace API
@@ -346,6 +348,54 @@ collections:
   name: MISO Public Wind Solar API
   slug: open-miso-windsolar-api
 common:
+- group: commercial
+  href: https://artifacts.apis.io/miso/finops/miso-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/miso-finops.yml
+- group: design
+  href: https://artifacts.apis.io/miso/rules/miso-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/miso-rules.yml
+- group: design
+  href: https://artifacts.apis.io/miso/json-ld/miso-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/miso-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/miso/vocabulary/miso-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/miso-vocabulary.yml
+- group: operate
+  href: https://artifacts.apis.io/miso/lifecycle/miso-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/miso-lifecycle.yml
+- group: other
+  href: https://artifacts.apis.io/miso/hosts/miso-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/miso-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/miso/integrations/miso-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/miso-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/miso/vendors/miso-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/miso-vendors.yml
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.misoenergy.org/engage/MISO-Dashboard/pricing-for-voltage-and-local-reliability-vlr-commitments/
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.misoenergy.org/meet-miso/leadership/
 - group: other
   href: https://artifacts.apis.io/miso/overlays/miso-data-exchange-lgi-overlay.yaml
   title: ''
@@ -414,11 +464,6 @@ common:
   title: ''
   type: Examples
   url: examples/_index.yml
-- group: build
-  href: https://artifacts.apis.io/miso/packages/miso-packages.yml
-  title: ''
-  type: Packages
-  url: packages/miso-packages.yml
 - group: start
   href: https://artifacts.apis.io/miso/sandbox/miso-sandbox.yml
   title: ''
@@ -434,11 +479,6 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
-- group: agent
-  href: https://artifacts.apis.io/miso/llms/miso-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/miso-llms.txt
 - group: company
   title: ''
   type: Website
@@ -524,6 +564,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/miso-data-license.yml
+coverage:
+  checked: '2026-12-10'
+  detail: Public API endpoints are anonymously accessible but no OpenAPI or other machine‑readable contract is published despite extensive probing.
+  evidence:
+  - status: 200
+    url: https://public-api.misoenergy.org/
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-07-27'
 description: 'MISO — the Midcontinent Independent System Operator — is the not-for-profit Regional Transmission Organization that operates the electric grid and the wholesale electricity markets across fifteen US states and the Canadian province of Manitoba, serving a footprint of roughly forty-five million people from headquarters in Carmel, Indiana. Formed in 1998 and operating the region since December 2001, it is regulated by the Federal Energy Regulatory Commission, dispatches generation in real time, clears day-ahead and real-time energy and ancillary services markets, runs the ARR/FTR market and the generator interconnection queue, and plans the transmission system. It sits squarely in the middle of the value chain: it owns no generation, no wires and no retail customers, but it holds the market-wide operational data that every generator, transmission owner, load-serving entity and trader in the Midwest and the South depends on. Its API posture is the classic system operator split,
   and it is an unusually clean example of it. On the market side MISO is genuinely open — thirty-seven JSON endpoints at public-api.misoenergy.org return real-time fuel mix, load, prices, binding constraints and interchange to an anonymous GET with no key, no account and no click-through, and the full market report archive at docs.misoenergy.org downloads anonymously as CSV and XLSX. On the consumer side there is nothing to open: MISO is not a retail utility, holds no customer usage or billing data, and no energy-data mandate of any kind applies to it. Green Button is voluntary in the United States and is a distribution-utility standard; MISO publishes no Green Button, ESPI, or consumer data-sharing surface, and makes no claim to. Its newer MISO Data Exchange developer portal adds a keyed but self-serve tier over historical market report data, and its MUI 2.0 market interface is a genuinely closed, client-certificate-gated API for registered market participants only.'
@@ -726,6 +774,207 @@ finops:
   slug: miso-finops
   template: true
 image: https://www.misoenergy.org/siteassets/favicons/miso-icon-only---blue-green---whitebg_rgb_192.png
+json_schemas:
+- name: 200-OK-Aggregated-NodeResponse-json
+  property_count: 2
+  slug: miso-200-ok-aggregated-node-response-json
+- name: 200-OK-Cleared-GenerationResponse-json
+  property_count: 2
+  slug: miso-200-ok-cleared-generation-response-json
+- name: 200-OK-Day-Ahead-Net-Scheduled-InterchangeResponse-json
+  property_count: 2
+  slug: miso-200-ok-day-ahead-net-scheduled-interchange-response-json
+- name: 200-OK-Forecast-LoadResponse-json
+  property_count: 2
+  slug: miso-200-ok-forecast-load-response-json
+- name: 200-OK-Generation-Fuel-TypeResponse-json
+  property_count: 2
+  slug: miso-200-ok-generation-fuel-type-response-json
+- name: 200-OK-Historical-Net-Scheduled-InterchangeResponse-json
+  property_count: 2
+  slug: miso-200-ok-historical-net-scheduled-interchange-response-json
+- name: 200-OK-LMPResponse-json
+  property_count: 2
+  slug: miso-200-ok-lmpresponse-json
+- name: 200-OK-MCPResponse-json
+  property_count: 2
+  slug: miso-200-ok-mcpresponse-json
+- name: 200-OK-Offered-GenerationResponse-json
+  property_count: 2
+  slug: miso-200-ok-offered-generation-response-json
+- name: 200-OK-Outage-ForecastResponse-json
+  property_count: 2
+  slug: miso-200-ok-outage-forecast-response-json
+- name: 200-OK-Real-Time-BindingConstraintsResponse-json
+  property_count: 2
+  slug: miso-200-ok-real-time-binding-constraints-response-json
+- name: 200-OK-Real-Time-Net-Scheduled-InterchangeResponse-json
+  property_count: 2
+  slug: miso-200-ok-real-time-net-scheduled-interchange-response-json
+- name: 200-OK-RtGenerationFuelOnTheMarginResponse-json
+  property_count: 2
+  slug: miso-200-ok-rt-generation-fuel-on-the-margin-response-json
+- name: 200-OK-RTLMPResponse-json
+  property_count: 2
+  slug: miso-200-ok-rtlmpresponse-json
+- name: 200-OK-RTMCPResponse-json
+  property_count: 2
+  slug: miso-200-ok-rtmcpresponse-json
+- name: ApiWeatherResponse
+  property_count: 4
+  slug: miso-api-weather-response
+- name: BilateralConfirmation
+  property_count: 2
+  slug: miso-bilateral-confirmation
+- name: CaseEventNotification
+  property_count: 1
+  slug: miso-case-event-notification
+- name: ContingencyReserveDeploymentNotification
+  property_count: 1
+  slug: miso-contingency-reserve-deployment-notification
+- name: ContractScheduleNotificationLog
+  property_count: 0
+  slug: miso-contract-schedule-notification-log
+- name: ContractSchedules
+  property_count: 1
+  slug: miso-contract-schedules
+- name: Contracts
+  property_count: 1
+  slug: miso-contracts
+- name: CRDeploymentNotificationLog
+  property_count: 0
+  slug: miso-crdeployment-notification-log
+- name: DayAheadLmpExAnte
+  property_count: 3
+  slug: miso-day-ahead-lmp-ex-ante
+- name: DayAheadLmpExPost
+  property_count: 3
+  slug: miso-day-ahead-lmp-ex-post
+- name: DayAheadLocationalResults
+  property_count: 2
+  slug: miso-day-ahead-locational-results
+- name: DayAheadZonalLMPResultsExAnte
+  property_count: 3
+  slug: miso-day-ahead-zonal-lmpresults-ex-ante
+- name: DemandBids
+  property_count: 2
+  slug: miso-demand-bids
+- name: DemandForecast
+  property_count: 2
+  slug: miso-demand-forecast
+- name: DIRForecast
+  property_count: 2
+  slug: miso-dirforecast
+- name: DispatchInstructionNotification
+  property_count: 1
+  slug: miso-dispatch-instruction-notification
+- name: DispatchNotificationLog
+  property_count: 0
+  slug: miso-dispatch-notification-log
+- name: DRRLoadForecast
+  property_count: 2
+  slug: miso-drrload-forecast
+- name: EmergencyNotificationLog
+  property_count: 0
+  slug: miso-emergency-notification-log
+- name: EmergencyNotification
+  property_count: 1
+  slug: miso-emergency-notification
+- name: FinancialContractScheduleConfirmationNotification
+  property_count: 2
+  slug: miso-financial-contract-schedule-confirmation-notification
+- name: MarketWideDemandCurves
+  property_count: 2
+  slug: miso-market-wide-demand-curves
+- name: MarketWideDemandReqsResults
+  property_count: 2
+  slug: miso-market-wide-demand-reqs-results
+- name: MuiMetadata
+  property_count: 8
+  slug: miso-mui-metadata
+- name: MultiVariantImmResourceAssignment
+  property_count: 2
+  slug: miso-multi-variant-imm-resource-assignment
+- name: MultiVariantRTOfferOverrides
+  property_count: 2
+  slug: miso-multi-variant-rtoffer-overrides
+- name: MultiVariantScheduleDefault
+  property_count: 2
+  slug: miso-multi-variant-schedule-default
+- name: MultiVariantScheduleOffer
+  property_count: 2
+  slug: miso-multi-variant-schedule-offer
+- name: ParticipantMetadata
+  property_count: 2
+  slug: miso-participant-metadata
+- name: PNodeList
+  property_count: 2
+  slug: miso-pnode-list
+- name: Portfolio
+  property_count: 2
+  slug: miso-portfolio
+- name: QualificationStatus
+  property_count: 2
+  slug: miso-qualification-status
+- name: RampCapabilityRequirementsHourly
+  property_count: 2
+  slug: miso-ramp-capability-requirements-hourly
+- name: RampCapabilityRequirementsInterval5s
+  property_count: 2
+  slug: miso-ramp-capability-requirements-interval5s
+- name: RealTimeZonalLMPResultsExAnte
+  property_count: 3
+  slug: miso-real-time-zonal-lmpresults-ex-ante
+- name: RealTimeZonalLMPResultsExPost
+  property_count: 3
+  slug: miso-real-time-zonal-lmpresults-ex-post
+- name: RegulationOfferOverrides
+  property_count: 2
+  slug: miso-regulation-offer-overrides
+- name: RenewablesForecast
+  property_count: 2
+  slug: miso-renewables-forecast
+- name: ReserveZoneStudyStatusNotificationLog
+  property_count: 0
+  slug: miso-reserve-zone-study-status-notification-log
+- name: ResourceStartStopNotificationLog
+  property_count: 0
+  slug: miso-resource-start-stop-notification-log
+- name: ResourceStartStopNotification
+  property_count: 2
+  slug: miso-resource-start-stop-notification
+- name: RetrievedMultiVariantRTOfferOverrides
+  property_count: 2
+  slug: miso-retrieved-multi-variant-rtoffer-overrides
+- name: RetrievedPortfolios
+  property_count: 0
+  slug: miso-retrieved-portfolios
+- name: TransactionEventPayload
+  property_count: 4
+  slug: miso-transaction-event-payload
+- name: TransactionEventPayloads
+  property_count: 0
+  slug: miso-transaction-event-payloads
+- name: TransactionEvent
+  property_count: 13
+  slug: miso-transaction-event
+- name: TransactionEvents
+  property_count: 0
+  slug: miso-transaction-events
+- name: VirtualBidsAndOffers
+  property_count: 2
+  slug: miso-virtual-bids-and-offers
+- name: ZonalDemandCurves
+  property_count: 2
+  slug: miso-zonal-demand-curves
+- name: ZonalDemandReqsResults
+  property_count: 2
+  slug: miso-zonal-demand-reqs-results
+jsonld:
+- class_count: 120
+  name: Miso Context
+  property_count: 115
+  slug: miso-context
 layout: provider
 modified: '2026-08-04'
 name: MISO
@@ -734,15 +983,15 @@ network: true
 overview: 'MISO publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 38 APIs, including Ace API, Admin API, Aggregated Pnode API, and 35 more. Tagged areas include Energy, United States, Electricity, Energy Markets, and Grid.
 
 
-  The MISO catalog on APIs.io includes 1 Spectral governance ruleset.
+  The MISO catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  MISO''s developer surface includes authentication, code examples, sandbox, documentation, API reference, signup flow, getting-started guide, and 32 more developer resources.'
+  MISO''s developer surface includes pricing, authentication, code examples, sandbox, documentation, API reference, signup flow, and 40 more developer resources.'
 plans:
 - name: MISO Plans
   plan_count: 5
   slug: miso-plans
-random_paper: 24
+random_paper: 20
 rate_limits:
 - limit_count: 3
   name: MISO Rate Limits
@@ -761,8 +1010,8 @@ rules:
     warn: 15
   slug: miso-rules
 score:
-  band: developing
-  composite: 51.2
+  band: strong
+  composite: 58.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -777,24 +1026,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 50.6
+    base: 57.32
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.23
+    uncapped: 57.95
   coverage:
-    artifact_dirs: 36
-    catalog_earned: 63.5
+    artifact_dirs: 42
+    catalog_earned: 84.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 51.5
+    catalog_gap: 30.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 6.8
   facets:
-    access_clarity: 68.1
-    contract_governance: 18.2
-    contract_quality: 33.7
-    developer_ergonomics: 66.1
-    discoverability: 69.6
-    operational_transparency: 47.6
+    access_clarity: 76.6
+    contract_governance: 22.0
+    contract_quality: 48.8
+    developer_ergonomics: 64.5
+    discoverability: 71.4
+    operational_transparency: 54.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -813,7 +1062,7 @@ score:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 81.3
+      callable: 93.8
       derived: 19
       marker_coverage: 96.9
       total: 32
@@ -825,9 +1074,9 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 22.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -843,13 +1092,13 @@ security:
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4
 skills:
-- name: Analyze MISO load, generation and interchange
+- name: analyze-miso-load-generation-and-interchange
   slug: miso-analyze-load-and-generation
-- name: Pull historical MISO market prices
+- name: pull-historical-miso-market-prices
   slug: miso-pull-historical-market-prices
-- name: Read real-time MISO grid conditions
+- name: read-real-time-miso-grid-conditions
   slug: miso-read-realtime-grid-conditions
-- name: Track real-time MISO prices and binding constraints
+- name: track-real-time-miso-prices-and-binding-constraints
   slug: miso-track-realtime-prices-and-constraints
 slug: miso
 tags:

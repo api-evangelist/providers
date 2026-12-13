@@ -12,6 +12,6 @@ layout: provider
 name: docdoccom
 nav: Providers
 network: true
-random_paper: 3
+random_paper: 15
 slug: docdoccom
 ---

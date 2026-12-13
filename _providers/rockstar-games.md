@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 3
 apis:
 - description: Public OpenID Connect / OAuth 2.0 identity provider operated by Rockstar Games at signin.rockstargames.com. Backs authentication for the Rockstar Games website, Rockstar Games Launcher, Social Club, R
@@ -150,7 +152,7 @@ overview: 'Rockstar Games is listed with 3 APIs on the [APIs.io](https://apis.io
 
 
   Rockstar Games'' developer surface includes support, authentication, and 17 more developer resources.'
-random_paper: 13
+random_paper: 15
 score:
   band: emerging
   composite: 19.3
@@ -162,9 +164,9 @@ score:
       mean: 15.1
       score: 25.5
       weight: 0.15
-    base: 17.76
+    base: 17.7
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 19.32
+    uncapped: 19.26
   coverage:
     artifact_dirs: 9
     catalog_earned: 40.0
@@ -177,7 +179,7 @@ score:
     access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 11.9
+    developer_ergonomics: 11.6
     discoverability: 71.4
     operational_transparency: 14.3
   jurisdiction:
@@ -195,8 +197,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 25.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

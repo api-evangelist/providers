@@ -21,6 +21,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -44,7 +46,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Akur8 Deploy auto-generates a real-time REST rating endpoint from a finalized pricing model built in Akur8 Rate. A customer's policy admin system or quoting engine calls the generated endpoint to scor
@@ -114,7 +116,7 @@ plans:
 - name: Akur8 Plans Pricing
   plan_count: 2
   slug: akur8-plans-pricing
-random_paper: 23
+random_paper: 15
 score:
   band: minimal
   composite: 9.2
@@ -126,9 +128,9 @@ score:
       mean: 16.6
       score: 4.4
       weight: 0.15
-    base: 11.07
+    base: 11.01
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 9.24
+    uncapped: 9.18
   coverage:
     artifact_dirs: 9
     catalog_earned: 34.0
@@ -141,7 +143,7 @@ score:
     access_clarity: 14.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 11.9
+    developer_ergonomics: 11.6
     discoverability: 57.1
     operational_transparency: 0.0
   previous_composite: 9.2
@@ -152,8 +154,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 4.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

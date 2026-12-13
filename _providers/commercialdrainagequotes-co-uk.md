@@ -32,6 +32,11 @@ apis:
   slug: commercialdrainagequotes-co-uk-mcp-api
 artifact_total: 11
 common:
+- group: other
+  href: https://artifacts.apis.io/commercialdrainagequotes-co-uk/capabilities/commercialdrainagequotes-co-uk-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/commercialdrainagequotes-co-uk-capability-edges.yml
 - group: agent
   title: ''
   type: MCPServer
@@ -184,12 +189,12 @@ overview: 'Commercial Drainage Quotes publishes 1 API contract, indexed on the [
   The Commercial Drainage Quotes catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Commercial Drainage Quotes'' developer surface includes changelog, authentication, support, and 25 more developer resources.'
+  Commercial Drainage Quotes'' developer surface includes changelog, authentication, support, and 26 more developer resources.'
 plans:
 - name: Commercial Drainage Quotes Plans Pricing
   plan_count: 0
   slug: commercialdrainagequotes-co-uk-plans-pricing
-random_paper: 8
+random_paper: 24
 rate_limits:
 - limit_count: 0
   name: Commercial Drainage Quotes Rate Limits

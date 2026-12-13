@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -71,61 +73,169 @@ apis:
   baseurl_source: declared
   description: Retrieve and manage account-level settings
   name: Adobe Captivate Account API
+  phrasing_intents:
+  - id: getAccount
+    intent: Get my Learning Manager account details
+    question: What timezone and locale is my Learning Manager account set to?
+  phrasing_ops: 1
   slug: adobe-captivate-account-api
 - baseURL: https://learningmanager.adobe.com/primeapi/v2
   baseurl_source: declared
   description: Manage badges awarded to learners for achievements
   name: Adobe Captivate Badges API
+  phrasing_intents:
+  - id: getBadges
+    intent: List badges in the learning system
+    question: What badges are available for learners to earn?
+  - id: getBadge
+    intent: Get one badge by ID
+    question: How do I look up a single badge's details from its ID?
+  - id: getUserBadges
+    intent: List badges a user has earned
+    question: Which badges has a specific learner earned?
+  phrasing_ops: 3
   slug: adobe-captivate-badges-api
 - baseURL: https://learningmanager.adobe.com/primeapi/v2
   baseurl_source: declared
   description: Manage content catalogs that organize learning objects
   name: Adobe Captivate Catalogs API
+  phrasing_intents:
+  - id: getCatalogs
+    intent: List catalogs
+    question: Which catalogs are available to me?
+  - id: getCatalog
+    intent: Get a catalog
+    question: How do I look up one catalog by ID?
+  phrasing_ops: 2
   slug: adobe-captivate-catalogs-api
 - baseURL: https://learningmanager.adobe.com/primeapi/v2
   baseurl_source: declared
   description: Manage certification programs and compliance tracking
   name: Adobe Captivate Certifications API
+  phrasing_intents:
+  - id: getCertifications
+    intent: List certifications
+    question: Which certifications are set up in Captivate Prime?
+  phrasing_ops: 1
   slug: adobe-captivate-certifications-api
 - baseURL: https://learningmanager.adobe.com/primeapi/v2
   baseurl_source: declared
   description: Manage learner enrollments in courses and learning programs
   name: Adobe Captivate Enrollments API
+  phrasing_intents:
+  - id: getEnrollments
+    intent: List user enrollments
+    question: Which learners are enrolled in a particular course?
+  - id: createEnrollment
+    intent: Enroll a user in a course
+    question: How do I enroll a learner in a course instance?
+  - id: getEnrollment
+    intent: Get one enrollment
+    question: What is the status of a specific enrollment?
+  - id: unenrollUser
+    intent: Unenroll a user from a course
+    question: How do I remove a learner from a course?
+  phrasing_ops: 4
   slug: adobe-captivate-enrollments-api
 - baseURL: https://learningmanager.adobe.com/primeapi/v2
   baseurl_source: declared
   description: Manage gamification points and leaderboard features
   name: Adobe Captivate Gamification API
+  phrasing_intents:
+  - id: getUserGamificationPoints
+    intent: Get a user's gamification points
+    question: How many learning points does a learner have?
+  phrasing_ops: 1
   slug: adobe-captivate-gamification-api
 - baseURL: https://learningmanager.adobe.com/primeapi/v2
   baseurl_source: declared
   description: Manage bulk import/export jobs for data operations
   name: Adobe Captivate Jobs API
+  phrasing_intents:
+  - id: getJobs
+    intent: List bulk import and export jobs
+    question: Which user import or transcript export jobs are still running?
+  - id: createJob
+    intent: Start a bulk import or export job
+    question: How do I import users from a CSV file in bulk?
+  - id: getJob
+    intent: Get a bulk job's status
+    question: Has my bulk import finished yet?
+  phrasing_ops: 3
   slug: adobe-captivate-jobs-api
 - baseURL: https://learningmanager.adobe.com/primeapi/v2
   baseurl_source: declared
   description: Manage learning objects including courses, learning programs, certifications, and job aids
   name: Adobe Captivate Learning Objects API
+  phrasing_intents:
+  - id: getLearningObjects
+    intent: List learning objects
+    question: Which courses, learning programs and certifications are available to me?
+  - id: getLearningObject
+    intent: Get a learning object
+    question: What are the details of one course or certification?
+  - id: getLearningObjectInstances
+    intent: List instances of a learning object
+    question: When are the offerings of a course scheduled?
+  - id: searchLearningObjects
+    intent: Search learning objects by text
+    question: How do I find a course by name?
+  phrasing_ops: 4
   slug: adobe-captivate-learning-objects-api
 - baseURL: https://learningmanager.adobe.com/primeapi/v2
   baseurl_source: declared
   description: Manage user notifications and announcements
   name: Adobe Captivate Notifications API
+  phrasing_intents:
+  - id: getUserNotifications
+    intent: List a user's notifications
+    question: What enrollment reminders and completion notifications has a learner received?
+  phrasing_ops: 1
   slug: adobe-captivate-notifications-api
 - baseURL: https://learningmanager.adobe.com/primeapi/v2
   baseurl_source: declared
   description: Manage skills and skill levels associated with learning content
   name: Adobe Captivate Skills API
+  phrasing_intents:
+  - id: getSkills
+    intent: List skills in the account
+    question: What skills are defined in my Captivate Prime account?
+  - id: getSkill
+    intent: Get a skill and its levels
+    question: What levels does a particular skill have?
+  - id: getUserSkills
+    intent: List skills a user has earned
+    question: Which skills has a specific learner earned, and at what level?
+  phrasing_ops: 3
   slug: adobe-captivate-skills-api
 - baseURL: https://learningmanager.adobe.com/primeapi/v2
   baseurl_source: declared
   description: Manage groups of users for targeted content delivery
   name: Adobe Captivate User Groups API
+  phrasing_intents:
+  - id: getUserGroups
+    intent: List user groups
+    question: Which user groups are set up to organize learners?
+  - id: getUserGroup
+    intent: Get a user group
+    question: How do I look up one user group by ID?
+  phrasing_ops: 2
   slug: adobe-captivate-user-groups-api
 - baseURL: https://learningmanager.adobe.com/primeapi/v2
   baseurl_source: declared
   description: Manage learner, manager, author, and admin user accounts
   name: Adobe Captivate Users API
+  phrasing_intents:
+  - id: getUsers
+    intent: List users in the account
+    question: Which users are enrolled in my Captivate Prime account?
+  - id: getUser
+    intent: Get a user's profile
+    question: What profile details are stored for a specific learner?
+  - id: updateUser
+    intent: Update a user's profile
+    question: How do I deactivate a learner or change their manager?
+  phrasing_ops: 3
   slug: adobe-captivate-users-api
 arazzos:
 - description: Read a user, activate them if not already ACTIVE, then enroll them into a course instance.
@@ -1011,7 +1121,7 @@ plans:
 - name: Adobe Captivate Plans Pricing
   plan_count: 2
   slug: adobe-captivate-plans-pricing
-random_paper: 5
+random_paper: 1
 rate_limits:
 - limit_count: 1
   name: Adobe Captivate Rate Limits
@@ -1058,7 +1168,7 @@ scopes:
   summary_line: 4 scopes · authorizationCode/clientCredentials
 score:
   band: developing
-  composite: 49.0
+  composite: 49.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1073,22 +1183,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 46.43
+    base: 46.67
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.99
+    uncapped: 49.23
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 29
     catalog_earned: 60.0
     catalog_earned_first_party: 0.0
     catalog_gap: 55.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 31.9
     contract_governance: 27.3
     contract_quality: 76.1
-    developer_ergonomics: 47.6
+    developer_ergonomics: 48.8
     discoverability: 48.2
     operational_transparency: 26.2
   previous_composite: 49.0
@@ -1105,8 +1215,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

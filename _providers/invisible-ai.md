@@ -20,6 +20,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -43,7 +45,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 1
 common:
@@ -111,7 +113,7 @@ overview: 'Invisible AI is profiled on the [APIs.io](https://apis.io/) network. 
 
 
   Invisible AI''s developer surface includes engineering blog, support, and 10 more developer resources.'
-random_paper: 16
+random_paper: 8
 score:
   band: emerging
   composite: 13.9
@@ -123,9 +125,9 @@ score:
       mean: 15.1
       score: 11.8
       weight: 0.15
-    base: 14.38
+    base: 14.36
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 13.89
+    uncapped: 13.87
   coverage:
     artifact_dirs: 8
     catalog_earned: 27.0
@@ -138,7 +140,7 @@ score:
     access_clarity: 34.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 55.4
     operational_transparency: 4.8
   previous_composite: 13.9
@@ -149,8 +151,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 11.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

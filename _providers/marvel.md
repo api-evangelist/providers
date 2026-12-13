@@ -41,11 +41,10 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -193,7 +192,7 @@ modified: '2026-10-06'
 name: Marvel
 nav: Providers
 network: true
-overview: 'Marvel publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Characters API, Comics API, Creators API, and 3 more. Tagged areas include Characters, Comics, Entertainment, Event, and Media.
+overview: 'Marvel publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Characters API, Comics API, Creators API, and 3 more. Tagged areas include Characters, Comics, Entertainment, Event, and Media.
 
 
   The Marvel catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -204,7 +203,7 @@ plans:
 - name: Marvel Plans Pricing
   plan_count: 3
   slug: marvel-plans-pricing
-random_paper: 23
+random_paper: 3
 rate_limits:
 - limit_count: 5
   name: Marvel Rate Limits
@@ -224,7 +223,7 @@ rules:
   slug: marvel-rules
 score:
   band: thin
-  composite: 36.4
+  composite: 35.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -233,9 +232,9 @@ score:
       mean: 15.1
       score: 9.8
       weight: 0.15
-    base: 37.18
+    base: 36.23
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.39
+    uncapped: 35.44
   coverage:
     artifact_dirs: 15
     catalog_earned: 47.5
@@ -247,11 +246,11 @@ score:
   facets:
     access_clarity: 25.5
     contract_governance: 13.6
-    contract_quality: 46.0
+    contract_quality: 42.2
     developer_ergonomics: 52.4
     discoverability: 66.1
     operational_transparency: 14.3
-  previous_composite: 36.4
+  previous_composite: 35.4
   provenance:
     agentic_access: derived
     contracts:
@@ -265,8 +264,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 9.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: false

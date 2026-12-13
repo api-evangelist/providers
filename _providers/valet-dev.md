@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 29.7
-  scored_at: '2026-11-28'
+  score: 32.8
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://api.valet.dev/mcp
@@ -53,7 +55,7 @@ apis:
   description: The Install API from valet-dev — 1 operation(s) for install.
   name: valet-dev Install API
   slug: valet-dev-install-api
-artifact_total: 7
+artifact_total: 6
 common:
 - group: commercial
   href: https://artifacts.apis.io/valet-dev/plans/valet-dev-plans-pricing.yml
@@ -168,6 +170,14 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/valetdotdev
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/valetdotdev/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://valet.dev/.well-known/agent-skills/index.json
 created: '2026-10-31'
 description: Valet is the app platform enabling citizen developers. Stop data from leaving and credentials from spreading. Valet runs the tools your business users build inside your cloud, behind your SSO. One store for every dashboard, tool, and report your company builds with AI.
 image: https://www.valet.dev/og-image.png
@@ -186,12 +196,12 @@ overview: 'valet-dev is listed with 1 API on the [APIs.io](https://apis.io/) net
   The valet-dev catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  valet-dev''s developer surface includes CLI, authentication, signup flow, documentation, API reference, getting-started guide, support, and 18 more developer resources.'
+  valet-dev''s developer surface includes CLI, authentication, signup flow, documentation, API reference, getting-started guide, support, and 20 more developer resources.'
 plans:
 - name: valet-dev Plans Pricing
   plan_count: 2
   slug: valet-dev-plans-pricing
-random_paper: 20
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 49
@@ -205,25 +215,20 @@ rules:
     info: 1
     warn: 1
   slug: valet-dev-rules
-scopes:
-- name: valet-dev Scopes
-  scope_count: 0
-  slug: valet-dev-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 38.5
+  composite: 38.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 0.53
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 18.6
       weight: 0.15
-    base: 36.46
+    base: 37.92
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.45
+    uncapped: 38.44
   coverage:
     artifact_dirs: 26
     catalog_earned: 50.8
@@ -231,12 +236,12 @@ score:
     catalog_gap: 64.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 53.2
     contract_governance: 22.0
     contract_quality: 11.7
-    developer_ergonomics: 54.8
+    developer_ergonomics: 62.1
     discoverability: 86.7
     operational_transparency: 4.8
   needs_work:
@@ -259,9 +264,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

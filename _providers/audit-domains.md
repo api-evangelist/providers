@@ -1,24 +1,25 @@
 ---
 access_model:
-  confidence: low
-  label: Unknown
+  confidence: medium
+  label: Paid
   onboarding: unknown
-  pricing: unknown
+  pricing: paid
   public: false
   source:
+  - plans
   - authentication
   - security
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -26,13 +27,14 @@ agent_readiness:
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: verified
     markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: partial
-    operation_distinctiveness: distinct
+    operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 48.9
-  scored_at: '2026-11-28'
+  score: 52.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -50,7 +52,7 @@ agentic_access:
   operation_count: 10
   slug: audit-domains-agentic-access
   summary_line: 10 operations · 3 acting
-api_count: 2
+api_count: 4
 apis:
 - baseURL: https://audit.domains
   baseurl_source: declared
@@ -78,8 +80,48 @@ apis:
   description: Recorded domain sales search
   name: audit.domains Sales API
   slug: audit-domains-sales-api
-artifact_total: 23
+- baseURL: https://audit.domains
+  baseurl_source: declared
+  description: The Domains API from audit.domains, for domains.
+  name: audit.domains Domains API
+  slug: audit-domains-domains-api
+- baseURL: https://audit.domains
+  baseurl_source: declared
+  description: Lists domains approaching expiry and domains that have recently expired, with cursor pagination, so buyers and agents can watch the drop market.
+  name: audit.domains Expiring Domains API
+  slug: audit-domains-expiring-api
+- baseURL: https://audit.domains
+  baseurl_source: declared
+  description: Free agent-rail endpoints for cached and fresh appraisal aggregates, certificate verdicts, pre-flight vetting, purchase readiness, comps embeds and metering of agent calls.
+  name: audit.domains Agent Rail API
+  slug: audit-domains-agent-api
+artifact_total: 27
 common:
+- group: design
+  href: https://artifacts.apis.io/audit-domains/conventions/audit-domains-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/audit-domains-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/audit-domains/conventions/audit-domains-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/audit-domains-conventions.yml
+- group: other
+  href: https://artifacts.apis.io/audit-domains/capabilities/audit-domains-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/audit-domains-capability-edges.yml
+- group: commercial
+  href: https://artifacts.apis.io/audit-domains/plans/audit-domains-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/audit-domains-plans-pricing.yml
+- group: build
+  href: https://artifacts.apis.io/audit-domains/integrations/audit-domains-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/audit-domains-integration-edges.yml
 - group: agent
   href: https://artifacts.apis.io/audit-domains/agentic-access/audit-domains-agentic-access.yml
   title: ''
@@ -252,8 +294,12 @@ common:
   title: ''
   type: DataLicense
   url: data-license/audit-domains-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://audit.domains/.well-known/agent-skills/index.json
 created: '2026-11-02'
-description: audit.domains provides professional domain valuation and portfolio intelligence services. It offers sales‑calibrated appraisals, bulk appraisal, portfolio audit, domain analytics, and a certified accuracy model backed by a public methodology. Users can obtain single‑report certificates, explore market intelligence, and integrate the service via a documented API with OpenAPI specifications.
+description: audit.domains provides professional domain valuation and portfolio intelligence services. It offers sales-calibrated appraisals, bulk and batch appraisal, comparable sales, expiring-domain feeds, portfolio audit and a certified accuracy model backed by a public methodology. Its public API is published as OpenAPI 3.1 at /api/openapi.json and /.well-known/openapi.json; paid writes such as appraise and batch-appraisal accept an Idempotency-Key header, and every operation documents its retry safety in an x-idempotency note.
 image: https://audit.domains/og-image.png
 json_schemas:
 - name: AgentPurchase
@@ -277,6 +323,9 @@ json_schemas:
 - name: Comp
   property_count: 6
   slug: audit-domains-comp
+- name: ExpiringPage
+  property_count: 6
+  slug: audit-domains-expiring-page
 - name: Resolve
   property_count: 3
   slug: audit-domains-resolve
@@ -293,46 +342,45 @@ mcp_servers:
 - description: Remote MCP server at audit.domains.
   name: audit.domains MCP Server
   slug: audit-domains-mcp-yml
-modified: '2026-11-02'
+modified: '2026-12-06'
 name: audit.domains
 nav: Providers
 network: true
-overview: 'audit.domains publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Account API, Appraisals API, Bulk API, and 2 more. Tagged areas include Domain, Valuation, Analytics, and Portfolio.
+overview: 'audit.domains publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Account API, Appraisals API, Bulk API, and 5 more. Tagged areas include Domain, Valuation, Analytics, Portfolio, and Domain Appraisal.
 
 
   The audit.domains catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  audit.domains'' developer surface includes authentication, engineering blog, documentation, API reference, getting-started guide, support, pricing, and 30 more developer resources.'
-random_paper: 1
+  audit.domains'' developer surface includes authentication, engineering blog, documentation, API reference, getting-started guide, support, pricing, and 36 more developer resources.'
+plans:
+- name: audit.domains Plans Pricing
+  plan_count: 3
+  slug: audit-domains-plans-pricing
+random_paper: 11
 rules:
 - authorship: generated
-  effective_rule_count: 89
+  effective_rule_count: 99
   extends:
   - spectral:oas
   name: audit.domains API Rules
-  rule_count: 48
+  rule_count: 58
   severity_counts:
-    error: 44
+    error: 50
     hint: 0
-    info: 3
-    warn: 1
+    info: 4
+    warn: 4
   slug: audit-domains-rules
-scopes:
-- name: audit.domains Scopes
-  scope_count: 0
-  slug: audit-domains-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 57.1
+  composite: 60.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.77
+      contribution: 2.3
       facet: regulatory
       mean: 15.1
-      score: 40.2
+      score: 30.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -340,30 +388,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 54.02
+    base: 58.37
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.08
+    uncapped: 59.96
   coverage:
-    artifact_dirs: 38
-    catalog_earned: 57.8
-    catalog_earned_first_party: 0.0
-    catalog_gap: 57.3
+    artifact_dirs: 41
+    catalog_earned: 77.8
+    catalog_earned_first_party: 12.0
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.9
   facets:
-    access_clarity: 51.1
+    access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 70.7
-    developer_ergonomics: 63.6
-    discoverability: 76.7
+    contract_quality: 70.4
+    developer_ergonomics: 62.1
+    discoverability: 90.0
     operational_transparency: 23.8
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: not_a_repo
   previous_composite: 57.1
   provenance:
     agentic_access: derived
@@ -371,8 +413,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 5
+      marker_coverage: 12.5
+      total: 8
     mcp: first-party
     skills: unknown
   regulatory:
@@ -380,13 +422,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 30.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/audit-domains/audit-domains-2026-12-08T193246.png
 security:
 - kind: authentication
   name: audit.domains Authentication
@@ -410,5 +453,9 @@ tags:
 - Valuation
 - Analytics
 - Portfolio
+- Domain Appraisal
+- Marketplace
+- Valuation Tools
+- Verifiable Certificates
 website: https://audit.domains/
 ---

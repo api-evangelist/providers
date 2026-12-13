@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,14 +47,14 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 15.2
-  scored_at: '2026-11-28'
+  score: 15.8
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: API for Socials Homes platform providing housing listings and related data.
   name: Socials Homes API
   slug: socials-homes-api
-artifact_total: 11
+artifact_total: 10
 common:
 - group: design
   href: https://artifacts.apis.io/socials-homes/rules/socials-homes-rules.yml
@@ -232,6 +234,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/socials-homes-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/yosocials/socials-homes-agents
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://socials.homes/.well-known/agent-skills/index.json
 created: '2026-10-30'
 description: Socials Homes is an international housing platform that scans over 2,000 housing websites 24/7 and delivers verified rental listings—rooms, studios, and apartments—to users via WhatsApp and its web app. It serves expatriates and travelers across Europe and other regions, offering instant alerts, exclusive member discounts, and premium VIP Keys Pass plans. The service aims to simplify finding a new home abroad with real‑time notifications and curated listings.
 finops:
@@ -263,12 +273,12 @@ overview: 'socials-homes publishes 1 API contract indexed on the [APIs.io](https
   The socials-homes catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  socials-homes'' developer surface includes CLI, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 31 more developer resources.'
+  socials-homes'' developer surface includes CLI, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 33 more developer resources.'
 plans:
 - name: socials-homes Plans Pricing
   plan_count: 4
   slug: socials-homes-plans-pricing
-random_paper: 9
+random_paper: 19
 rate_limits:
 - limit_count: 2
   name: socials-homes Rate Limits
@@ -286,25 +296,20 @@ rules:
     info: 1
     warn: 1
   slug: socials-homes-rules
-scopes:
-- name: socials-homes Scopes
-  scope_count: 0
-  slug: socials-homes-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 51.2
+  composite: 49.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.11
+      contribution: -0.36
       facet: regulatory
       mean: 15.1
-      score: 22.5
+      score: 12.7
       weight: 0.15
-    base: 50.04
+    base: 50.18
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.15
+    uncapped: 49.82
   coverage:
     artifact_dirs: 39
     catalog_earned: 76.8
@@ -312,12 +317,12 @@ score:
     catalog_gap: 38.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: -1.4
   facets:
     access_clarity: 83.0
     contract_governance: 35.6
     contract_quality: 17.5
-    developer_ergonomics: 66.0
+    developer_ergonomics: 66.7
     discoverability: 85.0
     operational_transparency: 23.8
   jurisdiction:
@@ -331,7 +336,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 49.9
+  previous_composite: 51.2
   provenance:
     conformance: first-party
     mcp: first-party
@@ -341,9 +346,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 12.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

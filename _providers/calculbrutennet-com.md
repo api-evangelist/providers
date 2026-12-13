@@ -153,7 +153,7 @@ overview: 'Calcul Brut en Net publishes 1 API contract, indexed on the [APIs.io]
 
 
   Calcul Brut en Net''s developer surface includes authentication and 20 more developer resources.'
-random_paper: 25
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 94
@@ -167,6 +167,7 @@ rules:
     info: 4
     warn: 6
   slug: calculbrutennet-com-rules
+screenshot: https://apis.io/screenshots/calculbrutennet-com/calculbrutennet-com-2026-12-08T195201.png
 security:
 - kind: authentication
   name: Calcul Brut en Net Authentication

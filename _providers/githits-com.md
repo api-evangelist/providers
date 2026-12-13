@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.9
-  scored_at: '2026-11-28'
+  score: 21.4
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'GitHits API as documented publicly: 21 operations. Contract generated from the documentation by API Evangelist (2026-11-10); not the provider''s own document.'
@@ -52,6 +54,11 @@ apis:
   slug: githits-com-api
 artifact_total: 11
 common:
+- group: other
+  href: https://artifacts.apis.io/githits-com/capabilities/githits-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/githits-com-capability-edges.yml
 - group: start
   title: ''
   type: GettingStarted
@@ -160,6 +167,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://githits.com/legal/privacy-policy/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/githits-com/githits-cli
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/githits-com/agents
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/githits-com/benchmarks
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.githits.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.githits.com/.well-known/skills/index.json
 coverage:
   checked: '2026-11-10'
   detail: The provider's documentation pages are HTML without machine‑readable OpenAPI or other contract files.
@@ -206,8 +233,8 @@ overview: 'GitHits is listed with 1 API on the [APIs.io](https://apis.io/) netwo
   The GitHits catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  GitHits'' developer surface includes getting-started guide, documentation, CLI, changelog, authentication, support, engineering blog, and 17 more developer resources.'
-random_paper: 10
+  GitHits'' developer surface includes getting-started guide, documentation, CLI, changelog, authentication, support, engineering blog, and 23 more developer resources.'
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -223,7 +250,7 @@ rules:
   slug: githits-com-rules
 score:
   band: thin
-  composite: 35.6
+  composite: 35.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -232,22 +259,22 @@ score:
       mean: 15.1
       score: 22.7
       weight: 0.15
-    base: 34.46
+    base: 34.06
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.6
+    uncapped: 35.2
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 24
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.4
   facets:
     access_clarity: 17.0
     contract_governance: 22.0
     contract_quality: 27.4
-    developer_ergonomics: 57.1
+    developer_ergonomics: 55.1
     discoverability: 64.3
     operational_transparency: 28.6
   needs_work:
@@ -271,13 +298,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/githits-com/githits-com-2026-12-08T212419.png
 security:
 - kind: authentication
   name: GitHits Authentication

@@ -118,7 +118,7 @@ overview: 'Florida HVAC Replacement Cost publishes 1 API contract, indexed on th
 
 
   The Florida HVAC Replacement Cost catalog on APIs.io includes 1 Spectral governance ruleset.'
-random_paper: 8
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 89
@@ -132,6 +132,7 @@ rules:
     info: 4
     warn: 1
   slug: floridahvacreplacementcost-com-rules
+screenshot: https://apis.io/screenshots/floridahvacreplacementcost-com/floridahvacreplacementcost-com-2026-12-08T210017.png
 security:
 - kind: domain-security
   name: Florida HVAC Replacement Cost Domain Security

@@ -20,10 +20,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: true
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 50.5
-  scored_at: '2026-11-28'
+  score: 53.5
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: The Casafari API provides methods for manipulating alerts feeds, accounts, and consulting a reference of available locations, features and conditions.
@@ -57,56 +59,192 @@ apis:
   baseurl_source: declared
   description: The alerts-api---feeds API from Casafari API and MCP Platform — 2 operation(s) for alerts-api---feeds.
   name: Casafari API and MCP Platform Alerts API Feeds API
+  phrasing_intents:
+  - id: alerts-api__get__feeds
+    intent: List alert feeds
+    question: Which alert feeds have I created?
+  - id: alerts-api__post__feeds
+    intent: Create an alert feed
+    question: How do I get notified when a property's price goes up?
+  - id: alerts-api__get__feeds__{feed_id}
+    intent: Get an alert feed
+    question: What filters does a particular feed use?
+  - id: alerts-api__put__feeds__{feed_id}
+    intent: Replace an alert feed's filters
+    question: How do I change the filters on an existing feed?
+  - id: alerts-api__delete__feeds__{feed_id}
+    intent: Delete an alert feed
+    question: How do I stop getting alerts for a feed?
+  phrasing_ops: 5
   slug: casafari-alerts-api-feeds-api
 - baseURL: https://api.casafari.com
   baseurl_source: declared
   description: The alerts-api---webhooks API from Casafari API and MCP Platform — 2 operation(s) for alerts-api---webhooks.
   name: Casafari API and MCP Platform Alerts API Webhooks API
+  phrasing_intents:
+  - id: alerts-api__put__webhooks
+    intent: Set the alert webhook URL
+    question: How do I tell Casafari where to send alert deliveries?
+  - id: alerts-api__post__webhooks__rotate-secret
+    intent: Rotate the alert webhook signing secret
+    question: How do I rotate the signing secret on my alert webhook?
+  phrasing_ops: 2
   slug: casafari-alerts-api-webhooks-api
 - baseURL: https://api.casafari.com
   baseurl_source: declared
   description: The api---alerts API from Casafari API and MCP Platform — 4 operation(s) for api---alerts.
   name: Casafari API and MCP Platform API Alerts API
+  phrasing_intents:
+  - id: api__get__v1__listing-alerts__feeds
+    intent: List my alerts feeds
+    question: Which saved alert feeds do I have set up?
+  - id: api__post__v1__listing-alerts__feeds
+    intent: Create an alert feed
+    question: How do I save a set of alert conditions as a feed?
+  - id: api__get__v1__listing-alerts__feeds__{id}
+    intent: List alerts matching a feed
+    question: What alerts match the conditions of one of my feeds?
+  - id: api__delete__v1__listing-alerts__feeds__{id}
+    intent: Delete an alert feed
+    question: How do I remove a saved alert feed?
+  - id: api__post__v1__listing-alerts__search
+    intent: Search alert feeds
+    question: How do I search alerts by price, bedrooms and location?
+  - id: api__put__v1__listing-alerts__feeds__{id}__update
+    intent: Update an alert feed
+    question: How do I change the conditions of an existing alert feed?
+  phrasing_ops: 6
   slug: casafari-api-alerts-api
 - baseURL: https://api.casafari.com
   baseurl_source: declared
   description: The api---comparables API from Casafari API and MCP Platform — 3 operation(s) for api---comparables.
   name: Casafari API and MCP Platform API Comparables API
+  phrasing_intents:
+  - id: api__post__v1__comparables__search
+    intent: Find comparable properties (v1)
+    question: How do I find comparable properties using the v1 comparables search?
+  - id: api__post__v2__comparables__search
+    intent: Find comparable properties (v2)
+    question: How do I find comparable properties using the v2 comparables search?
+  - id: api__post__v2__comparables__ai-builder
+    intent: Open an AI Builder session from a CMA
+    question: How do I open an AI Builder session from a saved CMA?
+  phrasing_ops: 3
   slug: casafari-api-comparables-api
 - baseURL: https://api.casafari.com
   baseurl_source: declared
   description: The api---properties API from Casafari API and MCP Platform — 5 operation(s) for api---properties.
   name: Casafari API and MCP Platform API Properties API
+  phrasing_intents:
+  - id: api__get__v1__properties__search__{property_id}
+    intent: Get a property by ID (v1)
+    question: How do I look up one property by its ID with the v1 search endpoint?
+  - id: api__post__v1__properties__search
+    intent: Search properties (v1)
+    question: How do I search properties with the v1 search endpoint?
+  - id: api__post__v1__properties__match-by-listings
+    intent: Map listing IDs to property IDs (v1)
+    question: How do I find the property IDs behind a set of listing IDs with the v1 endpoint?
+  - id: api__post__v1__properties__smart-links
+    intent: Create a smart link for properties (v1)
+    question: How do I generate a smart link with customizable branding for a property?
+  - id: api__post__v2__properties__search
+    intent: Search properties (v2)
+    question: How do I search properties with the v2 search endpoint?
+  phrasing_ops: 5
   slug: casafari-api-properties-api
 - baseURL: https://api.casafari.com
   baseurl_source: declared
   description: The api---references API from Casafari API and MCP Platform — 10 operation(s) for api---references.
   name: Casafari API and MCP Platform API References API
+  phrasing_intents:
+  - id: api__get__v1__references__types
+    intent: List estate types
+    question: What estate types can I search by?
+  - id: api__get__v1__references__features
+    intent: List property features
+    question: What features can I filter properties by?
+  - id: api__get__v1__references__locations__by-coordinates
+    intent: Find a location by coordinates
+    question: Which location is at a given latitude and longitude?
+  - id: api__get__v1__references__conditions
+    intent: List estate conditions
+    question: What estate conditions can I search by?
+  - id: api__get__v1__references__agencies
+    intent: Find agencies by name
+    question: Which agencies match a name?
+  - id: api__get__v1__references__agents
+    intent: Find agents by name
+    question: Which agents match a name?
+  - id: api__get__v1__references__sources
+    intent: List domains for a location
+    question: Which domains list properties in a given location?
+  - id: api__post__v1__references__locations
+    intent: Search locations by name or zip code
+    question: How do I find locations by name or zip code?
+  phrasing_ops: 10
   slug: casafari-api-references-api
 - baseURL: https://api.casafari.com
   baseurl_source: declared
   description: The api---valuation API from Casafari API and MCP Platform — 1 operation(s) for api---valuation.
   name: Casafari API and MCP Platform API Valuation API
+  phrasing_intents:
+  - id: api__post__v1__valuation__comparables-prices
+    intent: Search comparable property prices
+    question: What is the estimated price of a property compared to similar ones?
+  phrasing_ops: 1
   slug: casafari-api-valuation-api
 - baseURL: https://api.casafari.com
   baseurl_source: declared
   description: The market-analytics-api---analysis API from Casafari API and MCP Platform — 1 operation(s) for market-analytics-api---analysis.
   name: Casafari API and MCP Platform Market Analytics API Analysis API
+  phrasing_intents:
+  - id: market-analytics-api__post__analysis
+    intent: Run a market analysis for a location
+    question: How do I find out which properties match a custom location boundary and business type?
+  phrasing_ops: 1
   slug: casafari-market-analytics-api-analysis-api
 - baseURL: https://api.casafari.com
   baseurl_source: declared
   description: The market-analytics-api---distributions API from Casafari API and MCP Platform — 4 operation(s) for market-analytics-api---distributions.
   name: Casafari API and MCP Platform Market Analytics API Distributions API
+  phrasing_intents:
+  - id: market-analytics-api__post__distributions__properties
+    intent: Get price and location quartiles for property types
+    question: What is the price distribution for apartments in a given area?
+  - id: market-analytics-api__post__distributions__prices
+    intent: Count properties in price ranges
+    question: How many properties fall into each price range?
+  - id: market-analytics-api__post__distributions__bedrooms
+    intent: Count properties by bedroom count
+    question: How many properties have each number of bedrooms?
+  - id: market-analytics-api__post__distributions__time-on-market
+    intent: Show time on market by price range
+    question: How long do properties stay on the market before selling?
+  phrasing_ops: 4
   slug: casafari-market-analytics-api-distributions-api
 - baseURL: https://api.casafari.com
   baseurl_source: declared
   description: The market-analytics-api---time series API from Casafari API and MCP Platform — 1 operation(s) for market-analytics-api---time series.
   name: Casafari API and MCP Platform market-analytics-api---time series API
+  phrasing_intents:
+  - id: market-analytics-api__post__time-series
+    intent: Get real estate market time series data
+    question: How has the average price per square meter changed over time in a given area?
+  phrasing_ops: 1
   slug: casafari-market-analytics-api-time-series-api
 - baseURL: https://api.casafari.com
   baseurl_source: declared
   description: The user-management---authentication API from Casafari API and MCP Platform — 2 operation(s) for user-management---authentication.
   name: Casafari API and MCP Platform User Management Authentication API
+  phrasing_intents:
+  - id: user-management__post__login
+    intent: Log in to the user management API
+    question: How do I authenticate a user against the user management service?
+  - id: user-management__get__refresh-token
+    intent: Refresh the access token
+    question: How do I get a new access token when the current one expires?
+  phrasing_ops: 2
   slug: casafari-user-management-authentication-api
 artifact_total: 58
 common:
@@ -265,6 +403,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/casafari-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://developers.casafari.com/.well-known/agent-skills/index.json
 created: '2026-10-15'
 description: Casafari provides the pioneering, cleanest, and largest real‑estate database in Europe, powered by AI. It enables and accelerates property deals by offering comprehensive property data, analytics, and AI‑driven insights across the continent. The platform includes an MCP for AI agents to query property information, valuations, trends, and recent sales, supporting developers with robust APIs and documentation.
 finops:
@@ -411,12 +553,12 @@ overview: 'Casafari API and MCP Platform publishes 1 API contract, indexed on th
   The Casafari API and MCP Platform catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Casafari API and MCP Platform''s developer surface includes authentication, sandbox, pricing, getting-started guide, API reference, documentation, and 27 more developer resources.'
+  Casafari API and MCP Platform''s developer surface includes authentication, sandbox, pricing, getting-started guide, API reference, documentation, and 28 more developer resources.'
 plans:
 - name: Casafari API and MCP Platform Plans Pricing
   plan_count: 3
   slug: casafari-plans-pricing
-random_paper: 20
+random_paper: 14
 rate_limits:
 - limit_count: 7
   name: Casafari API and MCP Platform Rate Limits
@@ -451,11 +593,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 63.36
+    base: 63.38
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.18
+    uncapped: 63.2
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 33
     catalog_earned: 89.8
     catalog_earned_first_party: 24.0
     catalog_gap: 25.3
@@ -466,7 +608,7 @@ score:
     access_clarity: 83.0
     contract_governance: 22.0
     contract_quality: 73.5
-    developer_ergonomics: 64.3
+    developer_ergonomics: 64.4
     discoverability: 91.7
     operational_transparency: 28.6
   previous_composite: 63.2
@@ -484,8 +626,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

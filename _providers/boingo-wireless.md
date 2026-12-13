@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 1.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 2
 common:
@@ -145,7 +147,7 @@ overview: 'Boingo Wireless is profiled on the [APIs.io](https://apis.io/) networ
 
 
   Boingo Wireless'' developer surface includes support and 16 more developer resources.'
-random_paper: 1
+random_paper: 21
 score:
   band: emerging
   composite: 18.1
@@ -157,9 +159,9 @@ score:
       mean: 12.1
       score: 19.5
       weight: 0.15
-    base: 16.98
+    base: 16.96
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 18.09
+    uncapped: 18.07
   coverage:
     artifact_dirs: 13
     catalog_earned: 27.0
@@ -172,7 +174,7 @@ score:
     access_clarity: 48.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 4.8
+    developer_ergonomics: 4.7
     discoverability: 50.0
     operational_transparency: 9.5
   needs_work:
@@ -190,8 +192,8 @@ score:
     regime: Health
     regime_id: health
     score: 19.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

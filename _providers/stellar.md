@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.1
-  scored_at: '2026-11-28'
+  score: 30.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 45
   human_in_the_loop: 2
@@ -436,6 +438,14 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/stellar-vocabulary.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/stellar/stellar-dev-skill
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/stellar/stellar-core
 created: '2026-06-14'
 description: Stellar is an open-source, decentralized blockchain network designed for fast, low-cost cross-border payments and asset issuance. The Stellar Development Foundation (SDF) maintains the core protocol and the Horizon REST API, which provides HTTP access to ledger data including accounts, transactions, operations, effects, offers, trades, claimable balances, and liquidity pools. Horizon is the primary data gateway for the Stellar network, re-serving ledger data in a developer-friendly format. The network supports native XLM transfers, custom asset issuance, a built-in decentralized exchange (DEX), Soroban smart contracts, and anchor integrations for fiat on/off-ramps. Authentication is not required for read queries; transaction submission requires signing with a Stellar keypair.
 examples:
@@ -987,12 +997,12 @@ overview: 'Stellar publishes 4 API contracts, indexed on the [APIs.io](https://a
   The Stellar catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Stellar''s developer surface includes authentication, documentation, engineering blog, and 22 more developer resources.'
+  Stellar''s developer surface includes authentication, documentation, engineering blog, and 24 more developer resources.'
 plans:
 - name: Stellar Plans Pricing
   plan_count: 3
   slug: stellar-plans-pricing
-random_paper: 5
+random_paper: 3
 rate_limits:
 - limit_count: 2
   name: Stellar Rate Limits
@@ -1011,7 +1021,7 @@ rules:
   slug: stellar-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 41.6
+  composite: 42.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1021,7 +1031,7 @@ score:
       score: 9.8
       weight: 0.15
     - against: base
-      contribution: 0.13
+      contribution: 0.03
       facet: open_source
       score: 40.0
       weight: 0.1
@@ -1031,9 +1041,9 @@ score:
       mean: 7.06
       score: 50.0
       weight: 0.1
-    base: 38.66
+    base: 39.7
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.64
+    uncapped: 42.57
   coverage:
     artifact_dirs: 24
     catalog_earned: 63.8
@@ -1041,12 +1051,12 @@ score:
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.0
   facets:
     access_clarity: 6.4
     contract_governance: 23.5
     contract_quality: 63.0
-    developer_ergonomics: 42.9
+    developer_ergonomics: 48.1
     discoverability: 71.4
     operational_transparency: 23.8
   open_source:
@@ -1066,8 +1076,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 9.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

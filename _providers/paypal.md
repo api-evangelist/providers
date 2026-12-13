@@ -17,14 +17,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,13 +32,14 @@ agent_readiness:
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: verified
-    idempotency: false
+    idempotency: documented
     markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -47,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 53.7
-  scored_at: '2026-11-28'
+  score: 56.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 75
   human_in_the_loop: 0
@@ -381,28 +382,6 @@ apis:
   slug: paypal-templates-api
 - baseURL: https://api-m.sandbox.paypal.com
   baseurl_source: spec
-  description: Use the `/trackers` resource to update and retrieve tracking information for PayPal orders.
-  name: PayPal Trackers API
-  phrasing_intents:
-  - id: orders.trackers.patch
-    intent: Update or cancel an order's tracking
-    question: Can I change the tracking number on a completed order?
-  - id: trackers.post
-    intent: Add tracking info for a transaction
-    question: How do I add a tracking number to a PayPal transaction?
-  - id: trackers-batch.get
-    intent: List tracking info for a transaction
-    question: What tracking number and carrier are on a transaction?
-  - id: trackers.put
-    intent: Update or cancel a transaction's tracking info
-    question: How do I cancel tracking info for a transaction?
-  - id: trackers.get
-    intent: Show a transaction's tracking info
-    question: What tracking number did the buyer use for a transaction?
-  phrasing_ops: 5
-  slug: paypal-trackers-api
-- baseURL: https://api-m.sandbox.paypal.com
-  baseurl_source: spec
   description: Use the `/trackers-batch` resource to add tracking information for multiple PayPal transactions.
   name: PayPal Trackers-Batch API
   phrasing_intents:
@@ -526,6 +505,28 @@ apis:
     question: How do I remove a webhook lookup?
   phrasing_ops: 4
   slug: paypal-webhooks-lookup-api
+- baseURL: https://api-m.paypal.com
+  baseurl_source: declared
+  description: Use the `/trackers` resource to update and retrieve tracking information for PayPal orders.
+  name: PayPal Trackers API
+  phrasing_intents:
+  - id: orders.trackers.patch
+    intent: Update or cancel an order's tracking
+    question: Can I change the tracking number on a completed order?
+  - id: trackers.post
+    intent: Add tracking info for a transaction
+    question: How do I add a tracking number to a PayPal transaction?
+  - id: trackers-batch.get
+    intent: List tracking info for a transaction
+    question: What tracking number and carrier are on a transaction?
+  - id: trackers.put
+    intent: Update or cancel a transaction's tracking info
+    question: How do I cancel tracking info for a transaction?
+  - id: trackers.get
+    intent: Show a transaction's tracking info
+    question: What tracking number did the buyer use for a transaction?
+  phrasing_ops: 5
+  slug: paypal-trackers-api
 artifact_total: 818
 asyncapis:
 - description: ''
@@ -755,6 +756,118 @@ collections:
   name: Paypal Subscriptions Authorizations Webhooks-Lookup API
   slug: open-paypal-webhooks-lookup-api
 common:
+- group: design
+  href: https://artifacts.apis.io/paypal/rules/paypal-paypal-rest-api-specifications-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/paypal-paypal-rest-api-specifications-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/paypal/rules/paypal-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/paypal-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/paypal/json-ld/paypal-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/paypal-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/paypal/vocabulary/paypal-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/paypal-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/paypal/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/paypal/asyncapi/paypal-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/paypal-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/paypal/conventions/paypal-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/paypal-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://www.paypal-trustcenter.com/
+- group: auth
+  title: ''
+  type: Security
+  url: https://hackerone.com/paypal?view_policy=true
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://developer.paypal.com/api/rest/deprecated-resources
+- group: design
+  href: https://artifacts.apis.io/paypal/lifecycle/paypal-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/paypal-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/paypal/errors/paypal-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/paypal-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/paypal/conformance/paypal-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/paypal-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/paypal/overlays/paypal-authorizations-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/paypal-authorizations-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/paypal/llms/paypal-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/paypal-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/paypal/llms/paypal-developer-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/paypal-developer-llms.txt
+- group: build
+  href: https://artifacts.apis.io/paypal/mcp/paypal-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/paypal-tool-crosswalk.yml
+- group: agent
+  href: https://artifacts.apis.io/paypal/mcp/paypal-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/paypal-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/paypal/well-known/paypal-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/paypal-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/paypal/hosts/paypal-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/paypal-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/paypal/integrations/paypal-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/paypal-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/paypal/vendors/paypal-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/paypal-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/paypal/packages/paypal-packages.yml
+  title: ''
+  type: Packages
+  url: packages/paypal-packages.yml
 - group: commercial
   href: https://artifacts.apis.io/paypal/finops/paypal-finops.yml
   title: ''
@@ -907,6 +1020,10 @@ common:
   title: ''
   type: SpectralRules
   url: https://github.com/paypal/paypal-rest-api-specifications/blob/90e8041ffe02d80c452d2b476bedd59a8d219bdc/.spectral.yaml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/paypal/AI-Toolkit
 created: '2024-04-14'
 description: PayPal is a global online payment system that lets individuals and businesses send and receive money electronically. PayPal exposes a broad surface of REST APIs covering payments, orders, subscriptions, invoicing, payouts, disputes, payment tokens, shipping tracking, transaction reporting, partner referrals, payment experience, and webhook notifications.
 examples:
@@ -2989,7 +3106,7 @@ overview: 'PayPal publishes 14 API contracts, indexed on the [APIs.io](https://a
   The PayPal catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  PayPal''s developer surface includes sandbox, changelog, authentication, documentation, pricing, engineering blog, and 28 more developer resources.'
+  PayPal''s developer surface includes sandbox, changelog, authentication, documentation, pricing, engineering blog, and 52 more developer resources.'
 plans:
 - name: PayPal Plans Pricing
   plan_count: 26
@@ -2997,7 +3114,7 @@ plans:
 - name: PayPal Price Estimates
   plan_count: 0
   slug: paypal-price-estimates
-random_paper: 23
+random_paper: 3
 rate_limits:
 - limit_count: 0
   name: PayPal Rate Limits
@@ -3025,7 +3142,7 @@ rules:
     error: 0
     hint: 0
     info: 0
-    warn: 0
+    warn: 4
   slug: paypal-paypal-rest-api-specifications-spectral-rules
 - authorship: generated
   effective_rule_count: 104
@@ -3046,7 +3163,7 @@ scopes:
   summary_line: 39 scopes · clientCredentials
 score:
   band: strong
-  composite: 57.5
+  composite: 63.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -3061,25 +3178,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 54.45
+    base: 60.82
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.51
+    uncapped: 63.88
   coverage:
     artifact_dirs: 47
-    catalog_earned: 65.0
+    catalog_earned: 78.5
     catalog_earned_first_party: 12.0
-    catalog_gap: 50.0
+    catalog_gap: 36.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.5
+  delta: 6.4
   facets:
-    access_clarity: 63.8
-    contract_governance: 16.7
-    contract_quality: 72.3
-    developer_ergonomics: 53.6
+    access_clarity: 70.2
+    contract_governance: 30.3
+    contract_quality: 78.3
+    developer_ergonomics: 54.1
     discoverability: 71.7
-    operational_transparency: 28.6
-  previous_composite: 53.0
+    operational_transparency: 42.9
+  previous_composite: 57.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -3096,9 +3213,9 @@ score:
     regime: Payments
     regime_id: payments
     score: 44.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -3119,7 +3236,7 @@ security:
 - kind: trust-center
   name: PayPal Trust Center
   slug: paypal-trust-center
-  summary_line: PCI DSS, PCI P2PE, ISO/IEC 27001, SOC 1, SOC 2 Type II
+  summary_line: PCI DSS (Level 1 service provider), PCI P2PE (Point-to-point encryption for in-person card acceptance), ISO/IEC 27001 (Information Security Management System certification), SOC 1 (gated), SOC 2 Type II (gated)
 skill_count: 8
 skills:
 - name: paypal-authorize-then-capture

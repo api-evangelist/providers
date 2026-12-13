@@ -1,24 +1,29 @@
 ---
 access_model:
-  confidence: medium
-  label: Paid
-  onboarding: unknown
-  pricing: paid
+  confidence: high
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
+  pricing: freemium
   public: false
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,16 +38,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
-    rate_limit_signal: false
+    rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 56.7
-  scored_at: '2026-11-28'
+  score: 63.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -50,7 +56,7 @@ agentic_access:
   operation_count: 178
   slug: lurkapi-agentic-access
   summary_line: 178 operations
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://api.lurkapi.com
   baseurl_source: declared
@@ -137,8 +143,42 @@ apis:
   description: Profiles and posts from public Truth Social accounts.
   name: LurkAPI Truthsocial API
   slug: lurkapi-truthsocial-api
-artifact_total: 27
+artifact_total: 30
 common:
+- group: other
+  href: https://artifacts.apis.io/lurkapi/capabilities/lurkapi-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/lurkapi-capability-edges.yml
+- group: build
+  href: https://artifacts.apis.io/lurkapi/packages/lurkapi-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/lurkapi-packages.yml
+- group: build
+  href: https://artifacts.apis.io/lurkapi/packages/lurkapi-packages.yml
+  title: ''
+  type: Packages
+  url: packages/lurkapi-packages.yml
+- group: commercial
+  href: https://artifacts.apis.io/lurkapi/finops/lurkapi-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/lurkapi-finops.yml
+- group: operate
+  href: https://artifacts.apis.io/lurkapi/rate-limits/lurkapi-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/lurkapi-rate-limits.yml
+- group: build
+  href: https://artifacts.apis.io/lurkapi/integrations/lurkapi-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/lurkapi-integration-edges.yml
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://api.lurkapi.com
 - group: agent
   href: https://artifacts.apis.io/lurkapi/agentic-access/lurkapi-agentic-access.yml
   title: ''
@@ -218,10 +258,6 @@ common:
   title: ''
   type: Login
   url: https://lurkapi.com/login
-- group: start
-  title: ''
-  type: DeveloperPortal
-  url: https://api.lurkapi.com`
 - group: auth
   href: https://artifacts.apis.io/lurkapi/security/lurkapi-domain-security.yml
   title: ''
@@ -259,14 +295,22 @@ common:
   title: ''
   type: Changelog
   url: https://lurkapi.com/changelog
-- group: agent
-  title: ''
-  type: llms.txt
-  url: https://lurkapi.com/llms.txt
 - group: docs
   title: ''
   type: OpenAPI
   url: https://lurkapi.com/openapi.json
+- group: other
+  title: ''
+  type: APIsJSON
+  url: https://lurkapi.com/.well-known/apis.json
+- group: agent
+  title: ''
+  type: AgentSkill
+  url: https://lurkapi.com/skill.md
+- group: agent
+  title: ''
+  type: MCPServer
+  url: https://api.lurkapi.com/mcp
 - group: commercial
   href: https://artifacts.apis.io/lurkapi/terms/lurkapi-terms-of-service.yml
   title: ''
@@ -288,7 +332,7 @@ common:
   type: DataLicense
   url: data-license/lurkapi-data-license.yml
 created: '2026-11-02'
-description: LurkAPI provides social media data APIs that enable AI applications to access posts, ads, and profiles from sixteen major platforms. The service offers clean JSON outputs for ads, posts, and user profiles, with flexible pricing per call and no subscription required. It supports tools for searching, retrieving, and analyzing social content across Facebook, Instagram, Reddit, YouTube, TikTok, Google News, and more, helping developers integrate real‑time social insights into their products.
+description: 'LurkAPI returns current public data as clean JSON from social and web platforms (Facebook, Instagram, Reddit, YouTube, TikTok, X, Threads, LinkedIn, Bluesky, Snapchat, Telegram, Truth Social, Google, eBay, Linktree and any web page): profiles, posts, comments, transcripts and ad-library ads. Every call is one authenticated GET to api.lurkapi.com, priced per call in prepaid credits with no subscription, and the same catalog is served to AI agents through a remote MCP server, an Agent Skill and llms.txt.'
 finops:
 - has_sources: true
   method: derived
@@ -312,41 +356,45 @@ jsonld:
   slug: lurkapi-context
 layout: provider
 mcp_servers:
-- description: Remote MCP server at api.lurkapi.com.
+- description: Remote MCP server at api.lurkapi.com requiring an API key; 17 tools listed.
   name: LurkAPI MCP Server
-  slug: lurkapi-mcp-yml
-modified: '2026-11-02'
+  slug: lurkapi-mcp-server
+modified: '2026-12-02'
 name: LurkAPI
 nav: Providers
 network: true
-overview: 'LurkAPI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Account API, Bluesky API, eBay API, and 14 more. Tagged areas include Social Media, Data API, AI Integration, Advertising, and Analytics.
+overview: 'LurkAPI publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Account API, Bluesky API, eBay API, and 14 more. Tagged areas include Social Media, Data API, AI Integration, Advertising, and Analytics.
 
 
   The LurkAPI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  LurkAPI''s developer surface includes changelog, authentication, documentation, pricing, engineering blog, and 27 more developer resources.'
+  LurkAPI''s developer surface includes changelog, authentication, documentation, pricing, engineering blog, and 35 more developer resources.'
 plans:
 - name: LurkAPI Plans Pricing
-  plan_count: 3
+  plan_count: 4
   slug: lurkapi-plans-pricing
-random_paper: 6
+random_paper: 4
+rate_limits:
+- limit_count: 2
+  name: LurkAPI Rate Limits
+  slug: lurkapi-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 97
+  effective_rule_count: 99
   extends:
   - spectral:oas
   name: LurkAPI API Rules
-  rule_count: 56
+  rule_count: 58
   severity_counts:
-    error: 50
+    error: 52
     hint: 0
     info: 1
     warn: 5
   slug: lurkapi-rules
 score:
-  band: developing
-  composite: 52.7
+  band: strong
+  composite: 59.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -355,62 +403,70 @@ score:
       mean: 15.1
       score: 18.6
       weight: 0.15
-    base: 52.19
+    base: 58.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.72
+    uncapped: 59.04
   coverage:
-    artifact_dirs: 34
-    catalog_earned: 68.2
-    catalog_earned_first_party: 12.0
-    catalog_gap: 46.9
+    artifact_dirs: 38
+    catalog_earned: 76.2
+    catalog_earned_first_party: 20.0
+    catalog_gap: 38.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.7
   facets:
     access_clarity: 74.5
     contract_governance: 22.0
-    contract_quality: 67.1
-    developer_ergonomics: 33.3
-    discoverability: 75.0
-    operational_transparency: 28.6
+    contract_quality: 73.5
+    developer_ergonomics: 41.2
+    discoverability: 81.7
+    operational_transparency: 47.6
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 52.7
+  previous_composite: 57.3
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 100.0
       total: 17
     mcp: first-party
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
     reason: read_only
+screenshot: https://apis.io/screenshots/lurkapi/lurkapi-2026-12-08T225543.png
 security:
 - kind: authentication
   name: LurkAPI Authentication
   slug: lurkapi-authentication
-  summary_line: 2 schemes
+  summary_line: 1 scheme
 - kind: domain-security
   name: LurkAPI Domain Security
   slug: lurkapi-domain-security
   summary_line: TLSv1.3 · DMARC
+skill_count: 2
+skills:
+- name: lurkapi-agent
+  slug: lurkapi-agent
+- name: lurkapi
+  slug: lurkapi-skill
 slug: lurkapi
 tags:
 - Social Media

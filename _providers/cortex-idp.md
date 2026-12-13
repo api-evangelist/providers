@@ -11,22 +11,24 @@ access_model:
   source:
   - plans
   - authentication
+  - security
   trial: false
   try_now: true
 agent_readiness:
   band: agent-ready
   band_gated_from: agent-native
   dimensions:
-    agent_card: false
-    agent_skills: false
+    agent_card: conformant
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: true
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
@@ -36,16 +38,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 41.4
-  scored_at: '2026-11-28'
+  score: 61.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 315
   human_in_the_loop: 2
@@ -534,7 +537,7 @@ apis:
   description: The Workflows API from Cortex — 7 operation(s) for workflows.
   name: Cortex Workflows API
   slug: cortex-idp-workflows-api
-artifact_total: 111
+artifact_total: 355
 collections:
 - collection_type: open
   name: Cortex REST Catalog API
@@ -558,6 +561,114 @@ collections:
   name: Cortex REST API
   slug: open-cortex-idp
 common:
+- group: operate
+  href: https://artifacts.apis.io/cortex-idp/changelog/cortex-idp-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/cortex-idp-changelog.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.cortex.io/guides/dev-onboarding/env-setup-workflow
+- group: design
+  href: https://artifacts.apis.io/cortex-idp/rules/cortex-idp-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/cortex-idp-rules.yml
+- group: design
+  href: https://artifacts.apis.io/cortex-idp/json-ld/cortex-idp-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/cortex-idp-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/cortex-idp/vocabulary/cortex-idp-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/cortex-idp-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/cortex-idp/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/cortex-idp/data-model/cortex-idp-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/cortex-idp-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/cortex-idp/errors/cortex-idp-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/cortex-idp-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/cortex-idp/conformance/cortex-idp-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/cortex-idp-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/cortex-idp/llms/cortex-idp-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/cortex-idp-llms.txt
+- group: other
+  href: https://artifacts.apis.io/cortex-idp/a2a/cortex-idp-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/cortex-idp-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/cortex-idp/mcp/cortex-idp-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/cortex-idp-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/cortex-idp/well-known/cortex-idp-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/cortex-idp-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/cortex-idp/hosts/cortex-idp-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/cortex-idp-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/cortex-idp/integrations/cortex-idp-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/cortex-idp-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/cortex-idp/vendors/cortex-idp-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/cortex-idp-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.cortex.io/legal/terms-of-service
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.cortex.io/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.cortex.io/legal/privacy-policy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.cortex.io/press
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/cortexapps
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://docs.cortex.io/changelog
+- group: auth
+  href: https://artifacts.apis.io/cortex-idp/security/cortex-idp-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/cortex-idp-domain-security.yml
 - group: company
   title: ''
   type: Blog
@@ -584,6 +695,22 @@ common:
 - group: company
   title: ''
   type: Website
+  url: https://www.cortex.io
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://docs.cortex.io
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://docs.cortex.io
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.cortex.io/api
+- group: company
+  title: ''
+  type: Blog
   url: https://www.cortex.io
 - group: docs
   title: ''
@@ -619,6 +746,726 @@ finops:
   slug: cortex-idp-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/cortex-idp.png
+json_schemas:
+- name: ActiveDirectoryConfigurationRequest
+  property_count: 4
+  slug: cortex-idp-active-directory-configuration-request
+- name: ActiveDirectoryConfiguration
+  property_count: 4
+  slug: cortex-idp-active-directory-configuration
+- name: AllGithubConfigurationResponse
+  property_count: 1
+  slug: cortex-idp-all-github-configuration-response
+- name: AnthropicConfigurationRequest
+  property_count: 4
+  slug: cortex-idp-anthropic-configuration-request
+- name: AnthropicConfiguration
+  property_count: 4
+  slug: cortex-idp-anthropic-configuration
+- name: AnthropicUpdateConfigurationRequest
+  property_count: 4
+  slug: cortex-idp-anthropic-update-configuration-request
+- name: ApiKeyDefinition
+  property_count: 7
+  slug: cortex-idp-api-key-definition
+- name: ApiiroConfigurationRequest
+  property_count: 4
+  slug: cortex-idp-apiiro-configuration-request
+- name: ApiiroConfiguration
+  property_count: 4
+  slug: cortex-idp-apiiro-configuration
+- name: ApiiroUpdateConfigurationRequest
+  property_count: 4
+  slug: cortex-idp-apiiro-update-configuration-request
+- name: ArgoCDConfigurationRequest
+  property_count: 5
+  slug: cortex-idp-argo-cdconfiguration-request
+- name: ArgoCDConfiguration
+  property_count: 5
+  slug: cortex-idp-argo-cdconfiguration
+- name: AuditLogsResponse
+  property_count: 4
+  slug: cortex-idp-audit-logs-response
+- name: AwsCatalogResponse
+  property_count: 2
+  slug: cortex-idp-aws-catalog-response
+- name: AwsCloudControlTypeResponse
+  property_count: 5
+  slug: cortex-idp-aws-cloud-control-type-response
+- name: AwsCloudControlTypesConfigurationRequest
+  property_count: 1
+  slug: cortex-idp-aws-cloud-control-types-configuration-request
+- name: AwsCloudControlTypesResponse
+  property_count: 1
+  slug: cortex-idp-aws-cloud-control-types-response
+- name: AzureDevopsConfigurationRequest
+  property_count: 5
+  slug: cortex-idp-azure-devops-configuration-request
+- name: AzureDevopsConfiguration
+  property_count: 5
+  slug: cortex-idp-azure-devops-configuration
+- name: AzureDevopsUpdateConfigurationRequest
+  property_count: 5
+  slug: cortex-idp-azure-devops-update-configuration-request
+- name: AzureResourceTypesResponse
+  property_count: 5
+  slug: cortex-idp-azure-resource-types-response
+- name: AzureResourcesConfigurationRequest
+  property_count: 6
+  slug: cortex-idp-azure-resources-configuration-request
+- name: AzureResourcesConfiguration
+  property_count: 6
+  slug: cortex-idp-azure-resources-configuration
+- name: AzureResourcesUpdateConfigurationRequest
+  property_count: 6
+  slug: cortex-idp-azure-resources-update-configuration-request
+- name: BambooHRConfigurationRequest
+  property_count: 4
+  slug: cortex-idp-bamboo-hrconfiguration-request
+- name: BambooHRConfigurationResponse
+  property_count: 4
+  slug: cortex-idp-bamboo-hrconfiguration-response
+- name: BatchPointInTimeRequest
+  property_count: 13
+  slug: cortex-idp-batch-point-in-time-request
+- name: BitbucketCloudPersonalRequest
+  property_count: 6
+  slug: cortex-idp-bitbucket-cloud-personal-request
+- name: BitbucketConfigurationResponse
+  property_count: 7
+  slug: cortex-idp-bitbucket-configuration-response
+- name: BitbucketOnPremBasicRequest
+  property_count: 6
+  slug: cortex-idp-bitbucket-on-prem-basic-request
+- name: BitbucketWorkspaceTokenRequest
+  property_count: 5
+  slug: cortex-idp-bitbucket-workspace-token-request
+- name: BugsnagConfigurationRequest
+  property_count: 4
+  slug: cortex-idp-bugsnag-configuration-request
+- name: BuildkiteConfigurationRequest
+  property_count: 2
+  slug: cortex-idp-buildkite-configuration-request
+- name: BuildkiteConfigurationResponse
+  property_count: 2
+  slug: cortex-idp-buildkite-configuration-response
+- name: BulkCustomDataRequest
+  property_count: 1
+  slug: cortex-idp-bulk-custom-data-request
+- name: BulkCustomDataResponse
+  property_count: 2
+  slug: cortex-idp-bulk-custom-data-response
+- name: BulkDependencyRequest
+  property_count: 1
+  slug: cortex-idp-bulk-dependency-request
+- name: BulkDependencyResponse
+  property_count: 1
+  slug: cortex-idp-bulk-dependency-response
+- name: BulkUpdateEntityRelationshipsResponse
+  property_count: 2
+  slug: cortex-idp-bulk-update-entity-relationships-response
+- name: BulkUserLabelAssignmentRequest
+  property_count: 1
+  slug: cortex-idp-bulk-user-label-assignment-request
+- name: BulkUserLabelAssignmentResponse
+  property_count: 1
+  slug: cortex-idp-bulk-user-label-assignment-response
+- name: CatalogDefinitionResponse
+  property_count: 6
+  slug: cortex-idp-catalog-definition-response
+- name: CatalogDefinitionsListResponse
+  property_count: 4
+  slug: cortex-idp-catalog-definitions-list-response
+- name: CatalogPageListResponse
+  property_count: 4
+  slug: cortex-idp-catalog-page-list-response
+- name: CatalogPageRequest
+  property_count: 8
+  slug: cortex-idp-catalog-page-request
+- name: CatalogPage
+  property_count: 11
+  slug: cortex-idp-catalog-page
+- name: CheckmarxSastConfigurationRequest
+  property_count: 3
+  slug: cortex-idp-checkmarx-sast-configuration-request
+- name: CheckmarxSastConfigurationResponse
+  property_count: 3
+  slug: cortex-idp-checkmarx-sast-configuration-response
+- name: CircleCiConfigurationRequest
+  property_count: 4
+  slug: cortex-idp-circle-ci-configuration-request
+- name: CircleCiConfiguration
+  property_count: 4
+  slug: cortex-idp-circle-ci-configuration
+- name: CircleCiUpdateConfigurationRequest
+  property_count: 4
+  slug: cortex-idp-circle-ci-update-configuration-request
+- name: ClickupConfigurationRequest
+  property_count: 1
+  slug: cortex-idp-clickup-configuration-request
+- name: ClickupConfigurationResponse
+  property_count: 1
+  slug: cortex-idp-clickup-configuration-response
+- name: CodecovConfigurationRequest
+  property_count: 2
+  slug: cortex-idp-codecov-configuration-request
+- name: CodecovConfigurationResponse
+  property_count: 2
+  slug: cortex-idp-codecov-configuration-response
+- name: ConfigurationsRequestAnthropicConfigurationRequest
+  property_count: 1
+  slug: cortex-idp-configurations-request-anthropic-configuration-request
+- name: ConfigurationsRequestApiiroConfigurationRequest
+  property_count: 1
+  slug: cortex-idp-configurations-request-apiiro-configuration-request
+- name: ConfigurationsRequestArgoCDConfigurationRequest
+  property_count: 1
+  slug: cortex-idp-configurations-request-argo-cdconfiguration-request
+- name: ConfigurationsRequestAzureDevopsConfigurationRequest
+  property_count: 1
+  slug: cortex-idp-configurations-request-azure-devops-configuration-request
+- name: ConfigurationsRequestBitbucketConfigurationRequest
+  property_count: 1
+  slug: cortex-idp-configurations-request-bitbucket-configuration-request
+- name: ConfigurationsRequestCircleCiConfigurationRequest
+  property_count: 1
+  slug: cortex-idp-configurations-request-circle-ci-configuration-request
+- name: ConfigurationsRequestCoralogixConfigurationRequest
+  property_count: 1
+  slug: cortex-idp-configurations-request-coralogix-configuration-request
+- name: ConfigurationsRequestDatadogConfigurationRequest
+  property_count: 1
+  slug: cortex-idp-configurations-request-datadog-configuration-request
+- name: ConfigurationsRequestGitlabConfigurationRequest
+  property_count: 1
+  slug: cortex-idp-configurations-request-gitlab-configuration-request
+- name: ConfigurationsRequestHarnessConfigurationRequest
+  property_count: 1
+  slug: cortex-idp-configurations-request-harness-configuration-request
+- name: ConfigurationsRequestIncidentIoConfigurationRequest
+  property_count: 1
+  slug: cortex-idp-configurations-request-incident-io-configuration-request
+- name: ConfigurationsRequestJiraConfigurationRequest
+  property_count: 1
+  slug: cortex-idp-configurations-request-jira-configuration-request
+- name: ConfigurationsRequestLaunchDarklyConfigurationRequest
+  property_count: 1
+  slug: cortex-idp-configurations-request-launch-darkly-configuration-request
+- name: ConfigurationsRequestNewrelicConfigurationRequest
+  property_count: 1
+  slug: cortex-idp-configurations-request-newrelic-configuration-request
+- name: ConfigurationsRequestPrometheusConfigurationRequest
+  property_count: 1
+  slug: cortex-idp-configurations-request-prometheus-configuration-request
+- name: ConfigurationsRequestSemgrepConfigurationRequest
+  property_count: 1
+  slug: cortex-idp-configurations-request-semgrep-configuration-request
+- name: ConfigurationsResponseActiveDirectoryConfiguration
+  property_count: 1
+  slug: cortex-idp-configurations-response-active-directory-configuration
+- name: ConfigurationsResponseArgoCDConfiguration
+  property_count: 1
+  slug: cortex-idp-configurations-response-argo-cdconfiguration
+- name: ConfigurationsResponseBambooHRConfigurationResponse
+  property_count: 1
+  slug: cortex-idp-configurations-response-bamboo-hrconfiguration-response
+- name: ConfigurationsResponseBuildkiteConfigurationResponse
+  property_count: 1
+  slug: cortex-idp-configurations-response-buildkite-configuration-response
+- name: ConfigurationsResponseCheckmarxSastConfigurationResponse
+  property_count: 1
+  slug: cortex-idp-configurations-response-checkmarx-sast-configuration-response
+- name: ConfigurationsResponseClickupConfigurationResponse
+  property_count: 1
+  slug: cortex-idp-configurations-response-clickup-configuration-response
+- name: ConfigurationsResponseCodecovConfigurationResponse
+  property_count: 1
+  slug: cortex-idp-configurations-response-codecov-configuration-response
+- name: ConfigurationsResponseDynatraceConfigurationResponse
+  property_count: 1
+  slug: cortex-idp-configurations-response-dynatrace-configuration-response
+- name: ConfigurationsResponseFirehydrantConfiguration
+  property_count: 1
+  slug: cortex-idp-configurations-response-firehydrant-configuration
+- name: ConfigurationsResponseIncidentIoConfiguration
+  property_count: 1
+  slug: cortex-idp-configurations-response-incident-io-configuration
+- name: ConfigurationsResponseInstanaConfigurationResponse
+  property_count: 1
+  slug: cortex-idp-configurations-response-instana-configuration-response
+- name: ConfigurationsResponseLightstepConfigurationResponse
+  property_count: 1
+  slug: cortex-idp-configurations-response-lightstep-configuration-response
+- name: ConfigurationsResponseMendSastConfiguration
+  property_count: 1
+  slug: cortex-idp-configurations-response-mend-sast-configuration
+- name: ConfigurationsResponseMendScaConfigurationResponse
+  property_count: 1
+  slug: cortex-idp-configurations-response-mend-sca-configuration-response
+- name: ConfigurationsResponseOktaConfigurationResponse
+  property_count: 1
+  slug: cortex-idp-configurations-response-okta-configuration-response
+- name: ConfigurationsResponseOpsgenieConfiguration
+  property_count: 1
+  slug: cortex-idp-configurations-response-opsgenie-configuration
+- name: ConfigurationsResponsePagerdutyConfiguration
+  property_count: 1
+  slug: cortex-idp-configurations-response-pagerduty-configuration
+- name: ConfigurationsResponseRollbarConfiguration
+  property_count: 1
+  slug: cortex-idp-configurations-response-rollbar-configuration
+- name: ConfigurationsResponseRootlyConfiguration
+  property_count: 1
+  slug: cortex-idp-configurations-response-rootly-configuration
+- name: ConfigurationsResponseSentryConfiguration
+  property_count: 1
+  slug: cortex-idp-configurations-response-sentry-configuration
+- name: ConfigurationsResponseServiceNowConfigurationResponse
+  property_count: 1
+  slug: cortex-idp-configurations-response-service-now-configuration-response
+- name: ConfigurationsResponseSignalFxConfigurationResponse
+  property_count: 1
+  slug: cortex-idp-configurations-response-signal-fx-configuration-response
+- name: CoralogixConfigurationRequest
+  property_count: 4
+  slug: cortex-idp-coralogix-configuration-request
+- name: CoralogixConfiguration
+  property_count: 4
+  slug: cortex-idp-coralogix-configuration
+- name: CoralogixUpdateConfigurationRequest
+  property_count: 4
+  slug: cortex-idp-coralogix-update-configuration-request
+- name: CreateApiRequest
+  property_count: 4
+  slug: cortex-idp-create-api-request
+- name: CreateApiResponse
+  property_count: 5
+  slug: cortex-idp-create-api-response
+- name: CreateCatalogDefinitionRequest
+  property_count: 5
+  slug: cortex-idp-create-catalog-definition-request
+- name: CreateCustomDataRequest
+  property_count: 2
+  slug: cortex-idp-create-custom-data-request
+- name: CreateCustomMetricDefinitionRequest
+  property_count: 6
+  slug: cortex-idp-create-custom-metric-definition-request
+- name: CustomData
+  property_count: 6
+  slug: cortex-idp-custom-data
+- name: CustomDeployListPaginatedResponse
+  property_count: 4
+  slug: cortex-idp-custom-deploy-list-paginated-response
+- name: CustomDeploy
+  property_count: 12
+  slug: cortex-idp-custom-deploy
+- name: CustomEventListResponse
+  property_count: 4
+  slug: cortex-idp-custom-event-list-response
+- name: CustomEventResponse
+  property_count: 7
+  slug: cortex-idp-custom-event-response
+- name: CustomMetricDataResponse
+  property_count: 4
+  slug: cortex-idp-custom-metric-data-response
+- name: CustomMetricDefinition
+  property_count: 8
+  slug: cortex-idp-custom-metric-definition
+- name: DataCreateRequest
+  property_count: 3
+  slug: cortex-idp-data-create-request
+- name: DatadogConfigurationRequest
+  property_count: 7
+  slug: cortex-idp-datadog-configuration-request
+- name: DatadogConfiguration
+  property_count: 7
+  slug: cortex-idp-datadog-configuration
+- name: DatadogUpdateConfigurationRequest
+  property_count: 7
+  slug: cortex-idp-datadog-update-configuration-request
+- name: DecryptedPersonalAccessToken
+  property_count: 4
+  slug: cortex-idp-decrypted-personal-access-token
+- name: DependencyCreateRequest
+  property_count: 2
+  slug: cortex-idp-dependency-create-request
+- name: DependencyResponse
+  property_count: 8
+  slug: cortex-idp-dependency-response
+- name: DependencyUpdateRequest
+  property_count: 2
+  slug: cortex-idp-dependency-update-request
+- name: DeployEnvironmentsResponse
+  property_count: 1
+  slug: cortex-idp-deploy-environments-response
+- name: DeploysResponse
+  property_count: 1
+  slug: cortex-idp-deploys-response
+- name: DetailsResponse
+  property_count: 17
+  slug: cortex-idp-details-response
+- name: DiscoveryAuditReportResponse
+  property_count: 4
+  slug: cortex-idp-discovery-audit-report-response
+- name: DynatraceConfigurationRequest
+  property_count: 2
+  slug: cortex-idp-dynatrace-configuration-request
+- name: DynatraceConfigurationResponse
+  property_count: 2
+  slug: cortex-idp-dynatrace-configuration-response
+- name: EntityCIDListResponse
+  property_count: 4
+  slug: cortex-idp-entity-cidlist-response
+- name: EntityDestinationsResponse
+  property_count: 1
+  slug: cortex-idp-entity-destinations-response
+- name: EntityRelationshipTypeResponse
+  property_count: 19
+  slug: cortex-idp-entity-relationship-type-response
+- name: EntityVerification
+  property_count: 6
+  slug: cortex-idp-entity-verification
+- name: FirehydrantConfigurationRequest
+  property_count: 1
+  slug: cortex-idp-firehydrant-configuration-request
+- name: FirehydrantConfiguration
+  property_count: 1
+  slug: cortex-idp-firehydrant-configuration
+- name: GitOpsLogPaginatedResponse
+  property_count: 4
+  slug: cortex-idp-git-ops-log-paginated-response
+- name: GithubAppRequest
+  property_count: 8
+  slug: cortex-idp-github-app-request
+- name: APP
+  property_count: 6
+  slug: cortex-idp-github-configuration-response-app
+- name: GithubConfigurationResponse
+  property_count: 4
+  slug: cortex-idp-github-configuration-response
+- name: GitlabConfigurationRequest
+  property_count: 6
+  slug: cortex-idp-gitlab-configuration-request
+- name: GitlabConfiguration
+  property_count: 6
+  slug: cortex-idp-gitlab-configuration
+- name: GitlabUpdateConfigurationRequest
+  property_count: 6
+  slug: cortex-idp-gitlab-update-configuration-request
+- name: GroupMembershipsRequest
+  property_count: 1
+  slug: cortex-idp-group-memberships-request
+- name: GroupMembershipsResponse
+  property_count: 4
+  slug: cortex-idp-group-memberships-response
+- name: HarnessConfigurationRequest
+  property_count: 5
+  slug: cortex-idp-harness-configuration-request
+- name: HarnessConfiguration
+  property_count: 5
+  slug: cortex-idp-harness-configuration
+- name: HarnessUpdateConfigurationRequest
+  property_count: 5
+  slug: cortex-idp-harness-update-configuration-request
+- name: IncidentIoConfigurationRequest
+  property_count: 3
+  slug: cortex-idp-incident-io-configuration-request
+- name: IncidentIoConfiguration
+  property_count: 3
+  slug: cortex-idp-incident-io-configuration
+- name: InitiativeListResponse
+  property_count: 4
+  slug: cortex-idp-initiative-list-response
+- name: InitiativeRequest
+  property_count: 9
+  slug: cortex-idp-initiative-request
+- name: Initiative
+  property_count: 13
+  slug: cortex-idp-initiative
+- name: InstanaConfigurationRequest
+  property_count: 2
+  slug: cortex-idp-instana-configuration-request
+- name: InstanaConfigurationResponse
+  property_count: 2
+  slug: cortex-idp-instana-configuration-response
+- name: IntegrationStatusesResponse
+  property_count: 1
+  slug: cortex-idp-integration-statuses-response
+- name: JenkinsConfigurationRequest
+  property_count: 5
+  slug: cortex-idp-jenkins-configuration-request
+- name: JenkinsConfiguration
+  property_count: 5
+  slug: cortex-idp-jenkins-configuration
+- name: JiraCloudBasicRequest
+  property_count: 7
+  slug: cortex-idp-jira-cloud-basic-request
+- name: JiraCloudScopedRequest
+  property_count: 8
+  slug: cortex-idp-jira-cloud-scoped-request
+- name: JiraCloudScopedUpdateRequest
+  property_count: 8
+  slug: cortex-idp-jira-cloud-scoped-update-request
+- name: JiraConfigurationResponse
+  property_count: 10
+  slug: cortex-idp-jira-configuration-response
+- name: JiraOnPremBasicRequest
+  property_count: 7
+  slug: cortex-idp-jira-on-prem-basic-request
+- name: JsonNode
+  property_count: 0
+  slug: cortex-idp-json-node
+- name: K8sCatalogResponse
+  property_count: 4
+  slug: cortex-idp-k8s-catalog-response
+- name: LaunchDarklyConfigurationRequest
+  property_count: 4
+  slug: cortex-idp-launch-darkly-configuration-request
+- name: LaunchDarklyConfiguration
+  property_count: 4
+  slug: cortex-idp-launch-darkly-configuration
+- name: LaunchDarklyUpdateConfigurationRequest
+  property_count: 4
+  slug: cortex-idp-launch-darkly-update-configuration-request
+- name: LightstepConfigurationRequest
+  property_count: 3
+  slug: cortex-idp-lightstep-configuration-request
+- name: LightstepConfigurationResponse
+  property_count: 3
+  slug: cortex-idp-lightstep-configuration-response
+- name: ListApiKeyResponse
+  property_count: 4
+  slug: cortex-idp-list-api-key-response
+- name: ListCatalogEntities
+  property_count: 4
+  slug: cortex-idp-list-catalog-entities
+- name: ListCustomMetricDefinitions
+  property_count: 4
+  slug: cortex-idp-list-custom-metric-definitions
+- name: ListEntityVerifications
+  property_count: 4
+  slug: cortex-idp-list-entity-verifications
+- name: ListRelationships
+  property_count: 4
+  slug: cortex-idp-list-relationships
+- name: MendSastConfigurationRequest
+  property_count: 1
+  slug: cortex-idp-mend-sast-configuration-request
+- name: MendSastConfiguration
+  property_count: 1
+  slug: cortex-idp-mend-sast-configuration
+- name: MendScaConfigurationRequest
+  property_count: 5
+  slug: cortex-idp-mend-sca-configuration-request
+- name: MendScaConfigurationResponse
+  property_count: 5
+  slug: cortex-idp-mend-sca-configuration-response
+- name: MetricDefinitionsResponse
+  property_count: 2
+  slug: cortex-idp-metric-definitions-response
+- name: MultipleConfigurationsResponseAnthropicConfiguration
+  property_count: 2
+  slug: cortex-idp-multiple-configurations-response-anthropic-configuration
+- name: MultipleConfigurationsResponseApiiroConfiguration
+  property_count: 2
+  slug: cortex-idp-multiple-configurations-response-apiiro-configuration
+- name: MultipleConfigurationsResponseArgoCDConfiguration
+  property_count: 2
+  slug: cortex-idp-multiple-configurations-response-argo-cdconfiguration
+- name: MultipleConfigurationsResponseAzureDevopsConfiguration
+  property_count: 2
+  slug: cortex-idp-multiple-configurations-response-azure-devops-configuration
+- name: MultipleConfigurationsResponseAzureResourcesConfiguration
+  property_count: 2
+  slug: cortex-idp-multiple-configurations-response-azure-resources-configuration
+- name: MultipleConfigurationsResponseBitbucketConfigurationResponse
+  property_count: 2
+  slug: cortex-idp-multiple-configurations-response-bitbucket-configuration-response
+- name: MultipleConfigurationsResponseCircleCiConfiguration
+  property_count: 2
+  slug: cortex-idp-multiple-configurations-response-circle-ci-configuration
+- name: MultipleConfigurationsResponseCoralogixConfiguration
+  property_count: 2
+  slug: cortex-idp-multiple-configurations-response-coralogix-configuration
+- name: MultipleConfigurationsResponseDatadogConfiguration
+  property_count: 2
+  slug: cortex-idp-multiple-configurations-response-datadog-configuration
+- name: MultipleConfigurationsResponseGitlabConfiguration
+  property_count: 2
+  slug: cortex-idp-multiple-configurations-response-gitlab-configuration
+- name: MultipleConfigurationsResponseHarnessConfiguration
+  property_count: 2
+  slug: cortex-idp-multiple-configurations-response-harness-configuration
+- name: MultipleConfigurationsResponseIncidentIoConfiguration
+  property_count: 2
+  slug: cortex-idp-multiple-configurations-response-incident-io-configuration
+- name: MultipleConfigurationsResponseJenkinsConfiguration
+  property_count: 2
+  slug: cortex-idp-multiple-configurations-response-jenkins-configuration
+- name: MultipleConfigurationsResponseLaunchDarklyConfiguration
+  property_count: 2
+  slug: cortex-idp-multiple-configurations-response-launch-darkly-configuration
+- name: MultipleConfigurationsResponseNewrelicConfiguration
+  property_count: 2
+  slug: cortex-idp-multiple-configurations-response-newrelic-configuration
+- name: MultipleConfigurationsResponsePrometheusConfiguration
+  property_count: 2
+  slug: cortex-idp-multiple-configurations-response-prometheus-configuration
+- name: MultipleConfigurationsResponseSemgrepConfiguration
+  property_count: 2
+  slug: cortex-idp-multiple-configurations-response-semgrep-configuration
+- name: MultipleIntegrationConfigValidation
+  property_count: 1
+  slug: cortex-idp-multiple-integration-config-validation
+- name: NewrelicConfigurationRequest
+  property_count: 5
+  slug: cortex-idp-newrelic-configuration-request
+- name: NewrelicConfiguration
+  property_count: 5
+  slug: cortex-idp-newrelic-configuration
+- name: NewrelicUpdateConfigurationRequest
+  property_count: 5
+  slug: cortex-idp-newrelic-update-configuration-request
+- name: OktaConfigurationRequest
+  property_count: 3
+  slug: cortex-idp-okta-configuration-request
+- name: OktaConfigurationResponse
+  property_count: 3
+  slug: cortex-idp-okta-configuration-response
+- name: OpenAPISpecification
+  property_count: 1
+  slug: cortex-idp-open-apispecification
+- name: OpsgenieConfigurationRequest
+  property_count: 3
+  slug: cortex-idp-opsgenie-configuration-request
+- name: OpsgenieConfiguration
+  property_count: 3
+  slug: cortex-idp-opsgenie-configuration
+- name: PagerdutyConfigurationRequest
+  property_count: 2
+  slug: cortex-idp-pagerduty-configuration-request
+- name: PagerdutyConfiguration
+  property_count: 2
+  slug: cortex-idp-pagerduty-configuration
+- name: PaginatedRuleExemptionsResponse
+  property_count: 4
+  slug: cortex-idp-paginated-rule-exemptions-response
+- name: PaginatedScorecardsResponse
+  property_count: 4
+  slug: cortex-idp-paginated-scorecards-response
+- name: PointInTimeResponse
+  property_count: 2
+  slug: cortex-idp-point-in-time-response
+- name: PrometheusConfigurationRequest
+  property_count: 6
+  slug: cortex-idp-prometheus-configuration-request
+- name: PrometheusConfiguration
+  property_count: 6
+  slug: cortex-idp-prometheus-configuration
+- name: PrometheusUpdateConfigurationRequest
+  property_count: 6
+  slug: cortex-idp-prometheus-update-configuration-request
+- name: RevokeRuleExemptionRequest
+  property_count: 2
+  slug: cortex-idp-revoke-rule-exemption-request
+- name: RollbarConfigurationRequest
+  property_count: 2
+  slug: cortex-idp-rollbar-configuration-request
+- name: RollbarConfiguration
+  property_count: 2
+  slug: cortex-idp-rollbar-configuration
+- name: RootlyConfigurationRequest
+  property_count: 3
+  slug: cortex-idp-rootly-configuration-request
+- name: RootlyConfiguration
+  property_count: 3
+  slug: cortex-idp-rootly-configuration
+- name: RootlyUpdateConfigurationRequest
+  property_count: 3
+  slug: cortex-idp-rootly-update-configuration-request
+- name: RuleExemptionDefinition
+  property_count: 5
+  slug: cortex-idp-rule-exemption-definition
+- name: RuleExemptionRequest
+  property_count: 3
+  slug: cortex-idp-rule-exemption-request
+- name: SaveCustomEventRequest
+  property_count: 6
+  slug: cortex-idp-save-custom-event-request
+- name: SaveDeployRequest
+  property_count: 8
+  slug: cortex-idp-save-deploy-request
+- name: ScorecardServiceScore
+  property_count: 5
+  slug: cortex-idp-scorecard-service-score
+- name: SemgrepConfigurationRequest
+  property_count: 5
+  slug: cortex-idp-semgrep-configuration-request
+- name: SemgrepConfiguration
+  property_count: 5
+  slug: cortex-idp-semgrep-configuration
+- name: SemgrepUpdateConfigurationRequest
+  property_count: 5
+  slug: cortex-idp-semgrep-update-configuration-request
+- name: SentryConfigurationRequest
+  property_count: 3
+  slug: cortex-idp-sentry-configuration-request
+- name: SentryConfiguration
+  property_count: 3
+  slug: cortex-idp-sentry-configuration
+- name: ServiceNowConfigurationRequest
+  property_count: 3
+  slug: cortex-idp-service-now-configuration-request
+- name: ServiceNowConfigurationResponse
+  property_count: 3
+  slug: cortex-idp-service-now-configuration-response
+- name: SingleAwsConfigurationRequest
+  property_count: 2
+  slug: cortex-idp-single-aws-configuration-request
+- name: SingleAwsConfigurationResponse
+  property_count: 3
+  slug: cortex-idp-single-aws-configuration-response
+- name: TraceEventsRequest
+  property_count: 10
+  slug: cortex-idp-trace-events-request
+- name: TraceEventsResponse
+  property_count: 2
+  slug: cortex-idp-trace-events-response
+- name: UpdateApiRequest
+  property_count: 2
+  slug: cortex-idp-update-api-request
+- name: UpdateCatalogDefinitionRequest
+  property_count: 4
+  slug: cortex-idp-update-catalog-definition-request
+- name: UpdateConfiguredAzureResourcesTypesRequest
+  property_count: 1
+  slug: cortex-idp-update-configured-azure-resources-types-request
+- name: UpdateCustomMetricDefinitionRequest
+  property_count: 5
+  slug: cortex-idp-update-custom-metric-definition-request
+- name: UpdateEntityRelationshipDestinations
+  property_count: 1
+  slug: cortex-idp-update-entity-relationship-destinations
+- name: UpdateEntityRelationshipSources
+  property_count: 1
+  slug: cortex-idp-update-entity-relationship-sources
+- name: UpdateEntityRelationships
+  property_count: 1
+  slug: cortex-idp-update-entity-relationships
+- name: UserLabelListResponse
+  property_count: 4
+  slug: cortex-idp-user-label-list-response
+- name: UserLabel
+  property_count: 4
+  slug: cortex-idp-user-label
+- name: VerifyEntityRequest
+  property_count: 2
+  slug: cortex-idp-verify-entity-request
+jsonld:
+- class_count: 120
+  name: Cortex Idp Context
+  property_count: 191
+  slug: cortex-idp-context
 layout: provider
 mcp_servers:
 - description: Remote MCP server at mcp.cortex.io over HTTP.
@@ -631,42 +1478,42 @@ network: true
 overview: 'Cortex publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 97 APIs, including Custom Data API, Deploys API, Initiatives API, and 94 more. Tagged areas include Software Catalog, Internal Developer Portal, Service Catalog, Developer Experience, and Scorecards.
 
 
-  The Cortex catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Cortex catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Cortex''s developer surface includes engineering blog, authentication, documentation, pricing, and 7 more developer resources.'
+  Cortex''s developer surface includes changelog, getting-started guide, engineering blog, authentication, documentation, API reference, pricing, and 31 more developer resources.'
 plans:
 - name: Cortex Plans Pricing
   plan_count: 3
   slug: cortex-idp-plans-pricing
-random_paper: 9
+random_paper: 15
 rate_limits:
 - limit_count: 2
   name: Cortex Rate Limits
   slug: cortex-idp-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 96
+  effective_rule_count: 97
   extends:
   - spectral:oas
   name: Cortex API Rules
-  rule_count: 55
+  rule_count: 56
   severity_counts:
-    error: 43
+    error: 44
     hint: 0
     info: 2
     warn: 10
   slug: cortex-idp-rules
 score:
-  band: thin
-  composite: 34.6
+  band: developing
+  composite: 54.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.38
+      contribution: 0.33
       facet: regulatory
       mean: 15.1
-      score: 5.9
+      score: 17.3
       weight: 0.15
     - against: peer mean
       contribution: 2.62
@@ -674,42 +1521,44 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 33.34
+    base: 51.11
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.58
+    uncapped: 54.07
   coverage:
-    artifact_dirs: 16
-    catalog_earned: 46.5
+    artifact_dirs: 32
+    catalog_earned: 67.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 68.5
+    catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 19.5
   facets:
-    access_clarity: 14.9
-    contract_governance: 13.6
-    contract_quality: 59.4
-    developer_ergonomics: 32.1
-    discoverability: 68.3
-    operational_transparency: 4.8
+    access_clarity: 31.9
+    contract_governance: 22.0
+    contract_quality: 74.6
+    developer_ergonomics: 54.1
+    discoverability: 76.7
+    operational_transparency: 38.1
   previous_composite: 34.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 93.1
-      total: 101
+      marker_coverage: 100.0
+      total: 94
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 17.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 33.3
@@ -719,6 +1568,20 @@ security:
   name: Cortex Authentication
   slug: cortex-idp-authentication
   summary_line: http · 1 scheme
+- kind: domain-security
+  name: Cortex Domain Security
+  slug: cortex-idp-domain-security
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+skill_count: 4
+skills:
+- name: cortex-idp-create-or-update-entity
+  slug: cortex-idp-create-or-update-entity
+- name: cortex-idp-manage-custom-event
+  slug: cortex-idp-manage-custom-event
+- name: cortex-idp-manage-entity-relationships
+  slug: cortex-idp-manage-entity-relationships
+- name: cortex-idp-upload-java-package
+  slug: cortex-idp-upload-java-package
 slug: cortex-idp
 tags:
 - Software Catalog
@@ -729,5 +1592,9 @@ tags:
 - Platform Engineering
 - Developer Portal
 - Developer Tools
+- Engineering
+- Platform
+- Artificial Intelligence
+- Developer Productivity
 website: https://www.cortex.io
 ---

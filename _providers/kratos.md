@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Kratos is a Go framework for building cloud-native microservices, originally created at Bilibili. It provides built-in support for HTTP and gRPC transports, service discovery, configuration management
@@ -166,7 +168,7 @@ plans:
 - name: Kratos Plans Pricing
   plan_count: 3
   slug: kratos-plans-pricing
-random_paper: 10
+random_paper: 16
 rate_limits:
 - limit_count: 5
   name: Kratos Rate Limits
@@ -195,13 +197,13 @@ score:
       score: 5.9
       weight: 0.15
     - against: base
-      contribution: 7.71
+      contribution: 7.72
       facet: open_source
       score: 100.0
       weight: 0.1
-    base: 22.92
+    base: 22.82
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.25
+    uncapped: 29.16
   coverage:
     artifact_dirs: 13
     catalog_earned: 46.7
@@ -214,7 +216,7 @@ score:
     access_clarity: 12.8
     contract_governance: 9.8
     contract_quality: 16.3
-    developer_ergonomics: 23.8
+    developer_ergonomics: 23.3
     discoverability: 57.1
     operational_transparency: 35.7
   open_source:
@@ -228,8 +230,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 5.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

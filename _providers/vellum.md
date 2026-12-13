@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.1
-  scored_at: '2026-11-28'
+  score: 40.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 30
   human_in_the_loop: 0
@@ -303,6 +305,130 @@ common:
   title: ''
   type: LlmsText
   url: https://docs.vellum.ai/llms.txt
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/vellum-ai/vellum-assistant
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/vellum-ai/threadkeeper
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/vellum-ai/admin-copilot
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/vellum-ai/runway-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/vellum-ai/agent-hq
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/vellum-ai/agent-wrapped
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/vellum-ai/originkit
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/vellum-ai/llm-cost-optimizer
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/vellum-ai/vellum-board-game-rules
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/vellum-ai/pr-manager
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/vellum-ai/cofounder
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/vellum-ai/meet-join
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/vellum-ai/fitness-companion
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/vellum-ai/reading-pal
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/vellum-ai/writing-coach
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/vellum-ai/SMS
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/vellum-ai/natural
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/vellum-ai/meeting-bot
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/vellum-ai/octolens
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/vellum-ai/tariff-estimator
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/vellum-ai/battleship
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/vellum-ai/vellum-client-qa
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/vellum-ai/brex
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/vellum-ai/kitchen-companion
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/vellum-ai/tennis-companion
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/vellum-ai/motion-design
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/vellum-ai/mahjong-scorer
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/vellum-ai/qbo-operating
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/vellum-ai/qbo-connector
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/vellum-ai/plant-doctor
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/vellum-ai/marketing-expert
 created: '2026-05-23'
 description: 'Vellum AI is an LLM development platform that helps product and engineering teams build, evaluate, deploy, and monitor LLM-powered applications. The platform centers on prompt engineering, a visual Workflows builder for agentic and multi-step pipelines, evaluation suites with dataset management, retrieval-augmented generation, and production observability with logs, traces, and metrics. Target customers are AI product teams at startups and enterprises that need version control, collaboration, and vendor-neutral access across OpenAI, Anthropic, Google, Mistral, and open models. Vellum exposes a REST API plus Python and TypeScript SDKs, runs in cloud and self-hosted deployments, and offers tiered pricing for Pro/Business/Enterprise. Note: as of 2026 the vellum.ai marketing surface has been refocused on a personal AI assistant product; the developer platform documented here remains the LLM application stack.'
 finops:
@@ -329,12 +455,12 @@ overview: 'Vellum AI publishes 1 API contract, indexed on the [APIs.io](https://
   The Vellum AI catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Vellum AI''s developer surface includes authentication, documentation, engineering blog, pricing, signup flow, and 14 more developer resources.'
+  Vellum AI''s developer surface includes authentication, documentation, engineering blog, pricing, signup flow, and 45 more developer resources.'
 plans:
 - name: Vellum AI Plans Pricing
   plan_count: 1
   slug: vellum-plans-pricing
-random_paper: 11
+random_paper: 17
 rate_limits:
 - limit_count: 2
   name: Vellum AI Rate Limits
@@ -353,8 +479,8 @@ rules:
     warn: 8
   slug: vellum-rules
 score:
-  band: thin
-  composite: 39.1
+  band: developing
+  composite: 40.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -369,9 +495,9 @@ score:
       mean: 7.06
       score: 50.0
       weight: 0.1
-    base: 36.15
+    base: 37.25
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.06
+    uncapped: 40.16
   coverage:
     artifact_dirs: 20
     catalog_earned: 45.5
@@ -379,12 +505,12 @@ score:
     catalog_gap: 69.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 23.4
     contract_governance: 13.6
     contract_quality: 59.6
-    developer_ergonomics: 31.0
+    developer_ergonomics: 36.5
     discoverability: 75.0
     operational_transparency: 9.5
   previous_composite: 39.1
@@ -402,8 +528,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 5.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

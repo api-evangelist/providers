@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: full
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 73.3
-  scored_at: '2026-11-28'
+  score: 74.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 0
@@ -641,6 +643,18 @@ common:
   title: ''
   type: DataLicense
   url: data-license/parallel-ai-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://parallel.ai/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.parallel.ai/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.parallel.ai/.well-known/skills/index.json
 created: '2026-07-17'
 description: 'Parallel Web Systems builds web APIs purpose-built for AI agents: a high-accuracy Search API, an Extract API that turns URLs into clean LLM-ready markdown, a Task/Deep Research API with tiered processors (lite through ultra), FindAll for natural-language entity discovery and enrichment, a Monitor API for scheduled web-change tracking, an OpenAI-compatible Responses and Chat Completions pair, and a Memory API that lets agents reuse past research. The platform is API-key authenticated over https://api.parallel.ai, ships official Python and TypeScript SDKs and a CLI, emits Standard Webhooks and SSE event streams, and is SOC 2 Type I/II certified. Its agent surface is unusually complete: an anonymous hosted MCP server whose tools are publicly introspectable, an OAuth-gated Task MCP server, a conformant A2A agent card backed by a live /a2a endpoint, provider-published Agent Skills with a discovery document, an llms.txt, and markdown twins of every documentation page. Pricing is
   pay-as-you-go per request per product. Originally surfaced as a Kleiner Perkins portfolio company and enriched from Parallel''s public developer surface.'
@@ -806,7 +820,7 @@ overview: 'Parallel publishes 11 API contracts, indexed on the [APIs.io](https:/
   The Parallel catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Parallel''s developer surface includes documentation, API reference, getting-started guide, pricing, engineering blog, signup flow, support, and 60 more developer resources.'
+  Parallel''s developer surface includes documentation, API reference, getting-started guide, pricing, engineering blog, signup flow, support, and 63 more developer resources.'
 plans:
 - name: Parallel Price Estimates
   plan_count: 0
@@ -839,7 +853,7 @@ scopes:
   summary_line: 1 scope
 score:
   band: exemplar
-  composite: 70.4
+  composite: 75.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -854,22 +868,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 68.72
+    base: 73.42
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 70.39
+    uncapped: 75.09
   coverage:
     artifact_dirs: 50
-    catalog_earned: 80.8
+    catalog_earned: 91.6
     catalog_earned_first_party: 12.0
-    catalog_gap: 34.3
+    catalog_gap: 23.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 4.7
   facets:
-    access_clarity: 61.7
+    access_clarity: 84.7
     contract_governance: 22.0
     contract_quality: 77.7
-    developer_ergonomics: 76.2
+    developer_ergonomics: 76.7
     discoverability: 91.7
     operational_transparency: 76.2
   previous_composite: 70.4
@@ -889,8 +903,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

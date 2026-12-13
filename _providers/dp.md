@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.7
-  scored_at: '2026-11-28'
+  score: 20.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 99
   human_in_the_loop: 0
@@ -130,7 +132,7 @@ apis:
   description: Uni-Parser — 提取文本、表格、图表、公式。收费：0.05 元/页（触发时扣）。figure 模块无权限时可能 403。
   name: DP Technology (Bohrium) PDF 解析 (bohrium-pdf-parser) API
   slug: dp-pdf-bohrium-pdf-parser-api
-artifact_total: 53
+artifact_total: 55
 collections:
 - collection_type: open
   name: Bohrium Open AI 科学小导师 (bohrium-mentor) AI 科学小导师 (bohrium-mentor) AI 科学小导师 (bohrium-mentor) API
@@ -178,6 +180,45 @@ collections:
   name: Bohrium Open AI 科学小导师 (bohrium-mentor) AI 科学小导师 (bohrium-mentor) PDF 解析 (bohrium-pdf-parser) API
   slug: open-dp-pdf-bohrium-pdf-parser-api
 common:
+- group: commercial
+  href: https://artifacts.apis.io/dp/finops/dp-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/dp-finops.yml
+- group: design
+  href: https://artifacts.apis.io/dp/rules/dp-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/dp-rules.yml
+- group: design
+  href: https://artifacts.apis.io/dp/json-ld/dp-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/dp-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/dp/vocabulary/dp-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/dp-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/dp/data-model/dp-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/dp-data-model.yml
+- group: other
+  href: https://artifacts.apis.io/dp/hosts/dp-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/dp-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/dp/integrations/dp-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/dp-integration-edges.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://bohrium-doc.dp.tech/en/docs/quickstart/FirstRun
 - group: commercial
   title: ''
   type: Pricing
@@ -247,11 +288,6 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
-- group: agent
-  href: https://artifacts.apis.io/dp/llms/dp-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/dp-llms.txt
 - group: other
   href: https://artifacts.apis.io/dp/overlays/dp-bohrium-overlay.yaml
   title: ''
@@ -311,6 +347,15 @@ finops:
   slug: dp-finops
   template: false
 image: https://dp.tech/dp-favicon.png
+json_schemas:
+- name: ApiResponse
+  property_count: 3
+  slug: dp-api-response
+jsonld:
+- class_count: 1
+  name: Dp Context
+  property_count: 3
+  slug: dp-context
 layout: provider
 modified: '2026-07-18'
 name: DP Technology (Bohrium)
@@ -319,15 +364,15 @@ network: true
 overview: 'DP Technology (Bohrium) publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including AI 科学小导师 (bohrium-mentor) API, 数据集 (bohrium-dataset) API, 文件盘 (bohrium-file) API, and 12 more. Tagged areas include Company, AI for Science, Scientific Computing, Molecular Simulation, and Drug Discovery.
 
 
-  The DP Technology (Bohrium) catalog on APIs.io includes 1 Spectral governance ruleset.
+  The DP Technology (Bohrium) catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  DP Technology (Bohrium)''s developer surface includes pricing, authentication, CLI, documentation, API reference, signup flow, support, and 19 more developer resources.'
+  DP Technology (Bohrium)''s developer surface includes getting-started guide, pricing, authentication, CLI, documentation, API reference, signup flow, and 26 more developer resources.'
 plans:
 - name: DP Technology (Bohrium) Plans Pricing
   plan_count: 11
   slug: dp-plans-pricing
-random_paper: 4
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 93
@@ -343,7 +388,7 @@ rules:
   slug: dp-rules
 score:
   band: developing
-  composite: 41.3
+  composite: 46.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -358,22 +403,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 42.73
+    base: 47.63
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.26
+    uncapped: 46.16
   coverage:
-    artifact_dirs: 31
-    catalog_earned: 56.5
+    artifact_dirs: 37
+    catalog_earned: 68.2
     catalog_earned_first_party: 12.0
-    catalog_gap: 58.5
+    catalog_gap: 46.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 4.9
   facets:
     access_clarity: 51.1
-    contract_governance: 18.2
-    contract_quality: 45.7
-    developer_ergonomics: 54.8
+    contract_governance: 22.0
+    contract_quality: 53.4
+    developer_ergonomics: 67.4
     discoverability: 73.2
     operational_transparency: 4.8
   previous_composite: 41.3
@@ -393,8 +438,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

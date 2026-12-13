@@ -20,10 +20,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.4
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Remote Streamable HTTP MCP server (creativescope-mcp 1.0.0) exposing live ad creative intelligence for mobile games -- creative search, creative and app-store rankings, game ad strategy, install and i
@@ -210,6 +212,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/creativescope-ai-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/creativescope/datavoyage-mcp
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/creativescope/creativescope-mcp
 created: '2026-11-04'
 description: 'CreativeScope (operated by Hong Kong Chengguo Shuhang Information Technology Co., Limited, Kowloon, Hong Kong) provides creative intelligence for mobile games: search ad creatives across nine ad networks (Meta, Google, TikTok, Unity, AppLovin, Mintegral, ironSource, Liftoff, Pangle), track creative rankings, analyze advertisers and UA strategy, and get AI analysis of hooks and patterns. It is delivered MCP- and API-first through a remote MCP server (OAuth or API key) for Claude, Codex, Cursor and other MCP clients, plus open Agent Skills.'
 image: https://www.creativescope.ai/img/logo.png
@@ -229,12 +239,12 @@ network: true
 overview: 'CreativeScope is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Mobile Games, Advertising, Ad Intelligence, and User Acquisition.
 
 
-  CreativeScope''s developer surface includes changelog, authentication, documentation, getting-started guide, pricing, engineering blog, support, and 26 more developer resources.'
+  CreativeScope''s developer surface includes changelog, authentication, documentation, getting-started guide, pricing, engineering blog, support, and 28 more developer resources.'
 plans:
 - name: CreativeScope Plans Pricing
   plan_count: 3
   slug: creativescope-ai-plans-pricing
-random_paper: 24
+random_paper: 12
 rate_limits:
 - limit_count: 3
   name: CreativeScope Rate Limits
@@ -246,7 +256,7 @@ scopes:
   summary_line: 1 scope
 score:
   band: developing
-  composite: 44.2
+  composite: 43.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -255,9 +265,9 @@ score:
       mean: 15.1
       score: 28.4
       weight: 0.15
-    base: 42.18
+    base: 41.92
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.18
+    uncapped: 43.92
   coverage:
     artifact_dirs: 27
     catalog_earned: 66.4
@@ -265,12 +275,12 @@ score:
     catalog_gap: 48.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 66.0
     contract_governance: 18.2
     contract_quality: 8.6
-    developer_ergonomics: 54.8
+    developer_ergonomics: 53.5
     discoverability: 75.0
     operational_transparency: 47.6
   needs_work:
@@ -290,8 +300,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

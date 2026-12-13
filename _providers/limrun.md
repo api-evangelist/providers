@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: full
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.5
-  scored_at: '2026-11-28'
+  score: 51.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -267,6 +269,18 @@ common:
   title: ''
   type: AgenticAccess
   url: agentic-access/limrun-agentic-access.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/limrun-inc/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/limrun-inc/ios-bazel-template
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://lim.run/.well-known/agent-skills/index.json
 created: '2026-07-17'
 description: 'Limrun (Limrun, Inc.) is a Y Combinator-backed cloud infrastructure company for mobile development, built so cloud coding agents and Linux CI runners can build, run, and test iOS and Android apps without a Mac. Limrun exposes three composable cloud services behind one REST control plane at api.limrun.com: iOS simulators running on real Macs (streamable in a browser and drivable programmatically through taps, screenshots, accessibility element trees, video recording, and app lifecycle), remote Xcode and Bazel build sandboxes that accept synced sources and run xcodebuild or remote build execution, and accelerated Android emulators reachable over an ADB tunnel by Android Studio, Appium, or scrcpy. Gradle build sandboxes and a managed Asset Storage service for .apk and .app build artifacts round out the platform. Every instance is created through the control plane with an org API key and returns its own per-instance token, data-plane URLs, a signed browser stream URL, and its own
   Model Context Protocol server, which makes Limrun one of the few providers shipping a per-instance MCP endpoint alongside first-party Agent Skills for coding agents.'
@@ -286,8 +300,8 @@ overview: 'Limrun publishes 1 API contract, indexed on the [APIs.io](https://api
   The Limrun catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Limrun''s developer surface includes documentation, API reference, getting-started guide, signup flow, developer console, support, CLI, and 26 more developer resources.'
-random_paper: 13
+  Limrun''s developer surface includes documentation, API reference, getting-started guide, signup flow, developer console, support, CLI, and 29 more developer resources.'
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 81
@@ -308,7 +322,7 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: developing
-  composite: 41.3
+  composite: 41.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -323,9 +337,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 39.38
+    base: 39.48
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.27
+    uncapped: 41.37
   coverage:
     artifact_dirs: 33
     catalog_earned: 41.5
@@ -333,12 +347,12 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
     contract_quality: 38.1
-    developer_ergonomics: 76.2
+    developer_ergonomics: 76.7
     discoverability: 71.7
     operational_transparency: 40.5
   previous_composite: 41.3
@@ -358,8 +372,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

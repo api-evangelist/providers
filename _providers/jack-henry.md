@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.5
-  scored_at: '2026-11-28'
+  score: 26.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 0
@@ -104,11 +106,6 @@ apis:
   description: Consumer and small-business bill pay.
   name: Jack Henry & Associates Bill Payments API
   slug: jack-henry-bill-payments-api
-- baseURL: https://api.banno.com
-  baseurl_source: declared
-  description: Debit and credit card management.
-  name: Jack Henry & Associates Cards API
-  slug: jack-henry-cards-api
 - baseURL: https://api.banno.com
   baseurl_source: declared
   description: Consumer account administration.
@@ -221,11 +218,6 @@ apis:
   slug: jack-henry-token-api
 - baseURL: https://api.banno.com
   baseurl_source: declared
-  description: Posted and pending transactions per account.
-  name: Jack Henry & Associates Transactions API
-  slug: jack-henry-transactions-api
-- baseURL: https://api.banno.com
-  baseurl_source: declared
   description: Account-to-account and external transfers.
   name: Jack Henry & Associates Transfers API
   slug: jack-henry-transfers-api
@@ -241,20 +233,30 @@ apis:
   slug: jack-henry-user-context-api
 - baseURL: https://api.banno.com
   baseurl_source: declared
-  description: Outbound wire requests.
-  name: Jack Henry & Associates Wire Transfers API
-  slug: jack-henry-wire-transfers-api
-- baseURL: https://api.banno.com
-  baseurl_source: declared
   description: Zelle peer-to-peer payments.
   name: Jack Henry & Associates Zelle API
   slug: jack-henry-zelle-api
-- baseURL: https://events.jackhenry.com
+- baseURL: https://api.banno.com
+  baseurl_source: declared
+  description: Debit and credit card management.
+  name: Jack Henry & Associates Cards API
+  slug: jack-henry-cards-api
+- baseURL: https://api.banno.com
+  baseurl_source: declared
+  description: Posted and pending transactions per account.
+  name: Jack Henry & Associates Transactions API
+  slug: jack-henry-transactions-api
+- baseURL: https://api.banno.com
   baseurl_source: declared
   description: OpenID Connect UserInfo endpoint.
   name: Jack Henry & Associates User Info API
   slug: jack-henry-user-info-api
-artifact_total: 119
+- baseURL: https://api.banno.com
+  baseurl_source: declared
+  description: Outbound wire requests.
+  name: Jack Henry & Associates Wire Transfers API
+  slug: jack-henry-wire-transfers-api
+artifact_total: 176
 asyncapis:
 - description: Real-time, pub/sub-based event system for Jack Henry platform events. Lets partners and institutions subscribe to account events, transaction events, alert events, and user-lifecycle events without po
   name: Jack Henry Enterprise Event System
@@ -390,6 +392,93 @@ collections:
   name: jXchange REST
   slug: open-jxchange-rest
 common:
+- group: agent
+  href: https://artifacts.apis.io/jack-henry/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.jackhenry.com/terms-of-use
+- group: operate
+  title: ''
+  type: Support
+  url: https://www.jackhenry.com/contact-us/support
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.jackhenry.com/privacy-policy
+- group: design
+  href: https://artifacts.apis.io/jack-henry/rules/jxchange-rest-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/jxchange-rest-rules.yml
+- group: design
+  href: https://artifacts.apis.io/jack-henry/rules/jack-henry-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/jack-henry-rules.yml
+- group: design
+  href: https://artifacts.apis.io/jack-henry/rules/jack-henry-payments-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/jack-henry-payments-rules.yml
+- group: design
+  href: https://artifacts.apis.io/jack-henry/rules/jack-henry-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/jack-henry-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/jack-henry/rules/jack-henry-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/jack-henry-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/jack-henry/rules/banno-consumer-api-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/banno-consumer-api-rules.yml
+- group: design
+  href: https://artifacts.apis.io/jack-henry/rules/banno-admin-api-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/banno-admin-api-rules.yml
+- group: design
+  href: https://artifacts.apis.io/jack-henry/json-ld/jack-henry-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/jack-henry-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/jack-henry/vocabulary/jack-henry-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/jack-henry-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/jack-henry/data-model/jack-henry-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/jack-henry-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/jack-henry/conformance/jack-henry-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/jack-henry-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/jack-henry/hosts/jack-henry-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/jack-henry-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/jack-henry/integrations/jack-henry-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/jack-henry-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/jack-henry/vendors/jack-henry-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/jack-henry-vendors.yml
 - group: commercial
   href: https://artifacts.apis.io/jack-henry/plans/jack-henry-plans-pricing.yml
   title: ''
@@ -433,10 +522,6 @@ common:
   title: ''
   type: DeveloperPortal
   url: https://jackhenry.dev/
-- group: build
-  title: ''
-  type: DigitalToolkit
-  url: https://jackhenry.dev/digital-toolkit/
 - group: docs
   title: ''
   type: Documentation
@@ -463,36 +548,20 @@ common:
   url: https://stackoverflow.com/questions/tagged/banno-digital-toolkit
 - group: operate
   title: ''
-  type: Support
-  url: https://jackhenry.dev/support/
-- group: operate
-  title: ''
   type: Status
   url: https://status.banno.com/
-- group: commercial
-  title: ''
-  type: TermsOfService
-  url: https://www.jackhenry.com/legal/terms-of-use
-- group: commercial
-  title: ''
-  type: PrivacyPolicy
-  url: https://www.jackhenry.com/legal/privacy
-- group: company
-  title: ''
-  type: Careers
-  url: https://www.jackhenry.com/who-we-are/careers
-- group: company
-  title: ''
-  type: TwitterX
-  url: https://x.com/JackHenryAssoc
-- group: company
-  title: ''
-  type: LinkedIn
-  url: https://www.linkedin.com/company/jack-henry-associates/
 - group: learn
   title: ''
   type: YouTube
   url: https://www.youtube.com/user/JackHenryAssociates
+coverage:
+  checked: '2026-12-09'
+  detail: Jack Henry developer site provides HTML documentation without any OpenAPI/GraphQL/AsyncAPI files.
+  evidence:
+  - status: 200
+    url: https://jackhenry.dev/open-api-docs/consumer-api/
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-05-23'
 description: 'Jack Henry & Associates (Nasdaq: JKHY) is an S&P 500 financial technology company that provides core banking, payments, lending, digital banking, and fraud-prevention technology to community and regional financial institutions in the United States. Approximately 7,400 client institutions and ~7,240 associates as of fiscal year-end June 30, 2025. The developer surface centers on the Banno Digital Toolkit (Plugin Framework, Consumer API, Admin API, Authentication Framework), the jXchange and SymXchange core banking translation APIs, the Payments Orchestrator + rails (ACH, A2A/Wire, Bill Pay, RDC, Cards, Zelle), the Enterprise Event System, Operational Data Integration (ODI), and the Digital Core. Banno''s developer documentation site at jackhenry.dev is mirrored at banno.github.io/open-api-docs.'
 examples:
@@ -548,6 +617,168 @@ json_schemas:
 - name: Banno Transfer
   property_count: 8
   slug: banno-transfer
+- name: AbilitiesMap
+  property_count: 0
+  slug: jack-henry-abilities-map
+- name: Account
+  property_count: 14
+  slug: jack-henry-account
+- name: AchCreditRequest
+  property_count: 8
+  slug: jack-henry-ach-credit-request
+- name: AchDebitRequest
+  property_count: 8
+  slug: jack-henry-ach-debit-request
+- name: AchTransaction
+  property_count: 5
+  slug: jack-henry-ach-transaction
+- name: AdRequest
+  property_count: 7
+  slug: jack-henry-ad-request
+- name: Ad
+  property_count: 9
+  slug: jack-henry-ad
+- name: Alert
+  property_count: 5
+  slug: jack-henry-alert
+- name: BillPayPaymentRequest
+  property_count: 5
+  slug: jack-henry-bill-pay-payment-request
+- name: BillPayPayment
+  property_count: 6
+  slug: jack-henry-bill-pay-payment
+- name: BillPaymentRequest
+  property_count: 5
+  slug: jack-henry-bill-payment-request
+- name: BillPayment
+  property_count: 4
+  slug: jack-henry-bill-payment
+- name: CardAuthRequest
+  property_count: 5
+  slug: jack-henry-card-auth-request
+- name: CardAuthResult
+  property_count: 5
+  slug: jack-henry-card-auth-result
+- name: Card
+  property_count: 6
+  slug: jack-henry-card
+- name: Consumer
+  property_count: 7
+  slug: jack-henry-consumer
+- name: ContactInfo
+  property_count: 3
+  slug: jack-henry-contact-info
+- name: CoreTransaction
+  property_count: 9
+  slug: jack-henry-core-transaction
+- name: Customer
+  property_count: 9
+  slug: jack-henry-customer
+- name: DepositAccount
+  property_count: 9
+  slug: jack-henry-deposit-account
+- name: Discovery
+  property_count: 8
+  slug: jack-henry-discovery
+- name: GLAccount
+  property_count: 5
+  slug: jack-henry-glaccount
+- name: HighRiskAction
+  property_count: 5
+  slug: jack-henry-high-risk-action
+- name: HistoryEvent
+  property_count: 7
+  slug: jack-henry-history-event
+- name: Institution
+  property_count: 5
+  slug: jack-henry-institution
+- name: Jwks
+  property_count: 1
+  slug: jack-henry-jwks
+- name: LoanAccount
+  property_count: 11
+  slug: jack-henry-loan-account
+- name: Message
+  property_count: 6
+  slug: jack-henry-message
+- name: OfflineStatus
+  property_count: 4
+  slug: jack-henry-offline-status
+- name: OrchestratorRequest
+  property_count: 7
+  slug: jack-henry-orchestrator-request
+- name: OrchestratorResult
+  property_count: 4
+  slug: jack-henry-orchestrator-result
+- name: P2PRequest
+  property_count: 5
+  slug: jack-henry-p2-prequest
+- name: P2PTransfer
+  property_count: 3
+  slug: jack-henry-p2-ptransfer
+- name: Payee
+  property_count: 6
+  slug: jack-henry-payee
+- name: PluginContext
+  property_count: 5
+  slug: jack-henry-plugin-context
+- name: PluginManifest
+  property_count: 6
+  slug: jack-henry-plugin-manifest
+- name: Plugin
+  property_count: 7
+  slug: jack-henry-plugin
+- name: RdcDeposit
+  property_count: 4
+  slug: jack-henry-rdc-deposit
+- name: Report
+  property_count: 5
+  slug: jack-henry-report
+- name: RoutingNumber
+  property_count: 4
+  slug: jack-henry-routing-number
+- name: SegmentRequest
+  property_count: 3
+  slug: jack-henry-segment-request
+- name: Segment
+  property_count: 4
+  slug: jack-henry-segment
+- name: TokenResponse
+  property_count: 6
+  slug: jack-henry-token-response
+- name: Transaction
+  property_count: 14
+  slug: jack-henry-transaction
+- name: TransferRequest
+  property_count: 6
+  slug: jack-henry-transfer-request
+- name: Transfer
+  property_count: 8
+  slug: jack-henry-transfer
+- name: UserInfo
+  property_count: 7
+  slug: jack-henry-user-info
+- name: User
+  property_count: 7
+  slug: jack-henry-user
+- name: WireRequest
+  property_count: 7
+  slug: jack-henry-wire-request
+- name: Wire
+  property_count: 5
+  slug: jack-henry-wire
+- name: WireTransferRequest
+  property_count: 7
+  slug: jack-henry-wire-transfer-request
+- name: WireTransfer
+  property_count: 8
+  slug: jack-henry-wire-transfer
+- name: ZellePaymentRequest
+  property_count: 4
+  slug: jack-henry-zelle-payment-request
+- name: ZellePayment
+  property_count: 6
+  slug: jack-henry-zelle-payment
 - name: jXchange Customer
   property_count: 9
   slug: jxchange-customer
@@ -580,15 +811,15 @@ network: true
 overview: 'Jack Henry & Associates publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 42 APIs, including Enterprise Event System, Abilities API, Accounts API, and 39 more. Tagged areas include Financial Services, Banking, Core Banking, Digital Banking, and Payments.
 
 
-  The Jack Henry & Associates catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 6 Spectral governance rulesets.
+  The Jack Henry & Associates catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 7 Spectral governance rulesets.
 
 
-  Jack Henry & Associates'' developer surface includes authentication, documentation, engineering blog, GitHub presence, Stack Overflow tag, support, status page, and 17 more developer resources.'
+  Jack Henry & Associates'' developer surface includes support, authentication, documentation, engineering blog, GitHub presence, Stack Overflow tag, status page, and 28 more developer resources.'
 plans:
 - name: Jack Henry & Associates Plans Pricing
   plan_count: 2
   slug: jack-henry-plans-pricing
-random_paper: 16
+random_paper: 24
 rate_limits:
 - limit_count: 0
   name: Jack Henry & Associates Rate Limits
@@ -653,6 +884,18 @@ rules:
     info: 0
     warn: 3
   slug: jack-henry-payments-rules
+- authorship: generated
+  effective_rule_count: 98
+  extends:
+  - spectral:oas
+  name: Jack Henry & Associates API Rules
+  rule_count: 57
+  severity_counts:
+    error: 46
+    hint: 0
+    info: 2
+    warn: 9
+  slug: jack-henry-rules
 - authorship: unmarked
   effective_rule_count: 44
   extends:
@@ -667,7 +910,7 @@ rules:
   slug: jxchange-rest-rules
 score:
   band: thin
-  composite: 34.9
+  composite: 38.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -682,22 +925,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 37.35
+    base: 40.95
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.89
+    uncapped: 38.49
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 54.5
+    artifact_dirs: 31
+    catalog_earned: 68.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 60.5
+    catalog_gap: 47.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.6
   facets:
     access_clarity: 4.3
-    contract_governance: 13.6
-    contract_quality: 54.3
-    developer_ergonomics: 66.7
+    contract_governance: 31.8
+    contract_quality: 59.8
+    developer_ergonomics: 66.9
     discoverability: 73.2
     operational_transparency: 4.8
   needs_work:
@@ -709,19 +952,22 @@ score:
   previous_composite: 34.9
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 81.1
       derived: 0
       marker_coverage: 0.0
       total: 37
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 8.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -735,7 +981,13 @@ security:
 - kind: domain-security
   name: Jack Henry & Associates Domain Security
   slug: jack-henry-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 2
+skills:
+- name: jack-henry-bill-pay
+  slug: jack-henry-bill-pay
+- name: jack-henry-cards-authorization
+  slug: jack-henry-cards-authorization
 slug: jack-henry
 tags:
 - Financial Services

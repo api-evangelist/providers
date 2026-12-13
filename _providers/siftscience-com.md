@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 15.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'Sift API as documented publicly: 11 operations. Contract generated from the documentation by API Evangelist (2026-10-26); not the provider''s own document.'
@@ -103,6 +105,7 @@ common:
   type: Vendors
   url: vendors/siftscience-com-vendors.yml
 - group: operate
+  href: https://status.sift.com/
   title: ''
   type: StatusPage
   url: https://status.sift.com/?_gl=1*1i2xc1z*_gcl_au*MTU1MjA1MDc5Ny4xNzI5MDEwMTg3*_ga*NDU5MTA0MjYwLjE3MjkwMTAxODc.*_ga_R8SV2EK5NZ*MTczMjkxMjI5Ny44NS4xLjE3MzI5MTI3OTguNTkuMC4w
@@ -111,6 +114,7 @@ common:
   type: Newsroom
   url: https://sift.com/company/newsroom/
 - group: start
+  href: https://developers.sift.com/
   title: ''
   type: DeveloperPortal
   url: https://developers.sift.com/?_gl=1*1xozy3y*_gcl_au*ODE1MTM0MDY0LjE3NzkyMTkyNTIuNDc3NzU2NTIxLjE3ODI5MzM0MjMuMTc4MjkzNTM0OA..*_ga*MTI3MDM3NDI2NS4xNzcwNjU0MjYz*_ga_R8SV2EK5NZ*czE3ODQxMjI3ODUkbzIxNCRnMSR0MTc4NDEyMzU3NyRqNTkkbDAkaDA.
@@ -183,7 +187,7 @@ overview: 'Sift is listed with 1 API on the [APIs.io](https://apis.io/) network.
 
 
   Sift''s developer surface includes engineering blog, documentation, and 17 more developer resources.'
-random_paper: 24
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 78
@@ -199,7 +203,7 @@ rules:
   slug: siftscience-com-rules
 score:
   band: emerging
-  composite: 25.2
+  composite: 25.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -208,9 +212,9 @@ score:
       mean: 15.1
       score: 14.5
       weight: 0.15
-    base: 25.34
+    base: 25.24
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.25
+    uncapped: 25.15
   coverage:
     artifact_dirs: 18
     catalog_earned: 49.8
@@ -218,12 +222,12 @@ score:
     catalog_gap: 65.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 12.8
     contract_governance: 22.0
     contract_quality: 23.9
-    developer_ergonomics: 21.4
+    developer_ergonomics: 20.9
     discoverability: 67.9
     operational_transparency: 23.8
   previous_composite: 25.2
@@ -241,8 +245,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 14.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

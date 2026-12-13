@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.2
-  scored_at: '2026-11-28'
+  score: 44.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 128
   human_in_the_loop: 7
@@ -121,6 +123,11 @@ asyncapis:
   name: Loppee Com Webhooks
   slug: loppee-com-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/loppee-com/capabilities/loppee-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/loppee-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/loppee-com/agentic-access/loppee-com-agentic-access.yml
   title: ''
@@ -273,12 +280,12 @@ overview: 'Loppee publishes 1 API contract, indexed on the [APIs.io](https://api
   The Loppee catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Loppee''s developer surface includes support, pricing, API reference, authentication, and 20 more developer resources.'
+  Loppee''s developer surface includes support, pricing, API reference, authentication, and 21 more developer resources.'
 plans:
 - name: Loppee Plans Pricing
   plan_count: 5
   slug: loppee-com-plans-pricing
-random_paper: 21
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -294,7 +301,7 @@ rules:
   slug: loppee-com-rules
 score:
   band: developing
-  composite: 47.3
+  composite: 47.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -309,22 +316,22 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 44.3
+    base: 44.18
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.25
+    uncapped: 47.13
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 26
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
     contract_quality: 72.3
-    developer_ergonomics: 25.6
+    developer_ergonomics: 25.0
     discoverability: 73.2
     operational_transparency: 7.1
   needs_work:
@@ -350,12 +357,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 33.3
+screenshot: https://apis.io/screenshots/loppee-com/loppee-com-2026-12-08T225323.png
 security:
 - kind: authentication
   name: Loppee Authentication

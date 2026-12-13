@@ -14,13 +14,13 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 39.3
-  scored_at: '2026-11-28'
+  score: 37.9
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: GraphQL API for managing and fetching Crazy Egg data for A/B tests, heatmaps, recordings, surveys and more. Requests are sent as HTTPS POST with a JSON body to https://api.crazyegg.com/api, authentica
@@ -219,6 +220,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/crazyegg-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://crazyegg.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.crazyegg.com/.well-known/agent-skills/index.json
 created: '2026-11-04'
 description: Crazy Egg is an all-in-one website analytics and optimization platform offering heatmap reports, session recordings, errors tracking, A/B testing, conversion funnels, surveys, popup CTAs and website AI agents. For developers it publishes a GraphQL Platform API (authenticated with a personal access token) for managing and fetching A/B test, heatmap, recording and survey data, a Conversion Tracking API, and an MCP server for connecting AI agents to Crazy Egg accounts.
 image: https://platform-api-docs.crazyegg.com/img/social-card.png
@@ -234,30 +243,30 @@ network: true
 overview: 'Crazy Egg is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Analytics, Heatmaps, Session Recording, and A/B Testing.
 
 
-  Crazy Egg''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 29 more developer resources.'
+  Crazy Egg''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 31 more developer resources.'
 plans:
 - name: Crazy Egg Plans Pricing
   plan_count: 5
   slug: crazyegg-plans-pricing
-random_paper: 2
+random_paper: 20
 rate_limits:
 - limit_count: 5
   name: Crazy Egg Rate Limits
   slug: crazyegg-rate-limits
 score:
   band: strong
-  composite: 57.0
+  composite: 54.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.26
+      contribution: 0.53
       facet: regulatory
       mean: 15.1
-      score: 23.5
+      score: 18.6
       weight: 0.15
-    base: 55.77
+    base: 54.19
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.03
+    uncapped: 54.72
   coverage:
     artifact_dirs: 24
     catalog_earned: 61.0
@@ -265,12 +274,12 @@ score:
     catalog_gap: 54.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.3
   facets:
-    access_clarity: 83.0
+    access_clarity: 76.6
     contract_governance: 18.2
     contract_quality: 40.2
-    developer_ergonomics: 64.3
+    developer_ergonomics: 62.8
     discoverability: 85.0
     operational_transparency: 42.9
   needs_work:
@@ -289,9 +298,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

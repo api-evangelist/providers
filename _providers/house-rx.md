@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 2
 common:
@@ -132,7 +134,7 @@ overview: 'House Rx is profiled on the [APIs.io](https://apis.io/) network. Tagg
 
 
   House Rx''s developer surface includes engineering blog, support, and 15 more developer resources.'
-random_paper: 21
+random_paper: 15
 score:
   band: emerging
   composite: 18.8
@@ -144,9 +146,9 @@ score:
       mean: 12.1
       score: 10.2
       weight: 0.15
-    base: 19.06
+    base: 19.04
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 18.78
+    uncapped: 18.76
   coverage:
     artifact_dirs: 12
     catalog_earned: 27.0
@@ -159,7 +161,7 @@ score:
     access_clarity: 57.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 55.4
     operational_transparency: 4.8
   previous_composite: 18.8
@@ -170,8 +172,8 @@ score:
     regime: Health
     regime_id: health
     score: 10.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

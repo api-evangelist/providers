@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 34.7
-  scored_at: '2026-11-28'
+  score: 34.1
+  scored_at: '2026-12-12'
 api_count: 3
 apis:
 - description: Referral coupon API published as a public Postman collection. Checks and burns coupons for a referrer or a newly referred prospect, authenticated by a SHA-256 hash of the coupon code concatenated with
@@ -52,86 +54,318 @@ apis:
   baseurl_source: declared
   description: The Blacklist API from Splio — 4 operation(s) for blacklist.
   name: Splio Blacklist API
+  phrasing_intents:
+  - id: getDataBlacklistsCellphones
+    intent: List blacklisted cellphones
+    question: Which phone numbers are on the contact blacklist?
+  - id: postDataBlacklistsByChannel
+    intent: Add touchpoints to a custom blacklist
+    question: How do I add a phone number to a custom blacklist?
+  - id: deleteDataBlacklistsByChannelBySource
+    intent: Remove touchpoints from a blacklist
+    question: How do I unblacklist a phone number?
+  - id: getDataBlacklistsEmails
+    intent: List blacklisted emails
+    question: Which email addresses are on the contact blacklist?
+  phrasing_ops: 4
   slug: splio-blacklist-api
 - baseURL: https://api.splio.com
   baseurl_source: declared
   description: The Contact API from Splio — 13 operation(s) for contact.
   name: Splio Contact API
+  phrasing_intents:
+  - id: getDataContacts
+    intent: List and search contacts
+    question: How do I find a contact by email or phone number?
+  - id: postDataContacts
+    intent: Create a contact
+    question: How do I add a new subscriber to my lists?
+  - id: postDataContactsBulk
+    intent: Create many contacts at once
+    question: Can I import a batch of contacts in one request?
+  - id: deleteDataContactsBulk
+    intent: Delete many contacts at once
+    question: Can I remove a batch of contacts asynchronously?
+  - id: getDataContactsByIdActivities
+    intent: Get a contact's activities
+    question: What emails and SMS has a contact received?
+  - id: postDataContactsOptout
+    intent: Opt out contacts from all lists
+    question: How do I unsubscribe a batch of contacts from every list?
+  - id: getDataV1Lists
+    intent: List membership lists
+    question: Which lists are available for contacts?
+  - id: postDataContactsByIdListsSubscribe
+    intent: Subscribe a contact to lists
+    question: How do I add a contact to one or more lists?
+  phrasing_ops: 16
   slug: splio-contact-api
 - baseURL: https://api.splio.com
   baseurl_source: declared
   description: The Coupon API from Splio — 1 operation(s) for coupon.
   name: Splio Coupon API
+  phrasing_intents:
+  - id: getDataCouponsCategories
+    intent: List coupon categories with stats
+    question: Which coupon categories exist and how many coupons are in each?
+  phrasing_ops: 1
   slug: splio-coupon-api
 - baseURL: https://api.splio.com
   baseurl_source: declared
   description: The Export API from Splio — 1 operation(s) for export.
   name: Splio Export API
+  phrasing_intents:
+  - id: getReportsSmtprelayByActionIdRecipients
+    intent: List recipients of an email forward campaign
+    question: Who received the forwarded emails from a campaign?
+  phrasing_ops: 1
   slug: splio-export-api
 - baseURL: https://api.splio.com
   baseurl_source: declared
   description: The Fields API from Splio — 9 operation(s) for fields.
   name: Splio Fields API
+  phrasing_intents:
+  - id: postDataFields
+    intent: Create a custom field
+    question: How do I add a custom field to contacts?
+  - id: deleteDataFieldsByScopeById
+    intent: Delete a custom field
+    question: How do I delete a custom field?
+  - id: getDataFieldsContacts
+    intent: Get a contact's custom fields
+    question: What custom fields are set on a contact?
+  - id: getDataFieldsOrders
+    intent: List an order's custom fields
+    question: Which custom fields exist on an order?
+  - id: getDataFieldsOrderLines
+    intent: Get ordered product fields
+    question: What fields are tracked on each ordered product?
+  - id: getDataFieldsProducts
+    intent: List a product's custom fields
+    question: Which custom fields exist on a product?
+  - id: getDataFieldsRewards
+    intent: List a reward's custom fields
+    question: What custom fields are set on a loyalty reward?
+  - id: getDataFieldsMembers
+    intent: List a loyalty member's custom fields
+    question: Which custom fields exist on a loyalty member?
+  phrasing_ops: 9
   slug: splio-fields-api
 - baseURL: https://api.splio.com
   baseurl_source: declared
   description: The Filter API from Splio — 1 operation(s) for filter.
   name: Splio Filter API
+  phrasing_intents:
+  - id: getTargetFiltersByScope
+    intent: Get saved filters for a scope
+    question: What saved filters are available for contacts?
+  phrasing_ops: 1
   slug: splio-filter-api
 - baseURL: https://api.splio.com
   baseurl_source: declared
   description: The General API from Splio — 2 operation(s) for general.
   name: Splio General API
+  phrasing_intents:
+  - id: postAuthenticate
+    intent: Get a JSON Web Token
+    question: How do I get a bearer token to call the Splio API?
+  - id: getPing
+    intent: Ping the API to test it
+    question: Is the Splio API up and responding?
+  phrasing_ops: 2
   slug: splio-general-api
 - baseURL: https://api.splio.com
   baseurl_source: declared
   description: The Group API from Splio — 5 operation(s) for group.
   name: Splio Group API
+  phrasing_intents:
+  - id: postTargetGroups
+    intent: Create a contact group
+    question: How do I create a group of up to 10,000 contacts?
+  - id: postTargetGroupsByIdAdd
+    intent: Add contacts to a group
+    question: How do I add more contacts to an existing group?
+  - id: postTargetGroupsByIdClear
+    intent: Remove all contacts from a group
+    question: How do I empty a group of every contact?
+  - id: getTargetGroupsList
+    intent: List contact groups
+    question: Which contact groups do I have?
+  - id: postTargetGroupsByIdRemove
+    intent: Remove contacts from a group
+    question: How do I take specific contacts out of a group?
+  phrasing_ops: 5
   slug: splio-group-api
 - baseURL: https://api.splio.com
   baseurl_source: declared
   description: The Loyalty API from Splio — 1 operation(s) for loyalty.
   name: Splio Loyalty API
+  phrasing_intents:
+  - id: getLoyaltyV2ContactsByIdPoints
+    intent: List a contact's points history
+    question: How do I see a customer's points history?
+  phrasing_ops: 1
   slug: splio-loyalty-api
 - baseURL: https://api.splio.com
   baseurl_source: declared
   description: The Members API from Splio — 6 operation(s) for members.
   name: Splio Members API
+  phrasing_intents:
+  - id: postLoyaltyMembers
+    intent: Add a member to a loyalty program
+    question: How do I enroll a new customer into a loyalty program?
+  - id: getLoyaltyMembersByCardCodeRules
+    intent: Check a member's rule completion
+    question: Has a loyalty member completed all the rules of a program?
+  - id: getLoyaltyMembersByIdBalance
+    intent: Get a member's point balance
+    question: How many loyalty points does a member have?
+  - id: postLoyaltyMembersByCardCodeOptout
+    intent: Expire a loyalty member
+    question: How do I remove a loyalty member from a program by card code?
+  - id: getLoyaltyMembersById
+    intent: Get a loyalty member's membership details
+    question: What are the membership details for a loyalty cardholder?
+  - id: patchLoyaltyMembersById
+    intent: Update a loyalty member's details
+    question: How do I change a loyalty member's birthday or program joined date?
+  - id: postLoyaltyMembersByCardCodeTierChange
+    intent: Change a loyalty member's tier
+    question: How do I promote a loyalty member to a higher tier?
+  phrasing_ops: 7
   slug: splio-members-api
 - baseURL: https://api.splio.com
   baseurl_source: declared
   description: The One Shot API from Splio — 3 operation(s) for one shot.
   name: Splio One Shot API
+  phrasing_intents:
+  - id: get_new-endpoint
+    intent: Read a one-shot campaign
+    question: Can I read a one-shot campaign by its ID?
+  - id: get_v1one-shot
+    intent: Create a one-shot campaign
+    question: How do I send a one-off campaign to a filter?
+  - id: post_v1one-shotstop{id}
+    intent: Stop a one-shot campaign
+    question: Can I stop a one-shot campaign before it sends?
+  phrasing_ops: 3
   slug: splio-one-shot-api
 - baseURL: https://api.splio.com
   baseurl_source: declared
   description: The Points API from Splio — 2 operation(s) for points.
   name: Splio Points API
+  phrasing_intents:
+  - id: postLoyaltyV1MembersByCardCodeCredit
+    intent: Credit points to a loyalty member
+    question: How do I add points to a member's loyalty card?
+  - id: getLoyaltyPoints
+    intent: List loyalty points
+    question: How do I see a member's loyalty points?
+  phrasing_ops: 2
   slug: splio-points-api
 - baseURL: https://api.splio.com
   baseurl_source: declared
   description: The Programs API from Splio — 4 operation(s) for programs.
   name: Splio Programs API
+  phrasing_intents:
+  - id: getLoyaltyPrograms
+    intent: List loyalty programs
+    question: Which loyalty programs exist in Splio?
+  - id: getLoyaltyV1ProgramsByIdMembers
+    intent: List members of a loyalty program
+    question: Who is enrolled in a particular loyalty program?
+  - id: getLoyaltyProgramsById
+    intent: Get a loyalty program
+    question: What are the details of one loyalty program?
+  - id: getLoyaltyProgramsByIdTiers
+    intent: List tiers of a loyalty program
+    question: What tiers does a loyalty program have?
+  phrasing_ops: 4
   slug: splio-programs-api
 - baseURL: https://api.splio.com
   baseurl_source: declared
   description: The Reward API from Splio — 11 operation(s) for reward.
   name: Splio Reward API
+  phrasing_intents:
+  - id: getLoyaltyV2ContactsByIdRewards
+    intent: List a contact's granted and used rewards
+    question: Which rewards has a loyalty member already used?
+  - id: postLoyaltyV1Rewards
+    intent: Create a new reward
+    question: How do I add a new reward to my loyalty program?
+  - id: getLoyaltyV1RewardsById
+    intent: Get a reward's details
+    question: What are the details of a reward I created?
+  - id: patchLoyaltyV1RewardsById
+    intent: Update a reward
+    question: Can I change the description or image of an existing reward?
+  - id: getLoyaltyV1RewardsByIdAttributions
+    intent: List grants of one reward
+    question: Who has been granted a particular reward?
+  - id: getLoyaltyV2Rewards
+    intent: List loyalty rewards
+    question: Which rewards exist in my loyalty program?
+  - id: postLoyaltyRewardsEligibilityByCardCode
+    intent: Find rewards a member is eligible for
+    question: Which rewards is a loyalty member eligible to earn?
+  - id: postLoyaltyV1RewardsByIdGrant
+    intent: Grant a reward to a member
+    question: How do I give a reward to a loyalty member?
+  phrasing_ops: 12
   slug: splio-reward-api
 - baseURL: https://api.splio.com
   baseurl_source: declared
   description: The Reward stock and codes API from Splio — 1 operation(s) for reward stock and codes.
   name: Splio Reward stock and codes API
+  phrasing_intents:
+  - id: postLoyaltyRewardsByIdInstancesSend
+    intent: Upload personalized codes for a reward
+    question: How do I add my own codes to a reward instead of generating them?
+  phrasing_ops: 1
   slug: splio-reward-stock-and-codes-api
 - baseURL: https://api.splio.com
   baseurl_source: declared
   description: The Sales data API from Splio — 14 operation(s) for sales data.
   name: Splio Sales data API
+  phrasing_intents:
+  - id: getDataV1Orders
+    intent: List orders
+    question: How do I get all the orders in Splio?
+  - id: postDataV1Orders
+    intent: Create an order or abandoned cart
+    question: How do I create a new order from a cart?
+  - id: deleteDataOrdersById
+    intent: Delete an order or abandoned cart
+    question: How do I delete an order I no longer need?
+  - id: getDataV1OrdersById
+    intent: Get an order or abandoned cart
+    question: How do I look up one order by its external id?
+  - id: getDataV2OrdersById
+    intent: Get an order with its status
+    question: How do I see an order's status along with its data?
+  - id: patchDataV3OrdersById
+    intent: Edit an order or abandoned cart
+    question: How do I change the salesperson on an order?
+  - id: getDataV1OrdersAbandoned
+    intent: List abandoned carts
+    question: Which carts have been abandoned by customers?
+  - id: getDataV2Orders
+    intent: List orders with their status
+    question: Which of my orders are still open?
+  phrasing_ops: 18
   slug: splio-sales-data-api
 - baseURL: https://api.splio.com
   baseurl_source: declared
   description: The Universe API from Splio — 2 operation(s) for universe.
   name: Splio Universe API
+  phrasing_intents:
+  - id: getUniversesConsumption
+    intent: Get email and SMS consumption for the last year
+    question: How many emails and SMS messages has my universe sent over the last year?
+  - id: getUniversesUniqueKey
+    intent: Get the unique key used for contacts
+    question: Which field does my universe use to identify contacts — email, phone or a custom field?
+  phrasing_ops: 2
   slug: splio-universe-api
 artifact_total: 28
 common:
@@ -384,7 +618,7 @@ plans:
 - name: Splio Plans Pricing
   plan_count: 0
   slug: splio-plans-pricing
-random_paper: 5
+random_paper: 19
 rate_limits:
 - limit_count: 4
   name: Splio Rate Limits
@@ -404,7 +638,7 @@ rules:
   slug: splio-rules
 score:
   band: strong
-  composite: 62.6
+  composite: 62.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -419,9 +653,9 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 59.67
+    base: 59.35
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.55
+    uncapped: 62.23
   coverage:
     artifact_dirs: 35
     catalog_earned: 56.5
@@ -429,12 +663,12 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.4
   facets:
     access_clarity: 44.7
     contract_governance: 31.8
     contract_quality: 60.6
-    developer_ergonomics: 70.8
+    developer_ergonomics: 69.2
     discoverability: 89.3
     operational_transparency: 66.7
   jurisdiction:
@@ -465,8 +699,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 25.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

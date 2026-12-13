@@ -20,10 +20,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -38,7 +39,8 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
-    pagination_ratio: na
+    oss_agent_tooling: na
+    pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.8
-  scored_at: '2026-11-28'
+  score: 36.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 843
   human_in_the_loop: 6
@@ -162,6 +164,51 @@ apis:
   description: The sites.user API from Microsoft SharePoint — 10 operation(s) for sites.user.
   name: Microsoft SharePoint Sites.user API
   slug: sharepoint-sites-user-api
+- baseURL: https://{tenant}.sharepoint.com/_api/
+  baseurl_source: declared
+  description: The Batch API from Microsoft SharePoint, for batch.
+  name: Microsoft SharePoint Batch API
+  slug: sharepoint-batch-api
+- baseURL: https://{tenant}.sharepoint.com/_api/
+  baseurl_source: declared
+  description: File upload, download, and management
+  name: Microsoft SharePoint Files API
+  slug: sharepoint-files-api
+- baseURL: https://{tenant}.sharepoint.com/_api/
+  baseurl_source: declared
+  description: List item operations
+  name: Microsoft SharePoint Items API
+  slug: sharepoint-items-api
+- baseURL: https://{tenant}.sharepoint.com/_api/
+  baseurl_source: declared
+  description: The ListItems API from Microsoft SharePoint, for listitems.
+  name: Microsoft SharePoint List Items API
+  slug: sharepoint-listitems-api
+- baseURL: https://{tenant}.sharepoint.com/_api/
+  baseurl_source: declared
+  description: List and library operations
+  name: Microsoft SharePoint Lists API
+  slug: sharepoint-lists-api
+- baseURL: https://{tenant}.sharepoint.com/_api/
+  baseurl_source: declared
+  description: Search query operations
+  name: Microsoft SharePoint Search API
+  slug: sharepoint-search-api
+- baseURL: https://{tenant}.sharepoint.com/_api/
+  baseurl_source: declared
+  description: The Site API from Microsoft SharePoint, for site.
+  name: Microsoft SharePoint Site API
+  slug: sharepoint-site-api
+- baseURL: https://{tenant}.sharepoint.com/_api/
+  baseurl_source: declared
+  description: Site and web operations
+  name: Microsoft SharePoint Sites API
+  slug: sharepoint-sites-api
+- baseURL: https://{tenant}.sharepoint.com/_api/
+  baseurl_source: declared
+  description: User profile operations
+  name: Microsoft SharePoint User Profiles API
+  slug: sharepoint-user-profiles-api
 arazzos:
 - description: Find an item by title and create it only when missing, then read it back.
   name: SharePoint Ensure a List Item Exists
@@ -184,7 +231,7 @@ arazzos:
 - description: Survey a library folder, upload a file with overwrite, then read the bytes back.
   name: SharePoint Upload a Document and Verify It
   slug: sharepoint-upload-document-workflow
-artifact_total: 156
+artifact_total: 165
 collections:
 - collection_type: postman
   name: SharePoint REST Files API
@@ -532,6 +579,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/sharepoint-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/sharepoint/spfx-dev-skills
 created: '2024'
 description: Microsoft SharePoint is a web-based collaborative platform that integrates with Microsoft Office. It provides enterprise content management, document management, and collaboration capabilities.
 examples:
@@ -803,18 +854,18 @@ modified: '2026-11-05'
 name: Microsoft SharePoint
 nav: Providers
 network: true
-overview: 'Microsoft SharePoint publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Admin.edge API, Groups.group.Functions API, Groups.site API, and 20 more. Tagged areas include Collaboration, Document Management, Enterprise Content Management, Intranet, and Microsoft.
+overview: 'Microsoft SharePoint publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 32 APIs, including Admin.edge API, Groups.group.Functions API, Groups.site API, and 29 more. Tagged areas include Collaboration, Document Management, Enterprise Content Management, Intranet, and Microsoft.
 
 
   The Microsoft SharePoint catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Microsoft SharePoint''s developer surface includes getting-started guide, developer portal, documentation, engineering blog, authentication, sandbox, changelog, and 59 more developer resources.'
+  Microsoft SharePoint''s developer surface includes getting-started guide, developer portal, documentation, engineering blog, authentication, sandbox, changelog, and 60 more developer resources.'
 plans:
 - name: Microsoft SharePoint Plans Pricing
   plan_count: 5
   slug: sharepoint-plans-pricing
-random_paper: 19
+random_paper: 21
 rate_limits:
 - limit_count: 27
   name: Microsoft SharePoint Rate Limits
@@ -877,9 +928,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 56.97
+    base: 57.04
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.76
+    uncapped: 60.83
   coverage:
     artifact_dirs: 48
     catalog_earned: 62.0
@@ -891,8 +942,8 @@ score:
   facets:
     access_clarity: 51.1
     contract_governance: 31.8
-    contract_quality: 59.2
-    developer_ergonomics: 81.5
+    contract_quality: 59.1
+    developer_ergonomics: 82.0
     discoverability: 53.3
     operational_transparency: 50.0
   previous_composite: 60.8
@@ -901,9 +952,9 @@ score:
     conformance: derived
     contracts:
       callable: 100.0
-      derived: 14
+      derived: 7
       marker_coverage: 25.0
-      total: 56
+      total: 28
     mcp: first-party
     skills: derived
   regulatory:
@@ -912,8 +963,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

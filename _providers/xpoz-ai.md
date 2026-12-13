@@ -12,12 +12,14 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 37.9
-  scored_at: '2026-11-28'
+  score: 40.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 1
@@ -103,6 +106,11 @@ apis:
   slug: xpoz-ai-twitter-live-api
 artifact_total: 26
 common:
+- group: other
+  href: https://artifacts.apis.io/xpoz-ai/capabilities/xpoz-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/xpoz-ai-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/xpoz-ai/agentic-access/xpoz-ai-agentic-access.yml
   title: ''
@@ -264,6 +272,46 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/xpoz-ai-privacy-policy.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/xpozpublic/xpoz-agent-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/xpozpublic/xpoz-clawhub-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/xpozpublic/xpoz-cursor-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/xpozpublic/xpoz-claude-code-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/xpozpublic/geo-seo-agent
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/xpozpublic/lead-gen-agent
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://xpoz.ai/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.xpoz.ai/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.xpoz.ai/.well-known/skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.xpoz.ai/.well-known/agent-skills/index.json
 created: '2026-10-31'
 description: XPOZ AI provides a Social Data API for AI agents, enabling brand monitoring, social listening, lead generation, and competitive intelligence across platforms like Twitter/X, Instagram, TikTok, and Reddit. The service offers typed SDKs, a MCP server, and a CLI, with a free tier and extensive documentation for developers to integrate social data into AI workflows.
 image: https://www.xpoz.ai/og-image.png
@@ -317,8 +365,8 @@ overview: 'xpoz-ai publishes 1 API contract, indexed on the [APIs.io](https://ap
   The xpoz-ai catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  xpoz-ai''s developer surface includes support, authentication, documentation, API reference, pricing, engineering blog, getting-started guide, and 28 more developer resources.'
-random_paper: 10
+  xpoz-ai''s developer surface includes support, authentication, documentation, API reference, pricing, engineering blog, getting-started guide, and 39 more developer resources.'
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 57
@@ -334,7 +382,7 @@ rules:
   slug: xpoz-ai-rules
 score:
   band: developing
-  composite: 50.6
+  composite: 50.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -349,22 +397,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 50.13
+    base: 49.69
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.56
+    uncapped: 50.12
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 28
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.5
   facets:
     access_clarity: 40.4
     contract_governance: 22.0
     contract_quality: 61.5
-    developer_ergonomics: 64.3
+    developer_ergonomics: 62.1
     discoverability: 83.9
     operational_transparency: 21.4
   needs_work:
@@ -389,8 +437,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

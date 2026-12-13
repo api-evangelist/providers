@@ -17,10 +17,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.1
-  scored_at: '2026-11-28'
+  score: 40.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 49
   human_in_the_loop: 0
@@ -58,136 +60,481 @@ apis:
   baseurl_source: declared
   description: The Account Usage API from Currencycloud — 1 operation(s) for account usage.
   name: Currencycloud Account Usage API
+  phrasing_intents:
+  - id: getV1FormsByFormIdAccountUsage
+    intent: Get an application's account usage
+    question: What does an applicant say about how they plan to use their account?
+  - id: putV1FormsByFormIdAccountUsage
+    intent: Update an application's account usage
+    question: How do I change the account usage on an application form?
+  - id: deleteV1FormsByFormIdAccountUsage
+    intent: Delete an application's account usage
+    question: Can I clear the account usage from an application form?
+  phrasing_ops: 3
   slug: currencycloud-account-usage-api
 - baseURL: https://api.currencycloud.com/v2
   baseurl_source: declared
   description: Create, search and update your Currencycloud account and any associated sub-accounts. Also provides you with the ability to use your own reference IDs for easy reconciliation with your internal system
   name: Currencycloud Accounts API
+  phrasing_intents:
+  - id: CreateAccount
+    intent: Create a sub-account
+    question: How do I create a sub-account for my white-labeled money transfer service?
+  - id: GetAccount
+    intent: Get a sub-account
+    question: What are the details of a sub-account I created?
+  - id: UpdateAccount
+    intent: Update a sub-account
+    question: How do I change the address on a sub-account?
+  - id: GetAccountComplianceSettings
+    intent: Get a sub-account's compliance settings
+    question: What compliance settings are on a sub-account?
+  - id: UpdateAccountComplianceSettings
+    intent: Update a sub-account's compliance settings
+    question: How do I set the expected transaction countries on a sub-account?
+  - id: GetAuthenticatingAccount
+    intent: Get the main account
+    question: Which account is my API token authenticated against?
+  - id: FindAccountsPost
+    intent: Find sub-accounts
+    question: How do I find sub-accounts by name or status?
+  - id: GetAccountPaymentChargesSettings
+    intent: Get a sub-account's payment charges settings
+    question: What payment charges settings does a sub-account have?
+  phrasing_ops: 10
   slug: currencycloud-accounts-api
 - baseURL: https://api.currencycloud.com/v2
   baseurl_source: declared
   description: Authenticate to gain access to the API. Log in to your Currencycloud account using your API Key and log out to terminate your session.
   name: Currencycloud Authenticate API
+  phrasing_intents:
+  - id: Login
+    intent: Get an API authentication token
+    question: How do I get a temporary token to call the Currencycloud API?
+  - id: Logout
+    intent: Retire an API authentication token
+    question: How do I revoke my API token before it expires?
+  phrasing_ops: 2
   slug: currencycloud-authenticate-api
 - baseURL: https://api.currencycloud.com/v2
   baseurl_source: declared
   description: Provides access to view balance information. View the balances that you currently hold in different currencies on your Currencycloud account.
   name: Currencycloud Balances API
+  phrasing_intents:
+  - id: GetBalance
+    intent: Get my balance in a currency
+    question: How much money do I have in a given currency?
+  - id: FindBalances
+    intent: Find balances across accounts
+    question: Which accounts hold a balance above a certain amount?
+  - id: TopUpMarginBalance
+    intent: Top up the margin balance
+    question: How do I add funds to my margin balance?
+  phrasing_ops: 3
   slug: currencycloud-balances-api
 - baseURL: https://api.currencycloud.com/v2
   baseurl_source: declared
   description: Create, search and manage the list of individuals or companies that you send payments to.
   name: Currencycloud Beneficiaries API
+  phrasing_intents:
+  - id: FindBeneficiariesPost
+    intent: Search beneficiaries
+    question: How do I find a beneficiary by account number or IBAN?
+  - id: GetBeneficiary
+    intent: Get a beneficiary
+    question: How do I look up one beneficiary's details by ID?
+  - id: UpdateBeneficiary
+    intent: Update a beneficiary
+    question: How do I change a beneficiary's bank account number?
+  - id: CreateBeneficiary
+    intent: Add a beneficiary
+    question: How do I add a new beneficiary to pay out to?
+  - id: DeleteBeneficiary
+    intent: Delete a beneficiary
+    question: How do I remove a beneficiary I no longer pay?
+  - id: ValidateBeneficiary
+    intent: Check beneficiary bank details without saving
+    question: Can I check a beneficiary's bank details before saving them?
+  - id: BeneficiaryAccountVerification
+    intent: Verify a beneficiary account name
+    question: Can I confirm a beneficiary's name matches their bank account?
+  phrasing_ops: 7
   slug: currencycloud-beneficiaries-api
 - baseURL: https://api.currencycloud.com/v2
   baseurl_source: declared
   description: The Business Information API from Currencycloud — 1 operation(s) for business information.
   name: Currencycloud Business Information API
+  phrasing_intents:
+  - id: getV1FormsByFormIdBusinessInformation
+    intent: Get a corporate application's business information
+    question: What business details were provided on a corporate application form?
+  - id: putV1FormsByFormIdBusinessInformation
+    intent: Update a corporate application's business information
+    question: How do I change the legal entity or sector on a corporate application?
+  - id: deleteV1FormsByFormIdBusinessInformation
+    intent: Remove a company's business information from an application
+    question: How do I clear the business details from a corporate application form?
+  phrasing_ops: 3
   slug: currencycloud-business-information-api
 - baseURL: https://api.currencycloud.com/v2
   baseurl_source: declared
   description: Create, search and manage the list of users that have access in your Currencycloud account or associated sub-accounts.
   name: Currencycloud Contacts API
+  phrasing_intents:
+  - id: GetAuthenticatingContact
+    intent: Get the logged-in contact
+    question: Which contact record belongs to the API token I'm using?
+  - id: FindContactsPost
+    intent: Find contacts on the account
+    question: How do I find a contact by email address?
+  - id: GetContact
+    intent: Get a contact by ID
+    question: What are the details of one contact?
+  - id: UpdateContact
+    intent: Update a contact's details
+    question: How do I change a contact's email address?
+  - id: CreateContact
+    intent: Create a contact on a sub-account
+    question: How do I add a new contact to a sub-account?
+  - id: GenrateHMACKey
+    intent: Generate an HMAC key for the contact
+    question: How do I generate a new HMAC key for the current contact?
+  phrasing_ops: 6
   slug: currencycloud-contacts-api
 - baseURL: https://api.currencycloud.com/v2
   baseurl_source: declared
   description: Find, retrieve and create a live currency conversion. You can also create and manage the live conversion of funds between two currencies.
   name: Currencycloud Conversions API
+  phrasing_intents:
+  - id: CreateConversion
+    intent: Convert currency at a fixed rate
+    question: How do I convert dollars into euros at a fixed rate?
+  - id: GetConversion
+    intent: Get a conversion's details
+    question: What is the status of a specific conversion?
+  - id: FindConversions
+    intent: Search conversions
+    question: Which conversions did I make in a given currency pair?
+  - id: ConversionCancellationQuote
+    intent: Quote the cost of cancelling a conversion
+    question: How much would it cost to cancel a conversion?
+  - id: CancelConversion
+    intent: Cancel a conversion
+    question: How do I cancel a conversion I no longer need?
+  - id: ConversionDateChangeQuote
+    intent: Quote the cost of changing a conversion's date
+    question: What would it cost to move a conversion to a later settlement date?
+  - id: ConversionDateChange
+    intent: Change a conversion's settlement date
+    question: How do I move a conversion to a different settlement date?
+  - id: ConversionProfitAndLoss
+    intent: Report profit or loss on conversions
+    question: Which conversions made or lost money?
+  phrasing_ops: 11
   slug: currencycloud-conversions-api
 - baseURL: https://api.currencycloud.com/v2
   baseurl_source: declared
   description: The Country API from Currencycloud — 2 operation(s) for country.
   name: Currencycloud Country API
+  phrasing_intents:
+  - id: getV1Countries
+    intent: List countries
+    question: Which countries are supported for payments?
+  - id: getV1CountriesByCountryCodeDocumentTypes
+    intent: List ID document types for a country
+    question: What ID documents are accepted for a customer from a given country?
+  phrasing_ops: 2
   slug: currencycloud-country-api
 - baseURL: https://api.currencycloud.com/v2
   baseurl_source: declared
   description: The Currency API from Currencycloud — 1 operation(s) for currency.
   name: Currencycloud Currency API
+  phrasing_intents:
+  - id: getV1CurrenciesSupported
+    intent: List currencies supported for payments
+    question: Which currencies can I send or receive payments in?
+  phrasing_ops: 1
   slug: currencycloud-currency-api
 - baseURL: https://api.currencycloud.com/v2
   baseurl_source: declared
   description: Requests that are only available in the Demo environment.
   name: Currencycloud Demo API
+  phrasing_intents:
+  - id: SimulateFunding
+    intent: Emulate inbound funds to a sub-account
+    question: How do I top up a sub-account's balance with demo funds?
+  phrasing_ops: 1
   slug: currencycloud-demo-api
 - baseURL: https://api.currencycloud.com/v2
   baseurl_source: declared
   description: The Document Images API from Currencycloud — 2 operation(s) for document images.
   name: Currencycloud Document Images API
+  phrasing_intents:
+  - id: postV1FormsByFormIdDocumentsByDocumentIdDocumentImages
+    intent: Upload an image of a document
+    question: How do I upload a photo of a document required for an application form?
+  - id: getV1FormsByFormIdDocumentsByDocumentIdDocumentImages
+    intent: List the images of a document
+    question: What images have been uploaded for a document on an application form?
+  - id: deleteV1FormsByFormIdDocumentsByDocumentIdDocumentImagesByDocumentImageId
+    intent: Delete a document image
+    question: Can I remove an image I uploaded for a document?
+  phrasing_ops: 3
   slug: currencycloud-document-images-api
 - baseURL: https://api.currencycloud.com/v2
   baseurl_source: declared
   description: The Documents API from Currencycloud — 2 operation(s) for documents.
   name: Currencycloud Documents API
+  phrasing_intents:
+  - id: postV1FormsByFormIdDocuments
+    intent: Upload a document to an application form
+    question: How do I upload an ID document to an application form?
+  - id: getV1FormsByFormIdDocuments
+    intent: List documents on an application form
+    question: Which documents have been uploaded for an application form?
+  - id: deleteV1FormsByFormIdDocumentsByDocumentId
+    intent: Delete a document from an application form
+    question: How do I remove a document from an application form?
+  phrasing_ops: 3
   slug: currencycloud-documents-api
 - baseURL: https://api.currencycloud.com/v2
   baseurl_source: declared
   description: The Form API from Currencycloud — 3 operation(s) for form.
   name: Currencycloud Form API
+  phrasing_intents:
+  - id: postV1FormsByFormIdSubmit
+    intent: Submit an application form
+    question: How do I submit a completed application form?
+  - id: getV1Forms
+    intent: List application forms
+    question: Which application forms have I started?
+  - id: postV1Forms
+    intent: Start a new account application
+    question: How do I start a new account application?
+  - id: getV1FormsByFormId
+    intent: Get an application form
+    question: What details are on a specific application form?
+  - id: putV1FormsByFormId
+    intent: Update an application form
+    question: Can I change the email on an application form I started?
+  - id: deleteV1FormsByFormId
+    intent: Delete an application form
+    question: Can I delete an application form I started by mistake?
+  phrasing_ops: 6
   slug: currencycloud-form-api
 - baseURL: https://api.currencycloud.com/v2
   baseurl_source: declared
   description: Find funding accounts that can be used to settle and collect funds in each available currency.
   name: Currencycloud Funding API
+  phrasing_intents:
+  - id: FindFundingAccounts
+    intent: List funding settlement instructions for a currency
+    question: What bank details do I need to fund my sub-account in EUR?
+  - id: GetFundingTransaction
+    intent: Get a funded transaction
+    question: How do I check the details of a funding transaction I approved?
+  phrasing_ops: 2
   slug: currencycloud-funding-api
 - baseURL: https://api.currencycloud.com/v2
   baseurl_source: declared
   description: View information relating to the 'payer' for a payment that has been initiated through the platform.
   name: Currencycloud Payers API
+  phrasing_intents:
+  - id: GetPayer
+    intent: Get a payer record
+    question: How do I look up a payer's details by ID?
+  phrasing_ops: 1
   slug: currencycloud-payers-api
 - baseURL: https://api.currencycloud.com/v2
   baseurl_source: declared
   description: Create, search, manage and action all of your domestic and international payments through this API.
   name: Currencycloud Payments API
+  phrasing_intents:
+  - id: CreatePayment
+    intent: Submit a payment to a beneficiary
+    question: How do I send money to a beneficiary with a reason and reference?
+  - id: FindPayments
+    intent: Search payments
+    question: Which payments were made in a given currency?
+  - id: GetPayment
+    intent: Get a payment
+    question: What are the details of a specific payment?
+  - id: UpdatePayment
+    intent: Update a payment
+    question: Can I change the amount or beneficiary of a payment?
+  - id: GetPaymentConfirmation
+    intent: Get a payment's confirmation
+    question: What confirmation does a payment need before it goes out?
+  - id: GetNewPaymentSubmission
+    intent: Get Swift submission details for a payment
+    question: What pacs.008 or MT103 details are needed to submit a Swift payment?
+  - id: AuthorisePayment
+    intent: Authorise pending payments
+    question: How do I authorise payments that are waiting for authorisation?
+  - id: DeletePayment
+    intent: Delete a payment
+    question: Can I delete a payment I no longer need?
+  phrasing_ops: 16
   slug: currencycloud-payments-api
 - baseURL: https://api.currencycloud.com/v2
   baseurl_source: declared
   description: The People API from Currencycloud — 2 operation(s) for people.
   name: Currencycloud People API
+  phrasing_intents:
+  - id: postV1FormsByFormIdPeople
+    intent: Add a person to an application form
+    question: How do I add a beneficial owner to an application form?
+  - id: getV1FormsByFormIdPeople
+    intent: List people on an application form
+    question: Who are the people listed on an application form?
+  - id: getV1FormsByFormIdByPersonId
+    intent: Get one person on an application form
+    question: What are the details of a specific person on a form?
+  - id: putV1FormsByFormIdByPersonId
+    intent: Update a person on an application form
+    question: Can I change a person's address on an application form?
+  - id: deleteV1FormsByFormIdByPersonId
+    intent: Delete a person from an application form
+    question: How do I remove a person from an application form?
+  phrasing_ops: 5
   slug: currencycloud-people-api
 - baseURL: https://api.currencycloud.com/v2
   baseurl_source: declared
   description: Create new quotes to use for held rates conversions.
   name: Currencycloud Quotes API
+  phrasing_intents:
+  - id: CreateQuoteConversion
+    intent: Request a held-rate quote for a conversion
+    question: How do I lock in an exchange rate for a future currency conversion?
+  phrasing_ops: 1
   slug: currencycloud-quotes-api
 - baseURL: https://api.currencycloud.com/v2
   baseurl_source: declared
   description: Super fast real-time access to live foreign exchange rates through the Currencycloud platform.
   name: Currencycloud Rates API
+  phrasing_intents:
+  - id: GetBasicRates
+    intent: Get indicative FX rates for currency pairs
+    question: What indicative exchange rate is available for EUR/USD right now?
+  - id: GetDetailedRates
+    intent: Get a tradeable FX rate quote
+    question: What is the exact rate I can trade at to buy US dollars with euros?
+  phrasing_ops: 2
   slug: currencycloud-rates-api
 - baseURL: https://api.currencycloud.com/v2
   baseurl_source: declared
   description: Easy access to view important data relevant to your Currencycloud account including beneficiary details, conversion dates, available currencies, payer required details, payment dates and settlement de
   name: Currencycloud Reference API
+  phrasing_intents:
+  - id: FinfBankDetailsPost
+    intent: Find bank details for an account
+    question: How do I find the bank account details for a given IBAN or sort code?
+  - id: GetBeneficiaryRequirements
+    intent: Get beneficiary details needed for a currency
+    question: What details does a beneficiary need in a given country for a payment in a currency?
+  - id: GetConversionDates
+    intent: List non-trading dates for a currency pair
+    question: When are the next weekends and holidays for a currency pair?
+  - id: GetAvailableCurrencies
+    intent: List currencies available for trading
+    question: Which currencies can I trade on Currencycloud?
+  - id: GetPayerRequirements
+    intent: Get payer details needed for a payment
+    question: What payer information do I need to make a payment from a country?
+  - id: GetPaymentDates
+    intent: List invalid payment dates for a currency
+    question: When can't I make a payment in a currency?
+  - id: GetPaymentFeeRules
+    intent: Get payment fee rules
+    question: What fees apply to my payments?
+  - id: GetPaymentPurposeCodes
+    intent: List payment purpose codes for a currency
+    question: Which payment purpose codes are required for a currency?
+  phrasing_ops: 9
   slug: currencycloud-reference-api
 - baseURL: https://api.currencycloud.com/v2
   baseurl_source: declared
   description: Ability to create and retrieve reports.
   name: Currencycloud Reporting API
+  phrasing_intents:
+  - id: GenerateConversionReport
+    intent: Request a conversion report
+    question: Can I get a report of conversions that settled within a date range?
+  - id: GeneratePaymentReport
+    intent: Request a payments report
+    question: Can I get a report of payments made in a currency?
+  - id: FindReportRequests
+    intent: Find report requests
+    question: Which conversion and payments reports have I requested?
+  - id: RetrieveAReportRequest
+    intent: Get a report request
+    question: How do I check the status of a report request?
+  phrasing_ops: 4
   slug: currencycloud-reporting-api
 - baseURL: https://api.currencycloud.com/v2
   baseurl_source: declared
   description: Sender of funds.
   name: Currencycloud Sender API
+  phrasing_intents:
+  - id: GetSenderDetails
+    intent: Get the sender of a transaction
+    question: Who sent the funds in a transaction?
+  phrasing_ops: 1
   slug: currencycloud-sender-api
 - baseURL: https://api.currencycloud.com/v2
   baseurl_source: declared
   description: The Transaction Approval API from Currencycloud — 1 operation(s) for transaction approval.
   name: Currencycloud Transaction Approval API
+  phrasing_intents:
+  - id: CompleteCollectionsScreening
+    intent: Accept or reject an inbound transaction
+    question: Can I accept an inbound transaction before it is credited to the beneficiary?
+  phrasing_ops: 1
   slug: currencycloud-transaction-approval-api
 - baseURL: https://api.currencycloud.com/v2
   baseurl_source: declared
   description: View balances and all pending and completed transactions in your Currencycloud account, as well as associated sub-account balances and transactions.
   name: Currencycloud Transactions API
+  phrasing_intents:
+  - id: FindTransactions
+    intent: Search transactions
+    question: Which payments settled in a given date range?
+  - id: GetTransaction
+    intent: Get a transaction
+    question: How do I look up one transaction by its ID?
+  phrasing_ops: 2
   slug: currencycloud-transactions-api
 - baseURL: https://api.currencycloud.com/v2
   baseurl_source: declared
   description: Search, retrieve and create a transfer of funds between your Currencycloud account and associated sub-accounts.
   name: Currencycloud Transfers API
+  phrasing_intents:
+  - id: CreateTransfer
+    intent: Transfer money between accounts
+    question: How do I move funds from one account to another?
+  - id: GetTransfer
+    intent: Get a transfer
+    question: What is the status of a specific transfer?
+  - id: FindTransfers
+    intent: Find transfers
+    question: Which transfers were made from a particular account?
+  - id: CancelTransfer
+    intent: Cancel a transfer
+    question: Can I cancel a transfer that hasn't completed yet?
+  phrasing_ops: 4
   slug: currencycloud-transfers-api
 - baseURL: https://api.currencycloud.com/v2
   baseurl_source: declared
   description: Manage withdrawal accounts
   name: Currencycloud Withdrawal Accounts API
+  phrasing_intents:
+  - id: FindWithdrawlAccount
+    intent: List withdrawal accounts
+    question: Which withdrawal accounts are set up for my account?
+  - id: PullFundsFromWithdrawalAccount
+    intent: Pull funds from a withdrawal account
+    question: How do I pull funds out of a withdrawal account?
+  phrasing_ops: 2
   slug: currencycloud-withdrawal-accounts-api
 artifact_total: 150
 asyncapis:
@@ -773,7 +1120,7 @@ plans:
 - name: Currencycloud Plans Pricing
   plan_count: 0
   slug: currencycloud-plans-pricing
-random_paper: 6
+random_paper: 10
 rate_limits:
 - limit_count: 10
   name: Currencycloud Rate Limits
@@ -793,7 +1140,7 @@ rules:
   slug: currencycloud-rules
 score:
   band: strong
-  composite: 63.6
+  composite: 63.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -808,9 +1155,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 63.79
+    base: 63.43
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.57
+    uncapped: 63.21
   coverage:
     artifact_dirs: 43
     catalog_earned: 74.8
@@ -818,12 +1165,12 @@ score:
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.4
   facets:
     access_clarity: 44.7
     contract_governance: 22.0
     contract_quality: 70.5
-    developer_ergonomics: 78.0
+    developer_ergonomics: 76.2
     discoverability: 66.1
     operational_transparency: 95.2
   previous_composite: 63.6
@@ -847,8 +1194,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 23.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

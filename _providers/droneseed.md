@@ -4,6 +4,6 @@ layout: provider
 name: droneseed
 nav: Providers
 network: true
-random_paper: 17
+random_paper: 1
 slug: droneseed
 ---

@@ -32,6 +32,11 @@ apis:
   slug: eposvo-com-mcp-api
 artifact_total: 10
 common:
+- group: other
+  href: https://artifacts.apis.io/eposvo-com/capabilities/eposvo-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/eposvo-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/eposvo-com/agentic-access/eposvo-com-agentic-access.yml
   title: ''
@@ -164,12 +169,12 @@ overview: 'Eposvo publishes 1 API contract, indexed on the [APIs.io](https://api
   The Eposvo catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Eposvo''s developer surface includes support, pricing, authentication, and 21 more developer resources.'
+  Eposvo''s developer surface includes support, pricing, authentication, and 22 more developer resources.'
 plans:
 - name: Eposvo Plans Pricing
   plan_count: 1
   slug: eposvo-com-plans-pricing
-random_paper: 18
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 90

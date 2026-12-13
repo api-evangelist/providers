@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: European business verification API
@@ -96,7 +98,7 @@ name: GreenEris
 nav: Providers
 network: true
 overview: GreenEris is listed with 2 APIs on the [APIs.io](https://apis.io/) network, including geoscope, and 1 more. Tagged areas include Artificial Intelligence, Automation, Software-as-a-Service, Business, and Green Eris.
-random_paper: 3
+random_paper: 21
 score:
   band: emerging
   composite: 18.2
@@ -112,7 +114,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 18.24
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 11
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -141,13 +143,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
     reason: read_only
+screenshot: https://apis.io/screenshots/greeneris-io/greeneris-io-2026-12-08T213225.png
 security:
 - kind: domain-security
   name: GreenEris Domain Security

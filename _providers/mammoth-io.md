@@ -41,11 +41,10 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 46.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 agentic_access:
 - acting_count: 598
   human_in_the_loop: 17
@@ -625,7 +624,7 @@ apis:
   description: The Workspaces Support API from mammoth-io — 17 operation(s) for workspaces support.
   name: mammoth-io Workspaces Support API
   slug: mammoth-io-workspaces-support-api
-artifact_total: 192
+artifact_total: 191
 common:
 - group: agent
   href: https://artifacts.apis.io/mammoth-io/agentic-access/mammoth-io-agentic-access.yml
@@ -840,14 +839,6 @@ common:
   url: data-license/mammoth-io-data-license.yml
 created: '2026-10-30'
 description: Mammoth Analytics provides a data preparation, automation, and dashboard platform that enables businesses to clean, combine, and visualize data from spreadsheets, apps, and databases. Their AI‑driven tools let users build dashboards by describing desired outcomes, automating pipelines, and scheduling reports. The service offers free and paid plans, supports connectors for popular data sources, and emphasizes security with SOC 2 Type II, ISO 27001, HIPAA, and GDPR compliance.
-finops:
-- has_sources: true
-  method: derived
-  name: mammoth-io Finops
-  primary_unit: ''
-  service_category: ''
-  slug: mammoth-io-finops
-  template: true
 image: https://mammoth.io/favicon.ico
 json_schemas:
 - name: AcceptInviteSchema
@@ -1062,7 +1053,7 @@ modified: '2026-10-30'
 name: mammoth-io
 nav: Providers
 network: true
-overview: 'mammoth-io publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 114 APIs, including Accept Invite API, Activity Logs API, Admin Home Support API, and 111 more. Tagged areas include Company, Data, Analytics, Automation, and Dashboards.
+overview: 'mammoth-io publishes 114 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accept Invite API, Activity Logs API, Admin Home Support API, and 111 more. Tagged areas include Company, Data, Analytics, Automation, and Dashboards.
 
 
   The mammoth-io catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -1073,7 +1064,7 @@ plans:
 - name: mammoth-io Plans Pricing
   plan_count: 1
   slug: mammoth-io-plans-pricing
-random_paper: 2
+random_paper: 8
 rate_limits:
 - limit_count: 0
   name: mammoth-io Rate Limits
@@ -1098,7 +1089,7 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: exemplar
-  composite: 71.5
+  composite: 71.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1113,11 +1104,11 @@ score:
       mean: 7.06
       score: 38.9
       weight: 0.1
-    base: 64.34
+    base: 63.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 71.53
+    uncapped: 71.08
   coverage:
-    artifact_dirs: 44
+    artifact_dirs: 39
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
@@ -1127,7 +1118,7 @@ score:
   facets:
     access_clarity: 78.7
     contract_governance: 35.6
-    contract_quality: 68.6
+    contract_quality: 66.8
     developer_ergonomics: 77.9
     discoverability: 85.0
     operational_transparency: 23.8
@@ -1137,7 +1128,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 71.5
+  previous_composite: 71.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1160,8 +1151,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 41.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: true

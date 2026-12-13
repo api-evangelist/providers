@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -35,8 +36,9 @@ agent_readiness:
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: partial
-    operation_distinctiveness: na
-    pagination_ratio: na
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.9
-  scored_at: '2026-11-28'
+  score: 38.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -53,7 +55,7 @@ agentic_access:
   operation_count: 13
   slug: transit-agentic-access
   summary_line: 13 operations
-api_count: 8
+api_count: 9
 apis:
 - description: Deep-link URL scheme for launching the Transit mobile app from partner apps and websites. Supports directions and nearby-routes hand-offs without requiring an API key.
   name: Transit URL Scheme
@@ -123,7 +125,12 @@ apis:
   description: Multimodal origin-to-destination trip planning.
   name: Transit Trip Planning API
   slug: transit-trip-planning-api
-artifact_total: 42
+- baseURL: https://external.transitapp.com
+  baseurl_source: declared
+  description: 'Transit''s stable public API, documented with a published OpenAPI 3.1 document. It serves nearby routes and stops, real-time stop departures, trip planning and plan duration estimates, map placemarks, '
+  name: Transit API v4
+  slug: transit-api-v4
+artifact_total: 46
 collections:
 - collection_type: open
   name: Transit Alerts API
@@ -321,6 +328,12 @@ json_schemas:
 - name: Itinerary
   property_count: 4
   slug: transit-itinerary
+- name: MicrotransitLeg
+  property_count: 5
+  slug: transit-microtransit-leg
+- name: NetworkPreview
+  property_count: 12
+  slug: transit-network-preview
 - name: Network
   property_count: 3
   slug: transit-network
@@ -333,6 +346,9 @@ json_schemas:
 - name: ServiceAlert
   property_count: 9
   slug: transit-service-alert
+- name: SimpleLeg
+  property_count: 8
+  slug: transit-simple-leg
 - name: Transit Stop
   property_count: 6
   slug: transit-stop
@@ -350,7 +366,7 @@ modified: '2026-05-23'
 name: Transit
 nav: Providers
 network: true
-overview: 'Transit publishes 8 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Alerts API, Departures API, Mobility API, and 11 more. Tagged areas include Transit, Public Transit, Real-Time, Trip Planning, and Multi-Modal.
+overview: 'Transit publishes 9 API contracts, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Alerts API, Departures API, Mobility API, and 12 more. Tagged areas include Transit, Public Transit, Real-Time, Trip Planning, and Multi-Modal.
 
 
   The Transit catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -361,7 +377,7 @@ plans:
 - name: Transit Plans Pricing
   plan_count: 1
   slug: transit-plans-pricing
-random_paper: 19
+random_paper: 17
 rate_limits:
 - limit_count: 3
   name: Transit Rate Limits
@@ -392,7 +408,7 @@ rules:
   slug: transit-rules
 score:
   band: developing
-  composite: 49.6
+  composite: 48.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -401,25 +417,25 @@ score:
       mean: 17.9
       score: 18.6
       weight: 0.15
-    base: 49.47
+    base: 48.03
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.57
+    uncapped: 48.14
   coverage:
     artifact_dirs: 34
-    catalog_earned: 77.0
+    catalog_earned: 73.8
     catalog_earned_first_party: 8.0
-    catalog_gap: 38.0
+    catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 53.2
-    contract_governance: 31.8
-    contract_quality: 75.3
-    developer_ergonomics: 35.7
+    contract_governance: 22.0
+    contract_quality: 74.9
+    developer_ergonomics: 34.9
     discoverability: 75.0
     operational_transparency: 11.9
-  previous_composite: 49.6
+  previous_composite: 48.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -427,7 +443,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 13
+      total: 14
     mcp: derived
   regulatory:
     applies: true
@@ -435,8 +451,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

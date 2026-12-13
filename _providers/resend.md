@@ -1,49 +1,61 @@
 ---
 access_model:
-  confidence: low
-  label: Freemium
-  onboarding: unknown
+  confidence: medium
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
   pricing: freemium
   public: false
   source:
   - plans
+  - authentication
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
-    agentic_access: false
+    agent_skills: verified
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: verified
-    idempotency: false
+    idempotency: verified
     markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
-    pagination_ratio: false
+    oss_agent_tooling: na
+    pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
-    reversibility_documented: documented
+    reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 53.2
-  scored_at: '2026-11-28'
-api_count: 1
+  score: 70.0
+  scored_at: '2026-12-12'
+agentic_access:
+- acting_count: 65
+  human_in_the_loop: 1
+  name: Resend Agentic Access
+  operation_count: 112
+  slug: resend-agentic-access
+  summary_line: 112 operations · 65 acting · 1 human-in-the-loop
+api_count: 2
 apis:
 - baseURL: https://api.resend.com
   baseurl_source: declared
@@ -168,11 +180,69 @@ apis:
     question: How do I revoke an API key that leaked?
   phrasing_ops: 3
   slug: resend-apis-api
-artifact_total: 57
+- baseURL: https://api.resend.com
+  baseurl_source: declared
+  description: The API keys API from Resend, for api keys.
+  name: Resend API keys API
+  slug: resend-api-keys-api
+- baseURL: https://api.resend.com
+  baseurl_source: declared
+  description: Create and manage Automations through the Resend API.
+  name: Resend Automations API
+  slug: resend-automations-api
+- baseURL: https://api.resend.com
+  baseurl_source: declared
+  description: Create and manage Contact Properties through the Resend API.
+  name: Resend Contact Properties API
+  slug: resend-contact-properties-api
+- baseURL: https://api.resend.com
+  baseurl_source: declared
+  description: Create and manage Contacts through the Resend API.
+  name: Resend Contacts API
+  slug: resend-contacts-api
+- baseURL: https://api.resend.com
+  baseurl_source: declared
+  description: Create and manage Events through the Resend API.
+  name: Resend Events API
+  slug: resend-events-api
+- baseURL: https://api.resend.com
+  baseurl_source: declared
+  description: Retrieve API request logs through the Resend API.
+  name: Resend Logs API
+  slug: resend-logs-api
+- baseURL: https://api.resend.com
+  baseurl_source: declared
+  description: Retrieve and manage received emails and attachments through the Resend API.
+  name: Resend Receiving Emails API
+  slug: resend-receiving-emails-api
+- baseURL: https://api.resend.com
+  baseurl_source: declared
+  description: Create and manage Segments through the Resend API.
+  name: Resend Segments API
+  slug: resend-segments-api
+- baseURL: https://api.resend.com
+  baseurl_source: declared
+  description: Create and manage Templates through the Resend API.
+  name: Resend Templates API
+  slug: resend-templates-api
+- baseURL: https://api.resend.com
+  baseurl_source: declared
+  description: Create and manage Topics through the Resend API.
+  name: Resend Topics API
+  slug: resend-topics-api
+- baseURL: https://api.resend.com
+  baseurl_source: declared
+  description: Create and manage Webhooks through the Resend API.
+  name: Resend Webhooks API
+  slug: resend-webhooks-api
+artifact_total: 71
 asyncapis:
 - description: 'AsyncAPI 2.6 description of the Resend webhook surface. Resend delivers webhook events to subscriber-configured HTTPS endpoints using Svix as the underlying delivery and signing infrastructure. Every '
   name: Resend Webhooks
   slug: resend-webhooks-asyncapi
+- description: ''
+  name: Resend Webhooks
+  slug: resend-webhooks
 collections:
 - collection_type: postman
   name: Resend Apis API
@@ -253,6 +323,160 @@ collections:
   name: Resend Verify API
   slug: open-resend-verify-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/resend/agentic-access/resend-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/resend-agentic-access.yml
+- group: operate
+  href: https://artifacts.apis.io/resend/rate-limits/resend-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/resend-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/resend/rules/resend-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/resend-rules.yml
+- group: design
+  href: https://artifacts.apis.io/resend/rules/resend-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/resend-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/resend/rules/resend-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/resend-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/resend/json-ld/resend-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/resend-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/resend/vocabulary/resend-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/resend-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/resend/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/resend/asyncapi/resend-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/resend-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/resend/asyncapi/resend-webhooks-asyncapi.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/resend-webhooks-asyncapi.yml
+- group: docs
+  href: https://artifacts.apis.io/resend/asyncapi/resend-webhooks-asyncapi.yml
+  title: ''
+  type: AsyncAPI
+  url: asyncapi/resend-webhooks-asyncapi.yml
+- group: design
+  href: https://artifacts.apis.io/resend/data-model/resend-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/resend-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/resend/cli/resend-cli.yml
+  title: ''
+  type: CLI
+  url: cli/resend-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/resend/changelog/resend-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/resend-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/resend/conventions/resend-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/resend-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/resend/conventions/resend-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/resend-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://resend.com/security
+- group: auth
+  href: https://artifacts.apis.io/resend/authentication/resend-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/resend-authentication.yml
+- group: design
+  href: https://artifacts.apis.io/resend/errors/resend-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/resend-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/resend/conformance/resend-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/resend-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/resend/overlays/resend-apis-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/resend-apis-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/resend/llms/resend-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/resend-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/resend/well-known/resend-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/resend-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/resend/hosts/resend-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/resend-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/resend/integrations/resend-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/resend-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/resend/vendors/resend-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/resend-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/resend/packages/resend-packages.yml
+  title: ''
+  type: Packages
+  url: packages/resend-packages.yml
+- group: design
+  title: ''
+  type: Webhooks
+  url: https://resend.com/features/webhooks
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://resend.com/legal/terms-of-service
+- group: operate
+  title: ''
+  type: Support
+  url: https://resend.com/support
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://resend.com/legal/privacy-policy
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://resend.com/docs/introduction
 - group: commercial
   href: https://artifacts.apis.io/resend/plans/resend-plans-pricing.yml
   title: ''
@@ -392,6 +616,30 @@ common:
   title: ''
   type: Attestations
   url: compliance/resend-compliance.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/resend/design-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/resend/resend-migration-skill
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/resend/codex-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/resend/email-best-practices
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.resend.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://resend.com/.well-known/agent-skills/index.json
 created: '2024-11-07'
 description: Resend is a developer-first email API platform that simplifies sending and managing transactional and marketing emails. It provides a clean REST API with bearer token authentication, supporting email sending, domain management, API key management, audience and contact management, and broadcast campaigns. Resend offers SDKs for Node.js, Python, Go, Ruby, PHP, Java, .NET, Rust, Elixir, and more, along with a React Email library and official MCP server.
 examples:
@@ -441,21 +689,21 @@ modified: '2026-05-29'
 name: Resend
 nav: Providers
 network: true
-overview: 'Resend publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Audiences API, Broadcasts API, Domains API, and 3 more. Tagged areas include Email, Developer Tools, Transactional Email, and Marketing Email.
+overview: 'Resend publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Audiences API, Broadcasts API, Domains API, and 14 more. Tagged areas include Email, Developer Tools, Transactional Email, and Marketing Email.
 
 
-  The Resend catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
+  The Resend catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Resend''s developer surface includes changelog, engineering blog, code examples, pricing, signup flow, CLI, and 27 more developer resources.'
+  Resend''s developer surface includes CLI, changelog, authentication, support, documentation, engineering blog, code examples, and 64 more developer resources.'
 plans:
 - name: Resend Plans Pricing
-  plan_count: 9
+  plan_count: 10
   slug: resend-plans-pricing
 - name: Resend Price Estimates
   plan_count: 0
   slug: resend-price-estimates
-random_paper: 17
+random_paper: 25
 rate_limits:
 - limit_count: 5
   name: Resend Rate Limits
@@ -496,15 +744,15 @@ rules:
     warn: 6
   slug: resend-rules
 score:
-  band: strong
-  composite: 57.1
+  band: exemplar
+  composite: 68.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.86
+      contribution: 3.03
       facet: regulatory
       mean: 15.1
-      score: 27.5
+      score: 35.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -512,46 +760,57 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 55.94
+    base: 65.98
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.1
+    uncapped: 68.3
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 45
     catalog_earned: 76.0
     catalog_earned_first_party: 12.0
     catalog_gap: 39.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 11.2
   facets:
-    access_clarity: 61.7
-    contract_governance: 27.3
-    contract_quality: 67.8
-    developer_ergonomics: 43.3
+    access_clarity: 85.1
+    contract_governance: 45.5
+    contract_quality: 70.0
+    developer_ergonomics: 56.4
     discoverability: 66.7
     operational_transparency: 61.9
   previous_composite: 57.1
   provenance:
+    agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 6
+      total: 17
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 35.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/resend/resend-2026-08-17T125201.png
 security:
+- kind: authentication
+  name: Resend Authentication
+  slug: resend-authentication
+  summary_line: 1 scheme
 - kind: domain-security
   name: Resend Domain Security
   slug: resend-domain-security

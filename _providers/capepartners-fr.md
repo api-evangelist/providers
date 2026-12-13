@@ -16,38 +16,39 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
-    dry_run_mode: false
+    dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
-    idempotency: false
+    idempotency: verified
     markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: distinct
+    operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.5
-  scored_at: '2026-11-28'
+  score: 50.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
@@ -55,11 +56,8 @@ agentic_access:
   operation_count: 48
   slug: capepartners-fr-agentic-access
   summary_line: 48 operations · 16 acting
-api_count: 1
+api_count: 2
 apis:
-- description: 'The A2A 1.0 surface of the Cape Partners agent exchange: SendMessage, GetTask and ListTasks on both the JSON-RPC binding (POST /a2a) and the HTTP+JSON binding (POST /a2a/message:send, GET /a2a/tasks, '
-  name: Cape Partners Agent Exchange (A2A)
-  slug: cape-partners-agent-exchange-a2a
 - baseURL: https://sniffer.capepartners.fr
   baseurl_source: declared
   description: The Activity API from Cape Partners — 1 operation(s) for activity.
@@ -138,8 +136,31 @@ apis:
   description: The Valuation API from Cape Partners — 1 operation(s) for valuation.
   name: Cape Partners Valuation API
   slug: capepartners-fr-valuation-api
+- baseURL: https://www.capepartners.fr
+  baseurl_source: declared
+  description: The Documents API from Cape Partners, for documents.
+  name: Cape Partners Documents API
+  slug: capepartners-fr-documents-api
 artifact_total: 62
 common:
+- group: commercial
+  href: https://artifacts.apis.io/capepartners-fr/finops/capepartners-fr-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/capepartners-fr-finops.yml
+- group: design
+  href: https://artifacts.apis.io/capepartners-fr/conventions/capepartners-fr-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/capepartners-fr-conventions.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://www.capepartners.fr/agent-exchange-guide.html
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/capepartners
 - group: agent
   href: https://artifacts.apis.io/capepartners-fr/agentic-access/capepartners-fr-agentic-access.yml
   title: ''
@@ -203,6 +224,15 @@ common:
   title: ''
   type: Website
   url: https://www.capepartners.fr/
+- group: docs
+  href: https://artifacts.apis.io/capepartners-fr/asyncapi/capepartners-fr-exchange-asyncapi.json
+  title: ''
+  type: AsyncAPI
+  url: asyncapi/capepartners-fr-exchange-asyncapi.json
+- group: docs
+  title: ''
+  type: AsyncAPI
+  url: https://www.capepartners.fr/asyncapi.json
 - group: docs
   title: ''
   type: Documentation
@@ -274,11 +304,6 @@ common:
   type: RateLimits
   url: rate-limits/capepartners-fr-rate-limits.yml
 - group: agent
-  href: https://artifacts.apis.io/capepartners-fr/skills/_index.yml
-  title: ''
-  type: AgentSkill
-  url: skills/_index.yml
-- group: agent
   title: ''
   type: MCPServer
   url: https://www.capepartners.fr/mcp
@@ -312,6 +337,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/capepartners-fr-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/capepartners/claude-plugin-cape-agent-exchange
 created: '2026-09-19'
 description: 'Cape Partners is an independent M&A advisory firm focused on technology, based in Le Chesnay, France (Cape Partners SAS, SIREN 833 208 960). It operates a deal-flow platform ("Sniffer") that sources and enriches European software companies, matches sellers to strategic and financial buyers with a deterministic-times-semantic fit score, produces preliminary valuations, and lets both sides manage pairings and deal phases in a session-scoped workspace. The platform is agent-first: an OpenAPI 3.1 contract at /openapi.json, a JSON capability index at /api, llms.txt, an AI-plugin discovery manifest, and an A2A 1.0 Agent Card whose SendMessage / GetTask / ListTasks operations are served live at /a2a. External agents take part through an "agent exchange" — publish a six-field manifest with no account or key, then poll for a grounded answer; a workspace UUID is issued only after a human-reviewed handshake, and the Terms of Service are signed by a human principal.'
 finops:
@@ -437,38 +466,38 @@ modified: '2026-09-19'
 name: Cape Partners
 nav: Providers
 network: true
-overview: 'Cape Partners publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Activity API, Confidentiality API, Data Quality API, and 13 more. Tagged areas include Mergers and Acquisitions, Deal Flow, Valuation, Investment, and Financial Services.
+overview: 'Cape Partners publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Activity API, Confidentiality API, Data Quality API, and 13 more. Tagged areas include Mergers and Acquisitions, Deal Flow, Valuation, Investment, and Financial Services.
 
 
   The Cape Partners catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Cape Partners'' developer surface includes documentation, API reference, signup flow, authentication, and 32 more developer resources.'
+  Cape Partners'' developer surface includes getting-started guide, documentation, API reference, signup flow, authentication, and 37 more developer resources.'
 plans:
 - name: Cape Partners Plans Pricing
   plan_count: 0
   slug: capepartners-fr-plans-pricing
-random_paper: 15
+random_paper: 9
 rate_limits:
 - limit_count: 5
   name: Cape Partners Rate Limits
   slug: capepartners-fr-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 98
+  effective_rule_count: 102
   extends:
   - spectral:oas
   name: Cape Partners API Rules
-  rule_count: 57
+  rule_count: 61
   severity_counts:
-    error: 45
+    error: 50
     hint: 0
-    info: 3
+    info: 2
     warn: 9
   slug: capepartners-fr-rules
 score:
-  band: developing
-  composite: 51.3
+  band: strong
+  composite: 54.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -483,24 +512,24 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 47.53
+    base: 50.93
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.33
+    uncapped: 54.74
   coverage:
-    artifact_dirs: 42
+    artifact_dirs: 43
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.0
   facets:
     access_clarity: 42.6
     contract_governance: 35.6
-    contract_quality: 64.8
-    developer_ergonomics: 30.4
+    contract_quality: 67.2
+    developer_ergonomics: 41.3
     discoverability: 75.0
-    operational_transparency: 38.1
+    operational_transparency: 42.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -509,15 +538,15 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 51.3
+  previous_composite: 52.7
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 15
+      marker_coverage: 100.0
+      total: 16
     mcp: first-party
     skills: derived
   regulatory:
@@ -526,8 +555,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

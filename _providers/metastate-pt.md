@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 8.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Metastate Model Context Protocol (MCP) JSON-RPC API for property search and data access.
@@ -118,7 +120,7 @@ overview: 'Metastate is listed with 1 API on the [APIs.io](https://apis.io/) net
 
 
   Metastate''s developer surface includes support, pricing, and 9 more developer resources.'
-random_paper: 19
+random_paper: 9
 score:
   band: emerging
   composite: 11.3
@@ -130,11 +132,11 @@ score:
       mean: 20.6
       score: 6.9
       weight: 0.15
-    base: 13.38
+    base: 13.36
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 11.33
+    uncapped: 11.31
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 10
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -145,7 +147,7 @@ score:
     access_clarity: 25.5
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 4.8
+    developer_ergonomics: 4.7
     discoverability: 73.2
     operational_transparency: 0.0
   jurisdiction:
@@ -171,13 +173,14 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 6.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/metastate-pt/metastate-pt-2026-12-08T230922.png
 security:
 - kind: domain-security
   name: Metastate Domain Security

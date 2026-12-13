@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 69.7
-  scored_at: '2026-11-28'
+  score: 69.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 61
   human_in_the_loop: 1
@@ -181,6 +183,11 @@ asyncapis:
   name: Rankability Com Webhooks
   slug: rankability-com-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/rankability-com/capabilities/rankability-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/rankability-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/rankability-com/agentic-access/rankability-com-agentic-access.yml
   title: ''
@@ -366,7 +373,7 @@ overview: 'Rankability publishes 1 API contract, indexed on the [APIs.io](https:
   The Rankability catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Rankability''s developer surface includes changelog, authentication, signup flow, documentation, API reference, getting-started guide, engineering blog, and 28 more developer resources.'
+  Rankability''s developer surface includes changelog, authentication, signup flow, documentation, API reference, getting-started guide, engineering blog, and 29 more developer resources.'
 plans:
 - name: Rankability Plans Pricing
   plan_count: 4
@@ -374,7 +381,7 @@ plans:
 - name: Rankability Plans
   plan_count: 3
   slug: rankability-com-plans
-random_paper: 8
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 116
@@ -395,7 +402,7 @@ scopes:
   summary_line: 38 scopes · authorizationCode
 score:
   band: strong
-  composite: 60.7
+  composite: 58.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -410,21 +417,22 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 55.38
+    base: 52.98
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.73
+    uncapped: 58.33
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 26
     catalog_earned: 59.8
     catalog_earned_first_party: 12.0
     catalog_gap: 55.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: -2.4
   facets:
-    access_clarity: 74.5
+    access_clarity: 63.8
     contract_governance: 22.0
     contract_quality: 63.1
-    developer_ergonomics: 58.9
+    developer_ergonomics: 57.6
     discoverability: 75.0
     operational_transparency: 21.4
   needs_work:
@@ -433,6 +441,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 60.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -449,8 +458,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 33.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: true
     score: 33.3

@@ -13,13 +13,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.5
-  scored_at: '2026-11-28'
+  score: 28.7
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Sent provides messaging APIs for SMS, WhatsApp and RCS.
@@ -55,6 +57,11 @@ asyncapis:
   name: Sent Webhooks
   slug: sent-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/sent/capabilities/sent-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/sent-capability-edges.yml
 - group: build
   href: https://artifacts.apis.io/sent/packages/sent-packages.yml
   title: ''
@@ -266,6 +273,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/sent-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/sentdm/sent-plugin
 coverage:
   checked: '2026-10-21'
   detail: The provider's documentation site is a JavaScript-rendered Next.js application with no machine‑readable OpenAPI, GraphQL, AsyncAPI or other contract files.
@@ -301,12 +312,12 @@ overview: 'Sent is listed with 1 API on the [APIs.io](https://apis.io/) network.
   The Sent catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Sent''s developer surface includes changelog, authentication, support, signup flow, pricing, engineering blog, API reference, and 38 more developer resources.'
+  Sent''s developer surface includes changelog, authentication, support, signup flow, pricing, engineering blog, API reference, and 40 more developer resources.'
 plans:
 - name: Sent Plans Pricing
   plan_count: 1
   slug: sent-plans-pricing
-random_paper: 0
+random_paper: 22
 rate_limits:
 - limit_count: 3
   name: Sent Rate Limits
@@ -335,11 +346,11 @@ score:
       mean: 20.4
       score: 25.8
       weight: 0.15
-    base: 54.66
+    base: 54.68
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.47
+    uncapped: 55.49
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 36
     catalog_earned: 68.8
     catalog_earned_first_party: 20.0
     catalog_gap: 46.3
@@ -350,7 +361,7 @@ score:
     access_clarity: 68.1
     contract_governance: 22.0
     contract_quality: 38.0
-    developer_ergonomics: 64.3
+    developer_ergonomics: 64.4
     discoverability: 76.8
     operational_transparency: 64.3
   needs_work:
@@ -374,8 +385,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 25.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

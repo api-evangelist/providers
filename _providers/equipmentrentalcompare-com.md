@@ -36,6 +36,11 @@ apis:
   slug: equipmentrentalcompare-com-mcp-api
 artifact_total: 11
 common:
+- group: other
+  href: https://artifacts.apis.io/equipmentrentalcompare-com/capabilities/equipmentrentalcompare-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/equipmentrentalcompare-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/equipmentrentalcompare-com/agentic-access/equipmentrentalcompare-com-agentic-access.yml
   title: ''
@@ -145,8 +150,8 @@ overview: 'Equipment Rental Compare publishes 1 API contract, indexed on the [AP
   The Equipment Rental Compare catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Equipment Rental Compare''s developer surface includes authentication and 18 more developer resources.'
-random_paper: 7
+  Equipment Rental Compare''s developer surface includes authentication and 19 more developer resources.'
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 94

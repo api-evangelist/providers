@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: three_quarters
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 65.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 115
   human_in_the_loop: 4
@@ -176,6 +178,11 @@ asyncapis:
   name: Pyai Com Webhooks
   slug: pyai-com-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/pyai-com/capabilities/pyai-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/pyai-com-capability-edges.yml
 - group: other
   href: https://artifacts.apis.io/pyai-com/vendors/pyai-com-vendors.yml
   title: ''
@@ -380,12 +387,12 @@ overview: 'PyAI publishes 1 API contract, indexed on the [APIs.io](https://apis.
   The PyAI catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  PyAI''s developer surface includes CLI, changelog, authentication, sandbox, engineering blog, pricing, getting-started guide, and 28 more developer resources.'
+  PyAI''s developer surface includes CLI, changelog, authentication, sandbox, engineering blog, pricing, getting-started guide, and 29 more developer resources.'
 plans:
 - name: PyAI Plans Pricing
   plan_count: 3
   slug: pyai-com-plans-pricing
-random_paper: 19
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -401,7 +408,7 @@ rules:
   slug: pyai-com-rules
 score:
   band: strong
-  composite: 61.4
+  composite: 61.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -416,21 +423,22 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 58.67
+    base: 58.83
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.4
+    uncapped: 61.56
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 28
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.2
   facets:
     access_clarity: 51.1
     contract_governance: 35.6
     contract_quality: 74.6
-    developer_ergonomics: 66.1
+    developer_ergonomics: 66.9
     discoverability: 76.7
     operational_transparency: 35.7
   needs_work:
@@ -439,6 +447,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 61.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -459,8 +468,9 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: true
     score: 33.3

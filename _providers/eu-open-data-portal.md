@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.5
-  scored_at: '2026-11-28'
+  score: 28.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 72
   human_in_the_loop: 0
@@ -449,7 +451,7 @@ plans:
 - name: EU Open Data Portal Plans Pricing
   plan_count: 0
   slug: eu-open-data-portal-plans-pricing
-random_paper: 9
+random_paper: 7
 rate_limits:
 - limit_count: 0
   name: EU Open Data Portal Rate Limits
@@ -467,8 +469,8 @@ rules:
     warn: 4
   slug: eu-open-data-portal-jsonschema-spectral-rules
 score:
-  band: strong
-  composite: 54.4
+  band: developing
+  composite: 54.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -483,9 +485,9 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 50.98
+    base: 50.72
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.4
+    uncapped: 54.14
   coverage:
     artifact_dirs: 37
     catalog_earned: 59.3
@@ -493,12 +495,12 @@ score:
     catalog_gap: 55.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 38.3
     contract_governance: 43.2
     contract_quality: 64.1
-    developer_ergonomics: 58.9
+    developer_ergonomics: 57.6
     discoverability: 78.6
     operational_transparency: 19.0
   jurisdiction:
@@ -523,8 +525,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

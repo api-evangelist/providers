@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 54.9
-  scored_at: '2026-11-28'
+  score: 54.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 1
@@ -52,9 +54,9 @@ agentic_access:
   operation_count: 5
   slug: rubiconnect-agentic-access
   summary_line: 5 operations · 4 acting · 1 human-in-the-loop
-api_count: 2
+api_count: 4
 apis:
-- description: Hosted MCP server exposing 18 tools for messaging, templates, campaigns, agents, analytics, and media. Auth via OAuth 2.0/PKCE or API key.
+- description: Hosted MCP server exposing 26 tools for messaging, templates, campaigns, agents, analytics, and media. Auth via OAuth 2.1 (mandatory S256 PKCE, RFC 7591 dynamic client registration) or API key.
   name: RubiConnect MCP Server
   slug: rubiconnect-mcp-server
 - baseURL: https://console.rubiconnect.com/api/v1
@@ -88,6 +90,11 @@ asyncapis:
   name: Rubiconnect Webhooks
   slug: rubiconnect-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/rubiconnect/capabilities/rubiconnect-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/rubiconnect-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/rubiconnect/conventions/rubiconnect-conventions.yml
   title: ''
@@ -220,7 +227,7 @@ common:
   type: Login
   url: https://console.rubiconnect.com
 created: '2026-09-15'
-description: Enterprise business-messaging (CPaaS) platform for RCS Business Messaging and WhatsApp Business, exposing a REST API with a public OpenAPI contract and a hosted MCP server with 18 tools for messaging, campaigns, templates, and analytics.
+description: RubiConnect provides an enterprise‑grade CPaaS platform enabling businesses to engage customers via official Google RCS Business Messaging, WhatsApp Business API, SMS, and AI‑driven conversational agents. The service offers rich, interactive, automated conversations across favourite channels, with tools for messaging, campaigns, templates, analytics, and a hosted MCP server exposing a public OpenAPI contract.
 image: https://www.rubiconnect.com/logo.png
 json_schemas:
 - name: CapabilityCheckRequest
@@ -263,50 +270,50 @@ jsonld:
   slug: rubiconnect-context
 layout: provider
 mcp_servers:
-- description: Official first-party MCP server for the RubiConnect RCS Business Messaging and WhatsApp Business platform. Exposes 18 tools spanning capability checks, rich messaging, inbox, templates, campaigns, age
+- description: Official first-party MCP server for the RubiConnect RCS Business Messaging and WhatsApp Business platform, with read-only and write tools spanning capability checks, messaging, inbox, templates and fo
   name: RubiConnect MCP Server
   slug: rubiconnect-mcp-server
-modified: '2026-11-09'
+modified: '2026-12-05'
 name: RubiConnect
 nav: Providers
 network: true
-overview: 'RubiConnect publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Campaigns API, Capabilities API, Messages API, and 3 more. Tagged areas include CPaaS, Communications APIs, Business Messaging, RCS, and WhatsApp Business.
+overview: 'RubiConnect publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Campaigns API, Capabilities API, Messages API, and 3 more. Tagged areas include CPaaS, Communications APIs, Business Messaging, RCS, and WhatsApp Business.
 
 
   The RubiConnect catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  RubiConnect''s developer surface includes authentication, signup flow, engineering blog, documentation, pricing, and 23 more developer resources.'
+  RubiConnect''s developer surface includes authentication, signup flow, engineering blog, documentation, pricing, and 24 more developer resources.'
 plans:
 - name: RubiConnect Plans Pricing
   plan_count: 6
   slug: rubiconnect-plans-pricing
-random_paper: 10
+random_paper: 4
 rate_limits:
 - limit_count: 0
   name: RubiConnect Rate Limits
   slug: rubiconnect-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 101
+  effective_rule_count: 103
   extends:
   - spectral:oas
   name: RubiConnect API Rules
-  rule_count: 60
+  rule_count: 62
   severity_counts:
-    error: 53
+    error: 57
     hint: 0
-    info: 6
+    info: 4
     warn: 1
   slug: rubiconnect-rules
 scopes:
 - name: RubiConnect Scopes
-  scope_count: 1
+  scope_count: 3
   slug: rubiconnect-scopes
-  summary_line: 1 scope
+  summary_line: 3 scopes
 score:
   band: developing
-  composite: 46.5
+  composite: 47.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -321,30 +328,30 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 45.05
+    base: 46.18
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.54
+    uncapped: 47.67
   coverage:
-    artifact_dirs: 33
-    catalog_earned: 74.8
+    artifact_dirs: 34
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.3
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.7
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
-    contract_quality: 66.3
-    developer_ergonomics: 25.6
-    discoverability: 68.3
+    contract_quality: 69.3
+    developer_ergonomics: 25.0
+    discoverability: 73.3
     operational_transparency: 11.9
-  previous_composite: 46.5
+  previous_composite: 47.0
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 5
@@ -356,8 +363,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 35.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -367,7 +374,7 @@ security:
 - kind: authentication
   name: RubiConnect Authentication
   slug: rubiconnect-authentication
-  summary_line: apiKey/http/oauth2 · 2 schemes
+  summary_line: apiKey/http/oauth2 · 3 schemes
 - kind: domain-security
   name: RubiConnect Domain Security
   slug: rubiconnect-domain-security

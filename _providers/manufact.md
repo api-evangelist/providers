@@ -41,11 +41,10 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 23.4
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 api_count: 1
 apis:
 - description: Backend API for Manufact Cloud
@@ -191,7 +190,7 @@ plans:
 - name: Manufact (formerly mcp-use) Plans Pricing
   plan_count: 5
   slug: manufact-plans-pricing
-random_paper: 15
+random_paper: 7
 score:
   band: developing
   composite: 41.3
@@ -238,8 +237,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: false

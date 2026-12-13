@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -25,23 +26,24 @@ agent_readiness:
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: verified
     markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.8
-  scored_at: '2026-11-28'
+  score: 38.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -49,7 +51,7 @@ agentic_access:
   operation_count: 3
   slug: acko-agentic-access
   summary_line: 3 operations · 3 acting
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://apisetu.gov.in/acko/v3
   baseurl_source: declared
@@ -67,12 +69,131 @@ apis:
     question: How do I verify a two-wheeler insurance policy with a transaction ID?
   phrasing_ops: 3
   slug: acko-apis-api
-artifact_total: 9
+- baseURL: http://demand-internet.internal.live.acko.com
+  baseurl_source: declared
+  description: Authentication is managed through OAuth 2.0, ensuring secure access to our APIs. Partners must obtain an access token by providing their client credentials. The token must be included in the Authoriza
+  name: Acko Authentication API
+  slug: acko-authentication-api
+- baseURL: http://demand-internet.internal.live.acko.com
+  baseurl_source: declared
+  description: The Claim Creation API enables First Notice of Loss (FNOL) submission to initiate the claims process. The endpoint requires policy identifier, incident details, claimant information, and supporting do
+  name: Acko Create Claims API
+  slug: acko-create-claims-api
+- baseURL: http://demand-internet.internal.live.acko.com
+  baseurl_source: declared
+  description: 'The Credit Life Issuance API enables policy generation during loan disbursal by capturing customer, loan, insured, and nominee details. The endpoint validates mandatory declarations and premium data, '
+  name: Acko Credit Life API
+  slug: acko-credit-life-api
+- baseURL: http://demand-internet.internal.live.acko.com
+  baseurl_source: declared
+  description: The Credit Life Proposal API enables the creation and management of credit life insurance proposals for loans that require underwriting approval. The endpoint handles proposal submission, bulk process
+  name: Acko Credit Life Proposal API
+  slug: acko-credit-life-proposal-api
+- baseURL: http://demand-internet.internal.live.acko.com
+  baseurl_source: declared
+  description: 'The Cyber Protection Issuance API provides coverage for digital assets and online transactions. It requires user details, device information, and transaction parameters to calculate premiums based on '
+  name: Acko Cyber Protection API
+  slug: acko-cyber-protection-api
+- baseURL: http://demand-internet.internal.live.acko.com
+  baseurl_source: declared
+  description: The Electronic Device Issuance API allows partners to issue policies for electronic devices such as smartphones, laptops, and tablets. It requires device specifications, user details, and coverage opt
+  name: Acko Electronics API
+  slug: acko-electronics-api
+- baseURL: http://demand-internet.internal.live.acko.com
+  baseurl_source: declared
+  description: The Financial Endorsement API handles all policy modifications that affect premium calculations. Use these endpoints when implementing sum-insured adjustments, adding coverage options, or extending po
+  name: Acko Financial API
+  slug: acko-financial-api
+- baseURL: http://demand-internet.internal.live.acko.com
+  baseurl_source: declared
+  description: The Fire Issuance API enables the creation and issuance of fire insurance policies by accepting detailed order information, insured property details, selected coverage plans, user and nominee data, an
+  name: Acko Fire API
+  slug: acko-fire-api
+- baseURL: http://demand-internet.internal.live.acko.com
+  baseurl_source: declared
+  description: The Claim Retrieval API provides comprehensive access to claim information by claim or policy identifier. Response data includes detailed status history, payout information, assessor notes, and pendin
+  name: Acko Get Claims API
+  slug: acko-get-claims-api
+- baseURL: http://demand-internet.internal.live.acko.com
+  baseurl_source: declared
+  description: The Gig Worker Insurance APIs enable on-demand coverage for task-based or shift-based workforce. These endpoints accept job identifiers, task duration parameters, and worker profiles to provide tailor
+  name: Acko GIG API
+  slug: acko-gig-api
+- baseURL: http://demand-internet.internal.live.acko.com
+  baseurl_source: declared
+  description: Our Health Insurance APIs facilitate Group Mediclaim (GMC) implementation with streamlined onboarding processes. Features include census data upload, configurable sum-insured grids, and optional rider
+  name: Acko Health API
+  slug: acko-health-api
+- baseURL: http://demand-internet.internal.live.acko.com
+  baseurl_source: declared
+  description: 'The Home Insurance APIs provide protection for both structure and contents. Integration requires property details including geo-coordinates, built-up area, construction type, and coverage start date. '
+  name: Acko House API
+  slug: acko-house-api
+- baseURL: http://demand-internet.internal.live.acko.com
+  baseurl_source: declared
+  description: The Credit Insurance APIs offer protection solutions specifically designed for lending products. These endpoints support loan-life coverage, EMI protection, and income-loss insurance. Integration requ
+  name: Acko Loan Shield API
+  slug: acko-loan-shield-api
+- baseURL: http://demand-internet.internal.live.acko.com
+  baseurl_source: declared
+  description: Our Non-Financial Endorsement API processes data-only changes such as contact information or address updates that don't impact premium amounts. These modifications are processed instantly and don't re
+  name: Acko Non Financial API
+  slug: acko-non-financial-api
+- baseURL: http://demand-internet.internal.live.acko.com
+  baseurl_source: declared
+  description: The Policy Retrieval API provides access to policy details by policy id and policy number. It returns comprehensive policy information including coverage limits, premium schedules, and endorsement his
+  name: Acko Policy Retrieval API
+  slug: acko-policy-retrieval-api
+- baseURL: http://demand-internet.internal.live.acko.com
+  baseurl_source: declared
+  description: The Trip Insurance APIs are designed for on-demand travel coverage. These endpoints allow partners to issue policies for single trips, multi-city itineraries, or annual travel plans. Integration requi
+  name: Acko Trip API
+  slug: acko-trip-api
+artifact_total: 27
 collections:
 - collection_type: open
   name: Acko General Insurance Limited APIs API
   slug: open-acko-apis-api
 common:
+- group: design
+  href: https://artifacts.apis.io/acko/rules/acko-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/acko-rules.yml
+- group: design
+  href: https://artifacts.apis.io/acko/json-ld/acko-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/acko-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/acko/vocabulary/acko-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/acko-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/acko/conventions/acko-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/acko-conventions.yml
+- group: other
+  href: https://artifacts.apis.io/acko/hosts/acko-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/acko-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/acko/integrations/acko-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/acko-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/acko/vendors/acko-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/acko-vendors.yml
+- group: auth
+  title: ''
+  type: TrustCenter
+  url: https://www.acko.com/life-insurance/glossary/trust/
 - group: other
   href: https://artifacts.apis.io/acko/capabilities/acko-capability-edges.yml
   title: ''
@@ -151,7 +272,7 @@ common:
 - group: company
   title: ''
   type: Website
-  url: http://www.acko.com
+  url: https://www.acko.com
 - group: docs
   title: ''
   type: Documentation
@@ -200,45 +321,62 @@ common:
   title: ''
   type: DataLicense
   url: data-license/acko-data-license.yml
+coverage:
+  checked: '2026-12-08'
+  detail: The enterprise documentation page is a static HTML list without any published OpenAPI or other machine‑readable contract.
+  evidence:
+  - status: 200
+    url: https://www.acko.com/enterprise/documentation/enterprise.html
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-07-17'
 description: Acko (ACKO Technology & Services Private Limited) is an Indian digital-first general insurance company founded in 2016 and headquartered in Bengaluru, Karnataka. Acko sells car, bike, health, term life and travel insurance entirely online, along with group health and personal-accident cover and embedded insurance for partners. It is a portfolio company of Accel. Acko exposes insurance policy certificates to citizens through India's government API Setu / DigiLocker platform (car, health and two-wheeler certificate fetch), and operates a separate enterprise/partner issuance API covering token generation, Loan-Shield, Trip, GIG, Health, House, Credit Life, Fire, Cyber and Electronics products plus policy and claims management.
 image: https://www.acko.com/favicon.ico
+json_schemas:
+- name: ConsentArtifactSchema
+  property_count: 2
+  slug: acko-consent-artifact-schema
+jsonld:
+- class_count: 120
+  name: Acko Context
+  property_count: 416
+  slug: acko-context
 layout: provider
 modified: '2026-07-18'
 name: Acko
 nav: Providers
 network: true
-overview: 'Acko publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: APIs API. Tagged areas include Company, Consumer, Insurance, Insurtech, and Financial Services.
+overview: 'Acko publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including APIs API, Authentication API, Create Claims API, and 14 more. Tagged areas include Company, Consumer, Insurance, Insurtech, and Financial Services.
 
 
-  The Acko catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Acko catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Acko''s developer surface includes authentication, documentation, API reference, engineering blog, support, and 22 more developer resources.'
-random_paper: 24
+  Acko''s developer surface includes authentication, documentation, API reference, engineering blog, support, and 30 more developer resources.'
+random_paper: 22
 rules:
 - authorship: generated
-  effective_rule_count: 83
+  effective_rule_count: 91
   extends:
   - spectral:oas
   name: Acko API Rules
-  rule_count: 42
+  rule_count: 50
   severity_counts:
-    error: 40
+    error: 35
     hint: 0
-    info: 1
-    warn: 1
+    info: 2
+    warn: 13
   slug: acko-rules
 score:
   band: developing
-  composite: 39.6
+  composite: 44.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.93
+      contribution: 1.59
       facet: regulatory
       mean: 16.6
-      score: 22.8
+      score: 27.2
       weight: 0.15
     - against: peer mean
       contribution: 2.07
@@ -246,22 +384,22 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 36.64
+    base: 40.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.64
+    uncapped: 44.3
   coverage:
-    artifact_dirs: 29
-    catalog_earned: 41.5
+    artifact_dirs: 35
+    catalog_earned: 59.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 73.5
+    catalog_gap: 55.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 4.7
   facets:
-    access_clarity: 29.8
-    contract_governance: 18.2
-    contract_quality: 54.7
-    developer_ergonomics: 37.5
+    access_clarity: 36.2
+    contract_governance: 22.0
+    contract_quality: 60.8
+    developer_ergonomics: 41.2
     discoverability: 73.2
     operational_transparency: 0.0
   jurisdiction:
@@ -279,17 +417,17 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 1
+      total: 17
     mcp: derived
-    skills: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 22.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 27.2
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -306,11 +444,11 @@ security:
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 3
 skills:
-- name: Fetch an Acko car insurance certificate
+- name: fetch-an-acko-car-insurance-certificate
   slug: acko-fetch-car-insurance-certificate
-- name: Fetch an Acko health insurance certificate
+- name: fetch-an-acko-health-insurance-certificate
   slug: acko-fetch-health-insurance-certificate
-- name: Fetch an Acko two-wheeler insurance certificate
+- name: fetch-an-acko-two-wheeler-insurance-certificate
   slug: acko-fetch-two-wheeler-insurance-certificate
 slug: acko
 tags:
@@ -322,5 +460,5 @@ tags:
 - Digital Insurance
 - India
 - Embedded Insurance
-website: http://www.acko.com
+website: https://www.acko.com
 ---

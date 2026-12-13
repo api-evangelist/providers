@@ -19,24 +19,26 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: documented
+    event_surface_described: verified
     idempotency: false
-    markdown_negotiation: na
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.2
-  scored_at: '2026-11-28'
+  score: 52.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 27
   human_in_the_loop: 0
@@ -347,7 +349,11 @@ apis:
     question: How do I add a new skill to an employee's profile?
   phrasing_ops: 3
   slug: keka-skills-api
-artifact_total: 39
+artifact_total: 46
+asyncapis:
+- description: ''
+  name: Keka Webhooks
+  slug: keka-webhooks
 collections:
 - collection_type: open
   name: Keka HR Assets API
@@ -392,6 +398,104 @@ collections:
   name: Keka HR Assets Skills API
   slug: open-keka-skills-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/keka/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/keka/asyncapi/keka-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/keka-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/keka/conventions/keka-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/keka-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/keka/rules/keka-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/keka-rules.yml
+- group: design
+  href: https://artifacts.apis.io/keka/rules/keka-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/keka-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/keka/vocabulary/keka-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/keka-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/keka/conformance/keka-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/keka-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/keka/overlays/keka-assets-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/keka-assets-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/keka/llms/keka-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/keka-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/keka/mcp/keka-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/keka-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/keka/well-known/keka-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/keka-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/keka/hosts/keka-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/keka-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/keka/integrations/keka-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/keka-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/keka/vendors/keka-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/keka-vendors.yml
+- group: auth
+  title: ''
+  type: TrustCenter
+  url: https://www.keka.com/trust
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.keka.com/terms-of-services
+- group: operate
+  title: ''
+  type: Support
+  url: https://help.keka.com/
+- group: start
+  title: ''
+  type: SignUp
+  url: https://www.keka.com/signup
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.keka.com/security
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.keka.com/privacy-policy
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developers.keka.com/docs/getting-started-for-customers
 - group: other
   href: https://artifacts.apis.io/keka/capabilities/keka-capability-edges.yml
   title: ''
@@ -464,8 +568,8 @@ common:
   title: ''
   type: FinOps
   url: finops/keka-finops.yml
-created: 2026-06-13
-description: Keka is an Indian HR and payroll management platform providing a REST API for managing employee data, attendance, leave, payroll processing, expense management, and performance management. The API uses OAuth 2.0 authentication and supports webhooks for event-driven integrations.
+created: '2026-06-13'
+description: Keka is an Indian HR and payroll management platform that offers a comprehensive suite of cloud‑based tools for employee data management, attendance tracking, leave administration, payroll processing, expense handling, performance reviews, and talent acquisition. Its RESTful API enables developers to integrate these capabilities into custom applications, supporting OAuth 2.0 authentication, webhook notifications for real‑time events, and multi‑tenant architecture for secure, scalable deployments across enterprises of all sizes.
 examples:
 - key_count: 1
   name: Keka HR Hr Api Examples
@@ -495,15 +599,15 @@ network: true
 overview: 'Keka HR publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Assets API, Attendance API, Authentication API, and 11 more. Tagged areas include Human Resources, Payroll, Attendance, Leave Management, and Performance Management.
 
 
-  The Keka HR catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Keka HR catalog on APIs.io includes 1 event-driven AsyncAPI specification and 2 Spectral governance rulesets.
 
 
-  Keka HR''s developer surface includes authentication, documentation, engineering blog, pricing, and 12 more developer resources.'
+  Keka HR''s developer surface includes support, signup flow, getting-started guide, authentication, documentation, engineering blog, pricing, and 30 more developer resources.'
 plans:
 - name: Keka HR Plans Pricing
   plan_count: 3
   slug: keka-plans-pricing
-random_paper: 22
+random_paper: 20
 rate_limits:
 - limit_count: 1
   name: Keka HR Rate Limits
@@ -520,21 +624,33 @@ rules:
     info: 2
     warn: 3
   slug: keka-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 96
+  extends:
+  - spectral:oas
+  name: Keka HR API Rules
+  rule_count: 55
+  severity_counts:
+    error: 52
+    hint: 0
+    info: 1
+    warn: 2
+  slug: keka-rules
 scopes:
 - name: Keka HR Scopes
   scope_count: 1
   slug: keka-scopes
   summary_line: 1 scope · clientCredentials
 score:
-  band: thin
-  composite: 28.9
+  band: developing
+  composite: 48.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.47
+      contribution: 3.06
       facet: regulatory
       mean: 18.8
-      score: 15.7
+      score: 39.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -542,24 +658,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 30.08
+    base: 46.19
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.91
+    uncapped: 48.54
   coverage:
-    artifact_dirs: 25
-    catalog_earned: 45.3
+    artifact_dirs: 34
+    catalog_earned: 47.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 69.8
+    catalog_gap: 67.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 19.6
   facets:
-    access_clarity: 10.6
-    contract_governance: 9.8
-    contract_quality: 45.1
-    developer_ergonomics: 23.8
+    access_clarity: 48.9
+    contract_governance: 22.0
+    contract_quality: 53.2
+    developer_ergonomics: 42.4
     discoverability: 75.0
-    operational_transparency: 25.0
+    operational_transparency: 34.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -570,21 +686,23 @@ score:
   previous_composite: 28.9
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 14
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 15.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 39.2
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -598,6 +716,18 @@ security:
   name: Keka HR Domain Security
   slug: keka-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 5
+skills:
+- name: keka-create-and-retrieve-employee
+  slug: keka-create-and-retrieve-employee
+- name: keka-create-praise
+  slug: keka-create-praise
+- name: keka-hire-candidate-onboarding
+  slug: keka-hire-candidate-onboarding
+- name: keka-leave-submit-request
+  slug: keka-leave-submit-request
+- name: keka-sync-attendance
+  slug: keka-sync-attendance
 slug: keka
 tags:
 - Human Resources

@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -42,16 +44,16 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.0
-  scored_at: '2026-11-28'
+  score: 32.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 65
   human_in_the_loop: 0
-  name: Digio Agentic Access
+  name: Digiotech Solutions Private Limited Agentic Access
   operation_count: 93
   slug: digio-agentic-access
   summary_line: 93 operations · 65 acting
-api_count: 1
+api_count: 2
 apis:
 - description: Fetch government-issued documents (Aadhaar, PAN, driving licence and others) directly from India's DigiLocker with citizen consent for KYC.
   name: Digio DigiLocker API
@@ -97,9 +99,9 @@ apis:
 - baseURL: https://api.digio.in
   baseurl_source: declared
   description: DigiSign - Aadhaar and OTP based legally-valid electronic signatures.
-  name: Digio e Sign API
+  name: Digiotech Solutions Private Limited e Sign API
   slug: digio-e-sign-api
-artifact_total: 32
+artifact_total: 52
 asyncapis:
 - description: ''
   name: Digio Webhooks
@@ -130,6 +132,46 @@ collections:
   name: Digio Documents KYC API
   slug: open-digio-kyc-api
 common:
+- group: design
+  href: https://artifacts.apis.io/digio/rules/digio-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/digio-rules.yml
+- group: design
+  href: https://artifacts.apis.io/digio/json-ld/digio-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/digio-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/digio/vocabulary/digio-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/digio-vocabulary.yml
+- group: auth
+  href: https://artifacts.apis.io/digio/security/digio-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/digio-vulnerability-disclosure.yml
+- group: operate
+  href: https://artifacts.apis.io/digio/lifecycle/digio-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/digio-lifecycle.yml
+- group: other
+  href: https://artifacts.apis.io/digio/hosts/digio-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/digio-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/digio/integrations/digio-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/digio-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/digio/vendors/digio-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/digio-vendors.yml
 - group: other
   href: https://artifacts.apis.io/digio/capabilities/digio-capability-edges.yml
   title: ''
@@ -304,53 +346,116 @@ common:
   type: Attestations
   url: compliance/digio-compliance.yml
 created: '2026-07-17'
-description: Digio is an India-based digital trust and paperwork automation platform. Its REST APIs deliver legally-valid Aadhaar and OTP eSign, eStamping, KYC (CKYC, KRA, DigiLocker, offline Aadhaar, and Video KYC), eNACH/NACH eMandates and UPI Autopay recurring payments, AML/CFT screening, and template-based document and agreement management. All endpoints use HTTPS with HTTP Basic authentication.
+description: Digiotech Solutions Private Limited is an Indian trust‑technology company offering digital KYC, document automation, electronic signing, recurring payment mandates, consent management, screening and account aggregator solutions for banks, lenders, insurers and capital‑markets firms. Its APIs enable secure onboarding, eSign, eNACH, DigiLocker integration and AML/CFT screening, providing a comprehensive operating system of trust for businesses.
 finops:
 - has_sources: true
   method: generated
-  name: Digio Finops
+  name: Digiotech Solutions Private Limited Finops
   primary_unit: ''
   service_category: Identity and Digital Trust
   slug: digio-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/digio.png
+json_schemas:
+- name: CreateMandateRequest
+  property_count: 8
+  slug: digio-create-mandate-request
+- name: CreateUpiMandateRequest_Client
+  property_count: 37
+  slug: digio-create-upi-mandate-request-client
+- name: ExternalDocDetails
+  property_count: 23
+  slug: digio-external-doc-details
+- name: FetchIdCardResponse
+  property_count: 61
+  slug: digio-fetch-id-card-response
+- name: FormDataMultiPart
+  property_count: 10
+  slug: digio-form-data-multi-part
+- name: FormHttpRequest
+  property_count: 26
+  slug: digio-form-http-request
+- name: FormResponseFilter
+  property_count: 9
+  slug: digio-form-response-filter
+- name: GenerateDocFromTemplateAndGetSignRequest
+  property_count: 36
+  slug: digio-generate-doc-from-template-and-get-sign-request
+- name: GenerateSignRequestFromMultiTemplateRequest
+  property_count: 29
+  slug: digio-generate-sign-request-from-multi-template-request
+- name: GenericSuccessResponse
+  property_count: 1
+  slug: digio-generic-success-response
+- name: KycRequest
+  property_count: 5
+  slug: digio-kyc-request
+- name: KycResponse
+  property_count: 5
+  slug: digio-kyc-response
+- name: Mandate
+  property_count: 6
+  slug: digio-mandate
+- name: OrgGatewayTokenGenerationRequest
+  property_count: 2
+  slug: digio-org-gateway-token-generation-request
+- name: SignDocument
+  property_count: 7
+  slug: digio-sign-document
+- name: TemplateSignRequest
+  property_count: 3
+  slug: digio-template-sign-request
+- name: TokenResponse
+  property_count: 4
+  slug: digio-token-response
+- name: UploadDocumentRequest
+  property_count: 7
+  slug: digio-upload-document-request
+- name: UploadPdfRequest
+  property_count: 7
+  slug: digio-upload-pdf-request
+jsonld:
+- class_count: 120
+  name: Digio Context
+  property_count: 825
+  slug: digio-context
 layout: provider
 modified: '2026-06-20'
-name: Digio
+name: Digiotech Solutions Private Limited
 nav: Providers
 network: true
-overview: 'Digio publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Documents API, eMandate API, KYC API, and 7 more. Tagged areas include E-Signature, KYC, eNACH, E Mandate, and Digital Signature.
+overview: 'Digiotech Solutions Private Limited publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Digio Documents API, Digio eMandate API, Digio KYC API, and 7 more. Tagged areas include E-Signature, KYC, eNACH, E Mandate, and Digital Signature.
 
 
-  The Digio catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Digiotech Solutions Private Limited catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Digio''s developer surface includes authentication, documentation, engineering blog, support, pricing, signup flow, sandbox, and 30 more developer resources.'
+  Digiotech Solutions Private Limited''s developer surface includes authentication, documentation, engineering blog, support, pricing, signup flow, sandbox, and 38 more developer resources.'
 plans:
-- name: Digio Plans Pricing
+- name: Digiotech Solutions Private Limited Plans Pricing
   plan_count: 1
   slug: digio-plans-pricing
-random_paper: 4
+random_paper: 20
 rate_limits:
 - limit_count: 3
-  name: Digio Rate Limits
+  name: Digiotech Solutions Private Limited Rate Limits
   slug: digio-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 97
+  effective_rule_count: 95
   extends:
   - spectral:oas
-  name: Digio API Rules
-  rule_count: 56
+  name: Digiotech Solutions Private Limited API Rules
+  rule_count: 54
   severity_counts:
-    error: 39
+    error: 35
     hint: 0
-    info: 6
+    info: 8
     warn: 11
   slug: digio-rules
 score:
   band: developing
-  composite: 46.1
+  composite: 51.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -365,24 +470,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 43.82
+    base: 49.18
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.15
+    uncapped: 51.51
   coverage:
-    artifact_dirs: 35
-    catalog_earned: 46.5
+    artifact_dirs: 41
+    catalog_earned: 67.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 68.5
+    catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 5.0
   facets:
     access_clarity: 38.3
-    contract_governance: 18.2
-    contract_quality: 53.2
-    developer_ergonomics: 48.2
+    contract_governance: 22.0
+    contract_quality: 70.0
+    developer_ergonomics: 47.1
     discoverability: 73.2
-    operational_transparency: 28.6
+    operational_transparency: 35.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -396,15 +501,15 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 46.1
+  previous_composite: 46.5
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 13
+      marker_coverage: 37.5
+      total: 8
     mcp: derived
     skills: derived
   regulatory:
@@ -413,39 +518,39 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/digio/digio-2026-07-25T212007.png
 security:
 - kind: authentication
-  name: Digio Authentication
+  name: Digiotech Solutions Private Limited Authentication
   slug: digio-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Digio Domain Security
+  name: Digiotech Solutions Private Limited Domain Security
   slug: digio-domain-security
-  summary_line: no transport/DNS hardening detected
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Digio Vulnerability Disclosure
+  name: Digiotech Solutions Private Limited Vulnerability Disclosure
   slug: digio-vulnerability-disclosure
   summary_line: contact published
 - kind: trust-center
-  name: Digio Trust Center
+  name: Digiotech Solutions Private Limited Trust Center
   slug: digio-trust-center
   summary_line: ISO 27001, SOC 2
 skill_count: 4
 skills:
 - name: Register an eNACH / UPI Autopay recurring-debit mandate
   slug: digio-create-emandate
-- name: Collect a legally-valid eSignature on a document
+- name: collect-a-legally-valid-esignature-on-a-document
   slug: digio-esign-document
-- name: Run a DigiKYC identity-verification workflow
+- name: run-a-digikyc-identity-verification-workflow
   slug: digio-run-kyc
-- name: Generate a document from a template and collect eSign
+- name: generate-a-document-from-a-template-and-collect-esign
   slug: digio-template-sign
 slug: digio
 tags:

@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.4
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 2
@@ -75,7 +77,17 @@ apis:
   description: The Subscriptions API from Azure Firewall — 7 operation(s) for subscriptions.
   name: Azure Firewall Subscriptions API
   slug: microsoft-azure-firewall-subscriptions-api
-artifact_total: 31
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: Firewalls operations
+  name: Azure Firewall Firewalls API
+  slug: microsoft-azure-firewall-firewalls-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: Operations operations
+  name: Azure Firewall Operations API
+  slug: microsoft-azure-firewall-operations-api
+artifact_total: 33
 collections:
 - collection_type: open
   name: Azure Firewall REST Firewalls API
@@ -362,7 +374,7 @@ modified: '2026-11-12'
 name: Azure Firewall
 nav: Providers
 network: true
-overview: 'Azure Firewall publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Firewall Policies API, Firewall Policy Kube Selector Groups API, Firewall Policy Rule Collection Groups API, and 1 more. Tagged areas include Cloud Security, Firewall, Network Security, and Threat Protection.
+overview: 'Azure Firewall publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Firewall Policies API, Firewall Policy Kube Selector Groups API, Firewall Policy Rule Collection Groups API, and 3 more. Tagged areas include Cloud Security, Firewall, Network Security, and Threat Protection.
 
 
   The Azure Firewall catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -373,7 +385,7 @@ plans:
 - name: Azure Firewall Plans Pricing
   plan_count: 3
   slug: microsoft-azure-firewall-plans-pricing
-random_paper: 7
+random_paper: 13
 rate_limits:
 - limit_count: 5
   name: Azure Firewall Rate Limits
@@ -398,7 +410,7 @@ scopes:
   summary_line: 1 scope · implicit
 score:
   band: strong
-  composite: 60.7
+  composite: 60.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -413,9 +425,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 54.68
+    base: 54.42
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.69
+    uncapped: 60.43
   coverage:
     artifact_dirs: 35
     catalog_earned: 63.8
@@ -423,12 +435,12 @@ score:
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 55.3
     contract_governance: 22.0
     contract_quality: 61.5
-    developer_ergonomics: 57.1
+    developer_ergonomics: 55.8
     discoverability: 76.8
     operational_transparency: 50.0
   previous_composite: 60.7
@@ -439,7 +451,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 22
+      total: 7
     mcp: derived
   regulatory:
     applies: true
@@ -447,8 +459,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

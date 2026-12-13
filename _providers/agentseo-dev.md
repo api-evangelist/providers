@@ -4,9 +4,9 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium · Self-serve signup
+  label: Free · Self-serve signup
   onboarding: self-serve
-  pricing: freemium
+  pricing: free
   public: false
   source:
   - plans
@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: flavored
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: false
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 38.1
-  scored_at: '2026-11-28'
+  score: 35.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 51
   human_in_the_loop: 0
@@ -54,7 +56,7 @@ agentic_access:
   operation_count: 58
   slug: agentseo-dev-agentic-access
   summary_line: 58 operations · 51 acting
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://www.agentseo.dev/api/v1
   baseurl_source: declared
@@ -377,12 +379,27 @@ apis:
     question: A webhook delivery failed; can I resend it?
   phrasing_ops: 6
   slug: agentseo-dev-webhooks-api
-artifact_total: 93
+artifact_total: 92
 asyncapis:
 - description: ''
   name: Agentseo Dev Webhooks
   slug: agentseo-dev-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/agentseo-dev/capabilities/agentseo-dev-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/agentseo-dev-capability-edges.yml
+- group: other
+  href: https://artifacts.apis.io/agentseo-dev/overlays/agentseo-dev-ai-overview-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/agentseo-dev-ai-overview-api-phrasing-overlay.yaml
+- group: build
+  href: https://artifacts.apis.io/agentseo-dev/integrations/agentseo-dev-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/agentseo-dev-integration-edges.yml
 - group: design
   href: https://artifacts.apis.io/agentseo-dev/asyncapi/agentseo-dev-webhooks.yml
   title: ''
@@ -569,8 +586,16 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/agentseo-dev-eligibility.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/agentseo-dev/agentseo-claude-seo
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://agentseo.dev/.well-known/agent-skills/index.json
 created: '2026-10-30'
-description: AgentSEO is an SEO API for AI agents, developers, and automation workflows. Its REST API and MCP server support SERP analysis, keyword research, rank tracking, content gap analysis, local search visibility, and AI search visibility workflows. Self-service signup and an x-api-key are required; new accounts receive 100 one-time live credits without a credit card.
+description: AgentSEO provides a token‑optimized SEO API designed for AI agents, developers, and automation workflows. Through its REST endpoints and MCP server, it delivers compact SERP evidence for rank tracking, keyword research, content gap analysis, local search visibility, and AI‑driven search visibility workflows. The platform offers self‑service signup with API‑key authentication, a free introductory credit allotment, and scalable paid plans for ongoing usage. It aims to empower intelligent agents to integrate SEO data directly into applications and services.
 image: https://www.agentseo.dev/og-image.png
 json_schemas:
 - name: AiOverviewParams
@@ -755,50 +780,45 @@ modified: '2026-10-30'
 name: AgentSEO
 nav: Providers
 network: true
-overview: 'AgentSEO publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including agentseo-dev Ai Overview API, agentseo-dev Ai Visibility API, agentseo-dev Analyze API, and 21 more. Tagged areas include SEO, Artificial Intelligence, Search, and Developer Tools.
+overview: 'AgentSEO publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including agentseo-dev Ai Overview API, agentseo-dev Ai Visibility API, agentseo-dev Analyze API, and 21 more. Tagged areas include SEO, Artificial Intelligence, Search, Developer Tools, and Automation.
 
 
   The AgentSEO catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  AgentSEO''s developer surface includes API reference, changelog, authentication, signup flow, sandbox, documentation, support, and 33 more developer resources.'
+  AgentSEO''s developer surface includes API reference, changelog, authentication, signup flow, sandbox, documentation, support, and 38 more developer resources.'
 plans:
 - name: AgentSEO Plans Pricing
-  plan_count: 4
+  plan_count: 2
   slug: agentseo-dev-plans-pricing
-random_paper: 22
+random_paper: 14
 rate_limits:
 - limit_count: 8
   name: AgentSEO Rate Limits
   slug: agentseo-dev-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 94
+  effective_rule_count: 90
   extends:
   - spectral:oas
   name: AgentSEO API Rules
-  rule_count: 53
+  rule_count: 49
   severity_counts:
-    error: 42
+    error: 37
     hint: 0
     info: 1
-    warn: 10
+    warn: 11
   slug: agentseo-dev-rules
-scopes:
-- name: AgentSEO Scopes
-  scope_count: 0
-  slug: agentseo-dev-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 65.1
+  composite: 63.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.69
+      contribution: 0.33
       facet: regulatory
       mean: 15.1
-      score: 26.4
+      score: 17.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -806,23 +826,23 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 64.11
+    base: 63.46
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.1
+    uncapped: 63.08
   coverage:
-    artifact_dirs: 43
-    catalog_earned: 80.6
-    catalog_earned_first_party: 12.0
-    catalog_gap: 34.5
+    artifact_dirs: 44
+    catalog_earned: 82.8
+    catalog_earned_first_party: 20.0
+    catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.6
   facets:
-    access_clarity: 69.8
+    access_clarity: 63.8
     contract_governance: 35.6
     contract_quality: 67.9
-    developer_ergonomics: 61.3
-    discoverability: 76.7
+    developer_ergonomics: 59.9
+    discoverability: 85.0
     operational_transparency: 69.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -830,7 +850,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 65.1
+  previous_composite: 64.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -846,9 +866,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 17.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -858,7 +878,7 @@ security:
 - kind: authentication
   name: AgentSEO Authentication
   slug: agentseo-dev-authentication
-  summary_line: 1 scheme
+  summary_line: 2 schemes
 - kind: domain-security
   name: AgentSEO Domain Security
   slug: agentseo-dev-domain-security
@@ -877,5 +897,6 @@ tags:
 - Artificial Intelligence
 - Search
 - Developer Tools
+- Automation
 website: https://agentseo.dev/
 ---

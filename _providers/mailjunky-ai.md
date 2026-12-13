@@ -38,11 +38,10 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -83,7 +82,7 @@ apis:
   description: Service health checks
   name: mailjunky-ai Health API
   slug: mailjunky-ai-health-api
-artifact_total: 19
+artifact_total: 18
 common:
 - group: agent
   href: https://artifacts.apis.io/mailjunky-ai/agentic-access/mailjunky-ai-agentic-access.yml
@@ -175,14 +174,6 @@ common:
   url: https://mailjunky.ai/
 created: '2026-10-30'
 description: MailJunky AI provides AI‑enhanced email marketing automation, offering advanced segmentation, predictive content generation, and real‑time analytics to help businesses optimize campaign performance. Their platform integrates with major CRMs and supports multi‑channel outreach, aiming to increase engagement and conversion rates through machine‑learning driven insights and personalization.
-finops:
-- has_sources: true
-  method: derived
-  name: mailjunky-ai Finops
-  primary_unit: subscription
-  service_category: ''
-  slug: mailjunky-ai-finops
-  template: false
 json_schemas:
 - name: BatchEmailRequest
   property_count: 1
@@ -212,7 +203,7 @@ modified: '2026-10-30'
 name: mailjunky-ai
 nav: Providers
 network: true
-overview: 'mailjunky-ai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Analytics API, Auth API, Contacts API, and 3 more. Tagged areas include Company, Email Marketing, Artificial Intelligence, Automation, and Analytics.
+overview: 'mailjunky-ai publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytics API, Auth API, Contacts API, and 3 more. Tagged areas include Company, Email Marketing, Artificial Intelligence, Automation, and Analytics.
 
 
   The mailjunky-ai catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -223,7 +214,7 @@ plans:
 - name: mailjunky-ai Plans Pricing
   plan_count: 5
   slug: mailjunky-ai-plans-pricing
-random_paper: 5
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 58
@@ -239,7 +230,7 @@ rules:
   slug: mailjunky-ai-rules
 score:
   band: developing
-  composite: 48.0
+  composite: 44.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -254,25 +245,25 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 46.13
+    base: 42.25
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.99
+    uncapped: 44.11
   coverage:
-    artifact_dirs: 27
-    catalog_earned: 75.8
+    artifact_dirs: 22
+    catalog_earned: 72.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 39.3
+    catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 51.1
+    access_clarity: 44.7
     contract_governance: 22.0
-    contract_quality: 77.6
+    contract_quality: 67.2
     developer_ergonomics: 38.1
     discoverability: 62.5
     operational_transparency: 0.0
-  previous_composite: 46.7
+  previous_composite: 44.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -288,8 +279,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: true

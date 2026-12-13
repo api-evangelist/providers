@@ -17,12 +17,14 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: open
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: true
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 37.0
-  scored_at: '2026-11-28'
+  score: 41.0
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://flatin.pt/api/v1
@@ -59,12 +62,43 @@ apis:
   baseurl_source: declared
   description: 'Acting on a person''s behalf: a request to a licensed agency (only after the person agrees to the consent text) and an email subscription (double opt-in).'
   name: flatin.pt Actions API
+  phrasing_intents:
+  - id: consultation_api_v1_consultation_post
+    intent: Request a consultation with a licensed agency
+    question: How do I get a licensed real estate agency to contact me about a property in Portugal?
+  - id: subscriptions_api_v1_subscriptions_post
+    intent: Subscribe an email to development or construction alerts
+    question: Can I get an email when new property developments are listed in a city?
+  phrasing_ops: 2
   slug: flatin-pt-actions-api
 - baseURL: https://flatin.pt
   baseurl_source: declared
   conformant_ops: 0
   description: Where to live, municipality figures, construction barometer and the glossary — the same answers as the MCP tools.
   name: flatin.pt Places API
+  phrasing_intents:
+  - id: where_to_live_index_api_v1_where_to_live_get
+    intent: List where-to-live guides
+    question: Which cities and regions have a flatin.pt where-to-live guide?
+  - id: where_to_live_api_v1_where_to_live__city__get
+    intent: Get a city's where-to-live verdict
+    question: Is it good to live in a particular area of a city?
+  - id: municipalities_compare_api_v1_municipalities_compare_get
+    intent: Compare municipalities side by side
+    question: How do two municipalities compare on key figures?
+  - id: municipality_stats_api_v1_municipalities__municipality__stats_get
+    intent: Get everything flatin.pt publishes about a municipality
+    question: What does flatin.pt publish about one municipality?
+  - id: construction_barometer_api_v1_construction_barometer_get
+    intent: Get the construction barometer
+    question: How many building-works cases are there in a municipality?
+  - id: glossary_index_api_v1_glossary_get
+    intent: List the home-buying glossary terms
+    question: What terms are in the flatin.pt home-buying glossary?
+  - id: glossary_term_api_v1_glossary__term__get
+    intent: Look up one glossary term
+    question: What does a specific home-buying term mean?
+  phrasing_ops: 7
   slug: flatin-pt-places-api
 artifact_total: 13
 common:
@@ -260,7 +294,7 @@ plans:
 - name: flatin.pt Plans Pricing
   plan_count: 1
   slug: flatin-pt-plans-pricing
-random_paper: 1
+random_paper: 15
 rate_limits:
 - limit_count: 2
   name: flatin.pt Rate Limits
@@ -280,7 +314,7 @@ rules:
   slug: flatin-pt-spectral
 score:
   band: strong
-  composite: 59.4
+  composite: 59.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -295,9 +329,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 57.51
+    base: 57.69
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.37
+    uncapped: 59.55
   coverage:
     artifact_dirs: 33
     catalog_earned: 60.5
@@ -305,12 +339,12 @@ score:
     catalog_gap: 54.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 61.7
     contract_governance: 18.2
-    contract_quality: 54.2
-    developer_ergonomics: 66.1
+    contract_quality: 56.2
+    developer_ergonomics: 64.5
     discoverability: 81.7
     operational_transparency: 61.9
   jurisdiction:
@@ -327,14 +361,14 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 59.4
+  previous_composite: 59.7
   provenance:
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 4
+      marker_coverage: 33.3
+      total: 3
     mcp: first-party
     skills: derived
   regulatory:
@@ -343,8 +377,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -13,12 +13,14 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,16 +35,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 34.2
-  scored_at: '2026-11-28'
+  score: 40.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -126,7 +129,7 @@ apis:
   description: Retailer data and channel analytics
   name: Circana Retailers API
   slug: circana-retailers-api
-artifact_total: 140
+artifact_total: 144
 collections:
 - collection_type: postman
   name: Circana Liquid Data Brands API
@@ -171,6 +174,85 @@ collections:
   name: Circana Liquid Data Brands Retailers API
   slug: open-circana-retailers-api
 common:
+- group: company
+  title: ''
+  type: Blog
+  url: https://www.circana.com/blog
+- group: design
+  href: https://artifacts.apis.io/circana/rules/circana-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/circana-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/circana/rules/circana-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/circana-rules.yml
+- group: design
+  href: https://artifacts.apis.io/circana/rules/circana-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/circana-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/circana/json-ld/circana-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/circana-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/circana/vocabulary/circana-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/circana-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/circana/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/circana/data-model/circana-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/circana-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/circana/errors/circana-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/circana-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/circana/conformance/circana-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/circana-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/circana/llms/circana-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/circana-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/circana/mcp/circana-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/circana-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/circana/well-known/circana-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/circana-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/circana/hosts/circana-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/circana-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/circana/integrations/circana-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/circana-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/circana/vendors/circana-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/circana-vendors.yml
 - group: commercial
   href: https://artifacts.apis.io/circana/plans/circana-plans-pricing.yml
   title: ''
@@ -217,10 +299,6 @@ common:
   title: ''
   type: Documentation
   url: https://www.circana.com/solutions
-- group: company
-  title: ''
-  type: Blog
-  url: https://www.circana.com/intelligence/press-releases
 - group: other
   title: ''
   type: Customers
@@ -237,14 +315,6 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/wearecircana
-- group: operate
-  title: ''
-  type: Contact
-  url: https://www.circana.com/contact
-- group: other
-  title: ''
-  type: Resources
-  url: https://www.circana.com/intelligence
 - group: company
   title: ''
   type: Partners
@@ -548,6 +618,10 @@ json_structures:
   property_count: 5
   slug: liquid-data-retailer-summary-structure
 jsonld:
+- class_count: 26
+  name: Circana Context
+  property_count: 72
+  slug: circana-context
 - class_count: 16
   name: Circana Liquid Data Context
   property_count: 51
@@ -564,15 +638,15 @@ network: true
 overview: 'Circana is listed with 20 APIs on the [APIs.io](https://apis.io/) network, including Brands API, Categories API, Consumer Panel API, and 17 more. Tagged areas include Analytics, Consumer Data, Market Research, Retail, and Consumer Packaged Goods.
 
 
-  The Circana catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Circana catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Circana''s developer surface includes authentication, developer portal, documentation, engineering blog, training material, pricing, and 21 more developer resources.'
+  Circana''s developer surface includes engineering blog, authentication, developer portal, documentation, training material, pricing, and 34 more developer resources.'
 plans:
 - name: Circana Plans Pricing
   plan_count: 1
   slug: circana-plans-pricing
-random_paper: 19
+random_paper: 21
 rate_limits:
 - limit_count: 2
   name: Circana Rate Limits
@@ -590,6 +664,18 @@ rules:
     warn: 4
   slug: circana-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 118
+  extends:
+  - spectral:oas
+  name: Circana API Rules
+  rule_count: 77
+  severity_counts:
+    error: 74
+    hint: 0
+    info: 1
+    warn: 2
+  slug: circana-rules
+- authorship: generated
   effective_rule_count: 86
   extends:
   - spectral:oas
@@ -603,7 +689,7 @@ rules:
   slug: circana-spectral-rules
 score:
   band: thin
-  composite: 34.1
+  composite: 34.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -618,41 +704,43 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 34.26
+    base: 35.0
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.08
+    uncapped: 34.82
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 34
     catalog_earned: 68.0
     catalog_earned_first_party: 0.0
     catalog_gap: 47.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.7
   facets:
     access_clarity: 42.6
-    contract_governance: 27.3
+    contract_governance: 31.8
     contract_quality: 33.0
-    developer_ergonomics: 32.1
+    developer_ergonomics: 33.1
     discoverability: 71.7
     operational_transparency: 4.8
   previous_composite: 34.1
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 8
       marker_coverage: 100.0
       total: 8
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -667,6 +755,12 @@ security:
   name: Circana Domain Security
   slug: circana-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 2
+skills:
+- name: circana-create-and-check-export
+  slug: circana-create-and-check-export
+- name: circana-reports-create-and-retrieve
+  slug: circana-reports-create-and-retrieve
 slug: circana
 tags:
 - Analytics

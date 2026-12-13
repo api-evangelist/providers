@@ -76,7 +76,7 @@ overview: 'OpenID Connect publishes 6 API contracts indexed on the [APIs.io](htt
 
 
   OpenID Connect''s developer surface includes documentation, engineering blog, and 5 more developer resources.'
-random_paper: 0
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 103

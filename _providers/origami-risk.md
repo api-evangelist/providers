@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
-    agentic_access: false
+    agent_skills: documented
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,15 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.8
-  scored_at: '2026-11-28'
+  score: 31.9
+  scored_at: '2026-12-12'
+agentic_access:
+- acting_count: 5
+  human_in_the_loop: 0
+  name: Origami Risk Agentic Access
+  operation_count: 11
+  slug: origami-risk-agentic-access
+  summary_line: 11 operations · 5 acting
 api_count: 4
 apis:
 - description: Quote-side policy lifecycle — create and patch proposals, add and remove policy lines, coverages, schedules and linked schedules, list insurance programs, carriers, policy lines and states, run or que
@@ -68,28 +77,71 @@ apis:
   baseurl_source: declared
   description: The Authentication API from Origami Risk — 4 operation(s) for authentication.
   name: Origami Risk Authentication API
+  phrasing_intents:
+  - id: get_new-endpoint
+    intent: Check whether a token has expired
+    question: Has my authentication token expired?
+  - id: get_AuthenticationPing
+    intent: Ping the authentication service
+    question: Is the authentication service up?
+  - id: post_new-endpoint-1
+    intent: Authenticate with DELETEME endpoint
+    question: How do I authenticate using the DELETEME endpoint?
+  - id: post_new-endpoint-2
+    intent: Authenticate to the main endpoint
+    question: What is the main endpoint for authentication?
+  phrasing_ops: 4
   slug: origami-risk-authentication-api
 - baseURL: https://{environment}.origamirisk.com/OrigamiApi-v2
   baseurl_source: declared
   description: The HasTokenExpired API from Origami Risk — 1 operation(s) for hastokenexpired.
   name: Origami Risk Has Token Expired API
+  phrasing_intents:
+  - id: get_HasToken
+    intent: Check whether the API token has expired
+    question: Is my Origami Risk API token still valid?
+  phrasing_ops: 1
   slug: origami-risk-hastokenexpired-api
 - baseURL: https://{environment}.origamirisk.com/OrigamiApi-v2
   baseurl_source: declared
   description: The New Endpoint 1 API from Origami Risk — 1 operation(s) for new endpoint 1.
   name: Origami Risk New Endpoint 1 API
+  phrasing_intents:
+  - id: get_new-endpoint-1
+    intent: Get new endpoint 1
+    question: What does new endpoint 1 return?
+  phrasing_ops: 1
   slug: origami-risk-new-endpoint-1-api
 - baseURL: https://{environment}.origamirisk.com/OrigamiApi-v2
   baseurl_source: declared
   description: The New Endpoint API from Origami Risk — 1 operation(s) for new endpoint.
   name: Origami Risk New Endpoint API
+  phrasing_intents:
+  - id: get_new-endpoint
+    intent: Get the new endpoint
+    question: What does the new endpoint return?
+  phrasing_ops: 1
   slug: origami-risk-new-endpoint-api
 - baseURL: https://{environment}.origamirisk.com/OrigamiApi-v2
   baseurl_source: declared
   description: The Requests API from Origami Risk — 3 operation(s) for requests.
   name: Origami Risk Requests API
+  phrasing_intents:
+  - id: postRequestsSync
+    intent: Submit rating requests synchronously
+    question: How do I send several rating requests and wait for the results back right away?
+  - id: postRequestsAsync
+    intent: Submit rating requests asynchronously
+    question: Can I submit rating requests and get a result later instead of waiting?
+  - id: getRequestsByRequestId
+    intent: Get a rating request
+    question: What is the status of one rating request I submitted?
+  - id: deleteRequestsByRequestId
+    intent: Delete a rating request
+    question: Can I cancel a rating request before it finishes?
+  phrasing_ops: 4
   slug: origami-risk-requests-api
-artifact_total: 28
+artifact_total: 35
 asyncapis:
 - description: ''
   name: Origami Risk Webhooks
@@ -108,6 +160,50 @@ collections:
   name: Rating API
   slug: open-origami-risk-standard-rating-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/origami-risk/agentic-access/origami-risk-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/origami-risk-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/origami-risk/finops/origami-risk-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/origami-risk-finops.yml
+- group: design
+  href: https://artifacts.apis.io/origami-risk/rules/origami-risk-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/origami-risk-rules.yml
+- group: design
+  href: https://artifacts.apis.io/origami-risk/json-ld/origami-risk-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/origami-risk-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/origami-risk/vocabulary/origami-risk-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/origami-risk-vocabulary.yml
+- group: operate
+  href: https://artifacts.apis.io/origami-risk/lifecycle/origami-risk-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/origami-risk-lifecycle.yml
+- group: other
+  href: https://artifacts.apis.io/origami-risk/hosts/origami-risk-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/origami-risk-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/origami-risk/vendors/origami-risk-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/origami-risk-vendors.yml
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.origamirisk.com/about/team/
 - group: commercial
   href: https://artifacts.apis.io/origami-risk/plans/origami-risk-plans-pricing.yml
   title: ''
@@ -127,11 +223,6 @@ common:
   title: ''
   type: Overlay
   url: overlays/origami-risk-public-api-overlay.yaml
-- group: agent
-  href: https://artifacts.apis.io/origami-risk/skills/origami-risk-domain-data-access.md
-  title: ''
-  type: AgentSkill
-  url: skills/origami-risk-domain-data-access.md
 - group: other
   href: https://artifacts.apis.io/origami-risk/overlays/origami-risk-standard-rating-api-overlay.yaml
   title: ''
@@ -223,21 +314,11 @@ common:
   title: ''
   type: Webhooks
   url: asyncapi/origami-risk-webhooks.yml
-- group: build
-  href: https://artifacts.apis.io/origami-risk/packages/origami-risk-packages.yml
-  title: ''
-  type: Packages
-  url: packages/origami-risk-packages.yml
 - group: agent
   href: https://artifacts.apis.io/origami-risk/mcp/origami-risk-mcp.yml
   title: ''
   type: X-MCPServerCandidate
   url: mcp/origami-risk-mcp.yml
-- group: agent
-  href: https://artifacts.apis.io/origami-risk/llms/origami-risk-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/origami-risk-llms.txt
 - group: agent
   href: https://artifacts.apis.io/origami-risk/skills/_index.yml
   title: ''
@@ -327,6 +408,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/origami-risk-data-license.yml
+coverage:
+  checked: '2026-12-10'
+  detail: Developer portal at https://developers.origamirisk.com returns a bot‑challenge page to simple GETs, blocking access to any OpenAPI or other spec files.
+  evidence:
+  - status: 200
+    url: https://developers.origamirisk.com
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-07-25'
 description: Origami Risk is a Chicago-headquartered risk, safety and insurance SaaS company founded in 2009 that began as a single-version cloud RMIS (risk management information system) and grew into a core-systems platform for the United States property and casualty market. It sells policy administration, digital underwriting, rating, billing, premium audit, claims administration, compliance and EHS/GRC modules to carriers, MGAs, program administrators, third-party administrators, risk pools, brokers, healthcare systems and large self-insureds, across workers' compensation, medical professional liability, personal auto and homeowners lines. Unlike most US insurance organizations, Origami Risk sits in the software layer between carriers and distribution and therefore does publish a genuinely public, self-serve developer portal at developers.origamirisk.com — a ReadMe-hosted reference readable without login, covering quote and proposal creation, rating, bind, policy issue/endorse/cancel,
   billing and payments, claims-from-incident and first-report actions, files, reports, domain metadata and outbound webhooks. Four OpenAPI definitions are downloadable from the portal's spec registry, though three of the four are thin scaffolds and the bulk of the reference is hand-authored per-endpoint documentation rather than a complete machine-readable spec. Access to a live tenant is still commercial — the base URL is a per-customer https://{environment}.origamirisk.com host and authentication is token-based or HMAC against a provisioned account — and no ACORD, AL3, IVANS or NGDS conformance is claimed anywhere in the marketing site or the developer portal.
@@ -339,6 +428,24 @@ finops:
   slug: origami-risk-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/apis-json-logo.jpg
+json_schemas:
+- name: AsyncRatingResponseDto
+  property_count: 1
+  slug: origami-risk-async-rating-response-dto
+- name: StandardRatingRequestDto
+  property_count: 5
+  slug: origami-risk-standard-rating-request-dto
+- name: StandardRatingRequestDto2
+  property_count: 5
+  slug: origami-risk-standard-rating-request-dto2
+- name: SyncRatingResponseDto
+  property_count: 3
+  slug: origami-risk-sync-rating-response-dto
+jsonld:
+- class_count: 6
+  name: Origami Risk Context
+  property_count: 16
+  slug: origami-risk-context
 layout: provider
 modified: '2026-10-06'
 name: Origami Risk
@@ -347,15 +454,15 @@ network: true
 overview: 'Origami Risk publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Authentication API, Has Token Expired API, New Endpoint 1 API, and 8 more. Tagged areas include Insurance, United States, Property and Casualty, Policy Administration, and Claims.
 
 
-  The Origami Risk catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Origami Risk catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Origami Risk''s developer surface includes authentication, changelog, sandbox, documentation, API reference, getting-started guide, support, and 41 more developer resources.'
+  Origami Risk''s developer surface includes authentication, changelog, sandbox, documentation, API reference, getting-started guide, support, and 47 more developer resources.'
 plans:
 - name: Origami Risk Plans Pricing
   plan_count: 0
   slug: origami-risk-plans-pricing
-random_paper: 8
+random_paper: 26
 rate_limits:
 - limit_count: 5
   name: Origami Risk Rate Limits
@@ -375,7 +482,7 @@ rules:
   slug: origami-risk-rules
 score:
   band: strong
-  composite: 54.9
+  composite: 61.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -390,23 +497,23 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 54.88
+    base: 61.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.85
+    uncapped: 61.11
   coverage:
-    artifact_dirs: 37
-    catalog_earned: 56.5
+    artifact_dirs: 45
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 58.5
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 6.2
   facets:
     access_clarity: 63.8
-    contract_governance: 18.2
-    contract_quality: 48.5
-    developer_ergonomics: 55.4
-    discoverability: 71.4
+    contract_governance: 35.6
+    contract_quality: 61.9
+    developer_ergonomics: 58.6
+    discoverability: 73.2
     operational_transparency: 73.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -417,23 +524,24 @@ score:
     - north-america
   previous_composite: 54.9
   provenance:
-    conformance: derived
+    agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 80.0
       derived: 0
       marker_coverage: 0.0
       total: 5
     mcp: derived
-    skills: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Insurance
     regime_id: insurance
     score: 21.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -450,18 +558,20 @@ security:
 - kind: trust-center
   name: Origami Risk Trust Center
   slug: origami-risk-trust-center
-  summary_line: trust center published
-skill_count: 5
+  summary_line: HIPAA
+skill_count: 6
 skills:
 - name: Read and write Origami Risk domain data safely
   slug: origami-risk-domain-data-access
+- name: example
+  slug: origami-risk-example
 - name: Create a claim from an incident (FNOL) on Origami Risk
   slug: origami-risk-fnol-claim-from-incident
 - name: Issue and service a policy on Origami Risk
   slug: origami-risk-issue-and-service-policy
 - name: Quote a risk and bind it into a policy on Origami Risk
   slug: origami-risk-quote-to-bind
-- name: Submit a rating request to the Origami Risk Standard Rating service
+- name: submit-a-rating-request-to-the-origami-risk-standard-rating-serv
   slug: origami-risk-standard-rating-service
 slug: origami-risk
 tags:

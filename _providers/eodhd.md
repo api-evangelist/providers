@@ -21,10 +21,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -39,6 +40,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -47,8 +49,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 53.1
-  scored_at: '2026-11-28'
+  score: 51.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -56,7 +58,7 @@ agentic_access:
   operation_count: 84
   slug: eodhd-agentic-access
   summary_line: 84 operations
-api_count: 2
+api_count: 3
 apis:
 - description: Provides intraday historical OHLCV data at 1-minute, 5-minute, and 1-hour intervals for US stocks and other supported markets, with multi-year lookbacks depending on the resolution.
   name: EODHD Intraday Historical Data API
@@ -509,7 +511,7 @@ apis:
     question: What subscription and API usage does my user account have?
   phrasing_ops: 2
   slug: eodhd-user-api
-artifact_total: 67
+artifact_total: 70
 asyncapis:
 - description: Real-time streaming of US equity trades and quotes, forex, and cryptocurrency prices over WebSockets with sub-50ms latency. Authenticates with the same api_token used by the REST API (validated during
   name: EODHD WebSockets Real-Time API
@@ -531,6 +533,49 @@ collections:
   name: EODHD Financial Data API
   slug: open-eodhd-financial-data
 common:
+- group: design
+  href: https://artifacts.apis.io/eodhd/rules/eodhd-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/eodhd-rules.yml
+- group: design
+  href: https://artifacts.apis.io/eodhd/rules/eodhd-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/eodhd-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/eodhd/json-ld/eodhd-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/eodhd-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/eodhd/vocabulary/eodhd-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/eodhd-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/eodhd/hosts/eodhd-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/eodhd-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/eodhd/integrations/eodhd-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/eodhd-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/eodhd/vendors/eodhd-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/eodhd-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://eodhd.com/financial-apis-blog/tag/news
+- group: company
+  title: ''
+  type: Website
+  url: https://eodhd.com
 - group: other
   href: https://artifacts.apis.io/eodhd/capabilities/eodhd-capability-edges.yml
   title: ''
@@ -600,11 +645,6 @@ common:
   title: ''
   type: Overlay
   url: overlays/eodhd-financial-data-overlay.yaml
-- group: other
-  href: https://artifacts.apis.io/eodhd/overlays/eodhd-eod-api-overlay.yaml
-  title: ''
-  type: Overlay
-  url: overlays/eodhd-eod-api-overlay.yaml
 - group: design
   href: https://artifacts.apis.io/eodhd/conformance/eodhd-conformance.yml
   title: ''
@@ -782,11 +822,19 @@ image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/eodhd.png
 json_schemas:
 - name: EodBar
   property_count: 7
+  slug: eodhd-eod-bar
+- name: EodBar
+  property_count: 7
   slug: eodhd-eodbar
 json_structures:
 - name: EODHD Structure
   property_count: 0
   slug: eodhd-structure
+jsonld:
+- class_count: 1
+  name: Eodhd Context
+  property_count: 7
+  slug: eodhd-context
 layout: provider
 mcp_servers:
 - description: Remote MCP server at mcpv2.eodhd.dev over HTTP; 86 tools listed.
@@ -799,13 +847,13 @@ modified: '2026-07-22'
 name: EODHD
 nav: Providers
 network: true
-overview: 'EODHD publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 35 APIs, including WebSockets Real-Time API, Eod API, Calendar API, and 32 more. Tagged areas include Finance, Market Data, Stock Options, Stocks, and ETFs.
+overview: 'EODHD publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 35 APIs, including WebSockets Real-Time API, Eod API, Calendar API, and 32 more. Tagged areas include Finance, Market Data, Stock Options, Stocks, and ETFs.
 
 
-  The EODHD catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The EODHD catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  EODHD''s developer surface includes authentication, sandbox, changelog, documentation, API reference, getting-started guide, pricing, and 45 more developer resources.'
+  EODHD''s developer surface includes authentication, sandbox, changelog, documentation, API reference, getting-started guide, pricing, and 53 more developer resources.'
 plans:
 - name: EODHD Plans Pricing
   plan_count: 23
@@ -813,7 +861,7 @@ plans:
 - name: EODHD Price Estimates
   plan_count: 0
   slug: eodhd-price-estimates
-random_paper: 22
+random_paper: 12
 rate_limits:
 - limit_count: 3
   name: EODHD Rate Limits
@@ -830,6 +878,18 @@ rules:
     info: 1
     warn: 3
   slug: eodhd-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 111
+  extends:
+  - spectral:oas
+  name: EODHD API Rules
+  rule_count: 70
+  severity_counts:
+    error: 55
+    hint: 0
+    info: 3
+    warn: 12
+  slug: eodhd-rules
 scopes:
 - name: EODHD Scopes
   scope_count: 12
@@ -837,7 +897,7 @@ scopes:
   summary_line: 12 scopes · authorizationCode
 score:
   band: strong
-  composite: 61.9
+  composite: 64.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -846,23 +906,23 @@ score:
       mean: 20.6
       score: 32.4
       weight: 0.15
-    base: 60.13
+    base: 62.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.9
+    uncapped: 64.65
   coverage:
-    artifact_dirs: 44
-    catalog_earned: 58.3
+    artifact_dirs: 51
+    catalog_earned: 74.2
     catalog_earned_first_party: 12.0
-    catalog_gap: 56.8
+    catalog_gap: 40.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.8
   facets:
     access_clarity: 80.9
-    contract_governance: 14.4
-    contract_quality: 61.3
-    developer_ergonomics: 83.3
-    discoverability: 68.3
+    contract_governance: 22.0
+    contract_quality: 67.5
+    developer_ergonomics: 81.4
+    discoverability: 75.0
     operational_transparency: 26.2
   previous_composite: 61.9
   provenance:
@@ -881,8 +941,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 32.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
@@ -897,7 +957,7 @@ security:
 - kind: domain-security
   name: EODHD Domain Security
   slug: eodhd-domain-security
-  summary_line: TLSv1.2
+  summary_line: TLSv1.3
 skill_count: 13
 skills:
 - name: eodhd-analyze
@@ -939,5 +999,5 @@ tags:
 - News
 - Real-Time
 - Financial Data
-website: https://eodhd.com/
+website: https://eodhd.com
 ---

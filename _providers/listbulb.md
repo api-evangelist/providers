@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 25.7
-  scored_at: '2026-11-28'
+  score: 27.5
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: API for List Bulb directory
@@ -193,6 +195,14 @@ common:
   title: ''
   type: AIPreferences
   url: ai-preferences/listbulb-ai-preferences.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://listbulb.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.listbulb.com/.well-known/agent-skills/index.json
 coverage:
   checked: '2026-10-18'
   detail: API documentation provides limits and errors but no OpenAPI or other machine-readable contract.
@@ -243,12 +253,12 @@ overview: 'List Bulb is listed with 2 APIs on the [APIs.io](https://apis.io/) ne
   The List Bulb catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  List Bulb''s developer surface includes changelog, authentication, getting-started guide, documentation, API reference, pricing, engineering blog, and 23 more developer resources.'
+  List Bulb''s developer surface includes changelog, authentication, getting-started guide, documentation, API reference, pricing, engineering blog, and 25 more developer resources.'
 plans:
 - name: List Bulb Plans Pricing
   plan_count: 3
   slug: listbulb-plans-pricing
-random_paper: 7
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -264,7 +274,7 @@ rules:
   slug: listbulb-rules
 score:
   band: developing
-  composite: 40.0
+  composite: 41.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -273,9 +283,9 @@ score:
       mean: 15.1
       score: 17.3
       weight: 0.15
-    base: 39.69
+    base: 40.73
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.02
+    uncapped: 41.06
   coverage:
     artifact_dirs: 27
     catalog_earned: 69.0
@@ -283,12 +293,12 @@ score:
     catalog_gap: 46.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 63.8
     contract_governance: 19.7
     contract_quality: 27.4
-    developer_ergonomics: 42.9
+    developer_ergonomics: 48.1
     discoverability: 66.7
     operational_transparency: 19.0
   previous_composite: 40.0
@@ -306,8 +316,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

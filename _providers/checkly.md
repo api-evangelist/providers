@@ -21,10 +21,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: three_quarters
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -39,6 +40,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: true
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -47,8 +49,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 66.3
-  scored_at: '2026-11-28'
+  score: 67.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 116
   human_in_the_loop: 0
@@ -1272,6 +1274,22 @@ common:
   title: ''
   type: DataLicense
   url: data-license/checkly-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/checkly/checkly-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/checkly/docs
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.checklyhq.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://checklyhq.com/.well-known/agent-skills/index.json
 created: '2026-03-25'
 description: 'Checkly is a code-first reliability platform for synthetic monitoring, uptime monitoring, alerting and AI-assisted incident investigation. Engineering teams define monitors as versioned code with the Checkly CLI, Terraform or Pulumi, reuse existing Playwright suites as production browser checks, and run them from 22 global locations or from private locations inside their own network. The platform spans three modules: Detect (uptime, API and browser monitoring), Communicate (alerting, status pages and dashboards) and Resolve (OpenTelemetry tracing and Rocky AI root cause analysis). Checkly exposes a 225-operation public REST API, a hosted MCP server, four published Agent Skills and machine-readable llms.txt, docs and pricing.'
 finops:
@@ -1298,7 +1316,7 @@ overview: 'Checkly publishes 1 API contract, indexed on the [APIs.io](https://ap
   The Checkly catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Checkly''s developer surface includes authentication, documentation, engineering blog, CLI, changelog, API reference, getting-started guide, and 49 more developer resources.'
+  Checkly''s developer surface includes authentication, documentation, engineering blog, CLI, changelog, API reference, getting-started guide, and 53 more developer resources.'
 plans:
 - name: Checkly Plans Pricing
   plan_count: 9
@@ -1331,7 +1349,7 @@ scopes:
   summary_line: 14 scopes
 score:
   band: exemplar
-  composite: 76.7
+  composite: 76.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1346,22 +1364,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 72.88
+    base: 72.98
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 76.68
+    uncapped: 76.78
   coverage:
-    artifact_dirs: 43
+    artifact_dirs: 44
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 89.4
     contract_governance: 31.8
     contract_quality: 67.3
-    developer_ergonomics: 78.6
+    developer_ergonomics: 79.1
     discoverability: 75.0
     operational_transparency: 85.7
   previous_composite: 76.7
@@ -1381,8 +1399,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

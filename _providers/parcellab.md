@@ -17,10 +17,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: true
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 57.5
-  scored_at: '2026-11-28'
+  score: 58.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 37
   human_in_the_loop: 0
@@ -61,82 +63,314 @@ apis:
   baseurl_source: declared
   description: Send custom shop or warehouse events into the tracking timeline.
   name: parcelLab Events API
+  phrasing_intents:
+  - id: track_events_create
+    intent: Track a custom event
+    question: Can I send my own custom events to parcelLab for tracking?
+  phrasing_ops: 1
   slug: parcellab-events-api
 - baseURL: https://api.parcellab.com
   baseurl_source: declared
   description: Look up nearby pickup and drop-off (PUDO) locations.
   name: parcelLab Place Info API
+  phrasing_intents:
+  - id: track_place_info_list
+    intent: List drop-off locations and stores
+    question: Which drop-off locations and stores does my account have?
+  - id: track_place_info_retrieve
+    intent: Get a place's details
+    question: What are the details of one drop-off location?
+  - id: track_place_info_destroy
+    intent: Remove a place
+    question: How do I delete a drop-off location?
+  - id: track_place_info_insert_create
+    intent: Add or update a place
+    question: How do I add a new drop-off location?
+  - id: track_place_info_lookup_create
+    intent: Find places matching criteria
+    question: Where can a customer drop off a package for a given courier and service level?
+  phrasing_ops: 5
   slug: parcellab-place-info-api
 - baseURL: https://api.parcellab.com
   baseurl_source: declared
   description: Pre-checkout delivery date predictions.
   name: parcelLab Promise API
+  phrasing_intents:
+  - id: promise_prediction_predict_retrieve
+    intent: Predict delivery promise dates
+    question: What delivery promise dates can I predict for a shopper's IP address?
+  phrasing_ops: 1
   slug: parcellab-promise-api
 - baseURL: https://agents.parcellab.com/mcp/
   baseurl_source: declared
   description: The Agents API from parcelLab — 3 operation(s) for agents.
   name: parcelLab Agents API
+  phrasing_intents:
+  - id: agents_execute_create
+    intent: Start an agent thread with a query
+    question: How do I kick off an agent thread and get a thread reference right away?
+  - id: agents_threads_retrieve
+    intent: Get an agent thread's status and messages
+    question: Has my agent thread finished, and what did it reply?
+  - id: agents_threads_messages_create
+    intent: Add a message to an existing agent thread
+    question: Can I add a follow-up question to an agent thread that already exists?
+  phrasing_ops: 3
   slug: parcellab-agents-api
 - baseURL: https://agents.parcellab.com/mcp/
   baseurl_source: declared
   description: The Apps API from parcelLab — 2 operation(s) for apps.
   name: parcelLab Apps API
+  phrasing_intents:
+  - id: apps_deployments_render_create
+    intent: Render an order status page plugin
+    question: How do I render an order status page plugin for a tracking number?
+  - id: apps_deployments_webhook_create
+    intent: Invoke an ingress app deployment's Lambda
+    question: How do I trigger an ingress app's Lambda and get its response?
+  phrasing_ops: 2
   slug: parcellab-apps-api
 - baseURL: https://agents.parcellab.com/mcp/
   baseurl_source: declared
   description: The Campaign API from parcelLab — 2 operation(s) for campaign.
   name: parcelLab Campaign API
+  phrasing_intents:
+  - id: campaign_evaluate_retrieve
+    intent: Evaluate which campaign matches a customer
+    question: Which active campaign would a customer see for a given order and language?
+  - id: campaign_redirect_retrieve
+    intent: Record an email open or click
+    question: How do I record that a customer opened an email?
+  phrasing_ops: 2
   slug: parcellab-campaign-api
 - baseURL: https://agents.parcellab.com/mcp/
   baseurl_source: declared
   description: The Customer Portals API from parcelLab — 1 operation(s) for customer portals.
   name: parcelLab Customer Portals API
+  phrasing_intents:
+  - id: customer_portals_retrieve
+    intent: Get a customer portal
+    question: What is the status of a customer portal?
+  phrasing_ops: 1
   slug: parcellab-customer-portals-api
 - baseURL: https://agents.parcellab.com/mcp/
   baseurl_source: declared
   description: The Order API from parcelLab — 4 operation(s) for order.
   name: parcelLab Order API
+  phrasing_intents:
+  - id: track_orders_list
+    intent: List tracking orders
+    question: Which orders are set up for tracking?
+  - id: track_orders_update
+    intent: Create or update a tracking order
+    question: How do I update a tracking order that already exists?
+  - id: track_orders_create
+    intent: Create a tracking order
+    question: How do I create a tracking order for a new order?
+  - id: track_orders_retrieve
+    intent: Look up a tracking order by identifier
+    question: How do I look up a tracking order by its order number?
+  - id: track_orders_info_retrieve
+    intent: Get tracking status for an order
+    question: How do I show a customer the tracking status of their order?
+  - id: track_orders_info_widget_retrieve
+    intent: Get an order status widget image
+    question: Can I get an image of the order status widget for a customer?
+  phrasing_ops: 6
   slug: parcellab-order-api
 - baseURL: https://agents.parcellab.com/mcp/
   baseurl_source: declared
   description: The Order Status Page Theme API from parcelLab — 6 operation(s) for order status page theme.
   name: parcelLab Order Status Page Theme API
+  phrasing_intents:
+  - id: track_order_status_page_themes_list
+    intent: List order status page themes
+    question: What order status page themes are available for my account?
+  - id: track_order_status_page_themes_create
+    intent: Create an order status page theme
+    question: How do I create a custom order status page theme?
+  - id: track_order_status_page_themes_retrieve
+    intent: Get an order status page theme
+    question: What styles and settings are in a custom order status page?
+  - id: track_order_status_page_themes_update
+    intent: Replace an order status page theme
+    question: How do I overwrite an order status page theme's name and description?
+  - id: track_order_status_page_themes_partial_update
+    intent: Change fields of an order status page theme
+    question: Can I make a partial change to an order status page theme?
+  - id: track_order_status_page_themes_assets_list
+    intent: List an order status page theme's assets
+    question: What CSS and JavaScript assets make up an order status page theme?
+  - id: track_order_status_page_themes_assets_retrieve
+    intent: Get an order status page theme asset
+    question: How do I read the CSS or JavaScript inside an order status page theme?
+  - id: track_order_status_page_themes_assets_update
+    intent: Create or replace an order status page theme asset
+    question: How do I add a custom CSS file to an order status page theme?
+  phrasing_ops: 11
   slug: parcellab-order-status-page-theme-api
 - baseURL: https://agents.parcellab.com/mcp/
   baseurl_source: declared
   description: The Return Configuration Set API from parcelLab — 5 operation(s) for return configuration set.
   name: parcelLab Return Configuration Set API
+  phrasing_intents:
+  - id: returns_document_templates_list
+    intent: List return document templates
+    question: Which document templates are available for generating return labels and packing slips?
+  - id: returns_returns_configurations_list
+    intent: List return configuration sets
+    question: What return configuration sets are available for my account?
+  - id: returns_returns_configurations_retrieve
+    intent: Get a return configuration set
+    question: How do I view one return configuration set by its ID?
+  - id: returns_translations_retrieve
+    intent: Get a return portal translation
+    question: How do I read the custom text strings of a returns portal translation?
+  - id: returns_translations_strings_partial_update
+    intent: Update individual return portal strings
+    question: How do I change just one text string on a returns portal without replacing the whole translation?
+  phrasing_ops: 5
   slug: parcellab-return-configuration-set-api
 - baseURL: https://agents.parcellab.com/mcp/
   baseurl_source: declared
   description: The Return Registration API from parcelLab — 14 operation(s) for return registration.
   name: parcelLab Return Registration API
+  phrasing_intents:
+  - id: returns_return_registrations_list
+    intent: List return registrations
+    question: Which return requests have customers filed in my account?
+  - id: returns_return_registrations_create
+    intent: Register a customer return
+    question: How do I register a customer return so they can send a parcel back?
+  - id: returns_return_registrations_retrieve
+    intent: Get a return registration
+    question: What are the details of one return registration?
+  - id: returns_return_registrations_update
+    intent: Replace a return registration
+    question: How do I overwrite a return registration's customer address and refund method?
+  - id: returns_return_registrations_partial_update
+    intent: Update a return registration
+    question: How do I change the status of a return registration I already created?
+  - id: returns_return_registrations_add_label_create
+    intent: Add another label to a return
+    question: How do I add a second label to a return registration?
+  - id: returns_return_registrations_article_info_retrieve
+    intent: Get the article rules for a return
+    question: What article rules apply to a return registration?
+  - id: returns_return_registrations_article_info_partial_update
+    intent: Set return items on a return
+    question: How do I list the items a customer wants to return?
+  phrasing_ops: 19
   slug: parcellab-return-registration-api
 - baseURL: https://agents.parcellab.com/mcp/
   baseurl_source: declared
   description: The Size Recommender API from parcelLab — 3 operation(s) for size recommender.
   name: parcelLab Size Recommender API
+  phrasing_intents:
+  - id: size_recommender_articles_retrieve
+    intent: List articles with fit information
+    question: Which products have size fit information available?
+  - id: size_recommender_recommendation_retrieve
+    intent: Get a size recommendation for a product
+    question: What size should a customer order for a specific product?
+  - id: size_recommender_recommendation_by_article_retrieve
+    intent: Get a size recommendation for one article
+    question: What size does the AI recommend for a single article?
+  phrasing_ops: 3
   slug: parcellab-size-recommender-api
 - baseURL: https://agents.parcellab.com/mcp/
   baseurl_source: declared
   description: The Survey API from parcelLab — 3 operation(s) for survey.
   name: parcelLab Survey API
+  phrasing_intents:
+  - id: survey_survey_retrieve
+    intent: Get a survey
+    question: How do I fetch the questions and settings of a survey?
+  - id: survey_survey_answer_retrieve
+    intent: Get a survey response
+    question: How do I read the answers a customer gave to a survey?
+  - id: survey_survey_answer_create
+    intent: Submit a survey response
+    question: How do I submit a customer's answers to a survey?
+  - id: survey_survey_themes_retrieve
+    intent: List survey themes
+    question: What common themes are available for surveys?
+  phrasing_ops: 4
   slug: parcellab-survey-api
 - baseURL: https://agents.parcellab.com/mcp/
   baseurl_source: declared
   description: The Theme API from parcelLab — 6 operation(s) for theme.
   name: parcelLab Theme API
+  phrasing_intents:
+  - id: returns_themes_list
+    intent: List return themes
+    question: Which return themes are available for my account?
+  - id: returns_themes_create
+    intent: Create a return theme
+    question: How do I create a new return theme?
+  - id: returns_themes_retrieve
+    intent: Get a return theme
+    question: What does a specific return theme contain?
+  - id: returns_themes_update
+    intent: Replace a return theme
+    question: How do I overwrite a return theme's name and description?
+  - id: returns_themes_partial_update
+    intent: Change fields of a return theme
+    question: Can I rename a return theme without resending everything?
+  - id: returns_themes_assets_list
+    intent: List a return theme's assets
+    question: What files make up a return theme?
+  - id: returns_themes_assets_retrieve
+    intent: Get a return theme asset
+    question: How do I read one file inside a return theme?
+  - id: returns_themes_assets_update
+    intent: Create or replace a return theme asset
+    question: How do I upload a new file into a return theme?
+  phrasing_ops: 11
   slug: parcellab-theme-api
 - baseURL: https://agents.parcellab.com/mcp/
   baseurl_source: declared
   description: The Translation API from parcelLab — 2 operation(s) for translation.
   name: parcelLab Translation API
+  phrasing_intents:
+  - id: returns_translations_retrieve
+    intent: Read a return portal translation
+    question: How do I read the custom strings of a Returns Portal v2 translation?
+  - id: returns_translations_strings_partial_update
+    intent: Set individual return portal strings
+    question: How do I change just one custom string on a Returns Portal translation?
+  phrasing_ops: 2
   slug: parcellab-translation-api
 - baseURL: https://agents.parcellab.com/mcp/
   baseurl_source: declared
   description: The Voucher API from parcelLab — 1 operation(s) for voucher.
   name: parcelLab Voucher API
+  phrasing_intents:
+  - id: vouchers_availability_retrieve
+    intent: Check whether a voucher is available
+    question: Is a particular voucher still unused and available?
+  phrasing_ops: 1
   slug: parcellab-voucher-api
+- baseURL: https://api.parcellab.com
+  baseurl_source: declared
+  description: Evaluate campaign targeting and redirect analytics events.
+  name: parcelLab Campaigns API
+  slug: parcellab-campaigns-api
+- baseURL: https://api.parcellab.com
+  baseurl_source: declared
+  description: Create, update, and inspect orders and their trackings.
+  name: parcelLab Orders API
+  slug: parcellab-orders-api
+- baseURL: https://api.parcellab.com
+  baseurl_source: declared
+  description: Return registrations, configurations, and document templates.
+  name: parcelLab Returns API
+  slug: parcellab-returns-api
+- baseURL: https://api.parcellab.com
+  baseurl_source: declared
+  description: Retrieve survey definitions and submit responses.
+  name: parcelLab Surveys API
+  slug: parcellab-surveys-api
 arazzos:
 - description: Create a return registration and immediately read it back by external id.
   name: parcelLab Create and Fetch Return
@@ -171,7 +405,7 @@ arazzos:
 - description: Create or update an order, then retrieve its latest tracking and checkpoints.
   name: parcelLab Create Order and Track
   slug: parcellab-upsert-order-and-track-workflow
-artifact_total: 98
+artifact_total: 102
 collections:
 - collection_type: postman
   name: parcelLab API
@@ -542,6 +776,14 @@ common:
   title: ''
   type: Documentation
   url: https://product-api.parcellab.com/v4/docs/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/parcellab/retailer-integration-skill
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://product-api.parcellab.com/.well-known/agent-skills/index.json
 coverage:
   checked: '2026-11-11'
   detail: Provider's docs are markdown with no machine-readable contract.
@@ -666,18 +908,18 @@ modified: '2026-05-25'
 name: parcelLab
 nav: Providers
 network: true
-overview: 'parcelLab publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Events API, Place Info API, Promise API, and 14 more. Tagged areas include Post-Purchase, E-Commerce, Tracking, Returns, and Shipping.
+overview: 'parcelLab publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Events API, Place Info API, Promise API, and 18 more. Tagged areas include Post-Purchase, E-Commerce, Tracking, Returns, and Shipping.
 
 
   The parcelLab catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  parcelLab''s developer surface includes changelog, authentication, documentation, getting-started guide, API reference, signup flow, developer console, and 68 more developer resources.'
+  parcelLab''s developer surface includes changelog, authentication, documentation, getting-started guide, API reference, signup flow, developer console, and 70 more developer resources.'
 plans:
 - name: parcelLab Plans Pricing
   plan_count: 4
   slug: parcellab-plans-pricing
-random_paper: 24
+random_paper: 10
 rate_limits:
 - limit_count: 1
   name: parcelLab Rate Limits
@@ -707,15 +949,15 @@ rules:
     warn: 5
   slug: parcellab-rules
 score:
-  band: strong
-  composite: 65.5
+  band: exemplar
+  composite: 67.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.71
+      contribution: 2.3
       facet: regulatory
       mean: 15.1
-      score: 26.5
+      score: 30.4
       weight: 0.15
     - against: peer mean
       contribution: 5.4
@@ -723,22 +965,22 @@ score:
       mean: 7.06
       score: 61.1
       weight: 0.1
-    base: 58.34
+    base: 59.68
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.46
+    uncapped: 67.38
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 42
     catalog_earned: 74.0
     catalog_earned_first_party: 8.0
     catalog_gap: 41.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.9
   facets:
-    access_clarity: 25.5
+    access_clarity: 34.0
     contract_governance: 31.8
     contract_quality: 69.4
-    developer_ergonomics: 76.8
+    developer_ergonomics: 75.0
     discoverability: 86.7
     operational_transparency: 61.9
   jurisdiction:
@@ -765,9 +1007,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 30.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.0
-  scored_at: '2026-11-28'
+  score: 32.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -220,6 +222,22 @@ common:
   title: ''
   type: ChangeLog
   url: changelog/rivet-changelog.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/rivet-dev/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/rivet-dev/agentos
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/rivet-dev/agents
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/rivet-dev/riveter
 created: '2026-07-17'
 description: Rivet is infrastructure for the agentic era, providing durable, stateful compute for AI agents and realtime applications. Its core primitive, Rivet Actors (RivetKit), is a runtime for long-lived processes that co-locate in-memory state with compute, support built-in WebSockets, workflows, queues, scheduling and cron, hibernate when idle, and scale from zero to thousands of instances across a global edge network. Rivet also ships agentOS, a lightweight WebAssembly-powered alternative to sandboxes for running coding agents, and Rivet Cloud, a managed serverless platform. RivetKit is open source (Apache-2.0), self-hostable on Postgres, the file system, or FoundationDB, with client SDKs for JavaScript, React, Rust, Swift and SwiftUI, a CLI, an OpenAPI-described gateway/inspector HTTP API and an AsyncAPI WebSocket protocol. Rivet is backed by Y Combinator and a16z Speedrun.
 finops:
@@ -242,7 +260,7 @@ overview: 'Rivet publishes 1 API contract, indexed on the [APIs.io](https://apis
   The Rivet catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Rivet''s developer surface includes engineering blog, documentation, API reference, getting-started guide, changelog, pricing, signup flow, and 25 more developer resources.'
+  Rivet''s developer surface includes engineering blog, documentation, API reference, getting-started guide, changelog, pricing, signup flow, and 29 more developer resources.'
 plans:
 - name: Rivet Plans Pricing
   plan_count: 9
@@ -250,7 +268,7 @@ plans:
 - name: Rivet Price Estimates
   plan_count: 0
   slug: rivet-price-estimates
-random_paper: 8
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 73
@@ -266,7 +284,7 @@ rules:
   slug: rivet-rules
 score:
   band: developing
-  composite: 47.1
+  composite: 47.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -281,9 +299,9 @@ score:
       mean: 7.06
       score: 38.9
       weight: 0.1
-    base: 44.55
+    base: 44.65
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.09
+    uncapped: 47.19
   coverage:
     artifact_dirs: 31
     catalog_earned: 56.5
@@ -291,12 +309,12 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 34.4
-    developer_ergonomics: 78.6
+    developer_ergonomics: 79.1
     discoverability: 75.0
     operational_transparency: 19.0
   previous_composite: 47.1
@@ -316,8 +334,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

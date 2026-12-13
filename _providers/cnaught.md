@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.3
-  scored_at: '2026-11-28'
+  score: 20.4
+  scored_at: '2026-12-12'
 api_count: 3
 apis:
 - baseURL: https://api.cnaught.com
@@ -205,6 +207,18 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/cnaught-eligibility.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/cnaught-inc/claude-code-plugins
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/cnaught-inc/pithy
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/cnaught-inc/eco-first
 created: '2026-10-09'
 description: CNaught provides a science‑backed platform that helps businesses purchase, manage and retire high‑integrity carbon credits. Their API enables integration of carbon‑credit portfolios, access to Energy Attribute Certificates, and tools for emissions calculations, aiming to simplify climate impact for companies of any size.
 finops:
@@ -251,7 +265,7 @@ overview: 'CNaught is listed with 3 APIs on the [APIs.io](https://apis.io/) netw
   The CNaught catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  CNaught''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, engineering blog, pricing, and 24 more developer resources.'
+  CNaught''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, engineering blog, pricing, and 27 more developer resources.'
 plans:
 - name: CNaught Plans Pricing
   plan_count: 3
@@ -272,7 +286,7 @@ rules:
   slug: cnaught-rules
 score:
   band: developing
-  composite: 44.4
+  composite: 45.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -287,9 +301,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 44.6
+    base: 45.6
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.42
+    uncapped: 45.42
   coverage:
     artifact_dirs: 30
     catalog_earned: 69.8
@@ -297,12 +311,12 @@ score:
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.0
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
     contract_quality: 27.0
-    developer_ergonomics: 54.8
+    developer_ergonomics: 59.8
     discoverability: 69.6
     operational_transparency: 38.1
   previous_composite: 44.4
@@ -320,8 +334,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

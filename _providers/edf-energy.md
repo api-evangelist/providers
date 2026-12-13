@@ -17,13 +17,15 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-native
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -38,6 +40,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -46,8 +49,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.2
-  scored_at: '2026-11-28'
+  score: 41.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 0
@@ -64,78 +67,231 @@ apis:
   baseurl_source: declared
   description: APIs for importing accounts.
   name: EDF Energy Account Import API
+  phrasing_intents:
+  - id: V1CreateOrUpdateAccountImportProcess
+    intent: Stage account data before creating an account
+    question: How do I store customer account data in Kraken before creating the account?
+  - id: V1ProcessAccountImportProcess
+    intent: Create an account from staged data
+    question: How do I turn staged account data into a real account in Kraken?
+  - id: V1GetAccountTransferStatus
+    intent: Check an account import's status
+    question: Has the import of a particular account finished yet?
+  - id: V1ValidateAccount
+    intent: Validate account data before staging
+    question: Can I check account data for errors before staging it?
+  - id: V2ScheduleAccountCreation
+    intent: Schedule an account to be created
+    question: How do I schedule an account to be created in Kraken asynchronously?
+  - id: V2AccountImportStatus
+    intent: Check an account import process status
+    question: Has the account import process finished?
+  - id: V2ValidateAccount
+    intent: Validate an account creation payload
+    question: Can I validate account creation data without creating the account?
+  phrasing_ops: 7
   slug: edf-energy-account-import-api
 - baseURL: https://api.edfgb-kraken.energy/v1/graphql/
   baseurl_source: declared
   description: The data-import API from EDF Energy — 1 operation(s) for data-import.
   name: EDF Energy Data Import API
+  phrasing_intents:
+  - id: DataImportOpenApiSchema
+    intent: Get the data import OpenAPI schema
+    question: Where is the OpenAPI schema for the data import API?
+  phrasing_ops: 1
   slug: edf-energy-data-import-api
 - baseURL: https://api.edfgb-kraken.energy/v1/graphql/
   baseurl_source: declared
   description: The external-client-healthcheck API from EDF Energy — 1 operation(s) for external-client-healthcheck.
   name: EDF Energy External Client Healthcheck API
+  phrasing_intents:
+  - id: ExternalClientHealthCheck
+    intent: Check the health of the external client endpoint
+    question: Is the external client health check endpoint up?
+  phrasing_ops: 1
   slug: edf-energy-external-client-healthcheck-api
 - baseURL: https://api.edfgb-kraken.energy/v1/graphql/
   baseurl_source: declared
   description: The external-events API from EDF Energy — 1 operation(s) for external-events.
   name: EDF Energy External Events API
+  phrasing_intents:
+  - id: OpenApiSchema
+    intent: Get the external events API schema
+    question: Where can I get the OpenAPI schema for the external events API?
+  phrasing_ops: 1
   slug: edf-energy-external-events-api
 - baseURL: https://api.edfgb-kraken.energy/v1/graphql/
   baseurl_source: declared
   description: APIs for importing additional data after an account has been imported.
   name: EDF Energy Post Account Import API
+  phrasing_intents:
+  - id: V1CreateHistoricalStatements
+    intent: Import historical PDF statements onto an account
+    question: How do I import old PDF bills onto a customer's account?
+  - id: V1CreateAccountNotes
+    intent: Add notes to an account
+    question: How do I attach notes or documents to an existing account?
+  - id: V1CreatePaymentInstruction
+    intent: Create a payment instruction
+    question: How do I set up a new direct debit or standing order instruction for an account?
+  - id: V1SendRegistrationFlows
+    intent: Submit meter point registration flows
+    question: How do I register a customer's meter points after the account is imported?
+  - id: V1CreateTransactions
+    intent: Import financial transactions onto an account
+    question: How do I import past financial transactions onto an account?
+  phrasing_ops: 5
   slug: edf-energy-post-account-import-api
 - baseURL: https://api.edfgb-kraken.energy/v1/graphql/
   baseurl_source: declared
   description: APIs for querying import status and retrieving data
   name: EDF Energy Query API
+  phrasing_intents:
+  - id: V1GetAllAccountImportProcesses
+    intent: List all accounts for import
+    question: Which accounts are waiting to be imported for a supplier?
+  - id: V1GetImportedAccounts
+    intent: List accounts already imported
+    question: Which accounts have already been imported for a supplier?
+  - id: V1GetMeterPointStatusesForAccount
+    intent: List meter point statuses for an account
+    question: What is the status of each meter point for an account?
+  - id: V1GetPendingAccountImportProcesses
+    intent: List accounts pending import
+    question: Which accounts are still pending import?
+  phrasing_ops: 4
   slug: edf-energy-query-api
 - baseURL: https://api.edfgb-kraken.energy/v1/graphql/
   baseurl_source: declared
   description: The Accounts API from EDF Energy — 2 operation(s) for accounts.
   name: EDF Energy Accounts API
+  phrasing_intents:
+  - id: CreateAnAccount
+    intent: Create a new customer account
+    question: How do I create a new domestic or business customer account?
+  - id: RenewABusinessTariff
+    intent: Renew a business tariff
+    question: How do I renew the tariff on an existing business account?
+  phrasing_ops: 2
   slug: edf-energy-accounts-api
 - baseURL: https://api.edfgb-kraken.energy/v1/graphql/
   baseurl_source: declared
   description: The Electricity Meter Points API from EDF Energy — 2 operation(s) for electricity meter points.
   name: EDF Energy Electricity Meter Points API
+  phrasing_intents:
+  - id: GetElectricityMeterPoint
+    intent: Get an electricity meter point
+    question: What is the GSP for a given electricity meter point?
+  - id: ListConsumptionForAnElectricityMeter
+    intent: List half-hourly consumption for an electricity meter
+    question: How much electricity did a smart meter use over a period?
+  phrasing_ops: 2
   slug: edf-energy-electricity-meter-points-api
 - baseURL: https://api.edfgb-kraken.energy/v1/graphql/
   baseurl_source: declared
   description: The Gas Meter Points API from EDF Energy — 1 operation(s) for gas meter points.
   name: EDF Energy Gas Meter Points API
+  phrasing_intents:
+  - id: ListConsumptionForAGasMeter
+    intent: Get half-hourly gas consumption for a meter
+    question: How much gas did my smart meter use in half-hour blocks?
+  phrasing_ops: 1
   slug: edf-energy-gas-meter-points-api
 - baseURL: https://api.edfgb-kraken.energy/v1/graphql/
   baseurl_source: declared
   description: The Industry API from EDF Energy — 1 operation(s) for industry.
   name: EDF Energy Industry API
+  phrasing_intents:
+  - id: ListIndustryGridSupplyPoints
+    intent: List industry grid supply points
+    question: Which grid supply points serve industrial sites in a given postcode?
+  phrasing_ops: 1
   slug: edf-energy-industry-api
 - baseURL: https://api.edfgb-kraken.energy/v1/graphql/
   baseurl_source: declared
   description: The Orders API from EDF Energy — 1 operation(s) for orders.
   name: EDF Energy Orders API
+  phrasing_intents:
+  - id: OrderManagementOpenApiSchema
+    intent: Get the order management schema
+    question: What URL patterns does the order management API expose?
+  phrasing_ops: 1
   slug: edf-energy-orders-api
 - baseURL: https://api.edfgb-kraken.energy/v1/graphql/
   baseurl_source: declared
   description: The Payment Intents API from EDF Energy — 3 operation(s) for payment intents.
   name: EDF Energy Payment Intents API
+  phrasing_intents:
+  - id: ConfirmAStripePaymentIntent
+    intent: Confirm a payment intent
+    question: How do I confirm a payment intent and charge the card?
+  - id: CreateAStripePaymentIntent
+    intent: Create a payment intent
+    question: How do I create a payment intent for a card payment?
+  - id: MarkAStripePaymentIntentAsFailed
+    intent: Mark a payment intent as failed
+    question: How do I mark a payment intent as failed?
+  phrasing_ops: 3
   slug: edf-energy-payment-intents-api
 - baseURL: https://api.edfgb-kraken.energy/v1/graphql/
   baseurl_source: declared
   description: The Products API from EDF Energy — 10 operation(s) for products.
   name: EDF Energy Products API
+  phrasing_intents:
+  - id: ListProducts
+    intent: List energy products
+    question: What energy products are available to my organisation?
+  - id: Product
+    intent: Get an energy product
+    question: What are the details of a specific energy product?
+  - id: ElectricityTariffDayUnitRates
+    intent: Get day unit rates for an electricity tariff
+    question: What is the day unit rate for an electricity tariff?
+  - id: ElectricityTariffEvDeviceOffPeakUnitRates
+    intent: Get EV off-peak unit rates
+    question: What are the off-peak unit rates for an electric vehicle tariff?
+  - id: ElectricityTariffEvDevicePeakUnitRates
+    intent: Get ev device peak rates for an electricity tariff
+    question: What does an EV tariff charge per unit when I'm charging at home?
+  - id: ElectricityTariffNightUnitRates
+    intent: Get night unit rates for an electricity tariff
+    question: What are the night unit rates for an electricity tariff?
+  - id: ElectricityTariffStandardUnitRates
+    intent: Get standard unit rates for an electricity tariff
+    question: What are the standard unit rates for an electricity tariff?
+  - id: ElectricityTariffStandingCharges
+    intent: Get standing charges for an electricity tariff
+    question: What standing charges apply to an electricity tariff?
+  phrasing_ops: 10
   slug: edf-energy-products-api
 - baseURL: https://api.edfgb-kraken.energy/v1/graphql/
   baseurl_source: declared
   description: The Quotes API from EDF Energy — 2 operation(s) for quotes.
   name: EDF Energy Quotes API
+  phrasing_intents:
+  - id: CreateAQuote
+    intent: Create a quote for a new account
+    question: How do I create a quote for a new customer switching energy supplier?
+  - id: ShareAQuoteViaEmail
+    intent: Email a quote to recipients
+    question: How do I email a quote to someone who wants to act on it later?
+  phrasing_ops: 2
   slug: edf-energy-quotes-api
 - baseURL: https://api.edfgb-kraken.energy/v1/graphql/
   baseurl_source: declared
   description: The Voice API from EDF Energy — 2 operation(s) for voice.
   name: EDF Energy Voice API
+  phrasing_intents:
+  - id: TwilioEnqueueAudio
+    intent: Queue audio for a voice call
+    question: How do I queue an audio file for a caller to hear during a Twilio voice call?
+  - id: VoiceAnnouncement
+    intent: Speak a translated message to a caller
+    question: How do I make a caller hear a spoken announcement on a voice call?
+  phrasing_ops: 2
   slug: edf-energy-voice-api
-artifact_total: 29
+artifact_total: 62
 collections:
 - collection_type: open
   name: Kraken
@@ -144,6 +300,36 @@ collections:
   name: Kraken
   slug: open-edf-energy-kraken
 common:
+- group: design
+  href: https://artifacts.apis.io/edf-energy/rules/edf-energy-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/edf-energy-rules.yml
+- group: design
+  href: https://artifacts.apis.io/edf-energy/json-ld/edf-energy-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/edf-energy-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/edf-energy/vocabulary/edf-energy-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/edf-energy-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/edf-energy/hosts/edf-energy-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/edf-energy-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/edf-energy/integrations/edf-energy-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/edf-energy-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/edf-energy/vendors/edf-energy-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/edf-energy-vendors.yml
 - group: other
   href: https://artifacts.apis.io/edf-energy/capabilities/edf-energy-capability-edges.yml
   title: ''
@@ -256,26 +442,11 @@ common:
   title: ''
   type: WellKnown
   url: well-known/edf-energy-well-known.yml
-- group: build
-  href: https://artifacts.apis.io/edf-energy/packages/edf-energy-packages.yml
-  title: ''
-  type: Packages
-  url: packages/edf-energy-packages.yml
 - group: agent
   href: https://artifacts.apis.io/edf-energy/mcp/edf-energy-mcp.yml
   title: ''
   type: X-MCPServerCandidate
   url: mcp/edf-energy-mcp.yml
-- group: build
-  href: https://artifacts.apis.io/edf-energy/mcp/edf-energy-tool-crosswalk.yml
-  title: ''
-  type: ToolCrosswalk
-  url: mcp/edf-energy-tool-crosswalk.yml
-- group: agent
-  href: https://artifacts.apis.io/edf-energy/skills/_index.yml
-  title: ''
-  type: AgentSkill
-  url: skills/_index.yml
 - group: agent
   href: https://artifacts.apis.io/edf-energy/llms/edf-energy-llms.txt
   title: ''
@@ -416,6 +587,108 @@ graphqls:
   name: EDF Energy (EDF GB) Kraken GraphQL API
   slug: edf-energy-graphql
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/apis-json-logo.jpg
+json_schemas:
+- name: AccountNote
+  property_count: 4
+  slug: edf-energy-account-note
+- name: AccountTransferStatus
+  property_count: 3
+  slug: edf-energy-account-transfer-status
+- name: AgreementsCreated
+  property_count: 2
+  slug: edf-energy-agreements-created
+- name: BusinessTariffRenewal
+  property_count: 1
+  slug: edf-energy-business-tariff-renewal
+- name: ConfirmStripePaymentIntent
+  property_count: 5
+  slug: edf-energy-confirm-stripe-payment-intent
+- name: CreateAccountNotesResponse
+  property_count: 8
+  slug: edf-energy-create-account-notes-response
+- name: CreateOrUpdateAccountImportProcess
+  property_count: 2
+  slug: edf-energy-create-or-update-account-import-process
+- name: Create
+  property_count: 28
+  slug: edf-energy-create
+- name: CreateStripePaymentIntent
+  property_count: 6
+  slug: edf-energy-create-stripe-payment-intent
+- name: ElectricityMeterPoint
+  property_count: 21
+  slug: edf-energy-electricity-meter-point
+- name: EmailQuote
+  property_count: 3
+  slug: edf-energy-email-quote
+- name: EnergyAccount
+  property_count: 68
+  slug: edf-energy-energy-account
+- name: ErrorResponse
+  property_count: 1
+  slug: edf-energy-error-response
+- name: FailedStripePaymentIntent
+  property_count: 4
+  slug: edf-energy-failed-stripe-payment-intent
+- name: GbrMeterPointRegistrationStatuses
+  property_count: 3
+  slug: edf-energy-gbr-meter-point-registration-statuses
+- name: GbrMeterPointStatus
+  property_count: 2
+  slug: edf-energy-gbr-meter-point-status
+- name: HistoricalStatements
+  property_count: 3
+  slug: edf-energy-historical-statements
+- name: ImportProcess
+  property_count: 3
+  slug: edf-energy-import-process
+- name: ImportStatusResponse
+  property_count: 6
+  slug: edf-energy-import-status-response
+- name: LegacyPaymentInstruction
+  property_count: 9
+  slug: edf-energy-legacy-payment-instruction
+- name: PaginatedConsumptionList
+  property_count: 4
+  slug: edf-energy-paginated-consumption-list
+- name: PaginatedGridSupplyPointList
+  property_count: 4
+  slug: edf-energy-paginated-grid-supply-point-list
+- name: PaginatedHistoricalChargeList
+  property_count: 4
+  slug: edf-energy-paginated-historical-charge-list
+- name: PaginatedProductsList
+  property_count: 4
+  slug: edf-energy-paginated-products-list
+- name: PaymentIntentConfirmed
+  property_count: 1
+  slug: edf-energy-payment-intent-confirmed
+- name: PaymentIntentCreated
+  property_count: 3
+  slug: edf-energy-payment-intent-created
+- name: ProcessAccountImportProcessCreation
+  property_count: 3
+  slug: edf-energy-process-account-import-process-creation
+- name: ProcessAccountImportProcess
+  property_count: 4
+  slug: edf-energy-process-account-import-process
+- name: Product
+  property_count: 22
+  slug: edf-energy-product
+- name: QuoteCreated
+  property_count: 3
+  slug: edf-energy-quote-created
+- name: SuccessResponse
+  property_count: 1
+  slug: edf-energy-success-response
+- name: Transactions
+  property_count: 5
+  slug: edf-energy-transactions
+jsonld:
+- class_count: 120
+  name: Edf Energy Context
+  property_count: 454
+  slug: edf-energy-context
 layout: provider
 modified: '2026-07-27'
 name: EDF Energy
@@ -424,11 +697,11 @@ network: true
 overview: 'EDF Energy publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Account Import API, Data Import API, External Client Healthcheck API, and 13 more. Tagged areas include Energy, United Kingdom, Utilities, Electricity, and Gas.
 
 
-  The EDF Energy catalog on APIs.io includes 1 Spectral governance ruleset.
+  The EDF Energy catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  EDF Energy''s developer surface includes authentication, changelog, sandbox, developer console, documentation, API reference, getting-started guide, and 50 more developer resources.'
-random_paper: 10
+  EDF Energy''s developer surface includes authentication, changelog, sandbox, developer console, documentation, API reference, getting-started guide, and 53 more developer resources.'
+random_paper: 18
 rate_limits:
 - limit_count: 5
   name: EDF Energy Rate Limits
@@ -452,8 +725,8 @@ scopes:
   slug: edf-energy-scopes
   summary_line: 111 scopes · authorizationCode/clientCredentials/deviceCode/tokenExchange
 score:
-  band: strong
-  composite: 66.3
+  band: exemplar
+  composite: 69.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -468,22 +741,22 @@ score:
       mean: 7.06
       score: 50.0
       weight: 0.1
-    base: 57.63
+    base: 61.01
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.33
+    uncapped: 69.72
   coverage:
-    artifact_dirs: 38
-    catalog_earned: 53.5
+    artifact_dirs: 44
+    catalog_earned: 74.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 61.5
+    catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.4
   facets:
     access_clarity: 48.9
-    contract_governance: 31.8
-    contract_quality: 62.3
-    developer_ergonomics: 66.1
+    contract_governance: 35.6
+    contract_quality: 75.3
+    developer_ergonomics: 64.5
     discoverability: 75.0
     operational_transparency: 59.5
   jurisdiction:
@@ -515,8 +788,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 42.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -533,13 +806,13 @@ security:
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4
 skills:
-- name: Compare EDF electricity and gas tariffs for a postcode
+- name: compare-edf-electricity-and-gas-tariffs-for-a-postcode
   slug: edf-energy-compare-tariffs
-- name: Migrate a customer book onto Kraken
+- name: migrate-a-customer-book-onto-kraken
   slug: edf-energy-migrate-customer-book
-- name: Quote a supply and enrol a customer
+- name: quote-a-supply-and-enrol-a-customer
   slug: edf-energy-quote-and-enrol
-- name: Read a customer's electricity and gas consumption
+- name: read-a-customer-s-electricity-and-gas-consumption
   slug: edf-energy-read-consumption
 slug: edf-energy
 tags:

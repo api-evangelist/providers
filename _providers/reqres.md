@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -12,40 +12,43 @@ access_model:
   - plans
   - authentication
   - security
+  - sandbox
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
-    mcp_server: false
+    mcp_server: documented
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: documented
+    openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 21.1
-  scored_at: '2026-11-28'
+  score: 37.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 27
   human_in_the_loop: 0
@@ -53,7 +56,7 @@ agentic_access:
   operation_count: 52
   slug: reqres-agentic-access
   summary_line: 52 operations · 27 acting
-api_count: 6
+api_count: 1
 apis:
 - baseURL: https://reqres.in
   baseurl_source: spec
@@ -87,7 +90,17 @@ apis:
   description: The Legacy API from ReqRes — 4 operation(s) for legacy.
   name: ReqRes Legacy API
   slug: reqres-legacy-api
-artifact_total: 166
+- baseURL: https://reqres.in
+  baseurl_source: declared
+  description: 'Start here: create a working project with no account.'
+  name: ReqRes Getting started API
+  slug: reqres-getting-started-api
+- baseURL: https://reqres.in
+  baseurl_source: declared
+  description: The Payments Sandbox API from ReqRes, for payments sandbox.
+  name: ReqRes Payments Sandbox API
+  slug: reqres-payments-sandbox-api
+artifact_total: 174
 collections:
 - collection_type: open
   name: ReqRes Agent Sandbox API
@@ -111,6 +124,89 @@ collections:
   name: ReqRes API
   slug: open-reqres
 common:
+- group: design
+  href: https://artifacts.apis.io/reqres/rules/reqres-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/reqres-rules.yml
+- group: design
+  href: https://artifacts.apis.io/reqres/rules/reqres-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/reqres-jsonschema-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/reqres/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/reqres/data-model/reqres-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/reqres-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/reqres/conventions/reqres-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/reqres-conventions.yml
+- group: start
+  href: https://artifacts.apis.io/reqres/sandbox/reqres-sandbox.yml
+  title: ''
+  type: Sandbox
+  url: sandbox/reqres-sandbox.yml
+- group: design
+  href: https://artifacts.apis.io/reqres/errors/reqres-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/reqres-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/reqres/conformance/reqres-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/reqres-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/reqres/overlays/reqres-certification-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/reqres-certification-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/reqres/llms/reqres-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/reqres-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/reqres/mcp/reqres-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/reqres-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/reqres/well-known/reqres-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/reqres-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/reqres/hosts/reqres-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/reqres-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/reqres/integrations/reqres-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/reqres-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/reqres/vendors/reqres-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/reqres-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://reqres.in/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://reqres.in/privacy
 - group: agent
   href: https://artifacts.apis.io/reqres/agentic-access/reqres-agentic-access.yml
   title: ''
@@ -129,10 +225,6 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://reqres.in/
-- group: start
-  title: ''
-  type: GettingStarted
   url: https://reqres.in/
 - group: docs
   title: ''
@@ -598,22 +690,26 @@ jsonld:
   property_count: 75
   slug: reqres-context
 layout: provider
+mcp_servers:
+- description: Remote MCP server at reqres.in.
+  name: ReqRes MCP Server
+  slug: reqres-mcp-yml
 modified: '2026-05-29'
 name: ReqRes
 nav: Providers
 network: true
-overview: 'ReqRes is listed with 6 APIs on the [APIs.io](https://apis.io/) network, including Agent Sandbox API, App Users API, Authentication API, and 3 more. Tagged areas include Development, Testing, Prototyping, Fake API, and REST.
+overview: 'ReqRes publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Agent Sandbox API, App Users API, Authentication API, and 5 more. Tagged areas include Development, Testing, Prototyping, Fake API, and REST.
 
 
   The ReqRes catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  ReqRes'' developer surface includes authentication, getting-started guide, documentation, signup flow, pricing, engineering blog, and 13 more developer resources.'
+  ReqRes'' developer surface includes sandbox, authentication, documentation, signup flow, pricing, engineering blog, and 29 more developer resources.'
 plans:
 - name: ReqRes Plans Pricing
   plan_count: 7
   slug: reqres-plans-pricing
-random_paper: 8
+random_paper: 14
 rate_limits:
 - limit_count: 5
   name: ReqRes Rate Limits
@@ -643,60 +739,67 @@ rules:
     warn: 18
   slug: reqres-rules
 score:
-  band: thin
-  composite: 32.3
+  band: developing
+  composite: 51.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: 0.53
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 18.6
       weight: 0.15
     - against: peer mean
-      contribution: -0.71
+      contribution: 1.51
       facet: upsert
       mean: 7.06
-      score: 0.0
+      score: 22.2
       weight: 0.1
-    base: 33.62
+    base: 49.42
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.27
+    uncapped: 51.46
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 70.0
+    artifact_dirs: 33
+    catalog_earned: 67.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 45.0
+    catalog_gap: 48.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 19.2
   facets:
-    access_clarity: 25.5
-    contract_governance: 27.3
-    contract_quality: 38.4
-    developer_ergonomics: 35.7
-    discoverability: 69.6
+    access_clarity: 42.6
+    contract_governance: 45.5
+    contract_quality: 70.0
+    developer_ergonomics: 43.6
+    discoverability: 76.7
     operational_transparency: 11.9
   previous_composite: 32.3
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
-      derived: 7
-      marker_coverage: 100.0
-      total: 7
+      derived: 1
+      marker_coverage: 11.1
+      total: 9
+    mcp: first-party
+    skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
-    score: 0.0
+    score: 22.2
 screenshot: https://apis.io/screenshots/reqres/reqres-2026-06-20T192921.png
 security:
 - kind: authentication
@@ -707,6 +810,18 @@ security:
   name: ReqRes Domain Security
   slug: reqres-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 5
+skills:
+- name: reqres-agent-login-and-list-users
+  slug: reqres-agent-login-and-list-users
+- name: reqres-app-user-auth-flow
+  slug: reqres-app-user-auth-flow
+- name: reqres-create-collection-with-records
+  slug: reqres-create-collection-with-records
+- name: reqres-custom-endpoint-call
+  slug: reqres-custom-endpoint-call
+- name: reqres-legacy-create-and-retrieve-user
+  slug: reqres-legacy-create-and-retrieve-user
 slug: reqres
 solutions:
 - description: From $499/year per team, deploy ReqRes inside your own infrastructure with no external dependencies — useful for regulated environments that can't call a public service.

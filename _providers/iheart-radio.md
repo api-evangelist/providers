@@ -1,15 +1,18 @@
 ---
 access_model:
   confidence: low
-  label: Freemium
-  onboarding: unknown
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Open access
+  onboarding: open
   pricing: freemium
-  public: false
+  public: true
   source:
   - plans
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-aware
   dimensions:
@@ -17,7 +20,8 @@ agent_readiness:
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -40,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.1
-  scored_at: '2026-11-28'
+  score: 21.5
+  scored_at: '2026-12-12'
 api_count: 3
 apis:
 - description: The iHeartRadio Catalog API provides search and discovery capabilities across the iHeartRadio content catalog, including live broadcast radio stations, digital-only stations, podcasts, artists, tracks
@@ -55,6 +60,55 @@ apis:
   slug: iheartradio-podcasts-api
 artifact_total: 7
 common:
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://help.iheart.com/
+- group: agent
+  href: https://artifacts.apis.io/iheart-radio/well-known/iheart-radio-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/iheart-radio-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/iheart-radio/hosts/iheart-radio-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/iheart-radio-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/iheart-radio/vendors/iheart-radio-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/iheart-radio-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/iheart-radio/packages/iheart-radio-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/iheart-radio-packages.yml
+- group: build
+  href: https://artifacts.apis.io/iheart-radio/packages/iheart-radio-packages.yml
+  title: ''
+  type: Packages
+  url: packages/iheart-radio-packages.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://www.iheart.com/help
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.iheart.com/privacy/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.iheart.com/news/
+- group: start
+  title: ''
+  type: Login
+  url: https://blog.iheart.com/user/login
+- group: company
+  title: ''
+  type: Blog
+  url: https://blog.iheart.com
 - group: company
   title: ''
   type: BlogRSS
@@ -97,18 +151,6 @@ common:
   type: Status
   url: https://instatus.com/now/iheart.com
 - group: commercial
-  title: ''
-  type: Plans
-  url: https://raw.githubusercontent.com/api-evangelist/iheart-radio/refs/heads/main/plans/plans.yml
-- group: operate
-  title: ''
-  type: RateLimits
-  url: https://raw.githubusercontent.com/api-evangelist/iheart-radio/refs/heads/main/rate-limits/rate-limits.yml
-- group: commercial
-  title: ''
-  type: FinOps
-  url: https://raw.githubusercontent.com/api-evangelist/iheart-radio/refs/heads/main/finops/finops.yml
-- group: commercial
   href: https://artifacts.apis.io/iheart-radio/terms/iheart-radio-terms-of-service.yml
   title: ''
   type: UsageTerms
@@ -147,56 +189,57 @@ network: true
 overview: 'iHeartRadio is listed with 3 APIs on the [APIs.io](https://apis.io/) network: Catalog API, Live Stations API, and Podcasts API. Tagged areas include Radio, Podcasts, Music, Streaming, and Audio.
 
 
-  iHeartRadio''s developer surface includes GitHub presence, pricing, status page, and 14 more developer resources.'
+  iHeartRadio''s developer surface includes documentation, support, engineering blog, GitHub presence, pricing, status page, and 19 more developer resources.'
 plans:
 - name: Plans
   plan_count: 3
   slug: plans
-random_paper: 13
+random_paper: 5
 rate_limits:
 - limit_count: 0
   name: Rate Limits
   slug: rate-limits
 score:
-  band: emerging
-  composite: 21.0
+  band: thin
+  composite: 27.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.68
+      contribution: -0.21
       facet: regulatory
       mean: 15.1
-      score: 3.9
+      score: 13.7
       weight: 0.15
-    base: 22.67
+    base: 27.33
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 20.99
+    uncapped: 27.12
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 20
     catalog_earned: 43.0
     catalog_earned_first_party: 0.0
     catalog_gap: 72.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 6.1
   facets:
-    access_clarity: 34.0
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 28.6
-    developer_ergonomics: 4.8
-    discoverability: 71.4
+    developer_ergonomics: 18.6
+    discoverability: 73.2
     operational_transparency: 4.8
   previous_composite: 21.0
-  provenance: null
+  provenance:
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 3.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 13.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

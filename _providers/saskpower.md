@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 4.4
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 5
 apis:
 - description: The undocumented JSON endpoint behind SaskPower's public "Where Your Power Comes From" page. A single anonymous GET — no key, no signup, no referer check — returns the province's current supply pictur
@@ -204,7 +206,7 @@ overview: 'SaskPower is listed with 5 APIs on the [APIs.io](https://apis.io/) ne
 
 
   SaskPower''s developer surface includes authentication, code examples, privacy policy, support, pricing, signup flow, engineering blog, and 19 more developer resources.'
-random_paper: 3
+random_paper: 11
 score:
   band: emerging
   composite: 18.0
@@ -216,9 +218,9 @@ score:
       mean: 13.2
       score: 9.0
       weight: 0.15
-    base: 18.67
+    base: 18.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 18.04
+    uncapped: 17.96
   coverage:
     artifact_dirs: 17
     catalog_earned: 41.5
@@ -231,7 +233,7 @@ score:
     access_clarity: 25.5
     contract_governance: 4.5
     contract_quality: 10.2
-    developer_ergonomics: 16.7
+    developer_ergonomics: 16.3
     discoverability: 71.4
     operational_transparency: 0.0
   jurisdiction:
@@ -250,8 +252,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 9.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

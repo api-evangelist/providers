@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.3
-  scored_at: '2026-11-28'
+  score: 15.2
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Hosted inference and customization API for the LFM family. Includes Liquid Playground and LEAP customization/deployment platform. LFM models also distributed on Hugging Face and via OpenRouter for hos
@@ -97,6 +99,14 @@ common:
   title: ''
   type: LlmsText
   url: https://docs.liquid.ai/llms.txt
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/liquid4all/liquid-d1-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/liquid4all/cookbook
 created: '2026-05-08'
 description: Liquid AI is an MIT spinoff developing Liquid Foundation Models (LFMs) - a new class of generative models based on liquid neural networks. Offers LFM2 (2.6B / 8B-A1B / 24B-A2B) and LFM2.5 (350M / 1.2B variants) with text, vision, audio, and thinking modes. The LEAP platform enables LFM customization and on-device deployment.
 finops:
@@ -120,19 +130,19 @@ network: true
 overview: 'Liquid AI is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, LLM, Inference, Foundation Models, and Liquid Networks.
 
 
-  Liquid AI''s developer surface includes engineering blog, documentation, and 9 more developer resources.'
+  Liquid AI''s developer surface includes engineering blog, documentation, and 11 more developer resources.'
 plans:
 - name: Liquid AI Plans Pricing
   plan_count: 1
   slug: liquid-ai-plans-pricing
-random_paper: 11
+random_paper: 27
 rate_limits:
 - limit_count: 1
   name: Liquid AI Rate Limits
   slug: liquid-ai-rate-limits
 score:
   band: emerging
-  composite: 14.8
+  composite: 15.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -141,9 +151,9 @@ score:
       mean: 17.9
       score: 0.0
       weight: 0.15
-    base: 17.49
+    base: 18.6
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 14.81
+    uncapped: 15.91
   coverage:
     artifact_dirs: 12
     catalog_earned: 41.0
@@ -151,12 +161,12 @@ score:
     catalog_gap: 74.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 31.0
+    developer_ergonomics: 36.5
     discoverability: 75.0
     operational_transparency: 9.5
   previous_composite: 14.8
@@ -168,8 +178,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

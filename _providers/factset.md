@@ -4,9 +4,9 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium · Self-serve signup
+  label: Paid · Self-serve signup
   onboarding: self-serve
-  pricing: freemium
+  pricing: paid
   public: false
   source:
   - plans
@@ -14,16 +14,17 @@ access_model:
   - scopes
   - security
   trial: false
-  try_now: true
+  try_now: false
 agent_readiness:
   band: agent-ready
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 51.9
-  scored_at: '2026-11-28'
+  score: 52.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 298
   human_in_the_loop: 0
@@ -100,526 +102,1443 @@ apis:
   baseurl_source: declared
   description: The About API from Factset — 1 operation(s) for about.
   name: Factset About API
+  phrasing_intents:
+  - id: GetContactNotes
+    intent: Get the About field content for a contact
+    question: What does the About field say for a specific contact?
+  phrasing_ops: 1
   slug: factset-about-api
-- baseURL: https://api.factset.com
-  baseurl_source: declared
-  description: The Account API from Factset — 9 operation(s) for account.
-  name: Factset Account API
-  slug: factset-account-api
-- baseURL: https://api.factset.com
-  baseurl_source: declared
-  description: The Accounts API from Factset — 7 operation(s) for accounts.
-  name: Factset Accounts API
-  slug: factset-accounts-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Actions API from Factset — 1 operation(s) for actions.
   name: Factset Actions API
+  phrasing_intents:
+  - id: getGPDCorporateActions
+    intent: Get corporate actions for securities
+    question: What dividends and splits are scheduled for a stock over a date range?
+  - id: postCorporateActions
+    intent: Request corporate actions for securities
+    question: How do I request corporate actions for a list of securities in a date range?
+  phrasing_ops: 2
   slug: factset-actions-api
-- baseURL: https://api.factset.com
-  baseurl_source: declared
-  description: The Adaptive API from Factset — 3 operation(s) for adaptive.
-  name: Factset Adaptive API
-  slug: factset-adaptive-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: Agency Details
   name: Factset Agents API
+  phrasing_intents:
+  - id: getAgents
+    intent: Get agents for one fixed income security
+    question: Who are the paying agents for a single fixed income security?
+  - id: getAgentsForList
+    intent: Get agents for several fixed income securities
+    question: Can I fetch agent data for a batch of fixed income securities at once?
+  phrasing_ops: 2
   slug: factset-agents-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Aggregated API from Factset — 1 operation(s) for aggregated.
   name: Factset Aggregated API
+  phrasing_intents:
+  - id: get/prices/orderbook/aggregated/get
+    intent: Get order book aggregated by price
+    question: How do I get the aggregated order book for a security at a given quality?
+  phrasing_ops: 1
   slug: factset-aggregated-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Alert API from Factset — 2 operation(s) for alert.
   name: Factset Alert API
+  phrasing_intents:
+  - id: get/alerting/prices/basic/alert/get
+    intent: Get a price alert's details
+    question: What trigger conditions were set when a price alert was created?
+  - id: get/alerting/prices/basic/alert/list
+    intent: List price alerts
+    question: Which price alerts have I set up?
+  phrasing_ops: 2
   slug: factset-alert-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Alerting API from Factset — 4 operation(s) for alerting.
   name: Factset Alerting API
+  phrasing_intents:
+  - id: get/alerting/prices/basic/trigger/get
+    intent: Get a price alert trigger
+    question: How do I see the details of one price alert trigger?
+  - id: post/alerting/prices/basic/trigger/list
+    intent: List price alert triggers
+    question: Which price alert triggers have I set up?
+  phrasing_ops: 2
   slug: factset-alerting-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Alternatives API from Factset — 1 operation(s) for alternatives.
   name: Factset Alternatives API
+  phrasing_intents:
+  - id: get/basic/valueUnit/alternative/list
+    intent: List alternative units for a value unit
+    question: What alternative units exist for a given value unit?
+  phrasing_ops: 1
   slug: factset-alternatives-api
-- baseURL: https://api.factset.com
-  baseurl_source: declared
-  description: The Analytics API from Factset — 107 operation(s) for analytics.
-  name: Factset Analytics API
-  slug: factset-analytics-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Annualized API from Factset — 1 operation(s) for annualized.
   name: Factset Annualized API
+  phrasing_intents:
+  - id: getannualizedDividends
+    intent: Get annualized dividends for tickers
+    question: What is the annualized dividend of the latest reported dividend for a stock?
+  - id: getannualizedDividendsForList
+    intent: Get annualized dividends for a list of securities
+    question: Can I pull the indicated annualized dividend for a whole list of securities in one request?
+  phrasing_ops: 2
   slug: factset-annualized-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Answers API from Factset — 2 operation(s) for answers.
   name: Factset Answers API
+  phrasing_intents:
+  - id: searchForDataAnswer
+    intent: Get a data answer to a query
+    question: Can I get the raw data behind a FactSet Search Answers result?
+  phrasing_ops: 1
   slug: factset-answers-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Archive API from Factset — 1 operation(s) for archive.
   name: Factset Archive API
+  phrasing_intents:
+  - id: SubmitArchiveOFDB
+    intent: Archive a screen to an Open FactSet Database file
+    question: How do I archive a saved screen to an OFDB file?
+  phrasing_ops: 1
   slug: factset-archive-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Article API from Factset — 9 operation(s) for article.
   name: Factset Article API
+  phrasing_intents:
+  - id: get/news/article/get
+    intent: Get a news article by ticker
+    question: What details are in a news article for a specific company?
+  - id: post/news/article/list
+    intent: List news articles
+    question: How do I pull a batch of news articles at once?
+  - id: post/news/article/listByChain
+    intent: List articles in a news chain
+    question: How do I get every article in a news chain?
+  - id: post/news/article/listByIndex
+    intent: List news for index constituents
+    question: Which news articles cover stocks in a given index?
+  - id: post/news/article/listByInstrument
+    intent: List news for an instrument
+    question: What news has been published about a specific company?
+  - id: post/news/article/listByMediaKind
+    intent: List articles by media kind
+    question: Which news articles contain video or audio?
+  - id: post/news/article/searchByText
+    intent: Search news articles by text
+    question: How do I find news articles mentioning a keyword?
+  - id: get/news/article/type/get
+    intent: Get a news article type
+    question: What does a particular news article type mean?
+  phrasing_ops: 9
   slug: factset-article-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Ask API from Factset — 2 operation(s) for ask.
   name: Factset Ask API
+  phrasing_intents:
+  - id: get/prices/bidAsk/get
+    intent: Get the best bid and ask for one security
+    question: What is the best bid and ask for a stock right now?
+  - id: get/prices/bidAsk/list
+    intent: Get the best bid and ask for securities
+    question: What is the best bid and ask for the stocks I listed?
+  phrasing_ops: 2
   slug: factset-ask-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Assets API from Factset — 1 operation(s) for assets.
   name: Factset Assets API
+  phrasing_intents:
+  - id: get/basic/assetClass/list
+    intent: List asset classes
+    question: What asset classes does FactSet define?
+  phrasing_ops: 1
   slug: factset-assets-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Asynch API from Factset — 6 operation(s) for asynch.
   name: Factset Asynch API
+  phrasing_intents:
+  - id: getAsynchStreetaccountV1RequestFiles
+    intent: Request StreetAccount XML files for a date range
+    question: How do I get StreetAccount XML files for a past period?
+  - id: getAsynchStreetaccountV1CheckStatus
+    intent: Check a StreetAccount job's status
+    question: Has my StreetAccount file request finished?
+  - id: getAsynchStreetaccountV1GetFiles
+    intent: Download StreetAccount XML files
+    question: How do I download the StreetAccount files once the job completes?
+  - id: getAsynchNewsV1RequestFiles
+    intent: Request news filings for a date range
+    question: How do I get news filings for a past period?
+  - id: getAsynchNewsV1CheckStatus
+    intent: Check a news filing job's status
+    question: Has my news filing request finished?
+  - id: getAsynchNewsV1GetFiles
+    intent: Download news filings
+    question: How do I download the news filings once the job completes?
+  phrasing_ops: 6
   slug: factset-asynch-api
-- baseURL: https://api.factset.com
-  baseurl_source: declared
-  description: The Attachment API from Factset — 6 operation(s) for attachment.
-  name: Factset Attachment API
-  slug: factset-attachment-api
-- baseURL: https://api.factset.com
-  baseurl_source: declared
-  description: The Attachments API from Factset — 10 operation(s) for attachments.
-  name: Factset Attachments API
-  slug: factset-attachments-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Attributes API from Factset — 7 operation(s) for attributes.
   name: Factset Attributes API
+  phrasing_intents:
+  - id: getOfsV2AttributesById
+    intent: Get an attribute record by ID
+    question: How do I look up one attribute record by its GUID?
+  - id: getOfsV2Attributes
+    intent: List attribute records
+    question: Which attribute records are available in the Open FactSet Marketplace?
+  - id: postOfsV2AttributesSearch
+    intent: Search attribute records
+    question: How do I search attribute records by name or description?
+  - id: getOfsV2AttributesGroupsById
+    intent: Get an attributes group by ID
+    question: How do I look up one attributes group by its GUID?
+  - id: getOfsV2AttributesGroups
+    intent: List attributes groups
+    question: Which attributes groups are available?
+  - id: getOfsV2AttributesGroupsUsed
+    intent: List attributes groups in use
+    question: Which attributes groups are actually being used?
+  - id: postOfsV2AttributesGroupsSearch
+    intent: Search attributes groups
+    question: How do I search attributes groups by name?
+  phrasing_ops: 7
   slug: factset-attributes-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Audit API from Factset — 1 operation(s) for audit.
   name: Factset Audit API
+  phrasing_intents:
+  - id: getFileManagerAudit
+    intent: Get file manager audit data
+    question: Who uploaded or downloaded files in the file manager recently?
+  phrasing_ops: 1
   slug: factset-audit-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Aum API from Factset — 1 operation(s) for aum.
   name: Factset Aum API
+  phrasing_intents:
+  - id: getFundsAum
+    intent: Get fund AUM for a date range (GET)
+    question: How do I get a fund's assets under management for a date range with the GET endpoint?
+  - id: getFundsAumForList
+    intent: Get fund AUM for a large list of funds (POST)
+    question: Can I send a long list of fund identifiers in a POST body to get AUM?
+  phrasing_ops: 2
   slug: factset-aum-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Authors API from Factset — 1 operation(s) for authors.
   name: Factset Authors API
+  phrasing_intents:
+  - id: GetAuthors
+    intent: List internal research note authors
+    question: Which authors are configured for internal research notes?
+  phrasing_ops: 1
   slug: factset-authors-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Average API from Factset — 1 operation(s) for average.
   name: Factset Average API
+  phrasing_intents:
+  - id: get/notation/keyFigures/tradingDay/average/get
+    intent: Get average end-of-day key figures for a period
+    question: What are the average end-of-day key figures for a security over a period?
+  phrasing_ops: 1
   slug: factset-average-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Background API from Factset — 4 operation(s) for background.
   name: Factset Background API
+  phrasing_intents:
+  - id: post/basic/backgroundText/type/list
+    intent: List background text types
+    question: What types of fact page background text exist?
+  - id: get/instrument/backgroundText/list
+    intent: Get background texts for an instrument
+    question: What background texts are available for a company?
+  - id: post/instrument/backgroundText/type/list
+    intent: List background text types for instruments
+    question: Which background text types apply to a company's instruments?
+  - id: get/instrument/legalEntity/backgroundText/list
+    intent: Get background texts for a company's legal entities
+    question: What background texts are available for a company's legal entities?
+  phrasing_ops: 4
   slug: factset-background-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Balance Sheet API from Factset — 1 operation(s) for balance sheet.
   name: Factset Balance Sheet API
+  phrasing_intents:
+  - id: getEstimatesBalanceSheet
+    intent: Get broker consensus balance sheets
+    question: How do I get broker consensus estimates for a company's balance sheet?
+  phrasing_ops: 1
   slug: factset-balance-sheet-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Barriers API from Factset — 1 operation(s) for barriers.
   name: Factset Barriers API
+  phrasing_intents:
+  - id: get/securitizedDerivative/barrier/type/list
+    intent: List barrier types for securitized derivatives
+    question: What barrier types exist for securitized derivatives?
+  phrasing_ops: 1
   slug: factset-barriers-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Bars API from Factset — 3 operation(s) for bars.
   name: Factset Bars API
+  phrasing_intents:
+  - id: requestMinutebarsFiles
+    intent: Request a file of minute bars
+    question: How do I get 1-minute bars for a stock for a date range?
+  - id: getMinutebarsFileStatus
+    intent: Check a minute bars file request
+    question: Has my minute bars file request finished?
+  - id: getMinutebarsFiles
+    intent: Download a minute bars file
+    question: How do I download the minute bars file once it's ready?
+  phrasing_ops: 3
   slug: factset-bars-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Basic API from Factset — 38 operation(s) for basic.
   name: Factset Basic API
+  phrasing_intents:
+  - id: get/basic/benchmark/type/list
+    intent: List benchmark types
+    question: What benchmark types are available for indexes?
+  - id: post/basic/delivery/list
+    intent: List deliveries
+    question: Which deliveries are available for a given request?
+  - id: get/basic/frequency/type/list
+    intent: List frequency types
+    question: What frequency types can I use for data updates?
+  - id: get/basic/language/get
+    intent: Get a language by ID
+    question: What are the details of a language with a given ID?
+  - id: get/basic/language/getByCode
+    intent: Get a language by code
+    question: What language does a given language code identify?
+  - id: get/basic/language/list
+    intent: List languages
+    question: Which languages are supported?
+  - id: get/basic/market/get
+    intent: Get a market by ID
+    question: What are the details of a market with a given ID?
+  - id: post/basic/market/list
+    intent: List markets
+    question: Which markets are available for a given request?
+  phrasing_ops: 31
   slug: factset-basic-api
-- baseURL: https://api.factset.com
-  baseurl_source: declared
-  description: The Batch API from Factset — 6 operation(s) for batch.
-  name: Factset Batch API
-  slug: factset-batch-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Batch Result API from Factset — 2 operation(s) for batch result.
   name: Factset Batch Result API
+  phrasing_intents:
+  - id: getBatchData
+    intent: Get the result of a batch request
+    question: How do I fetch the data from a batch request I submitted?
+  phrasing_ops: 1
   slug: factset-batch-result-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Batch Status API from Factset — 2 operation(s) for batch status.
   name: Factset Batch Status API
+  phrasing_intents:
+  - id: getBatchStatus
+    intent: Check the status of a batch request
+    question: Has my batch request finished processing yet?
+  phrasing_ops: 1
   slug: factset-batch-status-api
-- baseURL: https://api.factset.com
-  baseurl_source: declared
-  description: The Benchmark API from Factset — 10 operation(s) for benchmark.
-  name: Factset Benchmark API
-  slug: factset-benchmark-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Book List API from Factset — 1 operation(s) for book list.
   name: Factset Book List API
+  phrasing_intents:
+  - id: getV1BookList
+    intent: List books in the book library
+    question: Which books have I saved in my BookBuilder library?
+  phrasing_ops: 1
   slug: factset-book-list-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Bulk Documents API from Factset — 4 operation(s) for bulk documents.
   name: Factset Bulk Documents API
+  phrasing_intents:
+  - id: get-bulk-documents-nrt-v1-calls
+    intent: List active calls happening now
+    question: Which earnings calls are live right now?
+  - id: get-bulk-documents-nrt-v1-list-snippets
+    intent: Get the latest transcript snippets
+    question: What has been said in an active call so far?
+  - id: get-bulk-documents-nrt-v1-speakerids
+    intent: Get speaker IDs with confidence scores
+    question: Who is speaking in an active call and how confident is the speaker ID?
+  - id: get-bulk-documents-nrt-v1-indexed-nrt
+    intent: Get indexed transcript chunks
+    question: Can I get the transcript of an active call in small chunks as it happens?
+  phrasing_ops: 4
   slug: factset-bulk-documents-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The By API from Factset — 5 operation(s) for by.
   name: Factset By API
+  phrasing_intents:
+  - id: get/category/listByLevel
+    intent: List categories at a category level
+    question: Which categories are assigned to a given category level?
+  - id: get/category/listBySystem
+    intent: List categories in a category system
+    question: What categories belong to a particular category system?
+  - id: post/notation/crossReference/factSetIdentifier/listByFactSetIdentifier
+    intent: Find notations for a FactSet identifier
+    question: Which notations exist for a given FactSet identifier?
+  - id: post/notation/crossReference/factSetIdentifier/listByInstrument
+    intent: Find FactSet identifiers for an instrument
+    question: What FactSet identifiers exist for a given instrument?
+  phrasing_ops: 4
   slug: factset-by-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Calculate API from Factset — 1 operation(s) for calculate.
   name: Factset Calculate API
+  phrasing_intents:
+  - id: SubmitCalculate
+    intent: Calculate a saved screen
+    question: How do I run a saved screen and get the results back?
+  phrasing_ops: 1
   slug: factset-calculate-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Calculations API from Factset — 27 operation(s) for calculations.
   name: Factset Calculations API
+  phrasing_intents:
+  - id: postAndCalculate
+    intent: Run Quant Engine calculations
+    question: How do I run a Quant Engine calculation from a list of units?
+  - id: getAllCalculations
+    intent: List all Quant Engine calculations
+    question: Which Quant Engine calculations have I submitted?
+  - id: putAndCalculate
+    intent: Create or update and run Quant Engine calculations
+    question: How do I create a Quant Engine calculation with my own id?
+  - id: getCalculationParameters
+    intent: Get Quant Engine calculation parameters
+    question: What parameters did I pass to a Quant Engine calculation?
+  - id: cancelCalculationById
+    intent: Cancel a Quant Engine calculation
+    question: How do I cancel a Quant Engine calculation that is still running?
+  - id: getCalculationStatusById
+    intent: Check a Quant Engine calculation's progress
+    question: Has my Quant Engine calculation finished yet?
+  - id: getCalculationUnitResultById
+    intent: Get a Quant Engine calculation's result
+    question: Where do I get the computed result of a Quant Engine calculation?
+  - id: getCalculationUnitInfoById
+    intent: Get metadata for a Quant Engine calculation unit
+    question: What metadata is stored for each unit of a Quant Engine calculation?
+  phrasing_ops: 8
   slug: factset-calculations-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Cash Flow API from Factset — 1 operation(s) for cash flow.
   name: Factset Cash Flow API
+  phrasing_intents:
+  - id: getEstimatesCashFlow
+    intent: Get broker consensus cash flow estimates
+    question: What is the consensus cash flow forecast for a company?
+  phrasing_ops: 1
   slug: factset-cash-flow-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Catalog API from Factset — 2 operation(s) for catalog.
   name: Factset Catalog API
+  phrasing_intents:
+  - id: getCategoryList
+    intent: List chart categories
+    question: What chart categories are available for generating images?
+  - id: getChartList
+    intent: List chart templates
+    question: Which chart templates can I generate images for?
+  phrasing_ops: 2
   slug: factset-catalog-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Categories API from Factset — 1 operation(s) for categories.
   name: Factset Categories API
+  phrasing_intents:
+  - id: getCategories
+    intent: List signal categories
+    question: What signal categories can I use to filter company signals?
+  phrasing_ops: 1
   slug: factset-categories-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Category API from Factset — 11 operation(s) for category.
   name: Factset Category API
+  phrasing_intents:
+  - id: get/category/get
+    intent: Get details of a category
+    question: What details are available for one category?
+  - id: get/category/list
+    intent: Look up several categories by ID
+    question: Can I fetch details for several categories at once?
+  phrasing_ops: 2
   slug: factset-category-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Chart API from Factset — 5 operation(s) for chart.
   name: Factset Chart API
+  phrasing_intents:
+  - id: post/vendor/chartIQ/timeSeries/eod/list
+    intent: Get end-of-day time series for a notation
+    question: How do I pull daily adjusted price history for a stock in ChartIQ?
+  - id: post/vendor/chartIQ/timeSeries/eod/subsample/get
+    intent: Get one subsample of end-of-day data
+    question: Can I get a single subsample of daily data for a notation?
+  - id: post/vendor/chartIQ/timeSeries/eod/subsample/list
+    intent: Get subsampled end-of-day time series
+    question: How do I get a subsampled daily time series for a notation?
+  - id: post/vendor/chartIQ/timeSeries/intraday/subsample/get
+    intent: Get one subsample of intraday data
+    question: Can I get a single intraday subsample for a notation?
+  - id: post/vendor/chartIQ/timeSeries/intraday/subsample/list
+    intent: Get subsampled intraday time series
+    question: How do I get a subsampled intraday time series for a notation?
+  phrasing_ops: 5
   slug: factset-chart-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Checks API from Factset — 1 operation(s) for checks.
   name: Factset Checks API
+  phrasing_intents:
+  - id: getStreetaccountHistoricalCheckStatus
+    intent: Check the status of a historical StreetAccount job
+    question: Has my historical StreetAccount job finished?
+  phrasing_ops: 1
   slug: factset-checks-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Child Orders API from Factset — 3 operation(s) for child orders.
   name: Factset Child Orders API
+  phrasing_intents:
+  - id: createChildOrder
+    intent: Create child orders on EMS
+    question: How do I place child orders on the EMS system?
+  - id: replaceChildOrder
+    intent: Replace child orders on EMS
+    question: How do I replace child orders already on the EMS system?
+  - id: cancelChildOrder
+    intent: Cancel a child order
+    question: How do I cancel a child order on EMS?
+  phrasing_ops: 3
   slug: factset-child-orders-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Classifications API from Factset — 2 operation(s) for classifications.
   name: Factset Classifications API
+  phrasing_intents:
+  - id: getGics
+    intent: Get GICS classifications for securities
+    question: Which GICS sector and industry does a stock belong to?
+  - id: postGics
+    intent: Get GICS classifications for securities (POST)
+    question: Can I send a list of securities in a request body to get GICS classifications?
+  - id: getFundsClassifications
+    intent: Get basic fund classifications
+    question: What asset class, category and region does a fund fall into?
+  - id: getFundsClassificationsForList
+    intent: Get fund classifications for a large list
+    question: Can I send a long list of fund identifiers in a request body to get classifications?
+  phrasing_ops: 4
   slug: factset-classifications-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Client API from Factset — 1 operation(s) for client.
   name: Factset Client API
+  phrasing_intents:
+  - id: GetClientsSalesRepresentative
+    intent: Get the sales representative for clients
+    question: Which sales rep is assigned to our clients?
+  phrasing_ops: 1
   slug: factset-client-api
-- baseURL: https://api.factset.com
-  baseurl_source: declared
-  description: The Code API from Factset — 7 operation(s) for code.
-  name: Factset Code API
-  slug: factset-code-api
-- baseURL: https://api.factset.com
-  baseurl_source: declared
-  description: The Comments API from Factset — 8 operation(s) for comments.
-  name: Factset Comments API
-  slug: factset-comments-api
-- baseURL: https://api.factset.com
-  baseurl_source: declared
-  description: The Company API from Factset — 14 operation(s) for company.
-  name: Factset Company API
-  slug: factset-company-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Compliance API from Factset — 3 operation(s) for compliance.
   name: Factset Compliance API
+  phrasing_intents:
+  - id: post/instrument/complianceProperty/list
+    intent: List compliance properties for instruments
+    question: What compliance properties apply to a set of instruments?
+  - id: get/instrument/complianceProperty/listByInstrument
+    intent: Get compliance properties for an instrument
+    question: What compliance properties does a specific instrument have?
+  - id: get/instrument/legalEntity/complianceProperty/list
+    intent: Get legal entity compliance properties
+    question: What compliance properties apply to the legal entity behind an instrument?
+  phrasing_ops: 3
   slug: factset-compliance-api
-- baseURL: https://api.factset.com
-  baseurl_source: declared
-  description: The Composite API from Factset — 6 operation(s) for composite.
-  name: Factset Composite API
-  slug: factset-composite-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Conditions API from Factset — 13 operation(s) for conditions.
   name: Factset Conditions API
+  phrasing_intents:
+  - id: getTermsAndConditions
+    intent: Get terms and conditions for a fixed income security
+    question: What are the terms and conditions for a single fixed income security?
+  - id: getTermsAndConditionsForList
+    intent: Get terms and conditions for many fixed income securities
+    question: How do I pull terms and conditions for a whole list of bonds at once?
+  - id: getTermsAndConditionsFields
+    intent: List terms and conditions fields
+    question: Which terms and conditions fields can I request for a bond?
+  - id: getIssueSize
+    intent: Get issue size for a fixed income security
+    question: What was the original issue size of a bond?
+  - id: getIssueSizeForList
+    intent: Get issue size for many fixed income securities
+    question: How do I get issue sizes for a large list of bonds?
+  - id: getCouponHistory
+    intent: Get historical coupon information for a bond
+    question: What were the coupon payments made on a bond over time?
+  - id: getCouponHistoryForList
+    intent: Get historical coupon information for many bonds
+    question: How do I pull historical coupon history for a list of bonds?
+  - id: getCouponSchedules
+    intent: Get coupon schedules for a bond
+    question: When are the coupon payments scheduled for a bond?
+  phrasing_ops: 23
   slug: factset-conditions-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Configurations API from Factset — 3 operation(s) for configurations.
   name: Factset Configurations API
+  phrasing_intents:
+  - id: getServiceProviderConfig
+    intent: Get the server configuration
+    question: What is the current server configuration for my FactSet account?
+  phrasing_ops: 1
   slug: factset-configurations-api
-- baseURL: https://api.factset.com
-  baseurl_source: declared
-  description: The Contact API from Factset — 8 operation(s) for contact.
-  name: Factset Contact API
-  slug: factset-contact-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Contacts API from Factset — 8 operation(s) for contacts.
   name: Factset Contacts API
+  phrasing_intents:
+  - id: GetContacts
+    intent: List contacts in my group
+    question: Who are the contacts in my group?
+  - id: CreateContact
+    intent: Create a research contact
+    question: How do I add a buy-side analyst to the contacts list?
+  - id: GetContact
+    intent: Get a contact's details
+    question: What are the standard and custom field values for a contact?
+  - id: PatchContact
+    intent: Edit an existing contact's fields
+    question: How do I change the details on a contact I already created?
+  - id: DeleteContact
+    intent: Delete a contact
+    question: How do I remove a contact from IRN?
+  - id: GetContactEvents
+    intent: Get a contact's audit history
+    question: What changes have been made to a contact over time?
+  - id: GetContactRecords
+    intent: List notes and meetings a contact was tagged in
+    question: Which notes and meetings has a contact been tagged in?
+  - id: GetContactRelationships
+    intent: List a contact's relationships
+    question: Who are a contact's relationships?
+  phrasing_ops: 8
   slug: factset-contacts-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Conversations API from Factset — 1 operation(s) for conversations.
   name: Factset Conversations API
+  phrasing_intents:
+  - id: get/instrument/coupon/dayCountConvention/type/list
+    intent: List day count convention types for bonds
+    question: What day count conventions are available for fixed income instruments?
+  phrasing_ops: 1
   slug: factset-conversations-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Costs API from Factset — 1 operation(s) for costs.
   name: Factset Costs API
+  phrasing_intents:
+  - id: getFundsCostsFees
+    intent: Get a fund's fees and investment minimums
+    question: What management and 12b-1 fees does a fund charge?
+  - id: getFundsCostsFeesForList
+    intent: Get a fund's fees and investment minimums
+    question: What is the expense ratio and investment minimum for a fund?
+  phrasing_ops: 2
   slug: factset-costs-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Count API from Factset — 2 operation(s) for count.
   name: Factset Count API
+  phrasing_intents:
+  - id: getCount
+    intent: Count filings for a source
+    question: How many filings exist for a given source?
+  phrasing_ops: 1
   slug: factset-count-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Coupons API from Factset — 4 operation(s) for coupons.
   name: Factset Coupons API
+  phrasing_intents:
+  - id: get/instrument/coupon/list
+    intent: List a bond's coupons
+    question: What coupon payments does a bond make over its life?
+  - id: get/instrument/coupon/interestRate/type/list
+    intent: List interest rate types for coupons
+    question: Which interest rate types can a bond's coupons use?
+  - id: get/instrument/coupon/keyData/get
+    intent: Get coupon interest rates for periods
+    question: What interest rate applies to each coupon period of a bond?
+  phrasing_ops: 3
   slug: factset-coupons-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Coverage API from Factset — 1 operation(s) for coverage.
   name: Factset Coverage API
+  phrasing_intents:
+  - id: requestTickHistoryCoverage
+    intent: Check Level 1 coverage for tickers
+    question: Which dates does Level 1 data cover for a ticker?
+  phrasing_ops: 1
   slug: factset-coverage-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Create API from Factset — 4 operation(s) for create.
   name: Factset Create API
+  phrasing_intents:
+  - id: createChat
+    intent: Start a natural language financial data chat
+    question: How do I ask a one-off financial question through natural language?
+  phrasing_ops: 1
   slug: factset-create-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Create Book API from Factset — 1 operation(s) for create book.
   name: Factset Create Book API
+  phrasing_intents:
+  - id: postV1CreateBook
+    intent: Create a PDF book of reports
+    question: How do I generate a PDF book of reports for a company?
+  phrasing_ops: 1
   slug: factset-create-book-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Create Book From Template API from Factset — 1 operation(s) for create book from template.
   name: Factset Create Book From Template API
+  phrasing_intents:
+  - id: postV1CreateBookFromTemplate
+    intent: Create a book from a template
+    question: How do I generate a company book from a template?
+  phrasing_ops: 1
   slug: factset-create-book-from-template-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Create Template API from Factset — 1 operation(s) for create template.
   name: Factset Create Template API
+  phrasing_intents:
+  - id: postV1CreateTemplate
+    intent: Create a BookBuilder template
+    question: How do I create a template with my own reports in BookBuilder?
+  phrasing_ops: 1
   slug: factset-create-template-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Cross API from Factset — 1 operation(s) for cross.
   name: Factset Cross API
+  phrasing_intents:
+  - id: getCrossSectionalData
+    intent: Get screening formula data for identifiers
+    question: How do I get screening formula values for a list of tickers in one request?
+  - id: getCrossSectionalDataForList
+    intent: Get screening formula data for a list of identifiers
+    question: How do I send a list of identifiers in the body to get screening formula values?
+  phrasing_ops: 2
   slug: factset-cross-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Current Cap API from Factset — 1 operation(s) for current cap.
   name: Factset Current Cap API
+  phrasing_intents:
+  - id: getCurrentCap
+    intent: Get a company's current capitalization
+    question: What is the current market cap of a company?
+  phrasing_ops: 1
   slug: factset-current-cap-api
-- baseURL: https://api.factset.com
-  baseurl_source: declared
-  description: The Custom API from Factset — 18 operation(s) for custom.
-  name: Factset Custom API
-  slug: factset-custom-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Custom Upload List API from Factset — 1 operation(s) for custom upload list.
   name: Factset Custom Upload List API
+  phrasing_intents:
+  - id: getV1CustomUploadList
+    intent: List documents uploaded for books
+    question: Which documents have I uploaded for creating books?
+  phrasing_ops: 1
   slug: factset-custom-upload-list-api
-- baseURL: https://api.factset.com
-  baseurl_source: declared
-  description: The Data API from Factset — 9 operation(s) for data.
-  name: Factset Data API
-  slug: factset-data-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Database API from Factset — 24 operation(s) for database.
   name: Factset Database API
+  phrasing_intents:
+  - id: getStatus
+    intent: Check a long-running database request
+    question: Has my long-running database request finished?
+  - id: getAudit
+    intent: List recent modification times of a database
+    question: When were the most recent changes made to a database?
+  - id: getResourceAudit
+    intent: Get the results of a long-running database audit job
+    question: Has my long-running database audit job finished?
+  - id: getStats
+    intent: Summarize a database's metadata and data points
+    question: How many metadata items and data points does a database have?
+  - id: getResourceStats
+    intent: Get the results of a long-running database stats job
+    question: Where do I pick up the results of a completed stats job?
+  - id: getFields
+    intent: List the fields in a database
+    question: What fields does a database contain?
+  - id: addFields
+    intent: Add fields to a database
+    question: Can I add new fields to an existing database?
+  - id: getResourceFields
+    intent: Get the results of a long-running database fields job
+    question: Where do I pick up the results of a completed fields job?
+  phrasing_ops: 30
   slug: factset-database-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Dataset API from Factset — 1 operation(s) for dataset.
   name: Factset Dataset API
+  phrasing_intents:
+  - id: get/category/dataset/list
+    intent: List entitled category datasets
+    question: Which security data categories am I entitled to access?
+  phrasing_ops: 1
   slug: factset-dataset-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Date API from Factset — 7 operation(s) for date.
   name: Factset Date API
+  phrasing_intents:
+  - id: get/notation/keyFigures/yearToDate/get
+    intent: Get year-to-date key figures for one security
+    question: What year-to-date return and performance has a single stock had so far this year?
+  - id: get/notation/keyFigures/yearToDate/list
+    intent: Get year-to-date key figures for securities
+    question: What is the year-to-date return for a list of securities?
+  phrasing_ops: 2
   slug: factset-date-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Dcs Detail API from Factset — 1 operation(s) for dcs detail.
   name: Factset Dcs Detail API
+  phrasing_intents:
+  - id: getDcsDetail
+    intent: Get a company's debt capital structure
+    question: What does a company's debt capital structure look like?
+  phrasing_ops: 1
   slug: factset-dcs-detail-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Dcs Summary API from Factset — 1 operation(s) for dcs summary.
   name: Factset Dcs Summary API
+  phrasing_intents:
+  - id: getDcsSummary
+    intent: Get a company's debt capital structure summary
+    question: Can I get a summary of a company's debt capital structure?
+  phrasing_ops: 1
   slug: factset-dcs-summary-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Debt API from Factset — 5 operation(s) for debt.
   name: Factset Debt API
+  phrasing_intents:
+  - id: get/debtInstrument/get
+    intent: Get fundamental data for a debt instrument
+    question: What is the fundamental data for a specific bond?
+  - id: post/debtInstrument/issuer/search
+    intent: Search issuers of debt instruments
+    question: Which issuers have debt instruments in my portfolio?
+  - id: get/debtInstrument/keyFigures/notation/get
+    intent: Get key figures for a debt instrument
+    question: What are the key figures for a bond, like duration and convexity?
+  - id: post/debtInstrument/notation/screener/search
+    intent: Screen debt instrument notations
+    question: Can I screen bond notations by maturity and coupon?
+  - id: post/debtInstrument/notation/screener/valueRanges/get
+    intent: Get screener value ranges for debt instruments
+    question: What values and ranges can I use when screening bond notations?
+  phrasing_ops: 5
   slug: factset-debt-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Defined API from Factset — 4 operation(s) for defined.
   name: Factset Defined API
+  phrasing_intents:
+  - id: listUserDefinedFieldGroups
+    intent: List user-defined field groups
+    question: Which user-defined field groups exist in my database?
+  - id: readUserDefinedGroup
+    intent: Read a user-defined field group
+    question: What fields belong to a particular user-defined group?
+  - id: listUserDefinedFields
+    intent: List user-defined fields
+    question: Which user-defined fields are defined in a database?
+  - id: readUserDefinedField
+    intent: Read a user-defined field
+    question: How do I look up one user-defined field by its id?
+  phrasing_ops: 4
   slug: factset-defined-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Derivative API from Factset — 8 operation(s) for derivative.
   name: Factset Derivative API
+  phrasing_intents:
+  - id: get/securitizedDerivative/get
+    intent: Get fundamental data for a securitized derivative
+    question: What are the fundamental data points for a securitized derivative?
+  - id: post/securitizedDerivative/issuer/search
+    intent: Search issuers of securitized derivatives
+    question: Which issuers have structured notes with a particular underlying?
+  - id: get/securitizedDerivative/keyFigures/notation/get
+    intent: Get notation-based key figures for a securitized derivative
+    question: What are the key figures for a structured note based on its notation?
+  - id: post/securitizedDerivative/notation/ranking/intraday/list
+    intent: Rank structured notes by intraday performance
+    question: Which structured notes performed best intraday?
+  - id: post/securitizedDerivative/notation/screener/valueRanges/get
+    intent: Get valid values for structured note screener parameters
+    question: What values can I use to screen structured notes?
+  - id: post/securitizedDerivative/notation/screener/search
+    intent: Screen structured notes by securitized derivative parameters
+    question: Can I screen structured notes by underlying, maturity and other securitized derivative parameters?
+  - id: get/securitizedDerivative/underlying/list
+    intent: List underlyings and barriers of a structured note
+    question: Which underlying and barrier conditions does a structured note have?
+  phrasing_ops: 7
   slug: factset-derivative-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The DFSnapshot API from Factset — 1 operation(s) for dfsnapshot.
   name: Factset DFSnapshot API
+  phrasing_intents:
+  - id: get_DFSnapshot
+    intent: Request a snapshot of exchange data for symbols
+    question: How do I get the latest price snapshot for a list of stocks?
+  - id: post_DFSnapshot
+    intent: Request exchange data for long symbol lists
+    question: What should I use when my symbol list is so long it overflows a URL?
+  phrasing_ops: 2
   slug: factset-dfsnapshot-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Distributor API from Factset — 5 operation(s) for distributor.
   name: Factset Distributor API
+  phrasing_intents:
+  - id: get/news/distributor/get
+    intent: Get a news distributor
+    question: What details are available for one news distributor?
+  - id: get/news/distributor/list
+    intent: List news distributors
+    question: Which news distributors are available?
+  - id: get/news/publisher/listByDistributor
+    intent: List publishers a distributor provides
+    question: Which news publishers does a distributor supply?
+  phrasing_ops: 3
   slug: factset-distributor-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Docs Distributor API from Factset — 2 operation(s) for docs distributor.
   name: Factset Docs Distributor API
+  phrasing_intents:
+  - id: get-docs-distributor-audio-v1-history-files
+    intent: List historical audio recordings
+    question: Where can I get the untrimmed historical audio recordings from 2011 to 2022?
+  - id: get-docs-distributor-audio-v1-list-files
+    intent: List the latest audio recordings
+    question: What are the most recent audio recordings available?
+  phrasing_ops: 2
   slug: factset-docs-distributor-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Download Api Book Aws API from Factset — 1 operation(s) for download api book aws.
   name: Factset Download Api Book Aws API
+  phrasing_intents:
+  - id: getV1DownloadApiBookAwsByBookId
+    intent: Download a book as PDF
+    question: How do I download a book I requested as a PDF?
+  phrasing_ops: 1
   slug: factset-download-api-book-aws-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Downloads API from Factset — 1 operation(s) for downloads.
   name: Factset Downloads API
+  phrasing_intents:
+  - id: getOfsV2MediaDownloadByNamespaceByScopeByGuidByFileName
+    intent: Download a media file from the Open FactSet Marketplace
+    question: How do I download a media file I found in the Open FactSet Marketplace?
+  - id: headOfsV2MediaDownloadByNamespaceByScopeByGuidByFileName
+    intent: Check a media file exists and get its headers
+    question: Can I check a marketplace file exists without downloading it?
+  phrasing_ops: 2
   slug: factset-downloads-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Elements API from Factset — 1 operation(s) for elements.
   name: Factset Elements API
+  phrasing_intents:
+  - id: get/recommendationList/revision/element/list
+    intent: List elements of a recommendation list revision
+    question: What elements are in a specific revision of a recommendation list?
+  phrasing_ops: 1
   slug: factset-elements-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Entities API from Factset — 4 operation(s) for entities.
   name: Factset Entities API
+  phrasing_intents:
+  - id: getEventEntities
+    intent: List entity IDs for signal events
+    question: Which company events triggered signals in the last week?
+  - id: postEventEntities
+    intent: Search entity IDs for signal events
+    question: How do I find the entity IDs behind a set of signal events?
+  phrasing_ops: 2
   slug: factset-entities-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Entity API from Factset — 1 operation(s) for entity.
   name: Factset Entity API
+  phrasing_intents:
+  - id: getRbicsEntityFocus
+    intent: Get a company's Focus industry classification
+    question: Which Focus industry does a company belong to based on its revenues?
+  - id: getRbicsEntityFocusForList
+    intent: Classify many companies by Focus industry
+    question: How do I classify a long list of companies by their primary Focus industry?
+  phrasing_ops: 2
   slug: factset-entity-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Event API from Factset — 1 operation(s) for event.
   name: Factset Event API
+  phrasing_intents:
+  - id: getEventDetailById
+    intent: Get a Signals event's headline and details
+    question: What headline and details are available for a Signals event?
+  phrasing_ops: 1
   slug: factset-event-api
-- baseURL: https://api.factset.com
-  baseurl_source: declared
-  description: The Events API from Factset — 7 operation(s) for events.
-  name: Factset Events API
-  slug: factset-events-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Exchange API from Factset — 2 operation(s) for exchange.
   name: Factset Exchange API
+  phrasing_intents:
+  - id: get/instrument/exchangeRate/get
+    intent: Get a currency exchange rate identifier
+    question: How do I get the instrument ID for an exchange rate between two currencies?
+  phrasing_ops: 1
   slug: factset-exchange-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Fact API from Factset — 4 operation(s) for fact.
   name: Factset Fact API
+  phrasing_intents:
+  - id: get/notation/crossReference/getByFactSetMarketSymbol
+    intent: Translate a FactSet market symbol to a notation
+    question: How do I find the ticker and exchange for a FactSet market symbol?
+  - id: get/notation/crossReference/factSetIdentifier/get
+    intent: Get FactSet identifiers for a notation
+    question: What FactSet identifiers exist for a given ticker?
+  phrasing_ops: 2
   slug: factset-fact-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: factset endpoints
   name: Factset API
+  phrasing_intents:
+  - id: get/factset/etf/getBySymbol
+    intent: Get an ETP's basic profile
+    question: Who issues a given ETF and what does it hold?
+  - id: get/factset/etf/allocation/asset/listBySymbol
+    intent: List an ETP's asset class allocations
+    question: What asset classes make up an ETF's holdings?
+  - id: get/factset/etf/allocation/country/listBySymbol
+    intent: List an ETP's country allocations
+    question: Which countries hold the most of an ETF?
+  - id: get/factset/etf/allocation/currency/listBySymbol
+    intent: List an ETP's currency allocations
+    question: Which currencies are used in an ETF's holdings?
+  - id: get/factset/etf/allocation/economicDevelopment/listBySymbol
+    intent: List an ETP's economic development allocations
+    question: What share of an ETF's holdings are in emerging versus developed markets?
+  - id: get/factset/etf/allocation/exchange/listBySymbol
+    intent: List an ETP's exchange allocations
+    question: Which exchanges hold the most of an ETF?
+  - id: get/factset/etf/allocation/industry/listBySymbol
+    intent: List an ETP's industry allocations
+    question: Which industries make up an ETF's holdings?
+  - id: get/factset/etf/allocation/marketCapitalization/listBySymbol
+    intent: List an ETP's market cap allocations
+    question: What share of an ETF's holdings are in small, mid or large cap stocks?
+  phrasing_ops: 34
   slug: factset-factset-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Factset Benchmarks API from Factset — 6 operation(s) for factset benchmarks.
   name: Factset Benchmarks API
+  phrasing_intents:
+  - id: getBenchmarkConstituents
+    intent: Get equity index constituents and weights
+    question: Which stocks made up an index on a given date?
+  - id: getBenchmarkConstituentsForList
+    intent: Get equity index constituents from a list
+    question: How do I look up the constituents of several indices at once?
+  - id: getFIBenchmarkConstituents
+    intent: Get fixed-income index constituents
+    question: What bonds are in a fixed-income benchmark?
+  - id: getFIBenchmarkConstituentsForList
+    intent: Get fixed-income index constituents from a list
+    question: How do I fetch the bond holdings of several fixed-income benchmarks?
+  - id: getIndexSnapshot
+    intent: Get index level prices and returns for one day
+    question: What were an index's level price and return on a specific date?
+  - id: getIndexSnapshotForList
+    intent: Get a benchmark's index price and return snapshot
+    question: How do I get a single day's index price and return for a benchmark?
+  - id: getIndexHistory
+    intent: Get index level prices and returns over a date range
+    question: How have an index's level prices and returns changed over a period?
+  - id: getIndexHistoryForList
+    intent: Get index price and return history for benchmarks
+    question: Can I get a benchmark's daily level prices and returns over a date range?
+  phrasing_ops: 12
   slug: factset-factset-benchmarks-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Factset Concordance API from Factset — 21 operation(s) for factset concordance.
   name: Factset Concordance API
+  phrasing_intents:
+  - id: getEntityMatch
+    intent: Find the FactSet entity for a name
+    question: How do I find the FactSet entity identifier for a company name?
+  - id: getEntityMatchForList
+    intent: Match a list of names to FactSet entities
+    question: Can I match up to 25 company names to FactSet entities in one request?
+  - id: getEntityTaskForList
+    intent: Upload a file to match names in bulk
+    question: How do I upload a CSV of company names to be matched to FactSet entities?
+  - id: getEntityTaskStatus
+    intent: Check the status of a bulk entity match task
+    question: Has my bulk entity match task finished?
+  - id: getEntityDecisions
+    intent: Get the results of a bulk entity match task
+    question: Where do I get the matched FactSet entity identifiers from a bulk task?
+  - id: getUniverseForList
+    intent: Create a new entity universe
+    question: How do I create a new universe to store entity matches?
+  - id: getEntityUniverse
+    intent: List entity mappings in a universe
+    question: Which FactSet entity identifiers are saved in my universe?
+  - id: getEntityUniverseForList
+    intent: List entity mappings in a universe by client ID
+    question: Can I fetch entity mappings in a universe for a large list of client IDs?
+  phrasing_ops: 25
   slug: factset-factset-concordance-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Factset Entity API from Factset — 6 operation(s) for factset entity.
   name: Factset Entity API
+  phrasing_intents:
+  - id: getEntityReferences
+    intent: Get reference data for one entity
+    question: What is the ultimate parent and headquarters of a single company?
+  - id: postEntityReferences
+    intent: Get reference data for many entities
+    question: Can I fetch reference data for a batch of companies at once?
+  - id: getEntitySecurities
+    intent: List securities issued by an entity
+    question: Which stocks and bonds does a company have outstanding?
+  - id: postEntitySecurities
+    intent: List securities for an entity
+    question: Which stock exchanges list this company's shares?
+  - id: getEntityStructure
+    intent: Get the entity hierarchy below an entity
+    question: Who are the subsidiaries of a company, including inactive ones?
+  - id: postEntityStructure
+    intent: List subsidiaries and affiliates
+    question: Who are the parent and subsidiaries of a company?
+  - id: getUltimateEntityStructure
+    intent: Get the full parent hierarchy of an entity
+    question: Who is the ultimate parent of a company, and who reports to it?
+  - id: postUltimateEntityStructure
+    intent: Get parent hierarchies for many entities
+    question: Can I get the ultimate parent chains for a list of companies in one request?
+  phrasing_ops: 12
   slug: factset-factset-entity-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Factset Esg API from Factset — 9 operation(s) for factset esg.
   name: Factset Esg API
+  phrasing_intents:
+  - id: getSasbScores
+    intent: Get SASB short-term, long-term and momentum scores
+    question: Can I get short-term, long-term and momentum scores for SASB categories?
+  - id: getSasbScoresPost
+    intent: Post a large list of ids for SASB scores
+    question: How do I get SASB scores for a long list of companies?
+  - id: getSasbRanks
+    intent: Get SASB ESG ranks for companies
+    question: Which companies rank as leaders or laggards on ESG?
+  - id: getSasbRanksPost
+    intent: Post a large list of ids for SASB ESG ranks
+    question: How do I get SASB ESG ranks for many companies at once?
+  - id: getSasbScoresAll
+    intent: Get SASB ESG scores across categories
+    question: Can I get a flat list of short-term, long-term and momentum scores for specific tickers?
+  - id: getSasbScoresAllPost
+    intent: Post SASB scores for a list of ids
+    question: Is there a POST version of the flat SASB scores for which ids must be sent in the body?
+  - id: getSdgScores
+    intent: Get SDG short-term, long-term and momentum scores
+    question: Can I get short-term, long-term and momentum scores for the UN Sustainable Development Goals?
+  - id: getSdgScoresPost
+    intent: Get SDG scores for many companies via POST
+    question: Can I send a big list of company ids in a POST body to get UN SDG scores?
+  phrasing_ops: 18
   slug: factset-factset-esg-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Factset Estimates API from Factset — 9 operation(s) for factset estimates.
   name: Factset Estimates API
+  phrasing_intents:
+  - id: getRollingConsensus
+    intent: Get consensus estimates with rolling fiscal dates
+    question: How do I see analyst consensus estimates for a stock using rolling fiscal years?
+  - id: getRollingConsensusForList
+    intent: Get consensus estimates with rolling fiscal dates (POST)
+    question: Can I fetch rolling-consensus estimates for a list of tickers in one request?
+  - id: getFixedConsensus
+    intent: Get consensus estimates with fixed fiscal dates
+    question: How do I get consensus estimates for a fixed fiscal period instead of rolling?
+  - id: getFixedConsensusForList
+    intent: Get fixed-period consensus estimates
+    question: How are consensus estimates reported for fixed fiscal periods?
+  - id: getRollingDetail
+    intent: Get broker-level detail estimates with rolling dates
+    question: How do I see every analyst's estimate for a stock using rolling fiscal years?
+  - id: getRollingDetailForList
+    intent: Get rolling-period broker detail estimates
+    question: Can I see every broker's estimate for a company for the latest fiscal period?
+  - id: getFixedDetail
+    intent: Get broker-level detail estimates with fixed dates
+    question: How do I see every analyst's estimate for a stock using a fixed fiscal period?
+  - id: getFixedDetailForList
+    intent: Get broker detail estimates for fixed periods
+    question: Where do I get individual broker estimates for a fixed fiscal period?
+  phrasing_ops: 18
   slug: factset-factset-estimates-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Factset Etf API from Factset — 2 operation(s) for factset etf.
   name: Factset Etf API
+  phrasing_intents:
+  - id: getEtfReferenceData
+    intent: Get reference data for ETFs
+    question: What is the benchmark and inception date of an ETF?
+  - id: getEtfReferenceDataForList
+    intent: Fetch reference data for a large list of ETFs
+    question: How do I get reference data for a long list of ETFs at once?
+  - id: getEtfMetrics
+    intent: List available ETF metrics
+    question: Which metrics can I request for ETFs?
+  phrasing_ops: 3
   slug: factset-factset-etf-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Factset Georev API from Factset — 2 operation(s) for factset georev.
   name: Factset Georev API
+  phrasing_intents:
+  - id: getRegions
+    intent: Get regional revenue exposure for tickers
+    question: How much of a company's revenue comes from each region?
+  - id: getRegionsForList
+    intent: Get regional revenue exposure for tickers (POST)
+    question: Is there a POST call that returns regional revenue exposure for a list of tickers?
+  - id: getCountries
+    intent: Get country revenue exposure for tickers
+    question: What share of a company's revenue comes from each country?
+  - id: getCountriesForList
+    intent: Get geographic revenue for countries
+    question: How much revenue does a company make in each country?
+  phrasing_ops: 4
   slug: factset-factset-georev-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Factset Options API from Factset — 11 operation(s) for factset options.
   name: Factset Options API
+  phrasing_intents:
+  - id: getOptionsChainsForList
+    intent: List options contracts for an underlying
+    question: What options contracts trade on an underlying security?
+  - id: getOptionsScreeningForList
+    intent: Screen option identifiers by conditions
+    question: Which options have a strike price above a certain level?
+  - id: getOptionsSnapshotForList
+    intent: Get option profile data for a date
+    question: What is the implied volatility and delta of an option?
+  - id: getOptionsReferencesForList
+    intent: Get reference details for options
+    question: What call and put pair symbol does an option have?
+  - id: getOptionsDatesForList
+    intent: Get option contract dates
+    question: When does an option contract expire?
+  - id: getOptionsPricesForList
+    intent: Get option pricing data
+    question: What is the bid, ask and mid price of an option?
+  - id: getUnderlyingVolumeForList
+    intent: Get aggregate option volume and open interest
+    question: What is the put-call ratio for an underlying?
+  - id: getOptionsVolumeForList
+    intent: Get option volume by exchange
+    question: How much volume has an option contract traded?
+  phrasing_ops: 11
   slug: factset-factset-options-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Factset Ownership API from Factset — 2 operation(s) for factset ownership.
   name: Factset Ownership API
+  phrasing_intents:
+  - id: getOwnershipHoldings
+    intent: Get a fund's holdings as a GET request
+    question: Can I get the top holdings of a fund by market value with a GET request?
+  - id: postOwnershipHoldings
+    intent: Get holdings for many funds in one request
+    question: How do I pull holdings for a long list of funds in a single request?
+  - id: getSecurityHolders
+    intent: Get ownership of a single security as a GET request
+    question: Who holds a particular stock, and how much, as a GET request?
+  - id: postSecurityHolders
+    intent: Get ownership for many securities in one request
+    question: How do I get ownership data for a batch of securities in one request?
+  phrasing_ops: 4
   slug: factset-factset-ownership-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Factset People API from Factset — 6 operation(s) for factset people.
   name: Factset People API
+  phrasing_intents:
+  - id: getPeopleProfiles
+    intent: Get one person's profile
+    question: How do I get basic information about a single person by their entity ID?
+  - id: getPeopleProfilesForList
+    intent: Get profiles for many people
+    question: Can I fetch profiles for a large list of people at once?
+  - id: getPeopleJobs
+    intent: Get one person's job history
+    question: How do I see the job history of a single person?
+  - id: getPeopleJobsForList
+    intent: Get job histories for many people
+    question: Can I get job histories for a large list of people in one request?
+  - id: getCompanyPeople
+    intent: List executives at a company
+    question: Who are the executives at a company, like the CEO and board members?
+  - id: getCompanyPeopleForList
+    intent: List executives for many companies
+    question: Can I list executives for a large list of companies at once?
+  - id: getCompanyPositions
+    intent: Get people in a specific position at a company
+    question: Who is the CEO of a company?
+  - id: getCompanyPositionsForList
+    intent: Get people and titles at companies
+    question: Who are the key people at a batch of companies?
+  phrasing_ops: 12
   slug: factset-factset-people-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Factset Prices API from Factset — 11 operation(s) for factset prices.
   name: Factset Prices API
+  phrasing_intents:
+  - id: getSecurityPrices
+    intent: Get end-of-day open, high, low and close for securities
+    question: How do I get the daily open, high, low and close prices for a stock?
+  - id: getSecurityPricesForList
+    intent: Request end-of-day prices for a large list of securities
+    question: Can I request end-of-day prices for a long list of securities in one call?
+  - id: getFixedSecurityPrices
+    intent: Get fixed-income bond prices
+    question: How do I get the bid, mid and ask prices for a bond?
+  - id: getFixedSecurityPricesForList
+    intent: Get bond prices for a list of fixed-income securities
+    question: Can I get BID, MID and ASK prices plus the issuer entity ID for a list of bonds?
+  - id: getSecurityReferences
+    intent: Get security reference details
+    question: What is the security type, currency and country of a stock?
+  - id: getSecurityReferenceForList
+    intent: Request security reference details for a large list
+    question: Can I request reference details for a large list of securities in one call?
+  - id: getSecurityReturns
+    intent: Get security returns over a date range
+    question: How do I calculate the return of a stock over a date range?
+  - id: getSecurityReturnsForList
+    intent: Calculate returns for a list of securities
+    question: What are the simple or compound returns for a list of stocks over a period?
+  phrasing_ops: 22
   slug: factset-factset-prices-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Factset Quant Factor Library API from Factset — 2 operation(s) for factset quant factor library.
   name: Factset Quant Factor Library API
+  phrasing_intents:
+  - id: getFactors
+    intent: Get quant factors for a few securities
+    question: How do I get value and growth factors for a small list of stocks over a date range?
+  - id: getFactorsForList
+    intent: Get quant factors for many securities
+    question: How do I get momentum and quality factors for a large portfolio of stocks?
+  - id: getFactorLibrary
+    intent: List all quant factors and meta data
+    question: What factors and factor groups are available in the Quant Factor Library?
+  - id: getFactorLibraryList
+    intent: List factors and meta data for a list of factors
+    question: Can I get the factor library for a specific list of factors?
+  phrasing_ops: 4
   slug: factset-factset-quant-factor-library-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Fields API from Factset — 6 operation(s) for fields.
   name: Factset Fields API
+  phrasing_intents:
+  - id: getFields
+    intent: List private company fields for the private markets data
+    question: Which private company fields can I request for private markets data?
+  phrasing_ops: 1
   slug: factset-fields-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
@@ -628,575 +1547,2212 @@ apis:
   slug: factset-figures-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
-  description: The File API from Factset — 4 operation(s) for file.
-  name: Factset File API
-  slug: factset-file-api
-- baseURL: https://api.factset.com
-  baseurl_source: declared
-  description: The Files API from Factset — 15 operation(s) for files.
-  name: Factset Files API
-  slug: factset-files-api
-- baseURL: https://api.factset.com
-  baseurl_source: declared
   description: The Financial Highlights API from Factset — 1 operation(s) for financial highlights.
   name: Factset Financial Highlights API
+  phrasing_intents:
+  - id: getFinancialHighlights
+    intent: Get a company's financial highlights
+    question: What are the latest earnings estimates for a company?
+  phrasing_ops: 1
   slug: factset-financial-highlights-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: Retrieve Private Company Financials
   name: Factset Financials API
+  phrasing_intents:
+  - id: getFinancials
+    intent: Get private company financials (GET)
+    question: Can I pull private company financials for up to 3000 IDs in one GET request?
+  - id: getFinancialsForList
+    intent: Get private company financials for a list
+    question: How do I pull private company financials for a batch of IDs?
+  phrasing_ops: 2
   slug: factset-financials-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Firsttrade API from Factset — 1 operation(s) for firsttrade.
   name: Factset Firsttrade API
+  phrasing_intents:
+  - id: getTickHistoryFirsttrade
+    intent: Get the first trade for a security
+    question: What was the first trade of the day for a stock?
+  phrasing_ops: 1
   slug: factset-firsttrade-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Flows API from Factset — 1 operation(s) for flows.
   name: Factset Flows API
+  phrasing_intents:
+  - id: getFundsFlows
+    intent: Get daily fund flows for a date range
+    question: How much money flowed into or out of a fund each day?
+  - id: getFundsFlowsForList
+    intent: Get fund flows for a large list of funds
+    question: How do I pull fund flows for up to 1000 funds in a single request?
+  phrasing_ops: 2
   slug: factset-flows-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Foreign Exchange API from Factset — 2 operation(s) for foreign exchange.
   name: Factset Foreign Exchange API
+  phrasing_intents:
+  - id: getSpots
+    intent: Get spot exchange rates for currency pairs
+    question: What is the spot rate for EUR/USD today?
+  - id: getSpotsForList
+    intent: Get FX spot rates for currency pairs
+    question: What were the EUR/USD spot rates over the past month?
+  - id: getFXForwards
+    intent: Get forward exchange rates for currency pairs
+    question: What is the 3-month forward rate for GBP/USD?
+  - id: getFXForwardsForList
+    intent: Get FX forward rates for currency pairs
+    question: What is the 1-year forward rate for USD/JPY?
+  phrasing_ops: 4
   slug: factset-foreign-exchange-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: fund endpoints
   name: Factset Fund API
+  phrasing_intents:
+  - id: get/fund/holding/listByInstrument
+    intent: Get a fund's top holdings
+    question: Which stocks make up the top holdings of a mutual fund?
+  - id: post/fund/issuer/search
+    intent: Search fund issuers
+    question: Which companies issue mutual funds and ETFs?
+  - id: get/fund/notation/keyFigures/benchmark/month/1/get
+    intent: Get a fund's EOD benchmark key figures for one month
+    question: What were a fund's benchmark key figures for the last month?
+  - id: get/fund/notation/keyFigures/benchmark/week/1/get
+    intent: Get a fund's EOD benchmark key figures for one week
+    question: What were a fund's benchmark key figures for the last week?
+  - id: get/fund/notation/keyFigures/benchmark/year/1/get
+    intent: Get a fund's EOD benchmark key figures for one year
+    question: What were a fund's benchmark key figures for the last year?
+  - id: get/fund/notation/keyFigures/benchmark/month/3/get
+    intent: Get a fund's EOD benchmark key figures for three months
+    question: What were a fund's benchmark key figures for the last three months?
+  - id: get/fund/notation/keyFigures/benchmark/year/3/get
+    intent: Get a fund's 3-year benchmark key figures
+    question: What has been a fund's benchmark return over the last three years?
+  - id: get/fund/notation/keyFigures/benchmark/year/5/get
+    intent: Get a fund's 5-year benchmark key figures
+    question: What is a fund's benchmark return over the last five years?
+  phrasing_ops: 11
   slug: factset-fund-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Fundamentals API from Factset — 1 operation(s) for fundamentals.
   name: Factset Fundamentals API
+  phrasing_intents:
+  - id: getFdsFundamentals
+    intent: Get standardized company fundamental data
+    question: How do I pull standardized fundamentals for a stock by ticker?
+  - id: getFdsFundamentalsForList
+    intent: Get fundamentals for a list of securities
+    question: Can I request fundamentals for many securities in one request?
+  phrasing_ops: 2
   slug: factset-fundamentals-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Generate API from Factset — 1 operation(s) for generate.
   name: Factset Generate API
+  phrasing_intents:
+  - id: generateReport
+    intent: Generate a report from a VRS report ID
+    question: How do I generate a report from a report ID in the Vermilion Reporting Suite?
+  phrasing_ops: 1
   slug: factset-generate-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Geographic Segments API from Factset — 1 operation(s) for geographic segments.
   name: Factset Geographic Segments API
+  phrasing_intents:
+  - id: getEstimatesGeographicSegments
+    intent: Get broker estimate consensus by geography
+    question: How do I see analysts' consensus estimates for a company broken down by country?
+  phrasing_ops: 1
   slug: factset-geographic-segments-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Global API from Factset — 7 operation(s) for global.
   name: Factset Global API
+  phrasing_intents:
+  - id: getGPDPrices
+    intent: Get end-of-day open, high, low, close prices
+    question: How do I get end-of-day OHLC prices for a list of stocks?
+  - id: getSecurityPricesForList
+    intent: Request end-of-day prices for a large list of securities
+    question: How do I get daily prices for a very long list of securities in one request?
+  - id: getReturns
+    intent: Get returns for a list of securities
+    question: How do I calculate total returns for a set of stocks over a date range?
+  - id: getReturnsForList
+    intent: Request returns for a large list of securities
+    question: How do I calculate returns for a very long list of securities in one request?
+  - id: getSharesOutstanding
+    intent: Get shares outstanding for securities
+    question: How do I get shares outstanding for a set of stocks?
+  - id: postSharesOutstanding
+    intent: Request shares outstanding for securities
+    question: How do I get shares outstanding for a very long list of securities in one request?
+  phrasing_ops: 6
   slug: factset-global-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Global Filings API from Factset — 1 operation(s) for global filings.
   name: Factset Global Filings API
+  phrasing_intents:
+  - id: getGlobalFilingsV1ListFiles
+    intent: List global filings for a dataset
+    question: Which global filings were published in a given dataset between two dates?
+  phrasing_ops: 1
   slug: factset-global-filings-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Grades API from Factset — 1 operation(s) for grades.
   name: Factset Grades API
+  phrasing_intents:
+  - id: post/instrument/rating/grade/list
+    intent: List rating grades for securities
+    question: What credit grades are assigned to a list of stocks?
+  phrasing_ops: 1
   slug: factset-grades-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Group API from Factset — 3 operation(s) for group.
   name: Factset Group API
+  phrasing_intents:
+  - id: GetGroup
+    intent: Get the IRN configuration group
+    question: What settings does the Internal Research Notes configuration group hold?
+  phrasing_ops: 1
   slug: factset-group-api
-- baseURL: https://api.factset.com
-  baseurl_source: declared
-  description: The Groups API from Factset — 13 operation(s) for groups.
-  name: Factset Groups API
-  slug: factset-groups-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Headlines API from Factset — 3 operation(s) for headlines.
   name: Factset Headlines API
+  phrasing_intents:
+  - id: getStreetAccountHeadlines
+    intent: Get StreetAccount headlines
+    question: Can I pull all StreetAccount headlines with their full story bodies?
+  - id: getStreetAccountHeadlinesByView
+    intent: Get headlines from a saved view
+    question: Can I pull the headlines from a saved StreetAccount view?
+  phrasing_ops: 2
   slug: factset-headlines-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Helper API from Factset — 1 operation(s) for helper.
   name: Factset Helper API
+  phrasing_intents:
+  - id: getHelper
+    intent: Get static values for filing parameters
+    question: What sources, form types and time zones can I use for filings?
+  phrasing_ops: 1
   slug: factset-helper-api
-- baseURL: https://api.factset.com
-  baseurl_source: declared
-  description: The History API from Factset — 12 operation(s) for history.
-  name: Factset History API
-  slug: factset-history-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Holders API from Factset — 2 operation(s) for holders.
   name: Factset Holders API
+  phrasing_intents:
+  - id: getOwnershipHolders
+    intent: Get top holders of a company or fund
+    question: Who owns the most shares of a company or fund?
+  phrasing_ops: 1
   slug: factset-holders-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Holdings API from Factset — 3 operation(s) for holdings.
   name: Factset Holdings API
+  phrasing_intents:
+  - id: readHoldings
+    intent: Read a holdings record
+    question: How do I read a single holdings record by id?
+  phrasing_ops: 1
   slug: factset-holdings-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The I API from Factset — 5 operation(s) for i.
   name: Factset I API
+  phrasing_intents:
+  - id: get/instrument/crossReference/getByISIN
+    intent: Translate an ISIN to an instrument
+    question: How do I get the instrument ID for a given ISIN?
+  - id: post/instrument/crossReference/listByISIN
+    intent: Translate several ISINs to instruments
+    question: How do I resolve a batch of ISINs into instrument identifiers at once?
+  - id: post/notation/crossReference/listByISIN
+    intent: List entitled notations for ISINs
+    question: Which notations am I entitled to for a set of ISINs?
+  phrasing_ops: 3
   slug: factset-i-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Identifiers API from Factset — 2 operation(s) for identifiers.
   name: Factset Identifiers API
+  phrasing_intents:
+  - id: GetIdentifiers
+    intent: Get details for identifiers
+    question: What details are available for a list of identifiers?
+  phrasing_ops: 1
   slug: factset-identifiers-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Idsearch API from Factset — 1 operation(s) for idsearch.
   name: Factset Idsearch API
+  phrasing_intents:
+  - id: searchCompanyname
+    intent: Search for tickers and company identifiers
+    question: How do I find the ticker and unique identifier for a company by name?
+  phrasing_ops: 1
   slug: factset-idsearch-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Image API from Factset — 1 operation(s) for image.
   name: Factset Image API
+  phrasing_intents:
+  - id: Images
+    intent: Get a chart image as PNG or JPEG
+    question: How do I get a saved chart as a PNG image?
+  phrasing_ops: 1
   slug: factset-image-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Income Statement API from Factset — 1 operation(s) for income statement.
   name: Factset Income Statement API
+  phrasing_intents:
+  - id: getEstimatesIncomeStatement
+    intent: Get broker consensus income statements
+    question: What is the consensus broker forecast for a company's income statement?
+  phrasing_ops: 1
   slug: factset-income-statement-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Industry Metrics API from Factset — 1 operation(s) for industry metrics.
   name: Factset Industry Metrics API
+  phrasing_intents:
+  - id: getEstimatesIndustryMetrics
+    intent: Get broker consensus estimates for an industry
+    question: What is the consensus estimate for a company's industry metrics?
+  phrasing_ops: 1
   slug: factset-industry-metrics-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Instance API from Factset — 3 operation(s) for instance.
   name: Factset Instance API
+  phrasing_intents:
+  - id: cancelReport
+    intent: Cancel a report generation
+    question: How do I stop a report that is still running?
+  - id: getReportInstanceById
+    intent: Get a report instance
+    question: What is the status of a specific report instance?
+  - id: getReportGenerationLogs
+    intent: Get logs for a report instance
+    question: Where can I see the errors and warnings from a report run?
+  phrasing_ops: 3
   slug: factset-instance-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Instances API from Factset — 5 operation(s) for instances.
   name: Factset Instances API
+  phrasing_intents:
+  - id: getAllReportInstances
+    intent: List report instances
+    question: Which report instances have been run for a given report definition?
+  phrasing_ops: 1
   slug: factset-instances-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Instrument API from Factset — 39 operation(s) for instrument.
   name: Factset Instrument API
+  phrasing_intents:
+  - id: get/category/instrument/list
+    intent: List instruments assigned to a category
+    question: Which instruments carry a given category in a specific dataset?
+  - id: get/instrument/get
+    intent: Get basic data for an instrument
+    question: What is the basic data for a stock by its ticker or CUSIP?
+  - id: get/instrument/getByNotation
+    intent: Get an instrument by its notation
+    question: How do I find the instrument behind a given notation?
+  - id: post/instrument/category/list
+    intent: List categories assigned to an instrument
+    question: Which categories are assigned to a given instrument?
+  - id: get/instrument/crossReference/getByWKN
+    intent: Translate a WKN to an instrument
+    question: How do I convert a WKN into the instrument it represents?
+  - id: post/instrument/crossReference/listByWKN
+    intent: Translate a list of WKNs to instruments
+    question: Can I resolve many WKNs into instruments in one request?
+  - id: get/instrument/mifid/get
+    intent: Get MiFID II data for an instrument
+    question: What MiFID II data is available for a financial instrument?
+  - id: post/instrument/notation/list
+    intent: List active notations for instruments
+    question: Which active notations are entitled for a set of instruments?
+  phrasing_ops: 12
   slug: factset-instrument-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Intraday API from Factset — 7 operation(s) for intraday.
   name: Factset Intraday API
+  phrasing_intents:
+  - id: post/prices/timeSeries/intraday/list
+    intent: Get intraday time series for a notation
+    question: Can I pull tick-by-tick intraday time series for a stock?
+  - id: post/prices/timeSeries/intraday/subsample/get
+    intent: Get one subsample of intraday data
+    question: Can I get a single subsample of intraday data for a notation?
+  - id: post/prices/timeSeries/intraday/subsample/list
+    intent: Get subsampled intraday time series
+    question: Can I get a series of subsampled intraday bars for a notation?
+  phrasing_ops: 3
   slug: factset-intraday-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: Updating and retrieving issue data within the Issue Tracker
   name: Factset Issues API
+  phrasing_intents:
+  - id: postIssue
+    intent: Create an issue tracker issue
+    question: How do I file a new issue in Issue Tracker?
+  - id: getIssue
+    intent: Get an issue tracker issue
+    question: What are the details of a specific issue?
+  - id: postReply
+    intent: Comment on an issue tracker issue
+    question: How do I reply to an existing issue?
+  phrasing_ops: 3
   slug: factset-issues-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Job API from Factset — 4 operation(s) for job.
   name: Factset Job API
+  phrasing_intents:
+  - id: SubmitArchiveOFDB
+    intent: Archive a screen to an OFDB file
+    question: How do I archive a saved screen to an Open FactSet Database file?
+  - id: SubmitCalculate
+    intent: Calculate a saved screen
+    question: How do I kick off a calculation of a saved screen?
+  - id: PollCalculate
+    intent: Check a screen calculation job's status
+    question: Is my screen calculation job finished yet?
+  - id: DeleteActiveJob
+    intent: Cancel a screen calculation job
+    question: How do I cancel a screen calculation job I started?
+  - id: GetCalculateResults
+    intent: Download screen calculation results
+    question: How do I download the results of a finished screen calculation?
+  phrasing_ops: 5
   slug: factset-job-api
-- baseURL: https://api.factset.com
-  baseurl_source: declared
-  description: The Jobs API from Factset — 3 operation(s) for jobs.
-  name: Factset Jobs API
-  slug: factset-jobs-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Key Stats API from Factset — 1 operation(s) for key stats.
   name: Factset Key Stats API
+  phrasing_intents:
+  - id: getKeyStats
+    intent: Get key financial stats for a company
+    question: What are the key financial stats for a company?
+  phrasing_ops: 1
   slug: factset-key-stats-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Level API from Factset — 2 operation(s) for level.
   name: Factset Level API
+  phrasing_intents:
+  - id: get/category/level/get
+    intent: Get details of a category level
+    question: What are the details of a FactSet category level?
+  phrasing_ops: 1
   slug: factset-level-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Linear API from Factset — 7 operation(s) for linear.
   name: Factset Linear API
+  phrasing_intents:
+  - id: listRiskModels
+    intent: List available risk models
+    question: Which risk models are available for linear risk calculations?
+  - id: riskModelMetadata
+    intent: Get a risk model's details
+    question: What does a particular risk model include, and what does it require?
+  - id: stats
+    intent: List risk statistics and their options
+    question: Which risk statistics can I request, and what options do they take?
+  - id: statsNamesOnly
+    intent: List risk statistic names
+    question: What are the names of the risk statistics, including CSR?
+  - id: healthStatus
+    intent: Check the risk service health
+    question: Is the linear risk service up?
+  - id: calculateFromHoldings
+    intent: Calculate risk statistics from holdings
+    question: How do I get predicted risk statistics for my portfolio holdings?
+  - id: generateIdMapping
+    intent: Map holdings IDs to a risk model
+    question: How do I resolve my holdings IDs against a risk model?
+  phrasing_ops: 7
   slug: factset-linear-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: <a href=https://go.factset.com/marketplace/catalog/product/linkup-raw>LinkUp</a> API provides access to job listings data.
   name: Factset Linkup API
+  phrasing_intents:
+  - id: getLinkUpJobListings
+    intent: List daily job listings files
+    question: What daily job listings files are available from LinkUp?
+  phrasing_ops: 1
   slug: factset-linkup-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The List API from Factset — 7 operation(s) for list.
   name: Factset List API
+  phrasing_intents:
+  - id: get/notation/selectionList/list
+    intent: List custom notation-level selection lists
+    question: What custom notation-level selection lists exist?
+  - id: get/notation/selectionList/listByNotation
+    intent: Find selection lists a notation belongs to
+    question: Which notation-level selection lists include a particular stock?
+  phrasing_ops: 2
   slug: factset-list-api
-- baseURL: https://api.factset.com
-  baseurl_source: declared
-  description: The List Files API from Factset — 2 operation(s) for list files.
-  name: Factset List Files API
-  slug: factset-list-files-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The List Schemas API from Factset — 1 operation(s) for list schemas.
   name: Factset List Schemas API
+  phrasing_intents:
+  - id: get-v1-list-schemas
+    intent: List SDF schemas and sequences
+    question: Which SDF schemas am I subscribed to and what sequence numbers do they have?
+  phrasing_ops: 1
   slug: factset-list-schemas-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Locations API from Factset — 2 operation(s) for locations.
   name: Factset Locations API
+  phrasing_intents:
+  - id: getLocations
+    intent: List locations
+    question: How do I list all the locations in Procure to Pay?
+  - id: getLocationsById
+    intent: Get a location
+    question: What address and phone number does a particular location have?
+  - id: putLocationsById
+    intent: Replace a location
+    question: How do I overwrite a location's address and phone number?
+  - id: patchLocationsById
+    intent: Update a location
+    question: Can I change the address or phone of an existing location?
+  phrasing_ops: 4
   slug: factset-locations-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: <a href=https://go.factset.com/marketplace/catalog/product/lgx-datahub>Luxembourg</a> API provides access to Green Bonds data.
   name: Factset Luxembourg API
+  phrasing_intents:
+  - id: getLuxembourgGreenbondsDaily
+    intent: Get Luxembourg green bond files
+    question: Where are the Luxembourg green bond files from Open:FactSet Partner?
+  phrasing_ops: 1
   slug: factset-luxembourg-api
-- baseURL: https://api.factset.com
-  baseurl_source: declared
-  description: The Managers API from Factset — 2 operation(s) for managers.
-  name: Factset Managers API
-  slug: factset-managers-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Market API from Factset — 7 operation(s) for market.
   name: Factset Market API
+  phrasing_intents:
+  - id: post/notation/market/list
+    intent: List markets with entitled notations
+    question: Which markets have at least one active notation I am entitled to?
+  phrasing_ops: 1
   slug: factset-market-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Markit Bond Prices and Analytics API from Factset — 8 operation(s) for markit bond prices and analytics.
   name: Factset Markit Bond Prices and Analytics API
+  phrasing_intents:
+  - id: getBondPrices
+    intent: Get bid, mid and ask prices for bonds
+    question: How do I get clean and dirty bid, mid and ask prices for a bond?
+  - id: getBondPricesForList
+    intent: Request bid, mid and ask prices for a list of bonds
+    question: Can I request bond prices for many securities in one request?
+  - id: getBondSpread
+    intent: Get spread and OAS data for bonds
+    question: How do I get OAS and Z-spread data for a bond?
+  - id: getBondSpreadForList
+    intent: Request spread and OAS data for a list of bonds
+    question: Can I request spread and OAS data for many bonds at once?
+  - id: getBondYield
+    intent: Get yield information for bonds
+    question: How do I get yield to maturity and yield to worst for a bond?
+  - id: getBondYieldForList
+    intent: Request yield information for a list of bonds
+    question: Can I request yield data for many securities in one request?
+  - id: getBondIssuerYieldCurve
+    intent: Get yield curve data for bonds
+    question: How do I get yield curve data for a bond issuer?
+  - id: getBondIssuerYieldCurveForList
+    intent: Request yield curve data for a list of bonds
+    question: Can I request yield curve data for many bonds at once?
+  phrasing_ops: 16
   slug: factset-markit-bond-prices-and-analytics-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Meetings API from Factset — 11 operation(s) for meetings.
   name: Factset Meetings API
+  phrasing_intents:
+  - id: GetMeetings
+    intent: List meetings in a date range
+    question: Which meetings are scheduled between two dates?
+  - id: CreateMeeting
+    intent: Create a meeting
+    question: How do I schedule a new meeting with attendees?
+  - id: GetMeeting
+    intent: Get a meeting's details
+    question: What are the details of one meeting?
+  - id: UpdateMeeting
+    intent: Update a meeting
+    question: How do I reschedule an existing meeting?
+  - id: DeleteMeeting
+    intent: Delete a meeting
+    question: How do I cancel a meeting?
+  - id: GetEvents
+    intent: List a meeting's record events
+    question: What record events belong to a meeting?
+  - id: GetRecordEvent
+    intent: Get one record event of a meeting
+    question: What happened in a specific record event of a meeting?
+  phrasing_ops: 7
   slug: factset-meetings-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Members API from Factset — 2 operation(s) for members.
   name: Factset Members API
+  phrasing_intents:
+  - id: post/notation/selectionList/members/list
+    intent: List notations in a notation selection list
+    question: Which securities are in a notation-level selection list?
+  phrasing_ops: 1
   slug: factset-members-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: Discover available FactSet Fundamental metrics and ratios that can be used across the API endpoints.
   name: Factset Metrics API
+  phrasing_intents:
+  - id: getFdsFundamentalsMetrics
+    intent: List available fundamental metrics
+    question: Which fundamental metrics and ratios can I request for a company?
+  phrasing_ops: 1
   slug: factset-metrics-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Modify API from Factset — 5 operation(s) for modify.
   name: Factset Modify API
+  phrasing_intents:
+  - id: post/watchlist/modify
+    intent: Modify a watchlist
+    question: How do I rename or reorder the stocks on a watchlist?
+  phrasing_ops: 1
   slug: factset-modify-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Mpo API from Factset — 1 operation(s) for mpo.
   name: Factset Mpo API
+  phrasing_intents:
+  - id: postMpoV1OptimizeFPO
+    intent: Optimize a portfolio using FPO
+    question: How do I run a factor-based portfolio optimization?
+  phrasing_ops: 1
   slug: factset-mpo-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Name API from Factset — 16 operation(s) for name.
   name: Factset Name API
+  phrasing_intents:
+  - id: post/news/publisher/searchByName
+    intent: Search publishers by name
+    question: How do I find the publisher behind a news article by its name?
+  phrasing_ops: 1
   slug: factset-name-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Navigator API from Factset — 6 operation(s) for navigator.
   name: Factset Navigator API
+  phrasing_intents:
+  - id: getNavigatorProducts
+    intent: List Navigator products
+    question: Which products are available in Navigator?
+  - id: getNavigatorDataItemsByProductId
+    intent: List data items for a product
+    question: What data items does a particular product include?
+  - id: getNavigatorSourcesByDataItemId
+    intent: Find sources for a data item
+    question: Where can I find a given data item?
+  - id: getNavigatorSources
+    intent: List sources by delivery method
+    question: Which sources deliver a product's data by delivery method?
+  - id: getNavigatorTableFieldsByTableId
+    intent: List fields of a table
+    question: What fields does a Navigator table have?
+  - id: postNavigatorBasicSearch
+    intent: Search Navigator data items
+    question: Can I search Navigator data items by keyword?
+  phrasing_ops: 6
   slug: factset-navigator-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Ner API from Factset — 1 operation(s) for ner.
   name: Factset Ner API
+  phrasing_intents:
+  - id: nerEntities
+    intent: Detect named entities in text
+    question: How do I pull out people, places and organizations from a news article?
+  phrasing_ops: 1
   slug: factset-ner-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: Retrieve real-time financial news, press releases, market summaries, and business insights by category, identifier, and keyword.
   name: FactSet News API
+  phrasing_intents:
+  - id: get/news/publisher/get
+    intent: Get details of a news publisher
+    question: What details are available for a single news publisher by ID?
+  - id: get/news/publisher/list
+    intent: List news publishers
+    question: Which news publishers are available to pull news from?
+  phrasing_ops: 2
   slug: factset-news-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Non API from Factset — 1 operation(s) for non.
   name: Factset Non API
+  phrasing_intents:
+  - id: getNonPeriodic
+    intent: Get non-periodic private company reference data
+    question: Can I fetch private company reference fields for a list of private market entity IDs in one request?
+  - id: getNonPeriodicForList
+    intent: Get non-periodic private company reference data for a list
+    question: Can I send a list of private market IDs in a POST body to get non-periodic reference data?
+  phrasing_ops: 2
   slug: factset-non-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Notation API from Factset — 58 operation(s) for notation.
   name: Factset Notation API
+  phrasing_intents:
+  - id: get/notation/get
+    intent: Get basic data for one notation
+    question: What basic data is available for a single security by its symbol?
+  - id: get/notation/list
+    intent: Get basic data for a list of notations
+    question: Can I fetch basic data for several securities at once?
+  - id: post/notation/category/list
+    intent: List categories assigned to a notation
+    question: Which categories are assigned to a security?
+  - id: post/notation/crossReference/listBySymbol
+    intent: Find entitled notations for a symbol
+    question: Which securities share a given symbol across markets?
+  - id: get/notation/status/get
+    intent: Get a notation's intraday trading status
+    question: Is a security currently trading or halted?
+  - id: post/notation/searchByText
+    intent: Search notations by text
+    question: How do I find securities by name with a fuzzy text search?
+  phrasing_ops: 6
   slug: factset-notation-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Notes API from Factset — 11 operation(s) for notes.
   name: Factset Notes API
+  phrasing_intents:
+  - id: GetNotes
+    intent: List research notes
+    question: Which research notes were written by a given author?
+  - id: CreateNote
+    intent: Create a research note
+    question: How do I write a new research note?
+  - id: GetNote
+    intent: Get a research note
+    question: What does a particular research note say?
+  - id: UpdateNote
+    intent: Edit a research note
+    question: How do I change the recommendation on a note?
+  - id: DeleteNote
+    intent: Delete a research note
+    question: How do I delete a research note?
+  - id: GetEvents
+    intent: List a note's record events
+    question: What record events belong to a note?
+  - id: GetRecordEvent
+    intent: Get one record event of a note
+    question: What does a single record event on a note say?
+  phrasing_ops: 7
   slug: factset-notes-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Numbers API from Factset — 2 operation(s) for numbers.
   name: Factset Numbers API
+  phrasing_intents:
+  - id: GetPhoneNumberTypes
+    intent: List phone number types configured in my group
+    question: Which phone number types are configured in my FactSet group?
+  - id: CreatePhoneNumberType
+    intent: Add a phone number type
+    question: How do I add a new phone number type to my group?
+  - id: UpdatePhoneNumberType
+    intent: Edit a phone number type
+    question: How do I change an existing phone number type?
+  - id: DeletePhoneNumberType
+    intent: Delete a phone number type
+    question: How do I remove a phone number type from my group?
+  phrasing_ops: 4
   slug: factset-numbers-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: '<a href=https://go.factset.com/marketplace/catalog/product/china-a-shares-transcripts>Orbit</a> API covers full universe of almost 4,800 companies since the early 2000''s. Content covers 3 types, both '
   name: Factset Orbit API
+  phrasing_intents:
+  - id: getChineseTranscriptsDaily
+    intent: List daily Orbit Chinese transcripts
+    question: Can I get today's Chinese transcripts from Orbit?
+  - id: getChineseTranscriptsHistory
+    intent: List historical Orbit Chinese transcripts
+    question: Can I get the full history of Orbit Chinese transcripts?
+  phrasing_ops: 2
   slug: factset-orbit-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: These endpoints relate to Order Entry.
   name: Factset Orders API
+  phrasing_intents:
+  - id: create
+    intent: Send orders to an EMS for execution
+    question: How do I send orders to an execution management system for execution?
+  - id: replace
+    intent: Replace orders on an EMS
+    question: How do I replace orders already on an execution management system?
+  - id: cancel
+    intent: Cancel orders on an EMS
+    question: How do I cancel orders that are sitting on an execution management system?
+  phrasing_ops: 3
   slug: factset-orders-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Ozmosi API from Factset — 10 operation(s) for ozmosi.
   name: Factset Ozmosi API
+  phrasing_intents:
+  - id: getOzmosiClinicalTrialsDaily
+    intent: Download Ozmosi's daily clinical trial files
+    question: Where can I get Ozmosi's daily clinical trial files?
+  - id: getOzmosiDiseasesDaily
+    intent: Download Ozmosi's daily disease files
+    question: Where can I get Ozmosi's daily disease files?
+  - id: getOzmosiBiomarkersDaily
+    intent: Download Ozmosi's daily biomarker files
+    question: Where can I get Ozmosi's daily biomarker files?
+  - id: getOzmosiEndpointsDaily
+    intent: Download Ozmosi's daily primary endpoint files
+    question: Where can I get Ozmosi's daily primary endpoint files?
+  - id: getOzmosiPrimaryoutcomeDaily
+    intent: Download Ozmosi's daily primary outcome files
+    question: Where can I get Ozmosi's daily primary outcome files?
+  - id: getOzmosiOrangepurpleDaily
+    intent: Download Ozmosi's daily OrangePurple files
+    question: Where can I get Ozmosi's daily OrangePurple files?
+  - id: getOzmosiInterventionDaily
+    intent: Download Ozmosi's daily intervention files
+    question: Where can I get Ozmosi's daily intervention files?
+  - id: getOzmosiSponsorsDaily
+    intent: Download Ozmosi's daily sponsor files
+    question: Where can I get Ozmosi's daily sponsor files?
+  phrasing_ops: 10
   slug: factset-ozmosi-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Partners API from Factset — 3 operation(s) for partners.
   name: Factset Partners API
+  phrasing_intents:
+  - id: getOfsV2PartnersById
+    intent: Get one partner record
+    question: How do I look up a single partner record by its GUID?
+  - id: getOfsV2Partners
+    intent: List partner records
+    question: Which partners are listed on the Open FactSet Marketplace?
+  - id: postOfsV2PartnersSearch
+    intent: Search partner records
+    question: How do I search partners by name or description?
+  phrasing_ops: 3
   slug: factset-partners-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Path API from Factset — 10 operation(s) for path.
   name: Factset Path API
+  phrasing_intents:
+  - id: get/category/path/get
+    intent: Get the path from top level to a category
+    question: How do I find the path from the top-level category to a specific category?
+  phrasing_ops: 1
   slug: factset-path-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Peer List API from Factset — 1 operation(s) for peer list.
   name: Factset Peer List API
+  phrasing_intents:
+  - id: getPeerList
+    intent: Get a company's peer list
+    question: Who are the peers of a public company?
+  phrasing_ops: 1
   slug: factset-peer-list-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Per Share API from Factset — 1 operation(s) for per share.
   name: Factset Per Share API
+  phrasing_intents:
+  - id: getEstimatesPerShare
+    intent: Get per-share broker estimates
+    question: What is the consensus per-share estimate for a company?
+  phrasing_ops: 1
   slug: factset-per-share-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Portfolio API from Factset — 19 operation(s) for portfolio.
   name: Factset Portfolio API
+  phrasing_intents:
+  - id: post/portfolio/create
+    intent: Create a portfolio
+    question: How do I create a new portfolio for a client?
+  - id: post/portfolio/delete
+    intent: Delete a portfolio
+    question: How do I delete a portfolio I no longer need?
+  - id: get/portfolio/get
+    intent: Get a portfolio's details
+    question: What are the details of a specific portfolio?
+  - id: get/portfolio/list
+    intent: List portfolios with key figures
+    question: Which portfolios do I own and what are their key figures?
+  - id: post/portfolio/modify
+    intent: Modify a portfolio
+    question: How do I rename or change a portfolio's settings?
+  - id: post/portfolio/evaluation/list
+    intent: Evaluate a portfolio over time
+    question: How has a portfolio performed day by day, week by week or month by month?
+  - id: get/portfolio/name/list
+    intent: List portfolio names
+    question: What portfolio names do I have?
+  - id: post/portfolio/payout/create
+    intent: Add a payout to a portfolio
+    question: How do I add a dividend payout to a portfolio?
+  phrasing_ops: 19
   slug: factset-portfolio-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Positions API from Factset — 8 operation(s) for positions.
   name: Factset Positions API
+  phrasing_intents:
+  - id: post/watchlist/position/create
+    intent: Add a stock to a watchlist
+    question: How do I add a stock to my watchlist?
+  - id: post/watchlist/position/delete
+    intent: Remove a stock from a watchlist
+    question: How do I remove a stock from a watchlist?
+  - id: post/watchlist/position/get
+    intent: Get a watchlist position's details
+    question: What quantity and cost are tracked for a watchlist position?
+  - id: get/watchlist/position/list
+    intent: List the stocks in a watchlist
+    question: Which stocks are in my watchlist?
+  - id: post/watchlist/position/modify
+    intent: Edit a stock's comment on a watchlist
+    question: Can I change the comment on a watchlist position?
+  phrasing_ops: 5
   slug: factset-positions-api
-- baseURL: https://api.factset.com
-  baseurl_source: declared
-  description: The Prices API from Factset — 32 operation(s) for prices.
-  name: Factset Prices API
-  slug: factset-prices-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Private API from Factset — 4 operation(s) for private.
   name: Factset Private API
+  phrasing_intents:
+  - id: getUniverse
+    intent: Find the best match for one company name
+    question: Which company in FactSet's private markets database matches a name I give?
+  - id: getUniverseForList
+    intent: Match a list of company names
+    question: How do I find private company matches for a batch of names at once?
+  phrasing_ops: 2
   slug: factset-private-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Product Segments API from Factset — 1 operation(s) for product segments.
   name: Factset Product Segments API
+  phrasing_intents:
+  - id: getEstimatesProductSegments
+    intent: Get broker consensus estimates by product segment
+    question: What is the consensus analyst estimate for each product segment of a company?
+  phrasing_ops: 1
   slug: factset-product-segments-api
-- baseURL: https://api.factset.com
-  baseurl_source: declared
-  description: The Products API from Factset — 8 operation(s) for products.
-  name: Factset Products API
-  slug: factset-products-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Profile API from Factset — 1 operation(s) for profile.
   name: Factset Profile API
+  phrasing_intents:
+  - id: getProfileProfile
+    intent: Get an overview profile for a company
+    question: What does FactSet know about a public company's business overview?
+  phrasing_ops: 1
   slug: factset-profile-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Providers API from Factset — 1 operation(s) for providers.
   name: Factset Providers API
+  phrasing_intents:
+  - id: getServiceProviderConfig
+    intent: Get the SCIM server configuration
+    question: What SCIM configuration does the server publish?
+  phrasing_ops: 1
   slug: factset-providers-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Range API from Factset — 1 operation(s) for range.
   name: Factset Range API
+  phrasing_intents:
+  - id: getFundsReturnsRange
+    intent: Get a fund's return between two dates
+    question: What was the return of a fund between two dates?
+  - id: getFundsReturnsRangeForList
+    intent: Get returns for a list of funds over a date range
+    question: Can I get returns for many funds over a date range in one request?
+  phrasing_ops: 2
   slug: factset-range-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Recommendation List API from Factset — 2 operation(s) for recommendation list.
   name: Factset Recommendation List API
+  phrasing_intents:
+  - id: get/recommendationList/revision/get
+    intent: Get one revision of a recommendation list
+    question: What attributes were changed in a specific revision of a recommendation list?
+  - id: post/recommendationList/revision/list
+    intent: List revisions of a recommendation list
+    question: Which revisions exist for a recommendation list?
+  phrasing_ops: 2
   slug: factset-recommendation-list-api
-- baseURL: https://api.factset.com
-  baseurl_source: declared
-  description: The Recommendations API from Factset — 9 operation(s) for recommendations.
-  name: Factset Recommendations API
-  slug: factset-recommendations-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Refresh API from Factset — 3 operation(s) for refresh.
   name: Factset Refresh API
+  phrasing_intents:
+  - id: postWorkbook
+    intent: Upload a spreadsheet for refresh
+    question: How do I upload an Excel file so FactSet can refresh its =FDS codes?
+  - id: getStatusById
+    intent: Check a refresh job's status
+    question: Has my spreadsheet refresh finished yet?
+  - id: getFileById
+    intent: Download a completed refresh
+    question: Where do I download the calculated spreadsheet after a refresh?
+  phrasing_ops: 3
   slug: factset-refresh-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Related API from Factset — 1 operation(s) for related.
   name: Factset Related API
+  phrasing_intents:
+  - id: getRelatedFunds
+    intent: Get up to five related funds for each fund
+    question: Which funds are most similar to a given fund share class?
+  - id: getRelatedFundsForList
+    intent: Get related funds for a large list of funds
+    question: How do I find related funds for a long list of fund identifiers?
+  phrasing_ops: 2
   slug: factset-related-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Relationship API from Factset — 3 operation(s) for relationship.
   name: Factset Relationship API
+  phrasing_intents:
+  - id: GetRelationshipCategories
+    intent: List relationship categories
+    question: Which relationship categories are configured in my group?
+  - id: CreateRelationshipCategory
+    intent: Create a relationship category
+    question: How do I add a new relationship category?
+  - id: UpdateRelationshipCategoryOrder
+    intent: Reorder relationship categories
+    question: How do I change the order of relationship categories?
+  - id: EditRelationshipCategory
+    intent: Edit a relationship category
+    question: How do I rename an existing relationship category?
+  - id: DeleteRelationshipCategory
+    intent: Delete a relationship category
+    question: How do I delete a relationship category?
+  phrasing_ops: 5
   slug: factset-relationship-api
-- baseURL: https://api.factset.com
-  baseurl_source: declared
-  description: The Relationships API from Factset — 12 operation(s) for relationships.
-  name: Factset Relationships API
-  slug: factset-relationships-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Reports API from Factset — 6 operation(s) for reports.
   name: Factset Reports API
+  phrasing_intents:
+  - id: getAllReportDefinitions
+    intent: List report definitions
+    question: Which report definitions can I access in Vermilion?
+  phrasing_ops: 1
   slug: factset-reports-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Resources API from Factset — 6 operation(s) for resources.
   name: Factset Resources API
+  phrasing_intents:
+  - id: getOfsV2ResourcesById
+    intent: Get one resource record
+    question: Can I look up a single resource record by its GUID?
+  - id: getOfsV2Resources
+    intent: List resource records
+    question: Which resource records are available in the Open FactSet Marketplace?
+  - id: postOfsV2ResourcesSearch
+    intent: Search resource records
+    question: How do I find resources matching a keyword?
+  - id: getOfsV2ResourcesSectionsById
+    intent: Get one resources section
+    question: Can I look up a resources section by its GUID?
+  - id: getOfsV2ResourcesSections
+    intent: List resources sections
+    question: Which sections organize the resources catalog?
+  - id: postOfsV2ResourcesSectionsSearch
+    intent: Search resources sections
+    question: How do I find resources sections by keyword?
+  phrasing_ops: 6
   slug: factset-resources-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Result API from Factset — 10 operation(s) for result.
   name: Factset Result API
+  phrasing_intents:
+  - id: getChatResult
+    intent: Get the completed response to a query
+    question: Where do I get the final answer to a question I sent to FactSet?
+  phrasing_ops: 1
   slug: factset-result-api
-- baseURL: https://api.factset.com
-  baseurl_source: declared
-  description: The Returns API from Factset — 9 operation(s) for returns.
-  name: Factset Returns API
-  slug: factset-returns-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: These endpoints refer to specific runs for a PRB job
   name: Factset Runs API
+  phrasing_intents:
+  - id: startJobRun
+    intent: Trigger a portfolio reporting job
+    question: How do I kick off a portfolio reporting batch job?
+  - id: checkRunStatus
+    intent: Check a portfolio reporting job's status
+    question: Has my portfolio reporting job finished?
+  phrasing_ops: 2
   slug: factset-runs-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Schemas API from Factset — 2 operation(s) for schemas.
   name: Factset Schemas API
+  phrasing_intents:
+  - id: getSchemas
+    intent: List SCIM schemas
+    question: What SCIM schemas are available for provisioning users?
+  - id: getSchemasById
+    intent: Get one SCIM schema
+    question: What attributes does a particular SCIM schema define?
+  phrasing_ops: 2
   slug: factset-schemas-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: Scripts Asia API provides access to Asia Pacific regional collected transcripts.
   name: Factset Scripts Asia API
+  phrasing_intents:
+  - id: getScriptsAsiaFiles
+    intent: List Asia earnings call transcripts
+    question: Which company earnings calls are available from Scripts Asia?
+  phrasing_ops: 1
   slug: factset-scripts-asia-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Search API from Factset — 26 operation(s) for search.
   name: Factset Search API
+  phrasing_intents:
+  - id: getFilings
+    intent: Search filings by symbol, date and form
+    question: How do I find EDGAR filings for a company between two dates?
+  phrasing_ops: 1
   slug: factset-search-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: Access business and geographic segment data including revenue, operating income, assets, depreciation, and capital expenditures by segment.
   name: Factset Segments API
+  phrasing_intents:
+  - id: getFdsSegments
+    intent: Get company segment data for tickers
+    question: How do I get business and geographic segment revenue for a list of tickers?
+  - id: getFdsSegmentsForList
+    intent: Get segment data for a list of companies
+    question: Can I send a list of companies in a POST body to get their segment data?
+  phrasing_ops: 2
   slug: factset-segments-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Sentiments API from Factset — 1 operation(s) for sentiments.
   name: Factset Sentiments API
+  phrasing_intents:
+  - id: GetSentiments
+    intent: List sentiment settings
+    question: What sentiment settings are configured for my research notes?
+  phrasing_ops: 1
   slug: factset-sentiments-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Series API from Factset — 12 operation(s) for series.
   name: Factset Series API
+  phrasing_intents:
+  - id: getTimeSeriesData
+    intent: Get time-series data for identifiers
+    question: How do I pull daily stock prices for a list of tickers over a date range?
+  - id: getTimeSeriesDataForList
+    intent: Post formulas and identifiers for time-series data
+    question: Can I send a list of tickers and formulas in a POST body to get time-series data?
+  phrasing_ops: 2
   slug: factset-series-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Snapshots API from Factset — 4 operation(s) for snapshots.
   name: Factset Snapshots API
+  phrasing_intents:
+  - id: getFundsReturnsSnapshot
+    intent: Get fund returns over horizons as of a date
+    question: What return has a fund posted over one year as of a given date?
+  - id: getFundsReturnsSnapshotForList
+    intent: Get fund returns across preset time horizons
+    question: How do I see one-week through five-year returns for a batch of funds as of a past date?
+  phrasing_ops: 2
   slug: factset-snapshots-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Source of Capital API from Factset — 1 operation(s) for source of capital.
   name: Factset Source of Capital API
+  phrasing_intents:
+  - id: getSourceOfCapital
+    intent: Get a company's source of capital
+    question: Where does a company get its funding from?
+  phrasing_ops: 1
   slug: factset-source-of-capital-api
-- baseURL: https://api.factset.com
-  baseurl_source: declared
-  description: The Status API from Factset — 20 operation(s) for status.
-  name: Factset Status API
-  slug: factset-status-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Stock API from Factset — 16 operation(s) for stock.
   name: Factset Stock API
+  phrasing_intents:
+  - id: get/stock/recommendation/aggregate/get
+    intent: Get target price and analyst recommendations for a stock
+    question: What is the consensus analyst target price for a stock?
+  - id: get/stock/recommendation/aggregate/history/list
+    intent: Get historical analyst recommendations and target prices
+    question: How has the analyst consensus target price for a stock changed over time?
+  - id: get/stock/owner/list
+    intent: List the top owners of a company's shares
+    question: Who are the top 20 owners of a company's shares?
+  - id: get/stock/composite/profile/getByNotation
+    intent: Get a stock's profile and issuing company
+    question: What are the key elements of a stock's profile and its issuing company?
+  - id: post/stock/dividend/list
+    intent: List dividends for a stock
+    question: What dividends has a company paid over a period?
+  - id: get/stock/dividend/type/list
+    intent: List dividend types
+    question: What types of dividends exist, like cash, stock or special?
+  - id: get/stock/notation/keyFigures/benchmark/month/1/get
+    intent: Get a stock's EOD key figures for one month
+    question: What were a stock's key figures at the end of each day over the last month?
+  - id: get/stock/notation/keyFigures/benchmark/week/1/get
+    intent: Get a stock's benchmark key figures for a week
+    question: Where can I get a stock's EOD benchmark key figures for the past week?
+  phrasing_ops: 16
   slug: factset-stock-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Street Account API from Factset — 8 operation(s) for street account.
   name: Factset Street Account API
+  phrasing_intents:
+  - id: getStreetAccountViews
+    intent: List saved StreetAccount views
+    question: Which saved views have I created in StreetAccount?
+  - id: createStreetAccountView
+    intent: Create a saved StreetAccount view
+    question: How do I save a new StreetAccount view of watchlists and tickers?
+  - id: editStreetAccountView
+    intent: Edit a saved StreetAccount view
+    question: How do I change the criteria of a saved StreetAccount view?
+  - id: deleteStreetAccountView
+    intent: Delete a saved StreetAccount view
+    question: How do I delete a StreetAccount view I no longer use?
+  - id: getStreetAccountFilters
+    intent: List StreetAccount filters
+    question: What watchlists and sectors can I filter StreetAccount headlines by?
+  phrasing_ops: 5
   slug: factset-street-account-api
-- baseURL: https://api.factset.com
-  baseurl_source: declared
-  description: The Structure API from Factset — 2 operation(s) for structure.
-  name: Factset Structure API
-  slug: factset-structure-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Subjects API from Factset — 2 operation(s) for subjects.
   name: Factset Subjects API
+  phrasing_intents:
+  - id: GetSubjects
+    intent: List IRN subjects
+    question: Which subjects are configured for internal research notes?
+  - id: GetSubject
+    intent: Get an IRN subject
+    question: What are the details of one IRN subject?
+  phrasing_ops: 2
   slug: factset-subjects-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Summarization API from Factset — 4 operation(s) for summarization.
   name: Factset Summarization API
+  phrasing_intents:
+  - id: summarizationHeadline
+    intent: Generate a headline from text
+    question: Can I get a short headline summarizing a news article?
+  - id: summarizationHeadlineAndSummary
+    intent: Summarize text and give a headline
+    question: Can I get both a headline and a paragraph summary of the same text?
+  - id: summarizationSummary
+    intent: Summarize text to a paragraph
+    question: How do I shorten a long article to a paragraph?
+  - id: summarizationResult
+    intent: Get a summarization job result
+    question: How do I fetch the headline and summary from a summarization job I started?
+  phrasing_ops: 4
   slug: factset-summarization-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Summary API from Factset — 1 operation(s) for summary.
   name: Factset Summary API
+  phrasing_intents:
+  - id: getFundsSummary
+    intent: Get basic reference data for funds
+    question: What is the country domicile and share class of a mutual fund?
+  - id: getFundsSummaryForList
+    intent: Look up reference data for many funds at once
+    question: Can I get reference data for a large list of funds in one request?
+  phrasing_ops: 2
   slug: factset-summary-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Symbology API from Factset — 2 operation(s) for symbology.
   name: Factset Symbology API
+  phrasing_intents:
+  - id: identifierResolution
+    intent: Resolve one symbol to others
+    question: How do I get a CUSIP from a ticker symbol?
+  - id: batchIdentifierResolution
+    intent: Resolve many symbols in one request
+    question: Can I resolve a batch of tickers to ISINs in a single request?
+  - id: historicalIdentifierResolution
+    intent: Get a symbol's history
+    question: What was a company's ticker in the past?
+  - id: batchHistoricalIdentifierResolution
+    intent: Batch historical symbol resolution
+    question: Can I resolve a batch of symbols to historical identifiers?
+  phrasing_ops: 4
   slug: factset-symbology-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The System API from Factset — 4 operation(s) for system.
   name: Factset System API
+  phrasing_intents:
+  - id: get/category/system/get
+    intent: Get a category system
+    question: What details are available for one entitled category system?
+  - id: get/category/system/list
+    intent: List entitled category systems
+    question: Which category systems am I entitled to?
+  - id: get/category/system/type/list
+    intent: List category system types
+    question: What category system types exist?
+  phrasing_ops: 3
   slug: factset-system-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Table API from Factset — 1 operation(s) for table.
   name: Factset Table API
+  phrasing_intents:
+  - id: getEstimateTablesTable
+    intent: Get a company's interim or annual estimates
+    question: What does a company's annual estimate line item look like over time?
+  phrasing_ops: 1
   slug: factset-table-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Teams API from Factset — 2 operation(s) for teams.
   name: Factset Teams API
+  phrasing_intents:
+  - id: GetTeams
+    intent: List internal research note teams
+    question: Which teams have internal research notes configured?
+  - id: GetTeam
+    intent: Get an internal research note team
+    question: What are the details of one IRN team?
+  phrasing_ops: 2
   slug: factset-teams-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Template List API from Factset — 1 operation(s) for template list.
   name: Factset Template List API
+  phrasing_intents:
+  - id: getV1TemplateList
+    intent: List available report templates
+    question: Which report templates can I compile into a PDF?
+  phrasing_ops: 1
   slug: factset-template-list-api
-- baseURL: https://api.factset.com
-  baseurl_source: declared
-  description: The Themes API from Factset — 3 operation(s) for themes.
-  name: Factset Themes API
-  slug: factset-themes-api
-- baseURL: https://api.factset.com
-  baseurl_source: declared
-  description: The Transactions API from Factset — 1 operation(s) for transactions.
-  name: Factset Transactions API
-  slug: factset-transactions-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Upload Custom Document API from Factset — 1 operation(s) for upload custom document.
   name: Factset Upload Custom Document API
+  phrasing_intents:
+  - id: postV1UploadCustomDocument
+    intent: Upload a custom document for a book
+    question: How do I add a third-party document to my BookBuilder PDF?
+  phrasing_ops: 1
   slug: factset-upload-custom-document-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The User API from Factset — 5 operation(s) for user.
   name: Factset User API
+  phrasing_intents:
+  - id: getUserById
+    intent: Get a VRS user by ID
+    question: How do I look up a user in the Vermilion Reporting Suite by their ID?
+  - id: deleteUserById
+    intent: Delete a VRS user
+    question: How do I delete a VRS user so they are marked deleted in the database?
+  - id: patchUserById
+    intent: Add or remove VRS user attributes
+    question: How do I add a phone number to a VRS user without replacing the rest of their attributes?
+  - id: updateUserById
+    intent: Replace a VRS user credentials
+    question: Can I update the login and phone number of a VRS user?
+  phrasing_ops: 4
   slug: factset-user-api
-- baseURL: https://api.factset.com
-  baseurl_source: declared
-  description: The Users API from Factset — 5 operation(s) for users.
-  name: Factset Users API
-  slug: factset-users-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Valuation API from Factset — 1 operation(s) for valuation.
   name: Factset Valuation API
+  phrasing_intents:
+  - id: getEstimatesValuation
+    intent: Get valuation ratios from broker estimates
+    question: What valuation ratios does FactSet calculate from broker consensus estimates?
+  phrasing_ops: 1
   slug: factset-valuation-api
 - baseURL: https://api.factset.com
   baseurl_source: declared
   description: The Watchlist API from Factset — 10 operation(s) for watchlist.
   name: Factset Watchlist API
+  phrasing_intents:
+  - id: post/watchlist/create
+    intent: Create a watchlist
+    question: How do I create a watchlist to track a set of stocks?
+  - id: post/watchlist/delete
+    intent: Delete a watchlist
+    question: How do I remove a watchlist I no longer track?
+  - id: get/watchlist/get
+    intent: Get a watchlist's details
+    question: What stocks are in a particular watchlist?
+  - id: get/watchlist/list
+    intent: List my watchlists
+    question: Which watchlists do I have?
+  phrasing_ops: 4
   slug: factset-watchlist-api
+- baseURL: https://api.factset.com/analytics/portfolio-metadata/v1
+  baseurl_source: declared
+  description: The Account API from Factset — 5 operation(s) for account.
+  name: Factset Account API
+  phrasing_intents:
+  - id: createAccountComposite
+    intent: Create an account composite
+    question: How do I create a composite account from metadata?
+  - id: listAccountComposite
+    intent: List account composites
+    question: Which account composites are stored under a given path?
+  - id: deleteAccountComposite
+    intent: Delete an account composite
+    question: How do I remove an account composite?
+  - id: readAccountComposite
+    intent: Read an account composite
+    question: What metadata is stored in a specific account composite?
+  - id: updateAccountComposite
+    intent: Update an account composite
+    question: Can I change the metadata of an existing account composite?
+  - id: createAccount
+    intent: Create a new account
+    question: How do I create a new account with a name and description?
+  - id: listAccount
+    intent: List accounts
+    question: Which accounts are stored under a given path?
+  - id: deleteAccount
+    intent: Delete a portfolio account
+    question: How do I permanently delete a single account from my FactSet portfolio metadata?
+  phrasing_ops: 11
+  slug: factset-account-api
 - baseURL: https://api.factset.com
+  baseurl_source: declared
+  description: The Accounts API from Factset — 6 operation(s) for accounts.
+  name: Factset Accounts API
+  phrasing_intents:
+  - id: getAccounts
+    intent: List accounts and sub-directories in a directory
+    question: What ACCT and ACTM files are in a directory?
+  - id: createOrUpdateModelAccount
+    intent: Create or update a model account
+    question: How do I create a model account with its data?
+  - id: deleteAModelAccount
+    intent: Delete a model account
+    question: How do I delete a model account?
+  - id: getAccount
+    intent: Get a model account's underlying data
+    question: How do I read the full underlying data of a model account?
+  - id: deleteModelAccountBySymbol
+    intent: Delete entries for a symbol in a model account
+    question: How do I delete all entries for one symbol in a model account?
+  - id: getAccountForSymbol
+    intent: Get a model account's data for one symbol
+    question: How do I read a model account's data for a single stock symbol?
+  - id: deleteModelAccountByDate
+    intent: Delete a model account's entries for a date
+    question: How do I clear all entries of a model account for a single date?
+  - id: getAccountForDate
+    intent: Get a model account's holdings for a date
+    question: What were the holdings of a portfolio model account on a given date?
+  phrasing_ops: 10
+  slug: factset-accounts-api
+- baseURL: https://api.factset.com
+  baseurl_source: declared
+  description: The Adaptive API from Factset — 3 operation(s) for adaptive.
+  name: Factset Adaptive API
+  phrasing_intents:
+  - id: searchForAdaptiveCardAnswer
+    intent: Get an answer as an Adaptive Card
+    question: Can I get a FactSet answer back as an Adaptive Card?
+  - id: getEventAdaptiveCards
+    intent: List Adaptive Cards for signal events
+    question: Can I get Adaptive Cards for events in a portfolio?
+  - id: postEventAdaptiveCards
+    intent: Search Adaptive Cards for signal events
+    question: Can I search Adaptive Cards for events by signal ID?
+  - id: getEventAdaptiveCardById
+    intent: Get one Adaptive Card by event ID
+    question: Can I fetch a single Adaptive Card for one signal event?
+  phrasing_ops: 4
+  slug: factset-adaptive-api
+- baseURL: https://api.factset.com
+  baseurl_source: declared
+  description: The Analytics API from Factset — 101 operation(s) for analytics.
+  name: Factset Analytics API
+  slug: factset-analytics-api
+- baseURL: https://api.factset.com/research/irn
+  baseurl_source: declared
+  description: The Attachment API from Factset — 6 operation(s) for attachment.
+  name: Factset Attachment API
+  phrasing_intents:
+  - id: DownloadAttachment
+    intent: Download an attachment from a meeting
+    question: How do I download a file attached to a meeting?
+  - id: DownloadCommentAttachmentForComment
+    intent: Download an attachment from a meeting comment
+    question: How do I download a file attached to a comment on a meeting?
+  - id: SoftDeleteMeetingAttachment
+    intent: Delete an attachment from a meeting
+    question: How do I remove a file from a meeting?
+  - id: DownloadAttachment
+    intent: Download an attachment from a note
+    question: How do I download a file attached to a note?
+  - id: DownloadCommentAttachmentForComment
+    intent: Download a comment attachment
+    question: How do I download an attachment attached to a comment on an IRN note?
+  - id: SoftDeleteNoteAttachment
+    intent: Delete an attachment from a note
+    question: How do I remove a file from a note?
+  phrasing_ops: 6
+  slug: factset-attachment-api
+- baseURL: https://api.factset.com/research/irn
+  baseurl_source: declared
+  description: The Attachments API from Factset — 4 operation(s) for attachments.
+  name: Factset Attachments API
+  phrasing_intents:
+  - id: GetAttachments
+    intent: List attachments on a meeting
+    question: Which files are attached to a board meeting?
+  - id: CreateAttachment
+    intent: Attach a file to a meeting
+    question: How do I attach a file to a board meeting?
+  - id: GetCommentAttachments
+    intent: List attachments on a meeting comment
+    question: Which files are attached to a comment on a meeting?
+  - id: CreateCommentAttachment
+    intent: Attach a file to a comment on a meeting
+    question: How do I attach a file to a comment in a meeting?
+  - id: GetAttachments
+    intent: List attachments on a note
+    question: Which files are attached to a note?
+  - id: CreateAttachment
+    intent: Attach a file to a note
+    question: How do I attach a file to a note?
+  - id: GetCommentAttachments
+    intent: List attachments on a note comment
+    question: Which files are attached to a comment on a note?
+  - id: CreateCommentAttachment
+    intent: Attach a file to a comment on a note
+    question: How do I attach a file to a comment on an IRN note?
+  phrasing_ops: 8
+  slug: factset-attachments-api
+- baseURL: https://api.factset.com/formula-api
+  baseurl_source: declared
+  description: The Batch API from Factset — 6 operation(s) for batch.
+  name: Factset Batch API
+  phrasing_intents:
+  - id: getBatchStatus
+    intent: Check the status of a Formula API batch request
+    question: Has my long-running Formula API batch request finished yet?
+  - id: getBatchStatusWithPost
+    intent: Check Formula API batch status via POST
+    question: Can I check a Formula API batch status with a POST body instead of a query?
+  - id: getBatchData
+    intent: Get results of a Formula API batch request
+    question: Where do I download the results of a Formula API batch request?
+  - id: getBatchDataWithPost
+    intent: Get Formula API batch results via POST
+    question: Is there a POST version of the Formula API batch results endpoint?
+  - id: getBatchStatus
+    intent: Check a global prices batch request status
+    question: Has my global prices batch request finished?
+  - id: getBatchData
+    intent: Get global prices batch results
+    question: Where do I download the results of a global prices batch request?
+  - id: getBatchStatus
+    intent: Check a batch request status (v1)
+    question: What is the status of a batch request using the v1 endpoint?
+  - id: getBatchStatusWithPost
+    intent: Check a batch request status with a POST body (v1)
+    question: Can I check a v1 batch request status by posting its id in the body?
+  phrasing_ops: 10
+  slug: factset-batch-api
+- baseURL: https://api.factset.com/content
+  baseurl_source: declared
+  description: The Benchmark API from Factset — 2 operation(s) for benchmark.
+  name: Factset Benchmark API
+  phrasing_intents:
+  - id: getFundsBenchmarkDetails
+    intent: Get a fund's benchmark IDs
+    question: Which index is a fund's primary benchmark?
+  - id: getFundsBenchmarkDetailsForList
+    intent: Get benchmark IDs for many funds
+    question: Can I look up benchmark IDs for a large list of funds at once?
+  - id: post/instrument/benchmark/list
+    intent: List benchmarks for a financial instrument
+    question: What benchmarks are used for a stock or fund?
+  phrasing_ops: 3
+  slug: factset-benchmark-api
+- baseURL: https://api.factset.com/wealth/v3
+  baseurl_source: declared
+  description: The Code API from Factset — 5 operation(s) for code.
+  name: Factset Code API
+  phrasing_intents:
+  - id: get/instrument/exchangeRate/getByISOCode
+    intent: Get an exchange rate by ISO code
+    question: What is the exchange rate between USD and EUR?
+  - id: getDataSourceByCode
+    intent: Get a datasource by code
+    question: How do I look up a datasource's details from its code?
+  - id: getDataSourceData
+    intent: Get data for a datasource
+    question: How do I pull the actual data rows from a datasource?
+  - id: getEntityValuesByCode
+    intent: Get values for an entity
+    question: What values are stored for a given entity?
+  - id: getReportDefinitionByCode
+    intent: Get a report definition by code
+    question: How do I fetch the definition of a report?
+  phrasing_ops: 5
+  slug: factset-code-api
+- baseURL: https://api.factset.com/research/irn
+  baseurl_source: declared
+  description: The Comments API from Factset — 4 operation(s) for comments.
+  name: Factset Comments API
+  phrasing_intents:
+  - id: GetComments
+    intent: List comments on a meeting
+    question: What comments have been posted on a board meeting?
+  - id: CreateComment
+    intent: Post a comment on a meeting
+    question: How do I add a comment to a board meeting?
+  - id: GetComment
+    intent: Get one comment on a meeting
+    question: Who wrote a specific comment on a meeting?
+  - id: PatchComment
+    intent: Edit a comment on a meeting
+    question: Can I correct a typo in a comment on a meeting?
+  - id: DeleteComment
+    intent: Delete a comment from a meeting
+    question: How do I remove a comment from a board meeting?
+  - id: GetComments
+    intent: List comments on a note
+    question: What comments have been left on a research note?
+  - id: CreateComment
+    intent: Post a comment on a note
+    question: How do I comment on a research note?
+  - id: GetComment
+    intent: Get one comment on a note
+    question: Who wrote a specific comment on a note?
+  phrasing_ops: 10
+  slug: factset-comments-api
+- baseURL: https://api.factset.com/wealth/v1
+  baseurl_source: declared
+  description: The Company API from Factset — 10 operation(s) for company.
+  name: Factset Company API
+  phrasing_intents:
+  - id: get/company/logo/get
+    intent: Get company logo URLs
+    question: Where can I get transparent company logos in different sizes?
+  - id: getV1CompanyByComponentAdaptiveCard
+    intent: Get several company digital cards as adaptive cards
+    question: Can I fetch multiple company digital cards in Adaptive Card format at once?
+  - id: getV1CompanyByComponentAdaptiveCardById
+    intent: Get one company digital card as an adaptive card
+    question: How do I get a single company card in Adaptive Card format?
+  - id: getCompanyEvent
+    intent: List company events
+    question: What events are scheduled for a company?
+  - id: post/company/keyItems/current/getByInstrument
+    intent: Get current stock fundamentals
+    question: What are the latest fundamentals for a stock?
+  - id: post/company/keyItems/fiscalYear/listByInstrument
+    intent: Get stock fundamentals as of fiscal year end
+    question: What were a stock's fundamentals at the end of its fiscal year?
+  - id: post/company/estimates/listByInstrument
+    intent: Get stock estimates for fiscal years
+    question: What are the estimated figures for a stock's future fiscal years?
+  - id: get/company/board/listByInstrument
+    intent: List a company's boards and officers
+    question: Who sits on the board of a company?
+  phrasing_ops: 10
+  slug: factset-company-api
+- baseURL: https://api.factset.com/analytics/portfolio-metadata/v1
+  baseurl_source: declared
+  description: The Composite API from Factset — 3 operation(s) for composite.
+  name: Factset Composite API
+  phrasing_intents:
+  - id: readHoldingsComposite
+    intent: Read a holdings composite
+    question: How do I read the holdings composite for a portfolio?
+  - id: readReturnsComposite
+    intent: Read a returns composite
+    question: How do I read the returns composite for a portfolio?
+  - id: get/instrument/composite/get
+    intent: Get a composite instrument and its components
+    question: How do I get a composite index and its components?
+  phrasing_ops: 3
+  slug: factset-composite-api
+- baseURL: https://api.factset.com/research/irn
+  baseurl_source: declared
+  description: The Contact API from Factset — 8 operation(s) for contact.
+  name: Factset Contact API
+  phrasing_intents:
+  - id: GetContactCustomFields
+    intent: List contact custom fields
+    question: What custom fields are defined on contacts in my group?
+  - id: CreateContactCustomField
+    intent: Create a contact custom field
+    question: How do I add a new custom field to contacts?
+  - id: GetContactCustomField
+    intent: Get one contact custom field
+    question: What type and formula does a specific contact custom field have?
+  - id: PatchContactCustomField
+    intent: Edit a contact custom field
+    question: Can I change the formula on an existing contact custom field?
+  - id: DeleteContactCustomField
+    intent: Delete a contact custom field
+    question: How do I remove a custom field from contacts?
+  - id: GetContactRoles
+    intent: List contact roles
+    question: Which roles can I assign to contacts?
+  - id: CreateContactRole
+    intent: Create a contact role
+    question: How do I add a new role for contacts?
+  - id: GetContactTypes
+    intent: List contact types
+    question: What contact types are configured in my group?
+  phrasing_ops: 18
+  slug: factset-contact-api
+- baseURL: https://api.factset.com/research/irn
+  baseurl_source: declared
+  description: The Custom API from Factset — 14 operation(s) for custom.
+  name: Factset Custom API
+  phrasing_intents:
+  - id: GetCustomFields
+    intent: List custom fields
+    question: Which custom fields are defined in my IRN group?
+  - id: GetCustomSymbolCustomFields
+    intent: List custom fields on custom symbols
+    question: What custom fields are attached to custom symbols?
+  - id: CreateCustomSymbolCustomField
+    intent: Create a custom field on custom symbols
+    question: How do I add a new custom field to custom symbols?
+  - id: GetCustomSymbolCustomField
+    intent: Get a custom symbol custom field
+    question: What type and formula does a specific custom symbol field have?
+  - id: PatchCustomSymbolCustomField
+    intent: Edit a custom symbol custom field
+    question: Can I change the formula on an existing custom symbol field?
+  - id: DeleteCustomSymbolCustomField
+    intent: Delete a custom symbol custom field
+    question: How do I remove a custom field from custom symbols?
+  - id: GetCustomSymbolTypes
+    intent: List custom symbol types
+    question: Which custom symbol types exist in my group?
+  - id: CreateCustomSymbolType
+    intent: Create a custom symbol type
+    question: How do I define a new type for custom symbols?
+  phrasing_ops: 23
+  slug: factset-custom-api
+- baseURL: https://api.factset.com/analytics/portfolio-metadata/v1
+  baseurl_source: declared
+  description: The Data API from Factset — 4 operation(s) for data.
+  name: Factset Data API
+  phrasing_intents:
+  - id: readTradeData
+    intent: Read a trade data record
+    question: Can I read a single trade data record by its id?
+  - id: getDataDictionary
+    intent: List active signals
+    question: Which signals are currently active?
+  - id: getDataDictionaryById
+    intent: Get a signal's metadata and contract
+    question: What metadata and contract does a specific signal have?
+  - id: getAllDataSources
+    intent: List data sources for a tenant
+    question: Which data sources can I see as a user?
+  phrasing_ops: 4
+  slug: factset-data-api
+- baseURL: https://api.factset.com/research/irn
+  baseurl_source: declared
+  description: The Events API from Factset — 3 operation(s) for events.
+  name: Factset Events API
+  phrasing_intents:
+  - id: GetAllEvents
+    intent: List record events in a date range
+    question: What record events happened between two dates?
+  - id: getEventHeadlines
+    intent: Get headlines for Signals events
+    question: Can I get headline summaries for recent Signals events?
+  - id: postEventHeadlines
+    intent: Post a batch of Signals headlines
+    question: Can I fetch Signals headlines for up to 1,000 identifiers in one request?
+  - id: getEventDetails
+    intent: Get full details for Signals events
+    question: Can I get the full details behind Signals headlines?
+  - id: postEventDetails
+    intent: Post a batch of Signals event details
+    question: Can I fetch full Signals event details for up to 1,000 identifiers in one request?
+  phrasing_ops: 5
+  slug: factset-events-api
+- baseURL: https://api.factset.com/scim/v2/
+  baseurl_source: declared
+  description: The File API from Factset — 2 operation(s) for file.
+  name: Factset File API
+  phrasing_intents:
+  - id: getFileManagerAudit
+    intent: Get the file manager audit trail
+    question: Where can I see the audit trail of file manager activity?
+  - id: getReportFile
+    intent: Download a generated report file
+    question: How do I download the PDF generated by a report?
+  phrasing_ops: 2
+  slug: factset-file-api
+- baseURL: https://api.factset.com/research/news/v0
+  baseurl_source: declared
+  description: The Files API from Factset — 8 operation(s) for files.
+  name: Factset Files API
+  phrasing_intents:
+  - id: getStreetaccountHistoricalRequestFiles
+    intent: Request historical StreetAccount files
+    question: How do I request historical StreetAccount files for a date range?
+  - id: getStreetaccountHistoricalGetFiles
+    intent: Download historical StreetAccount files
+    question: How do I download the StreetAccount files after requesting them?
+  - id: requestTickHistoryLevel1Files
+    intent: Request Level 1 tick files
+    question: How do I request Level 1 tick-by-tick files?
+  - id: getLevel1FileStatus
+    intent: Check a Level 1 tick file request
+    question: Is my Level 1 tick file request ready?
+  - id: getTickHistoryLevel1Files
+    intent: Download Level 1 tick files
+    question: How do I download the Level 1 tick files once the request is ready?
+  - id: requestTickHistoryLeve2Files
+    intent: Request Level 2 tick files
+    question: How do I request Level 2 tick-by-tick files?
+  - id: getLevel2FileStatus
+    intent: Check a Level 2 file query
+    question: Has my Level 2 file query finished?
+  - id: getTickHistoryLevel2Files
+    intent: Download tick history files
+    question: Can I download the tick history files from a Level 2 query?
+  phrasing_ops: 8
+  slug: factset-files-api
+- baseURL: https://api.factset.com/scim/v2/
+  baseurl_source: declared
+  description: The Groups API from Factset — 4 operation(s) for groups.
+  name: Factset Groups API
+  phrasing_intents:
+  - id: getGroups
+    intent: List groups in the procurement system
+    question: Which procurement groups exist in FactSet?
+  - id: getGroupById
+    intent: Get a procurement group
+    question: What are the details of one procurement group?
+  - id: putGroupById
+    intent: Replace a procurement group
+    question: How do I overwrite a procurement group's members?
+  - id: patchGroupById
+    intent: Add, replace or remove attributes of a procurement group
+    question: Can I add a single attribute to a procurement group without resending it?
+  - id: getAllRoles
+    intent: List VRS roles
+    question: What VRS roles exist in the Veritas Risk Services tenant?
+  - id: createRole
+    intent: Create a VRS role
+    question: How do I create a new VRS role for a domain?
+  - id: getRoleById
+    intent: Get a VRS role
+    question: What are the details of one VRS role?
+  - id: deleteRoleById
+    intent: Delete a VRS role
+    question: How do I delete a VRS role?
+  phrasing_ops: 10
+  slug: factset-groups-api
+- baseURL: https://api.factset.com
+  baseurl_source: declared
+  description: The History API from Factset — 6 operation(s) for history.
+  name: Factset History API
+  phrasing_intents:
+  - id: get_TickHistory
+    intent: Get tick-by-tick trade history for a security
+    question: How do I pull every trade and quote for a ticker in the past year?
+  - id: getTickHistoryLasttrade
+    intent: Get the last trade before a time
+    question: What was the last trade before a given time?
+  - id: getTickHistoryQat
+    intent: Get the quote at a specific time
+    question: What was the quote at a particular time?
+  - id: getTickHistoryTradesattime
+    intent: Get trades before and after a time
+    question: What trades happened just before and after a given time?
+  - id: get/instrument/crossReference/history/getByISIN
+    intent: Get a security's ISIN translation history
+    question: How has a security's ISIN changed over time?
+  - id: get/instrument/crossReference/history/getByWKN
+    intent: Get a security's WKN translation history
+    question: How has a security's WKN changed over time?
+  phrasing_ops: 6
+  slug: factset-history-api
+- baseURL: https://api.factset.com/analytics/prb/v0
+  baseurl_source: declared
+  description: These endpoints relate to PRB jobs
+  name: Factset Jobs API
+  phrasing_intents:
+  - id: getDetailsForJob
+    intent: Get a PRB job's documents, tasks and runs
+    question: How do I see the documents and runs of a PRB job?
+  - id: GetAllActiveJobs
+    intent: List active jobs started by me
+    question: Which active jobs have I started?
+  - id: DeleteAllActiveJobs
+    intent: Delete all my active jobs
+    question: How do I clear every active job I started?
+  phrasing_ops: 3
+  slug: factset-jobs-api
+- baseURL: https://api.factset.com/bulk-documents/exchange-snapshot
+  baseurl_source: declared
+  description: The List Files API from Factset — 2 operation(s) for list files.
+  name: Factset List Files API
+  phrasing_intents:
+  - id: get-v1-list-files
+    intent: List hourly snapshot files for an exchange
+    question: Which hourly snapshot files are available for an exchange?
+  - id: get-v1-list-files
+    intent: List full and delta files for a schema or bundle
+    question: What full and delta files are available for a schema?
+  phrasing_ops: 2
+  slug: factset-list-files-api
+- baseURL: https://api.factset.com/content
+  baseurl_source: declared
+  description: The Managers API from Factset — 2 operation(s) for managers.
+  name: Factset Managers API
+  phrasing_intents:
+  - id: getFundsManagers
+    intent: Look up fund managers by id
+    question: How do I get the title and phone of a fund manager from its ticker?
+  - id: getFundsManagersForList
+    intent: Look up many fund managers at once
+    question: Can I look up fund managers for a long list of identifiers in one request?
+  - id: getFileManagerAudit
+    intent: Get file manager audit data
+    question: Where can I see the audit trail for file managers?
+  phrasing_ops: 3
+  slug: factset-managers-api
+- baseURL: https://api.factset.com/content
+  baseurl_source: declared
+  description: The Prices API from Factset — 9 operation(s) for prices.
+  name: Factset Prices API
+  phrasing_intents:
+  - id: getFundsPrices
+    intent: Get fund net asset values for a date range
+    question: Can I pull a fund's net asset value for a date range?
+  - id: getFundsPricesForList
+    intent: Get fund NAVs for a large list of funds
+    question: Can I fetch NAVs for a long list of funds in one request?
+  - id: get/prices/get
+    intent: Get the latest price for one notation
+    question: What is the latest price for a single stock or fund?
+  - id: get/prices/list
+    intent: Get latest prices for a list of notations
+    question: Can I get the latest price for several stocks at once?
+  - id: get/prices/orderbook/full/get
+    intent: Get the full order book for a notation
+    question: Can I see the full buy and sell book for a stock?
+  - id: post/prices/tradingSchedule/event/list
+    intent: List market-related events for a notation
+    question: When did a market open or close for a given stock?
+  - id: get/prices/tradingSchedule/event/type/list
+    intent: List trading schedule event types
+    question: What kinds of market events are defined, like open and close?
+  - id: post/prices/timeSeries/eod/list
+    intent: Get end-of-day time series for a notation
+    question: Can I get a time series of end-of-day prices for a stock?
+  phrasing_ops: 10
+  slug: factset-prices-api
+- baseURL: https://api.factset.com/RTDataModel
+  baseurl_source: declared
+  description: The Products API from Factset — 7 operation(s) for products.
+  name: Factset Products API
+  phrasing_intents:
+  - id: get_products
+    intent: List FactSet product codes
+    question: What product codes are available for data feeds?
+  - id: getOfsV2ProductsById
+    intent: Get one product record
+    question: How do I look up a single product record by its GUID?
+  - id: getOfsV2ProductsTypes
+    intent: List product types
+    question: What product types exist in the product catalog?
+  - id: getOfsV2Products
+    intent: List product records
+    question: Can I page through the product catalog?
+  - id: postOfsV2ProductsSearch
+    intent: Search product records
+    question: How do I search products by name or code?
+  - id: getProducts
+    intent: List products via the older Products endpoint
+    question: Can I filter products using the older Products endpoint?
+  - id: getProductsById
+    intent: Get one product via the older Products endpoint
+    question: How do I fetch a single product with the older Products endpoint?
+  phrasing_ops: 7
+  slug: factset-products-api
+- baseURL: https://api.factset.com/cognitive/nlp/v1
   baseurl_source: declared
   description: The Qn A API from Factset — 3 operation(s) for qn a.
   name: Factset Qn A API
+  phrasing_intents:
+  - id: qnaPostQuestion
+    intent: Ask an unstructured question to get an answer
+    question: How do I ask an AI question over plain text and get answer(s)?
+  - id: qnaGetAnswers
+    intent: Get the answers to a Q&A task
+    question: How do I fetch the answers to a Q&A task I submitted?
+  - id: qnaGetStatus
+    intent: Check the status of a Q&A task
+    question: Has my Q&A task finished yet?
+  phrasing_ops: 3
   slug: factset-qn-a-api
-artifact_total: 5686
+- baseURL: https://api.factset.com/research/irn
+  baseurl_source: declared
+  description: The Recommendations API from Factset — 4 operation(s) for recommendations.
+  name: Factset Recommendations API
+  phrasing_intents:
+  - id: GetRecommendations
+    intent: List all recommendation lists
+    question: What recommendation lists exist in FactSet?
+  - id: get/recommendationList/get
+    intent: Get a recommendation list and its active revision
+    question: What is the active revision of a recommendation list?
+  - id: get/recommendationList/search
+    intent: Search recommendation lists
+    question: Which recommendation lists match a name?
+  - id: get/recommendationList/revision/search
+    intent: Search revisions of a recommendation list
+    question: Which revisions exist for a recommendation list?
+  phrasing_ops: 4
+  slug: factset-recommendations-api
+- baseURL: https://api.factset.com/research/irn
+  baseurl_source: declared
+  description: The Relationships API from Factset — 8 operation(s) for relationships.
+  name: Factset Relationships API
+  phrasing_intents:
+  - id: GetRelationships
+    intent: List contact relationship types
+    question: Which relationship types are configured in my group?
+  - id: CreateContactRelationshipType
+    intent: Create a contact relationship type
+    question: How do I create a new relationship type between contacts?
+  - id: GetSymbolsRelationships
+    intent: List symbol relationship types
+    question: What symbol relationship types are defined?
+  - id: CreateSymbolRelationshipType
+    intent: Create a symbol relationship type
+    question: How do I define a parent-child relationship between symbols?
+  - id: EditRelationship
+    intent: Edit a contact relationship type
+    question: Can I rename an existing contact relationship type?
+  - id: DeleteRelationship
+    intent: Delete a contact relationship type
+    question: How do I remove a contact relationship type?
+  - id: EditSymbolsRelationship
+    intent: Edit a symbol relationship type
+    question: Can I change the parent-to-child name of a symbol relationship type?
+  - id: DeleteSymbolsRelationship
+    intent: Delete a symbol relationship type
+    question: How do I delete a symbol relationship type?
+  phrasing_ops: 13
+  slug: factset-relationships-api
+- baseURL: https://api.factset.com/content
+  baseurl_source: declared
+  description: The Returns API from Factset — 4 operation(s) for returns.
+  name: Factset Returns API
+  phrasing_intents:
+  - id: getFundsReturns
+    intent: Get a fund's return series over a date range
+    question: Can I get a fund's daily total return series for a date range?
+  - id: getFundsReturnsForList
+    intent: Get returns for a large list of funds
+    question: Can I request returns for a long list of funds in one request?
+  - id: getFundsReturnsSnapshot
+    intent: Get a fund's return snapshots as of a date
+    question: What were a fund's one-year and three-year returns as of a past date?
+  - id: getFundsReturnsSnapshotForList
+    intent: Get return snapshots for a large list of funds
+    question: Can I get return snapshots for a long list of funds in one request?
+  - id: getFundsReturnsRange
+    intent: Get a fund's return between two dates
+    question: What was a fund's return between two specific dates?
+  - id: getFundsReturnsRangeForList
+    intent: Get returns for a large list of funds over a date range
+    question: Can I get a single return value for a long list of funds over a date range?
+  - id: readReturns
+    intent: Read a fund returns record
+    question: Can I look up a single fund returns record by id?
+  phrasing_ops: 7
+  slug: factset-returns-api
+- baseURL: https://api.factset.com/conversational/v0
+  baseurl_source: declared
+  description: The Status API from Factset — 3 operation(s) for status.
+  name: Factset Status API
+  phrasing_intents:
+  - id: getChatStatus
+    intent: Check a chat response's status
+    question: Has my chat response finished generating?
+  - id: getStatuses
+    intent: Check fund coverage and database availability
+    question: Is a fund still active and available in the database?
+  - id: getStatusesForList
+    intent: Check coverage for many funds at once
+    question: Can I check database availability for a large list of funds in one request?
+  - id: PollCalculate
+    intent: Check a screening job's status
+    question: Has my screening calculation finished?
+  phrasing_ops: 4
+  slug: factset-status-api
+- baseURL: https://api.factset.com/report/entity/v1
+  baseurl_source: declared
+  description: The Structure API from Factset — 2 operation(s) for structure.
+  name: Factset Structure API
+  phrasing_intents:
+  - id: getEntityStructureStructure
+    intent: Get the full entity tree for a company
+    question: How do I get the full entity tree for a company ticker?
+  - id: getRbicsStructure
+    intent: Get the RBICS taxonomy structure
+    question: What does the full RBICS taxonomy structure look like?
+  - id: getRbicsStructureForList
+    intent: Get RBICS structure for a list of IDs
+    question: Can I look up many RBICS IDs at once?
+  phrasing_ops: 3
+  slug: factset-structure-api
+- baseURL: https://api.factset.com/cognitive/nlp/v1
+  baseurl_source: declared
+  description: The Themes API from Factset — 3 operation(s) for themes.
+  name: Factset Themes API
+  phrasing_intents:
+  - id: themesExtractThemes
+    intent: Extract themes from text
+    question: How do I extract themes from a block of text?
+  - id: getThemes
+    intent: List signal themes
+    question: What signal themes are available to tag text with?
+  - id: themesGetThemes
+    intent: Get theme extraction results
+    question: Where do I fetch the themes and sentiments extracted from my text?
+  - id: themesGetStatus
+    intent: Check a theme extraction job's status
+    question: Is my theme extraction job done yet?
+  phrasing_ops: 4
+  slug: factset-themes-api
+- baseURL: https://api.factset.com/analytics/dsotm/v1
+  baseurl_source: declared
+  description: The Transactions API from Factset — 1 operation(s) for transactions.
+  name: Factset Transactions API
+  phrasing_intents:
+  - id: sendTransactions
+    intent: Push transaction data into FactSet
+    question: How do I push my own execution, placement or order data into FactSet?
+  - id: getTransactions
+    intent: Get a company's transactions
+    question: What transactions has a company executed, like dividends or stock splits?
+  phrasing_ops: 2
+  slug: factset-transactions-api
+- baseURL: https://api.factset.com/research/irn
+  baseurl_source: declared
+  description: The Users API from Factset — 4 operation(s) for users.
+  name: Factset Users API
+  phrasing_intents:
+  - id: GetAssignedFactSetUsers
+    intent: List all assigned FactSet users
+    question: Which FactSet users have been assigned to my account?
+  - id: getUsers
+    intent: Search FactSet users
+    question: How do I find FactSet users whose email matches a pattern?
+  - id: postUsers
+    intent: Create a FactSet user
+    question: How do I add a new user to FactSet with a username and email?
+  - id: getUsersById
+    intent: Get one FactSet user
+    question: What are the details of a single FactSet user?
+  - id: putUsersById
+    intent: Replace a FactSet user
+    question: How do I overwrite a FactSet user's name and email?
+  - id: patchUsersById
+    intent: Patch a FactSet user
+    question: How do I change just a FactSet user's phone number?
+  - id: deleteUsersById
+    intent: Delete a FactSet user
+    question: How do I remove a FactSet user?
+  - id: getAllUsers
+    intent: List VRS users
+    question: Which VRS users exist in FactSet?
+  phrasing_ops: 9
+  slug: factset-users-api
+artifact_total: 5799
 collections:
 - collection_type: postman
   name: Factset Analytics Datastore About API
@@ -4034,6 +6590,344 @@ collections:
   name: Factset Analytics Datastore About Year API
   slug: open-factset-year-api
 common:
+- group: design
+  href: https://artifacts.apis.io/factset/rules/factset-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/factset-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/factset/rules/factset-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/factset-rules.yml
+- group: design
+  href: https://artifacts.apis.io/factset/rules/factset-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/factset-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/factset/json-ld/factset-watchlist-for-digital-portals-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/factset-watchlist-for-digital-portals-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/factset/json-ld/factset-vermilion-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/factset-vermilion-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/factset/json-ld/factset-vault-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/factset-vault-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/factset/json-ld/factset-universal-screening-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/factset-universal-screening-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/factset/json-ld/factset-tick-history-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/factset-tick-history-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/factset/json-ld/factset-terms-and-conditions-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/factset-terms-and-conditions-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/factset/json-ld/factset-symbology-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/factset-symbology-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/factset/json-ld/factset-streetaccount-news-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/factset-streetaccount-news-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/factset/json-ld/factset-spar-engine-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/factset-spar-engine-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/factset/json-ld/factset-signals-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/factset-signals-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/factset/json-ld/factset-security-modeling-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/factset-security-modeling-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/factset/json-ld/factset-securitized-derivatives-for-digital-portals-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/factset-securitized-derivatives-for-digital-portals-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/factset/json-ld/factset-search-answers-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/factset-search-answers-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/factset/json-ld/factset-recommendation-list-for-digital-portals-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/factset-recommendation-list-for-digital-portals-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/factset/json-ld/factset-real-time-time-series-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/factset-real-time-time-series-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/factset/json-ld/factset-real-time-quotes-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/factset-real-time-quotes-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/factset/json-ld/factset-real-time-price-alerting-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/factset-real-time-price-alerting-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/factset/json-ld/factset-real-time-news-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/factset-real-time-news-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/factset/json-ld/factset-rbics-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/factset-rbics-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/factset/json-ld/factset-quant-engine-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/factset-quant-engine-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/factset/json-ld/factset-publisher-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/factset-publisher-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/factset/json-ld/factset-programmatic-environment-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/factset-programmatic-environment-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/factset/json-ld/factset-procure-to-pay-scim-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/factset-procure-to-pay-scim-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/factset/json-ld/factset-private-markets-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/factset-private-markets-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/factset/json-ld/factset-prices-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/factset-prices-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/factset/json-ld/factset-portfolio-reporting-batcher-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/factset-portfolio-reporting-batcher-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/factset/json-ld/factset-portfolio-optimizer-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/factset-portfolio-optimizer-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/factset/json-ld/factset-portfolio-metadata-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/factset-portfolio-metadata-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/factset/json-ld/factset-portfolio-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/factset-portfolio-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/factset/json-ld/factset-people-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/factset-people-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/factset/json-ld/factset-pa-engine-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/factset-pa-engine-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/factset/json-ld/factset-ownership-report-builder-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/factset-ownership-report-builder-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/factset/json-ld/factset-ownership-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/factset-ownership-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/factset/json-ld/factset-northfield-portfolio-optimizer-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/factset-northfield-portfolio-optimizer-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/factset/json-ld/factset-irn-notes-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/factset-irn-notes-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/factset/json-ld/factset-irn-meetings-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/factset-irn-meetings-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/factset/json-ld/factset-irn-custom-symbols-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/factset-irn-custom-symbols-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/factset/json-ld/factset-irn-contacts-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/factset-irn-contacts-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/factset/json-ld/factset-irn-configuration-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/factset-irn-configuration-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/factset/json-ld/factset-intraday-tick-history-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/factset-intraday-tick-history-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/factset/json-ld/factset-id-lookup-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/factset-id-lookup-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/factset/json-ld/factset-global-prices-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/factset-global-prices-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/factset/json-ld/factset-global-filings-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/factset-global-filings-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/factset/json-ld/factset-funds-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/factset-funds-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/factset/json-ld/factset-fundamentals-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/factset-fundamentals-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/factset/json-ld/factset-formula-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/factset-formula-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/factset/json-ld/factset-fixed-income-analytics-batcher-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/factset-fixed-income-analytics-batcher-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/factset/json-ld/factset-exchange-datafeed-snapshot-symbol-list-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/factset-exchange-datafeed-snapshot-symbol-list-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/factset/json-ld/factset-exchange-datafeed-data-model-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/factset-exchange-datafeed-data-model-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/factset/json-ld/factset-estimates-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/factset-estimates-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/factset/json-ld/factset-esg-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/factset-esg-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/factset/json-ld/factset-documents-distributor-callstreet-events-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/factset-documents-distributor-callstreet-events-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/factset/json-ld/factset-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/factset-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/factset/json-ld/factset-content-feeds-data-dictionary-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/factset-content-feeds-data-dictionary-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/factset/json-ld/factset-classifications-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/factset-classifications-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/factset/json-ld/factset-bookbuilder-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/factset-bookbuilder-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/factset/json-ld/factset-bonds-for-digital-portals-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/factset-bonds-for-digital-portals-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/factset/json-ld/factset-benchmarks-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/factset-benchmarks-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/factset/json-ld/factset-axioma-fixed-income-optimizer-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/factset-axioma-fixed-income-optimizer-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/factset/json-ld/factset-analytics-datastore-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/factset-analytics-datastore-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/factset/vocabulary/factset-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/factset-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/factset/hosts/factset-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/factset-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/factset/integrations/factset-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/factset-integration-edges.yml
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.factset.com/lp/pricing-and-reference-data
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.factset.com/news
 - group: commercial
   href: https://artifacts.apis.io/factset/plans/factset-plans-pricing.yml
   title: ''
@@ -4240,11 +7134,6 @@ common:
   title: ''
   type: MCPServer
   url: mcp/factset-mcp.yml
-- group: agent
-  href: https://artifacts.apis.io/factset/llms/factset-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/factset-llms.txt
 - group: design
   href: https://artifacts.apis.io/factset/conformance/factset-conformance.yml
   title: ''
@@ -4293,6 +7182,14 @@ common:
   title: ''
   type: Blog
   url: https://insight.factset.com/
+coverage:
+  checked: '2026-12-08'
+  detail: Factset developer portal pages render via JavaScript, preventing retrieval of OpenAPI or other specs.
+  evidence:
+  - status: 200
+    url: https://developer.factset.com
+  reason: js-rendered-docs
+  state: unreadable
 created: 2024/03/02
 description: FactSet creates flexible, open data and software solutions for tens of thousands of investment professionals around the world, providing instant access to financial data and analytics that investors use to make crucial decisions.
 examples:
@@ -8735,6 +11632,12 @@ integrations:
 - name: Snowflake connector for cloud data warehouse analytics
 - name: Open FactSet Marketplace for third-party content and applications
 json_schemas:
+- name: AccountDirectoriesRoot
+  property_count: 1
+  slug: factset-account-directories-root
+- name: AdaptiveCardAnswerSuccessResponse
+  property_count: 1
+  slug: factset-adaptive-card-answer-success-response
 - name: DocumentListResponse
   property_count: 1
   slug: factset-analytics-datastore-document-list-response
@@ -8771,6 +11674,9 @@ json_schemas:
 - name: TagValuesListResponse
   property_count: 1
   slug: factset-analytics-datastore-tag-values-list-response
+- name: AttachmentSummaryDto
+  property_count: 4
+  slug: factset-attachment-summary-dto
 - name: AFIOptimizationParametersRoot
   property_count: 0
   slug: factset-axioma-fixed-income-optimizer-afi-optimization-parameters-root
@@ -8831,6 +11737,27 @@ json_schemas:
 - name: OptimizerTradesList
   property_count: 2
   slug: factset-axioma-fixed-income-optimizer-optimizer-trades-list
+- name: Batch Data Request
+  property_count: 1
+  slug: factset-batch-data-request
+- name: Batch Data Response
+  property_count: 1
+  slug: factset-batch-data-response
+- name: Batch Data Response
+  property_count: 1
+  slug: factset-batch-result-response
+- name: Batch Status Request
+  property_count: 1
+  slug: factset-batch-status-request
+- name: Batch Status Response
+  property_count: 1
+  slug: factset-batch-status-response
+- name: Benchmark Details Request Body
+  property_count: 1
+  slug: factset-benchmark-details-request
+- name: Benchmark Details Response
+  property_count: 1
+  slug: factset-benchmark-details-response
 - name: benchmarkConstituent
   property_count: 11
   slug: factset-benchmarks-benchmark-constituent
@@ -9008,6 +11935,12 @@ json_schemas:
 - name: Uploaded_Documents_List
   property_count: 0
   slug: factset-bookbuilder-uploaded_documents_list
+- name: CalculationStatus
+  property_count: 3
+  slug: factset-calculation-status
+- name: ChatPollingRequest
+  property_count: 1
+  slug: factset-chat-polling-request
 - name: calendar
   property_count: 0
   slug: factset-classifications-calendar
@@ -9035,9 +11968,33 @@ json_schemas:
 - name: startDate
   property_count: 0
   slug: factset-classifications-start-date
+- name: CommentDto
+  property_count: 7
+  slug: factset-comment-dto
+- name: CommentSummaryDto
+  property_count: 4
+  slug: factset-comment-summary-dto
+- name: companyEventResponse
+  property_count: 1
+  slug: factset-company-event-response
 - name: FactSet Company
   property_count: 15
   slug: factset-company
+- name: ContactCustomFieldDto
+  property_count: 8
+  slug: factset-contact-custom-field-dto
+- name: ContactCustomFieldSaveDto
+  property_count: 7
+  slug: factset-contact-custom-field-save-dto
+- name: ContactRelationshipTwoSidedDto
+  property_count: 11
+  slug: factset-contact-relationship-two-sided-dto
+- name: ContactRelationshipTwoSidedSaveDto
+  property_count: 10
+  slug: factset-contact-relationship-two-sided-save-dto
+- name: ContactRoleDto
+  property_count: 2
+  slug: factset-contact-role-dto
 - name: ApiEndpoint
   property_count: 5
   slug: factset-content-feeds-data-dictionary-api-endpoint
@@ -9071,6 +12028,54 @@ json_schemas:
 - name: Table
   property_count: 5
   slug: factset-content-feeds-data-dictionary-table
+- name: createAccountCompositeRequest
+  property_count: 1
+  slug: factset-create-account-composite-request
+- name: createAccountRequest
+  property_count: 1
+  slug: factset-create-account-request
+- name: CreateCommentDto
+  property_count: 3
+  slug: factset-create-comment-dto
+- name: CreateCustomSymbolCustomFieldDto
+  property_count: 9
+  slug: factset-create-custom-symbol-custom-field-dto
+- name: CreateCustomSymbolDto
+  property_count: 12
+  slug: factset-create-custom-symbol-dto
+- name: CreateScimUserJSONRequest
+  property_count: 11
+  slug: factset-create-scim-user-jsonrequest
+- name: CreateStandardSymbolMetadataDto
+  property_count: 11
+  slug: factset-create-standard-symbol-metadata-dto
+- name: CreatedScimUserJSONResponse
+  property_count: 16
+  slug: factset-created-scim-user-jsonresponse
+- name: CustomFieldConfigDto
+  property_count: 14
+  slug: factset-custom-field-config-dto
+- name: CustomSymbolCustomFieldConfigDto
+  property_count: 10
+  slug: factset-custom-symbol-custom-field-config-dto
+- name: CustomSymbolDto
+  property_count: 14
+  slug: factset-custom-symbol-dto
+- name: DataAndMetaModel
+  property_count: 2
+  slug: factset-data-and-meta-model
+- name: DataSourceDataInstance
+  property_count: 1
+  slug: factset-data-source-data-instance
+- name: DataSourceData
+  property_count: 1
+  slug: factset-data-source-data
+- name: DataSourceList
+  property_count: 2
+  slug: factset-data-source-list
+- name: DocumentRequest
+  property_count: 2
+  slug: factset-document-request
 - name: Error
   property_count: 3
   slug: factset-documents-distributor-callstreet-events-error
@@ -9107,6 +12112,9 @@ json_schemas:
 - name: NRT-Speakerids
   property_count: 2
   slug: factset-documents-distributor-callstreet-events-nrt-speakerids
+- name: EntityFieldValueDTO
+  property_count: 2
+  slug: factset-entity-field-value-dto
 - name: articlesFields
   property_count: 0
   slug: factset-esg-articles-fields
@@ -9404,6 +12412,18 @@ json_schemas:
 - name: surprise
   property_count: 18
   slug: factset-estimates-surprise
+- name: eventAdaptiveCard
+  property_count: 3
+  slug: factset-event-adaptive-card
+- name: eventAdaptiveCards
+  property_count: 3
+  slug: factset-event-adaptive-cards
+- name: eventRequestBody
+  property_count: 10
+  slug: factset-event-request-body
+- name: EventSnippetDto
+  property_count: 5
+  slug: factset-event-snippet-dto
 - name: errorResponse
   property_count: 2
   slug: factset-exchange-datafeed-data-model-error-response
@@ -9422,6 +12442,15 @@ json_schemas:
 - name: specialfield
   property_count: 3
   slug: factset-exchange-datafeed-snapshot-symbol-list-specialfield
+- name: FIABCalculationParameters
+  property_count: 5
+  slug: factset-fiabcalculation-parameters
+- name: FIABCalculationStatus
+  property_count: 6
+  slug: factset-fiabcalculation-status
+- name: FIABCalculationStatusSummary
+  property_count: 2
+  slug: factset-fiabcalculation-status-summary
 - name: EventSummary
   property_count: 3
   slug: factset-fixed-income-analytics-batcher-event-summary
@@ -9722,6 +12751,12 @@ json_schemas:
 - name: managers
   property_count: 7
   slug: factset-funds-managers
+- name: Prices Request Body
+  property_count: 7
+  slug: factset-funds-prices-request
+- name: Prices Response
+  property_count: 1
+  slug: factset-funds-prices-response
 - name: prices
   property_count: 5
   slug: factset-funds-prices
@@ -9743,9 +12778,18 @@ json_schemas:
 - name: returnsRange
   property_count: 5
   slug: factset-funds-returns-range
+- name: Returns Request Body
+  property_count: 6
+  slug: factset-funds-returns-request
 - name: returns
   property_count: 5
   slug: factset-funds-returns
+- name: Returns Snapshot Request Body
+  property_count: 3
+  slug: factset-funds-returns-snapshot-request
+- name: Returns Snapshot Response
+  property_count: 1
+  slug: factset-funds-returns-snapshot-response
 - name: returnsSnapshot
   property_count: 12
   slug: factset-funds-returns-snapshot
@@ -9776,6 +12820,15 @@ json_schemas:
 - name: summaries
   property_count: 35
   slug: factset-funds-summaries
+- name: Get-FilesResponse
+  property_count: 2
+  slug: factset-get-files-response
+- name: GetProductDto
+  property_count: 26
+  slug: factset-get-product-dto
+- name: getfilesResponse
+  property_count: 2
+  slug: factset-getfiles-response
 - name: ErrorExample
   property_count: 3
   slug: factset-global-filings-error-example
@@ -10496,6 +13549,33 @@ json_schemas:
 - name: UserSerialDto
   property_count: 2
   slug: factset-irn-notes-user-serial-dto
+- name: jobDetailsResponse
+  property_count: 1
+  slug: factset-job-details-response
+- name: Level2 Request Body
+  property_count: 1
+  slug: factset-level-two-request
+- name: Level1 Request Body
+  property_count: 1
+  slug: factset-levelone-request
+- name: leveltwoGet-FilesResponse
+  property_count: 2
+  slug: factset-leveltwo-get-files-response
+- name: list-files_200Response
+  property_count: 2
+  slug: factset-list-files-200-response
+- name: Managers Request Body
+  property_count: 1
+  slug: factset-managers-request
+- name: Managers Response
+  property_count: 1
+  slug: factset-managers-response
+- name: ModelAccountFieldsRoot
+  property_count: 2
+  slug: factset-model-account-fields-root
+- name: NewItemDto
+  property_count: 1
+  slug: factset-new-item-dto
 - name: AccountDirectoriesRoot
   property_count: 0
   slug: factset-northfield-portfolio-optimizer-account-directories-root
@@ -10571,6 +13651,9 @@ json_schemas:
 - name: OptimizerTradesList
   property_count: 2
   slug: factset-northfield-portfolio-optimizer-optimizer-trades-list
+- name: Operation
+  property_count: 5
+  slug: factset-operation
 - name: assetType
   property_count: 0
   slug: factset-ownership-asset-type
@@ -11210,6 +14293,33 @@ json_schemas:
 - name: tasksForJob
   property_count: 0
   slug: factset-portfolio-reporting-batcher-tasks-for-job
+- name: PostCompanyEstimatesListByInstrumentRequest
+  property_count: 2
+  slug: factset-post-company-estimates-list-by-instrument-request
+- name: PostCompanyKeyItemsCurrentGetByInstrumentRequest
+  property_count: 2
+  slug: factset-post-company-key-items-current-get-by-instrument-request
+- name: PostCompanyKeyItemsFiscalYearListByInstrumentRequest
+  property_count: 2
+  slug: factset-post-company-key-items-fiscal-year-list-by-instrument-request
+- name: PostInstrumentBenchmarkListRequest
+  property_count: 2
+  slug: factset-post-instrument-benchmark-list-request
+- name: PostPricesTimeSeriesEodListRequest
+  property_count: 2
+  slug: factset-post-prices-time-series-eod-list-request
+- name: PostPricesTimeSeriesEodSubsampleGetRequest
+  property_count: 2
+  slug: factset-post-prices-time-series-eod-subsample-get-request
+- name: PostPricesTimeSeriesEodSubsampleListRequest
+  property_count: 2
+  slug: factset-post-prices-time-series-eod-subsample-list-request
+- name: PostPricesTradingScheduleEventListRequest
+  property_count: 2
+  slug: factset-post-prices-trading-schedule-event-list-request
+- name: PostProductSearchDto
+  property_count: 6
+  slug: factset-post-product-search-dto
 - name: adjust
   property_count: 0
   slug: factset-prices-adjust
@@ -11552,6 +14662,12 @@ json_schemas:
 - name: PubIdentifier
   property_count: 2
   slug: factset-publisher-pub-identifier
+- name: QnAAnswerParametersRoot
+  property_count: 2
+  slug: factset-qn-aanswer-parameters-root
+- name: QnAAnswerRoot
+  property_count: 2
+  slug: factset-qn-aanswer-root
 - name: CalculationStatusMeta
   property_count: 1
   slug: factset-quant-engine-calculation-status-meta
@@ -11714,6 +14830,24 @@ json_schemas:
 - name: structure
   property_count: 3
   slug: factset-rbics-structure
+- name: readAccountCompositeResponse
+  property_count: 1
+  slug: factset-read-account-composite-response
+- name: readAccountResponse
+  property_count: 1
+  slug: factset-read-account-response
+- name: readHoldingsCompositeResponse
+  property_count: 1
+  slug: factset-read-holdings-composite-response
+- name: readReturnsCompositeResponse
+  property_count: 1
+  slug: factset-read-returns-composite-response
+- name: readReturnsResponse
+  property_count: 1
+  slug: factset-read-returns-response
+- name: readTradeDataResponse
+  property_count: 1
+  slug: factset-read-trade-data-response
 - name: AttributesMember
   property_count: 0
   slug: factset-real-time-news-attributes-member
@@ -11975,6 +15109,9 @@ json_schemas:
 - name: StatusObject
   property_count: 1
   slug: factset-real-time-time-series-status-object
+- name: RecommendationConfigDto
+  property_count: 4
+  slug: factset-recommendation-config-dto
 - name: AttributesMember
   property_count: 0
   slug: factset-recommendation-list-for-digital-portals-attributes-member
@@ -12008,6 +15145,39 @@ json_schemas:
 - name: StatusObject
   property_count: 1
   slug: factset-recommendation-list-for-digital-portals-status-object
+- name: RelationshipDto
+  property_count: 10
+  slug: factset-relationship-dto
+- name: RelationshipSaveDto
+  property_count: 8
+  slug: factset-relationship-save-dto
+- name: ReportDefinitionData
+  property_count: 1
+  slug: factset-report-definition-data
+- name: requestfilesResponse
+  property_count: 2
+  slug: factset-requestfiles-response
+- name: Returns Range Request Body
+  property_count: 4
+  slug: factset-returns-range-request
+- name: Returns Range Response
+  property_count: 1
+  slug: factset-returns-range-response
+- name: Product codes
+  property_count: 2
+  slug: factset-rtdata-model-products
+- name: ScimGroupListResponse
+  property_count: 4
+  slug: factset-scim-group-list-response
+- name: ScimGroup
+  property_count: 7
+  slug: factset-scim-group
+- name: ScimRolePatchRequestBody
+  property_count: 2
+  slug: factset-scim-role-patch-request-body
+- name: ScimUserListResponse
+  property_count: 4
+  slug: factset-scim-user-list-response
 - name: AdaptiveCardAnswerSuccessResponse
   property_count: 1
   slug: factset-search-answers-adaptive-card-answer-success-response
@@ -12290,6 +15460,12 @@ json_schemas:
 - name: SMWarning
   property_count: 1
   slug: factset-security-modeling-sm-warning
+- name: signalDefinition
+  property_count: 1
+  slug: factset-signal-definition
+- name: signalMetaData
+  property_count: 1
+  slug: factset-signal-meta-data
 - name: contractFields
   property_count: 2
   slug: factset-signals-contract-fields
@@ -12473,6 +15649,18 @@ json_schemas:
 - name: SPARIdentifier
   property_count: 3
   slug: factset-spar-engine-spar-identifier
+- name: StatusObject
+  property_count: 1
+  slug: factset-status-object
+- name: StatusPollResponse
+  property_count: 1
+  slug: factset-status-poll-response
+- name: Statuses Request Body
+  property_count: 1
+  slug: factset-statuses-request
+- name: Statuses Response
+  property_count: 1
+  slug: factset-statuses-response
 - name: checkstatusResponse
   property_count: 1
   slug: factset-streetaccount-news-checkstatus-response
@@ -12578,6 +15766,21 @@ json_schemas:
 - name: views
   property_count: 1
   slug: factset-streetaccount-news-views
+- name: Structure Request
+  property_count: 4
+  slug: factset-structure-request
+- name: Structure Response
+  property_count: 1
+  slug: factset-structure-response
+- name: SymbolRelationshipDto
+  property_count: 7
+  slug: factset-symbol-relationship-dto
+- name: SymbolRelationshipSaveDto
+  property_count: 6
+  slug: factset-symbol-relationship-save-dto
+- name: SymbolRelationshipUpdateDto
+  property_count: 7
+  slug: factset-symbol-relationship-update-dto
 - name: errorObject
   property_count: 4
   slug: factset-symbology-error-object
@@ -12626,6 +15829,15 @@ json_schemas:
 - name: identifierResolution
   property_count: 5
   slug: factset-symbology-identifier-resolution
+- name: SymbolsRelationShipSaveDto
+  property_count: 6
+  slug: factset-symbols-relation-ship-save-dto
+- name: TagFilterModel
+  property_count: 2
+  slug: factset-tag-filter-model
+- name: TaskRoot
+  property_count: 2
+  slug: factset-task-root
 - name: agent
   property_count: 6
   slug: factset-terms-and-conditions-agent
@@ -12722,6 +15934,12 @@ json_schemas:
 - name: useOfProceeds
   property_count: 3
   slug: factset-terms-and-conditions-use-of-proceeds
+- name: ThemeSentimentsRoot
+  property_count: 2
+  slug: factset-theme-sentiments-root
+- name: ThemesParametersRoot
+  property_count: 2
+  slug: factset-themes-parameters-root
 - name: checkFiles
   property_count: 2
   slug: factset-tick-history-check-files
@@ -12836,6 +16054,12 @@ json_schemas:
 - name: type
   property_count: 0
   slug: factset-tick-history-type
+- name: tickhistory_response
+  property_count: 10
+  slug: factset-tickhistory-response
+- name: Transactions
+  property_count: 3
+  slug: factset-transactions
 - name: ActiveJobIDs
   property_count: 1
   slug: factset-universal-screening-active-job-i-ds
@@ -12875,6 +16099,15 @@ json_schemas:
 - name: StachPackage
   property_count: 0
   slug: factset-universal-screening-stach-package
+- name: updateAccountCompositeRequest
+  property_count: 1
+  slug: factset-update-account-composite-request
+- name: updateAccountRequest
+  property_count: 1
+  slug: factset-update-account-request
+- name: UserConfigDto
+  property_count: 7
+  slug: factset-user-config-dto
 - name: CalculationMeta
   property_count: 4
   slug: factset-vault-calculation-meta
@@ -17809,13 +21042,13 @@ modified: '2026-10-06'
 name: Factset
 nav: Providers
 network: true
-overview: 'Factset publishes 142 API contracts, indexed on the [APIs.io](https://apis.io/) network as 233 APIs, including About API, Account API, Accounts API, and 230 more. Tagged areas include Finance, Financial Data, Investment Analytics, Market Data, and Portfolio Analytics.
+overview: 'Factset publishes 142 API contracts, indexed on the [APIs.io](https://apis.io/) network as 233 APIs, including About API, Actions API, Agents API, and 230 more. Tagged areas include Finance, Financial Data, Investment Analytics, Market Data, and Portfolio Analytics.
 
 
-  The Factset catalog on APIs.io includes 60 JSON-LD contexts and 2 Spectral governance rulesets.
+  The Factset catalog on APIs.io includes 60 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Factset''s developer surface includes engineering blog, authentication, developer portal, getting-started guide, legal docs, API reference, support, and 52 more developer resources.'
+  Factset''s developer surface includes pricing, engineering blog, authentication, developer portal, getting-started guide, legal docs, API reference, and 119 more developer resources.'
 plans:
 - name: Factset Plans Pricing
   plan_count: 4
@@ -17838,6 +21071,18 @@ rules:
     warn: 4
   slug: factset-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 100
+  extends:
+  - spectral:oas
+  name: Factset API Rules
+  rule_count: 59
+  severity_counts:
+    error: 33
+    hint: 0
+    info: 2
+    warn: 24
+  slug: factset-rules
+- authorship: generated
   effective_rule_count: 57
   extends:
   - spectral:oas
@@ -17856,7 +21101,7 @@ scopes:
   summary_line: 9 scopes · clientCredentials
 score:
   band: strong
-  composite: 62.1
+  composite: 64.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -17871,23 +21116,23 @@ score:
       mean: 7.06
       score: 50.0
       weight: 0.1
-    base: 56.06
+    base: 58.43
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.13
+    uncapped: 64.49
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 42
     catalog_earned: 66.0
     catalog_earned_first_party: 0.0
     catalog_gap: 49.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.4
   facets:
-    access_clarity: 40.4
+    access_clarity: 48.9
     contract_governance: 31.8
-    contract_quality: 66.6
-    developer_ergonomics: 83.9
-    discoverability: 73.3
+    contract_quality: 66.5
+    developer_ergonomics: 86.5
+    discoverability: 75.0
     operational_transparency: 26.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -17899,20 +21144,20 @@ score:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 98.5
+      callable: 97.3
       derived: 0
       marker_coverage: 0.0
-      total: 398
+      total: 220
     mcp: first-party
-    skills: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 32.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -17926,14 +21171,14 @@ security:
 - kind: domain-security
   name: Factset Domain Security
   slug: factset-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3
 skills:
-- name: Fetch sell-side consensus estimates for a company
+- name: fetch-sell-side-consensus-estimates-for-a-company
   slug: factset-consensus-estimates
 - name: Resolve a company name to FactSet identifiers and securities
   slug: factset-entity-resolution
-- name: Pull end-of-day price history for securities
+- name: pull-end-of-day-price-history-for-securities
   slug: factset-price-history
 slug: factset
 tags:

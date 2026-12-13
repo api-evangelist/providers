@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.8
-  scored_at: '2026-11-28'
+  score: 36.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -57,31 +59,130 @@ apis:
   baseurl_source: declared
   description: Log in via Username & Password and "Sign In As User"
   name: SendHub Authentication API
+  phrasing_intents:
+  - id: login
+    intent: Log in with username and password
+    question: How do I get an auth session with my SendHub username and password?
+  phrasing_ops: 1
   slug: sendhub-authentication-api
 - baseURL: https://api.sendhub.com
   baseurl_source: declared
   description: Create and manage contacts.
   name: SendHub Contact API
+  phrasing_intents:
+  - id: listContacts
+    intent: List contacts
+    question: How do I find a contact by phone number?
+  - id: upsertContact
+    intent: Create or update a contact
+    question: How do I add a new contact to my SendHub account?
+  - id: bulkUpsertContacts
+    intent: Create, update or delete many contacts
+    question: Can I add, update or delete several contacts in one request?
+  - id: getContact
+    intent: Get a contact
+    question: How do I look up one contact by ID?
+  - id: updateContact
+    intent: Update a contact's name and number
+    question: How do I change a contact's name or phone number?
+  - id: deleteContact
+    intent: Delete a contact
+    question: How do I remove a contact from my account?
+  - id: listGroupContacts
+    intent: List contacts in a group
+    question: Which contacts are in a particular group?
+  phrasing_ops: 7
   slug: sendhub-contact-api
 - baseURL: https://api.sendhub.com
   baseurl_source: declared
   description: Create and manage groups.
   name: SendHub Group API
+  phrasing_intents:
+  - id: listGroups
+    intent: List text message groups
+    question: Which text message groups do I have set up?
+  - id: createGroup
+    intent: Create a text message group
+    question: How do I create a new text message group?
+  - id: getGroup
+    intent: Get a text message group
+    question: What are the settings of one text message group?
+  - id: updateGroup
+    intent: Update a text message group
+    question: How do I rename a text message group?
+  - id: deleteGroup
+    intent: Delete a text message group
+    question: How do I delete a text message group?
+  - id: listGroupContacts
+    intent: List contacts in a text message group
+    question: Who is in a particular text message group?
+  - id: addRemoveGroupContacts
+    intent: Add or remove contacts from a group
+    question: How do I add contacts to a text message group?
+  phrasing_ops: 7
   slug: sendhub-group-api
 - baseURL: https://api.sendhub.com
   baseurl_source: declared
   description: Send and manage messages.
   name: SendHub Message API
+  phrasing_intents:
+  - id: sendMessage
+    intent: Send an SMS or MMS to contacts
+    question: How do I send a text message to a group of contacts?
+  - id: getMessage
+    intent: Get a sent message
+    question: What is the status of a message I sent?
+  - id: updateMessage
+    intent: Reschedule a scheduled message
+    question: Can I change the time a scheduled message goes out?
+  - id: deleteMessage
+    intent: Delete a scheduled message
+    question: Can I cancel a message I scheduled but haven't sent yet?
+  - id: listScheduledMessages
+    intent: List scheduled messages
+    question: Which messages are still waiting to be sent?
+  phrasing_ops: 5
   slug: sendhub-message-api
 - baseURL: https://api.sendhub.com
   baseurl_source: declared
   description: View and manage your account and lines
   name: SendHub Profile API
+  phrasing_intents:
+  - id: getSettings
+    intent: Get my line's settings
+    question: What settings are configured on my SendHub line?
+  - id: updateSettings
+    intent: Update my line's settings
+    question: How do I turn on SMS forwarding for my line?
+  - id: getProfile
+    intent: Get my line's profile
+    question: What details are stored about my SendHub line?
+  - id: getEnterprise
+    intent: Get my enterprise account
+    question: What are the details of my enterprise account?
+  - id: listUsers
+    intent: List users in my enterprise
+    question: Who are the users (lines) in my enterprise account?
+  - id: getUser
+    intent: Get a user in my enterprise
+    question: What are the details of one user in my enterprise account?
+  phrasing_ops: 6
   slug: sendhub-profile-api
 - baseURL: https://api.sendhub.com
   baseurl_source: declared
   description: View and manage inbox threads.
   name: SendHub Thread API
+  phrasing_intents:
+  - id: listThreads
+    intent: List inbox threads
+    question: Which conversations are in my inbox?
+  - id: getThread
+    intent: Get an inbox thread
+    question: How do I see the messages in one conversation?
+  - id: deleteThread
+    intent: Delete an inbox thread
+    question: How do I remove a conversation from my inbox?
+  phrasing_ops: 3
   slug: sendhub-thread-api
 artifact_total: 24
 asyncapis:
@@ -320,7 +421,7 @@ rules:
   slug: sendhub-rules
 score:
   band: strong
-  composite: 58.5
+  composite: 58.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -335,9 +436,9 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 57.91
+    base: 57.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.51
+    uncapped: 58.19
   coverage:
     artifact_dirs: 37
     catalog_earned: 56.5
@@ -345,12 +446,12 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 80.9
     contract_governance: 31.8
     contract_quality: 63.3
-    developer_ergonomics: 66.1
+    developer_ergonomics: 64.5
     discoverability: 73.2
     operational_transparency: 11.9
   previous_composite: 58.5
@@ -370,8 +471,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 21.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

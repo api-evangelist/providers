@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Location-based semantic search for the connected car - onebox search with category, brand, corridor, polygon, and bounding-box filters, reverse geocoding, EV charge-station search, auto-suggest and wo
@@ -187,7 +189,7 @@ overview: 'Telenav is listed with 1 API on the [APIs.io](https://apis.io/) netwo
 random_paper: 23
 score:
   band: thin
-  composite: 39.0
+  composite: 38.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -196,9 +198,9 @@ score:
       mean: 13.2
       score: 15.6
       weight: 0.15
-    base: 38.67
+    base: 38.35
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.03
+    uncapped: 38.71
   coverage:
     artifact_dirs: 21
     catalog_earned: 32.0
@@ -206,12 +208,12 @@ score:
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 21.3
     contract_governance: 4.5
     contract_quality: 39.0
-    developer_ergonomics: 71.4
+    developer_ergonomics: 69.8
     discoverability: 64.3
     operational_transparency: 26.2
   previous_composite: 39.0
@@ -224,8 +226,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 15.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

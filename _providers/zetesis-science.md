@@ -1,0 +1,325 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-ready
+  dimensions:
+    agent_card: false
+    agent_skills: documented
+    agentic_access: derived
+    agentic_commerce: false
+    auth_clarity: served
+    cli: na
+    consent_identity: false
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: true
+    error_semantics: verified
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: true
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 36.6
+  scored_at: '2026-12-12'
+agentic_access:
+- acting_count: 9
+  human_in_the_loop: 0
+  name: Zetesis Agentic Access
+  operation_count: 28
+  slug: zetesis-science-agentic-access
+  summary_line: 28 operations · 9 acting
+api_count: 1
+apis:
+- description: Zetesis engine API
+  name: Zetesis API
+  slug: zetesis-api
+- baseURL: https://api.zetesis.science
+  baseurl_source: declared
+  description: The App API from Zetesis, for app.
+  name: Zetesis App API
+  slug: zetesis-science-app-api
+- baseURL: https://api.zetesis.science
+  baseurl_source: declared
+  description: The Billing API from Zetesis, for billing.
+  name: Zetesis Billing API
+  slug: zetesis-science-billing-api
+- baseURL: https://api.zetesis.science
+  baseurl_source: declared
+  description: The D API from Zetesis, for d.
+  name: Zetesis D API
+  slug: zetesis-science-d-api
+- baseURL: https://api.zetesis.science
+  baseurl_source: declared
+  description: The Docs API from Zetesis, for docs.
+  name: Zetesis Docs API
+  slug: zetesis-science-docs-api
+- baseURL: https://api.zetesis.science
+  baseurl_source: declared
+  description: The Evaluate API from Zetesis, for evaluate.
+  name: Zetesis Evaluate API
+  slug: zetesis-science-evaluate-api
+- baseURL: https://api.zetesis.science
+  baseurl_source: declared
+  description: The Healthz API from Zetesis, for healthz.
+  name: Zetesis Healthz API
+  slug: zetesis-science-healthz-api
+- baseURL: https://api.zetesis.science
+  baseurl_source: declared
+  description: The Jobs API from Zetesis, for jobs.
+  name: Zetesis Jobs API
+  slug: zetesis-science-jobs-api
+- baseURL: https://api.zetesis.science
+  baseurl_source: declared
+  description: The Me API from Zetesis, for me.
+  name: Zetesis Me API
+  slug: zetesis-science-me-api
+- baseURL: https://api.zetesis.science
+  baseurl_source: declared
+  description: The Plans API from Zetesis, for plans.
+  name: Zetesis Plans API
+  slug: zetesis-science-plans-api
+- baseURL: https://api.zetesis.science
+  baseurl_source: declared
+  description: The Privacy API from Zetesis, for privacy.
+  name: Zetesis Privacy API
+  slug: zetesis-science-privacy-api
+- baseURL: https://api.zetesis.science
+  baseurl_source: declared
+  description: The Readyz API from Zetesis, for readyz.
+  name: Zetesis Readyz API
+  slug: zetesis-science-readyz-api
+- baseURL: https://api.zetesis.science
+  baseurl_source: declared
+  description: The Request Access API from Zetesis, for request access.
+  name: Zetesis Request Access API
+  slug: zetesis-science-request-access-api
+- baseURL: https://api.zetesis.science
+  baseurl_source: declared
+  description: The Screen API from Zetesis, for screen.
+  name: Zetesis Screen API
+  slug: zetesis-science-screen-api
+- baseURL: https://api.zetesis.science
+  baseurl_source: declared
+  description: The Signup API from Zetesis, for signup.
+  name: Zetesis Signup API
+  slug: zetesis-science-signup-api
+- baseURL: https://api.zetesis.science
+  baseurl_source: declared
+  description: The Terms API from Zetesis, for terms.
+  name: Zetesis Terms API
+  slug: zetesis-science-terms-api
+- baseURL: https://api.zetesis.science
+  baseurl_source: declared
+  description: The Verify API from Zetesis, for verify.
+  name: Zetesis Verify API
+  slug: zetesis-science-verify-api
+- baseURL: https://api.zetesis.science
+  baseurl_source: declared
+  description: The .well Known API from Zetesis, for .well known.
+  name: Zetesis .well Known API
+  slug: zetesis-science-well-known-api
+- baseURL: https://api.zetesis.science
+  baseurl_source: declared
+  description: The Zetesis Engine API from Zetesis, for zetesis engine.
+  name: Zetesis Zetesis Engine API
+  slug: zetesis-science-zetesis-engine-api
+artifact_total: 24
+common:
+- group: agent
+  href: https://artifacts.apis.io/zetesis-science/agentic-access/zetesis-science-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/zetesis-science-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/zetesis-science/rules/zetesis-science-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/zetesis-science-rules.yml
+- group: design
+  href: https://artifacts.apis.io/zetesis-science/json-ld/zetesis-science-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/zetesis-science-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/zetesis-science/vocabulary/zetesis-science-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/zetesis-science-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/zetesis-science/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/zetesis-science/data-model/zetesis-science-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/zetesis-science-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/zetesis-science/errors/zetesis-science-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/zetesis-science-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/zetesis-science/conformance/zetesis-science-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/zetesis-science-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/zetesis-science/well-known/zetesis-science-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/zetesis-science-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/zetesis-science/hosts/zetesis-science-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/zetesis-science-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/zetesis-science/vendors/zetesis-science-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/zetesis-science-vendors.yml
+- group: auth
+  href: https://artifacts.apis.io/zetesis-science/security/zetesis-science-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/zetesis-science-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://zetesis.science/
+created: '2026-11-29'
+description: Zetesis is an AI‑powered due‑diligence software platform that translates high‑dimensional scientific data into rigorous, referenced analysis for capital decisions across the value chain. It is available via Microsoft Copilot, Claude and a web interface, helping investors evaluate complex science for informed financing.
+jsonld:
+- class_count: 8
+  name: Zetesis Science Context
+  property_count: 25
+  slug: zetesis-science-context
+layout: provider
+modified: '2026-11-29'
+name: Zetesis
+nav: Providers
+network: true
+overview: 'Zetesis publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including App API, Billing API, D API, and 16 more. Tagged areas include Science, Artificial Intelligence, Due Diligence, Investment, and Platform.
+
+
+  The Zetesis catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.'
+random_paper: 10
+rules:
+- authorship: generated
+  effective_rule_count: 75
+  extends:
+  - spectral:oas
+  name: Zetesis API Rules
+  rule_count: 34
+  severity_counts:
+    error: 30
+    hint: 0
+    info: 2
+    warn: 2
+  slug: zetesis-science-rules
+score:
+  band: emerging
+  composite: 20.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.76
+      facet: regulatory
+      mean: 15.1
+      score: 10.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 21.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.33
+  coverage:
+    artifact_dirs: 16
+    catalog_earned: 51.8
+    catalog_earned_first_party: 0.0
+    catalog_gap: 63.3
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: -0.8
+  facets:
+    access_clarity: 0.0
+    contract_governance: 22.0
+    contract_quality: 50.3
+    developer_ergonomics: 1.7
+    discoverability: 62.5
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 21.1
+  provenance:
+    agentic_access: derived
+    conformance: derived
+    contracts:
+      callable: 0.0
+      derived: 0
+      marker_coverage: 0.0
+      total: 18
+    mcp: derived
+    skills: derived
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 10.0
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
+  upsert:
+    applies: true
+    score: 0.0
+security:
+- kind: domain-security
+  name: Zetesis Domain Security
+  slug: zetesis-science-domain-security
+  summary_line: TLSv1.3
+skill_count: 1
+skills:
+- name: getting-started
+  slug: zetesis-science-getting-started
+slug: zetesis-science
+tags:
+- Science
+- Artificial Intelligence
+- Due Diligence
+- Investment
+- Platform
+website: https://zetesis.science/
+---

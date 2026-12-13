@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://formslist.com/api/v1
@@ -141,10 +143,10 @@ plans:
 - name: FormsList Plans Pricing
   plan_count: 4
   slug: formslist-com-plans-pricing
-random_paper: 7
+random_paper: 15
 score:
   band: thin
-  composite: 37.2
+  composite: 34.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -153,22 +155,22 @@ score:
       mean: 15.1
       score: 18.6
       weight: 0.15
-    base: 36.72
+    base: 34.2
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.25
+    uncapped: 34.73
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 14
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.5
   facets:
     access_clarity: 61.7
     contract_governance: 4.5
     contract_quality: 30.0
-    developer_ergonomics: 40.5
+    developer_ergonomics: 27.9
     discoverability: 73.2
     operational_transparency: 7.1
   needs_work:
@@ -192,13 +194,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
     reason: read_only
+screenshot: https://apis.io/screenshots/formslist-com/formslist-com-2026-12-08T210512.png
 security:
 - kind: domain-security
   name: FormsList Domain Security

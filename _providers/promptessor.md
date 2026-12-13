@@ -18,10 +18,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.0
-  scored_at: '2026-11-28'
+  score: 39.4
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Public REST API for PrompTessor prompt workflows, usage, history, presets, library, uploads and webhooks.
@@ -241,7 +243,7 @@ overview: 'PrompTessor publishes 1 API contract indexed on the [APIs.io](https:/
 
 
   PrompTessor''s developer surface includes changelog, authentication, getting-started guide, API reference, documentation, engineering blog, pricing, and 28 more developer resources.'
-random_paper: 8
+random_paper: 26
 rules:
 - authorship: generated
   effective_rule_count: 57
@@ -257,7 +259,7 @@ rules:
   slug: promptessor-rules
 score:
   band: developing
-  composite: 46.7
+  composite: 41.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -272,9 +274,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 47.08
+    base: 42.08
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.7
+    uncapped: 41.7
   coverage:
     artifact_dirs: 31
     catalog_earned: 53.8
@@ -282,12 +284,12 @@ score:
     catalog_gap: 61.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -5.0
   facets:
-    access_clarity: 51.1
+    access_clarity: 31.9
     contract_governance: 22.0
     contract_quality: 53.2
-    developer_ergonomics: 49.4
+    developer_ergonomics: 43.6
     discoverability: 73.2
     operational_transparency: 28.6
   previous_composite: 46.7
@@ -301,9 +303,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: true
     score: 0.0

@@ -23,6 +23,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.5
-  scored_at: '2026-11-28'
+  score: 39.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 24
   human_in_the_loop: 0
@@ -60,56 +62,222 @@ apis:
   baseurl_source: declared
   description: Operations for managing Timestream databases.
   name: Amazon Timestream Databases API
+  phrasing_intents:
+  - id: CreateDatabase
+    intent: Create a Timestream database
+    question: How do I create a new database for time-series data?
+  - id: DeleteDatabase
+    intent: Delete a Timestream database
+    question: Is deleting a Timestream database permanent?
+  - id: DescribeDatabase
+    intent: Describe a Timestream database
+    question: When was a database created and how many tables does it have?
+  - id: ListDatabases
+    intent: List my Timestream databases
+    question: Which Timestream databases do I have?
+  - id: UpdateDatabase
+    intent: Change a database's KMS key
+    question: Can I rotate the encryption key on an existing database?
+  phrasing_ops: 5
   slug: amazon-timestream-databases-api
 - baseURL: https://ingest.timestream.amazonaws.com
   baseurl_source: declared
   description: Operations for querying time series data.
   name: Amazon Timestream Query API
+  phrasing_intents:
+  - id: CancelQuery
+    intent: Cancel a running Timestream query
+    question: How do I stop a Timestream query that is still running?
+  - id: Query
+    intent: Run a query against Timestream data
+    question: How do I run a SQL query against my Timestream tables?
+  phrasing_ops: 2
   slug: amazon-timestream-query-api
 - baseURL: https://ingest.timestream.amazonaws.com
   baseurl_source: declared
   description: Operations for managing Timestream tables.
   name: Amazon Timestream Tables API
+  phrasing_intents:
+  - id: CreateTable
+    intent: Create a Timestream table
+    question: How do I create a new table in a Timestream database?
+  - id: DeleteTable
+    intent: Delete a Timestream table
+    question: How do I delete a Timestream table?
+  - id: DescribeTable
+    intent: Describe a Timestream table
+    question: What retention properties does a Timestream table have?
+  - id: ListTables
+    intent: List tables in a Timestream database
+    question: Which tables exist in my Timestream database?
+  - id: UpdateTable
+    intent: Change a Timestream table's retention
+    question: How do I change how long data stays in the memory store of a table?
+  phrasing_ops: 5
   slug: amazon-timestream-tables-api
 - baseURL: https://ingest.timestream.amazonaws.com
   baseurl_source: declared
   description: Operations for writing time series data.
   name: Amazon Timestream Write API
+  phrasing_intents:
+  - id: WriteRecords
+    intent: Write time-series records into Timestream
+    question: How do I write a batch of time-series data into a Timestream table?
+  phrasing_ops: 1
   slug: amazon-timestream-write-api
 - baseURL: https://ingest.timestream.amazonaws.com
   baseurl_source: declared
   description: The Timestream Batch Load Task API from Amazon Timestream — 3 operation(s) for timestream batch load task.
   name: Amazon Timestream Timestream Batch Load Task API
+  phrasing_intents:
+  - id: CreateBatchLoadTask
+    intent: Load CSV data into a Timestream table
+    question: How do I import a CSV file from S3 into a Timestream table?
+  - id: DescribeBatchLoadTask
+    intent: Get a batch load task's status and progress
+    question: Has my CSV batch load finished, and what progress has it made?
+  - id: ListBatchLoadTasks
+    intent: List batch load tasks
+    question: Which batch load tasks have I created?
+  phrasing_ops: 3
   slug: amazon-timestream-batch-load-task-api
 - baseURL: https://ingest.timestream.amazonaws.com
   baseurl_source: declared
   description: The Timestream Operations API from Amazon Timestream — 8 operation(s) for timestream operations.
   name: Amazon Timestream Timestream Operations API
+  phrasing_intents:
+  - id: PrepareQuery
+    intent: Validate a prepared query
+    question: Can I validate a Timestream query string without storing it?
+  - id: Query
+    intent: Run a query against Timestream data
+    question: How do I run a query against my Timestream data?
+  - id: ResumeBatchLoadTask
+    intent: Resume a batch load task
+    question: How do I resume a batch load task I paused?
+  - id: WriteRecords
+    intent: Write time-series records to Timestream
+    question: How do I write a batch of time-series data into Timestream?
+  - id: RestoreFromDbBackup
+    intent: Restore a Timestream for InfluxDB resource from a backup
+    question: How do I restore a Timestream for InfluxDB resource from a backup?
+  - id: RebootDbCluster
+    intent: Reboot a Timestream for InfluxDB cluster
+    question: How do I reboot a Timestream for InfluxDB cluster?
+  - id: RebootDbInstance
+    intent: Reboot a Timestream for InfluxDB instance
+    question: How do I reboot a single Timestream for InfluxDB instance?
+  - id: DescribeAccountSettings
+    intent: Describe Timestream query account settings
+    question: Which query pricing model is my Timestream account on?
+  phrasing_ops: 13
   slug: amazon-timestream-operations-api
 - baseURL: https://ingest.timestream.amazonaws.com
   baseurl_source: declared
   description: The Timestream Scheduled Query API from Amazon Timestream — 6 operation(s) for timestream scheduled query.
   name: Amazon Timestream Timestream Scheduled Query API
+  phrasing_intents:
+  - id: CreateScheduledQuery
+    intent: Schedule a recurring query
+    question: How do I run a Timestream query on a recurring schedule?
+  - id: DeleteScheduledQuery
+    intent: Delete a scheduled query
+    question: Can I delete a scheduled query I no longer need?
+  - id: DescribeScheduledQuery
+    intent: Describe a scheduled query
+    question: What schedule and target does a scheduled query use?
+  - id: ExecuteScheduledQuery
+    intent: Run a scheduled query now
+    question: Can I run a scheduled query manually before its next scheduled run?
+  - id: ListScheduledQueries
+    intent: List scheduled queries
+    question: Which scheduled queries exist in my account?
+  - id: UpdateScheduledQuery
+    intent: Pause or resume a scheduled query
+    question: How do I pause a scheduled query without deleting it?
+  phrasing_ops: 6
   slug: amazon-timestream-scheduled-query-api
 - baseURL: https://ingest.timestream.amazonaws.com
   baseurl_source: declared
   description: The Timestream Db Backup API from Amazon Timestream — 4 operation(s) for timestream db backup.
   name: Amazon Timestream Timestream Db Backup API
+  phrasing_intents:
+  - id: CreateDbBackup
+    intent: Create an on-demand InfluxDB backup
+    question: Can I make a backup of my Timestream for InfluxDB cluster?
+  - id: GetDbBackup
+    intent: Get a Timestream for InfluxDB backup
+    question: What is the status of a specific Timestream for InfluxDB backup?
+  - id: DeleteDbBackup
+    intent: Delete a Timestream for InfluxDB backup
+    question: How do I delete a Timestream for InfluxDB backup?
+  - id: ListDbBackups
+    intent: List Timestream for InfluxDB backups
+    question: Which Timestream for InfluxDB backups exist in my account?
+  phrasing_ops: 4
   slug: amazon-timestream-db-backup-api
 - baseURL: https://ingest.timestream.amazonaws.com
   baseurl_source: declared
   description: The Timestream Db Cluster API from Amazon Timestream — 5 operation(s) for timestream db cluster.
   name: Amazon Timestream Timestream Db Cluster API
+  phrasing_intents:
+  - id: CreateDbCluster
+    intent: Create a Timestream for InfluxDB cluster
+    question: How do I launch a new Timestream for InfluxDB cluster?
+  - id: GetDbCluster
+    intent: Get a Timestream for InfluxDB cluster
+    question: What is the status of my Timestream for InfluxDB cluster?
+  - id: UpdateDbCluster
+    intent: Update a Timestream for InfluxDB cluster
+    question: How do I change the maintenance schedule of an InfluxDB cluster?
+  - id: DeleteDbCluster
+    intent: Delete a Timestream for InfluxDB cluster
+    question: How do I delete a Timestream for InfluxDB cluster?
+  - id: ListDbClusters
+    intent: List Timestream for InfluxDB clusters
+    question: Which Timestream for InfluxDB clusters do I have?
+  phrasing_ops: 5
   slug: amazon-timestream-db-cluster-api
 - baseURL: https://ingest.timestream.amazonaws.com
   baseurl_source: declared
   description: The Timestream Db Instance API from Amazon Timestream — 6 operation(s) for timestream db instance.
   name: Amazon Timestream Timestream Db Instance API
+  phrasing_intents:
+  - id: ListDbInstancesForCluster
+    intent: List InfluxDB clusters
+    question: Which Timestream for InfluxDB clusters exist?
+  - id: CreateDbInstance
+    intent: Create an InfluxDB DB instance
+    question: How do I create a Timestream for InfluxDB DB instance?
+  - id: GetDbInstance
+    intent: Get an InfluxDB DB instance
+    question: What is the status of a Timestream for InfluxDB DB instance?
+  - id: UpdateDbInstance
+    intent: Update an InfluxDB DB instance
+    question: How do I change the instance type or storage of an existing InfluxDB instance?
+  - id: DeleteDbInstance
+    intent: Delete an InfluxDB DB instance
+    question: How do I delete a Timestream for InfluxDB DB instance?
+  - id: ListDbInstances
+    intent: List InfluxDB DB instances
+    question: Which Timestream for InfluxDB DB instances do I have?
+  phrasing_ops: 6
   slug: amazon-timestream-db-instance-api
 - baseURL: https://ingest.timestream.amazonaws.com
   baseurl_source: declared
   description: The Timestream Db Parameter Group API from Amazon Timestream — 3 operation(s) for timestream db parameter group.
   name: Amazon Timestream Timestream Db Parameter Group API
+  phrasing_intents:
+  - id: CreateDbParameterGroup
+    intent: Create a Timestream for InfluxDB DB parameter group
+    question: How do I create a DB parameter group for my Timestream for InfluxDB instances?
+  - id: GetDbParameterGroup
+    intent: Get a Timestream for InfluxDB DB parameter group
+    question: What parameters are set on a Timestream for InfluxDB DB parameter group?
+  - id: ListDbParameterGroups
+    intent: List Timestream for InfluxDB DB parameter groups
+    question: Which DB parameter groups do I have in my region?
+  phrasing_ops: 3
   slug: amazon-timestream-db-parameter-group-api
 artifact_total: 98
 collections:
@@ -141,6 +309,11 @@ collections:
   name: Amazon Timestream
   slug: open-amazon-timestream
 common:
+- group: other
+  href: https://artifacts.apis.io/amazon-timestream/capabilities/amazon-timestream-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/amazon-timestream-capability-edges.yml
 - group: start
   title: ''
   type: GettingStarted
@@ -594,12 +767,12 @@ overview: 'Amazon Timestream is listed with 11 APIs on the [APIs.io](https://api
   The Amazon Timestream catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Timestream''s developer surface includes getting-started guide, CLI, authentication, developer portal, documentation, support, developer console, and 42 more developer resources.'
+  Amazon Timestream''s developer surface includes getting-started guide, CLI, authentication, developer portal, documentation, support, developer console, and 43 more developer resources.'
 plans:
 - name: Amazon Timestream Plans Pricing
   plan_count: 15
   slug: amazon-timestream-plans-pricing
-random_paper: 6
+random_paper: 10
 rate_limits:
 - limit_count: 4
   name: Amazon Timestream Rate Limits
@@ -642,7 +815,7 @@ rules:
   slug: amazon-timestream-spectral-rules
 score:
   band: exemplar
-  composite: 75.4
+  composite: 75.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -657,22 +830,22 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 71.98
+    base: 72.25
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 75.42
+    uncapped: 75.68
   coverage:
-    artifact_dirs: 43
+    artifact_dirs: 45
     catalog_earned: 85.0
     catalog_earned_first_party: 24.0
     catalog_gap: 30.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
     access_clarity: 97.9
     contract_governance: 31.8
-    contract_quality: 76.5
-    developer_ergonomics: 70.2
+    contract_quality: 77.0
+    developer_ergonomics: 70.9
     discoverability: 80.0
     operational_transparency: 57.1
   previous_composite: 75.4
@@ -682,8 +855,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 91.7
-      total: 12
+      marker_coverage: 100.0
+      total: 11
     mcp: first-party
   regulatory:
     applies: true
@@ -691,8 +864,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

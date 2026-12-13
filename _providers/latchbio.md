@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: conformant
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.8
-  scored_at: '2026-11-28'
+  score: 28.1
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'LatchBio API as documented publicly: 3 operations. Contract generated from the documentation by API Evangelist (2026-10-22); not the provider''s own document.'
@@ -164,6 +166,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/latchbio-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://wiki.latch.bio/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://wiki.latch.bio/.well-known/skills/index.json
 created: '2026-10-22'
 description: LatchBio provides a platform that harmonizes wet and dry lab workflows, enabling high‑throughput biological experiments, data capture, and analysis. By integrating laboratory automation, assay management, and machine‑learning driven insights, LatchBio helps researchers accelerate discovery and improve reproducibility across biotech and pharmaceutical research.
 image: https://latch.bio/_next/static/media/open_graph.0fb8911c.png
@@ -182,8 +192,8 @@ overview: 'LatchBio is listed with 1 API on the [APIs.io](https://apis.io/) netw
   The LatchBio catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  LatchBio''s developer surface includes signup flow, CLI, engineering blog, getting-started guide, documentation, API reference, and 19 more developer resources.'
-random_paper: 6
+  LatchBio''s developer surface includes signup flow, CLI, engineering blog, getting-started guide, documentation, API reference, and 21 more developer resources.'
+random_paper: 26
 rules:
 - authorship: generated
   effective_rule_count: 59
@@ -199,7 +209,7 @@ rules:
   slug: latchbio-rules
 score:
   band: thin
-  composite: 29.7
+  composite: 27.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -208,9 +218,9 @@ score:
       mean: 15.1
       score: 17.3
       weight: 0.15
-    base: 29.36
+    base: 27.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.69
+    uncapped: 27.47
   coverage:
     artifact_dirs: 24
     catalog_earned: 37.8
@@ -218,12 +228,12 @@ score:
     catalog_gap: 77.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.2
   facets:
-    access_clarity: 42.6
+    access_clarity: 31.9
     contract_governance: 22.0
     contract_quality: 10.7
-    developer_ergonomics: 38.1
+    developer_ergonomics: 37.7
     discoverability: 66.7
     operational_transparency: 9.5
   needs_work:
@@ -247,8 +257,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

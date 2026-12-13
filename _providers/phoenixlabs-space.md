@@ -15,10 +15,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 48.6
-  scored_at: '2026-11-28'
+  score: 46.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 2
@@ -79,6 +81,11 @@ apis:
   slug: phoenixlabs-space-motion-api
 artifact_total: 15
 common:
+- group: other
+  href: https://artifacts.apis.io/phoenixlabs-space/capabilities/phoenixlabs-space-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/phoenixlabs-space-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/phoenixlabs-space/agentic-access/phoenixlabs-space-agentic-access.yml
   title: ''
@@ -201,8 +208,8 @@ overview: 'Phoenix Labs publishes 1 API contract, indexed on the [APIs.io](https
   The Phoenix Labs catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Phoenix Labs'' developer surface includes authentication, documentation, and 17 more developer resources.'
-random_paper: 8
+  Phoenix Labs'' developer surface includes authentication, documentation, and 18 more developer resources.'
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 92
@@ -218,7 +225,7 @@ rules:
   slug: phoenixlabs-space-rules
 score:
   band: thin
-  composite: 38.3
+  composite: 38.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -233,21 +240,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 38.5
+    base: 38.32
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.31
+    uncapped: 38.13
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: -0.2
   facets:
     access_clarity: 17.0
     contract_governance: 22.0
     contract_quality: 69.9
-    developer_ergonomics: 37.4
+    developer_ergonomics: 36.5
     discoverability: 75.0
     operational_transparency: 0.0
   needs_work:
@@ -256,6 +264,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 38.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -272,8 +281,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

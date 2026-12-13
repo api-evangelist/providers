@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.4
-  scored_at: '2026-11-28'
+  score: 26.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 32
   human_in_the_loop: 0
@@ -57,16 +59,67 @@ apis:
   baseurl_source: declared
   description: The AWS IoT FleetWise API from Amazon IoT FleetWise — 50 operation(s) for aws iot fleetwise.
   name: Amazon IoT FleetWise AWS IoT FleetWise API
+  phrasing_intents:
+  - id: BatchCreateVehicle
+    intent: Create many vehicles at once
+    question: How do I create a whole fleet of vehicles in one call?
+  - id: BatchUpdateVehicle
+    intent: Update many vehicles at once
+    question: Can I update a group of vehicles in one request?
+  - id: ListVehiclesInFleet
+    intent: List vehicles in a fleet
+    question: Which vehicles belong to a given fleet?
+  - id: CreateVehicle
+    intent: Create a vehicle
+    question: How do I create a vehicle from a vehicle model?
+  - id: GetVehicle
+    intent: Get a vehicle's details
+    question: What model and decoder is a vehicle using?
+  - id: UpdateVehicle
+    intent: Update a vehicle
+    question: Can I change a vehicle's model or decoder?
+  - id: DeleteVehicle
+    intent: Delete a vehicle
+    question: How do I remove a vehicle from a fleet?
+  - id: ListVehicles
+    intent: List created vehicles
+    question: Which vehicles have I created?
+  phrasing_ops: 50
   slug: amazon-iot-fleetwise-aws-iot-fleetwise-api
 - baseURL: https://iotfleetwise.amazonaws.com
   baseurl_source: declared
   description: The Iot Fleetwise Operations API from Amazon IoT FleetWise — 2 operation(s) for iot fleetwise operations.
   name: Amazon IoT FleetWise Iot Fleetwise Operations API
+  phrasing_intents:
+  - id: GetEncryptionConfiguration
+    intent: Get the encryption configuration for FleetWise
+    question: Which encryption settings are applied to my FleetWise resources and data?
+  - id: PutEncryptionConfiguration
+    intent: Set the encryption configuration
+    question: How do I encrypt my FleetWise data with a KMS key?
+  phrasing_ops: 2
   slug: amazon-iot-fleetwise-operations-api
 - baseURL: https://iotfleetwise.amazonaws.com
   baseurl_source: declared
   description: The Iot Fleetwise State Template API from Amazon IoT FleetWise — 5 operation(s) for iot fleetwise state template.
   name: Amazon IoT FleetWise Iot Fleetwise State Template API
+  phrasing_intents:
+  - id: CreateStateTemplate
+    intent: Create a state template for vehicle data
+    question: How do I create a state template that collects signals from a synchronized signal catalog?
+  - id: GetStateTemplate
+    intent: Get a state template
+    question: What signals and extra dimensions does a particular state template include?
+  - id: UpdateStateTemplate
+    intent: Update a state template
+    question: How do I add signals to an existing state template?
+  - id: DeleteStateTemplate
+    intent: Delete a state template
+    question: How do I delete a state template I no longer need?
+  - id: ListStateTemplates
+    intent: List state templates
+    question: Which state templates have I created for vehicle data collection?
+  phrasing_ops: 5
   slug: amazon-iot-fleetwise-state-template-api
 artifact_total: 689
 collections:
@@ -2364,7 +2417,7 @@ plans:
 - name: Amazon IoT FleetWise Plans Pricing
   plan_count: 4
   slug: amazon-iot-fleetwise-plans-pricing
-random_paper: 8
+random_paper: 20
 rate_limits:
 - limit_count: 18
   name: Amazon IoT FleetWise Rate Limits
@@ -2407,7 +2460,7 @@ rules:
   slug: amazon-iot-fleetwise-spectral-rules
 score:
   band: exemplar
-  composite: 77.8
+  composite: 78.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -2422,22 +2475,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 75.46
+    base: 75.98
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 77.78
+    uncapped: 78.3
   coverage:
-    artifact_dirs: 45
+    artifact_dirs: 46
     catalog_earned: 96.0
     catalog_earned_first_party: 24.0
     catalog_gap: 19.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
     access_clarity: 93.6
     contract_governance: 31.8
-    contract_quality: 79.8
-    developer_ergonomics: 77.5
+    contract_quality: 81.5
+    developer_ergonomics: 78.0
     discoverability: 91.1
     operational_transparency: 64.3
   previous_composite: 77.8
@@ -2447,8 +2500,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 75.0
-      total: 4
+      marker_coverage: 100.0
+      total: 3
     mcp: derived
     skills: derived
   regulatory:
@@ -2457,8 +2510,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -14,13 +14,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.7
-  scored_at: '2026-11-28'
+  score: 28.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -218,7 +220,7 @@ overview: 'F-Keys Creative LLC publishes 1 API contract, indexed on the [APIs.io
 
 
   F-Keys Creative LLC''s developer surface includes CLI, API reference, getting-started guide, support, pricing, signup flow, and 23 more developer resources.'
-random_paper: 19
+random_paper: 3
 rate_limits:
 - limit_count: 0
   name: F-Keys Creative LLC Rate Limits
@@ -238,7 +240,7 @@ rules:
   slug: f-keys-com-rules
 score:
   band: developing
-  composite: 44.9
+  composite: 45.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -247,9 +249,9 @@ score:
       mean: 15.1
       score: 20.6
       weight: 0.15
-    base: 44.03
+    base: 44.29
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.85
+    uncapped: 45.11
   coverage:
     artifact_dirs: 27
     catalog_earned: 42.8
@@ -257,12 +259,12 @@ score:
     catalog_gap: 72.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 31.9
     contract_governance: 22.0
     contract_quality: 56.0
-    developer_ergonomics: 44.5
+    developer_ergonomics: 45.8
     discoverability: 83.9
     operational_transparency: 28.6
   jurisdiction:
@@ -293,8 +295,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 20.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

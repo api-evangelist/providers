@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: derived
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 55.1
-  scored_at: '2026-11-28'
+  score: 54.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -178,34 +180,6 @@ apis:
   slug: cryptocompare-index-api
 - baseURL: https://data-api.cryptocompare.com
   baseurl_source: contract
-  description: Crypto news articles, sources, categories, and search.
-  name: CryptoCompare News API
-  phrasing_intents:
-  - id: getNewsArticleList
-    intent: List aggregated news articles
-    question: What's the latest cryptocurrency news across all sources?
-  - id: getNewsSourceList
-    intent: List integrated news sources
-    question: Which RSS, Twitter and API news sources are integrated?
-  - id: getNewsCategoryList
-    intent: List news categories
-    question: What categories are used to tag news articles?
-  - id: getLatestNewsArticles
-    intent: Get the latest news articles
-    question: What's the most recent cryptocurrency news right now?
-  - id: getNewsSources
-    intent: List news source feeds
-    question: Which source feeds can I filter the latest news by?
-  - id: getNewsCategories
-    intent: List news categories
-    question: What categories are articles tagged with?
-  - id: getNewsFeedsAndCategories
-    intent: Get news feeds and categories in one call
-    question: Can I get both source feeds and categories in a single response?
-  phrasing_ops: 7
-  slug: cryptocompare-news-api
-- baseURL: https://data-api.cryptocompare.com
-  baseurl_source: contract
   description: On-chain blockchain metrics aggregated across chains.
   name: CryptoCompare On-Chain API
   phrasing_intents:
@@ -331,7 +305,35 @@ apis:
     question: What are the most active trading pairs for BTC across all exchanges?
   phrasing_ops: 6
   slug: cryptocompare-top-lists-api
-- baseURL: wss://streamer.cryptocompare.com/v2
+- baseURL: https://data-api.cryptocompare.com
+  baseurl_source: declared
+  description: Crypto news articles, sources, categories, and search.
+  name: CryptoCompare News API
+  phrasing_intents:
+  - id: getNewsArticleList
+    intent: List aggregated news articles
+    question: What's the latest cryptocurrency news across all sources?
+  - id: getNewsSourceList
+    intent: List integrated news sources
+    question: Which RSS, Twitter and API news sources are integrated?
+  - id: getNewsCategoryList
+    intent: List news categories
+    question: What categories are used to tag news articles?
+  - id: getLatestNewsArticles
+    intent: Get the latest news articles
+    question: What's the most recent cryptocurrency news right now?
+  - id: getNewsSources
+    intent: List news source feeds
+    question: Which source feeds can I filter the latest news by?
+  - id: getNewsCategories
+    intent: List news categories
+    question: What categories are articles tagged with?
+  - id: getNewsFeedsAndCategories
+    intent: Get news feeds and categories in one call
+    question: Can I get both source feeds and categories in a single response?
+  phrasing_ops: 7
+  slug: cryptocompare-news-api
+- baseURL: https://min-api.cryptocompare.com/data
   baseurl_source: declared
   description: Top-of-book order book data across integrated exchanges.
   name: CryptoCompare Orderbook API
@@ -366,7 +368,7 @@ arazzos:
 - description: Rank coins by 24h volume, pull full data, then branch into the news feed.
   name: CryptoCompare Top Volume Deep Dive
   slug: cryptocompare-top-volume-deep-dive-workflow
-artifact_total: 102
+artifact_total: 110
 asyncapis:
 - description: AsyncAPI 2.6 description of the CryptoCompare (now CoinDesk) WebSocket streaming API. Clients open a single secure WebSocket to `wss://streamer.cryptocompare.com/v2` and multiplex any number of subscr
   name: CryptoCompare Streaming API
@@ -433,6 +435,36 @@ collections:
   name: CoinDesk Data API (CCData) Asset Top Lists API
   slug: open-cryptocompare-top-lists-api
 common:
+- group: other
+  href: https://artifacts.apis.io/cryptocompare/overlays/cryptocompare-news-api-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/cryptocompare-news-api-overlay.yaml
+- group: design
+  href: https://artifacts.apis.io/cryptocompare/rules/cryptocompare-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/cryptocompare-rules.yml
+- group: design
+  href: https://artifacts.apis.io/cryptocompare/rules/cryptocompare-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/cryptocompare-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/cryptocompare/rules/cryptocompare-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/cryptocompare-asyncapi-spectral-rules.yml
+- group: other
+  href: https://artifacts.apis.io/cryptocompare/hosts/cryptocompare-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/cryptocompare-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/cryptocompare/vendors/cryptocompare-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/cryptocompare-vendors.yml
 - group: other
   href: https://artifacts.apis.io/cryptocompare/capabilities/cryptocompare-capability-edges.yml
   title: ''
@@ -518,22 +550,10 @@ common:
   title: ''
   type: Pricing
   url: https://developers.coindesk.com/pricing/
-- group: commercial
-  title: ''
-  type: TermsOfService
-  url: https://data.coindesk.com/terms
-- group: commercial
-  title: ''
-  type: PrivacyPolicy
-  url: https://data.coindesk.com/privacy
 - group: operate
   title: ''
   type: Support
   url: https://developers.coindesk.com/support
-- group: company
-  title: ''
-  type: Blog
-  url: https://data.coindesk.com/blog
 - group: build
   title: ''
   type: GitHubOrganization
@@ -620,11 +640,6 @@ common:
   title: ''
   type: ToolCrosswalk
   url: mcp/cryptocompare-tool-crosswalk.yml
-- group: agent
-  href: https://artifacts.apis.io/cryptocompare/llms/cryptocompare-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/cryptocompare-llms.txt
 - group: agent
   href: https://artifacts.apis.io/cryptocompare/well-known/cryptocompare-well-known.yml
   title: ''
@@ -738,12 +753,33 @@ json_schemas:
 - name: CoinDesk Index Tick (CADLI / CCIX / CCIXBE)
   property_count: 30
   slug: cryptocompare-indextick
+- name: NewsCategoriesResponse
+  property_count: 3
+  slug: cryptocompare-news-categories-response
+- name: NewsCategoryListResponse
+  property_count: 1
+  slug: cryptocompare-news-category-list-response
+- name: NewsFeedsAndCategoriesResponse
+  property_count: 3
+  slug: cryptocompare-news-feeds-and-categories-response
+- name: NewsListResponse
+  property_count: 4
+  slug: cryptocompare-news-list-response
+- name: NewsSourceListResponse
+  property_count: 1
+  slug: cryptocompare-news-source-list-response
+- name: NewsSourcesResponse
+  property_count: 3
+  slug: cryptocompare-news-sources-response
 - name: CryptoCompare News Article
   property_count: 23
   slug: cryptocompare-newsarticle
 - name: CryptoCompare OHLCV Candle
   property_count: 9
   slug: cryptocompare-ohlcvcandle
+- name: OrderBookTopResponse
+  property_count: 3
+  slug: cryptocompare-order-book-top-response
 - name: CryptoCompare Order Book Top
   property_count: 12
   slug: cryptocompare-orderbookl1
@@ -774,12 +810,12 @@ overview: 'CryptoCompare publishes 2 API contracts, indexed on the [APIs.io](htt
   The CryptoCompare catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  CryptoCompare''s developer surface includes authentication, developer portal, signup flow, pricing, support, engineering blog, documentation, and 43 more developer resources.'
+  CryptoCompare''s developer surface includes authentication, developer portal, signup flow, pricing, support, documentation, API reference, and 45 more developer resources.'
 plans:
 - name: CryptoCompare Plans Pricing
   plan_count: 3
   slug: cryptocompare-plans-pricing
-random_paper: 12
+random_paper: 16
 rate_limits:
 - limit_count: 11
   name: CryptoCompare Rate Limits
@@ -822,7 +858,7 @@ rules:
   slug: cryptocompare-rules
 score:
   band: developing
-  composite: 44.6
+  composite: 46.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -831,22 +867,22 @@ score:
       mean: 20.6
       score: 15.7
       weight: 0.15
-    base: 45.38
+    base: 47.01
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.65
+    uncapped: 46.28
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 45
     catalog_earned: 75.0
     catalog_earned_first_party: 12.0
     catalog_gap: 40.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.7
   facets:
-    access_clarity: 36.2
+    access_clarity: 44.7
     contract_governance: 31.8
-    contract_quality: 70.7
-    developer_ergonomics: 25.6
+    contract_quality: 70.9
+    developer_ergonomics: 25.0
     discoverability: 75.0
     operational_transparency: 31.0
   needs_work:
@@ -872,8 +908,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 15.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
@@ -889,15 +925,17 @@ security:
   name: CryptoCompare Domain Security
   slug: cryptocompare-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
-skill_count: 4
+skill_count: 5
 skills:
-- name: CoinDesk index reference rates
+- name: fetch-spot-instruments
+  slug: cryptocompare-fetch-spot-instruments
+- name: coindesk-index-reference-rates
   slug: cryptocompare-index-reference-rates
-- name: Crypto news monitoring
+- name: crypto-news-monitoring
   slug: cryptocompare-news-monitoring
-- name: Legacy price snapshot
+- name: legacy-price-snapshot
   slug: cryptocompare-price-snapshot
-- name: CryptoCompare spot market analysis
+- name: cryptocompare-spot-market-analysis
   slug: cryptocompare-spot-market-analysis
 slug: cryptocompare
 solutions:

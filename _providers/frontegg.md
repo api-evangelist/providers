@@ -15,19 +15,20 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
@@ -36,16 +37,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
-    well_known_catalog: false
+    unattended_agent_grants: served
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 21.4
-  scored_at: '2026-11-28'
+  score: 36.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 362
   human_in_the_loop: 20
@@ -55,6 +57,9 @@ agentic_access:
   summary_line: 532 operations · 362 acting · 20 human-in-the-loop
 api_count: 3
 apis:
+- description: Frontegg Customer Identity and Access Management (CIAM) API as documented in the developer portal. Provides authentication, user, tenant, and entitlement management.
+  name: Frontegg CIAM API
+  slug: frontegg-api
 - baseURL: https://api.frontegg.com
   baseurl_source: declared
   description: AsyncAPI 2.6 description of Frontegg's outbound webhook surface. Covers authentication, MFA, user lifecycle, tenant lifecycle, group, application, plan, API token, account security, and SCIM provision
@@ -407,11 +412,6 @@ apis:
   slug: frontegg-scim-setup-api
 - baseURL: https://api.frontegg.com/auth/vendor
   baseurl_source: declared
-  description: The Sub-accounts API from Frontegg, for sub-accounts.
-  name: Frontegg Sub Accounts API
-  slug: frontegg-sub-accounts-api
-- baseURL: https://api.frontegg.com/auth/vendor
-  baseurl_source: declared
   description: The Tenants (Accounts) API from Frontegg, for tenants (accounts).
   name: Frontegg Tenants (Accounts) API
   slug: frontegg-tenants-accounts-api
@@ -440,11 +440,19 @@ apis:
   description: The Vendor-only user management API from Frontegg, for vendor-only user management.
   name: Frontegg Vendor-only user management API
   slug: frontegg-vendor-only-user-management-api
-artifact_total: 212
+- baseURL: https://api.frontegg.com/auth/vendor
+  baseurl_source: declared
+  description: The Subaccounts API from Frontegg, for subaccounts.
+  name: Frontegg Subaccounts API
+  slug: frontegg-subaccounts-api
+artifact_total: 451
 asyncapis:
 - description: AsyncAPI 2.6 description of Frontegg's outbound webhook surface. Frontegg signs each delivery with an `x-webhook-secret` header containing the configured signing secret, and treats any 2XX HTTP respon
   name: Frontegg Webhooks
   slug: frontegg-webhooks-asyncapi
+- description: ''
+  name: Frontegg Webhooks
+  slug: frontegg-webhooks
 collections:
 - collection_type: open
   name: Multi-Apps Overview Account Invitations API
@@ -666,6 +674,161 @@ collections:
   name: Multi-Apps Overview Account Invitations Users-applications Management API
   slug: open-frontegg-users-applications-management-api
 common:
+- group: design
+  href: https://artifacts.apis.io/frontegg/rules/frontegg-tenants-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/frontegg-tenants-rules.yml
+- group: design
+  href: https://artifacts.apis.io/frontegg/rules/frontegg-sso-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/frontegg-sso-rules.yml
+- group: design
+  href: https://artifacts.apis.io/frontegg/rules/frontegg-scim-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/frontegg-scim-rules.yml
+- group: design
+  href: https://artifacts.apis.io/frontegg/rules/frontegg-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/frontegg-rules.yml
+- group: design
+  href: https://artifacts.apis.io/frontegg/rules/frontegg-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/frontegg-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/frontegg/rules/frontegg-identity-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/frontegg-identity-rules.yml
+- group: design
+  href: https://artifacts.apis.io/frontegg/rules/frontegg-env-auth-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/frontegg-env-auth-rules.yml
+- group: design
+  href: https://artifacts.apis.io/frontegg/rules/frontegg-entitlements-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/frontegg-entitlements-rules.yml
+- group: design
+  href: https://artifacts.apis.io/frontegg/rules/frontegg-entitlements-agent-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/frontegg-entitlements-agent-rules.yml
+- group: design
+  href: https://artifacts.apis.io/frontegg/rules/frontegg-audits-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/frontegg-audits-rules.yml
+- group: design
+  href: https://artifacts.apis.io/frontegg/rules/frontegg-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/frontegg-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/frontegg/rules/frontegg-applications-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/frontegg-applications-rules.yml
+- group: design
+  href: https://artifacts.apis.io/frontegg/json-ld/frontegg-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/frontegg-context.jsonld
+- group: agent
+  href: https://artifacts.apis.io/frontegg/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/frontegg/asyncapi/frontegg-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/frontegg-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/frontegg/asyncapi/frontegg-webhooks-asyncapi.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/frontegg-webhooks-asyncapi.yml
+- group: design
+  href: https://artifacts.apis.io/frontegg/data-model/frontegg-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/frontegg-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/frontegg/errors/frontegg-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/frontegg-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/frontegg/conformance/frontegg-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/frontegg-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/frontegg/overlays/frontegg-applications-settings-api-certification-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/frontegg-applications-settings-api-certification-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/frontegg/llms/frontegg-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/frontegg-llms.txt
+- group: other
+  href: https://artifacts.apis.io/frontegg/a2a/frontegg-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/frontegg-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/frontegg/well-known/frontegg-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/frontegg-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/frontegg/hosts/frontegg-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/frontegg-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/frontegg/integrations/frontegg-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/frontegg-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/frontegg/vendors/frontegg-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/frontegg-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/frontegg/packages/frontegg-packages.yml
+  title: ''
+  type: Packages
+  url: packages/frontegg-packages.yml
+- group: auth
+  title: ''
+  type: TrustCenter
+  url: https://frontegg.com/trust-center
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://frontegg.com/terms-of-use
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://frontegg.com/privacy-policy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://frontegg.com/news
+- group: start
+  title: ''
+  type: Login
+  url: https://frontegg-prod.frontegg.com/oauth/account/login
 - group: company
   title: ''
   type: Website
@@ -827,6 +990,14 @@ common:
   title: ''
   type: LlmsText
   url: https://developers.frontegg.com/llms.txt
+coverage:
+  checked: '2026-12-09'
+  detail: API documentation is served as HTML pages rendered by JavaScript, with no publicly available OpenAPI or other machine‑readable contract.
+  evidence:
+  - status: 200
+    url: https://developers.frontegg.com/ciam/api/overview
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-05-22'
 description: Frontegg is a customer identity and access management (CIAM) platform for B2B SaaS. It provides self-serve authentication, multi-tenancy, role-based access control, single sign-on, SCIM provisioning, entitlements, and an admin portal that ships with the product. Frontegg publishes OpenAPI specifications for its Authentication and Identity, Account Management, Single Sign-On, SCIM Provisioning, Applications, Audits, Entitlements, Entitlements Agent (PDP), and Environment Authentication APIs, all served from regional gateway endpoints (api.frontegg.com, api.us.frontegg.com, api.au.frontegg.com, api.ca.frontegg.com).
 examples:
@@ -891,15 +1062,282 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/frontegg.png
 json_schemas:
+- name: AccountSettingsUpdateRequest
+  property_count: 0
+  slug: frontegg-account-settings-update-request
+- name: ActivationStrategyResponse
+  property_count: 2
+  slug: frontegg-activation-strategy-response
+- name: AddPermissionRequest
+  property_count: 5
+  slug: frontegg-add-permission-request
+- name: AddPermissionToRoleRequest
+  property_count: 1
+  slug: frontegg-add-permission-to-role-request
+- name: AddRoleRequest
+  property_count: 7
+  slug: frontegg-add-role-request
+- name: AddRoleWithPermissionsRequest
+  property_count: 6
+  slug: frontegg-add-role-with-permissions-request
+- name: AddRoleWithPermissionsResponse
+  property_count: 8
+  slug: frontegg-add-role-with-permissions-response
+- name: AddRolesToPermissionRequest
+  property_count: 1
+  slug: frontegg-add-roles-to-permission-request
+- name: AddTenantMetadataRequest
+  property_count: 1
+  slug: frontegg-add-tenant-metadata-request
+- name: ApiTokenAuthV2Response
+  property_count: 4
+  slug: frontegg-api-token-auth-v2-response
+- name: ApplicationClientResponseDto
+  property_count: 9
+  slug: frontegg-application-client-response-dto
+- name: ApplicationUserTenantsResponseDto
+  property_count: 3
+  slug: frontegg-application-user-tenants-response-dto
 - name: ApplicationsResponse
   property_count: 18
   slug: frontegg-applications-applicationsresponse
 - name: ApplicationsTenantAssignmentResponseV1
   property_count: 2
   slug: frontegg-applications-applicationstenantassignmentresponsev1
+- name: ApplicationsResponse
+  property_count: 20
+  slug: frontegg-applications-response
+- name: AssignUserToMultipleApplicationsRequestDto
+  property_count: 3
+  slug: frontegg-assign-user-to-multiple-applications-request-dto
+- name: AssignUsersToAppRequestDto
+  property_count: 3
+  slug: frontegg-assign-users-to-app-request-dto
+- name: AuditRequest
+  property_count: 1
+  slug: frontegg-audit-request
 - name: AuditRequest
   property_count: 1
   slug: frontegg-audits-auditrequest
+- name: AuthApiTokenDto
+  property_count: 2
+  slug: frontegg-auth-api-token-dto
+- name: AuthTenantAccessTokenResponse
+  property_count: 5
+  slug: frontegg-auth-tenant-access-token-response
+- name: AuthUserAccessTokenResponse
+  property_count: 6
+  slug: frontegg-auth-user-access-token-response
+- name: Auth0Configuration
+  property_count: 5
+  slug: frontegg-auth0-configuration
+- name: AuthenticateUserPasswordDto
+  property_count: 5
+  slug: frontegg-authenticate-user-password-dto
+- name: AuthenticateUserPasswordlessDto
+  property_count: 3
+  slug: frontegg-authenticate-user-passwordless-dto
+- name: AuthenticationResponseDto
+  property_count: 20
+  slug: frontegg-authentication-response-dto
+- name: BulkRolesTaskStatusResponseDto
+  property_count: 8
+  slug: frontegg-bulk-roles-task-status-response-dto
+- name: CaptchaPolicyResponse
+  property_count: 8
+  slug: frontegg-captcha-policy-response
+- name: ClassifyPermissionsDto
+  property_count: 2
+  slug: frontegg-classify-permissions-dto
+- name: ConfigureOidcRequest
+  property_count: 2
+  slug: frontegg-configure-oidc-request
+- name: ConfigureOidcResponse
+  property_count: 0
+  slug: frontegg-configure-oidc-response
+- name: CoreUserDto
+  property_count: 24
+  slug: frontegg-core-user-dto
+- name: CreateApplicationClientRequestDto
+  property_count: 4
+  slug: frontegg-create-application-client-request-dto
+- name: CreateApplicationRequest
+  property_count: 14
+  slug: frontegg-create-application-request
+- name: CreateAuth0ExternalUserSourceRequestDTO
+  property_count: 5
+  slug: frontegg-create-auth0-external-user-source-request-dto
+- name: CreateCategoryDto
+  property_count: 3
+  slug: frontegg-create-category-dto
+- name: CreateCognitoExternalUserSourceRequestDTO
+  property_count: 5
+  slug: frontegg-create-cognito-external-user-source-request-dto
+- name: CreateCustomCodeExternalUserSourceRequestDTO
+  property_count: 5
+  slug: frontegg-create-custom-code-external-user-source-request-dto
+- name: CreateCustomSsoRequestDto
+  property_count: 11
+  slug: frontegg-create-custom-sso-request-dto
+- name: CreateDelegationConfigurationRequestDto
+  property_count: 1
+  slug: frontegg-create-delegation-configuration-request-dto
+- name: CreateEntitlementDto
+  property_count: 4
+  slug: frontegg-create-entitlement-dto
+- name: CreateFeatureDto
+  property_count: 4
+  slug: frontegg-create-feature-dto
+- name: CreateFeatureDtoV2
+  property_count: 5
+  slug: frontegg-create-feature-dto-v2
+- name: CreateFeatureFlagDto
+  property_count: 8
+  slug: frontegg-create-feature-flag-dto
+- name: CreateFederationUserSourceRequestDTO
+  property_count: 5
+  slug: frontegg-create-federation-user-source-request-dto
+- name: CreateFirebaseExternalUserSourceRequestDTO
+  property_count: 5
+  slug: frontegg-create-firebase-external-user-source-request-dto
+- name: CreateGroupDto
+  property_count: 4
+  slug: frontegg-create-group-dto
+- name: CreateInviteTokenRequestForUser
+  property_count: 2
+  slug: frontegg-create-invite-token-request-for-user
+- name: CreateInviteTokenRequestForUserV2
+  property_count: 3
+  slug: frontegg-create-invite-token-request-for-user-v2
+- name: CreateInviteTokenRequest
+  property_count: 5
+  slug: frontegg-create-invite-token-request
+- name: CreateJwtTemplateDto
+  property_count: 6
+  slug: frontegg-create-jwt-template-dto
+- name: CreateManyEntitlementsDto
+  property_count: 1
+  slug: frontegg-create-many-entitlements-dto
+- name: CreateOrUpdateActivationStrategyRequest
+  property_count: 2
+  slug: frontegg-create-or-update-activation-strategy-request
+- name: CreateOrUpdateGroupConfigurationDto
+  property_count: 2
+  slug: frontegg-create-or-update-group-configuration-dto
+- name: CreateOrUpdateInvitationStrategyRequest
+  property_count: 1
+  slug: frontegg-create-or-update-invitation-strategy-request
+- name: CreateOrUpdateIpRestrictionConfigDto
+  property_count: 2
+  slug: frontegg-create-or-update-ip-restriction-config-dto
+- name: CreateOrUpdateIpRestrictionDto
+  property_count: 4
+  slug: frontegg-create-or-update-ip-restriction-dto
+- name: CreateOrUpdateMailConfigRequestDto
+  property_count: 1
+  slug: frontegg-create-or-update-mail-config-request-dto
+- name: CreateOrUpdateMFAStrategyRequest
+  property_count: 2
+  slug: frontegg-create-or-update-mfastrategy-request
+- name: CreateOrUpdatePasswordRotationDto
+  property_count: 3
+  slug: frontegg-create-or-update-password-rotation-dto
+- name: CreatePlanDto
+  property_count: 8
+  slug: frontegg-create-plan-dto
+- name: CreateRouteDto
+  property_count: 4
+  slug: frontegg-create-route-dto
+- name: CreateSamlFederationUserSourceRequestDTO
+  property_count: 5
+  slug: frontegg-create-saml-federation-user-source-request-dto
+- name: CreateSessionConfigurationRequest
+  property_count: 3
+  slug: frontegg-create-session-configuration-request
+- name: CreateSmsTemplateRequest
+  property_count: 1
+  slug: frontegg-create-sms-template-request
+- name: CreateSmsVendorConfigRequest
+  property_count: 6
+  slug: frontegg-create-sms-vendor-config-request
+- name: CreateSSOConfigurationRequestDto
+  property_count: 14
+  slug: frontegg-create-ssoconfiguration-request-dto
+- name: CreateSSODomainConfigurationRequest
+  property_count: 3
+  slug: frontegg-create-ssodomain-configuration-request
+- name: CreateSSOGroupRequestDto
+  property_count: 2
+  slug: frontegg-create-ssogroup-request-dto
+- name: CreateSSOPerTenantConfigRequest
+  property_count: 3
+  slug: frontegg-create-ssoper-tenant-config-request
+- name: CreateSubTenantRequestDto
+  property_count: 2
+  slug: frontegg-create-sub-tenant-request-dto
+- name: CreateSubTenantRequest
+  property_count: 9
+  slug: frontegg-create-sub-tenant-request
+- name: CreateTemplateDto
+  property_count: 8
+  slug: frontegg-create-template-dto
+- name: CreateTenantAccessTokenRequest
+  property_count: 3
+  slug: frontegg-create-tenant-access-token-request
+- name: CreateTenantApiTokenDto
+  property_count: 5
+  slug: frontegg-create-tenant-api-token-dto
+- name: CreateTenantApiTokenResponseDto
+  property_count: 10
+  slug: frontegg-create-tenant-api-token-response-dto
+- name: CreateTenantRequest
+  property_count: 14
+  slug: frontegg-create-tenant-request
+- name: CreateUserAccessTokenRequest
+  property_count: 2
+  slug: frontegg-create-user-access-token-request
+- name: CreateUserApiTokenDto
+  property_count: 3
+  slug: frontegg-create-user-api-token-dto
+- name: CreateUserApiTokenResponseDto
+  property_count: 6
+  slug: frontegg-create-user-api-token-response-dto
+- name: CreateUserDto
+  property_count: 12
+  slug: frontegg-create-user-dto
+- name: CreateUserDtoVendorOnly
+  property_count: 12
+  slug: frontegg-create-user-dto-vendor-only
+- name: CreateUserEmailsPolicyRequestDto
+  property_count: 1
+  slug: frontegg-create-user-emails-policy-request-dto
+- name: CreateUserPhoneNumberRequestDto
+  property_count: 2
+  slug: frontegg-create-user-phone-number-request-dto
+- name: DeleteSubTenantRequestDto
+  property_count: 0
+  slug: frontegg-delete-sub-tenant-request-dto
+- name: DomainRestrictionsBulkRequestRequest
+  property_count: 2
+  slug: frontegg-domain-restrictions-bulk-request-request
+- name: DomainRestrictionsConfigResponse
+  property_count: 3
+  slug: frontegg-domain-restrictions-config-response
+- name: DomainRestrictionsConfigUpdateRequest
+  property_count: 3
+  slug: frontegg-domain-restrictions-config-update-request
+- name: DomainRestrictionsCreateRequest
+  property_count: 2
+  slug: frontegg-domain-restrictions-create-request
+- name: DomainRestrictionsResponse
+  property_count: 3
+  slug: frontegg-domain-restrictions-response
+- name: EntitlementDto
+  property_count: 8
+  slug: frontegg-entitlement-dto
+- name: EntitlementIdsDto
+  property_count: 1
+  slug: frontegg-entitlement-ids-dto
 - name: EntitlementPlan
   property_count: 7
   slug: frontegg-entitlements-entitlementplan
@@ -909,6 +1347,81 @@ json_schemas:
 - name: PlanFeatureDto
   property_count: 4
   slug: frontegg-entitlements-planfeaturedto
+- name: EntityTypeActionUpdateRequest
+  property_count: 2
+  slug: frontegg-entity-type-action-update-request
+- name: EntityTypeActionsResponse
+  property_count: 4
+  slug: frontegg-entity-type-actions-response
+- name: EntityTypeOneResponse
+  property_count: 5
+  slug: frontegg-entity-type-one-response
+- name: EntityTypeRelationResponse
+  property_count: 4
+  slug: frontegg-entity-type-relation-response
+- name: EntityTypeResponse
+  property_count: 3
+  slug: frontegg-entity-type-response
+- name: ExcludeEmailFromSSORequestDto
+  property_count: 1
+  slug: frontegg-exclude-email-from-ssorequest-dto
+- name: ExportCSV
+  property_count: 1
+  slug: frontegg-export-csv
+- name: FeatureDto
+  property_count: 10
+  slug: frontegg-feature-dto
+- name: FeatureFlagDto
+  property_count: 11
+  slug: frontegg-feature-flag-dto
+- name: ForceValidateDomainRequestDto
+  property_count: 0
+  slug: frontegg-force-validate-domain-request-dto
+- name: FronteggPaginationLinks
+  property_count: 4
+  slug: frontegg-frontegg-pagination-links
+- name: FronteggPaginationMetadata
+  property_count: 2
+  slug: frontegg-frontegg-pagination-metadata
+- name: FronteggPaginationWrapper
+  property_count: 0
+  slug: frontegg-frontegg-pagination-wrapper
+- name: GetActiveSessionsResponse
+  property_count: 0
+  slug: frontegg-get-active-sessions-response
+- name: GetDelegationConfigurationResponseDto
+  property_count: 1
+  slug: frontegg-get-delegation-configuration-response-dto
+- name: GetIpRestrictionResponse
+  property_count: 0
+  slug: frontegg-get-ip-restriction-response
+- name: GetMailConfigResponseDto
+  property_count: 5
+  slug: frontegg-get-mail-config-response-dto
+- name: GetSessionConfigurationResponse
+  property_count: 3
+  slug: frontegg-get-session-configuration-response
+- name: GetTemplateResponseDto
+  property_count: 10
+  slug: frontegg-get-template-response-dto
+- name: GetTenantApiTokensResponse
+  property_count: 9
+  slug: frontegg-get-tenant-api-tokens-response
+- name: GetUserAccessTokensResponse
+  property_count: 1
+  slug: frontegg-get-user-access-tokens-response
+- name: GetUserApiTokensResponseDto
+  property_count: 5
+  slug: frontegg-get-user-api-tokens-response-dto
+- name: GetUserEmailsPolicyResponseDto
+  property_count: 1
+  slug: frontegg-get-user-emails-policy-response-dto
+- name: GetUserSourceExtendedResponseDTO
+  property_count: 8
+  slug: frontegg-get-user-source-extended-response-dto
+- name: GroupResponse
+  property_count: 10
+  slug: frontegg-group-response
 - name: AddRolesToPermissionRequest
   property_count: 1
   slug: frontegg-identity-addrolestopermissionrequest
@@ -921,12 +1434,213 @@ json_schemas:
 - name: PermissionResponse
   property_count: 9
   slug: frontegg-identity-permissionresponse
+- name: InvitationConfigurationResponse
+  property_count: 2
+  slug: frontegg-invitation-configuration-response
+- name: InvitationStrategyResponse
+  property_count: 2
+  slug: frontegg-invitation-strategy-response
+- name: InviteTokenDto
+  property_count: 9
+  slug: frontegg-invite-token-dto
+- name: IsEntitledToFeatureDto
+  property_count: 1
+  slug: frontegg-is-entitled-to-feature-dto
+- name: IsEntitledToPermissionDto
+  property_count: 1
+  slug: frontegg-is-entitled-to-permission-dto
+- name: IsEntitledToRouteDto
+  property_count: 2
+  slug: frontegg-is-entitled-to-route-dto
+- name: JwtTemplateResponseDto
+  property_count: 10
+  slug: frontegg-jwt-template-response-dto
+- name: LinkFeaturesDto
+  property_count: 1
+  slug: frontegg-link-features-dto
+- name: LockTenantsRequest
+  property_count: 1
+  slug: frontegg-lock-tenants-request
+- name: LockoutPolicyRequest
+  property_count: 2
+  slug: frontegg-lockout-policy-request
+- name: LockoutPolicyResponse
+  property_count: 5
+  slug: frontegg-lockout-policy-response
+- name: MailgunDto
+  property_count: 4
+  slug: frontegg-mailgun-dto
+- name: MetricsResponseDto
+  property_count: 3
+  slug: frontegg-metrics-response-dto
+- name: MfaConfigResponse
+  property_count: 3
+  slug: frontegg-mfa-config-response
+- name: MfaPolicyRequest
+  property_count: 3
+  slug: frontegg-mfa-policy-request
+- name: MfaPolicyResponse
+  property_count: 6
+  slug: frontegg-mfa-policy-response
+- name: MFAStrategiesResponse
+  property_count: 1
+  slug: frontegg-mfastrategies-response
+- name: MigrateTenantsRequest
+  property_count: 1
+  slug: frontegg-migrate-tenants-request
+- name: MigrateUserRequestV1
+  property_count: 17
+  slug: frontegg-migrate-user-request-v1
+- name: MigrateUsersRequestV1
+  property_count: 1
+  slug: frontegg-migrate-users-request-v1
+- name: MigrateUsersRequestV2
+  property_count: 1
+  slug: frontegg-migrate-users-request-v2
+- name: PageDto
+  property_count: 0
+  slug: frontegg-page-dto
+- name: PasswordConfigRequest
+  property_count: 8
+  slug: frontegg-password-config-request
+- name: PasswordConfigResponse
+  property_count: 8
+  slug: frontegg-password-config-response
+- name: PasswordHistoryPolicyRequest
+  property_count: 2
+  slug: frontegg-password-history-policy-request
+- name: PasswordRotationConfigurationResponse
+  property_count: 6
+  slug: frontegg-password-rotation-configuration-response
+- name: PasswordlessAuthenticationPreloginDto
+  property_count: 5
+  slug: frontegg-passwordless-authentication-prelogin-dto
+- name: PasswordlessAuthenticationSmsOtcPreloginDto
+  property_count: 6
+  slug: frontegg-passwordless-authentication-sms-otc-prelogin-dto
+- name: PasswordlessAuthenticationSmsOTCPreloginResponseDto
+  property_count: 2
+  slug: frontegg-passwordless-authentication-sms-otcprelogin-response-dto
+- name: PDPResponse
+  property_count: 3
+  slug: frontegg-pdpresponse
+- name: PermissionCategoryResponseDto
+  property_count: 5
+  slug: frontegg-permission-category-response-dto
+- name: PermissionResponse
+  property_count: 9
+  slug: frontegg-permission-response
+- name: PlanDto
+  property_count: 13
+  slug: frontegg-plan-dto
+- name: PlanFeatureDto
+  property_count: 4
+  slug: frontegg-plan-feature-dto
+- name: PreVerifyUserPhoneNumberRequestDto
+  property_count: 1
+  slug: frontegg-pre-verify-user-phone-number-request-dto
+- name: RefreshApiTokenDto
+  property_count: 1
+  slug: frontegg-refresh-api-token-dto
+- name: RefreshTokenDto
+  property_count: 0
+  slug: frontegg-refresh-token-dto
+- name: RelationAssignmentDto
+  property_count: 7
+  slug: frontegg-relation-assignment-dto
+- name: ReplaceRouteRulesDto
+  property_count: 1
+  slug: frontegg-replace-route-rules-dto
+- name: RequestEnrollMFASMSResponse
+  property_count: 2
+  slug: frontegg-request-enroll-mfasmsresponse
+- name: RequestVerifyMFASMSResponse
+  property_count: 2
+  slug: frontegg-request-verify-mfasmsresponse
+- name: ResetPasswordDto
+  property_count: 3
+  slug: frontegg-reset-password-dto
+- name: RoleResponse
+  property_count: 12
+  slug: frontegg-role-response
+- name: RouteDto
+  property_count: 7
+  slug: frontegg-route-dto
+- name: RouteRuleDto
+  property_count: 4
+  slug: frontegg-route-rule-dto
+- name: RoutesConfigurationDto
+  property_count: 3
+  slug: frontegg-routes-configuration-dto
+- name: Scim2ConnectionConfigResponse_2
+  property_count: 7
+  slug: frontegg-scim2-connection-config-response-2
+- name: Scim2ConnectionConfigResponse
+  property_count: 8
+  slug: frontegg-scim2-connection-config-response
+- name: Scim2CreateConnectionConfigRequest
+  property_count: 4
+  slug: frontegg-scim2-create-connection-config-request
+- name: Scim2CreateConnectionConfigResponse
+  property_count: 3
+  slug: frontegg-scim2-create-connection-config-response
+- name: Scim2DeleteConnectionConfigRequest
+  property_count: 1
+  slug: frontegg-scim2-delete-connection-config-request
+- name: Scim2PatchConnectionConfigRequest
+  property_count: 2
+  slug: frontegg-scim2-patch-connection-config-request
+- name: SendGridDto
+  property_count: 2
+  slug: frontegg-send-grid-dto
+- name: SesDto
+  property_count: 4
+  slug: frontegg-ses-dto
+- name: SesRoleDto
+  property_count: 3
+  slug: frontegg-ses-role-dto
+- name: SetSSODefaultRoles
+  property_count: 1
+  slug: frontegg-set-ssodefault-roles
+- name: SignUpResponseDto
+  property_count: 5
+  slug: frontegg-sign-up-response-dto
+- name: SignUpUserDto
+  property_count: 13
+  slug: frontegg-sign-up-user-dto
+- name: SignUpUserEmailDto
+  property_count: 14
+  slug: frontegg-sign-up-user-email-dto
+- name: SignUpUserUsernameDto
+  property_count: 14
+  slug: frontegg-sign-up-user-username-dto
+- name: SmsTemplateResponse
+  property_count: 0
+  slug: frontegg-sms-template-response
+- name: SmsVendorConfigResponse
+  property_count: 0
+  slug: frontegg-sms-vendor-config-response
 - name: CreateSSOConfigurationRequestDto
   property_count: 14
   slug: frontegg-sso-createssoconfigurationrequestdto
 - name: VendorSamlConfigurationResponse
   property_count: 0
   slug: frontegg-sso-vendorsamlconfigurationresponse
+- name: SubjectContext
+  property_count: 4
+  slug: frontegg-subject-context
+- name: SwitchApplicationActiveUserTenantsRequestDto
+  property_count: 1
+  slug: frontegg-switch-application-active-user-tenants-request-dto
+- name: TenantAccessTokenResponse
+  property_count: 7
+  slug: frontegg-tenant-access-token-response
+- name: TenantApiTokenPublicKeyListItemResponseDto
+  property_count: 11
+  slug: frontegg-tenant-api-token-public-key-list-item-response-dto
+- name: TenantApiTokenPublicKeyResponseDto
+  property_count: 12
+  slug: frontegg-tenant-api-token-public-key-response-dto
 - name: CreateTenantRequest
   property_count: 14
   slug: frontegg-tenants-createtenantrequest
@@ -936,6 +1650,159 @@ json_schemas:
 - name: UpdateTenantRequest
   property_count: 0
   slug: frontegg-tenants-updatetenantrequest
+- name: UnassignUserFromMultipleAppsRequestDto
+  property_count: 3
+  slug: frontegg-unassign-user-from-multiple-apps-request-dto
+- name: UnassignUsersFromAppRequestDto
+  property_count: 3
+  slug: frontegg-unassign-users-from-app-request-dto
+- name: UnlinkFeaturesDto
+  property_count: 1
+  slug: frontegg-unlink-features-dto
+- name: UnlockTenantsRequest
+  property_count: 1
+  slug: frontegg-unlock-tenants-request
+- name: UpdateApplicationClientRequestDto
+  property_count: 3
+  slug: frontegg-update-application-client-request-dto
+- name: UpdateApplicationRequest
+  property_count: 15
+  slug: frontegg-update-application-request
+- name: UpdateCategoryDto
+  property_count: 2
+  slug: frontegg-update-category-dto
+- name: UpdateCustomSsoRequestDto
+  property_count: 11
+  slug: frontegg-update-custom-sso-request-dto
+- name: UpdateEntitlementDto
+  property_count: 1
+  slug: frontegg-update-entitlement-dto
+- name: UpdateFeatureDto
+  property_count: 4
+  slug: frontegg-update-feature-dto
+- name: UpdateFeatureDtoV2
+  property_count: 5
+  slug: frontegg-update-feature-dto-v2
+- name: UpdateFeatureFlagDto
+  property_count: 8
+  slug: frontegg-update-feature-flag-dto
+- name: UpdateGroupDto
+  property_count: 4
+  slug: frontegg-update-group-dto
+- name: UpdateInviteTokenRequest
+  property_count: 2
+  slug: frontegg-update-invite-token-request
+- name: UpdateJwtTemplateDto
+  property_count: 6
+  slug: frontegg-update-jwt-template-dto
+- name: UpdateManyEntitlementsDto
+  property_count: 1
+  slug: frontegg-update-many-entitlements-dto
+- name: UpdatePermissionRequest
+  property_count: 4
+  slug: frontegg-update-permission-request
+- name: UpdatePlanDto
+  property_count: 8
+  slug: frontegg-update-plan-dto
+- name: UpdateRoleRequest
+  property_count: 7
+  slug: frontegg-update-role-request
+- name: UpdateRoleTenantRequest
+  property_count: 1
+  slug: frontegg-update-role-tenant-request
+- name: UpdateRolesOnGroupDto
+  property_count: 1
+  slug: frontegg-update-roles-on-group-dto
+- name: UpdateRouteDto
+  property_count: 4
+  slug: frontegg-update-route-dto
+- name: UpdateRoutesConfigurationDto
+  property_count: 1
+  slug: frontegg-update-routes-configuration-dto
+- name: UpdateSSOConfigurationByMetadataRequestDto
+  property_count: 1
+  slug: frontegg-update-ssoconfiguration-by-metadata-request-dto
+- name: UpdateSSOGroupRequestDto
+  property_count: 2
+  slug: frontegg-update-ssogroup-request-dto
+- name: UpdateSubTenantHierarchySettingsRequest
+  property_count: 0
+  slug: frontegg-update-sub-tenant-hierarchy-settings-request
+- name: UpdateSubTenantManagementRequest
+  property_count: 0
+  slug: frontegg-update-sub-tenant-management-request
+- name: UpdateTenantApiTokenResponseDto
+  property_count: 9
+  slug: frontegg-update-tenant-api-token-response-dto
+- name: UpdateTenantRequest
+  property_count: 0
+  slug: frontegg-update-tenant-request
+- name: UpdateTenantRequestV2
+  property_count: 0
+  slug: frontegg-update-tenant-request-v2
+- name: UpdateUsersOnGroupDto
+  property_count: 1
+  slug: frontegg-update-users-on-group-dto
+- name: UpdateVendorUserDto
+  property_count: 7
+  slug: frontegg-update-vendor-user-dto
+- name: UserAccessTokenResponse
+  property_count: 5
+  slug: frontegg-user-access-token-response
+- name: UserApplicationActiveTenantsResponseDto
+  property_count: 1
+  slug: frontegg-user-application-active-tenants-response-dto
+- name: UserCreatedResponse
+  property_count: 12
+  slug: frontegg-user-created-response
+- name: UserDto
+  property_count: 27
+  slug: frontegg-user-dto
+- name: UserPhoneNumberCreatedResponseDto
+  property_count: 0
+  slug: frontegg-user-phone-number-created-response-dto
+- name: UserPhoneNumberDeleteCodeResponseDto
+  property_count: 0
+  slug: frontegg-user-phone-number-delete-code-response-dto
+- name: UserPhoneNumberResponseDto
+  property_count: 6
+  slug: frontegg-user-phone-number-response-dto
+- name: UserV3Dto
+  property_count: 24
+  slug: frontegg-user-v3-dto
+- name: UsersBulkInviteTaskStatusDto
+  property_count: 5
+  slug: frontegg-users-bulk-invite-task-status-dto
+- name: VendorAuthenticationRequest
+  property_count: 2
+  slug: frontegg-vendor-authentication-request
+- name: VendorAuthenticationResponse
+  property_count: 2
+  slug: frontegg-vendor-authentication-response
+- name: VendorConfigRequest
+  property_count: 22
+  slug: frontegg-vendor-config-request
+- name: VendorConfigResponse
+  property_count: 25
+  slug: frontegg-vendor-config-response
+- name: VendorSamlConfigurationResponse
+  property_count: 0
+  slug: frontegg-vendor-saml-configuration-response
+- name: VerifyEnrollMFAWebAuthnRequest
+  property_count: 5
+  slug: frontegg-verify-enroll-mfaweb-authn-request
+- name: VerifyInviteTokenRequest
+  property_count: 1
+  slug: frontegg-verify-invite-token-request
+- name: VerifyMFAEmailOTCRequest
+  property_count: 4
+  slug: frontegg-verify-mfaemail-otcrequest
+- name: VerifyMFAWebAuthnRequest
+  property_count: 4
+  slug: frontegg-verify-mfaweb-authn-request
+- name: VerifyPhoneNumberOTCRequestDto
+  property_count: 2
+  slug: frontegg-verify-phone-number-otcrequest-dto
 json_structures:
 - name: Frontegg Application Structure
   property_count: 8
@@ -980,18 +1847,18 @@ modified: '2026-09-16'
 name: Frontegg
 nav: Providers
 network: true
-overview: 'Frontegg publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 77 APIs, including Webhooks, Account Invitations API, Account Invitations Settings API, and 74 more. Tagged areas include Authentication, Authorization, Identity and Access Management, CIAM, and B2B SaaS.
+overview: 'Frontegg publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 78 APIs, including Webhooks, Account Invitations API, Account Invitations Settings API, and 75 more. Tagged areas include Authentication, Authorization, Identity and Access Management, CIAM, and B2B SaaS.
 
 
-  The Frontegg catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 11 Spectral governance rulesets.
+  The Frontegg catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 12 Spectral governance rulesets.
 
 
-  Frontegg''s developer surface includes authentication, developer portal, signup flow, documentation, API reference, getting-started guide, pricing, and 31 more developer resources.'
+  Frontegg''s developer surface includes authentication, developer portal, signup flow, documentation, API reference, getting-started guide, pricing, and 63 more developer resources.'
 plans:
 - name: Frontegg Plans Pricing
   plan_count: 2
   slug: frontegg-plans-pricing
-random_paper: 2
+random_paper: 20
 rate_limits:
 - limit_count: 8
   name: Frontegg Rate Limits
@@ -1092,6 +1959,18 @@ rules:
     info: 2
     warn: 3
   slug: frontegg-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 92
+  extends:
+  - spectral:oas
+  name: Frontegg API Rules
+  rule_count: 51
+  severity_counts:
+    error: 33
+    hint: 0
+    info: 2
+    warn: 16
+  slug: frontegg-rules
 - authorship: unmarked
   effective_rule_count: 50
   extends:
@@ -1129,15 +2008,15 @@ rules:
     warn: 3
   slug: frontegg-tenants-rules
 score:
-  band: strong
-  composite: 56.2
+  band: exemplar
+  composite: 69.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: 1.26
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 23.5
       weight: 0.15
     - against: peer mean
       contribution: 5.4
@@ -1145,47 +2024,50 @@ score:
       mean: 7.06
       score: 61.1
       weight: 0.1
-    base: 51.42
+    base: 62.56
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.18
+    uncapped: 69.22
   coverage:
-    artifact_dirs: 30
-    catalog_earned: 74.0
+    artifact_dirs: 43
+    catalog_earned: 83.0
     catalog_earned_first_party: 8.0
-    catalog_gap: 41.0
+    catalog_gap: 32.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 12.6
   facets:
-    access_clarity: 42.6
-    contract_governance: 27.3
-    contract_quality: 60.3
-    developer_ergonomics: 57.1
-    discoverability: 78.6
-    operational_transparency: 40.5
+    access_clarity: 66.0
+    contract_governance: 31.8
+    contract_quality: 69.9
+    developer_ergonomics: 69.2
+    discoverability: 80.4
+    operational_transparency: 47.6
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 56.3
+  previous_composite: 56.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
-      callable: 37.2
+      callable: 75.0
       derived: 0
-      marker_coverage: 25.9
-      total: 224
+      marker_coverage: 100.0
+      total: 76
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 23.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 61.1
@@ -1198,7 +2080,17 @@ security:
 - kind: domain-security
   name: Frontegg Domain Security
   slug: frontegg-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 4
+skills:
+- name: frontegg-create-and-configure-route
+  slug: frontegg-create-and-configure-route
+- name: frontegg-create-and-list-tenant-access-tokens
+  slug: frontegg-create-and-list-tenant-access-tokens
+- name: frontegg-create-and-retrieve-account
+  slug: frontegg-create-and-retrieve-account
+- name: frontegg-sub-accounts-create-and-list
+  slug: frontegg-sub-accounts-create-and-list
 slug: frontegg
 tags:
 - Authentication

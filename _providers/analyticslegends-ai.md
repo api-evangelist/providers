@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: false
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -44,14 +46,14 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.9
-  scored_at: '2026-11-28'
+  score: 6.5
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: MCP (Model Context Protocol) server at https://analyticslegends.ai/mcp providing tools for SAP AI & analytics firm directory.
   name: Analytics Legends MCP Server
   slug: mcp-server
-artifact_total: 9
+artifact_total: 8
 common:
 - group: commercial
   href: https://artifacts.apis.io/analyticslegends-ai/plans/analyticslegends-ai-plans-pricing.yml
@@ -177,43 +179,38 @@ plans:
 - name: Analytics Legends Plans Pricing
   plan_count: 4
   slug: analyticslegends-ai-plans-pricing
-random_paper: 3
+random_paper: 21
 rate_limits:
 - limit_count: 0
   name: Analytics Legends Rate Limits
   slug: analyticslegends-ai-rate-limits
-scopes:
-- name: Analytics Legends Scopes
-  scope_count: 0
-  slug: analyticslegends-ai-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 29.2
+  composite: 27.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.83
+      contribution: 0.46
       facet: regulatory
       mean: 15.1
-      score: 27.3
+      score: 18.2
       weight: 0.15
-    base: 27.36
+    base: 27.28
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.19
+    uncapped: 27.74
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 30
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.5
   facets:
     access_clarity: 66.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 19.0
+    developer_ergonomics: 18.6
     discoverability: 85.0
     operational_transparency: 14.3
   needs_work:
@@ -231,14 +228,15 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 18.2
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/analyticslegends-ai/analyticslegends-ai-2026-12-08T192208.png
 security:
 - kind: authentication
   name: Analytics Legends Authentication

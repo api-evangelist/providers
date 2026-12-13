@@ -17,10 +17,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 61.0
-  scored_at: '2026-11-28'
+  score: 60.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -90,6 +92,11 @@ asyncapis:
   name: Itsconvo Com Webhooks
   slug: itsconvo-com-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/itsconvo-com/capabilities/itsconvo-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/itsconvo-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/itsconvo-com/agentic-access/itsconvo-com-agentic-access.yml
   title: ''
@@ -280,12 +287,12 @@ overview: 'Convo publishes 1 API contract, indexed on the [APIs.io](https://apis
   The Convo catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Convo''s developer surface includes authentication, getting-started guide, API reference, documentation, engineering blog, pricing, support, and 25 more developer resources.'
+  Convo''s developer surface includes authentication, getting-started guide, API reference, documentation, engineering blog, pricing, support, and 26 more developer resources.'
 plans:
 - name: Convo Plans Pricing
   plan_count: 3
   slug: itsconvo-com-plans-pricing
-random_paper: 1
+random_paper: 17
 rate_limits:
 - limit_count: 2
   name: Convo Rate Limits
@@ -305,7 +312,7 @@ rules:
   slug: itsconvo-com-rules
 score:
   band: strong
-  composite: 60.3
+  composite: 59.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -320,22 +327,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 59.99
+    base: 58.79
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.29
+    uncapped: 59.09
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 27
     catalog_earned: 82.8
     catalog_earned_first_party: 20.0
     catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.2
   facets:
     access_clarity: 63.8
     contract_governance: 35.6
     contract_quality: 74.6
-    developer_ergonomics: 58.9
+    developer_ergonomics: 52.9
     discoverability: 85.0
     operational_transparency: 31.0
   needs_work:
@@ -365,12 +372,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 21.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/itsconvo-com/itsconvo-com-2026-12-08T221429.png
 security:
 - kind: authentication
   name: Convo Authentication

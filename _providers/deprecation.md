@@ -4,6 +4,6 @@ layout: provider
 name: deprecation
 nav: Providers
 network: true
-random_paper: 22
+random_paper: 18
 slug: deprecation
 ---

@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: full
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.1
-  scored_at: '2026-11-28'
+  score: 38.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 119
   human_in_the_loop: 1
@@ -991,6 +993,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/iterable-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/iterable/iterable-sdk-skill
 created: '2026-03-20'
 description: Iterable is an AI customer engagement platform that powers unified cross-channel marketing experiences and empowers marketers to create, optimize, and measure relevant interactions across email, push, SMS, in-app, and web channels. Their developer platform provides REST APIs, export APIs, AsyncAPI webhooks, and native SDKs for web, iOS, Android, and React Native.
 features:
@@ -1095,12 +1101,12 @@ overview: 'Iterable publishes 2 API contracts, indexed on the [APIs.io](https://
   The Iterable catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Iterable''s developer surface includes CLI, changelog, API reference, getting-started guide, authentication, documentation, support, and 52 more developer resources.'
+  Iterable''s developer surface includes CLI, changelog, API reference, getting-started guide, authentication, documentation, support, and 53 more developer resources.'
 plans:
 - name: Iterable Plans Pricing
   plan_count: 3
   slug: iterable-plans-pricing
-random_paper: 8
+random_paper: 0
 rate_limits:
 - limit_count: 54
   name: Iterable Rate Limits
@@ -1131,7 +1137,7 @@ rules:
   slug: iterable-jsonschema-spectral-rules
 score:
   band: exemplar
-  composite: 68.7
+  composite: 68.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1146,9 +1152,9 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 66.16
+    base: 66.27
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.73
+    uncapped: 68.83
   coverage:
     artifact_dirs: 45
     catalog_earned: 66.0
@@ -1156,12 +1162,12 @@ score:
     catalog_gap: 49.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 63.8
     contract_governance: 31.8
-    contract_quality: 63.7
-    developer_ergonomics: 79.8
+    contract_quality: 63.8
+    developer_ergonomics: 80.2
     discoverability: 71.7
     operational_transparency: 81.0
   previous_composite: 68.7
@@ -1171,8 +1177,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 30.8
-      total: 26
+      marker_coverage: 32.0
+      total: 25
     mcp: first-party
     skills: first-party
   regulatory:
@@ -1181,8 +1187,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 20.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

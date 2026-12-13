@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: deployed
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 67.7
-  scored_at: '2026-11-28'
+  score: 66.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 90
   human_in_the_loop: 11
@@ -164,6 +166,11 @@ apis:
   slug: letsship-ai-vault-api
 artifact_total: 34
 common:
+- group: other
+  href: https://artifacts.apis.io/letsship-ai/capabilities/letsship-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/letsship-ai-capability-edges.yml
 - group: other
   href: https://artifacts.apis.io/letsship-ai/overlays/letsship-ai-openapi-overlay.yaml
   title: ''
@@ -308,6 +315,18 @@ common:
   title: ''
   type: Website
   url: https://letsship.ai/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/letsship/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/letsship/ship-bench-app
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://letsship.ai/.well-known/agent-skills/index.json
 created: '2026-11-15'
 description: SHIP AI is an agentic software development platform that automates issue handling, code generation, review, and testing using AI agents. It integrates with tools like GitHub, Linear, and Jira, offering a low‑cost, high‑quality solution for engineers, solo founders, and teams to accelerate reliable software delivery while maintaining control and security.
 image: https://letsship.ai/images/social/og-your-autonomous-software-team.png
@@ -346,12 +365,12 @@ overview: 'SHIP AI publishes 1 API contract, indexed on the [APIs.io](https://ap
   The SHIP AI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  SHIP AI''s developer surface includes CLI, authentication, support, pricing, documentation, engineering blog, API reference, and 24 more developer resources.'
+  SHIP AI''s developer surface includes CLI, authentication, support, pricing, documentation, engineering blog, API reference, and 28 more developer resources.'
 plans:
 - name: SHIP AI Plans Pricing
   plan_count: 4
   slug: letsship-ai-plans-pricing
-random_paper: 5
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -367,7 +386,7 @@ rules:
   slug: letsship-ai-rules
 score:
   band: strong
-  composite: 56.2
+  composite: 56.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -382,22 +401,22 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 54.21
+    base: 54.39
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.25
+    uncapped: 56.43
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 29
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
     contract_quality: 71.9
-    developer_ergonomics: 61.2
+    developer_ergonomics: 62.1
     discoverability: 83.9
     operational_transparency: 4.8
   needs_work:
@@ -423,12 +442,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 22.2
+screenshot: https://apis.io/screenshots/letsship-ai/letsship-ai-2026-12-08T224444.png
 security:
 - kind: authentication
   name: SHIP AI Authentication

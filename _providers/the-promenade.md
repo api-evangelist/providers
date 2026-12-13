@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.2
-  scored_at: '2026-11-28'
+  score: 23.7
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://simcluster.ai
@@ -152,7 +154,7 @@ overview: 'The Promenade publishes 1 API contract, indexed on the [APIs.io](http
 
 
   The Promenade''s developer surface includes documentation, support, authentication, and 10 more developer resources.'
-random_paper: 21
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 91
@@ -168,7 +170,7 @@ rules:
   slug: the-promenade-rules
 score:
   band: emerging
-  composite: 25.0
+  composite: 24.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -183,9 +185,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 26.89
+    base: 26.79
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.0
+    uncapped: 24.9
   coverage:
     artifact_dirs: 20
     catalog_earned: 36.5
@@ -193,12 +195,12 @@ score:
     catalog_gap: 78.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
     contract_quality: 53.6
-    developer_ergonomics: 23.2
+    developer_ergonomics: 22.7
     discoverability: 66.7
     operational_transparency: 0.0
   previous_composite: 25.0
@@ -217,8 +219,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 10.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

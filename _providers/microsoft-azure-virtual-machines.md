@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.8
-  scored_at: '2026-11-28'
+  score: 31.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 145
   human_in_the_loop: 0
@@ -1056,8 +1058,8 @@ scopes:
   slug: microsoft-azure-virtual-machines-scopes
   summary_line: 1 scope · implicit
 score:
-  band: exemplar
-  composite: 66.6
+  band: strong
+  composite: 66.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1072,9 +1074,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 62.22
+    base: 61.65
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.61
+    uncapped: 66.05
   coverage:
     artifact_dirs: 40
     catalog_earned: 73.8
@@ -1086,19 +1088,19 @@ score:
   facets:
     access_clarity: 36.2
     contract_governance: 22.0
-    contract_quality: 66.7
-    developer_ergonomics: 87.0
+    contract_quality: 66.6
+    developer_ergonomics: 84.3
     discoverability: 86.7
     operational_transparency: 73.8
-  previous_composite: 66.6
+  previous_composite: 66.0
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 1.2
-      total: 85
+      marker_coverage: 0.0
+      total: 40
     mcp: first-party
     skills: derived
   regulatory:
@@ -1107,8 +1109,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 34.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.2
-  scored_at: '2026-11-28'
+  score: 34.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1178
   human_in_the_loop: 14
@@ -664,6 +666,26 @@ apis:
     question: What statistics are available for a backup policy?
   phrasing_ops: 4
   slug: microsoft-entra-solutions-backuprestoreroot-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: Register and manage application objects that define application configuration including credentials, permissions, and sign-in settings
+  name: Microsoft Entra Applications API
+  slug: microsoft-entra-applications-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: Manage groups for organizing users, devices, and other principals including Microsoft 365 groups, security groups, and distribution lists
+  name: Microsoft Entra Groups API
+  slug: microsoft-entra-groups-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: Manage service principal objects that represent application instances in a tenant for authentication and authorization
+  name: Microsoft Entra Service Principals API
+  slug: microsoft-entra-service-principals-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: Manage user accounts in the directory including creation, updates, profile management, and lifecycle operations
+  name: Microsoft Entra Users API
+  slug: microsoft-entra-users-api
 arazzos:
 - description: Find a user by UPN, read its profile, and list its group memberships.
   name: Microsoft Entra Audit User Memberships
@@ -707,7 +729,7 @@ arazzos:
 - description: Add a fresh client secret to an app, then remove the old one.
   name: Microsoft Entra Rotate Application Secret
   slug: microsoft-entra-rotate-application-secret-workflow
-artifact_total: 286
+artifact_total: 290
 collections:
 - collection_type: postman
   name: Microsoft Entra Microsoft Graph Identity API
@@ -1665,7 +1687,7 @@ modified: '2026-11-05'
 name: Microsoft Entra
 nav: Providers
 network: true
-overview: 'Microsoft Entra publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 42 APIs, including Audit Logs.audit Log Root API, Audit Logs.directory Audit API, Audit Logs.provisioning Object Summary API, and 39 more. Tagged areas include Identity and Access Management, Authentication, Azure AD, Entra, and Identity.
+overview: 'Microsoft Entra publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 46 APIs, including Audit Logs.audit Log Root API, Audit Logs.directory Audit API, Audit Logs.provisioning Object Summary API, and 43 more. Tagged areas include Identity and Access Management, Authentication, Azure AD, Entra, and Identity.
 
 
   The Microsoft Entra catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
@@ -1679,7 +1701,7 @@ plans:
 - name: Microsoft Entra Price Estimates
   plan_count: 0
   slug: microsoft-entra-price-estimates
-random_paper: 5
+random_paper: 25
 rate_limits:
 - limit_count: 5
   name: Microsoft Entra Rate Limits
@@ -1727,7 +1749,7 @@ scopes:
   summary_line: 13 scopes · authorizationCode/clientCredentials
 score:
   band: exemplar
-  composite: 72.0
+  composite: 71.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1742,9 +1764,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 68.23
+    base: 67.91
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 72.02
+    uncapped: 71.7
   coverage:
     artifact_dirs: 45
     catalog_earned: 87.0
@@ -1752,12 +1774,12 @@ score:
     catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 74.5
     contract_governance: 31.8
     contract_quality: 66.2
-    developer_ergonomics: 67.3
+    developer_ergonomics: 65.7
     discoverability: 86.7
     operational_transparency: 83.3
   previous_composite: 72.0
@@ -1768,7 +1790,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 65
+      total: 32
     mcp: first-party
     skills: derived
   regulatory:
@@ -1777,8 +1799,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

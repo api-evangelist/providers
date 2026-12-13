@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 41.8
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 30
   human_in_the_loop: 0
@@ -114,6 +116,11 @@ apis:
   slug: declararfacil-com-user-api
 artifact_total: 25
 common:
+- group: other
+  href: https://artifacts.apis.io/declararfacil-com/capabilities/declararfacil-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/declararfacil-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/declararfacil-com/agentic-access/declararfacil-com-agentic-access.yml
   title: ''
@@ -246,8 +253,8 @@ overview: 'Declarar Fácil publishes 1 API contract, indexed on the [APIs.io](ht
   The Declarar Fácil catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Declarar Fácil''s developer surface includes authentication and 15 more developer resources.'
-random_paper: 15
+  Declarar Fácil''s developer surface includes authentication and 16 more developer resources.'
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 82
@@ -278,11 +285,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 33.61
+    base: 33.55
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.23
+    uncapped: 33.17
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
@@ -293,7 +300,7 @@ score:
     access_clarity: 17.0
     contract_governance: 22.0
     contract_quality: 67.2
-    developer_ergonomics: 11.9
+    developer_ergonomics: 11.6
     discoverability: 83.9
     operational_transparency: 0.0
   previous_composite: 33.2
@@ -312,8 +319,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

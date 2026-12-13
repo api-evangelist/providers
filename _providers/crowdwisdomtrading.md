@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: flavored
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.4
-  scored_at: '2026-11-28'
+  score: 26.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -81,6 +83,11 @@ apis:
   slug: crowdwisdomtrading-socialmap-preview-api
 artifact_total: 14
 common:
+- group: other
+  href: https://artifacts.apis.io/crowdwisdomtrading/capabilities/crowdwisdomtrading-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/crowdwisdomtrading-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/crowdwisdomtrading/agentic-access/crowdwisdomtrading-agentic-access.yml
   title: ''
@@ -240,7 +247,7 @@ overview: 'CrowdWisdom Signals API publishes 1 API contract, indexed on the [API
   The CrowdWisdom Signals API catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  CrowdWisdom Signals API''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, and 23 more developer resources.'
+  CrowdWisdom Signals API''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, and 24 more developer resources.'
 plans:
 - name: CrowdWisdom Signals API Plans Pricing
   plan_count: 0
@@ -248,7 +255,7 @@ plans:
 - name: CrowdWisdom Signals API Plans
   plan_count: 0
   slug: crowdwisdomtrading-plans
-random_paper: 23
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -264,7 +271,7 @@ rules:
   slug: crowdwisdomtrading-rules
 score:
   band: developing
-  composite: 40.8
+  composite: 40.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -279,22 +286,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 41.12
+    base: 40.42
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.79
+    uncapped: 40.09
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 29
     catalog_earned: 42.8
     catalog_earned_first_party: 0.0
     catalog_gap: 72.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.7
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
     contract_quality: 47.8
-    developer_ergonomics: 49.4
+    developer_ergonomics: 45.9
     discoverability: 64.3
     operational_transparency: 0.0
   previous_composite: 40.8
@@ -314,8 +321,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 23.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

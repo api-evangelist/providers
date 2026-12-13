@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: false
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.0
-  scored_at: '2026-11-28'
+  score: 25.5
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Anatome — Muscle Group Image Generator API providing SVG rendering of muscle groups and exercise data.
@@ -54,7 +56,7 @@ apis:
 - description: Unified human-body API platform offering exercise, anatomy, food, recipes, workouts, nutrition, AI, and more.
   name: Anatome Unified Human-Body Platform API
   slug: anatome-unified-human-body-platform-api
-artifact_total: 8
+artifact_total: 7
 common:
 - group: operate
   href: https://artifacts.apis.io/anatome-dev/rate-limits/anatome-dev-rate-limits.yml
@@ -189,38 +191,33 @@ rate_limits:
 - limit_count: 1
   name: Anatome Rate Limits
   slug: anatome-dev-rate-limits
-scopes:
-- name: Anatome Scopes
-  scope_count: 0
-  slug: anatome-dev-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 30.7
+  band: emerging
+  composite: 23.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.82
+      contribution: 0.94
       facet: regulatory
       mean: 12.1
-      score: 30.9
+      score: 18.4
       weight: 0.15
-    base: 27.9
+    base: 22.18
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.72
+    uncapped: 23.12
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 25
     catalog_earned: 46.3
     catalog_earned_first_party: 8.0
     catalog_gap: 68.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -7.6
   facets:
     access_clarity: 31.9
     contract_governance: 22.0
     contract_quality: 0.0
-    developer_ergonomics: 33.3
+    developer_ergonomics: 4.7
     discoverability: 85.0
     operational_transparency: 28.6
   needs_work:
@@ -238,14 +235,15 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 30.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 18.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/anatome-dev/anatome-dev-2026-12-08T192211.png
 security:
 - kind: authentication
   name: Anatome Authentication

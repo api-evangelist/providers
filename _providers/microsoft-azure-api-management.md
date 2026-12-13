@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.6
-  scored_at: '2026-11-28'
+  score: 33.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 325
   human_in_the_loop: 0
@@ -2528,6 +2530,91 @@ apis:
     question: Can I issue a shared access token that authorizes a specific user?
   phrasing_ops: 1
   slug: microsoft-azure-api-management-user-token-api
+- baseURL: https://management.azure.com/
+  baseurl_source: declared
+  description: The AI API from Microsoft Azure API Management, for ai.
+  name: Microsoft Azure API Management AI API
+  phrasing_intents:
+  - id: AIGateway_ChatCompletions
+    intent: Send a chat completion through the AI gateway
+    question: How do I send chat messages to an Azure OpenAI deployment through API Management's AI gateway?
+  - id: AIGateway_Completions
+    intent: Complete a text prompt through the AI gateway
+    question: Can I send a plain text prompt, not chat messages, to an AI backend via the gateway?
+  - id: AIGateway_Embeddings
+    intent: Create embeddings through the AI gateway
+    question: How do I generate vector embeddings for text through the API Management gateway?
+  phrasing_ops: 3
+  slug: microsoft-azure-api-management-ai-api
+- baseURL: https://management.azure.com/
+  baseurl_source: declared
+  description: The APIs API from Microsoft Azure API Management, for apis.
+  name: Microsoft Azure API Management APIs API
+  phrasing_intents:
+  - id: DevPortal_ListApis
+    intent: Browse the APIs published on the developer portal
+    question: What APIs can I discover on this API Management developer portal?
+  - id: DevPortal_GetApi
+    intent: Read an API's documentation on the portal
+    question: How do I open the documentation page for one API on the developer portal?
+  phrasing_ops: 2
+  slug: microsoft-azure-api-management-apis-api
+- baseURL: https://management.azure.com/
+  baseurl_source: declared
+  description: The Authentication API from Microsoft Azure API Management, for authentication.
+  name: Microsoft Azure API Management Authentication API
+  phrasing_intents:
+  - id: DevPortal_SignIn
+    intent: Open the developer portal sign-in page
+    question: Where do developers sign in to the API Management portal?
+  - id: DevPortal_SignUp
+    intent: Open the developer portal sign-up page
+    question: How does a new developer register an account on the portal?
+  phrasing_ops: 2
+  slug: microsoft-azure-api-management-authentication-api
+- baseURL: https://management.azure.com/
+  baseurl_source: declared
+  description: The Health API from Microsoft Azure API Management, for health.
+  name: Microsoft Azure API Management Health API
+  phrasing_intents:
+  - id: Gateway_HealthCheck
+    intent: Check gateway health
+    question: Is my API Management gateway up and healthy?
+  - id: SelfHostedGateway_InternalStatus
+    intent: Get a self-hosted gateway's internal status
+    question: How can I see detailed internal status from a self-hosted gateway container?
+  phrasing_ops: 2
+  slug: microsoft-azure-api-management-health-api
+- baseURL: https://management.azure.com/
+  baseurl_source: declared
+  description: The MCP API from Microsoft Azure API Management, for mcp.
+  name: Microsoft Azure API Management MCP API
+  phrasing_intents:
+  - id: AIGateway_MCP
+    intent: Send an MCP request through the AI gateway
+    question: Can I call an MCP server that sits behind API Management's AI gateway?
+  phrasing_ops: 1
+  slug: microsoft-azure-api-management-mcp-api
+- baseURL: https://management.azure.com/
+  baseurl_source: declared
+  description: The Portal API from Microsoft Azure API Management, for portal.
+  name: Microsoft Azure API Management Portal API
+  phrasing_intents:
+  - id: DevPortal_Home
+    intent: Open the developer portal home page
+    question: Where is the landing page of the API Management developer portal?
+  phrasing_ops: 1
+  slug: microsoft-azure-api-management-portal-api
+- baseURL: https://management.azure.com/
+  baseurl_source: declared
+  description: The Products API from Microsoft Azure API Management, for products.
+  name: Microsoft Azure API Management Products API
+  phrasing_intents:
+  - id: DevPortal_ListProducts
+    intent: Browse products I can subscribe to
+    question: Which API products can I subscribe to in the developer portal?
+  phrasing_ops: 1
+  slug: microsoft-azure-api-management-products-api
 arazzos:
 - description: Send a chat completion through the AI gateway, then embed the same prompt for retrieval.
   name: Azure API Management AI Gateway Chat and Embed
@@ -2613,7 +2700,7 @@ arazzos:
 - description: Find a user by identifier and update it if present, otherwise create it.
   name: Azure API Management Upsert User
   slug: microsoft-azure-api-management-upsert-user-workflow
-artifact_total: 487
+artifact_total: 494
 collections:
 - collection_type: postman
   name: Azure API Management AI Gateway
@@ -3339,6 +3426,10 @@ common:
   title: ''
   type: Attestations
   url: compliance/microsoft-azure-api-management-compliance.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/azure-samples/AI-Gateway
 created: '2026-03-16'
 description: Microsoft Azure API Management is a hybrid, multicloud management platform for APIs across all environments. It is composed of an API gateway (data plane), a management plane, and a developer portal, and supports the complete API lifecycle for publishing, securing, monitoring, and transforming APIs for external, partner, and internal developers. It now includes an AI gateway for governing OpenAI Chat Completions, OpenAI Responses, Anthropic Messages, Microsoft Foundry models, Amazon Bedrock, MCP servers exposed from REST APIs or proxied from external MCP backends, and A2A agent APIs - with token rate limiting, semantic caching, content safety, backend load balancing, circuit breakers, and token emission to Application Insights. It pairs with Azure API Center for design-time inventory, governance, and discovery.
 examples:
@@ -4085,18 +4176,18 @@ modified: '2026-09-16'
 name: Microsoft Azure API Management
 nav: Providers
 network: true
-overview: 'Microsoft Azure API Management publishes 61 API contracts, indexed on the [APIs.io](https://apis.io/) network as 133 APIs, including ApiDiagnostic API, ApiIssue API, ApiManagementOperations API, and 130 more. Tagged areas include A2A, AI Gateway, API Center, API Gateway, and API Management.
+overview: 'Microsoft Azure API Management publishes 61 API contracts, indexed on the [APIs.io](https://apis.io/) network as 140 APIs, including ApiDiagnostic API, ApiIssue API, ApiManagementOperations API, and 137 more. Tagged areas include A2A, AI Gateway, API Center, API Gateway, and API Management.
 
 
   The Microsoft Azure API Management catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Microsoft Azure API Management''s developer surface includes CLI, authentication, documentation, getting-started guide, API reference, pricing, changelog, and 105 more developer resources.'
+  Microsoft Azure API Management''s developer surface includes CLI, authentication, documentation, getting-started guide, API reference, pricing, changelog, and 106 more developer resources.'
 plans:
 - name: Microsoft Azure API Management Plans Pricing
   plan_count: 11
   slug: microsoft-azure-api-management-plans-pricing
-random_paper: 19
+random_paper: 11
 rate_limits:
 - limit_count: 6
   name: Microsoft Azure API Management Rate Limits
@@ -4144,7 +4235,7 @@ scopes:
   summary_line: 1 scope · implicit
 score:
   band: exemplar
-  composite: 79.1
+  composite: 79.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -4159,22 +4250,22 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 73.13
+    base: 73.17
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 79.15
+    uncapped: 79.19
   coverage:
-    artifact_dirs: 46
+    artifact_dirs: 47
     catalog_earned: 93.0
     catalog_earned_first_party: 24.0
     catalog_gap: 22.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 78.7
     contract_governance: 45.5
     contract_quality: 63.3
-    developer_ergonomics: 91.1
+    developer_ergonomics: 91.3
     discoverability: 76.7
     operational_transparency: 78.6
   previous_composite: 79.1
@@ -4183,9 +4274,9 @@ score:
     conformance: first-party
     contracts:
       callable: 100.0
-      derived: 20
+      derived: 10
       marker_coverage: 7.0
-      total: 287
+      total: 143
     mcp: derived
     skills: derived
   regulatory:
@@ -4198,8 +4289,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

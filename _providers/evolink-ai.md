@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: conformant
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.7
-  scored_at: '2026-11-28'
+  score: 24.2
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Unified AI model access API providing endpoints for text, image, and video generation across multiple providers.
@@ -54,6 +56,11 @@ apis:
   slug: evolink-ai-api
 artifact_total: 12
 common:
+- group: other
+  href: https://artifacts.apis.io/evolink-ai/capabilities/evolink-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/evolink-ai-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/evolink-ai/rules/evolink-ai-rules.yml
   title: ''
@@ -163,6 +170,58 @@ common:
   title: ''
   type: GettingStarted
   url: https://evolink.ai/docs#get-started
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/evolinkai/gpt-image-2-gen-skill
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/evolinkai/seedance2-video-gen-skill-for-openclaw
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/evolinkai/evolink-agent-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/evolinkai/awesome-openclaw-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/evolinkai/awesome-openclaw-skills-for-real-work
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/evolinkai/OpenClaw-Image-Generator
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/evolinkai/evolink-mcp
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/evolinkai/thoth-agent
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/evolinkai/Awesome-Nano-Banana-3-usecases-library
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/evolinkai/sparse-kernel
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/evolinkai/audio-transcription
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.evolink.ai/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.evolink.ai/.well-known/skills/index.json
 coverage:
   checked: '2026-11-07'
   detail: Documentation pages are HTML without any OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL files.
@@ -206,12 +265,12 @@ overview: 'EvoLink is listed with 2 APIs on the [APIs.io](https://apis.io/) netw
   The EvoLink catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  EvoLink''s developer surface includes CLI, changelog, authentication, signup flow, pricing, engineering blog, documentation, and 17 more developer resources.'
+  EvoLink''s developer surface includes CLI, changelog, authentication, signup flow, pricing, engineering blog, documentation, and 31 more developer resources.'
 plans:
 - name: EvoLink Plans Pricing
   plan_count: 0
   slug: evolink-ai-plans-pricing
-random_paper: 19
+random_paper: 27
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -227,7 +286,7 @@ rules:
   slug: evolink-ai-rules
 score:
   band: thin
-  composite: 36.4
+  composite: 36.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -236,22 +295,22 @@ score:
       mean: 17.9
       score: 17.3
       weight: 0.15
-    base: 36.49
+    base: 37.03
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.4
+    uncapped: 36.94
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
     access_clarity: 36.2
     contract_governance: 22.0
     contract_quality: 28.9
-    developer_ergonomics: 52.4
+    developer_ergonomics: 55.1
     discoverability: 64.3
     operational_transparency: 19.0
   needs_work:
@@ -275,8 +334,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

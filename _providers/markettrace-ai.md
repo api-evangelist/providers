@@ -36,11 +36,10 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 16.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 api_count: 1
 apis:
 - description: 'MarketTrace API as documented publicly: 1 operations. Contract generated from the documentation by API Evangelist (2026-11-18); not the provider''s own document.'
@@ -135,7 +134,7 @@ overview: 'MarketTrace is listed with 1 API on the [APIs.io](https://apis.io/) n
 
 
   MarketTrace''s developer surface includes documentation, API reference, engineering blog, and 11 more developer resources.'
-random_paper: 14
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 69
@@ -151,7 +150,7 @@ rules:
   slug: markettrace-ai-rules
 score:
   band: emerging
-  composite: 18.0
+  composite: 16.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -160,31 +159,23 @@ score:
       mean: 20.6
       score: 12.0
       weight: 0.15
-    base: 19.24
+    base: 18.15
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 17.96
+    uncapped: 16.86
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 12
     catalog_earned: 37.8
     catalog_earned_first_party: 0.0
     catalog_gap: 77.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
   facets:
     access_clarity: 17.0
     contract_governance: 22.0
-    contract_quality: 11.9
+    contract_quality: 10.4
     developer_ergonomics: 19.0
-    discoverability: 64.3
+    discoverability: 57.1
     operational_transparency: 0.0
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: not_a_repo
-  previous_composite: 18.0
   provenance:
     conformance: derived
     contracts:
@@ -199,9 +190,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 12.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

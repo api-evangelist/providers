@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,95 +45,273 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.2
-  scored_at: '2026-11-28'
+  score: 37.0
+  scored_at: '2026-12-12'
 api_count: 6
 apis:
 - baseURL: https://api.cdr.gov.au/cdr-register/v1
   baseurl_source: declared
   description: Data Holder Admin endpoints
   name: Consumer Data Right (Energy) Data Holder Admin API
+  phrasing_intents:
+  - id: metadataUpdate
+    intent: Notify of a critical metadata update
+    question: How do I tell the ACCC that critical data recipient metadata has changed?
+  - id: getMetrics
+    intent: Get operational metrics for a brand
+    question: What operational metrics does the ACCC need to see for a data holder brand?
+  phrasing_ops: 2
   slug: cdr-energy-data-holder-admin-api
 - baseURL: https://api.cdr.gov.au/cdr-register/v1
   baseurl_source: declared
   description: Data Holder Client Registration endpoints
   name: Consumer Data Right (Energy) Data Holder Client Registration API
+  phrasing_intents:
+  - id: postClientRegistration
+    intent: Register a data recipient client
+    question: How do I register a data recipient's OAuth client with a holder?
+  - id: deleteClientRegistration
+    intent: Delete a data recipient client registration
+    question: How do I unregister a data recipient client?
+  - id: getClientRegistration
+    intent: Get a data recipient client registration
+    question: What client ID and redirect URIs are registered for a data recipient?
+  - id: putClientRegistration
+    intent: Update a data recipient client registration
+    question: How do I change the redirect URIs of an existing client registration?
+  phrasing_ops: 4
   slug: cdr-energy-data-holder-client-registration-api
 - baseURL: https://api.cdr.gov.au/cdr-register/v1
   baseurl_source: declared
   description: Data Holder Customer endpoints
   name: Consumer Data Right (Energy) Data Holder Customers API
+  phrasing_intents:
+  - id: getCustomer
+    intent: Get basic authorised customer info
+    question: Which customer is the energy recipient currently connected as?
+  - id: getCustomerDetail
+    intent: Get detailed authorised customer info
+    question: Can I get full details of the customer who authorised my session?
+  phrasing_ops: 2
   slug: cdr-energy-data-holder-customers-api
 - baseURL: https://api.cdr.gov.au/cdr-register/v1
   baseurl_source: declared
   description: Data Holder Operations endpoints
   name: Consumer Data Right (Energy) Data Holder Operations API
+  phrasing_intents:
+  - id: getStatus
+    intent: Check the data holder's health
+    question: Is the data holder up and responding?
+  - id: getOutages
+    intent: List scheduled outages
+    question: When are the data holder's scheduled outages?
+  phrasing_ops: 2
   slug: cdr-energy-data-holder-operations-api
 - baseURL: https://api.cdr.gov.au/cdr-register/v1
   baseurl_source: declared
   description: Distributed Energy Resource endpoints
   name: Consumer Data Right (Energy) Distributed Energy Resources API
+  phrasing_intents:
+  - id: getElectricityDERForServicePoint
+    intent: Get distributed energy data for one service point
+    question: How do I see the distributed energy resources attached to a single meter service point?
+  - id: listElectricityDERBulk
+    intent: Get distributed energy data for all service points
+    question: How do I get distributed energy generation and consumption data for every service point a customer holds?
+  - id: listElectricityDERForSpecificServicePoints
+    intent: Get DER data for a list of service points
+    question: How do I fetch distributed energy data for several specific service points in one request?
+  phrasing_ops: 3
   slug: cdr-energy-distributed-energy-resources-api
 - baseURL: https://api.cdr.gov.au/cdr-register/v1
   baseurl_source: declared
   description: Distributed Energy Resource (SR) endpoints
   name: Consumer Data Right (Energy) Distributed Energy Resources (SR) API
+  phrasing_intents:
+  - id: getElectricityDERForServicePointSR
+    intent: Get distributed energy data for a service point
+    question: What distributed energy generation is recorded for a single NMI?
+  - id: listElectricityDERForSpecificServicePointsSR
+    intent: Get DER data for several service points
+    question: How do I pull distributed energy data for a batch of service points at once?
+  phrasing_ops: 2
   slug: cdr-energy-distributed-energy-resources-sr-api
 - baseURL: https://api.cdr.gov.au/cdr-register/v1
   baseurl_source: declared
   description: Electricity Service Point endpoints
   name: Consumer Data Right (Energy) Electricity Service Points API
+  phrasing_intents:
+  - id: listElectricityServicePoints
+    intent: List electricity service points
+    question: Which electricity service points does the logged-in customer own?
+  - id: getElectricityServicePointDetail
+    intent: Get an electricity service point's details
+    question: What standing information is held for a specific electricity service point?
+  phrasing_ops: 2
   slug: cdr-energy-electricity-service-points-api
 - baseURL: https://api.cdr.gov.au/cdr-register/v1
   baseurl_source: declared
   description: Electricity Service Point (SR) endpoints
   name: Consumer Data Right (Energy) Electricity Service Points (SR) API
+  phrasing_intents:
+  - id: listElectricityServicePointsSR
+    intent: List electricity service points
+    question: Which electricity service points does my customer own?
+  - id: getElectricityServicePointDetailSR
+    intent: Get an electricity service point's details
+    question: What standing data is held for a specific electricity service point?
+  phrasing_ops: 2
   slug: cdr-energy-electricity-service-points-sr-api
 - baseURL: https://api.cdr.gov.au/cdr-register/v1
   baseurl_source: declared
   description: Electricity Usage endpoints
   name: Consumer Data Right (Energy) Electricity Usage API
+  phrasing_intents:
+  - id: getElectricityServicePointUsage
+    intent: Get electricity usage for one service point
+    question: How much electricity did a single service point use over a date range?
+  - id: listElectricityUsageBulk
+    intent: Get electricity usage for all service points
+    question: What is my total electricity usage across every service point?
+  - id: listElectricityUsageForServicePoints
+    intent: Get electricity usage for specific meters
+    question: Can I request usage for a specific list of service points rather than all of them?
+  phrasing_ops: 3
   slug: cdr-energy-electricity-usage-api
 - baseURL: https://api.cdr.gov.au/cdr-register/v1
   baseurl_source: declared
   description: Electricity Usage (SR) endpoints
   name: Consumer Data Right (Energy) Electricity Usage (SR) API
+  phrasing_intents:
+  - id: getElectricityServicePointUsageSR
+    intent: Get electricity usage for one service point
+    question: How do I pull electricity usage for a single NMI?
+  - id: listElectricityUsageForServicePointsSR
+    intent: Get electricity usage for several service points
+    question: How do I fetch usage for a batch of service points at once?
+  phrasing_ops: 2
   slug: cdr-energy-electricity-usage-sr-api
 - baseURL: https://api.cdr.gov.au/cdr-register/v1
   baseurl_source: declared
   description: Energy Account Balance endpoints
   name: Consumer Data Right (Energy) Energy Account Balances API
+  phrasing_intents:
+  - id: getEnergyAccountBalance
+    intent: Get one energy account's balance
+    question: What is the current balance on a specific energy account?
+  - id: listEnergyAccountBalancesBulk
+    intent: Get the balances of all energy accounts
+    question: What is the current balance of every energy account in my portfolio?
+  - id: listEnergyAccountBalancesSpecificAccounts
+    intent: Get balances for selected energy accounts
+    question: Can I request the balances of several specific energy accounts at once?
+  phrasing_ops: 3
   slug: cdr-energy-energy-account-balances-api
 - baseURL: https://api.cdr.gov.au/cdr-register/v1
   baseurl_source: declared
   description: Energy Account Billing endpoints
   name: Consumer Data Right (Energy) Energy Account Billing API
+  phrasing_intents:
+  - id: getEnergyAccountInvoices
+    intent: List invoices for one energy account
+    question: What invoices have been issued to a single energy account?
+  - id: listEnergyAccountInvoicesBulk
+    intent: List invoices for all energy accounts
+    question: Can I get invoices for every energy account at once?
+  - id: listEnergyInvoicesForSpecificAccounts
+    intent: List invoices for a set of energy accounts
+    question: Can I fetch invoices for several energy accounts in one request?
+  - id: getBillingForEnergyAccount
+    intent: List billing transactions for one energy account
+    question: What billing transactions have been recorded for a single energy account?
+  - id: listEnergyAccountBillingBulk
+    intent: List billing transactions for all energy accounts
+    question: Can I get billing transactions for every energy account in one call?
+  - id: listEnergyAccountBillingForSpecificAccounts
+    intent: List billing transactions for a set of energy accounts
+    question: Can I fetch billing transactions for several energy accounts in one request?
+  phrasing_ops: 6
   slug: cdr-energy-energy-account-billing-api
 - baseURL: https://api.cdr.gov.au/cdr-register/v1
   baseurl_source: declared
   description: Energy Account endpoints
   name: Consumer Data Right (Energy) Energy Accounts API
+  phrasing_intents:
+  - id: listEnergyAccounts
+    intent: List energy accounts
+    question: Which energy accounts does the customer have open?
+  - id: getEnergyAccountDetail
+    intent: Get an energy account's details
+    question: What are the details of one energy account?
+  - id: getEnergyAccountPaymentSchedule
+    intent: Get an energy account's payment schedule
+    question: What payment schedule is agreed for this energy account?
+  - id: getEnergyAccountConcessions
+    intent: Get concessions on an energy account
+    question: What concessions or arrangements apply to this energy account?
+  phrasing_ops: 4
   slug: cdr-energy-energy-accounts-api
 - baseURL: https://api.cdr.gov.au/cdr-register/v1
   baseurl_source: declared
   description: Energy Plan endpoints
   name: Consumer Data Right (Energy) Energy Plans API
+  phrasing_intents:
+  - id: listEnergyPlans
+    intent: List energy plans offered to the market
+    question: What energy plans are currently on offer?
+  - id: getEnergyPlanDetail
+    intent: Get details of one energy plan
+    question: What does a specific energy plan include?
+  phrasing_ops: 2
   slug: cdr-energy-energy-plans-api
 - baseURL: https://api.cdr.gov.au/cdr-register/v1
   baseurl_source: declared
   description: Register Data Holder discovery endpoints
   name: Consumer Data Right (Energy) Register Data Holder discovery API
+  phrasing_intents:
+  - id: getDataHolderBrands
+    intent: List Data Holder brands in an industry
+    question: Which Data Holder brands are available for my industry?
+  - id: getDataHolderBrandsSummary
+    intent: Summarize Data Holder brands
+    question: What public details are available for Data Holder brands?
+  - id: getDataHolderStatuses
+    intent: Check Data Holder statuses
+    question: Which Data Holders are currently active in my industry?
+  phrasing_ops: 3
   slug: cdr-energy-register-data-holder-discovery-api
 - baseURL: https://api.cdr.gov.au/cdr-register/v1
   baseurl_source: declared
   description: Register Data Recipient discovery endpoints
   name: Consumer Data Right (Energy) Register Data Recipient discovery API
+  phrasing_intents:
+  - id: getSoftwareProductsStatuses
+    intent: Get software product statuses for an industry
+    question: Which software products are active for a given industry?
+  - id: getDataRecipientsStatuses
+    intent: Get data recipient statuses for an industry
+    question: What is the status of data recipients in an industry?
+  - id: getDataRecipients
+    intent: List data recipients and software products in an industry
+    question: Which data recipients and software products are available in an industry?
+  phrasing_ops: 3
   slug: cdr-energy-register-data-recipient-discovery-api
 - baseURL: https://api.cdr.gov.au/cdr-register/v1
   baseurl_source: declared
   conformant_ops: 2
   description: Register Operations endpoints
   name: Consumer Data Right (Energy) Register Operations API
+  phrasing_intents:
+  - id: getRegisterOpenIdProviderConfig
+    intent: Get the CDR Register OpenID configuration
+    question: Where are the CDR Register OAuth 2.0 endpoint locations?
+  - id: getRegisterJwks
+    intent: Get the CDR Register JWKS
+    question: Which public keys does the CDR Register use to validate SSA signatures?
+  - id: getSoftwareStatementAssertion
+    intent: Get a software product's SSA for Dynamic Client Registration
+    question: How do I get a Software Statement Assertion for a software product to register with a data holder?
+  phrasing_ops: 3
   slug: cdr-energy-register-operations-api
 artifact_total: 37
 asyncapis:
@@ -417,7 +597,7 @@ overview: 'Consumer Data Right (Energy) publishes 6 API contracts, indexed on th
 
 
   Consumer Data Right (Energy)''s developer surface includes documentation, API reference, authentication, sandbox, support, engineering blog, changelog, and 43 more developer resources.'
-random_paper: 20
+random_paper: 0
 rate_limits:
 - limit_count: 6
   name: Consumer Data Right (Energy) Rate Limits
@@ -442,7 +622,7 @@ scopes:
   summary_line: 15 scopes · authorizationCode/clientCredentials
 score:
   band: strong
-  composite: 58.1
+  composite: 58.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -457,9 +637,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 55.02
+    base: 55.1
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.11
+    uncapped: 58.19
   coverage:
     artifact_dirs: 34
     catalog_earned: 56.5
@@ -467,12 +647,12 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 6.4
     contract_governance: 31.8
     contract_quality: 57.9
-    developer_ergonomics: 82.7
+    developer_ergonomics: 83.1
     discoverability: 71.4
     operational_transparency: 90.5
   jurisdiction:
@@ -498,8 +678,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 38.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

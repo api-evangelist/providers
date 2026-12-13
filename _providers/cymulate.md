@@ -1,0 +1,200 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: served
+    cli: na
+    consent_identity: false
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: true
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    pagination_ratio: na
+    protected_resource_metadata: verified
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 18.3
+  scored_at: '2026-12-12'
+api_count: 1
+apis:
+- description: API reference for Cymulate platform (authentication required)
+  name: Cymulate Platform API
+  slug: cymulate-platform-api
+artifact_total: 3
+common:
+- group: agent
+  href: https://artifacts.apis.io/cymulate/llms/cymulate-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/cymulate-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/cymulate/well-known/cymulate-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/cymulate-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/cymulate/hosts/cymulate-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/cymulate-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/cymulate/vendors/cymulate-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/cymulate-vendors.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.cymulate.com/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://cymulate.com/news/
+- group: auth
+  href: https://artifacts.apis.io/cymulate/security/cymulate-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/cymulate-trust-center.yml
+- group: auth
+  href: https://artifacts.apis.io/cymulate/security/cymulate-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/cymulate-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://cymulate.com/
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://partner.cymulate.com/
+- group: company
+  title: ''
+  type: Blog
+  url: https://cymulate.com/blog/
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://cymulate.com/terms-of-use
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://cymulate.com/privacy-policy
+- group: operate
+  title: ''
+  type: Support
+  url: https://cymulate.com/contact-us
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://cymulate.com/platform/
+created: '2026-11-30'
+description: Cymulate provides an AI‑powered platform for continuous security validation, allowing organizations to automate testing of threats, security controls, and exposures. Their solutions include exposure validation, automated mitigation, detection studio, and a collaborative cyber‑defense workflow, integrating with existing security stacks to continuously assess and improve posture.
+image: https://cymulate.com/uploaded-files/2026/06/cymulate_homepage_beyond-validation-2.webp
+layout: provider
+modified: '2026-11-30'
+name: Cymulate
+nav: Providers
+network: true
+overview: 'Cymulate is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Security, Cybersecurity, Artificial Intelligence, and Platform.
+
+
+  Cymulate''s developer surface includes engineering blog, support, API reference, and 12 more developer resources.'
+random_paper: 0
+score:
+  band: emerging
+  composite: 17.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 16.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.17
+  coverage:
+    artifact_dirs: 9
+    catalog_earned: 37.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 78.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: -1.9
+  facets:
+    access_clarity: 23.4
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 14.0
+    discoverability: 75.0
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 19.1
+  provenance:
+    mcp: unknown
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 17.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Cymulate Domain Security
+  slug: cymulate-domain-security
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+- kind: trust-center
+  name: Cymulate Trust Center
+  slug: cymulate-trust-center
+  summary_line: trust center published
+slug: cymulate
+tags:
+- Company
+- Security
+- Cybersecurity
+- Artificial Intelligence
+- Platform
+website: https://cymulate.com/
+---

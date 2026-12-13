@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: conformant
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 33.1
-  scored_at: '2026-11-28'
+  score: 35.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 0
@@ -192,6 +194,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/astro-agent-dev-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://astro-agent.dev/.well-known/skills/index.json
 created: '2026-10-30'
 description: Astro Agents provides verifiable planetary timing data for market analysis, backtesting, and astrology. Leveraging NASA/JPL DE440 ephemeris, the API delivers precise geocentric and heliocentric positions, declination, Gann planetary lines, and a comprehensive celestial event calendar. Data is reproducible, SHA‑256 hashed, and offered via pay‑per‑call or prepaid credit packs, with no account or API key required. Ideal for traders, quants, and AI agents seeking reliable astro‑financial signals without speculative forecasts.
 image: https://astro-agent.dev/icon.png
@@ -206,8 +212,8 @@ overview: 'astro-agent-dev publishes 1 API contract, indexed on the [APIs.io](ht
   The astro-agent-dev catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  astro-agent-dev''s developer surface includes documentation, API reference, support, and 24 more developer resources.'
-random_paper: 7
+  astro-agent-dev''s developer surface includes documentation, API reference, support, and 25 more developer resources.'
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 56
@@ -223,7 +229,7 @@ rules:
   slug: astro-agent-dev-rules
 score:
   band: thin
-  composite: 37.8
+  composite: 37.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -238,9 +244,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 37.3
+    base: 36.68
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.81
+    uncapped: 37.19
   coverage:
     artifact_dirs: 23
     catalog_earned: 37.8
@@ -248,12 +254,12 @@ score:
     catalog_gap: 77.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.6
   facets:
     access_clarity: 29.8
     contract_governance: 22.0
     contract_quality: 51.3
-    developer_ergonomics: 32.6
+    developer_ergonomics: 29.5
     discoverability: 75.0
     operational_transparency: 14.3
   needs_work:
@@ -279,8 +285,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 28.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -19,12 +19,13 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.2
-  scored_at: '2026-11-28'
+  score: 25.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -77,7 +79,7 @@ apis:
   description: The Top Level Lists API from Rotten Tomatoes — 3 operation(s) for top level lists.
   name: Rotten Tomatoes Top Level Lists API
   slug: rottentomatoes-top-level-lists-api
-artifact_total: 26
+artifact_total: 27
 collections:
 - collection_type: open
   name: Rotten Tomatoes Detailed Info API
@@ -95,16 +97,51 @@ collections:
   name: Rotten Tomatoes Detailed Info Top Level Lists API
   slug: open-rottentomatoes-top-level-lists-api
 common:
+- group: design
+  href: https://artifacts.apis.io/rottentomatoes/rules/rottentomatoes-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/rottentomatoes-rules.yml
+- group: design
+  href: https://artifacts.apis.io/rottentomatoes/rules/rottentomatoes-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/rottentomatoes-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/rottentomatoes/vocabulary/rottentomatoes-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/rottentomatoes-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/rottentomatoes/errors/rottentomatoes-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/rottentomatoes-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/rottentomatoes/conformance/rottentomatoes-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/rottentomatoes-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/rottentomatoes/hosts/rottentomatoes-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/rottentomatoes-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/rottentomatoes/packages/rottentomatoes-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/rottentomatoes-packages.yml
+- group: build
+  href: https://artifacts.apis.io/rottentomatoes/packages/rottentomatoes-packages.yml
+  title: ''
+  type: Packages
+  url: packages/rottentomatoes-packages.yml
 - group: commercial
   href: https://artifacts.apis.io/rottentomatoes/plans/plans.yml
   title: ''
   type: Plans
   url: plans/plans.yml
-- group: operate
-  href: https://artifacts.apis.io/rottentomatoes/rate-limits/rate-limits.yml
-  title: ''
-  type: RateLimits
-  url: rate-limits/rate-limits.yml
 - group: commercial
   href: https://artifacts.apis.io/rottentomatoes/finops/finops.yml
   title: ''
@@ -153,10 +190,6 @@ common:
   title: ''
   type: PostmanWorkspace
   url: https://www.postman.com/api-evangelist/rotten-tomatoes/overview
-- group: build
-  title: ''
-  type: GitHub
-  url: https://github.com/api-evangelist/rotten-tomatoes
 - group: commercial
   href: https://artifacts.apis.io/rottentomatoes/terms/rottentomatoes-terms-of-service.yml
   title: ''
@@ -227,15 +260,15 @@ network: true
 overview: 'Rotten Tomatoes publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Detailed Info API, DVD Lists API, Movie Lists API, and 2 more. Tagged areas include Movies, Television, Reviews, Ratings, and Tomatometer.
 
 
-  The Rotten Tomatoes catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Rotten Tomatoes catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Rotten Tomatoes'' developer surface includes authentication, engineering blog, documentation, GitHub presence, and 14 more developer resources.'
+  Rotten Tomatoes'' developer surface includes authentication, engineering blog, documentation, and 21 more developer resources.'
 plans:
 - name: Plans
   plan_count: 1
   slug: plans
-random_paper: 10
+random_paper: 4
 rate_limits:
 - limit_count: 0
   name: Rate Limits
@@ -252,9 +285,21 @@ rules:
     info: 1
     warn: 4
   slug: rottentomatoes-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 92
+  extends:
+  - spectral:oas
+  name: Rotten Tomatoes API Rules
+  rule_count: 51
+  severity_counts:
+    error: 49
+    hint: 0
+    info: 1
+    warn: 1
+  slug: rottentomatoes-rules
 score:
   band: thin
-  composite: 31.7
+  composite: 33.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -263,40 +308,42 @@ score:
       mean: 15.1
       score: 18.6
       weight: 0.15
-    base: 31.15
+    base: 33.27
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.67
+    uncapped: 33.8
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 47.3
+    artifact_dirs: 30
+    catalog_earned: 49.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 67.8
+    catalog_gap: 65.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.1
   facets:
     access_clarity: 31.9
-    contract_governance: 9.8
+    contract_governance: 22.0
     contract_quality: 46.4
-    developer_ergonomics: 23.8
+    developer_ergonomics: 30.2
     discoverability: 66.1
-    operational_transparency: 4.8
+    operational_transparency: 0.0
   previous_composite: 31.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 5
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

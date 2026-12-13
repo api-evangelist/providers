@@ -15,10 +15,11 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.5
-  scored_at: '2026-11-28'
+  score: 4.4
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: FHIR R4 (v4.3.0) Universal API for Genentech Patient Support Services, documented in the Universal API Implementation Guide. Supports Access Solutions patient enrollment, Copay enrollment, Patient Fou
@@ -136,6 +138,14 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/genentech-llms.txt
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/genentech/openfe_skill
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/genentech/basicBulk
 created: '2026-07-17'
 description: Genentech is a biotechnology company founded in 1976 and headquartered in South San Francisco, California, and a member of the Roche Group since 2009. It discovers, develops, manufactures, and commercializes medicines across oncology, immunology, ophthalmology, neuroscience, infectious disease, and rare disease. For developers and health-system integration partners, Genentech operates a public Developer Portal (developer.gene.com) and an Integration Marketplace that exposes FHIR R4 "Universal API" (UAPI) services for Patient Support Services — including Access Solutions patient enrollment, Copay program enrollment, Patient Foundation enrollment, and status query services. Access is registration-based with API keys and an OAuth2 / OpenID Connect authorization surface. Genentech also maintains a large open-source GitHub organization (github.com/Genentech, 150+ repositories) focused on computational biology, genomics, and AI/ML for drug discovery.
 image: https://www.gene.com/favicon.ico
@@ -147,8 +157,8 @@ network: true
 overview: 'Genentech is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Biotechnology, Pharmaceuticals, Healthcare, and Life Sciences.
 
 
-  Genentech''s developer surface includes documentation, API reference, getting-started guide, support, authentication, and 14 more developer resources.'
-random_paper: 9
+  Genentech''s developer surface includes documentation, API reference, getting-started guide, support, authentication, and 16 more developer resources.'
+random_paper: 21
 scopes:
 - name: Genentech Scopes
   scope_count: 36
@@ -156,7 +166,7 @@ scopes:
   summary_line: 36 scopes · authorizationCode
 score:
   band: emerging
-  composite: 23.4
+  composite: 24.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -165,9 +175,9 @@ score:
       mean: 12.1
       score: 37.5
       weight: 0.15
-    base: 19.6
+    base: 20.68
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 23.41
+    uncapped: 24.49
   coverage:
     artifact_dirs: 12
     catalog_earned: 37.0
@@ -175,12 +185,12 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 4.3
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 36.9
+    developer_ergonomics: 42.3
     discoverability: 73.2
     operational_transparency: 14.3
   jurisdiction:
@@ -199,8 +209,8 @@ score:
     regime: Health
     regime_id: health
     score: 37.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

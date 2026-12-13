@@ -21,10 +21,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: three_quarters
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -39,7 +40,8 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
-    pagination_ratio: false
+    oss_agent_tooling: na
+    pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: verified
@@ -47,8 +49,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 64.2
-  scored_at: '2026-11-28'
+  score: 66.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 165
   human_in_the_loop: 4
@@ -719,6 +721,18 @@ common:
   title: ''
   type: DataLicense
   url: data-license/algolia-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/algolia/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/algolia/algoliasearch-magento-2
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/algolia/api-clients-review
 created: '2026-05-04'
 description: Algolia is a hosted search and discovery platform that delivers fast, typo-tolerant search, browse, recommendations and personalization through a suite of REST APIs and edge-distributed infrastructure. It powers search experiences for ecommerce, media, SaaS and content sites, pairing a synchronous indexing and query control plane with event-driven Insights, Recommend, A/B Testing and Personalization products. Algolia generates every first-party API client and its reference documentation from 15 public OpenAPI documents totalling 342 operations, and has extended the platform into the agent layer with two managed MCP servers, an Agent Studio runtime and 18 self-published Agent Skills.
 finops:
@@ -937,7 +951,7 @@ overview: 'Algolia publishes 15 API contracts, indexed on the [APIs.io](https://
   The Algolia catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Algolia''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, pricing, and 51 more developer resources.'
+  Algolia''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, pricing, and 54 more developer resources.'
 plans:
 - name: Algolia Plans Pricing
   plan_count: 4
@@ -982,9 +996,9 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 75.93
+    base: 76.03
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 83.05
+    uncapped: 83.15
   coverage:
     artifact_dirs: 46
     catalog_earned: 89.8
@@ -997,7 +1011,7 @@ score:
     access_clarity: 91.5
     contract_governance: 35.6
     contract_quality: 73.9
-    developer_ergonomics: 78.6
+    developer_ergonomics: 79.1
     discoverability: 83.3
     operational_transparency: 83.3
   jurisdiction:
@@ -1028,8 +1042,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

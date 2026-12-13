@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.5
-  scored_at: '2026-11-28'
+  score: 34.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 38
   human_in_the_loop: 0
@@ -57,69 +59,320 @@ apis:
   baseurl_source: declared
   description: Assets are the core resource of Brandfolder. They act like containers that hold all of your digital resources and files, which we call Attachments. They belong to a Section in a Brandfolder and can al
   name: Brandfolder Assets API
+  phrasing_intents:
+  - id: opIdApiV4CollectionsAssetsByCollectionIdGet
+    intent: List the assets in a collection
+    question: Which assets live inside a particular collection?
+  - id: opIdApiV4CollectionsAssetsByCollectionIdPost
+    intent: Add assets to a collection
+    question: How do I add new assets to an existing collection?
+  - id: opIdApiV4SectionsAssetsBySectionIdGet
+    intent: List the assets in a section
+    question: What assets are in a given section?
+  - id: opIdApiV4BrandfoldersAssetsByBrandfolderIdGet
+    intent: List the assets in a Brandfolder
+    question: Which assets are in a Brandfolder?
+  - id: opIdApiV4CollectionsAssetsByBrandfolderIdPost
+    intent: Add assets to a Brandfolder
+    question: How do I add new assets to a Brandfolder?
+  - id: opIdApiV4AssetsByIdGet
+    intent: Fetch an asset
+    question: How do I look up one asset by its ID?
+  - id: opIdApiV4AssetsByIdPut
+    intent: Update an asset
+    question: How do I change the details of an existing asset?
+  - id: opIdApiV4AssetsByIdDelete
+    intent: Delete an asset
+    question: How do I remove an asset from Brandfolder?
+  phrasing_ops: 10
   slug: brandfolder-assets-api
 - baseURL: https://brandfolder.com/api/v4
   baseurl_source: declared
   description: Attachments are the representation of digital assets in Brandfolder. Generally speaking, they are actual files but can also be colors, fonts, links to embedded/external media, etc. They belong to an A
   name: Brandfolder Attachments API
+  phrasing_intents:
+  - id: opIdApiV4AttachmentsByIdGet
+    intent: Get an attachment
+    question: How do I fetch a file attachment by its ID?
+  - id: opIdApiV4AttachmentsByIdPut
+    intent: Update an attachment
+    question: How do I update an existing file attachment?
+  - id: opIdApiV4AttachmentsByIdDelete
+    intent: Delete an attachment
+    question: How do I remove a file attachment?
+  phrasing_ops: 3
   slug: brandfolder-attachments-api
 - baseURL: https://brandfolder.com/api/v4
   baseurl_source: declared
   description: 'Brandfolder''s Binary Upload service allows for authenticated users to upload locally stored files into Brandfolder via our API. Binary Upload is a multi-step process: 1. [Get an upload URL](/api/brand'
   name: Brandfolder Binary Upload API
+  phrasing_intents:
+  - id: opIdStorageserviceUploadRequestsGet
+    intent: Get an upload URL for a file
+    question: How do I get a temporary URL to upload a file before creating an asset?
+  - id: opIdStorageserviceBfUploadRequestBucketPut
+    intent: Upload a file to the storage bucket
+    question: How do I upload a file to the storage bucket once I have an upload URL?
+  - id: opIdStorageserviceBfUploadRequestPost
+    intent: Start a resumable upload
+    question: How do I start a resumable upload for a large file?
+  - id: opIdStorageserviceBfUploadRequestPut
+    intent: Resume an upload
+    question: Can I resume a file upload that was interrupted?
+  phrasing_ops: 4
   slug: brandfolder-binary-upload-api
 - baseURL: https://brandfolder.com/api/v4
   baseurl_source: declared
   conformant_ops: 0
   description: Brandfolders are nested directly underneath an Organization in the overall heirarchy. They can have many Collections, Sections, and Assets.
   name: Brandfolder Brandfolders API
+  phrasing_intents:
+  - id: list-brandfolders
+    intent: List my brandfolders
+    question: Which brandfolders do I have access to?
+  - id: opIdApiV4BrandfoldersByIdGet
+    intent: Get a brandfolder
+    question: What are the details of one brandfolder?
+  - id: opIdApiV4BrandfoldersByIdPut
+    intent: Update a brandfolder
+    question: Can I rename or change a brandfolder's settings?
+  - id: opIdApiV4OganizationsBrandfoldersByOrganizationIdPost
+    intent: Create a brandfolder in an organization
+    question: How do I create a new brandfolder inside an organization?
+  - id: opIdApiV4BrandfoldersAssetsByBrandfolderIdGet
+    intent: List assets in a brandfolder
+    question: What assets are inside a brandfolder?
+  - id: opIdApiV4CollectionsAssetsByBrandfolderIdPost
+    intent: Add assets to a brandfolder
+    question: How do I upload new files into a brandfolder?
+  - id: opIdApiV4BrandfoldersTagsByBrandfolderIdGet
+    intent: List tags in a brandfolder
+    question: Which tags are used in a brandfolder?
+  phrasing_ops: 7
   slug: brandfolder-brandfolders-api
 - baseURL: https://brandfolder.com/api/v4
   baseurl_source: declared
   conformant_ops: 0
   description: Collections are nested under a Brandfolder and contain many Assets. They are mainly used as an additional way to organize, manage, share, and restrict access to a subset of Assets within your Brandfol
   name: Brandfolder Collections API
+  phrasing_intents:
+  - id: opIdApiV4BrandfoldersCollectionsByBrandfolderIdGet
+    intent: List collections in a Brandfolder
+    question: What collections exist inside a Brandfolder?
+  - id: opIdApiV4BrandfoldersCollectionsByBrandfolderIdPost
+    intent: Create a collection in a Brandfolder
+    question: How do I create a new collection inside a Brandfolder?
+  - id: opIdApiV4CollectionsGet
+    intent: List collections the user can access
+    question: Which collections can I see across all my Brandfolders?
+  - id: opIdApiV4CollectionsByIdGet
+    intent: Fetch a collection
+    question: How do I look up one collection's details?
+  - id: opIdApiV4CollectionsByIdPut
+    intent: Update a collection
+    question: How do I rename or edit a collection?
+  - id: opIdApiV4CollectionsByIdDelete
+    intent: Delete a collection
+    question: How do I remove a collection I no longer need?
+  - id: opIdApiV4CollectionsAssetsByCollectionIdGet
+    intent: List assets in a collection
+    question: What assets are in a particular collection?
+  - id: opIdApiV4CollectionsAssetsByCollectionIdPost
+    intent: Add assets to a collection
+    question: How do I add new assets to an existing collection?
+  phrasing_ops: 9
   slug: brandfolder-collections-api
 - baseURL: https://brandfolder.com/api/v4
   baseurl_source: declared
   description: Custom Fields can be assigned to Assets and are generally helpful for organizing and searching Assets within a Brandfolder, as well as for understanding more details about each Asset. Each Custom Fiel
   name: Brandfolder Custom Fields API
+  phrasing_intents:
+  - id: opIdApiV4BrandfoldersCustomFieldKeysByBrandfolderIdGet
+    intent: List a brandfolder's custom field keys
+    question: What custom fields are defined for a brandfolder?
+  - id: opIdApiV4BrandfoldersCustomFieldKeysByBrandfolderIdPost
+    intent: Create custom field keys for a brandfolder
+    question: How do I add a new custom field to a brandfolder?
+  - id: opIdApiV4AssetsCustomFieldValuesByAssetIdGet
+    intent: List an asset's custom field values
+    question: What custom field values are set on an asset?
+  - id: opIdApiV4CustomFieldKeysCustomFieldValuesByCustomFieldKeyIdPost
+    intent: Set custom field values on an asset
+    question: How do I set a custom field value on an asset?
+  - id: opIdApiV4CustomFieldKeysByIdPut
+    intent: Update a custom field key
+    question: Can I change the allowed values of a custom field key?
+  - id: opIdApiV4CustomFieldKeysByIdDelete
+    intent: Delete a custom field key
+    question: What happens to the values when I delete a custom field key?
+  - id: opIdApiV4CustomFieldValuesByIdPut
+    intent: Update a custom field value
+    question: How do I change the value of an existing custom field?
+  - id: opIdApiV4CustomFieldValuesByIdDelete
+    intent: Delete a custom field value
+    question: How do I clear a custom field value from an asset?
+  phrasing_ops: 8
   slug: brandfolder-custom-fields-api
 - baseURL: https://brandfolder.com/api/v4
   baseurl_source: declared
   description: Invitations are exactly what they sound like and can be created to invite Users to join your Organization, Brandfolder, or Collection as a `guest`, `collaborator`, `admin`, or (when inviting someone t
   name: Brandfolder Invitations API
+  phrasing_intents:
+  - id: opIdApiV4BrandfoldersInvitationsByBrandfolderIdGet
+    intent: List invitations to a Brandfolder
+    question: Who has been invited to a Brandfolder?
+  - id: opIdApiV4BrandfoldersInvitationsByBrandfolderIdPost
+    intent: Invite someone to a Brandfolder
+    question: How do I invite a teammate to a Brandfolder?
+  - id: opIdApiV4OrganizationsInvitationsByOrganizationIdGet
+    intent: List invitations to an organization
+    question: Which organization invitations are outstanding?
+  - id: opIdApiV4OrganizationsInvitationsByOrganizationIdPost
+    intent: Invite someone to an organization
+    question: How do I invite a user to an organization?
+  - id: opIdApiV4CollectionsInvitationsByCollectionIdGet
+    intent: List invitations to a collection
+    question: Who has been invited to a collection?
+  - id: opIdApiV4CollectionsInvitationsByCollectionIdPost
+    intent: Invite someone to a collection
+    question: How do I invite a teammate to a collection?
+  - id: opIdApiV4PortalsInvitationsByPortalIdGet
+    intent: List invitations to a portal
+    question: Who has been invited to a portal?
+  - id: opIdApiV4PortalsInvitationsByPortalIdPost
+    intent: Invite someone to a portal
+    question: How do I invite a teammate to a portal?
+  phrasing_ops: 12
   slug: brandfolder-invitations-api
 - baseURL: https://brandfolder.com/api/v4
   baseurl_source: declared
   description: Brandfolder's Labels are an enhanced organization and findability feature meant to provide the peace of mind that comes with an organization's existing folder structure. Think of Labels like your musi
   name: Brandfolder Labels API
+  phrasing_intents:
+  - id: opIdApiV4OrganizationsLabelsByBrandfolderIdGet
+    intent: List labels in a Brandfolder
+    question: What labels exist in a Brandfolder?
+  - id: opIdApiV4CollectionsLabelsByBrandfolderIdPost
+    intent: Create a label in a Brandfolder
+    question: How do I add a new label to a Brandfolder?
+  - id: opIdApiV4LabelsByIdGet
+    intent: Fetch a label
+    question: What is the name and parent of a label?
+  - id: opIdApiV4UpdateLabelPut
+    intent: Rename a label
+    question: Can I rename an existing label?
+  - id: opIdApiV4LabelsByIdDelete
+    intent: Delete a label
+    question: How do I delete a label from a Brandfolder?
+  - id: opIdApiV4LabelsAssetsByLabelIdGet
+    intent: List assets in a label
+    question: Which assets carry a given label?
+  - id: opIdApiV4MoveLabelPut
+    intent: Move a label under a parent label
+    question: Can I re-parent a label under another label?
+  phrasing_ops: 7
   slug: brandfolder-labels-api
 - baseURL: https://brandfolder.com/api/v4
   baseurl_source: declared
   conformant_ops: 0
   description: An Organization is the top level resource of all objects in Brandfolder. It can have many Brandfolders nested beneath it.
   name: Brandfolder Organizations API
+  phrasing_intents:
+  - id: opIdApiV4OrganizationsGet
+    intent: List my organizations
+    question: Which Brandfolder organizations can I access?
+  - id: opIdApiV4OrganizationsByIdGet
+    intent: Get an organization
+    question: How do I look up one organization by ID?
+  phrasing_ops: 2
   slug: brandfolder-organizations-api
 - baseURL: https://brandfolder.com/api/v4
   baseurl_source: declared
   description: 'Sections are nested under a Brandfolder and contain many Assets. They exist to help keep Assets organized within a Brandfolder. They also determine which type of digital assets can be uploaded within '
   name: Brandfolder Sections API
+  phrasing_intents:
+  - id: opIdApiV4SectionsGet
+    intent: List sections in a brandfolder
+    question: What sections are in a brandfolder?
+  - id: opIdApiV4BrandfoldersSectionsByBrandfolderIdPost
+    intent: Create a section in a brandfolder
+    question: How do I add a section to a brandfolder?
+  - id: opIdApiV4SectionsByIdGet
+    intent: Fetch a section
+    question: How do I look up one section by ID?
+  - id: opIdApiV4SectionsAssetsBySectionIdGet
+    intent: List assets in a section
+    question: Which assets are in a section?
+  phrasing_ops: 4
   slug: brandfolder-sections-api
 - baseURL: https://brandfolder.com/api/v4
   baseurl_source: declared
   description: 'Tags can be assigned to Assets and are generally helpful for organizing and searching Assets within a Brandfolder. Each Tag is essentially a keyword associated with exactly one Asset. For example, if '
   name: Brandfolder Tags API
+  phrasing_intents:
+  - id: opIdApiV4CollectionsTagsByCollectionIdGet
+    intent: List tags in a collection
+    question: Which tags are used across the assets in a collection?
+  - id: opIdApiV4AssetsTagsByAssetIdGet
+    intent: List tags on an asset
+    question: What tags are applied to a specific asset?
+  - id: opIdApiV4AssetsTagsByAssetIdPost
+    intent: Add tags to an asset
+    question: How do I tag an asset with several keywords?
+  - id: opIdApiV4BrandfoldersTagsByBrandfolderIdGet
+    intent: List tags in a Brandfolder
+    question: Which tags are used across a Brandfolder?
+  - id: opIdApiV4TagsByIdPut
+    intent: Update a tag
+    question: How do I rename or edit an existing tag?
+  - id: opIdApiV4AsyncTagsAssetsByAssetKeyDelete
+    intent: Remove tags from an asset
+    question: How do I untag an asset by removing specific tags?
+  phrasing_ops: 6
   slug: brandfolder-tags-api
 - baseURL: https://brandfolder.com/api/v4
   baseurl_source: declared
   description: User permissions describe relationships between Organizations, Brandfolders, Collections, Portals or Brandguides and the users that have access to them. Learn more about permissioning in our Knowledge
   name: Brandfolder User Permissions API
+  phrasing_intents:
+  - id: opIdApiV4OrganizationsUserPermissionsByOrganizationIdGet
+    intent: List user permissions for an organization
+    question: Which users have what permissions across my whole organization?
+  - id: opIdApiV4BrandfoldersUserPermissionsByBrandfolderIdGet
+    intent: List user permissions for a Brandfolder
+    question: Who has access to a particular Brandfolder and with what permissions?
+  - id: opIdApiV4CollectionsUserPermissionsByCollectionIdGet
+    intent: List user permissions for a collection
+    question: Which users can access a specific collection?
+  - id: opIdApiV4UserPermissionsByIdGet
+    intent: Fetch a user permission
+    question: How do I look up one user permission by its ID?
+  - id: opIdApiV4UserPermissionsByIdDelete
+    intent: Revoke a user's access to an object
+    question: How do I remove a user's access to an object by its permission ID?
+  phrasing_ops: 5
   slug: brandfolder-user-permissions-api
 - baseURL: https://brandfolder.com/api/v4
   baseurl_source: declared
   description: The Brandfolder Webhooks service allows you to subscribe to event-based notifications (callbacks) when a qualifying event is triggered within Brandfolder. Asset data will then be sent to the user-prov
   name: Brandfolder Webhooks API
+  phrasing_intents:
+  - id: opIdApiV4WebhooksSendPost
+    intent: Send a test webhook to my callback
+    question: How do I test that my callback URL receives Brandfolder webhook notifications?
+  - id: opIdApiV4WebhooksGet
+    intent: List my active webhooks
+    question: Which webhooks am I subscribed to?
+  - id: opIdApiV4WebhooksPost
+    intent: Create a webhook subscription
+    question: How do I get notified when an asset event happens in my Brandfolder?
+  - id: opIdApiV4WebhooksByIdGet
+    intent: Fetch one active webhook
+    question: What event type and callback does a particular webhook use?
+  - id: opIdApiV4WebhooksByIdDelete
+    intent: Delete a webhook
+    question: How do I stop a webhook from sending notifications?
+  phrasing_ops: 5
   slug: brandfolder-webhooks-api
 artifact_total: 30
 asyncapis:
@@ -331,7 +584,7 @@ plans:
 - name: Brandfolder Plans Pricing
   plan_count: 2
   slug: brandfolder-plans-pricing
-random_paper: 11
+random_paper: 7
 rate_limits:
 - limit_count: 0
   name: Brandfolder Rate Limits
@@ -351,7 +604,7 @@ rules:
   slug: brandfolder-rules
 score:
   band: strong
-  composite: 55.4
+  composite: 55.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -366,9 +619,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 53.06
+    base: 52.84
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.39
+    uncapped: 55.17
   coverage:
     artifact_dirs: 35
     catalog_earned: 57.5
@@ -376,12 +629,12 @@ score:
     catalog_gap: 57.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 66.0
     contract_governance: 18.2
     contract_quality: 60.8
-    developer_ergonomics: 47.0
+    developer_ergonomics: 45.9
     discoverability: 75.0
     operational_transparency: 42.9
   jurisdiction:
@@ -406,8 +659,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

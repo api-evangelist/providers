@@ -20,6 +20,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -43,7 +45,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://api.minidesk.ai
@@ -57,6 +59,11 @@ asyncapis:
   name: Minidesk Ai Webhooks
   slug: minidesk-ai-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/minidesk-ai/capabilities/minidesk-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/minidesk-ai-capability-edges.yml
 - group: operate
   href: https://artifacts.apis.io/minidesk-ai/rate-limits/minidesk-ai-rate-limits.yml
   title: ''
@@ -221,7 +228,7 @@ overview: 'miniDesk AI is listed with 1 API on the [APIs.io](https://apis.io/) n
   The miniDesk AI catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  miniDesk AI''s developer surface includes authentication, getting-started guide, API reference, documentation, pricing, and 20 more developer resources.'
+  miniDesk AI''s developer surface includes authentication, getting-started guide, API reference, documentation, pricing, and 21 more developer resources.'
 plans:
 - name: miniDesk AI Plans Pricing
   plan_count: 5
@@ -246,7 +253,7 @@ rules:
   slug: minidesk-ai-rules
 score:
   band: developing
-  composite: 42.6
+  composite: 42.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -255,22 +262,22 @@ score:
       mean: 15.1
       score: 18.6
       weight: 0.15
-    base: 42.09
+    base: 41.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.62
+    uncapped: 42.42
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 24
     catalog_earned: 77.8
     catalog_earned_first_party: 20.0
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
     contract_quality: 34.2
-    developer_ergonomics: 40.5
+    developer_ergonomics: 39.5
     discoverability: 64.3
     operational_transparency: 31.0
   needs_work:
@@ -294,8 +301,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

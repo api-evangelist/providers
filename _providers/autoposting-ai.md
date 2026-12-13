@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 52.4
-  scored_at: '2026-11-28'
+  score: 52.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 124
   human_in_the_loop: 10
@@ -134,6 +136,11 @@ asyncapis:
   name: Autoposting Ai Webhooks
   slug: autoposting-ai-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/autoposting-ai/capabilities/autoposting-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/autoposting-ai-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/autoposting-ai/agentic-access/autoposting-ai-agentic-access.yml
   title: ''
@@ -320,6 +327,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/autoposting-ai-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.autoposting.ai/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.autoposting.ai/.well-known/skills/index.json
 created: '2026-11-02'
 description: Autoposting.ai provides an AI‑powered social media automation platform that generates engaging content, schedules posts across multiple platforms, and offers smart reposting, carousel creation, video clipping, and self‑learning AI that adapts to your brand. It includes a developer‑focused CLI, MCP server integration, REST API and webhooks for programmatic access, as well as team collaboration tools, analytics, and a visual content calendar. The service targets creators, marketers, agencies, and developers seeking to streamline multi‑channel publishing with AI assistance.
 finops:
@@ -459,7 +474,7 @@ overview: 'Autoposting.ai publishes 1 API contract, indexed on the [APIs.io](htt
   The Autoposting.ai catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Autoposting.ai''s developer surface includes CLI, authentication, support, signup flow, changelog, documentation, API reference, and 33 more developer resources.'
+  Autoposting.ai''s developer surface includes CLI, authentication, support, signup flow, changelog, documentation, API reference, and 36 more developer resources.'
 plans:
 - name: Autoposting.ai Plans Pricing
   plan_count: 3
@@ -480,7 +495,7 @@ rules:
   slug: autoposting-ai-rules
 score:
   band: exemplar
-  composite: 66.9
+  composite: 67.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -495,22 +510,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 65.63
+    base: 65.75
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.89
+    uncapped: 67.01
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 40
     catalog_earned: 77.8
     catalog_earned_first_party: 12.0
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.1
   facets:
     access_clarity: 83.0
     contract_governance: 22.0
     contract_quality: 74.2
-    developer_ergonomics: 73.2
+    developer_ergonomics: 73.8
     discoverability: 73.2
     operational_transparency: 45.2
   needs_work:
@@ -519,7 +534,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 65.6
+  previous_composite: 66.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -536,12 +551,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/autoposting-ai/autoposting-ai-2026-12-08T193417.png
 security:
 - kind: authentication
   name: Autoposting.ai Authentication

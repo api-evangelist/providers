@@ -12,37 +12,39 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
-    mcp_server: false
+    mcp_server: documented
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 27.7
-  scored_at: '2026-11-28'
+  score: 35.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 63
   human_in_the_loop: 0
@@ -50,13 +52,8 @@ agentic_access:
   operation_count: 135
   slug: kombo-agentic-access
   summary_line: 135 operations · 63 acting
-api_count: 1
+api_count: 2
 apis:
-- baseURL: https://api.kombo.dev
-  baseurl_source: declared
-  description: Endpoints for AI-powered job application features.
-  name: Kombo AI Apply API
-  slug: kombo-ai-apply-api
 - baseURL: https://api.kombo.dev
   baseurl_source: declared
   description: Custom integration-specific endpoints.
@@ -92,12 +89,21 @@ apis:
   description: Unified endpoints to access all the LMS concepts you might need.
   name: Kombo Unified LMS API
   slug: kombo-unified-lms-api-api
-- baseURL: https://api.kombo.dev
+- baseURL: https://api.kombo.dev/v1
   baseurl_source: declared
-  description: The Kombo API API from Kombo — 0 operation(s) for kombo api.
-  name: Kombo API
+  description: Endpoints for AI-powered job application features.
+  name: Kombo AI Apply API
+  slug: kombo-ai-apply-api
+- baseURL: https://api.kombo.dev/v1
+  baseurl_source: declared
+  description: The Kombo API API from Kombo, for kombo api.
+  name: Kombo Kombo API
   slug: kombo-kombo-api-api
-artifact_total: 670
+artifact_total: 722
+asyncapis:
+- description: ''
+  name: Kombo Webhooks
+  slug: kombo-webhooks
 collections:
 - collection_type: open
   name: Kombo AI Apply API
@@ -127,6 +133,124 @@ collections:
   name: Kombo API
   slug: open-kombo
 common:
+- group: auth
+  href: https://artifacts.apis.io/kombo/well-known/kombo-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/kombo-security.txt
+- group: design
+  href: https://artifacts.apis.io/kombo/rules/kombo-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/kombo-rules.yml
+- group: design
+  href: https://artifacts.apis.io/kombo/rules/kombo-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/kombo-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/kombo/json-ld/kombo-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/kombo-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/kombo/vocabulary/kombo-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/kombo-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/kombo/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/kombo/asyncapi/kombo-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/kombo-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/kombo/data-model/kombo-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/kombo-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/kombo/changelog/kombo-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/kombo-changelog.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://security.kombo.dev/
+- group: design
+  href: https://artifacts.apis.io/kombo/errors/kombo-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/kombo-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/kombo/conformance/kombo-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/kombo-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/kombo/llms/kombo-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/kombo-llms.txt
+- group: other
+  href: https://artifacts.apis.io/kombo/a2a/kombo-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/kombo-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/kombo/mcp/kombo-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/kombo-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/kombo/well-known/kombo-www-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/kombo-www-security.txt
+- group: auth
+  href: https://artifacts.apis.io/kombo/well-known/kombo-kombo-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/kombo-kombo-security.txt
+- group: agent
+  href: https://artifacts.apis.io/kombo/well-known/kombo-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/kombo-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/kombo/hosts/kombo-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/kombo-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/kombo/integrations/kombo-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/kombo-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/kombo/vendors/kombo-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/kombo-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/kombo/packages/kombo-packages.yml
+  title: ''
+  type: Packages
+  url: packages/kombo-packages.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.kombo.dev/help-center/onboarding
+- group: auth
+  href: https://artifacts.apis.io/kombo/security/kombo-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/kombo-vulnerability-disclosure.yml
 - group: commercial
   href: https://artifacts.apis.io/kombo/plans/kombo-plans-pricing.yml
   title: ''
@@ -183,10 +307,6 @@ common:
   title: ''
   type: OpenAPI
   url: https://api.kombo.dev/openapi.json
-- group: build
-  title: ''
-  type: SDKs
-  url: https://kombo.dev/libraries-and-sdks
 - group: auth
   title: ''
   type: Security
@@ -195,10 +315,6 @@ common:
   title: ''
   type: Support
   url: mailto:support@kombo.dev
-- group: build
-  title: ''
-  type: GitHubOrganization
-  url: https://github.com/kombo-api
 - group: agent
   title: ''
   type: LlmsText
@@ -208,7 +324,7 @@ common:
   type: Blog
   url: https://www.kombo.dev/blog
 created: '2026-03-16'
-description: Kombo is a unified API for HR and ATS integrations, enabling B2B SaaS companies to connect with HRIS, payroll, recruiting, and learning systems through a single integration.
+description: Kombo provides a unified API platform that connects B2B SaaS companies with a wide range of HR, payroll, recruiting, and learning systems. By offering a single integration point, it simplifies data flow across hundreds of HRIS, ATS, and LMS solutions, enabling faster onboarding, consistent data management, and scalable people‑data infrastructure for enterprises.
 examples:
 - key_count: 6
   name: Kombo Deleteatscandidatescandidateidtags Example
@@ -619,6 +735,60 @@ json_schemas:
 - name: DeleteIntegrationsIntegrationIdRequestBody
   property_count: 0
   slug: kombo-deleteintegrationsintegrationidrequestbody
+- name: GetAssessmentOrdersOpenPositiveResponse
+  property_count: 2
+  slug: kombo-get-assessment-orders-open-positive-response
+- name: GetAssessmentOrdersPositiveResponse
+  property_count: 2
+  slug: kombo-get-assessment-orders-positive-response
+- name: GetAssessmentPackagesPositiveResponse
+  property_count: 2
+  slug: kombo-get-assessment-packages-positive-response
+- name: GetAtsApplicationsPositiveResponse
+  property_count: 2
+  slug: kombo-get-ats-applications-positive-response
+- name: GetAtsCandidatesPositiveResponse
+  property_count: 2
+  slug: kombo-get-ats-candidates-positive-response
+- name: GetAtsJobsPositiveResponse
+  property_count: 2
+  slug: kombo-get-ats-jobs-positive-response
+- name: GetConnectIntegrationByTokenTokenPositiveResponse
+  property_count: 2
+  slug: kombo-get-connect-integration-by-token-token-positive-response
+- name: GetCustomDatevEauRequestsEauIdPositiveResponse
+  property_count: 3
+  slug: kombo-get-custom-datev-eau-requests-eau-id-positive-response
+- name: GetHrisEmployeesPositiveResponse
+  property_count: 2
+  slug: kombo-get-hris-employees-positive-response
+- name: GetHrisPayslipsPositiveResponse
+  property_count: 2
+  slug: kombo-get-hris-payslips-positive-response
+- name: GetHrisSkillProficiencyRatingsPositiveResponse
+  property_count: 2
+  slug: kombo-get-hris-skill-proficiency-ratings-positive-response
+- name: GetHrisStaffingEntitiesPositiveResponse
+  property_count: 2
+  slug: kombo-get-hris-staffing-entities-positive-response
+- name: GetIntegrationsIntegrationIdCustomFieldsPositiveResponse
+  property_count: 2
+  slug: kombo-get-integrations-integration-id-custom-fields-positive-response
+- name: GetIntegrationsIntegrationIdIntegrationFieldsPositiveResponse
+  property_count: 2
+  slug: kombo-get-integrations-integration-id-integration-fields-positive-response
+- name: GetIntegrationsIntegrationIdPositiveResponse
+  property_count: 2
+  slug: kombo-get-integrations-integration-id-positive-response
+- name: GetLmsCourseProgressionsPositiveResponse
+  property_count: 2
+  slug: kombo-get-lms-course-progressions-positive-response
+- name: GetLmsCoursesPositiveResponse
+  property_count: 2
+  slug: kombo-get-lms-courses-positive-response
+- name: GetToolsCategoryPositiveResponse
+  property_count: 2
+  slug: kombo-get-tools-category-positive-response
 - name: GetAiApplyApplicationsParameterCursor
   property_count: 0
   slug: kombo-getaiapplyapplicationsparametercursor
@@ -1702,6 +1872,9 @@ json_schemas:
 - name: IntegrationStateChangedWebhookPayload
   property_count: 3
   slug: kombo-integrationstatechangedwebhookpayload
+- name: PatchHrisEmployeesEmployeeIdPositiveResponse
+  property_count: 3
+  slug: kombo-patch-hris-employees-employee-id-positive-response
 - name: PatchAtsApplicationsApplicationIdInterviewsParameterApplicationId
   property_count: 0
   slug: kombo-patchatsapplicationsapplicationidinterviewsparameterapplicat
@@ -1741,6 +1914,57 @@ json_schemas:
 - name: PatchIntegrationsIntegrationIdIntegrationFieldsIntegrationFieldIdParameterIntegrationId
   property_count: 0
   slug: kombo-patchintegrationsintegrationidintegrationfieldsintegrationfi
+- name: PostAiApplyUnifiedApiJobsJobIdApplicationsRequestBody
+  property_count: 9
+  slug: kombo-post-ai-apply-unified-api-jobs-job-id-applications-request-body
+- name: PostAtsCandidatesRequestBody
+  property_count: 8
+  slug: kombo-post-ats-candidates-request-body
+- name: PostAtsJobsJobIdApplicationsPositiveResponse
+  property_count: 3
+  slug: kombo-post-ats-jobs-job-id-applications-positive-response
+- name: PostAtsJobsJobIdApplicationsRequestBody
+  property_count: 8
+  slug: kombo-post-ats-jobs-job-id-applications-request-body
+- name: PostConnectActivateIntegrationPositiveResponse
+  property_count: 2
+  slug: kombo-post-connect-activate-integration-positive-response
+- name: PostConnectActivateIntegrationRequestBody
+  property_count: 1
+  slug: kombo-post-connect-activate-integration-request-body
+- name: PostConnectCreateLinkPositiveResponse
+  property_count: 2
+  slug: kombo-post-connect-create-link-positive-response
+- name: PostConnectCreateLinkRequestBody
+  property_count: 12
+  slug: kombo-post-connect-create-link-request-body
+- name: PostCustomDatevDownloadDocumentRequestBody
+  property_count: 3
+  slug: kombo-post-custom-datev-download-document-request-body
+- name: PostCustomDatevEmployeesEmployeeIdDownloadDocumentRequestBody
+  property_count: 2
+  slug: kombo-post-custom-datev-employees-employee-id-download-document-request-body
+- name: PostCustomDatevEmployeesEmployeeIdEauRequestsRequestBody
+  property_count: 3
+  slug: kombo-post-custom-datev-employees-employee-id-eau-requests-request-body
+- name: PostHrisEmployeesPositiveResponse
+  property_count: 3
+  slug: kombo-post-hris-employees-positive-response
+- name: PostLmsCheckCourseProgressionPositiveResponse
+  property_count: 3
+  slug: kombo-post-lms-check-course-progression-positive-response
+- name: PostLmsCourseProgressionsCourseProgressionIdCompletePositiveResponse
+  property_count: 3
+  slug: kombo-post-lms-course-progressions-course-progression-id-complete-positive-response
+- name: PostLmsCourseProgressionsPositiveResponse
+  property_count: 3
+  slug: kombo-post-lms-course-progressions-positive-response
+- name: PostLmsCoursesCourseIdDeactivatePositiveResponse
+  property_count: 3
+  slug: kombo-post-lms-courses-course-id-deactivate-positive-response
+- name: PostPassthroughToolApiRequestBody
+  property_count: 8
+  slug: kombo-post-passthrough-tool-api-request-body
 - name: PostAiApplyApplyPositiveResponse
   property_count: 2
   slug: kombo-postaiapplyapplypositiveresponse
@@ -2068,6 +2292,24 @@ json_schemas:
 - name: PostPassthroughToolApiRequestBody
   property_count: 8
   slug: kombo-postpassthroughtoolapirequestbody
+- name: PutAssessmentOrdersAssessmentOrderIdResultPositiveResponse
+  property_count: 3
+  slug: kombo-put-assessment-orders-assessment-order-id-result-positive-response
+- name: PutAssessmentOrdersAssessmentOrderIdResultRequestBody
+  property_count: 8
+  slug: kombo-put-assessment-orders-assessment-order-id-result-request-body
+- name: PutAssessmentPackagesRequestBody
+  property_count: 1
+  slug: kombo-put-assessment-packages-request-body
+- name: PutCustomDatevEmployeesEmployeeIdCompensationsRequestBody
+  property_count: 2
+  slug: kombo-put-custom-datev-employees-employee-id-compensations-request-body
+- name: PutCustomDatevEmployeesEmployeeIdPreparePayrollRequestBody
+  property_count: 4
+  slug: kombo-put-custom-datev-employees-employee-id-prepare-payroll-request-body
+- name: PutIntegrationsIntegrationIdCustomFieldsCustomFieldIdPositiveResponse
+  property_count: 2
+  slug: kombo-put-integrations-integration-id-custom-fields-custom-field-id-positive-response
 - name: PutAssessmentOrdersAssessmentOrderIdResultParameterAssessmentOrderId
   property_count: 0
   slug: kombo-putassessmentordersassessmentorderidresultparameterassessmen
@@ -2153,23 +2395,32 @@ json_structures:
 - name: Kombo Structure
   property_count: 0
   slug: kombo-structure
+jsonld:
+- class_count: 120
+  name: Kombo Context
+  property_count: 71
+  slug: kombo-context
 layout: provider
+mcp_servers:
+- description: Remote MCP server at docs.kombo.dev.
+  name: Kombo MCP Server
+  slug: kombo-mcp-yml
 modified: '2026-09-16'
 name: Kombo
 nav: Providers
 network: true
-overview: 'Kombo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including AI Apply API, Custom Endpoints API, General API, and 6 more. Tagged areas include Applicant Tracking, Embedded iPaaS, HRIS, LMS, and Payroll.
+overview: 'Kombo publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Custom Endpoints API, General API, Connect API, and 6 more. Tagged areas include Applicant Tracking, Embedded iPaaS, HRIS, LMS, and Payroll.
 
 
-  The Kombo catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Kombo catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Kombo''s developer surface includes authentication, documentation, support, engineering blog, and 14 more developer resources.'
+  Kombo''s developer surface includes changelog, getting-started guide, authentication, documentation, support, engineering blog, and 34 more developer resources.'
 plans:
 - name: Kombo Plans Pricing
   plan_count: 3
   slug: kombo-plans-pricing
-random_paper: 16
+random_paper: 4
 rate_limits:
 - limit_count: 2
   name: Kombo Rate Limits
@@ -2186,16 +2437,28 @@ rules:
     info: 1
     warn: 4
   slug: kombo-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 98
+  extends:
+  - spectral:oas
+  name: Kombo API Rules
+  rule_count: 57
+  severity_counts:
+    error: 40
+    hint: 0
+    info: 1
+    warn: 16
+  slug: kombo-rules
 score:
-  band: developing
-  composite: 42.3
+  band: strong
+  composite: 57.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.32
+      contribution: 1.31
       facet: regulatory
       mean: 18.8
-      score: 16.7
+      score: 27.5
       weight: 0.15
     - against: peer mean
       contribution: 5.4
@@ -2203,41 +2466,44 @@ score:
       mean: 7.06
       score: 61.1
       weight: 0.1
-    base: 37.21
+    base: 50.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.3
+    uncapped: 57.25
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 40.3
+    artifact_dirs: 39
+    catalog_earned: 71.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 74.8
+    catalog_gap: 44.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 14.9
   facets:
-    access_clarity: 12.8
-    contract_governance: 9.8
-    contract_quality: 60.2
-    developer_ergonomics: 47.6
-    discoverability: 64.3
-    operational_transparency: 19.0
+    access_clarity: 19.1
+    contract_governance: 31.8
+    contract_quality: 76.8
+    developer_ergonomics: 52.8
+    discoverability: 85.0
+    operational_transparency: 35.7
   previous_composite: 42.3
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 47.1
-      total: 17
+      marker_coverage: 55.6
+      total: 9
+    mcp: first-party
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 16.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 27.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 61.1
@@ -2251,10 +2517,26 @@ security:
   name: Kombo Domain Security
   slug: kombo-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: Kombo Vulnerability Disclosure
+  slug: kombo-vulnerability-disclosure
+  summary_line: security.txt · contact published
 - kind: trust-center
   name: Kombo Trust Center
   slug: kombo-trust-center
   summary_line: SOC 2, ISO 27001, HIPAA, GDPR
+skill_count: 5
+skills:
+- name: kombo-create-application
+  slug: kombo-create-application
+- name: kombo-create-connection
+  slug: kombo-create-connection
+- name: kombo-create-employee-with-documents
+  slug: kombo-create-employee-with-documents
+- name: kombo-enable-integration
+  slug: kombo-enable-integration
+- name: kombo-sync-job
+  slug: kombo-sync-job
 slug: kombo
 tags:
 - Applicant Tracking

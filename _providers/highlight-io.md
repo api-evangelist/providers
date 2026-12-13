@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 20.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -64,21 +66,41 @@ apis:
   baseurl_source: spec
   description: OpenTelemetry log ingestion
   name: Highlight (highlight.io) Logs API
+  phrasing_intents:
+  - id: exportLogs
+    intent: Send OpenTelemetry logs over OTLP
+    question: How do I send structured logs from my application to Highlight?
+  phrasing_ops: 1
   slug: highlight-io-logs-api
 - baseURL: https://otel.highlight.io
   baseurl_source: spec
   description: OpenTelemetry metric ingestion (beta)
   name: Highlight (highlight.io) Metrics API
+  phrasing_intents:
+  - id: exportMetrics
+    intent: Send OpenTelemetry metric data
+    question: How do I send gauge, sum and histogram metrics to Highlight?
+  phrasing_ops: 1
   slug: highlight-io-metrics-api
 - baseURL: https://pub.highlight.io
   baseurl_source: spec
   description: Browser session ingestion mutations
   name: Highlight (highlight.io) Sessions API
+  phrasing_intents:
+  - id: executePublicGraphMutation
+    intent: Send session replay payloads to Highlight
+    question: How does the browser SDK send DOM snapshots and console logs for session replay?
+  phrasing_ops: 1
   slug: highlight-io-sessions-api
 - baseURL: https://otel.highlight.io
   baseurl_source: spec
   description: OpenTelemetry trace ingestion
   name: Highlight (highlight.io) Traces API
+  phrasing_intents:
+  - id: exportTraces
+    intent: Submit OpenTelemetry spans to Highlight
+    question: How do I send distributed traces from my backend to Highlight?
+  phrasing_ops: 1
   slug: highlight-io-traces-api
 arazzos:
 - description: Record a backend error as an OTLP error span and a matching error log so Highlight groups it into an error group.
@@ -530,7 +552,7 @@ plans:
 - name: Highlight (highlight.io) Plans Pricing
   plan_count: 6
   slug: highlight-io-plans-pricing
-random_paper: 17
+random_paper: 9
 rate_limits:
 - limit_count: 7
   name: Highlight (highlight.io) Rate Limits
@@ -560,8 +582,8 @@ rules:
     warn: 5
   slug: highlight-io-rules
 score:
-  band: strong
-  composite: 55.9
+  band: developing
+  composite: 53.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -576,22 +598,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 55.32
+    base: 53.18
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.88
+    uncapped: 53.74
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 26
     catalog_earned: 67.0
     catalog_earned_first_party: 0.0
     catalog_gap: 48.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.2
   facets:
     access_clarity: 55.3
     contract_governance: 27.3
     contract_quality: 63.2
-    developer_ergonomics: 56.0
+    developer_ergonomics: 45.3
     discoverability: 62.5
     operational_transparency: 59.5
   previous_composite: 55.9
@@ -608,8 +630,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.5
-  scored_at: '2026-11-28'
+  score: 36.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 0
@@ -62,61 +64,235 @@ apis:
   baseurl_source: declared
   description: The Accounts API from Rollee — 5 operation(s) for accounts.
   name: Rollee Accounts API
+  phrasing_intents:
+  - id: getAccountsById
+    intent: Get an individual account's details
+    question: What information is stored on a single user account?
+  - id: deleteAccountsById
+    intent: Delete a user account
+    question: How do I permanently delete a user's account?
+  - id: postAccountsByIdApproveDevice
+    intent: Approve a new device login
+    question: How do I approve a new device so a user can log in from it?
+  - id: postAccountsByIdDisconnect
+    intent: Disconnect an account from updates
+    question: How do I stop Rollee from updating an account?
+  - id: postAccountsByIdReconnect
+    intent: Start a reconnect session for an account
+    question: How do I start the process of reconnecting a disconnected account?
+  - id: getUsersByIdAccounts
+    intent: List a user's accounts
+    question: Which accounts belong to a given user?
+  phrasing_ops: 6
   slug: rollee-accounts-api
 - baseURL: https://api.getrollee.com/api/company/v0.5
   baseurl_source: contract
   description: The Authentication API from Rollee — 1 operation(s) for authentication.
   name: Rollee Authentication API
+  phrasing_intents:
+  - id: getTokenRefresh
+    intent: Get a new JWT token
+    question: How do I refresh my JWT token before it expires?
+  phrasing_ops: 1
   slug: rollee-authentication-api
 - baseURL: https://api.getrollee.com/api/company/v0.5
   baseurl_source: contract
   description: The Companies API from Rollee — 3 operation(s) for companies.
   name: Rollee Companies API
+  phrasing_intents:
+  - id: getCompanies
+    intent: List companies
+    question: Which companies are associated with a person?
+  - id: postCompanies
+    intent: Create a company
+    question: How do I add a new company to my account?
+  - id: deleteCompanies:id
+    intent: Delete a company
+    question: Can I permanently remove a company that belongs to my client account in Rollee?
+  - id: getCompaniesById
+    intent: Get a company's info
+    question: What details are stored for one company?
+  phrasing_ops: 4
   slug: rollee-companies-api
 - baseURL: https://api.getrollee.com/api/company/v0.5
   baseurl_source: contract
   description: The Company accounts API from Rollee — 3 operation(s) for company accounts.
   name: Rollee Company accounts API
+  phrasing_intents:
+  - id: getCompaniesByIdCompanyAccounts
+    intent: List a company's connected accounts
+    question: Which bank accounts are connected to a company?
+  - id: getCompanyAccountsById
+    intent: Get a company account
+    question: What are the details of one company account?
+  - id: postCompanyAccountsByIdReconnect
+    intent: Start a reconnect session for a company account
+    question: How do I reconnect a company account?
+  phrasing_ops: 3
   slug: rollee-company-accounts-api
 - baseURL: https://api.getrollee.com/api/v0.5
   baseurl_source: declared
   description: The Data settings API from Rollee — 1 operation(s) for data settings.
   name: Rollee Data settings API
+  phrasing_intents:
+  - id: getDataSettings
+    intent: Get data collection settings
+    question: Which data collection settings are currently enabled for my account?
+  phrasing_ops: 1
   slug: rollee-data-settings-api
 - baseURL: https://api.getrollee.com/api/v0.5
   baseurl_source: declared
   description: The Data sources API from Rollee — 1 operation(s) for data sources.
   name: Rollee Data sources API
+  phrasing_intents:
+  - id: getDataSources
+    intent: List data sources available to a partner
+    question: Which data sources can my partner account connect to?
+  phrasing_ops: 1
   slug: rollee-data-sources-api
 - baseURL: https://api.getrollee.com/api/company/v0.5
   baseurl_source: contract
   description: The Employer endpoints API from Rollee — 2 operation(s) for employer endpoints.
   name: Rollee Employer endpoints API
+  phrasing_intents:
+  - id: getCompanyAccountsByIdAbsences
+    intent: Get a company's absence records
+    question: How do I pull absence data for a company over a date range?
+  - id: getCompanyAccountsByIdEmployees
+    intent: List a company's employees
+    question: How do I get the employees of a company account?
+  phrasing_ops: 2
   slug: rollee-employer-endpoints-api
 - baseURL: https://api.getrollee.com/api/v0.5
   baseurl_source: declared
   description: The Endpoints API from Rollee — 16 operation(s) for endpoints.
   name: Rollee Endpoints API
+  phrasing_intents:
+  - id: getAccountsByIdActivity
+    intent: Get an account's activity
+    question: What has an account done recently?
+  - id: getAccountsByIdAssets
+    intent: Get an account's assets
+    question: What assets does an account hold?
+  - id: getAccountsByIdBankingInfo
+    intent: Get an account's bank information
+    question: What bank account is an account linked to?
+  - id: getAccountsByIdBonuses
+    intent: Get an account's bonuses
+    question: What bonuses has an account earned?
+  - id: getAccountsByIdDocuments
+    intent: Get an account's documents
+    question: What documents are on file for an account?
+  - id: getAccountsByIdEmployment
+    intent: Get an account's employment history
+    question: What employment history does an account have?
+  - id: getAccountsByIdIncome
+    intent: Get an account's income
+    question: How much has an account earned?
+  - id: getAccountsByIdOrders
+    intent: Get an account's orders
+    question: What orders has an account placed?
+  phrasing_ops: 16
   slug: rollee-endpoints-api
 - baseURL: https://api.getrollee.com/api/company/v0.5
   baseurl_source: contract
   description: The Fleet endpoints API from Rollee — 10 operation(s) for fleet endpoints.
   name: Rollee Fleet endpoints API
+  phrasing_intents:
+  - id: getCompanyAccountsByIdActivity
+    intent: Get a company's activity
+    question: What has a company account been doing recently?
+  - id: getCompanyAccountsByIdBankingInfo
+    intent: Get a company's bank details
+    question: Where is a company's bank account set up?
+  - id: getCompanyAccountsByIdDocuments
+    intent: List a company's documents
+    question: What documents are on file for a company account?
+  - id: getCompanyAccountsByIdEmployment
+    intent: Get a company's employment information
+    question: What does a company's employment data show?
+  - id: getCompanyAccountsByIdIncome
+    intent: Get a company's income information
+    question: What income has a company made?
+  - id: getCompanyAccountsByIdPerformance
+    intent: Get a company's performance
+    question: How is a company performing?
+  - id: getCompanyAccountsByIdProfiles
+    intent: Get a company's profiles
+    question: What profiles are on a company account?
+  - id: getCompanyAccountsByIdTrips
+    intent: Get a company's trips
+    question: What trips has a company taken?
+  phrasing_ops: 10
   slug: rollee-fleet-endpoints-api
 - baseURL: https://api.getrollee.com/api/company/v0.5
   baseurl_source: contract
   description: The Sessions API from Rollee — 1 operation(s) for sessions.
   name: Rollee Sessions API
+  phrasing_intents:
+  - id: postSessionsBySessionRefresh
+    intent: Refresh an expired session
+    question: How do I get a new session token after my session expired?
+  phrasing_ops: 1
   slug: rollee-sessions-api
 - baseURL: https://api.getrollee.com/api/company/v0.5
   baseurl_source: contract
   description: The Users API from Rollee — 4 operation(s) for users.
   name: Rollee Users API
+  phrasing_intents:
+  - id: getUsersById
+    intent: Get a user's profile
+    question: How do I look up one user's profile by id?
+  - id: putUsersById
+    intent: Update a user's metadata
+    question: Can I update the metadata on an existing user?
+  - id: deleteUsersById
+    intent: Delete a user and their accounts
+    question: How do I delete a user and all of their associated accounts?
+  - id: getUsers
+    intent: List all users
+    question: Which users exist in the platform?
+  - id: postUsers
+    intent: Create a user
+    question: How do I create a new user?
+  - id: getUsersByIdPerformanceIndex
+    intent: Get a user's performance index
+    question: What is a gig economy worker's performance index?
+  - id: postUsersByIdSessionsNew
+    intent: Create a session for a user
+    question: How do I create a session for a user?
+  phrasing_ops: 7
   slug: rollee-users-api
 - baseURL: https://api.getrollee.com/api/company/v0.5
   baseurl_source: contract
   description: The Webhooks API from Rollee — 11 operation(s) for webhooks.
   name: Rollee Webhooks API
+  phrasing_intents:
+  - id: putCompanyV05WebhooksAccounts
+    intent: Configure webhooks for company account events
+    question: How do I get notified when new data is fetched for my company accounts?
+  - id: putCompanyV05WebhooksEndpoints
+    intent: Configure webhooks for endpoint events
+    question: How do I receive notifications when new data is fetched for a specific endpoint?
+  - id: putCompanyV05WebhooksMultiEndpoints
+    intent: Configure webhooks for multiple endpoints (company)
+    question: How do I receive multi-endpoint webhooks for my company's connected platforms?
+  - id: getWebhooks
+    intent: List company account webhooks (v0.5)
+    question: Which webhooks are configured for my company accounts?
+  - id: putWebhooksAccounts
+    intent: Configure webhooks for users' accounts
+    question: How do I receive events for the users' accounts?
+  - id: putWebhooksEndpoints
+    intent: Configure webhooks for endpoint events
+    question: How do I get notified when new data is fetched for a specific account?
+  - id: putWebhooksMultiEndpoints
+    intent: Configure webhooks for multiple endpoints (user)
+    question: How do I receive webhooks for several endpoints for my connected platforms?
+  - id: putWebhooksRolleeConnectEvents
+    intent: Configure webhooks for connect events
+    question: How do I get notified when a user connects their account?
+  phrasing_ops: 11
   slug: rollee-webhooks-api
 artifact_total: 48
 asyncapis:
@@ -418,7 +594,7 @@ overview: 'Rollee publishes 2 API contracts, indexed on the [APIs.io](https://ap
 
 
   Rollee''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, changelog, and 36 more developer resources.'
-random_paper: 19
+random_paper: 27
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -434,7 +610,7 @@ rules:
   slug: rollee-rules
 score:
   band: strong
-  composite: 60.7
+  composite: 60.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -449,9 +625,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 60.68
+    base: 60.34
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.68
+    uncapped: 60.34
   coverage:
     artifact_dirs: 39
     catalog_earned: 62.8
@@ -459,12 +635,12 @@ score:
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.4
   facets:
     access_clarity: 55.3
     contract_governance: 35.6
     contract_quality: 73.6
-    developer_ergonomics: 73.2
+    developer_ergonomics: 71.5
     discoverability: 76.7
     operational_transparency: 35.7
   needs_work:
@@ -494,8 +670,8 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 23.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

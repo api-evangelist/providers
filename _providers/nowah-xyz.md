@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Destination and topic guides from Nowah.
@@ -143,7 +145,7 @@ plans:
 - name: Nowah Plans Pricing
   plan_count: 3
   slug: nowah-xyz-plans-pricing
-random_paper: 13
+random_paper: 25
 score:
   band: emerging
   composite: 24.8
@@ -155,9 +157,9 @@ score:
       mean: 15.1
       score: 22.7
       weight: 0.15
-    base: 23.7
+    base: 23.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 24.84
+    uncapped: 24.78
   coverage:
     artifact_dirs: 11
     catalog_earned: 44.0
@@ -170,7 +172,7 @@ score:
     access_clarity: 51.1
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 11.9
+    developer_ergonomics: 11.6
     discoverability: 76.8
     operational_transparency: 9.5
   needs_work:
@@ -193,8 +195,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

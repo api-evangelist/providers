@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 31
   human_in_the_loop: 2
@@ -59,111 +61,368 @@ apis:
   baseurl_source: declared
   description: Upcoming and recently aired schedules for shows, episodes, and movies.
   name: Trakt Calendars API
+  phrasing_intents:
+  - id: getAllShowsCalendar
+    intent: Get all shows airing over a period
+    question: Which TV shows air over the next week?
+  - id: getAllMoviesCalendar
+    intent: Get all movies released over a period
+    question: Which movies are released over the next month?
+  - id: getMyShowsCalendar
+    intent: Get shows airing for my account
+    question: What shows are airing for my account this week?
+  phrasing_ops: 3
   slug: trakt-calendars-api
 - baseURL: https://api.trakt.tv
   baseurl_source: declared
   description: Movie and show certification reference data.
   name: Trakt Certifications API
+  phrasing_intents:
+  - id: getCertifications
+    intent: List movie or show ratings certifications
+    question: What age ratings and content certifications exist for movies?
+  phrasing_ops: 1
   slug: trakt-certifications-api
 - baseURL: https://api.trakt.tv
   baseurl_source: declared
   description: Comment threads, replies, likes, reactions.
   name: Trakt Comments API
+  phrasing_intents:
+  - id: getComment
+    intent: Get a comment or reply
+    question: How do I read a comment or reply on a Trakt post?
+  - id: updateComment
+    intent: Edit a comment or reply
+    question: How do I edit a comment I already posted?
+  - id: deleteComment
+    intent: Delete a comment or reply
+    question: How do I delete a comment I posted?
+  - id: likeComment
+    intent: Like a comment
+    question: How do I like a comment on a Trakt post?
+  - id: removeCommentLike
+    intent: Unlike a comment
+    question: How do I remove my like from a comment?
+  phrasing_ops: 5
   slug: trakt-comments-api
 - baseURL: https://api.trakt.tv
   baseurl_source: declared
   description: Country reference data.
   name: Trakt Countries API
+  phrasing_intents:
+  - id: getCountries
+    intent: List countries a show or movie is available in
+    question: Which countries is a particular show available in?
+  phrasing_ops: 1
   slug: trakt-countries-api
 - baseURL: https://api.trakt.tv
   baseurl_source: declared
   description: Episode metadata, ratings, comments, watching.
   name: Trakt Episodes API
+  phrasing_intents:
+  - id: getEpisode
+    intent: Get one episode of a show
+    question: What are the details of a specific episode of a TV show?
+  phrasing_ops: 1
   slug: trakt-episodes-api
 - baseURL: https://api.trakt.tv
   baseurl_source: declared
   description: Genre reference data.
   name: Trakt Genres API
+  phrasing_intents:
+  - id: getGenres
+    intent: List genres for movies or shows
+    question: What movie genres does Trakt support?
+  phrasing_ops: 1
   slug: trakt-genres-api
 - baseURL: https://api.trakt.tv
   baseurl_source: declared
   description: Language reference data.
   name: Trakt Languages API
+  phrasing_intents:
+  - id: getLanguages
+    intent: List languages for a media type
+    question: Which languages can I use for a media type?
+  phrasing_ops: 1
   slug: trakt-languages-api
 - baseURL: https://api.trakt.tv
   baseurl_source: declared
   description: Trending, popular, and personal lists.
   name: Trakt Lists API
+  phrasing_intents:
+  - id: getTrendingLists
+    intent: List trending public lists
+    question: Which public Trakt lists are trending right now?
+  - id: getPopularLists
+    intent: List popular public lists
+    question: Which public lists are most popular?
+  phrasing_ops: 2
   slug: trakt-lists-api
 - baseURL: https://api.trakt.tv
   baseurl_source: declared
   description: Movie metadata, trending, watched, anticipated, popular, ratings, related, people.
   name: Trakt Movies API
+  phrasing_intents:
+  - id: getTrendingMovies
+    intent: List movies watched most in the last 24 hours
+    question: Which movies had the most viewers in the last day?
+  - id: getPopularMovies
+    intent: List the most popular movies
+    question: What movies are most popular right now?
+  - id: getMostWatchedMovies
+    intent: List the most-watched movies for a period
+    question: Which movies were watched by the most unique users this week?
+  - id: getAnticipatedMovies
+    intent: List the most anticipated movies
+    question: What movies are people most looking forward to?
+  - id: getBoxOfficeMovies
+    intent: List the top U.S. box office movies
+    question: What were the top 10 grossing movies in the U.S. last weekend?
+  - id: getMovie
+    intent: Get a movie's details
+    question: What are the details of a specific movie?
+  - id: getMovieRatings
+    intent: Get a movie's ratings and distribution
+    question: What rating has a movie received, and how are the ratings distributed?
+  - id: getMovieStats
+    intent: Get a movie's stats
+    question: How many people have watched, played, collected or voted for a movie?
+  phrasing_ops: 11
   slug: trakt-movies-api
 - baseURL: https://api.trakt.tv
   baseurl_source: declared
   description: Television network reference data.
   name: Trakt Networks API
+  phrasing_intents:
+  - id: getNetworks
+    intent: List television networks
+    question: Which TV networks are available to track?
+  phrasing_ops: 1
   slug: trakt-networks-api
 - baseURL: https://api.trakt.tv
   baseurl_source: declared
   description: Personal notes attached to media items.
   name: Trakt Notes API
+  phrasing_intents:
+  - id: createNote
+    intent: Add a personal note to a media item
+    question: How do I add a personal note to a movie or episode?
+  - id: getNote
+    intent: Get a personal note
+    question: What does a personal note on a media item say?
+  - id: updateNote
+    intent: Edit a personal note
+    question: Can I change the wording of a note I already wrote?
+  - id: deleteNote
+    intent: Delete a personal note
+    question: How do I remove a note I no longer want?
+  phrasing_ops: 4
   slug: trakt-notes-api
 - baseURL: https://api.trakt.tv
   baseurl_source: declared
   description: Person metadata, filmography, lists.
   name: Trakt People API
+  phrasing_intents:
+  - id: getPerson
+    intent: Get a person's details
+    question: Who is a particular actor or director in Trakt?
+  - id: getPersonMovies
+    intent: List a person's movies
+    question: Which movies has a particular person acted in or crewed?
+  - id: getPersonShows
+    intent: List a person's TV shows
+    question: Which TV shows has a particular person acted in or crewed?
+  phrasing_ops: 3
   slug: trakt-people-api
 - baseURL: https://api.trakt.tv
   baseurl_source: declared
   description: Personalized recommendations for movies and shows.
   name: Trakt Recommendations API
+  phrasing_intents:
+  - id: getMovieRecommendations
+    intent: Get personalized movie recommendations
+    question: What new movies are recommended for me?
+  - id: hideMovieRecommendation
+    intent: Hide a movie recommendation
+    question: How do I hide a movie I don't want recommended?
+  - id: getShowRecommendations
+    intent: Get personalized show recommendations
+    question: What TV shows are recommended for me?
+  phrasing_ops: 3
   slug: trakt-recommendations-api
 - baseURL: https://api.trakt.tv
   baseurl_source: declared
   description: Start, pause, and stop scrobbles for movies and episodes.
   name: Trakt Scrobble API
+  phrasing_intents:
+  - id: scrobbleStart
+    intent: Start scrobbling a movie or episode
+    question: How do I tell Trakt a user started watching a movie or TV episode?
+  - id: scrobblePause
+    intent: Pause a scrobble
+    question: How do I pause a scrobble when playback is paused?
+  - id: scrobbleStop
+    intent: Finish or stop a scrobble
+    question: How do I mark a movie or episode as finished watching?
+  phrasing_ops: 3
   slug: trakt-scrobble-api
 - baseURL: https://api.trakt.tv
   baseurl_source: declared
   description: Text and ID lookup across movies, shows, episodes, people, lists.
   name: Trakt Search API
+  phrasing_intents:
+  - id: searchText
+    intent: Search media by text
+    question: How do I search movies, shows or people by name?
+  - id: searchById
+    intent: Look up media by ID
+    question: How do I find a movie by its IMDB ID?
+  phrasing_ops: 2
   slug: trakt-search-api
 - baseURL: https://api.trakt.tv
   baseurl_source: declared
   description: Season-level metadata and episodes.
   name: Trakt Seasons API
+  phrasing_intents:
+  - id: getSeasonEpisodes
+    intent: Get all episodes of one season
+    question: What episodes are in a particular season of a show?
+  phrasing_ops: 1
   slug: trakt-seasons-api
 - baseURL: https://api.trakt.tv
   baseurl_source: declared
   description: Show metadata, trending, watched, anticipated, popular, progress, seasons, episodes.
   name: Trakt Shows API
+  phrasing_intents:
+  - id: getTrendingShows
+    intent: List shows trending over the last 24 hours
+    question: Which shows are trending right now?
+  - id: getPopularShows
+    intent: List the most popular shows
+    question: What shows are most popular right now?
+  - id: getMostWatchedShows
+    intent: List the most-watched shows in a period
+    question: Which shows did people watch the most in the last week?
+  - id: getAnticipatedShows
+    intent: List the most anticipated shows
+    question: What shows are most anticipated by Trakt users?
+  - id: getShow
+    intent: Get a single show's details
+    question: What are the details of a specific show?
+  - id: getShowSeasons
+    intent: List all seasons of a show
+    question: How many seasons does a show have, and how many episodes per season?
+  - id: getShowWatchedProgress
+    intent: Get a user's watched progress on a show
+    question: How far have I watched on a particular show?
+  - id: getShowPeople
+    intent: List the cast and crew of a show
+    question: Who is on the cast and crew of a show?
+  phrasing_ops: 8
   slug: trakt-shows-api
 - baseURL: https://api.trakt.tv
   baseurl_source: declared
   description: Studio reference data.
   name: Trakt Studios API
+  phrasing_intents:
+  - id: getStudios
+    intent: List production studios
+    question: Which production studios are in the Trakt database?
+  phrasing_ops: 1
   slug: trakt-studios-api
 - baseURL: https://api.trakt.tv
   baseurl_source: declared
   description: History, watchlist, ratings, favorites, collection, playback progress.
   name: Trakt Sync API
+  phrasing_intents:
+  - id: getLastActivities
+    intent: Get last sync activity timestamps
+    question: When did I last sync my watched history, collection and playback?
+  - id: getPlaybackProgress
+    intent: Get my playback progress
+    question: Where am I in the episodes I paused?
+  - id: removePlaybackItem
+    intent: Remove a playback item
+    question: How do I clear a paused episode from my playback list?
+  - id: getCollectionMovies
+    intent: List my collected movies
+    question: Which movies have I collected?
+  - id: getCollectionShows
+    intent: List my collected shows
+    question: Which TV shows have I collected?
+  - id: addToCollection
+    intent: Add items to my collection
+    question: How do I add a movie or show to my collection?
+  - id: removeFromCollection
+    intent: Remove items from my collection
+    question: How do I take a movie out of my collection?
+  - id: getWatchedMovies
+    intent: List my watched movies
+    question: Which movies have I watched?
+  phrasing_ops: 20
   slug: trakt-sync-api
 - baseURL: https://api.trakt.tv
   baseurl_source: declared
   description: Profiles, settings, follows, friends, social activity, comments, watching.
   name: Trakt Users API
+  phrasing_intents:
+  - id: getUserSettings
+    intent: Get my account and profile settings
+    question: What account and profile settings do I have on Trakt?
+  - id: getUserProfile
+    intent: Get a user's profile
+    question: What profile information is stored for a Trakt user?
+  - id: getUserStats
+    intent: Get a user's watch stats
+    question: How many movies, shows and episodes has a user watched?
+  - id: getUserWatching
+    intent: See what a user is currently watching
+    question: Is a user currently watching a movie or episode?
+  - id: getUserFollowers
+    intent: List who follows a user
+    question: Who follows a particular Trakt user?
+  - id: getUserFollowing
+    intent: List who a user follows
+    question: Which users does a given user follow?
+  - id: getUserFriends
+    intent: List a user's friends
+    question: Who are the friends on a user's profile?
+  - id: followUser
+    intent: Follow another user
+    question: How do I follow another Trakt user?
+  phrasing_ops: 11
   slug: trakt-users-api
 - baseURL: https://api.trakt.tv
   baseurl_source: declared
   description: Authorization Code and Device OAuth flows.
   name: Trakt O Auth API
+  phrasing_intents:
+  - id: generateDeviceCode
+    intent: Start device authentication
+    question: How do I start the device code flow for a TV app?
+  - id: pollDeviceToken
+    intent: Poll for the access token
+    question: How do I check whether the user authorized my app on the device?
+  - id: exchangeToken
+    intent: Exchange an authorization code for a token
+    question: How do I turn an OAuth authorization code into an access token?
+  - id: revokeToken
+    intent: Revoke an access token
+    question: How do I revoke an access token when the user signs out?
+  phrasing_ops: 4
   slug: trakt-oauth-api
 - baseURL: https://api.trakt.tv
   baseurl_source: declared
   description: Lightweight social "now watching" check-ins.
   name: Trakt Check In API
+  phrasing_intents:
+  - id: createCheckin
+    intent: Check into a movie or episode
+    question: How do I check in to a movie or TV episode on Trakt?
+  - id: deleteCheckin
+    intent: Delete all active check-ins
+    question: How do I clear my active check-ins?
+  phrasing_ops: 2
   slug: trakt-check-in-api
 artifact_total: 121
 collections:
@@ -642,7 +901,7 @@ plans:
 - name: Trakt Plans Pricing
   plan_count: 3
   slug: trakt-plans-pricing
-random_paper: 4
+random_paper: 18
 rate_limits:
 - limit_count: 2
   name: Trakt Rate Limits
@@ -673,7 +932,7 @@ rules:
   slug: trakt-rules
 score:
   band: developing
-  composite: 49.2
+  composite: 48.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -683,7 +942,7 @@ score:
       score: 18.6
       weight: 0.15
     - against: base
-      contribution: -1.04
+      contribution: -0.93
       facet: open_source
       score: 40.0
       weight: 0.1
@@ -693,22 +952,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 50.44
+    base: 49.3
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.21
+    uncapped: 48.18
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 29
     catalog_earned: 68.0
     catalog_earned_first_party: 0.0
     catalog_gap: 47.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.0
   facets:
     access_clarity: 55.3
     contract_governance: 27.3
     contract_quality: 67.5
-    developer_ergonomics: 47.6
+    developer_ergonomics: 41.9
     discoverability: 66.1
     operational_transparency: 23.8
   open_source:
@@ -728,8 +987,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

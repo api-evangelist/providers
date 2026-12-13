@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: flavored
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.3
-  scored_at: '2026-11-28'
+  score: 53.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -147,6 +149,46 @@ common:
   title: ''
   type: Blog
   url: https://monday.com/blog
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/mondaycom/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/mondaycom/monday-claude-cowork-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/mondaycom/mcp
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/mondaycom/agentic-monday
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/mondaycom/duckdb-claude
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/mondaycom/gemini-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/mondaycom/antigravity-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/mondaycom/vibe
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.monday.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://monday.com/.well-known/agent-skills/index.json
 created: '2025-02-17'
 description: An expressive API to interact with your workflows, automate processes, power integrations, and more!
 features:
@@ -194,12 +236,12 @@ overview: 'Monday.com publishes 1 API contract, indexed on the [APIs.io](https:/
   The Monday.com catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Monday.com''s developer surface includes authentication, engineering blog, and 12 more developer resources.'
+  Monday.com''s developer surface includes authentication, engineering blog, and 22 more developer resources.'
 plans:
 - name: Monday.com Plans Pricing
   plan_count: 5
   slug: monday-com-plans-pricing
-random_paper: 24
+random_paper: 4
 rate_limits:
 - limit_count: 3
   name: Monday.com Rate Limits
@@ -224,7 +266,7 @@ scopes:
   summary_line: 7 scopes · authorizationCode
 score:
   band: thin
-  composite: 32.6
+  composite: 33.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -239,9 +281,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 32.43
+    base: 33.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.55
+    uncapped: 33.73
   coverage:
     artifact_dirs: 23
     catalog_earned: 42.5
@@ -249,12 +291,12 @@ score:
     catalog_gap: 72.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 12.8
     contract_governance: 13.6
     contract_quality: 61.2
-    developer_ergonomics: 19.0
+    developer_ergonomics: 24.9
     discoverability: 66.7
     operational_transparency: 19.0
   previous_composite: 32.6
@@ -272,8 +314,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 20.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: flavored
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 31.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
@@ -201,6 +203,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/warppay402-com-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/warppay402/warppay402-agent-skill
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/warppay402/warppay402-claude-plugin
 created: '2026-09-19'
 description: 'WarpPay402 Studio operates WarpPay402, a non-custodial x402 monetization gateway and hosted MCP tool suite for autonomous AI agents. Nineteen pay-per-use tools — Markdown and headless-browser web scraping, PDF text extraction, full-page screenshots, schema-driven JSON extraction, Base and Arc network analytics, Basescan contract verification, Aerodrome yield, swap, concentrated-liquidity and veAERO routes, contract deployment factories for Base, Solana and Arc, and Circle CCTP bridging — are exposed three ways from one host: a REST API described by an OpenAPI 3.1 document at api.warppay402.com/openapi.json, a hosted MCP server at api.warppay402.com/mcp (Streamable HTTP and legacy SSE, 19 tools listed anonymously), and an agent card at /.well-known/agent.json. There are no API keys: every call answers HTTP 402 with an x402 v2 PAYMENT-REQUIRED challenge and settles in USDC on Base, Solana, Arbitrum One or Arc (prices from $0.0001 to $5.00 per call), with flat-rate access tokens
   offered by email. The company also publishes @warppay402/server, the x402 middleware its Self-Serve Gateway is built on, so other developers can wrap their own APIs and MCP tools in the same 402 challenge, and @warppay402/sdk plus a stdio MCP bridge for Cursor, Windsurf and Claude Desktop. The site is a Google Sites page; all documentation lives on it and in the npm READMEs.'
@@ -228,12 +238,12 @@ overview: 'WarpPay402 Studio publishes 2 API contracts, indexed on the [APIs.io]
   The WarpPay402 Studio catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  WarpPay402 Studio''s developer surface includes authentication and 25 more developer resources.'
+  WarpPay402 Studio''s developer surface includes authentication and 27 more developer resources.'
 plans:
 - name: WarpPay402 Studio Plans Pricing
   plan_count: 11
   slug: warppay402-com-plans-pricing
-random_paper: 12
+random_paper: 26
 rate_limits:
 - limit_count: 0
   name: WarpPay402 Studio Rate Limits
@@ -253,7 +263,7 @@ rules:
   slug: warppay402-com-rules
 score:
   band: developing
-  composite: 46.2
+  composite: 46.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -268,9 +278,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 46.35
+    base: 46.15
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.16
+    uncapped: 45.96
   coverage:
     artifact_dirs: 34
     catalog_earned: 56.5
@@ -278,12 +288,12 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 70.2
     contract_governance: 31.8
     contract_quality: 45.3
-    developer_ergonomics: 45.2
+    developer_ergonomics: 44.2
     discoverability: 75.0
     operational_transparency: 4.8
   previous_composite: 46.2
@@ -303,8 +313,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

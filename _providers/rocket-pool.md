@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.0
-  scored_at: '2026-11-28'
+  score: 19.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 0
@@ -319,6 +321,10 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/rocket-pool-vocabulary.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/rocket-pool/skills
 created: '2026-05-24'
 description: Rocket Pool is a decentralized Ethereum liquid staking protocol that lets anyone participate in Ethereum proof-of-stake without running a full 32 ETH validator. Stakers deposit ETH and receive rETH, a rebasing-free yield-bearing liquid staking token that automatically accrues consensus and execution layer rewards and is freely composable across DeFi. On the supply side, permissionless node operators can run a Rocket Pool minipool with as little as 8 ETH (and a smaller RPL bond) — Rocket Pool pairs operator ETH with the rETH-backed deposit pool to fund full beacon-chain validators, and operators earn consensus rewards plus a commission from rETH users and RPL inflation rewards. The protocol is governed on-chain through the Protocol DAO (pDAO) and the Oracle DAO (oDAO) and is specified by Rocket Pool Improvement Proposals (RPIPs). The reference node software stack is the Smart Node (rocketpool CLI plus a Go daemon) distributed as Docker images, alongside Go and TypeScript/JavaScript
   libraries (rocketpool-go, rocketpool-js) for reading and writing protocol state directly against the Rocket Pool smart contracts on Ethereum mainnet. Rocket Pool has no centralized REST API, no hosted developer platform, no API keys, and no pricing — all participation is on-chain via Ethereum JSON-RPC and the protocol's deployed contracts.
@@ -363,8 +369,8 @@ overview: 'Rocket Pool publishes 2 API contracts, indexed on the [APIs.io](https
   The Rocket Pool catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Rocket Pool''s developer surface includes engineering blog, documentation, getting-started guide, and 31 more developer resources.'
-random_paper: 17
+  Rocket Pool''s developer surface includes engineering blog, documentation, getting-started guide, and 32 more developer resources.'
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -391,7 +397,7 @@ rules:
   slug: rocket-pool-smart-node-rules
 score:
   band: emerging
-  composite: 20.3
+  composite: 21.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -401,7 +407,7 @@ score:
       score: 4.9
       weight: 0.15
     - against: base
-      contribution: -2.51
+      contribution: -2.62
       facet: open_source
       score: 0.0
       weight: 0.1
@@ -411,9 +417,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 25.07
+    base: 26.24
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 20.32
+    uncapped: 21.38
   coverage:
     artifact_dirs: 15
     catalog_earned: 52.0
@@ -421,12 +427,12 @@ score:
     catalog_gap: 63.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 0.0
     contract_governance: 27.3
     contract_quality: 47.5
-    developer_ergonomics: 14.3
+    developer_ergonomics: 20.2
     discoverability: 64.3
     operational_transparency: 4.8
   open_source:
@@ -446,8 +452,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 4.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

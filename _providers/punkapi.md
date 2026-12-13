@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -65,6 +67,50 @@ collections:
   name: Punk API — Brewdog DIY Dog Beer Recipes
   slug: open-punkapi
 common:
+- group: other
+  href: https://artifacts.apis.io/punkapi/vendors/punkapi-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/punkapi-vendors.yml
+- group: design
+  href: https://artifacts.apis.io/punkapi/rules/punkapi-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/punkapi-rules.yml
+- group: design
+  href: https://artifacts.apis.io/punkapi/rules/punkapi-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/punkapi-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/punkapi/data-model/punkapi-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/punkapi-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/punkapi/errors/punkapi-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/punkapi-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/punkapi/conformance/punkapi-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/punkapi-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/punkapi/hosts/punkapi-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/punkapi-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/punkapi/integrations/punkapi-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/punkapi-integration-edges.yml
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://docs.docker.com/
 - group: operate
   title: ''
   type: IssueTracker
@@ -99,10 +145,6 @@ common:
   title: punkapi-db (npm — recipe dataset)
   type: SDKs
   url: https://www.npmjs.com/package/punkapi-db
-- group: build
-  title: punkapi (C client)
-  type: SDKs
-  url: https://github.com/apfohl/punkapi
 - group: build
   title: punkapi-ruby (Ruby client)
   type: SDKs
@@ -155,6 +197,14 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/punkapi-vocabulary.yml
+coverage:
+  checked: '2026-12-10'
+  detail: api.punkapi.com is unreachable and the provider's site indicates the API was decommissioned in 2023.
+  evidence:
+  - status: null
+    url: https://api.punkapi.com
+  reason: defunct
+  state: none
 created: '2026-05-28'
 description: 'Punk API is a free, no-auth REST API exposing BrewDog''s "DIY Dog" open-source beer recipe collection — 325 detailed homebrew recipes crowdsourced and transcribed from the BrewDog DIY Dog PDF. The v2 surface (api.punkapi.com/v2) offered three read-only endpoints: list beers (with rich query filtering on ABV, IBU, EBC, brew date, beer name, hops, malt, yeast, and food pairing), get a beer by id, and get a random beer. Each beer carries a full recipe — ABV, IBU, EBC/SRM colour, target gravities, mash temperature schedule, fermentation temperature, twist, malt and hop bills, yeast strain, food pairings, brewer''s tips, and contributor attribution. STATUS — DEPRECATED. BrewDog decommissioned the public api.punkapi.com endpoint in 2023 and the source repositories (sammdec/punkapi-db, sammdec/punkapi-server) were archived on 2023-06-28. The dataset and server source remain MIT-licensed and available; community-hosted mirrors and the `punkapi-db` npm package preserve the contract
   documented here.'
@@ -223,12 +273,15 @@ network: true
 overview: 'Punk API publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Beers API. Tagged areas include Food and Beverage, Beer, BrewDog, DIY Dog, and Recipes.
 
 
-  The Punk API catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.'
+  The Punk API catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+
+
+  Punk API''s developer surface includes documentation and 28 more developer resources.'
 plans:
 - name: Punk API Plans Pricing
   plan_count: 1
   slug: punkapi-plans-pricing
-random_paper: 6
+random_paper: 4
 rate_limits:
 - limit_count: 3
   name: Punk API Rate Limits
@@ -261,7 +314,7 @@ score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 26
     catalog_earned: 71.0
     catalog_earned_first_party: 0.0
     catalog_gap: 44.0
@@ -279,19 +332,21 @@ score:
   previous_composite: 0.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
-      total: 1
+      total: 2
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 4.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

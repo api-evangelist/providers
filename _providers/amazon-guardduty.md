@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.8
-  scored_at: '2026-11-28'
+  score: 31.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 58
   human_in_the_loop: 2
@@ -57,101 +59,447 @@ apis:
   baseurl_source: declared
   description: The Admin API from Amazon GuardDuty — 3 operation(s) for admin.
   name: Amazon GuardDuty Admin API
+  phrasing_intents:
+  - id: DescribeOrganizationConfiguration
+    intent: Get the delegated administrator account
+    question: Which account is the delegated administrator for GuardDuty?
+  - id: UpdateOrganizationConfiguration
+    intent: Configure the delegated administrator
+    question: How do I make a delegated administrator the auto-enable for new members?
+  - id: DisableOrganizationAdminAccount
+    intent: Remove the delegated administrator
+    question: How do I stop an account from being the GuardDuty delegated administrator?
+  - id: EnableOrganizationAdminAccount
+    intent: Designate a delegated administrator
+    question: How do I make an account the GuardDuty delegated administrator?
+  - id: ListOrganizationAdminAccounts
+    intent: List delegated administrator accounts
+    question: Which accounts are delegated administrators for GuardDuty?
+  phrasing_ops: 5
   slug: amazon-guardduty-admin-api
 - baseURL: https://guardduty.amazonaws.com
   baseurl_source: declared
   description: The Detector API from Amazon GuardDuty — 37 operation(s) for detector.
   name: Amazon GuardDuty Detector API
+  phrasing_intents:
+  - id: CreateDetector
+    intent: Create a GuardDuty detector
+    question: How do I start using GuardDuty in a Region?
+  - id: ListDetectors
+    intent: List GuardDuty detectors
+    question: Which GuardDuty detectors exist in my account?
+  - id: DeleteDetector
+    intent: Delete a GuardDuty detector
+    question: How do I stop using GuardDuty in a Region?
+  - id: GetDetector
+    intent: Get a GuardDuty detector
+    question: What features are enabled on my detector?
+  - id: UpdateDetector
+    intent: Update a GuardDuty detector
+    question: How do I change the finding publishing frequency of my detector?
+  - id: AcceptAdministratorInvitation
+    intent: Accept a GuardDuty administrator invitation
+    question: How do I accept an invitation to be a GuardDuty member?
+  - id: GetAdministratorAccount
+    intent: Get the administrator account
+    question: Which account is my GuardDuty administrator?
+  - id: DisassociateFromAdministratorAccount
+    intent: Disassociate from a GuardDuty administrator
+    question: How do I stop being monitored by a GuardDuty administrator?
+  phrasing_ops: 57
   slug: amazon-guardduty-detector-api
 - baseURL: https://guardduty.amazonaws.com
   baseurl_source: declared
   description: The Invitation API from Amazon GuardDuty — 4 operation(s) for invitation.
   name: Amazon GuardDuty Invitation API
+  phrasing_intents:
+  - id: DeclineInvitations
+    intent: Decline membership invitations
+    question: How do I decline an invitation to join an organization's GuardDuty account?
+  - id: DeleteInvitations
+    intent: Delete membership invitations
+    question: How do I delete membership invitations I no longer want?
+  - id: GetInvitationsCount
+    intent: Count pending membership invitations
+    question: How many membership invitations are waiting on my account?
+  - id: ListInvitations
+    intent: List membership invitations
+    question: Which GuardDuty membership invitations have been sent to my account?
+  phrasing_ops: 4
   slug: amazon-guardduty-invitation-api
 - baseURL: https://guardduty.amazonaws.com
   baseurl_source: declared
   description: The Tags API from Amazon GuardDuty — 2 operation(s) for tags.
   name: Amazon GuardDuty Tags API
+  phrasing_intents:
+  - id: ListTagsForResource
+    intent: List tags on a GuardDuty resource
+    question: Which tags are applied to a GuardDuty detector or publishing destination?
+  - id: TagResource
+    intent: Add tags to a GuardDuty resource
+    question: How do I tag a GuardDuty detector with a department and owner?
+  - id: UntagResource
+    intent: Remove tags from a GuardDuty resource
+    question: How do I remove a tag key from a GuardDuty detector?
+  phrasing_ops: 3
   slug: amazon-guardduty-tags-api
 - baseURL: https://guardduty.amazonaws.com
   baseurl_source: declared
   description: The Guardduty Administrator API from Amazon GuardDuty — 2 operation(s) for guardduty administrator.
   name: Amazon GuardDuty Guardduty Administrator API
+  phrasing_intents:
+  - id: AcceptAdministratorInvitation
+    intent: Accept an administrator invitation
+    question: How do I accept an invitation to join a GuardDuty administrator account?
+  - id: GetAdministratorAccount
+    intent: Get the administrator account of a member
+    question: Which GuardDuty administrator account is my member account associated with?
+  - id: DisassociateFromAdministratorAccount
+    intent: Leave the administrator account
+    question: How do I disassociate a member account from its administrator?
+  phrasing_ops: 3
   slug: amazon-guardduty-administrator-api
 - baseURL: https://guardduty.amazonaws.com
   baseurl_source: declared
   description: The Guardduty Association API from Amazon GuardDuty — 1 operation(s) for guardduty association.
   name: Amazon GuardDuty Guardduty Association API
+  phrasing_intents:
+  - id: DeleteCustomDetectionRuleAssociation
+    intent: Disable a custom detection rule
+    question: How do I stop a custom detection rule from running?
+  - id: GetCustomDetectionRuleAssociation
+    intent: Get a custom detection rule association
+    question: What mode is a custom detection rule currently running in?
+  - id: UpdateCustomDetectionRuleAssociation
+    intent: Change a custom detection rule's mode
+    question: How do I switch a custom detection rule to dry run mode?
+  phrasing_ops: 3
   slug: amazon-guardduty-association-api
 - baseURL: https://guardduty.amazonaws.com
   baseurl_source: declared
   description: The Guardduty Custom Detection Rule API from Amazon GuardDuty — 5 operation(s) for guardduty custom detection rule.
   name: Amazon GuardDuty Guardduty Custom Detection Rule API
+  phrasing_intents:
+  - id: CreateCustomDetectionRuleAssociation
+    intent: Enable a custom detection rule in an account
+    question: How do I turn on a custom detection rule for my account?
+  - id: ListCustomDetectionRuleAssociations
+    intent: List custom rule associations
+    question: Which custom detection rules are enabled in my account right now?
+  - id: CreateCustomDetectionRuleOrgConfiguration
+    intent: Enable a custom rule across the organization
+    question: How do I turn on a custom detection rule for every member account in my organization?
+  - id: ListCustomDetectionRuleOrgConfigurations
+    intent: List organization custom rule configurations
+    question: Which custom detection rules are configured at the organization level?
+  - id: DeleteCustomDetectionRuleOrgConfiguration
+    intent: Delete an organization custom rule configuration
+    question: How do I stop a custom detection rule from running across my organization?
+  - id: GetCustomDetectionRuleOrgConfiguration
+    intent: Get an organization custom rule configuration
+    question: What execution mode is a custom rule set to in my organization?
+  - id: UpdateCustomDetectionRuleOrgConfiguration
+    intent: Update an organization custom rule configuration
+    question: How do I change which accounts a custom rule is enabled for organization-wide?
+  - id: GetCustomDetectionRule
+    intent: Get a custom detection rule's logic
+    question: What detection logic does a custom detection rule contain?
+  phrasing_ops: 9
   slug: amazon-guardduty-custom-detection-rule-api
 - baseURL: https://guardduty.amazonaws.com
   baseurl_source: declared
   description: The Guardduty Filter API from Amazon GuardDuty — 2 operation(s) for guardduty filter.
   name: Amazon GuardDuty Guardduty Filter API
+  phrasing_intents:
+  - id: CreateFilter
+    intent: Create a saved filter
+    question: How do I save a filter that hides findings I don't care about?
+  - id: ListFilters
+    intent: List saved filters
+    question: Which saved filters are configured on my GuardDuty detector?
+  - id: DeleteFilter
+    intent: Delete a saved filter
+    question: How do I remove a saved filter I no longer need?
+  - id: GetFilter
+    intent: Get a saved filter
+    question: What criteria does a particular saved filter use?
+  - id: UpdateFilter
+    intent: Update a saved filter
+    question: Can I change the criteria of a filter I already saved?
+  phrasing_ops: 5
   slug: amazon-guardduty-filter-api
 - baseURL: https://guardduty.amazonaws.com
   baseurl_source: declared
   description: The Guardduty Findings API from Amazon GuardDuty — 7 operation(s) for guardduty findings.
   name: Amazon GuardDuty Guardduty Findings API
+  phrasing_intents:
+  - id: ArchiveFindings
+    intent: Archive findings
+    question: How do I archive findings so they stop showing up in my findings list?
+  - id: CreateSampleFindings
+    intent: Generate sample findings
+    question: How do I generate sample findings for testing GuardDuty?
+  - id: GetFindings
+    intent: Get findings by ID
+    question: How do I look up the details of specific findings by their IDs?
+  - id: GetFindingsStatistics
+    intent: Get findings statistics
+    question: How many findings of each type does GuardDuty have?
+  - id: ListFindings
+    intent: List findings
+    question: Which findings are currently open in my detector?
+  - id: UnarchiveFindings
+    intent: Restore archived findings
+    question: How do I bring archived findings back into my findings list?
+  - id: UpdateFindingsFeedback
+    intent: Mark findings as useful or not useful
+    question: How do I tell GuardDuty whether a finding was useful?
+  phrasing_ops: 7
   slug: amazon-guardduty-findings-api
 - baseURL: https://guardduty.amazonaws.com
   baseurl_source: declared
   description: The Guardduty Investigation API from Amazon GuardDuty — 3 operation(s) for guardduty investigation.
   name: Amazon GuardDuty Guardduty Investigation API
+  phrasing_intents:
+  - id: CreateInvestigation
+    intent: Start an automated investigation
+    question: How do I kick off an automated investigation into a finding?
+  - id: GetInvestigation
+    intent: Get an investigation's results
+    question: What has my investigation found so far?
+  - id: ListInvestigations
+    intent: List investigations for a detector
+    question: Which investigations have been run on my detector?
+  phrasing_ops: 3
   slug: amazon-guardduty-investigation-api
 - baseURL: https://guardduty.amazonaws.com
   baseurl_source: declared
   description: The Guardduty Ipset API from Amazon GuardDuty — 2 operation(s) for guardduty ipset.
   name: Amazon GuardDuty Guardduty Ipset API
+  phrasing_intents:
+  - id: CreateIPSet
+    intent: Create an IP set
+    question: How do I add a trusted IP list so GuardDuty ignores traffic from it?
+  - id: ListIPSets
+    intent: List IP sets
+    question: Which trusted IP lists exist in my GuardDuty account?
+  - id: DeleteIPSet
+    intent: Delete an IP set
+    question: How do I remove a trusted IP list from GuardDuty?
+  - id: GetIPSet
+    intent: Get an IP set
+    question: What format and location does a particular IP set use?
+  - id: UpdateIPSet
+    intent: Update an IP set
+    question: How do I change the IP addresses in an existing trusted IP list?
+  phrasing_ops: 5
   slug: amazon-guardduty-ipset-api
 - baseURL: https://guardduty.amazonaws.com
   baseurl_source: declared
   description: The Guardduty Malware Protection Plan API from Amazon GuardDuty — 2 operation(s) for guardduty malware protection plan.
   name: Amazon GuardDuty Guardduty Malware Protection Plan API
+  phrasing_intents:
+  - id: CreateMalwareProtectionPlan
+    intent: Create a malware protection plan
+    question: How do I protect a resource with malware protection?
+  - id: ListMalwareProtectionPlans
+    intent: List malware protection plans
+    question: Which resources have malware protection plans?
+  - id: DeleteMalwareProtectionPlan
+    intent: Delete a malware protection plan
+    question: How do I stop protecting a resource with malware protection?
+  - id: GetMalwareProtectionPlan
+    intent: Get a malware protection plan
+    question: What role and actions does a malware protection plan use?
+  - id: UpdateMalwareProtectionPlan
+    intent: Update a malware protection plan
+    question: Can I change the role a malware protection plan uses?
+  phrasing_ops: 5
   slug: amazon-guardduty-malware-protection-plan-api
 - baseURL: https://guardduty.amazonaws.com
   baseurl_source: declared
   description: The Guardduty Malware Scan API from Amazon GuardDuty — 3 operation(s) for guardduty malware scan.
   name: Amazon GuardDuty Guardduty Malware Scan API
+  phrasing_intents:
+  - id: DescribeMalwareScans
+    intent: List malware scans for a detector
+    question: Which malware scans have run on my GuardDuty detector?
+  - id: GetMalwareScan
+    intent: Get a malware scan
+    question: What is the status of a specific malware scan?
+  - id: ListMalwareScans
+    intent: List malware scans across accounts
+    question: Which malware scans have been run across all my member accounts?
+  - id: StartMalwareScan
+    intent: Start a malware scan on a resource
+    question: How do I start a malware scan on an EC2 instance?
+  phrasing_ops: 4
   slug: amazon-guardduty-malware-scan-api
 - baseURL: https://guardduty.amazonaws.com
   baseurl_source: declared
   description: The Guardduty Master API from Amazon GuardDuty — 2 operation(s) for guardduty master.
   name: Amazon GuardDuty Guardduty Master API
+  phrasing_intents:
+  - id: AcceptInvitation
+    intent: Accept an administrator invitation
+    question: How do I accept an invitation to be monitored by a GuardDuty administrator?
+  - id: GetMasterAccount
+    intent: Get the administrator account
+    question: Which GuardDuty administrator account is my member account associated with?
+  - id: DisassociateFromMasterAccount
+    intent: Leave the administrator account
+    question: How do I stop being monitored by a GuardDuty administrator?
+  phrasing_ops: 3
   slug: amazon-guardduty-master-api
 - baseURL: https://guardduty.amazonaws.com
   baseurl_source: declared
   description: The Guardduty Member API from Amazon GuardDuty — 9 operation(s) for guardduty member.
   name: Amazon GuardDuty Guardduty Member API
+  phrasing_intents:
+  - id: CreateMembers
+    intent: Add member accounts by account ID
+    question: How do I add new member accounts to GuardDuty by their account IDs?
+  - id: ListMembers
+    intent: List member accounts of an administrator
+    question: Which member accounts are associated with my GuardDuty administrator account?
+  - id: DeleteMembers
+    intent: Remove member accounts from an administrator
+    question: How do I delete member accounts from my GuardDuty administrator account?
+  - id: DisassociateMembers
+    intent: Disassociate member accounts from an administrator
+    question: How do I disassociate member accounts from my GuardDuty administrator account?
+  - id: GetMemberDetectors
+    intent: Check data sources enabled for member detectors
+    question: Which data sources are enabled on the member accounts' detectors?
+  - id: GetMembers
+    intent: Describe member accounts of an administrator
+    question: What are the details of the member accounts on my GuardDuty administrator account?
+  - id: InviteMembers
+    intent: Invite accounts to join as members
+    question: How do I invite other AWS accounts to join my GuardDuty administrator account as members?
+  - id: StartMonitoringMembers
+    intent: Resume monitoring member accounts
+    question: How do I turn GuardDuty monitoring back on for member accounts I stopped?
+  phrasing_ops: 10
   slug: amazon-guardduty-member-api
 - baseURL: https://guardduty.amazonaws.com
   baseurl_source: declared
   description: The Guardduty Operations API from Amazon GuardDuty — 8 operation(s) for guardduty operations.
   name: Amazon GuardDuty Guardduty Operations API
+  phrasing_intents:
+  - id: GetCoverageStatistics
+    intent: Get aggregated coverage statistics
+    question: How much of my account is covered by GuardDuty runtime monitoring?
+  - id: ListCoverage
+    intent: List coverage details for resources
+    question: Which resources in my account are covered by GuardDuty runtime monitoring?
+  - id: GetMalwareScanSettings
+    intent: Get malware scan settings
+    question: What malware scan settings are configured for my detector?
+  - id: UpdateMalwareScanSettings
+    intent: Update malware scan settings
+    question: How do I change which resources are scanned for malware?
+  - id: GetOrganizationStatistics
+    intent: Get organization-wide feature usage
+    question: How many member accounts have each GuardDuty feature enabled?
+  - id: GetRemainingFreeTrialDays
+    intent: Count days left in a free trial
+    question: How many days are left on the free trial for my GuardDuty detector?
+  - id: GetUsageStatistics
+    intent: Get GuardDuty usage statistics
+    question: How much have I used GuardDuty over the last 30 days?
+  - id: SendObjectMalwareScan
+    intent: Scan a single S3 object for malware
+    question: Can I scan one S3 object for malware on demand?
+  phrasing_ops: 8
   slug: amazon-guardduty-operations-api
 - baseURL: https://guardduty.amazonaws.com
   baseurl_source: declared
   description: The Guardduty Publishingdestination API from Amazon GuardDuty — 2 operation(s) for guardduty publishingdestination.
   name: Amazon GuardDuty Guardduty Publishingdestination API
+  phrasing_intents:
+  - id: CreatePublishingDestination
+    intent: Create a publishing destination for findings
+    question: How do I export GuardDuty findings to an S3 bucket?
+  - id: ListPublishingDestinations
+    intent: List publishing destinations for a detector
+    question: Which S3 buckets are my GuardDuty findings being exported to?
+  - id: DeletePublishingDestination
+    intent: Delete a publishing destination
+    question: How do I stop exporting findings to a bucket?
+  - id: DescribePublishingDestination
+    intent: Describe a publishing destination
+    question: What type and status is a particular publishing destination?
+  - id: UpdatePublishingDestination
+    intent: Update a publishing destination
+    question: Can I change the properties of an existing publishing destination?
+  phrasing_ops: 5
   slug: amazon-guardduty-publishingdestination-api
 - baseURL: https://guardduty.amazonaws.com
   baseurl_source: declared
   description: The Guardduty Threatentityset API from Amazon GuardDuty — 2 operation(s) for guardduty threatentityset.
   name: Amazon GuardDuty Guardduty Threatentityset API
+  phrasing_intents:
+  - id: CreateThreatEntitySet
+    intent: Create a threat entity set
+    question: How do I upload a list of known malicious IPs to GuardDuty?
+  - id: ListThreatEntitySets
+    intent: List threat entity sets
+    question: Which threat entity sets are configured on my GuardDuty detector?
+  - id: DeleteThreatEntitySet
+    intent: Delete a threat entity set
+    question: How do I remove a threat entity set I no longer use?
+  - id: GetThreatEntitySet
+    intent: Get a threat entity set
+    question: What format and location does a particular threat entity set use?
+  - id: UpdateThreatEntitySet
+    intent: Update a threat entity set
+    question: How do I change the file location of an existing threat entity set?
+  phrasing_ops: 5
   slug: amazon-guardduty-threatentityset-api
 - baseURL: https://guardduty.amazonaws.com
   baseurl_source: declared
   description: The Guardduty Threatintelset API from Amazon GuardDuty — 2 operation(s) for guardduty threatintelset.
   name: Amazon GuardDuty Guardduty Threatintelset API
+  phrasing_intents:
+  - id: CreateThreatIntelSet
+    intent: Create a threat intel set
+    question: How do I upload a list of known malicious IPs to GuardDuty?
+  - id: ListThreatIntelSets
+    intent: List threat intelligence sets
+    question: Which threat intel sets are loaded in my GuardDuty detector?
+  - id: DeleteThreatIntelSet
+    intent: Delete a threat intel set
+    question: How do I remove a threat intel set I no longer use?
+  - id: GetThreatIntelSet
+    intent: Get a threat intel set
+    question: What format and location does a particular threat intel set use?
+  - id: UpdateThreatIntelSet
+    intent: Update a threat intel set
+    question: How do I rotate the file behind an existing threat intel set?
+  phrasing_ops: 5
   slug: amazon-guardduty-threatintelset-api
 - baseURL: https://guardduty.amazonaws.com
   baseurl_source: declared
   description: The Guardduty Trustedentityset API from Amazon GuardDuty — 2 operation(s) for guardduty trustedentityset.
   name: Amazon GuardDuty Guardduty Trustedentityset API
+  phrasing_intents:
+  - id: CreateTrustedEntitySet
+    intent: Create a trusted entity set
+    question: How do I stop GuardDuty from flagging traffic from known good IPs?
+  - id: ListTrustedEntitySets
+    intent: List trusted entity sets
+    question: Which IP ranges and domains are on my trusted entity set?
+  - id: DeleteTrustedEntitySet
+    intent: Delete a trusted entity set
+    question: How do I remove a trusted entity set?
+  - id: GetTrustedEntitySet
+    intent: Get a trusted entity set
+    question: What IPs and domains are in a particular trusted entity set?
+  - id: UpdateTrustedEntitySet
+    intent: Update a trusted entity set
+    question: How do I replace the IPs in an existing trusted entity set?
+  phrasing_ops: 5
   slug: amazon-guardduty-trustedentityset-api
 artifact_total: 1335
 collections:
@@ -4330,7 +4678,7 @@ plans:
 - name: Amazon GuardDuty Plans Pricing
   plan_count: 13
   slug: amazon-guardduty-plans-pricing
-random_paper: 12
+random_paper: 24
 rate_limits:
 - limit_count: 5
   name: Amazon GuardDuty Rate Limits
@@ -4373,7 +4721,7 @@ rules:
   slug: amazon-guardduty-spectral-rules
 score:
   band: exemplar
-  composite: 76.7
+  composite: 76.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -4388,22 +4736,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 74.77
+    base: 74.95
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 76.71
+    uncapped: 76.88
   coverage:
-    artifact_dirs: 46
+    artifact_dirs: 47
     catalog_earned: 83.8
     catalog_earned_first_party: 12.0
     catalog_gap: 31.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 91.5
     contract_governance: 22.0
-    contract_quality: 84.0
-    developer_ergonomics: 81.5
+    contract_quality: 84.3
+    developer_ergonomics: 82.0
     discoverability: 91.1
     operational_transparency: 57.1
   jurisdiction:
@@ -4418,8 +4766,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 95.2
-      total: 21
+      marker_coverage: 100.0
+      total: 20
     mcp: derived
     skills: derived
   regulatory:
@@ -4428,8 +4776,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 40.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://api.clearout.io
@@ -216,7 +218,7 @@ overview: 'Clearout is listed with 1 API on the [APIs.io](https://apis.io/) netw
 
 
   Clearout''s developer surface includes authentication, signup flow, pricing, getting-started guide, documentation, and 18 more developer resources.'
-random_paper: 5
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 88
@@ -232,18 +234,18 @@ rules:
   slug: clearout-rules
 score:
   band: thin
-  composite: 39.2
+  composite: 30.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.26
+      contribution: 0.09
       facet: regulatory
       mean: 15.1
-      score: 23.5
+      score: 15.7
       weight: 0.15
-    base: 37.91
+    base: 30.55
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.17
+    uncapped: 30.64
   coverage:
     artifact_dirs: 17
     catalog_earned: 62.8
@@ -251,12 +253,12 @@ score:
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -8.6
   facets:
-    access_clarity: 48.9
+    access_clarity: 12.8
     contract_governance: 22.0
     contract_quality: 34.2
-    developer_ergonomics: 33.3
+    developer_ergonomics: 32.6
     discoverability: 75.0
     operational_transparency: 21.4
   needs_work:
@@ -279,10 +281,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 15.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

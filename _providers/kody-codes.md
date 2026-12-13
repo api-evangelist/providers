@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 53.1
-  scored_at: '2026-11-28'
+  score: 52.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 172
   human_in_the_loop: 22
@@ -162,6 +164,11 @@ apis:
   slug: kody-codes-webhooks-api
 artifact_total: 32
 common:
+- group: other
+  href: https://artifacts.apis.io/kody-codes/capabilities/kody-codes-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/kody-codes-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/kody-codes/agentic-access/kody-codes-agentic-access.yml
   title: ''
@@ -319,6 +326,10 @@ common:
   title: ''
   type: TermsOfService
   url: https://kody.codes/terms
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://kody.codes/.well-known/agent-skills/index.json
 created: '2026-11-13'
 description: Kody provides a cloud platform for team‑based AI agents, offering features such as memory, package management, triggers, credential handling, and app integration. The service enables teams to build, connect, and orchestrate agents that can access tools like Figma, Discord, and various LLMs, while keeping credentials secure and workflows streamlined. It targets developers and businesses looking to embed intelligent agents into their products and workflows, emphasizing privacy, extensibility, and collaborative AI.
 image: https://kody.codes/og/home.png?v=3
@@ -338,12 +349,12 @@ overview: 'Kody publishes 1 API contract, indexed on the [APIs.io](https://apis.
   The Kody catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Kody''s developer surface includes CLI, support, getting-started guide, API reference, authentication, documentation, pricing, and 27 more developer resources.'
+  Kody''s developer surface includes CLI, support, getting-started guide, API reference, authentication, documentation, pricing, and 29 more developer resources.'
 plans:
 - name: Kody Plans Pricing
   plan_count: 2
   slug: kody-codes-plans-pricing
-random_paper: 22
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 103
@@ -359,7 +370,7 @@ rules:
   slug: kody-codes-rules
 score:
   band: strong
-  composite: 63.2
+  composite: 63.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -374,22 +385,22 @@ score:
       mean: 7.06
       score: 100.0
       weight: 0.1
-    base: 51.95
+    base: 52.17
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.21
+    uncapped: 63.43
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 26
     catalog_earned: 55.8
     catalog_earned_first_party: 8.0
     catalog_gap: 59.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 53.2
     contract_governance: 22.0
     contract_quality: 59.8
-    developer_ergonomics: 56.5
+    developer_ergonomics: 57.6
     discoverability: 83.9
     operational_transparency: 31.0
   needs_work:
@@ -415,12 +426,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 100.0
+screenshot: https://apis.io/screenshots/kody-codes/kody-codes-2026-12-08T223223.png
 security:
 - kind: authentication
   name: Kody Authentication

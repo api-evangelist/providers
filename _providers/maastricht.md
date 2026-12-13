@@ -29,18 +29,17 @@ agent_readiness:
     mcp_server: false
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: verified
+    openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.9
-  scored_at: '2026-11-28'
+  score: 18.2
+  scored_at: '2026-11-21'
 api_count: 1
 apis:
 - description: 'Maastricht University runs its own identity provider on login.maastrichtuniversity.nl and publishes two machine-readable discovery documents without authentication: an OpenID Connect configuration (is'
@@ -267,7 +266,7 @@ plans:
 - name: Maastricht University Plans Pricing
   plan_count: 2
   slug: maastricht-plans-pricing
-random_paper: 6
+random_paper: 8
 rate_limits:
 - limit_count: 1
   name: Maastricht University Rate Limits
@@ -292,7 +291,7 @@ scopes:
   summary_line: 10 scopes
 score:
   band: thin
-  composite: 31.4
+  composite: 30.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -301,9 +300,9 @@ score:
       mean: 18.4
       score: 40.2
       weight: 0.15
-    base: 28.15
+    base: 27.55
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.42
+    uncapped: 30.82
   coverage:
     artifact_dirs: 24
     catalog_earned: 45.0
@@ -315,7 +314,7 @@ score:
   facets:
     access_clarity: 34.0
     contract_governance: 27.3
-    contract_quality: 16.7
+    contract_quality: 14.3
     developer_ergonomics: 28.6
     discoverability: 57.1
     operational_transparency: 19.0
@@ -327,7 +326,7 @@ score:
     regions:
     - benelux
     - europe
-  previous_composite: 31.4
+  previous_composite: 30.8
   provenance:
     conformance: first-party
     contracts:
@@ -341,8 +340,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: false

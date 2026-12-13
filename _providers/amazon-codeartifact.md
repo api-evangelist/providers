@@ -12,13 +12,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.9
-  scored_at: '2026-11-28'
+  score: 28.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 44
   human_in_the_loop: 0
@@ -56,61 +58,277 @@ apis:
   baseurl_source: declared
   description: The Domain API from Amazon CodeArtifact — 3 operation(s) for domain.
   name: Amazon CodeArtifact Domain API
+  phrasing_intents:
+  - id: CreateDomain
+    intent: Create a CodeArtifact domain
+    question: How do I create a domain to organize my repositories?
+  - id: DeleteDomain
+    intent: Delete a CodeArtifact domain
+    question: Can I delete a domain that still has repositories?
+  - id: DescribeDomain
+    intent: Get a CodeArtifact domain
+    question: What are the details of a CodeArtifact domain?
+  - id: DeleteDomainPermissionsPolicy
+    intent: Remove a domain's resource policy
+    question: Can I delete the resource policy on a domain?
+  - id: GetDomainPermissionsPolicy
+    intent: Get a domain's resource policy
+    question: What resource policy is attached to my domain?
+  - id: PutDomainPermissionsPolicy
+    intent: Set a domain's resource policy
+    question: How do I grant access to a domain with a resource policy?
+  - id: ListRepositoriesInDomain
+    intent: List repositories in a domain
+    question: Which repositories are in a domain?
+  phrasing_ops: 7
   slug: amazon-codeartifact-domain-api
 - baseURL: https://codeartifact.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Domains API from Amazon CodeArtifact — 1 operation(s) for domains.
   name: Amazon CodeArtifact Domains API
+  phrasing_intents:
+  - id: CreateDomain
+    intent: Create a CodeArtifact domain
+    question: How do I create a domain to group my repositories?
+  - id: DeleteDomain
+    intent: Delete a CodeArtifact domain
+    question: How do I delete a domain that still has repositories?
+  - id: DescribeDomain
+    intent: Get a CodeArtifact domain
+    question: What are the details of a CodeArtifact domain?
+  - id: DeleteDomainPermissionsPolicy
+    intent: Remove a domain's resource policy
+    question: How do I remove the resource policy from a domain?
+  - id: GetDomainPermissionsPolicy
+    intent: Get a domain's resource policy
+    question: What resource-based policy is attached to my domain?
+  - id: PutDomainPermissionsPolicy
+    intent: Set a domain's resource policy
+    question: How do I attach a resource policy to a domain?
+  - id: ListDomains
+    intent: List my CodeArtifact domains
+    question: Which CodeArtifact domains do I own?
+  - id: ListRepositoriesInDomain
+    intent: List repositories in a domain
+    question: Which repositories are in a particular domain?
+  phrasing_ops: 8
   slug: amazon-codeartifact-domains-api
 - baseURL: https://codeartifact.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Package API from Amazon CodeArtifact — 11 operation(s) for package.
   name: Amazon CodeArtifact Package API
+  phrasing_intents:
+  - id: CopyPackageVersions
+    intent: Copy package versions between repositories
+    question: How do I copy a package version from one repository to another in the same domain?
+  - id: DeletePackage
+    intent: Delete a package and all its versions
+    question: How do I permanently delete a package and every version of it?
+  - id: DescribePackage
+    intent: Describe a package in a repository
+    question: What is the description of a package in a CodeArtifact repository?
+  - id: PutPackageOriginConfiguration
+    intent: Set package origin restrictions
+    question: How do I stop direct publishing of new versions of a package?
+  - id: DeletePackageVersions
+    intent: Delete package versions
+    question: How do I delete specific versions of a package?
+  - id: DescribePackageVersion
+    intent: Describe a package version
+    question: What information is stored about a single package version?
+  - id: DisposePackageVersions
+    intent: Dispose package versions by deleting their assets
+    question: How do I dispose of package versions so their assets are deleted?
+  - id: GetPackageVersionAsset
+    intent: Download an asset from a package version
+    question: How do I download a JAR or POM file from a Maven package version?
+  phrasing_ops: 14
   slug: amazon-codeartifact-package-api
 - baseURL: https://codeartifact.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Repositories API from Amazon CodeArtifact — 1 operation(s) for repositories.
   name: Amazon CodeArtifact Repositories API
+  phrasing_intents:
+  - id: AssociateExternalConnection
+    intent: Add an external connection to a repository
+    question: How do I connect a public npm or NuGet feed to a CodeArtifact repository?
+  - id: DisassociateExternalConnection
+    intent: Remove an external connection from a repository
+    question: How do I disconnect a public feed from a repository?
+  - id: CreateRepository
+    intent: Create a repository
+    question: How do I create a new repository in a domain?
+  - id: DeleteRepository
+    intent: Delete a repository
+    question: How do I delete a repository I no longer use?
+  - id: DescribeRepository
+    intent: Get a repository's details
+    question: What upstream repositories and external connections does a repository have?
+  - id: UpdateRepository
+    intent: Update a repository's upstreams or description
+    question: How do I change the upstream repositories a repository pulls from?
+  - id: DeleteRepositoryPermissionsPolicy
+    intent: Delete a repository's resource policy
+    question: How do I remove the resource policy from a repository?
+  - id: GetRepositoryEndpoint
+    intent: Get a repository's package endpoint
+    question: What URL does my npm or Maven package client use to pull from a repository?
+  phrasing_ops: 11
   slug: amazon-codeartifact-repositories-api
 - baseURL: https://codeartifact.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Repository API from Amazon CodeArtifact — 4 operation(s) for repository.
   name: Amazon CodeArtifact Repository API
+  phrasing_intents:
+  - id: AssociateExternalConnection
+    intent: Add an external connection to a repository
+    question: How do I connect a public npm repository to my CodeArtifact repository?
+  - id: DisassociateExternalConnection
+    intent: Remove an external connection from a repository
+    question: How do I disconnect a public npm connection from my repository?
+  - id: CreateRepository
+    intent: Create a repository
+    question: How do I create a new repository in a domain?
+  - id: DeleteRepository
+    intent: Delete a repository
+    question: How do I delete a repository I no longer use?
+  - id: DescribeRepository
+    intent: Get a repository's details
+    question: What upstream repositories and external connection does a repository have?
+  - id: UpdateRepository
+    intent: Update a repository's upstreams or description
+    question: How do I change the upstream repositories a repository pulls from?
+  - id: DeleteRepositoryPermissionsPolicy
+    intent: Delete a repository's resource policy
+    question: How do I remove the resource policy from a repository?
+  - id: GetRepositoryEndpoint
+    intent: Get a repository's package endpoint
+    question: What URL should my package manager use to pull from a repository?
+  phrasing_ops: 10
   slug: amazon-codeartifact-repository-api
 - baseURL: https://codeartifact.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Authorization Token API from Amazon CodeArtifact — 1 operation(s) for authorization token.
   name: Amazon CodeArtifact Authorization Token API
+  phrasing_intents:
+  - id: GetAuthorizationToken
+    intent: Get a temporary token for a domain
+    question: How do I get a temporary authorization token for a CodeArtifact domain?
+  phrasing_ops: 1
   slug: amazon-codeartifact-authorization-token-api
 - baseURL: https://codeartifact.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Packages API from Amazon CodeArtifact — 1 operation(s) for packages.
   name: Amazon CodeArtifact Packages API
+  phrasing_intents:
+  - id: CopyPackageVersions
+    intent: Copy package versions between repositories
+    question: How do I copy a package version from one CodeArtifact repository to another?
+  - id: DeletePackage
+    intent: Delete a package and all its versions
+    question: How do I permanently delete a package and every version of it?
+  - id: DescribePackage
+    intent: Describe a package in a repository
+    question: What is the description of a package in my CodeArtifact repository?
+  - id: PutPackageOriginConfiguration
+    intent: Set a package's origin restrictions
+    question: How do I stop external connections from publishing new versions of a package?
+  - id: DeletePackageVersions
+    intent: Delete package versions
+    question: How do I delete specific versions of a package?
+  - id: DescribePackageVersion
+    intent: Describe a package version
+    question: What is the description of one specific version of a package?
+  - id: DisposePackageVersions
+    intent: Dispose package versions by deleting their assets
+    question: How do I dispose of package versions so their assets are deleted?
+  - id: GetPackageVersionAsset
+    intent: Download an asset from a package version
+    question: How do I download a JAR or POM file from a Maven package version?
+  phrasing_ops: 15
   slug: amazon-codeartifact-packages-api
 - baseURL: https://codeartifact.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Tag API from Amazon CodeArtifact — 1 operation(s) for tag.
   name: Amazon CodeArtifact Tag API
+  phrasing_intents:
+  - id: TagResource
+    intent: Add or update tags on a CodeArtifact resource
+    question: How do I tag a CodeArtifact repository or package with custom metadata?
+  phrasing_ops: 1
   slug: amazon-codeartifact-tag-api
 - baseURL: https://codeartifact.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Tags API from Amazon CodeArtifact — 1 operation(s) for tags.
   name: Amazon CodeArtifact Tags API
+  phrasing_intents:
+  - id: ListTagsForResource
+    intent: List tags on a CodeArtifact resource
+    question: What tags are attached to a CodeArtifact domain or package?
+  - id: TagResource
+    intent: Add or update tags on a CodeArtifact resource
+    question: How do I tag a CodeArtifact domain or package?
+  phrasing_ops: 2
   slug: amazon-codeartifact-tags-api
 - baseURL: https://codeartifact.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Untag API from Amazon CodeArtifact — 1 operation(s) for untag.
   name: Amazon CodeArtifact Untag API
+  phrasing_intents:
+  - id: UntagResource
+    intent: Remove tags from a CodeArtifact resource
+    question: How do I remove tags from a CodeArtifact package or domain?
+  phrasing_ops: 1
   slug: amazon-codeartifact-untag-api
 - baseURL: https://codeartifact.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Codeartifact Operations API from Amazon CodeArtifact — 6 operation(s) for codeartifact operations.
   name: Amazon CodeArtifact Codeartifact Operations API
+  phrasing_intents:
+  - id: ListPackageGroups
+    intent: List package groups in a domain
+    question: Which package groups exist in my CodeArtifact domain?
+  - id: ListSubPackageGroups
+    intent: List sub-package groups of a package group
+    question: What sub-package groups sit under a given package group?
+  - id: GetAssociatedPackageGroup
+    intent: Find which package group a package belongs to
+    question: Which package group does a given package belong to?
+  - id: ListAllowedRepositoriesForGroup
+    intent: List repositories allowed to publish to a package group
+    question: Which repositories are allowed to publish to a package group?
+  - id: ListAssociatedPackages
+    intent: List packages associated with a package group
+    question: Which packages are associated with a package group?
+  - id: UpdatePackageGroupOriginConfiguration
+    intent: Update a package group's origin restrictions
+    question: How do I stop a package group from accepting packages from certain repositories?
+  phrasing_ops: 6
   slug: amazon-codeartifact-operations-api
 - baseURL: https://codeartifact.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Codeartifact Package Group API from Amazon CodeArtifact — 1 operation(s) for codeartifact package group.
   name: Amazon CodeArtifact Codeartifact Package Group API
+  phrasing_intents:
+  - id: CreatePackageGroup
+    intent: Create a package group
+    question: How do I create a package group to organize my packages?
+  - id: DeletePackageGroup
+    intent: Delete a package group
+    question: What happens to child package groups when I delete a package group?
+  - id: DescribePackageGroup
+    intent: Get a package group's details
+    question: What contact info and description does a package group have?
+  - id: UpdatePackageGroup
+    intent: Update a package group's description or contact info
+    question: Can I change the description of an existing package group?
+  - id: ListPackageGroups
+    intent: List package groups in a domain
+    question: Which package groups exist in my CodeArtifact domain?
+  - id: ListSubPackageGroups
+    intent: List a package group's child package groups
+    question: What child package groups sit under a given package group?
+  phrasing_ops: 6
   slug: amazon-codeartifact-package-group-api
 artifact_total: 521
 collections:
@@ -1842,7 +2060,7 @@ plans:
 - name: Amazon CodeArtifact Plans Pricing
   plan_count: 0
   slug: amazon-codeartifact-plans-pricing
-random_paper: 24
+random_paper: 16
 rate_limits:
 - limit_count: 10
   name: Amazon CodeArtifact Rate Limits
@@ -1885,7 +2103,7 @@ rules:
   slug: amazon-codeartifact-spectral-rules
 score:
   band: exemplar
-  composite: 71.7
+  composite: 71.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1900,9 +2118,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 69.33
+    base: 69.58
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 71.65
+    uncapped: 71.9
   coverage:
     artifact_dirs: 47
     catalog_earned: 81.0
@@ -1910,12 +2128,12 @@ score:
     catalog_gap: 34.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 61.7
     contract_governance: 31.8
-    contract_quality: 81.9
-    developer_ergonomics: 81.5
+    contract_quality: 82.5
+    developer_ergonomics: 82.0
     discoverability: 80.4
     operational_transparency: 64.3
   jurisdiction:
@@ -1930,8 +2148,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 92.3
-      total: 13
+      marker_coverage: 100.0
+      total: 12
     mcp: derived
     skills: derived
   regulatory:
@@ -1940,8 +2158,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 34.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 5
 apis:
 - description: 'Form 13F holdings data as a REST API: who holds a ticker, what a manager holds, quarter-over-quarter changes, and Schedule 13D/13G beneficial owners. SEC EDGAR source.'
@@ -64,6 +66,11 @@ apis:
   slug: distillmarkets-com-api
 artifact_total: 15
 common:
+- group: other
+  href: https://artifacts.apis.io/distillmarkets-com/capabilities/distillmarkets-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/distillmarkets-com-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/distillmarkets-com/plans/distillmarkets-com-plans-pricing.yml
   title: ''
@@ -235,12 +242,12 @@ overview: 'distillmarkets-com is listed with 5 APIs on the [APIs.io](https://api
   The distillmarkets-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  distillmarkets-com''s developer surface includes changelog, documentation, support, pricing, API reference, and 22 more developer resources.'
+  distillmarkets-com''s developer surface includes changelog, documentation, support, pricing, API reference, and 23 more developer resources.'
 plans:
 - name: distillmarkets-com Plans Pricing
   plan_count: 4
   slug: distillmarkets-com-plans-pricing
-random_paper: 8
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -256,7 +263,7 @@ rules:
   slug: distillmarkets-com-rules
 score:
   band: developing
-  composite: 41.3
+  composite: 40.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -265,22 +272,22 @@ score:
       mean: 20.6
       score: 21.6
       weight: 0.15
-    base: 41.1
+    base: 40.02
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.25
+    uncapped: 40.17
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 26
     catalog_earned: 77.8
     catalog_earned_first_party: 12.0
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.1
   facets:
     access_clarity: 76.6
     contract_governance: 22.0
     contract_quality: 28.9
-    developer_ergonomics: 31.0
+    developer_ergonomics: 25.6
     discoverability: 78.6
     operational_transparency: 14.3
   needs_work:
@@ -304,8 +311,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 21.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

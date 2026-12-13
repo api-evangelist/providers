@@ -28,7 +28,7 @@ agent_readiness:
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: verified
+    event_surface_described: true
     idempotency: false
     markdown_negotiation: true
     mcp_server: documented
@@ -41,11 +41,10 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 52.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 api_count: 1
 apis:
 - baseURL: https://api.magichour.ai
@@ -265,7 +264,7 @@ modified: '2026-09-03'
 name: Magic Hour
 nav: Providers
 network: true
-overview: 'Magic Hour publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Audio Projects API, Files API, Image Projects API, and 1 more. Tagged areas include AI Video, Image Generation, Audio, Generative AI, and Voice Cloning.
+overview: 'Magic Hour publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Audio Projects API, Files API, Image Projects API, and 1 more. Tagged areas include AI Video, Image Generation, Audio, Generative AI, and Voice Cloning.
 
 
   The Magic Hour catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
@@ -279,7 +278,7 @@ plans:
 - name: Magic Hour Price Estimates
   plan_count: 0
   slug: magichour-price-estimates
-random_paper: 23
+random_paper: 7
 rate_limits:
 - limit_count: 3
   name: Magic Hour Rate Limits
@@ -318,7 +317,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 63.21
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 36
     catalog_earned: 65.5
     catalog_earned_first_party: 24.0
     catalog_gap: 49.5
@@ -348,8 +347,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 16.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: true

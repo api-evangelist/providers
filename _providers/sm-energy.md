@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'SM Energy Company (NYSE: SM) financial and operational data is accessible through investor relations resources, SEC EDGAR filings, and third-party financial data providers. The company reports quarter'
@@ -173,7 +175,7 @@ press:
 - date: ''
   title: SM Energy details Civitas merger and capital returns
   url: https://www.stocktitan.net/sec-filings/SM/def-14a-sm-energy-co-definitive-proxy-statement-27018c62b7d4.html
-random_paper: 9
+random_paper: 23
 rate_limits:
 - limit_count: 1
   name: SM Energy Rate Limits
@@ -222,8 +224,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 4.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

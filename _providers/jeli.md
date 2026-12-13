@@ -1,0 +1,142 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    cli: na
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 0.0
+  scored_at: '2026-12-12'
+api_count: 1
+apis:
+- description: Jeli platform API (no public machine‑readable contract found)
+  name: Jeli API
+  slug: jeli-api
+artifact_total: 2
+common:
+- group: other
+  href: https://artifacts.apis.io/jeli/hosts/jeli-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/jeli-hosts.yml
+- group: auth
+  href: https://artifacts.apis.io/jeli/security/jeli-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/jeli-domain-security.yml
+coverage:
+  checked: '2026-11-30'
+  detail: The provider's website returns HTML with no public OpenAPI/AsyncAPI/GraphQL spec or documentation.
+  evidence:
+  - status: 200
+    url: https://jeli.bio/
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-11-29'
+description: Jeli is a post‑incident review platform offered by PagerDuty. It helps organizations turn incidents into actionable insights through collaborative learning tools, AI‑assisted analysis, and shared documentation. Teams can continuously improve reliability and resilience by capturing incident data, generating reports, and fostering a culture of learning from failures.
+layout: provider
+modified: '2026-11-29'
+name: Jeli
+nav: Providers
+network: true
+overview: Jeli is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Incident Management, Post-Incident-Review, Collaboration, and AI-assisted.
+random_paper: 0
+score:
+  band: minimal
+  composite: 3.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 5.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 3.1
+  coverage:
+    artifact_dirs: 5
+    catalog_earned: 30.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 85.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 0.0
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 0.0
+    discoverability: 53.6
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 3.1
+  provenance: null
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 0.0
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Jeli Domain Security
+  slug: jeli-domain-security
+  summary_line: TLSv1.3
+slug: jeli
+tags:
+- Company
+- Incident Management
+- Post-Incident-Review
+- Collaboration
+- AI-assisted
+---

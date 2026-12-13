@@ -15,18 +15,19 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: na
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: na
@@ -36,16 +37,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.4
-  scored_at: '2026-11-28'
+  score: 52.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -72,12 +74,86 @@ apis:
   description: Query and retrieve metadata records and abstracts for IEEE documents
   name: IEEE Xplore Metadata Search API
   slug: ieee-metadata-search-api
-artifact_total: 39
+artifact_total: 41
 collections:
 - collection_type: open
   name: IEEE Xplore Metadata Search API
   slug: open-ieee-metadata-search-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/ieee/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://ieeexplore.ieee.org/Xplorehelp/overview-of-ieee-xplore/terms-of-use
+- group: design
+  href: https://artifacts.apis.io/ieee/rules/ieee-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/ieee-rules.yml
+- group: design
+  href: https://artifacts.apis.io/ieee/json-ld/ieee-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/ieee-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/ieee/vocabulary/ieee-xplore-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/ieee-xplore-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/ieee/vocabulary/ieee-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/ieee-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/ieee/data-model/ieee-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/ieee-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/ieee/errors/ieee-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/ieee-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/ieee/conformance/ieee-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/ieee-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/ieee/llms/ieee-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/ieee-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/ieee/well-known/ieee-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/ieee-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/ieee/hosts/ieee-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/ieee-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/ieee/integrations/ieee-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/ieee-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/ieee/vendors/ieee-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/ieee-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/ieee/packages/ieee-packages.yml
+  title: ''
+  type: Packages
+  url: packages/ieee-packages.yml
 - group: agent
   href: https://artifacts.apis.io/ieee/agentic-access/ieee-agentic-access.yml
   title: ''
@@ -113,10 +189,6 @@ common:
   title: ''
   type: Registration
   url: https://developer.ieee.org/member/register
-- group: commercial
-  title: ''
-  type: TermsOfService
-  url: https://developer.ieee.org/terms_of_use
 - group: commercial
   title: ''
   type: PrivacyPolicy
@@ -157,6 +229,14 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/ieee-privacy-policy.yml
+coverage:
+  checked: '2026-12-10'
+  detail: Developer portal provides HTML documentation but no machine‑readable contract
+  evidence:
+  - status: 404
+    url: https://developer.ieee.org/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-06-13'
 description: IEEE Xplore is the authoritative technical library operated by the Institute of Electrical and Electronics Engineers (IEEE), providing access to over 6 million documents spanning engineering, computer science, electronics, and technology. The IEEE Xplore API suite exposes a REST-based Metadata Search API for querying and retrieving abstracts and metadata across the full corpus, a DOI API for resolving up to 25 DOIs per request, an Open Access API for full-text retrieval of freely available articles, and a Full-Text Access API for institutional subscribers. API access requires key-based registration through the IEEE Developer Portal.
 examples:
@@ -210,7 +290,15 @@ integrations:
   name: ORCID
 - description: IEEE Xplore supports standard citation export formats compatible with reference managers.
   name: RIS / BibTeX Export
+json_schemas:
+- name: SearchResponse
+  property_count: 3
+  slug: ieee-search-response
 jsonld:
+- class_count: 4
+  name: Ieee Context
+  property_count: 43
+  slug: ieee-context
 - class_count: 0
   name: Ieee Xplore Api Context
   property_count: 0
@@ -223,15 +311,15 @@ network: true
 overview: 'IEEE Xplore publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Metadata Search API, and 4 more. Tagged areas include Scholarly Publishing, Engineering, Computer Science, Standards, and Research.
 
 
-  The IEEE Xplore catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The IEEE Xplore catalog on APIs.io includes 2 JSON-LD contexts and 1 Spectral governance ruleset.
 
 
-  IEEE Xplore''s developer surface includes authentication, documentation, getting-started guide, support, engineering blog, and 13 more developer resources.'
+  IEEE Xplore''s developer surface includes authentication, documentation, getting-started guide, support, engineering blog, and 27 more developer resources.'
 plans:
 - name: IEEE Xplore Plans Pricing
   plan_count: 2
   slug: ieee-plans-pricing
-random_paper: 18
+random_paper: 16
 rate_limits:
 - limit_count: 0
   name: IEEE Xplore Rate Limits
@@ -250,8 +338,8 @@ rules:
     warn: 1
   slug: ieee-rules
 score:
-  band: thin
-  composite: 37.7
+  band: developing
+  composite: 42.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -260,40 +348,43 @@ score:
       mean: 18.4
       score: 10.8
       weight: 0.15
-    base: 38.85
+    base: 43.22
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.71
+    uncapped: 42.08
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 48.5
+    artifact_dirs: 32
+    catalog_earned: 58.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 66.5
+    catalog_gap: 56.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 4.4
   facets:
     access_clarity: 19.1
-    contract_governance: 13.6
-    contract_quality: 55.7
-    developer_ergonomics: 64.3
+    contract_governance: 22.0
+    contract_quality: 65.3
+    developer_ergonomics: 69.1
     discoverability: 66.1
     operational_transparency: 0.0
   previous_composite: 37.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 1
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
     score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

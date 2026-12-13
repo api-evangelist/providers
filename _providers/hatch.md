@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.0
-  scored_at: '2026-11-28'
+  score: 32.5
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://api.usehatchapp.com
@@ -253,7 +255,7 @@ plans:
 - name: Hatch Plans Pricing
   plan_count: 3
   slug: hatch-plans-pricing
-random_paper: 0
+random_paper: 16
 rate_limits:
 - limit_count: 1
   name: Hatch Rate Limits
@@ -273,7 +275,7 @@ rules:
   slug: hatch-rules
 score:
   band: strong
-  composite: 59.5
+  composite: 59.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -288,9 +290,9 @@ score:
       mean: 7.06
       score: 61.1
       weight: 0.1
-    base: 54.76
+    base: 54.5
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.47
+    uncapped: 59.21
   coverage:
     artifact_dirs: 36
     catalog_earned: 61.5
@@ -298,12 +300,12 @@ score:
     catalog_gap: 53.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 66.0
     contract_governance: 18.2
     contract_quality: 57.6
-    developer_ergonomics: 58.9
+    developer_ergonomics: 57.6
     discoverability: 73.2
     operational_transparency: 45.2
   previous_composite: 59.5
@@ -322,8 +324,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 15.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

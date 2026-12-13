@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,6 +11,7 @@ access_model:
   source:
   - plans
   - authentication
+  - scopes
   - security
   trial: false
   try_now: true
@@ -19,10 +20,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
@@ -45,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.4
-  scored_at: '2026-11-28'
+  score: 50.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 22
   human_in_the_loop: 1
@@ -54,7 +57,7 @@ agentic_access:
   operation_count: 65
   slug: calendly-agentic-access
   summary_line: 65 operations · 22 acting · 1 human-in-the-loop
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://api.calendly.com
   baseurl_source: declared
@@ -362,11 +365,14 @@ apis:
     question: Can I create a one-time scheduling link that only books one event?
   phrasing_ops: 1
   slug: calendly-scheduling-links-api
-artifact_total: 46
+artifact_total: 113
 asyncapis:
 - description: 'The Calendly Webhook API enables developers to receive real-time notifications when scheduling events occur in Calendly. By creating webhook subscriptions, applications can automatically receive data '
   name: Calendly Webhook Events
   slug: calendly-webhook-api-asyncapi
+- description: ''
+  name: Calendly Webhooks
+  slug: calendly-webhooks
 collections:
 - collection_type: open
   name: Calendly Scheduling Activity Log API
@@ -408,6 +414,144 @@ collections:
   name: Calendly Scheduling Activity Log Webhook Subscriptions API
   slug: open-calendly-webhook-subscriptions-api
 common:
+- group: auth
+  href: https://artifacts.apis.io/calendly/scopes/calendly-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/calendly-scopes.yml
+- group: design
+  href: https://artifacts.apis.io/calendly/rules/calendly-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/calendly-rules.yml
+- group: design
+  href: https://artifacts.apis.io/calendly/rules/calendly-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/calendly-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/calendly/rules/calendly-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/calendly-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/calendly/vocabulary/calendly-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/calendly-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/calendly/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/calendly/asyncapi/calendly-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/calendly-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/calendly/asyncapi/calendly-webhook-api-asyncapi.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/calendly-webhook-api-asyncapi.yml
+- group: design
+  href: https://artifacts.apis.io/calendly/data-model/calendly-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/calendly-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/calendly/changelog/calendly-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/calendly-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/calendly/conventions/calendly-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/calendly-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/calendly/errors/calendly-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/calendly-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/calendly/conformance/calendly-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/calendly-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/calendly/overlays/calendly-activitylog-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/calendly-activitylog-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/calendly/llms/calendly-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/calendly-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/calendly/mcp/calendly-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/calendly-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/calendly/well-known/calendly-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/calendly-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/calendly/hosts/calendly-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/calendly-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/calendly/integrations/calendly-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/calendly-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/calendly/vendors/calendly-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/calendly-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/calendly/packages/calendly-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/calendly-packages.yml
+- group: build
+  href: https://artifacts.apis.io/calendly/packages/calendly-packages.yml
+  title: ''
+  type: Packages
+  url: packages/calendly-packages.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://calendly.com/help
+- group: auth
+  title: ''
+  type: Security
+  url: https://calendly.com/security
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://calendly.com/pricing
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://calendly.com/newsroom
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://calendly.com/release-notes
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.calendly.com/docs/getting-started/overview
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://developer.calendly.com/docs/getting-started/introduction.md
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -549,15 +693,195 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/calendly.png
 json_schemas:
+- name: activityLog_list-activity-log-entries_Response_200
+  property_count: 5
+  slug: calendly-activity-log-list-activity-log-entries-response-200
+- name: availability_get-event-type-availability_Response_200
+  property_count: 2
+  slug: calendly-availability-get-event-type-availability-response-200
+- name: availability_list-user-availability-schedules_Response_200
+  property_count: 1
+  slug: calendly-availability-list-user-availability-schedules-response-200
+- name: availability_list-user-busy-times_Response_200
+  property_count: 1
+  slug: calendly-availability-list-user-busy-times-response-200
+- name: availability_update-event-type-availability_Response_200
+  property_count: 1
+  slug: calendly-availability-update-event-type-availability-response-200
+- name: Contacts_list-contact-custom-field-definitions_Response_200
+  property_count: 1
+  slug: calendly-contacts-list-contact-custom-field-definitions-response-200
+- name: Contacts_list-contacts_Response_200
+  property_count: 2
+  slug: calendly-contacts-list-contacts-response-200
+- name: ContactsPostRequestBodyContentApplicationJsonSchemaCustomFieldsItems
+  property_count: 2
+  slug: calendly-contacts-post-request-body-content-application-json-schema-custom-fields-items
+- name: ContactsUuidPatchRequestBodyContentApplicationJsonSchemaCustomFieldsItems
+  property_count: 2
+  slug: calendly-contacts-uuid-patch-request-body-content-application-json-schema-custom-fields-items
+- name: dataCompliance_delete-invitee-data_Response_202
+  property_count: 0
+  slug: calendly-data-compliance-delete-invitee-data-response-202
+- name: dataCompliance_delete-scheduled-event-data_Response_202
+  property_count: 0
+  slug: calendly-data-compliance-delete-scheduled-event-data-response-202
+- name: Email
+  property_count: 2
+  slug: calendly-email
+- name: EventTypeAvailabilitySchedulesPatchRequestBodyContentApplicationJsonSchemaAvailabilityRule
+  property_count: 3
+  slug: calendly-event-type-availability-schedules-patch-request-body-content-application-json-schema-availability-rule
+- name: EventTypeAvailabilitySchedulesPatchRequestBodyContentApplicationJsonSchemaAvailabilitySetting
+  property_count: 0
+  slug: calendly-event-type-availability-schedules-patch-request-body-content-application-json-schema-availability-setting
 - name: Calendly Event Type
   property_count: 20
   slug: calendly-event-type
+- name: eventTypes_list-event-type-available-times_Response_200
+  property_count: 1
+  slug: calendly-event-types-list-event-type-available-times-response-200
+- name: eventTypes_list-event-type-memberships_Response_200
+  property_count: 2
+  slug: calendly-event-types-list-event-type-memberships-response-200
+- name: eventTypes_list-event-types_Response_200
+  property_count: 2
+  slug: calendly-event-types-list-event-types-response-200
+- name: EventTypesUuidPatchRequestBodyContentApplicationJsonSchemaLocale
+  property_count: 0
+  slug: calendly-event-types-uuid-patch-request-body-content-application-json-schema-locale
+- name: groups_get-group-relationship_Response_200
+  property_count: 1
+  slug: calendly-groups-get-group-relationship-response-200
+- name: groups_get-group_Response_200
+  property_count: 1
+  slug: calendly-groups-get-group-response-200
+- name: groups_list-group-relationships_Response_200
+  property_count: 2
+  slug: calendly-groups-list-group-relationships-response-200
+- name: groups_list-groups_Response_200
+  property_count: 2
+  slug: calendly-groups-list-groups-response-200
+- name: InviteeLocation
+  property_count: 0
+  slug: calendly-invitee-location
+- name: InviteeQuestionAndAnswer
+  property_count: 3
+  slug: calendly-invitee-question-and-answer
 - name: Calendly Invitee
   property_count: 21
   slug: calendly-invitee
+- name: InviteeTracking
+  property_count: 6
+  slug: calendly-invitee-tracking
+- name: InviteesPostRequestBodyContentApplicationJsonSchemaInvitee
+  property_count: 6
+  slug: calendly-invitees-post-request-body-content-application-json-schema-invitee
+- name: LocationConfiguration
+  property_count: 4
+  slug: calendly-location-configuration
+- name: locations_list-user-locations_Response_200
+  property_count: 1
+  slug: calendly-locations-list-user-locations-response-200
+- name: Notetaker_get-meeting-recaps-uuid-recap_Response_200
+  property_count: 1
+  slug: calendly-notetaker-get-meeting-recaps-uuid-recap-response-200
+- name: Notetaker_get-transcript-meeting-recaps_Response_200
+  property_count: 1
+  slug: calendly-notetaker-get-transcript-meeting-recaps-response-200
+- name: Notetaker_list-meeting-recaps_Response_200
+  property_count: 2
+  slug: calendly-notetaker-list-meeting-recaps-response-200
+- name: Notetaker_update-meeting-recaps-uuid_Response_200
+  property_count: 1
+  slug: calendly-notetaker-update-meeting-recaps-uuid-response-200
+- name: OneOffEventTypesPostRequestBodyContentApplicationJsonSchemaLocation
+  property_count: 0
+  slug: calendly-one-off-event-types-post-request-body-content-application-json-schema-location
+- name: organizations_create-organization-invitation_Response_201
+  property_count: 1
+  slug: calendly-organizations-create-organization-invitation-response-201
+- name: organizations_get-organization-invitation_Response_200
+  property_count: 1
+  slug: calendly-organizations-get-organization-invitation-response-200
+- name: organizations_get-organization-membership_Response_200
+  property_count: 1
+  slug: calendly-organizations-get-organization-membership-response-200
+- name: organizations_list-organization-invitations_Response_200
+  property_count: 2
+  slug: calendly-organizations-list-organization-invitations-response-200
+- name: organizations_list-organization-memberships_Response_200
+  property_count: 2
+  slug: calendly-organizations-list-organization-memberships-response-200
+- name: Organizations_list-teams_Response_200
+  property_count: 2
+  slug: calendly-organizations-list-teams-response-200
+- name: outgoingCommunications_list-outgoing-communications_Response_200
+  property_count: 3
+  slug: calendly-outgoing-communications-list-outgoing-communications-response-200
+- name: PhoneNumber
+  property_count: 1
+  slug: calendly-phone-number
+- name: routingForms_get-routing-form_Response_200
+  property_count: 1
+  slug: calendly-routing-forms-get-routing-form-response-200
+- name: routingForms_get-routing-form-submission_Response_200
+  property_count: 1
+  slug: calendly-routing-forms-get-routing-form-submission-response-200
+- name: routingForms_list-routing-form-submissions_Response_200
+  property_count: 2
+  slug: calendly-routing-forms-list-routing-form-submissions-response-200
+- name: routingForms_list-routing-forms_Response_200
+  property_count: 2
+  slug: calendly-routing-forms-list-routing-forms-response-200
 - name: Calendly Scheduled Event
   property_count: 13
   slug: calendly-scheduled-event
+- name: scheduledEvents_list-event-invitees_Response_200
+  property_count: 2
+  slug: calendly-scheduled-events-list-event-invitees-response-200
+- name: scheduledEvents_list-scheduled-events_Response_200
+  property_count: 2
+  slug: calendly-scheduled-events-list-scheduled-events-response-200
+- name: schedulingLinks_create-scheduling-link_Response_201
+  property_count: 1
+  slug: calendly-scheduling-links-create-scheduling-link-response-201
+- name: shares_create-share_Response_201
+  property_count: 1
+  slug: calendly-shares-create-share-response-201
+- name: SharesPostRequestBodyContentApplicationJsonSchemaAvailabilityRule
+  property_count: 2
+  slug: calendly-shares-post-request-body-content-application-json-schema-availability-rule
+- name: SharesPostRequestBodyContentApplicationJsonSchemaLocationConfigurationsItems
+  property_count: 5
+  slug: calendly-shares-post-request-body-content-application-json-schema-location-configurations-items
+- name: SharesPostRequestBodyContentApplicationJsonSchemaPeriodType
+  property_count: 0
+  slug: calendly-shares-post-request-body-content-application-json-schema-period-type
+- name: users_get-current-user_Response_200
+  property_count: 1
+  slug: calendly-users-get-current-user-response-200
+- name: users_get-user_Response_200
+  property_count: 1
+  slug: calendly-users-get-user-response-200
+- name: WebhookPayload
+  property_count: 4
+  slug: calendly-webhook-payload
+- name: WebhookSubscriptionsPostRequestBodyContentApplicationJsonSchemaEventsItems
+  property_count: 0
+  slug: calendly-webhook-subscriptions-post-request-body-content-application-json-schema-events-items
+- name: WebhookSubscriptionsPostRequestBodyContentApplicationJsonSchemaScope
+  property_count: 0
+  slug: calendly-webhook-subscriptions-post-request-body-content-application-json-schema-scope
+- name: webhooks_create-webhook-subscription_Response_201
+  property_count: 1
+  slug: calendly-webhooks-create-webhook-subscription-response-201
+- name: webhooks_get-webhook-subscription_Response_200
+  property_count: 1
+  slug: calendly-webhooks-get-webhook-subscription-response-200
+- name: webhooks_list-webhook-subscriptions_Response_200
+  property_count: 2
+  slug: calendly-webhooks-list-webhook-subscriptions-response-200
 jsonld:
 - class_count: 0
   name: Calendly Context
@@ -572,18 +896,18 @@ modified: '2026-05-19'
 name: Calendly
 nav: Providers
 network: true
-overview: 'Calendly publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Webhook API, Availability API, Groups API, and 15 more. Tagged areas include Appointments, Automation, Booking, Calendar, and Meetings.
+overview: 'Calendly publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Webhook API, Availability API, Groups API, and 15 more. Tagged areas include Appointments, Automation, Booking, Calendar, and Meetings.
 
 
-  The Calendly catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
+  The Calendly catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Calendly''s developer surface includes authentication, developer portal, documentation, engineering blog, and 24 more developer resources.'
+  Calendly''s developer surface includes changelog, support, pricing, getting-started guide, API reference, authentication, developer portal, and 50 more developer resources.'
 plans:
 - name: Calendly Plans Pricing
   plan_count: 4
   slug: calendly-plans-pricing
-random_paper: 12
+random_paper: 4
 rate_limits:
 - limit_count: 2
   name: Calendly Rate Limits
@@ -612,16 +936,33 @@ rules:
     info: 1
     warn: 5
   slug: calendly-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 97
+  extends:
+  - spectral:oas
+  name: Calendly API Rules
+  rule_count: 56
+  severity_counts:
+    error: 48
+    hint: 0
+    info: 2
+    warn: 6
+  slug: calendly-rules
+scopes:
+- name: Calendly Scopes
+  scope_count: 10
+  slug: calendly-scopes
+  summary_line: 10 scopes
 score:
-  band: developing
-  composite: 47.9
+  band: strong
+  composite: 63.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 3.77
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 40.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -629,42 +970,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 46.34
+    base: 60.0
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.93
+    uncapped: 63.06
   coverage:
-    artifact_dirs: 31
-    catalog_earned: 54.5
+    artifact_dirs: 44
+    catalog_earned: 64.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 60.5
+    catalog_gap: 50.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 15.2
   facets:
-    access_clarity: 55.3
-    contract_governance: 13.6
-    contract_quality: 67.1
-    developer_ergonomics: 34.5
-    discoverability: 75.0
-    operational_transparency: 19.0
+    access_clarity: 63.8
+    contract_governance: 22.0
+    contract_quality: 74.1
+    developer_ergonomics: 65.7
+    discoverability: 76.7
+    operational_transparency: 40.5
   previous_composite: 47.9
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 55.2
-      total: 29
+      marker_coverage: 81.3
+      total: 16
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 40.2
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -682,6 +1025,16 @@ security:
   name: Calendly Vulnerability Disclosure
   slug: calendly-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 4
+skills:
+- name: calendly-create-and-list-event-types
+  slug: calendly-create-and-list-event-types
+- name: calendly-create-and-retrieve-contact
+  slug: calendly-create-and-retrieve-contact
+- name: calendly-invite-user-to-organization
+  slug: calendly-invite-user-to-organization
+- name: calendly-scheduled-events-get-invitees
+  slug: calendly-scheduled-events-get-invitees
 slug: calendly
 tags:
 - Appointments

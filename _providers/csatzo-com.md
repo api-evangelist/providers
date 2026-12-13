@@ -35,6 +35,11 @@ apis:
   slug: csatzo-com-mcp-api
 artifact_total: 10
 common:
+- group: other
+  href: https://artifacts.apis.io/csatzo-com/capabilities/csatzo-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/csatzo-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/csatzo-com/agentic-access/csatzo-com-agentic-access.yml
   title: ''
@@ -162,12 +167,12 @@ overview: 'Csatzo publishes 1 API contract, indexed on the [APIs.io](https://api
   The Csatzo catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Csatzo''s developer surface includes support, pricing, authentication, and 20 more developer resources.'
+  Csatzo''s developer surface includes support, pricing, authentication, and 21 more developer resources.'
 plans:
 - name: Csatzo Plans Pricing
   plan_count: 2
   slug: csatzo-com-plans-pricing
-random_paper: 10
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 90

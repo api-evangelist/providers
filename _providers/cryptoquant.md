@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -31,21 +32,22 @@ agent_readiness:
     event_surface_described: false
     idempotency: na
     markdown_negotiation: true
-    mcp_server: false
+    mcp_server: documented
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 29.4
-  scored_at: '2026-11-28'
+  score: 36.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -53,7 +55,7 @@ agentic_access:
   operation_count: 243
   slug: cryptoquant-agentic-access
   summary_line: 243 operations
-api_count: 1
+api_count: 3
 apis:
 - baseURL: https://api.cryptoquant.com/v1
   baseurl_source: declared
@@ -280,7 +282,37 @@ apis:
   description: This namespace contains endpoints to retrieve metrics related to XRP Network Indicators.
   name: CryptoQuant XRP Network Indicator API
   slug: cryptoquant-xrp-network-indicator-api
-artifact_total: 61
+- baseURL: https://api.cryptoquant.com/v2
+  baseurl_source: declared
+  description: The Exchange Flows API from CryptoQuant — 7 operation(s) for exchange flows.
+  name: CryptoQuant Exchange Flows API
+  slug: cryptoquant-exchange-flows-api
+- baseURL: https://api.cryptoquant.com/v2
+  baseurl_source: declared
+  description: The Indicator API from CryptoQuant — 22 operation(s) for indicator.
+  name: CryptoQuant Indicator API
+  slug: cryptoquant-indicator-api
+- baseURL: https://api.cryptoquant.com/v2
+  baseurl_source: declared
+  description: The Inter-Entity Flows API from CryptoQuant — 4 operation(s) for inter-entity flows.
+  name: CryptoQuant Inter-Entity Flows API
+  slug: cryptoquant-inter-entity-flows-api
+- baseURL: https://api.cryptoquant.com/v2
+  baseurl_source: declared
+  description: The Market Data API from CryptoQuant — 1 operation(s) for market data.
+  name: CryptoQuant Market Data API
+  slug: cryptoquant-market-data-api
+- baseURL: https://api.cryptoquant.com/v2
+  baseurl_source: declared
+  description: The Mining Pool Flows API from CryptoQuant — 7 operation(s) for mining pool flows.
+  name: CryptoQuant Mining Pool Flows API
+  slug: cryptoquant-mining-pool-flows-api
+- baseURL: https://api.cryptoquant.com/v2
+  baseurl_source: declared
+  description: The Network Data API from CryptoQuant — 14 operation(s) for network data.
+  name: CryptoQuant Network Data API
+  slug: cryptoquant-network-data-api
+artifact_total: 68
 collections:
 - collection_type: open
   name: CryptoQuant Exchange Flows API
@@ -301,6 +333,94 @@ collections:
   name: CryptoQuant API
   slug: open-cryptoquant
 common:
+- group: design
+  href: https://artifacts.apis.io/cryptoquant/data-model/cryptoquant-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/cryptoquant-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/cryptoquant/rules/cryptoquant-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/cryptoquant-rules.yml
+- group: design
+  href: https://artifacts.apis.io/cryptoquant/rules/cryptoquant-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/cryptoquant-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/cryptoquant/json-ld/cryptoquant-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/cryptoquant-context.jsonld
+- group: operate
+  href: https://artifacts.apis.io/cryptoquant/changelog/cryptoquant-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/cryptoquant-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/cryptoquant/conformance/cryptoquant-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/cryptoquant-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/cryptoquant/llms/cryptoquant-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/cryptoquant-llms.txt
+- group: other
+  href: https://artifacts.apis.io/cryptoquant/a2a/cryptoquant-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/cryptoquant-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/cryptoquant/mcp/cryptoquant-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/cryptoquant-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/cryptoquant/well-known/cryptoquant-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/cryptoquant-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/cryptoquant/hosts/cryptoquant-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/cryptoquant-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/cryptoquant/integrations/cryptoquant-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/cryptoquant-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/cryptoquant/vendors/cryptoquant-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/cryptoquant-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/cryptoquant/packages/cryptoquant-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/cryptoquant-packages.yml
+- group: build
+  href: https://artifacts.apis.io/cryptoquant/packages/cryptoquant-packages.yml
+  title: ''
+  type: Packages
+  url: packages/cryptoquant-packages.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.cryptoquant.com/guides/quickstart
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.cryptoquant.com/
+- group: other
+  href: https://artifacts.apis.io/cryptoquant/capabilities/cryptoquant-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/cryptoquant-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/cryptoquant/plans/cryptoquant-plans-pricing.yml
   title: ''
@@ -321,6 +441,14 @@ common:
   title: ''
   type: AgenticAccess
   url: agentic-access/cryptoquant-agentic-access.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://cryptoquant.com
+- group: company
+  title: ''
+  type: Blog
+  url: https://cryptoquant.com/blog
 - group: auth
   href: https://artifacts.apis.io/cryptoquant/security/cryptoquant-domain-security.yml
   title: ''
@@ -393,22 +521,26 @@ jsonld:
   property_count: 8
   slug: cryptoquant-context
 layout: provider
+mcp_servers:
+- description: Remote MCP server at docs.cryptoquant.com.
+  name: CryptoQuant MCP Server
+  slug: cryptoquant-mcp-yml
 modified: '2026-05-19'
 name: CryptoQuant
 nav: Providers
 network: true
-overview: 'CryptoQuant publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 45 APIs, including Alt Market Data API, Available Endpoints API, BTC Entity Status API, and 42 more. Tagged areas include Blockchain, Cryptocurrency, On-Chain Analytics, Market Data, and Derivatives.
+overview: 'CryptoQuant publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 51 APIs, including Alt Market Data API, Available Endpoints API, BTC Entity Status API, and 48 more. Tagged areas include Blockchain, Cryptocurrency, On-Chain Analytics, Market Data, and Derivatives.
 
 
   The CryptoQuant catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  CryptoQuant''s developer surface includes authentication, documentation, pricing, and 12 more developer resources.'
+  CryptoQuant''s developer surface includes changelog, getting-started guide, API reference, engineering blog, authentication, documentation, pricing, and 28 more developer resources.'
 plans:
 - name: CryptoQuant Plans Pricing
   plan_count: 3
   slug: cryptoquant-plans-pricing
-random_paper: 4
+random_paper: 22
 rate_limits:
 - limit_count: 5
   name: CryptoQuant Rate Limits
@@ -438,8 +570,8 @@ rules:
     warn: 4
   slug: cryptoquant-rules
 score:
-  band: thin
-  composite: 33.3
+  band: developing
+  composite: 41.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -448,41 +580,43 @@ score:
       mean: 20.6
       score: 15.7
       weight: 0.15
-    base: 34.03
+    base: 42.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.29
+    uncapped: 41.88
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 65.4
+    artifact_dirs: 29
+    catalog_earned: 68.4
     catalog_earned_first_party: 0.0
-    catalog_gap: 49.6
+    catalog_gap: 46.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 8.6
   facets:
     access_clarity: 6.4
-    contract_governance: 27.3
-    contract_quality: 67.8
-    developer_ergonomics: 21.4
-    discoverability: 73.2
-    operational_transparency: 7.1
+    contract_governance: 31.8
+    contract_quality: 67.9
+    developer_ergonomics: 48.8
+    discoverability: 80.0
+    operational_transparency: 21.4
   previous_composite: 33.3
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 88.2
       total: 51
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 15.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -504,5 +638,5 @@ tags:
 - On-Chain Analytics
 - Market Data
 - Derivatives
-website: https://cryptoquant.com/
+website: https://cryptoquant.com
 ---

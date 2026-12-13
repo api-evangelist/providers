@@ -23,6 +23,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.8
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 93
   human_in_the_loop: 6
@@ -60,151 +62,492 @@ apis:
   baseurl_source: declared
   description: The BigDataPools API from Azure Synapse Analytics — 2 operation(s) for bigdatapools.
   name: Azure Synapse Analytics BigDataPools API
+  phrasing_intents:
+  - id: BigDataPools_ListByWorkspace
+    intent: List Big Data pools in a workspace
+    question: Which Big Data pools exist in my Synapse workspace?
+  - id: BigDataPools_Get
+    intent: Get a Big Data pool
+    question: How do I check the settings of one Big Data pool in Synapse?
+  - id: BigDataPools_CreateOrUpdate
+    intent: Create a Big Data pool
+    question: How do I create a new Big Data pool powered by Apache Spark?
+  - id: BigDataPools_Update
+    intent: Update a Big Data pool
+    question: How do I change the tags on a Big Data pool?
+  - id: BigDataPools_Delete
+    intent: Delete a Big Data pool
+    question: How do I delete a Big Data pool from a Synapse workspace?
+  phrasing_ops: 5
   slug: microsoft-azure-synapse-analytics-bigdatapools-api
-- baseURL: https://{workspaceName}.dev.azuresynapse.net
-  baseurl_source: declared
-  description: The IntegrationRuntimes API from Azure Synapse Analytics — 2 operation(s) for integrationruntimes.
-  name: Azure Synapse Analytics IntegrationRuntimes API
-  slug: microsoft-azure-synapse-analytics-integrationruntimes-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The IpFirewallRules API from Azure Synapse Analytics — 3 operation(s) for ipfirewallrules.
   name: Azure Synapse Analytics IpFirewallRules API
+  phrasing_intents:
+  - id: IpFirewallRules_ListByWorkspace
+    intent: List Synapse IP firewall rules
+    question: Which IP firewall rules are set on my Synapse workspace?
+  - id: IpFirewallRules_Get
+    intent: Get one Synapse IP firewall rule
+    question: What start and end IP range does a specific Synapse firewall rule cover?
+  - id: IpFirewallRules_CreateOrUpdate
+    intent: Create or update a Synapse IP firewall rule
+    question: How do I allow a new IP range into my Synapse workspace?
+  - id: IpFirewallRules_Delete
+    intent: Delete a Synapse IP firewall rule
+    question: Can I remove an IP range from my Synapse workspace's firewall?
+  - id: IpFirewallRules_ReplaceAll
+    intent: Replace all Synapse IP firewall rules
+    question: How do I reset every IP firewall rule on a Synapse workspace at once?
+  phrasing_ops: 5
   slug: microsoft-azure-synapse-analytics-ipfirewallrules-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Keys API from Azure Synapse Analytics — 2 operation(s) for keys.
   name: Azure Synapse Analytics Keys API
+  phrasing_intents:
+  - id: Keys_ListByWorkspace
+    intent: List keys in a Synapse workspace
+    question: Which keys are available in my Synapse workspace?
+  - id: Keys_Get
+    intent: Get a Synapse workspace key
+    question: What are the details of one key in my Synapse workspace?
+  - id: Keys_CreateOrUpdate
+    intent: Create or update a Synapse workspace key
+    question: How do I create a new access key for my Synapse workspace?
+  - id: Keys_Delete
+    intent: Delete a Synapse workspace key
+    question: Can I remove an access key from my Synapse workspace?
+  phrasing_ops: 4
   slug: microsoft-azure-synapse-analytics-keys-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The PrivateLinkHubs API from Azure Synapse Analytics — 3 operation(s) for privatelinkhubs.
   name: Azure Synapse Analytics PrivateLinkHubs API
+  phrasing_intents:
+  - id: PrivateLinkHubs_ListByResourceGroup
+    intent: List private link hubs in a resource group
+    question: Which private link hubs exist in one resource group?
+  - id: PrivateLinkHubs_Get
+    intent: Get a private link hub
+    question: What are the details of one private link hub?
+  - id: PrivateLinkHubs_Update
+    intent: Update a private link hub's tags
+    question: Can I change the tags on a private link hub?
+  - id: PrivateLinkHubs_CreateOrUpdate
+    intent: Create or update a private link hub
+    question: How do I create a private link hub for private endpoints?
+  - id: PrivateLinkHubs_Delete
+    intent: Delete a private link hub
+    question: How do I delete a private link hub?
+  - id: PrivateLinkHubs_List
+    intent: List private link hubs in a subscription
+    question: Which private link hubs exist across my whole subscription?
+  - id: PrivateEndpointConnectionsPrivateLinkHub_List
+    intent: List private endpoint connections on a hub
+    question: Which private endpoint connections are attached to a private link hub?
+  - id: PrivateEndpointConnectionsPrivateLinkHub_Get
+    intent: Get one private endpoint connection on a hub
+    question: What is the approval state of a specific private endpoint connection on a hub?
+  phrasing_ops: 8
   slug: microsoft-azure-synapse-analytics-privatelinkhubs-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Workspaces API from Azure Synapse Analytics — 3 operation(s) for workspaces.
   name: Azure Synapse Analytics Workspaces API
+  phrasing_intents:
+  - id: Workspaces_ListByResourceGroup
+    intent: List Synapse workspaces in a resource group
+    question: Which Synapse workspaces exist in a particular resource group?
+  - id: Workspaces_Get
+    intent: Get a Synapse workspace
+    question: How do I look up one Synapse workspace by name?
+  - id: Workspaces_Update
+    intent: Update a Synapse workspace
+    question: Can I change the tags on an existing Synapse workspace?
+  - id: Workspaces_CreateOrUpdate
+    intent: Create or replace a Synapse workspace
+    question: How do I create a new Synapse workspace?
+  - id: Workspaces_Delete
+    intent: Delete a Synapse workspace
+    question: How do I delete a Synapse workspace?
+  - id: Workspaces_List
+    intent: List Synapse workspaces in a subscription
+    question: What Synapse workspaces exist across my whole subscription?
+  - id: WorkspaceAadAdmins_Get
+    intent: Get a workspace's Active Directory admin
+    question: Who is the Active Directory admin for my Synapse workspace?
+  - id: WorkspaceAadAdmins_CreateOrUpdate
+    intent: Set the workspace's Active Directory admin
+    question: How do I set the Active Directory admin for a Synapse workspace?
+  phrasing_ops: 12
   slug: microsoft-azure-synapse-analytics-workspaces-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Databases API from Azure Synapse Analytics — 13 operation(s) for databases.
   name: Azure Synapse Analytics Databases API
+  phrasing_intents:
+  - id: ExecuteChange
+    intent: Run a batch of DDL changes in a database
+    question: How do I run several DDL statements against a Synapse database in one call?
+  - id: ExecuteChangeWithValidation
+    intent: Run DDL changes with a validation step
+    question: Can I validate DDL changes before running them against a database?
+  - id: ListDatabases
+    intent: List databases in a Synapse workspace
+    question: Which databases exist in my Synapse workspace?
+  - id: ListArtifacts
+    intent: List artifacts of a type in a database
+    question: What tables or views exist in a Synapse database?
+  - id: ListArtifactsInSchemaByType
+    intent: List artifacts of a type in a schema
+    question: What tables exist in a particular schema of a database?
+  - id: ListPartitionInfosForTable
+    intent: List partition info for a table
+    question: Which partitions exist for a Synapse table?
+  - id: ListPartitionInfosForView
+    intent: List partition info for a database view
+    question: Which partitions make up a partitioned view in my database?
+  - id: ListPartitionInfosForSchemaAndTable
+    intent: List partition info for a table in a schema
+    question: What partition details are available for a table in a schema?
+  phrasing_ops: 19
   slug: microsoft-azure-synapse-analytics-databases-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The DatabaseVulnerabilityAssesmentRuleBaselines API from Azure Synapse Analytics — 1 operation(s) for databasevulnerabilityassesmentrulebaselines.
   name: Azure Synapse Analytics Database Vulnerability Assesment Rule Baselines API
+  phrasing_intents:
+  - id: SqlPoolVulnerabilityAssessmentRuleBaselines_Delete
+    intent: Remove a SQL pool vulnerability rule baseline
+    question: How do I remove a baseline from a SQL pool's vulnerability assessment rule?
+  phrasing_ops: 1
   slug: microsoft-azure-synapse-analytics-databasevulnerabilityassesmentrulebaselines-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The IntegrationRuntime API from Azure Synapse Analytics — 17 operation(s) for integrationruntime.
   name: Azure Synapse Analytics Integration Runtime API
+  phrasing_intents:
+  - id: IntegrationRuntimes_Update
+    intent: Update an integration runtime's auto-update settings
+    question: How do I change an integration runtime's auto-update setting?
+  - id: IntegrationRuntimes_Get
+    intent: Get an integration runtime
+    question: What type and version is my Synapse integration runtime?
+  - id: IntegrationRuntimes_Create
+    intent: Create an integration runtime
+    question: How do I create a managed integration runtime for my Synapse workspace?
+  - id: IntegrationRuntimes_Delete
+    intent: Delete an integration runtime
+    question: How do I delete a managed integration runtime?
+  - id: IntegrationRuntimeNodeIpAddress_Get
+    intent: Get an integration runtime node's IP address
+    question: What IP address is a specific integration runtime node using?
+  - id: IntegrationRuntimes_Upgrade
+    intent: Upgrade an integration runtime
+    question: How do I upgrade a managed integration runtime to the latest version?
+  - id: IntegrationRuntimeObjectMetadata_List
+    intent: Get object metadata from an integration runtime
+    question: What object metadata does my integration runtime expose?
+  - id: IntegrationRuntimeNodes_Get
+    intent: Get an integration runtime node
+    question: What details does Synapse hold about one node in an integration runtime?
+  phrasing_ops: 22
   slug: microsoft-azure-synapse-analytics-integrationruntime-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Libraries API from Azure Synapse Analytics — 2 operation(s) for libraries.
   name: Azure Synapse Analytics Libraries API
+  phrasing_intents:
+  - id: Library_Get
+    intent: Get a Synapse library
+    question: How do I check the details of a specific library in my Synapse workspace?
+  - id: Libraries_ListByWorkspace
+    intent: List libraries in a workspace
+    question: Which libraries are uploaded to my Synapse workspace?
+  phrasing_ops: 2
   slug: microsoft-azure-synapse-analytics-libraries-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Operations API from Azure Synapse Analytics — 5 operation(s) for operations.
   name: Azure Synapse Analytics Operations API
+  phrasing_intents:
+  - id: Operations_CheckNameAvailability
+    intent: Check if a Synapse workspace name is free
+    question: Is a Synapse workspace name still available to use?
+  - id: Operations_List
+    intent: List Synapse resource provider operations
+    question: What operations does the Synapse resource provider support?
+  - id: Operations_GetLocationHeaderResult
+    intent: Get the result of a Synapse workspace operation
+    question: Did the long-running operation on my Synapse workspace finish?
+  - id: Operations_GetAzureAsyncHeaderResult
+    intent: Check the status of a Synapse workspace operation
+    question: Is my long-running operation on the Synapse workspace done?
+  - id: SqlPoolOperationResults_GetLocationHeaderResult
+    intent: Get the result of a SQL pool operation
+    question: Did the long-running operation on my SQL pool finish?
+  phrasing_ops: 5
   slug: microsoft-azure-synapse-analytics-operations-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The PrivateLinkHubPrivateLinkResources API from Azure Synapse Analytics — 2 operation(s) for privatelinkhubprivatelinkresources.
   name: Azure Synapse Analytics Private Link Hub Private Link Resources API
+  phrasing_intents:
+  - id: PrivateLinkHubPrivateLinkResources_List
+    intent: List private link resources in a hub
+    question: Which private link resources are registered in my Synapse private link hub?
+  - id: PrivateLinkHubPrivateLinkResources_Get
+    intent: Get one private link resource in a hub
+    question: What are the details of a specific private link resource in my hub?
+  phrasing_ops: 2
   slug: microsoft-azure-synapse-analytics-privatelinkhubprivatelinkresources-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The PrivateLinkResources API from Azure Synapse Analytics — 2 operation(s) for privatelinkresources.
   name: Azure Synapse Analytics Private Link Resources API
+  phrasing_intents:
+  - id: PrivateLinkResources_List
+    intent: List private link resources for a Synapse workspace
+    question: Which private link resources exist for my Synapse workspace?
+  - id: PrivateLinkResources_Get
+    intent: Get one private link resource in a Synapse workspace
+    question: What does a single private link resource in my Synapse workspace look like?
+  phrasing_ops: 2
   slug: microsoft-azure-synapse-analytics-privatelinkresources-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The recoverableSqlPools API from Azure Synapse Analytics — 2 operation(s) for recoverablesqlpools.
   name: Azure Synapse Analytics Recoverable Sql Pools API
+  phrasing_intents:
+  - id: WorkspaceManagedSqlServerRecoverableSqlPools_List
+    intent: List recoverable SQL pools for a Synapse workspace
+    question: Which SQL pools in my Synapse workspace can be restored?
+  - id: WorkspaceManagedSqlServerRecoverableSqlPools_Get
+    intent: Get a recoverable SQL pool
+    question: How do I look up one recoverable SQL pool by name?
+  phrasing_ops: 2
   slug: microsoft-azure-synapse-analytics-recoverablesqlpools-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The RestorableDroppedSqlPools API from Azure Synapse Analytics — 2 operation(s) for restorabledroppedsqlpools.
   name: Azure Synapse Analytics Restorable Dropped Sql Pools API
+  phrasing_intents:
+  - id: RestorableDroppedSqlPools_Get
+    intent: Get a restorable dropped SQL pool
+    question: Can I see the details of a deleted SQL pool that can still be restored?
+  - id: RestorableDroppedSqlPools_ListByWorkspace
+    intent: List restorable dropped SQL pools
+    question: Which deleted SQL pools in my Synapse workspace can still be restored?
+  phrasing_ops: 2
   slug: microsoft-azure-synapse-analytics-restorabledroppedsqlpools-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The SensitivityLabels API from Azure Synapse Analytics — 2 operation(s) for sensitivitylabels.
   name: Azure Synapse Analytics Sensitivity Labels API
+  phrasing_intents:
+  - id: SqlPoolSensitivityLabels_EnableRecommendation
+    intent: Turn on sensitivity recommendations for a column
+    question: How do I enable sensitivity recommendations on a column in a Synapse SQL pool?
+  - id: SqlPoolSensitivityLabels_DisableRecommendation
+    intent: Disable a sensitivity recommendation on a column
+    question: How do I stop a sensitivity recommendation from showing up on a table column?
+  phrasing_ops: 2
   slug: microsoft-azure-synapse-analytics-sensitivitylabels-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The SqlPools, Backup API from Azure Synapse Analytics — 1 operation(s) for sqlpools, backup.
   name: Azure Synapse Analytics SqlPools, Backup API
+  phrasing_intents:
+  - id: SqlPoolRestorePoints_List
+    intent: List restore points for a SQL pool
+    question: What restore points are available for a Synapse SQL pool?
+  phrasing_ops: 1
   slug: microsoft-azure-synapse-analytics-sqlpools-backup-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The SqlPools, BlobAuditing API from Azure Synapse Analytics — 4 operation(s) for sqlpools, blobauditing.
   name: Azure Synapse Analytics SqlPools, BlobAuditing API
+  phrasing_intents:
+  - id: SqlPoolBlobAuditingPolicies_Get
+    intent: Get a SQL pool's blob auditing policy
+    question: Is blob auditing turned on for my Synapse SQL pool?
+  - id: SqlPoolBlobAuditingPolicies_CreateOrUpdate
+    intent: Create or update a SQL pool's blob auditing policy
+    question: How do I turn on blob auditing for a Synapse SQL pool?
+  - id: ExtendedSqlPoolBlobAuditingPolicies_Get
+    intent: Get a SQL pool's blob auditing settings
+    question: Where is the blob auditing policy for my Synapse SQL pool stored?
+  - id: ExtendedSqlPoolBlobAuditingPolicies_CreateOrUpdate
+    intent: Create or update a SQL pool's blob auditing settings
+    question: Can I turn on blob auditing for a Synapse SQL pool and save it as extended auditing?
+  - id: SqlPoolBlobAuditingPolicies_ListBySqlPool
+    intent: List a SQL pool's auditing settings
+    question: Which auditing settings are configured on my Synapse SQL pool?
+  - id: ExtendedSqlPoolBlobAuditingPolicies_ListBySqlPool
+    intent: List extended auditing policies of a SQL pool
+    question: Which extended auditing policies exist on a Synapse dedicated SQL pool?
+  phrasing_ops: 6
   slug: microsoft-azure-synapse-analytics-sqlpools-blobauditing-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The SqlPools, ConnectionPolicies API from Azure Synapse Analytics — 1 operation(s) for sqlpools, connectionpolicies.
   name: Azure Synapse Analytics SqlPools, ConnectionPolicies API
+  phrasing_intents:
+  - id: SqlPoolConnectionPolicies_Get
+    intent: Get a SQL pool's connection policy
+    question: What connection policy is set on my Synapse SQL pool?
+  phrasing_ops: 1
   slug: microsoft-azure-synapse-analytics-sqlpools-connectionpolicies-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The SqlPools, DatabaseVulnerabilityAssesmentRuleBaselines API from Azure Synapse Analytics — 1 operation(s) for sqlpools, databasevulnerabilityassesmentrulebaselines.
   name: Azure Synapse Analytics SqlPools, DatabaseVulnerabilityAssesmentRuleBaselines API
+  phrasing_intents:
+  - id: SqlPoolVulnerabilityAssessmentRuleBaselines_CreateOrUpdate
+    intent: Set a SQL pool vulnerability baseline
+    question: How do I baseline a SQL pool rule result so it stops showing up in assessments?
+  phrasing_ops: 1
   slug: microsoft-azure-synapse-analytics-sqlpools-databasevulnerabilityassesmentrulebaselines-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The SqlPools, DataMaskingPolicies API from Azure Synapse Analytics — 1 operation(s) for sqlpools, datamaskingpolicies.
   name: Azure Synapse Analytics SqlPools, DataMaskingPolicies API
+  phrasing_intents:
+  - id: DataMaskingPolicies_CreateOrUpdate
+    intent: Create or update a SQL pool data masking policy
+    question: How do I apply a data masking rule to a Synapse SQL pool?
+  - id: DataMaskingPolicies_Get
+    intent: Get a SQL pool's data masking policy
+    question: What data masking policy is applied to my Synapse SQL pool?
+  phrasing_ops: 2
   slug: microsoft-azure-synapse-analytics-sqlpools-datamaskingpolicies-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The SqlPools, DataMaskingRules API from Azure Synapse Analytics — 2 operation(s) for sqlpools, datamaskingrules.
   name: Azure Synapse Analytics SqlPools, DataMaskingRules API
+  phrasing_intents:
+  - id: DataMaskingRules_CreateOrUpdate
+    intent: Create or update a data masking rule
+    question: How do I add a rule that masks a column in a Synapse SQL pool?
+  - id: DataMaskingRules_Get
+    intent: Get one data masking rule
+    question: How do I view a specific data masking rule on a Synapse SQL pool?
+  - id: DataMaskingRules_ListBySqlPool
+    intent: List data masking rules for a SQL pool
+    question: Which data masking rules are on one Synapse SQL pool?
+  phrasing_ops: 3
   slug: microsoft-azure-synapse-analytics-sqlpools-datamaskingrules-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The SqlPools, GeoBackupPolicies API from Azure Synapse Analytics — 2 operation(s) for sqlpools, geobackuppolicies.
   name: Azure Synapse Analytics SqlPools, GeoBackupPolicies API
+  phrasing_intents:
+  - id: SqlPoolGeoBackupPolicies_List
+    intent: List geo backup policies for a SQL pool
+    question: Which geo backup policies are set on my Synapse SQL pool?
+  - id: SqlPoolGeoBackupPolicies_CreateOrUpdate
+    intent: Set a SQL pool geo backup policy
+    question: How do I enable geo backup for a Synapse SQL pool?
+  - id: SqlPoolGeoBackupPolicies_Get
+    intent: Get a SQL pool geo backup policy
+    question: What are the settings of one geo backup policy on my SQL pool?
+  phrasing_ops: 3
   slug: microsoft-azure-synapse-analytics-sqlpools-geobackuppolicies-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The SqlPools, MaintenanceWindowOptions API from Azure Synapse Analytics — 1 operation(s) for sqlpools, maintenancewindowoptions.
   name: Azure Synapse Analytics SqlPools, MaintenanceWindowOptions API
+  phrasing_intents:
+  - id: SqlPoolMaintenanceWindowOptions_Get
+    intent: List a SQL pool's maintenance windows
+    question: Which maintenance windows are available for my Synapse SQL pool?
+  phrasing_ops: 1
   slug: microsoft-azure-synapse-analytics-sqlpools-maintenancewindowoptions-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The SqlPools, MaintenanceWindows API from Azure Synapse Analytics — 1 operation(s) for sqlpools, maintenancewindows.
   name: Azure Synapse Analytics SqlPools, MaintenanceWindows API
+  phrasing_intents:
+  - id: SqlPoolMaintenanceWindows_Get
+    intent: Get a SQL pool's maintenance windows
+    question: What maintenance windows are set on my Synapse SQL pool?
+  - id: SqlPoolMaintenanceWindows_CreateOrUpdate
+    intent: Set a SQL pool's maintenance windows
+    question: How do I set the maintenance windows for a Synapse SQL pool?
+  phrasing_ops: 2
   slug: microsoft-azure-synapse-analytics-sqlpools-maintenancewindows-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The SqlPools, Operations API from Azure Synapse Analytics — 1 operation(s) for sqlpools, operations.
   name: Azure Synapse Analytics SqlPools, Operations API
+  phrasing_intents:
+  - id: SqlPoolOperations_List
+    intent: List operations on a SQL pool
+    question: What operations have been performed on my Synapse SQL pool?
+  phrasing_ops: 1
   slug: microsoft-azure-synapse-analytics-sqlpools-operations-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The SqlPools, ReplicationLinks API from Azure Synapse Analytics — 2 operation(s) for sqlpools, replicationlinks.
   name: Azure Synapse Analytics SqlPools, ReplicationLinks API
+  phrasing_intents:
+  - id: SqlPoolReplicationLinks_List
+    intent: List replication links of a SQL pool
+    question: Which replication links exist for my Synapse SQL pool?
+  - id: SqlPoolReplicationLinks_GetByName
+    intent: Get one SQL pool replication link
+    question: How do I look up a single replication link by its ID?
+  phrasing_ops: 2
   slug: microsoft-azure-synapse-analytics-sqlpools-replicationlinks-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The SqlPools, RestorePoints API from Azure Synapse Analytics — 2 operation(s) for sqlpools, restorepoints.
   name: Azure Synapse Analytics SqlPools, RestorePoints API
+  phrasing_intents:
+  - id: SqlPoolRestorePoints_Create
+    intent: Create a restore point for a SQL pool
+    question: How do I create a restore point on a Synapse SQL pool?
+  - id: SqlPoolRestorePoints_Get
+    intent: Get a SQL pool restore point
+    question: What are the details of a restore point on my SQL pool?
+  - id: SqlPoolRestorePoints_Delete
+    intent: Delete a SQL pool restore point
+    question: How do I delete a restore point from a SQL pool?
+  phrasing_ops: 3
   slug: microsoft-azure-synapse-analytics-sqlpools-restorepoints-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The SqlPools, Schemas API from Azure Synapse Analytics — 3 operation(s) for sqlpools, schemas.
   name: Azure Synapse Analytics SqlPools, Schemas API
+  phrasing_intents:
+  - id: SqlPoolSchemas_List
+    intent: List schemas of a SQL pool
+    question: Which schemas exist in my Synapse SQL pool?
+  - id: SqlPoolVulnerabilityAssessments_List
+    intent: List vulnerability assessment policies of a SQL pool
+    question: What vulnerability assessment policies are set on my SQL pool?
+  - id: SqlPoolVulnerabilityAssessmentScans_List
+    intent: List vulnerability assessment scans of a SQL pool
+    question: What vulnerability assessment scans have run on my SQL pool?
+  phrasing_ops: 3
   slug: microsoft-azure-synapse-analytics-sqlpools-schemas-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The SqlPools, SecurityAlertPolicies API from Azure Synapse Analytics — 2 operation(s) for sqlpools, securityalertpolicies.
   name: Azure Synapse Analytics SqlPools, SecurityAlertPolicies API
+  phrasing_intents:
+  - id: SqlPoolSecurityAlertPolicies_List
+    intent: List a SQL pool's security alert policies
+    question: Which security alert policies are configured on my Synapse SQL pool?
+  - id: SqlPoolSecurityAlertPolicies_Get
+    intent: Get a SQL pool's security alert policy
+    question: What email alerts are set for a SQL pool's threat detection?
+  - id: SqlPoolSecurityAlertPolicies_CreateOrUpdate
+    intent: Create or update a SQL pool's security alert policy
+    question: How do I turn on threat detection alerting for a Synapse SQL pool?
+  phrasing_ops: 3
   slug: microsoft-azure-synapse-analytics-sqlpools-securityalertpolicies-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
@@ -215,242 +558,863 @@ apis:
   baseurl_source: declared
   description: The SqlPools, SqlPoolColumns API from Azure Synapse Analytics — 1 operation(s) for sqlpools, sqlpoolcolumns.
   name: Azure Synapse Analytics SqlPools, SqlPoolColumns API
+  phrasing_intents:
+  - id: SqlPoolColumns_Get
+    intent: Get a column in a SQL pool table
+    question: What data type and nullability does a column have in a Synapse SQL pool?
+  phrasing_ops: 1
   slug: microsoft-azure-synapse-analytics-sqlpools-sqlpoolcolumns-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The SqlPools, SqlPoolSchemas API from Azure Synapse Analytics — 1 operation(s) for sqlpools, sqlpoolschemas.
   name: Azure Synapse Analytics SqlPools, SqlPoolSchemas API
+  phrasing_intents:
+  - id: SqlPoolSchemas_Get
+    intent: Get a SQL pool schema
+    question: How do I read the definition of a schema in a Synapse SQL pool?
+  phrasing_ops: 1
   slug: microsoft-azure-synapse-analytics-sqlpools-sqlpoolschemas-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The SqlPools, SqlPoolTables API from Azure Synapse Analytics — 1 operation(s) for sqlpools, sqlpooltables.
   name: Azure Synapse Analytics SqlPools, SqlPoolTables API
+  phrasing_intents:
+  - id: SqlPoolTables_Get
+    intent: Get a SQL pool table
+    question: What are the details of a table in a Synapse SQL pool?
+  phrasing_ops: 1
   slug: microsoft-azure-synapse-analytics-sqlpools-sqlpooltables-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The SqlPools, SqlPoolUserActivities API from Azure Synapse Analytics — 1 operation(s) for sqlpools, sqlpooluseractivities.
   name: Azure Synapse Analytics SqlPools, SqlPoolUserActivities API
+  phrasing_intents:
+  - id: SqlPoolDataWarehouseUserActivities_Get
+    intent: Get a SQL pool user activity
+    question: Which queries are currently running or suspended in my Synapse SQL pool?
+  phrasing_ops: 1
   slug: microsoft-azure-synapse-analytics-sqlpools-sqlpooluseractivities-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The SqlPools, SqlPoolVulnerabilityAssesmentRuleBaselines API from Azure Synapse Analytics — 1 operation(s) for sqlpools, sqlpoolvulnerabilityassesmentrulebaselines.
   name: Azure Synapse Analytics SqlPools, SqlPoolVulnerabilityAssesmentRuleBaselines API
+  phrasing_intents:
+  - id: SqlPoolVulnerabilityAssessmentRuleBaselines_Get
+    intent: Get a SQL pool vulnerability rule baseline
+    question: What baseline does a SQL pool vulnerability assessment rule have?
+  phrasing_ops: 1
   slug: microsoft-azure-synapse-analytics-sqlpools-sqlpoolvulnerabilityassesmentrulebaselines-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The SqlPools,SqlPoolVulnerabilityAssessmentScans API from Azure Synapse Analytics — 1 operation(s) for sqlpools,sqlpoolvulnerabilityassessmentscans.
   name: Azure Synapse Analytics Sql Pools,Sql Pool Vulnerability Assessment Scans API
+  phrasing_intents:
+  - id: SqlPoolVulnerabilityAssessmentScans_Get
+    intent: Get a SQL pool vulnerability scan
+    question: How do I see the results of one vulnerability scan on a Synapse SQL pool?
+  phrasing_ops: 1
   slug: microsoft-azure-synapse-analytics-sqlpools-sqlpoolvulnerabilityassessmentscans-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The SqlPools, Tables API from Azure Synapse Analytics — 2 operation(s) for sqlpools, tables.
   name: Azure Synapse Analytics SqlPools, Tables API
+  phrasing_intents:
+  - id: SqlPoolTables_ListBySchema
+    intent: List tables in a SQL pool schema
+    question: Which tables exist in a schema of my Synapse SQL pool?
+  - id: SqlPoolTableColumns_ListByTableName
+    intent: List columns of a SQL pool table
+    question: What columns does a table in my Synapse SQL pool have?
+  phrasing_ops: 2
   slug: microsoft-azure-synapse-analytics-sqlpools-tables-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The SqlPools, TransparentDataEncryption API from Azure Synapse Analytics — 2 operation(s) for sqlpools, transparentdataencryption.
   name: Azure Synapse Analytics SqlPools, TransparentDataEncryption API
+  phrasing_intents:
+  - id: SqlPoolTransparentDataEncryptions_Get
+    intent: Get a SQL pool's TDE configuration
+    question: Is transparent data encryption enabled on my Synapse SQL pool?
+  - id: SqlPoolTransparentDataEncryptions_CreateOrUpdate
+    intent: Enable or change a SQL pool's TDE
+    question: How do I turn on transparent data encryption for a Synapse SQL pool?
+  - id: SqlPoolTransparentDataEncryptions_List
+    intent: List a SQL pool's TDE configurations
+    question: Which TDE configurations exist for a Synapse SQL pool?
+  phrasing_ops: 3
   slug: microsoft-azure-synapse-analytics-sqlpools-transparentdataencryption-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The SqlPools, Usages API from Azure Synapse Analytics — 1 operation(s) for sqlpools, usages.
   name: Azure Synapse Analytics SqlPools, Usages API
+  phrasing_intents:
+  - id: SqlPoolUsages_List
+    intent: Get usage of a SQL pool
+    question: How much compute and storage is my Synapse SQL pool using?
+  phrasing_ops: 1
   slug: microsoft-azure-synapse-analytics-sqlpools-usages-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The SqlPools, VulnerabilityAssessments API from Azure Synapse Analytics — 1 operation(s) for sqlpools, vulnerabilityassessments.
   name: Azure Synapse Analytics SqlPools, VulnerabilityAssessments API
+  phrasing_intents:
+  - id: SqlPoolVulnerabilityAssessments_Get
+    intent: Get a SQL pool's vulnerability assessment
+    question: What does the vulnerability assessment on my Synapse SQL pool look like?
+  - id: SqlPoolVulnerabilityAssessments_CreateOrUpdate
+    intent: Create or update a SQL pool's vulnerability assessment
+    question: How do I turn on vulnerability assessment for a Synapse SQL pool?
+  - id: SqlPoolVulnerabilityAssessments_Delete
+    intent: Remove a SQL pool's vulnerability assessment
+    question: How do I disable the vulnerability assessment on a Synapse SQL pool?
+  phrasing_ops: 3
   slug: microsoft-azure-synapse-analytics-sqlpools-vulnerabilityassessments-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The SqlPools, VulnerabilityAssessmentScansExecute API from Azure Synapse Analytics — 1 operation(s) for sqlpools, vulnerabilityassessmentscansexecute.
   name: Azure Synapse Analytics SqlPools, VulnerabilityAssessmentScansExecute API
+  phrasing_intents:
+  - id: SqlPoolVulnerabilityAssessmentScans_InitiateScan
+    intent: Start a SQL pool vulnerability scan
+    question: How do I kick off a vulnerability assessment scan on a Synapse SQL pool?
+  phrasing_ops: 1
   slug: microsoft-azure-synapse-analytics-sqlpools-vulnerabilityassessmentscansexecute-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The SqlPools, VulnerabilityAssessmentScansExport API from Azure Synapse Analytics — 1 operation(s) for sqlpools, vulnerabilityassessmentscansexport.
   name: Azure Synapse Analytics SqlPools, VulnerabilityAssessmentScansExport API
+  phrasing_intents:
+  - id: SqlPoolVulnerabilityAssessmentScans_Export
+    intent: Export a SQL pool vulnerability scan report
+    question: How do I turn a Synapse vulnerability scan result into a readable report?
+  phrasing_ops: 1
   slug: microsoft-azure-synapse-analytics-sqlpools-vulnerabilityassessmentscansexport-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The SqlPools, WorkloadClassifiers API from Azure Synapse Analytics — 2 operation(s) for sqlpools, workloadclassifiers.
   name: Azure Synapse Analytics SqlPools, WorkloadClassifiers API
+  phrasing_intents:
+  - id: SqlPoolWorkloadClassifier_Get
+    intent: Get a SQL pool workload classifier
+    question: What does a particular workload classifier on my Synapse SQL pool do?
+  - id: SqlPoolWorkloadClassifier_CreateOrUpdate
+    intent: Create or update a SQL pool workload classifier
+    question: How do I create a classifier that routes queries by user or application?
+  - id: SqlPoolWorkloadClassifier_Delete
+    intent: Remove a SQL pool workload classifier
+    question: How do I remove a workload classifier from a SQL pool workload group?
+  - id: SqlPoolWorkloadClassifier_List
+    intent: List workload classifiers on a SQL pool workload group
+    question: Which classifiers are defined on a workload group of my SQL pool?
+  phrasing_ops: 4
   slug: microsoft-azure-synapse-analytics-sqlpools-workloadclassifiers-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The SqlPools, WorkloadGroups API from Azure Synapse Analytics — 2 operation(s) for sqlpools, workloadgroups.
   name: Azure Synapse Analytics SqlPools, WorkloadGroups API
+  phrasing_intents:
+  - id: SqlPoolWorkloadGroup_Get
+    intent: Get a SQL pool's workload group
+    question: What are the settings of a workload group in my Synapse SQL pool?
+  - id: SqlPoolWorkloadGroup_CreateOrUpdate
+    intent: Create or update a SQL pool workload group
+    question: How do I create a new workload group in a Synapse SQL pool?
+  - id: SqlPoolWorkloadGroup_Delete
+    intent: Remove a SQL pool workload group
+    question: How do I delete a workload group from a Synapse SQL pool?
+  - id: SqlPoolWorkloadGroup_List
+    intent: List a SQL pool's workload groups
+    question: Which workload groups exist in my Synapse SQL pool?
+  phrasing_ops: 4
   slug: microsoft-azure-synapse-analytics-sqlpools-workloadgroups-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Subscriptions API from Azure Synapse Analytics — 1 operation(s) for subscriptions.
   name: Azure Synapse Analytics Subscriptions API
+  phrasing_intents:
+  - id: WorkspaceManagedIdentitySqlControlSettings_Get
+    intent: Get Synapse managed identity SQL control settings
+    question: What SQL control settings does my Synapse workspace use for its managed identity?
+  - id: WorkspaceManagedIdentitySqlControlSettings_CreateOrUpdate
+    intent: Set Synapse managed identity SQL control settings
+    question: How do I change the SQL control settings Synapse uses for its managed identity?
+  phrasing_ops: 2
   slug: microsoft-azure-synapse-analytics-subscriptions-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The WorkspaceAzureADOnlyAuthentications API from Azure Synapse Analytics — 2 operation(s) for workspaceazureadonlyauthentications.
-  name: Azure Synapse Analytics Workspace Azure AD Only Authentications API
-  slug: microsoft-azure-synapse-analytics-workspaceazureadonlyauthentications-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The WorkspaceManagedSqlServer API from Azure Synapse Analytics — 2 operation(s) for workspacemanagedsqlserver.
   name: Azure Synapse Analytics Workspace Managed Sql Server API
+  phrasing_intents:
+  - id: WorkspaceManagedSqlServerRecoverableSqlPools_List
+    intent: List recoverable SQL pools on a managed server
+    question: Which SQL pools on my Synapse workspace can be recovered after deletion?
+  - id: WorkspaceManagedSqlServerRecoverableSqlPools_Get
+    intent: Get a recoverable SQL pool
+    question: Can I look up one recoverable SQL pool by name?
+  phrasing_ops: 2
   slug: microsoft-azure-synapse-analytics-workspacemanagedsqlserver-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The WorkspaceManagedSqlServer, BlobAuditing API from Azure Synapse Analytics — 4 operation(s) for workspacemanagedsqlserver, blobauditing.
   name: Azure Synapse Analytics WorkspaceManagedSqlServer, BlobAuditing API
+  phrasing_intents:
+  - id: WorkspaceManagedSqlServerBlobAuditingPolicies_Get
+    intent: Get a workspace SQL server's blob auditing policy
+    question: How do I read the blob auditing policy on a Synapse workspace SQL server?
+  - id: WorkspaceManagedSqlServerBlobAuditingPolicies_CreateOrUpdate
+    intent: Create or update a SQL server's blob auditing policy
+    question: How do I enable blob auditing on a Synapse workspace SQL server?
+  - id: WorkspaceManagedSqlServerBlobAuditingPolicies_ListByWorkspace
+    intent: List a workspace SQL server's blob auditing policies
+    question: Which blob auditing policies exist on my Synapse workspace SQL server?
+  - id: WorkspaceManagedSqlServerExtendedBlobAuditingPolicies_Get
+    intent: Get a SQL server's extended blob auditing policy
+    question: What storage account and retention does my SQL server auditing use?
+  - id: WorkspaceManagedSqlServerExtendedBlobAuditingPolicies_CreateOrUpdate
+    intent: Create or update extended blob auditing policy
+    question: How do I turn on extended auditing for a Synapse workspace's managed SQL server?
+  - id: WorkspaceManagedSqlServerExtendedBlobAuditingPolicies_ListByWorkspace
+    intent: List extended blob auditing policies for a SQL server
+    question: Which auditing policies exist for a Synapse SQL workspace?
+  phrasing_ops: 6
   slug: microsoft-azure-synapse-analytics-workspacemanagedsqlserver-blobauditing-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The WorkspaceManagedSqlServer, DedicatedSQLminimalTlsSettings API from Azure Synapse Analytics — 2 operation(s) for workspacemanagedsqlserver, dedicatedsqlminimaltlssettings.
   name: Azure Synapse Analytics WorkspaceManagedSqlServer, DedicatedSQLminimalTlsSettings API
+  phrasing_intents:
+  - id: WorkspaceManagedSqlServerDedicatedSQLMinimalTlsSettings_Update
+    intent: Update a workspace's minimal TLS settings
+    question: How do I raise the minimum TLS version for a Synapse workspace?
+  - id: WorkspaceManagedSqlServerDedicatedSQLMinimalTlsSettings_Get
+    intent: Get a workspace's minimal TLS settings
+    question: What TLS minimum version does my Synapse workspace require?
+  - id: WorkspaceManagedSqlServerDedicatedSQLMinimalTlsSettings_List
+    intent: List a workspace's minimal TLS settings
+    question: Which minimal TLS settings exist for my Synapse workspace?
+  phrasing_ops: 3
   slug: microsoft-azure-synapse-analytics-workspacemanagedsqlserver-dedicatedsqlminimaltlssettings-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The WorkspaceManagedSqlServer, SecurityAlertPolicies API from Azure Synapse Analytics — 2 operation(s) for workspacemanagedsqlserver, securityalertpolicies.
   name: Azure Synapse Analytics WorkspaceManagedSqlServer, SecurityAlertPolicies API
+  phrasing_intents:
+  - id: WorkspaceManagedSqlServerSecurityAlertPolicy_Get
+    intent: Get a managed SQL server's threat detection policy
+    question: Is threat detection enabled on my Synapse managed SQL server?
+  - id: WorkspaceManagedSqlServerSecurityAlertPolicy_CreateOrUpdate
+    intent: Set a managed SQL server's threat detection policy
+    question: How do I set up threat detection on the managed SQL server of a Synapse workspace?
+  - id: WorkspaceManagedSqlServerSecurityAlertPolicy_List
+    intent: List a managed SQL server's threat detection policies
+    question: Which threat detection policies exist on my managed SQL server?
+  phrasing_ops: 3
   slug: microsoft-azure-synapse-analytics-workspacemanagedsqlserver-securityalertpolicies-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The WorkspaceManagedSqlServer, ServerEncryptionProtector API from Azure Synapse Analytics — 3 operation(s) for workspacemanagedsqlserver, serverencryptionprotector.
   name: Azure Synapse Analytics WorkspaceManagedSqlServer, ServerEncryptionProtector API
+  phrasing_intents:
+  - id: WorkspaceManagedSqlServerEncryptionProtector_Get
+    intent: Get a workspace SQL server's encryption protector
+    question: What encryption protector is protecting my Synapse workspace's managed SQL server?
+  - id: WorkspaceManagedSqlServerEncryptionProtector_CreateOrUpdate
+    intent: Set or update a workspace SQL server's encryption protector
+    question: How do I change the encryption protector on my Synapse workspace?
+  - id: WorkspaceManagedSqlServerEncryptionProtector_List
+    intent: List encryption protectors on a workspace SQL server
+    question: Which encryption protectors exist for my Synapse workspace's managed SQL server?
+  - id: WorkspaceManagedSqlServerEncryptionProtector_Revalidate
+    intent: Revalidate a workspace SQL server's encryption protector
+    question: How do I revalidate an existing encryption protector on my Synapse workspace?
+  phrasing_ops: 4
   slug: microsoft-azure-synapse-analytics-workspacemanagedsqlserver-serverencryptionprotector-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The WorkspaceManagedSqlServer, ServerVulnerabilityAssessments API from Azure Synapse Analytics — 2 operation(s) for workspacemanagedsqlserver, servervulnerabilityassessments.
   name: Azure Synapse Analytics WorkspaceManagedSqlServer, ServerVulnerabilityAssessments API
+  phrasing_intents:
+  - id: WorkspaceManagedSqlServerVulnerabilityAssessments_Get
+    intent: Get a Synapse workspace's vulnerability assessment
+    question: What are the vulnerability assessment settings for my Synapse workspace?
+  - id: WorkspaceManagedSqlServerVulnerabilityAssessments_CreateOrUpdate
+    intent: Create or update a workspace vulnerability assessment
+    question: How do I create or replace a vulnerability assessment on a Synapse workspace?
+  - id: WorkspaceManagedSqlServerVulnerabilityAssessments_Delete
+    intent: Remove a Synapse workspace vulnerability assessment
+    question: How do I disable vulnerability assessment on my Synapse workspace?
+  - id: WorkspaceManagedSqlServerVulnerabilityAssessments_List
+    intent: List vulnerability assessments for a Synapse workspace
+    question: Which vulnerability assessment policies are set on my Synapse workspace?
+  phrasing_ops: 4
   slug: microsoft-azure-synapse-analytics-workspacemanagedsqlserver-servervulnerabilityassessments-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The WorkspaceManagedSqlServer, sqlUsages API from Azure Synapse Analytics — 1 operation(s) for workspacemanagedsqlserver, sqlusages.
   name: Azure Synapse Analytics WorkspaceManagedSqlServer, sqlUsages API
+  phrasing_intents:
+  - id: WorkspaceManagedSqlServerUsages_List
+    intent: List SQL usage metrics for a Synapse workspace
+    question: How much SQL compute is my Synapse workspace using?
+  phrasing_ops: 1
   slug: microsoft-azure-synapse-analytics-workspacemanagedsqlserver-sqlusages-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The Private Endpoint Connections API from Azure Synapse Analytics — 4 operation(s) for private endpoint connections.
-  name: Azure Synapse Analytics Private Endpoint Connections API
-  slug: microsoft-azure-synapse-analytics-private-endpoint-connections-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The SQL Pools API from Azure Synapse Analytics — 4 operation(s) for sql pools.
-  name: Azure Synapse Analytics SQL Pools API
-  slug: microsoft-azure-synapse-analytics-sql-pools-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The AzureADOnlyAuthentications API from Azure Synapse Analytics, for azureadonlyauthentications.
   name: Azure Synapse Analytics Azure AD Only Authentications API
+  phrasing_intents:
+  - id: AzureADOnlyAuthentications_List
+    intent: List Azure AD-only auth settings for a workspace
+    question: Which Azure AD-only authentication settings are configured on my Synapse workspace?
+  - id: AzureADOnlyAuthentications_Get
+    intent: Get an Azure AD-only auth setting
+    question: What does a specific Azure AD-only auth setting on my workspace contain?
+  - id: AzureADOnlyAuthentications_Create
+    intent: Create or update an Azure AD-only auth setting
+    question: How do I enforce Azure AD-only authentication on a Synapse workspace?
+  phrasing_ops: 3
   slug: microsoft-azure-synapse-analytics-azureadonlyauthentications-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Credential API from Azure Synapse Analytics, for credential.
   name: Azure Synapse Analytics Credential API
+  phrasing_intents:
+  - id: Credential_GetCredentialsByWorkspace
+    intent: List credentials in a Synapse workspace
+    question: Which credentials are defined in my Synapse workspace?
+  - id: Credential_GetCredential
+    intent: Get a Synapse credential
+    question: What type and properties does a specific credential have?
+  - id: Credential_CreateOrUpdateCredential
+    intent: Create or update a Synapse credential
+    question: How do I create a new credential for a linked service?
+  - id: Credential_DeleteCredential
+    intent: Delete a Synapse credential
+    question: How do I remove a credential I no longer use?
+  - id: Credential_RenameCredential
+    intent: Rename a Synapse credential
+    question: Can I rename an existing credential?
+  phrasing_ops: 5
   slug: microsoft-azure-synapse-analytics-credential-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The DataFlow API from Azure Synapse Analytics, for dataflow.
   name: Azure Synapse Analytics Data Flow API
+  phrasing_intents:
+  - id: DataFlow_GetDataFlowsByWorkspace
+    intent: List data flows in a workspace
+    question: Which data flows exist in my Synapse workspace?
+  - id: DataFlow_GetDataFlow
+    intent: Get a data flow
+    question: How do I read the definition of one data flow?
+  - id: DataFlow_CreateOrUpdateDataFlow
+    intent: Create or update a data flow
+    question: How do I create a new data flow for data transformation?
+  - id: DataFlow_DeleteDataFlow
+    intent: Delete a data flow
+    question: How do I delete a data flow I no longer need?
+  - id: DataFlow_RenameDataFlow
+    intent: Rename a data flow
+    question: How do I rename an existing data flow?
+  phrasing_ops: 5
   slug: microsoft-azure-synapse-analytics-dataflow-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The DataFlowDebugSession API from Azure Synapse Analytics, for dataflowdebugsession.
   name: Azure Synapse Analytics Data Flow Debug Session API
+  phrasing_intents:
+  - id: DataFlowDebugSession_QueryDataFlowDebugSessionsByWorkspace
+    intent: List active data flow debug sessions
+    question: Which data flow debug sessions are currently active in my Synapse workspace?
+  - id: DataFlowDebugSession_CreateDataFlowDebugSession
+    intent: Start a data flow debug session
+    question: How do I start a debug session to test a data flow transformation interactively?
+  - id: DataFlowDebugSession_AddDataFlow
+    intent: Add a data flow to a debug session
+    question: How do I attach a data flow and its datasets to an existing debug session?
+  - id: DataFlowDebugSession_DeleteDataFlowDebugSession
+    intent: Delete a data flow debug session
+    question: How do I end and delete a data flow debug session I no longer need?
+  - id: DataFlowDebugSession_ExecuteCommand
+    intent: Run a debug command on a data flow
+    question: How do I send a debug command to a data flow inside a debug session?
+  phrasing_ops: 5
   slug: microsoft-azure-synapse-analytics-dataflowdebugsession-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Dataset API from Azure Synapse Analytics, for dataset.
   name: Azure Synapse Analytics Dataset API
+  phrasing_intents:
+  - id: Dataset_GetDatasetsByWorkspace
+    intent: List datasets in a Synapse workspace
+    question: Which datasets are defined in my Synapse workspace?
+  - id: Dataset_GetDataset
+    intent: Get a dataset definition
+    question: What type and location does a specific dataset have?
+  - id: Dataset_CreateOrUpdateDataset
+    intent: Create or update a dataset
+    question: How do I define a new dataset pointing at a data store?
+  - id: Dataset_DeleteDataset
+    intent: Delete a dataset
+    question: Can I remove a dataset I no longer use?
+  - id: Dataset_RenameDataset
+    intent: Rename a dataset
+    question: How do I rename an existing dataset?
+  phrasing_ops: 5
   slug: microsoft-azure-synapse-analytics-dataset-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The Git Integration API from Azure Synapse Analytics, for git integration.
-  name: Azure Synapse Analytics Git Integration API
-  slug: microsoft-azure-synapse-analytics-git-integration-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The KqlScripts API from Azure Synapse Analytics, for kqlscripts.
   name: Azure Synapse Analytics Kql Scripts API
+  phrasing_intents:
+  - id: KqlScripts_GetAll
+    intent: List KQL scripts in the workspace
+    question: Which Kusto Query Language scripts are saved in my Synapse workspace?
+  - id: KqlScript_GetByName
+    intent: Get a KQL script by name
+    question: How do I read the text of one saved KQL script?
+  - id: KqlScript_CreateOrUpdate
+    intent: Create or update a KQL script
+    question: How do I save a new Kusto query script to the workspace?
+  - id: KqlScript_DeleteByName
+    intent: Delete a KQL script
+    question: How do I delete a Kusto query script I no longer need?
+  - id: KqlScript_Rename
+    intent: Rename a KQL script
+    question: How do I rename a saved Kusto query script?
+  phrasing_ops: 5
   slug: microsoft-azure-synapse-analytics-kqlscripts-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The KustoPools API from Azure Synapse Analytics, for kustopools.
   name: Azure Synapse Analytics Kusto Pools API
+  phrasing_intents:
+  - id: KustoPools_ListByWorkspace
+    intent: List Kusto pools in a Synapse workspace
+    question: Which Kusto pools exist in my Synapse workspace?
+  - id: KustoPools_Get
+    intent: Get a Kusto pool
+    question: What are the details of one Kusto pool?
+  - id: KustoPools_CreateOrUpdate
+    intent: Create or replace a Kusto pool
+    question: How do I create a Kusto pool for real-time telemetry analytics?
+  - id: KustoPools_Update
+    intent: Update a Kusto pool
+    question: Can I change the SKU of an existing Kusto pool?
+  - id: KustoPools_Delete
+    intent: Delete a Kusto pool
+    question: Can I delete a Kusto pool I no longer need?
+  phrasing_ops: 5
   slug: microsoft-azure-synapse-analytics-kustopools-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Library API from Azure Synapse Analytics, for library.
   name: Azure Synapse Analytics Library API
+  phrasing_intents:
+  - id: Library_List
+    intent: List the workspace's uploaded libraries
+    question: Which JAR files and Python wheels have I uploaded to Synapse?
+  - id: Library_Get
+    intent: Get a library resource
+    question: How do I fetch the contents of one uploaded library?
+  - id: Library_Append
+    intent: Upload or append to a library resource
+    question: How do I upload a JAR file to Synapse?
+  - id: Library_Delete
+    intent: Delete a library resource
+    question: How do I remove an uploaded library?
+  - id: Library_Flush
+    intent: Flush a library resource
+    question: How do I finalize an uploaded library?
+  phrasing_ops: 5
   slug: microsoft-azure-synapse-analytics-library-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The LinkConnection API from Azure Synapse Analytics, for linkconnection.
   name: Azure Synapse Analytics Link Connection API
+  phrasing_intents:
+  - id: LinkConnection_ListByWorkspace
+    intent: List Synapse Link connections
+    question: Which Synapse Link connections exist in my workspace?
+  - id: LinkConnection_Get
+    intent: Get a Synapse Link connection
+    question: How do I view the configuration of one link connection?
+  - id: LinkConnection_CreateOrUpdate
+    intent: Create or update a Synapse Link connection
+    question: How do I set up a new link connection for real-time replication?
+  - id: LinkConnection_Delete
+    intent: Delete a Synapse Link connection
+    question: How do I remove a link connection I no longer need?
+  - id: LinkConnection_Start
+    intent: Start a Synapse Link connection
+    question: How do I begin data replication on a link connection?
+  - id: LinkConnection_Stop
+    intent: Stop a Synapse Link connection
+    question: How do I pause a link connection without deleting it?
+  - id: LinkConnection_GetDetailedStatus
+    intent: Get detailed status of a link connection
+    question: What is the detailed status of a link connection?
+  - id: LinkConnection_ListLinkTables
+    intent: List tables replicated by a link connection
+    question: Which tables are being replicated by a link connection?
+  phrasing_ops: 8
   slug: microsoft-azure-synapse-analytics-linkconnection-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The LinkedService API from Azure Synapse Analytics, for linkedservice.
   name: Azure Synapse Analytics Linked Service API
+  phrasing_intents:
+  - id: LinkedService_GetLinkedServicesByWorkspace
+    intent: List linked services in the workspace
+    question: Which linked services connect my Synapse workspace to data sources?
+  - id: LinkedService_GetLinkedService
+    intent: Get a linked service
+    question: How do I view the connection details of one linked service?
+  - id: LinkedService_CreateOrUpdateLinkedService
+    intent: Create or update a linked service
+    question: How do I add a new linked service to connect to a storage account?
+  - id: LinkedService_DeleteLinkedService
+    intent: Delete a linked service
+    question: How do I remove a linked service I no longer use?
+  - id: LinkedService_RenameLinkedService
+    intent: Rename a linked service
+    question: How do I rename a linked service?
+  phrasing_ops: 5
   slug: microsoft-azure-synapse-analytics-linkedservice-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The ManagedPrivateEndpoints API from Azure Synapse Analytics, for managedprivateendpoints.
   name: Azure Synapse Analytics Managed Private Endpoints API
+  phrasing_intents:
+  - id: ManagedPrivateEndpoints_List
+    intent: List managed private endpoints
+    question: Which managed private endpoints exist in my Synapse managed virtual network?
+  - id: ManagedPrivateEndpoints_Get
+    intent: Get a managed private endpoint
+    question: What are the details of one managed private endpoint?
+  - id: ManagedPrivateEndpoints_Create
+    intent: Create a managed private endpoint
+    question: How do I attach a private endpoint to a managed virtual network?
+  - id: ManagedPrivateEndpoints_Delete
+    intent: Delete a managed private endpoint
+    question: Can I remove a managed private endpoint from a managed VNet?
+  phrasing_ops: 4
   slug: microsoft-azure-synapse-analytics-managedprivateendpoints-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Monitoring API from Azure Synapse Analytics, for monitoring.
   name: Azure Synapse Analytics Monitoring API
+  phrasing_intents:
+  - id: Monitoring_GetSparkJobList
+    intent: List Spark applications in the workspace
+    question: Which Spark applications are running in my Synapse workspace?
+  - id: Monitoring_GetSqlJobQueryString
+    intent: Get the SQL query string for a workspace
+    question: What SQL query string is running in my Synapse workspace?
+  phrasing_ops: 2
   slug: microsoft-azure-synapse-analytics-monitoring-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Notebook API from Azure Synapse Analytics, for notebook.
   name: Azure Synapse Analytics Notebook API
+  phrasing_intents:
+  - id: Notebook_GetNotebooksByWorkspace
+    intent: List notebooks in the workspace
+    question: Which notebooks exist in my Synapse workspace?
+  - id: Notebook_GetNotebookSummaryByWorkSpace
+    intent: Summarize notebooks in the workspace
+    question: Can I get a quick summary of all notebooks without their full content?
+  - id: Notebook_GetNotebook
+    intent: Get a notebook's definition
+    question: How do I read the full definition of one notebook?
+  - id: Notebook_CreateOrUpdateNotebook
+    intent: Create or update a notebook
+    question: How do I create a new notebook in Synapse?
+  - id: Notebook_DeleteNotebook
+    intent: Delete a notebook
+    question: How do I delete a notebook from the workspace?
+  - id: Notebook_RenameNotebook
+    intent: Rename a notebook
+    question: How do I rename an existing notebook?
+  phrasing_ops: 6
   slug: microsoft-azure-synapse-analytics-notebook-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Pipeline API from Azure Synapse Analytics, for pipeline.
   name: Azure Synapse Analytics Pipeline API
+  phrasing_intents:
+  - id: Pipeline_GetPipelinesByWorkspace
+    intent: List pipelines in a Synapse workspace
+    question: Which data integration pipelines exist in my Synapse workspace?
+  - id: Pipeline_GetPipeline
+    intent: Get a pipeline's definition
+    question: What activities and settings does a specific pipeline have?
+  - id: Pipeline_CreateOrUpdatePipeline
+    intent: Create or update a pipeline
+    question: How do I create a new data integration pipeline?
+  - id: Pipeline_DeletePipeline
+    intent: Delete a pipeline
+    question: How do I delete a pipeline I no longer need?
+  - id: Pipeline_RenamePipeline
+    intent: Rename a pipeline
+    question: Can I rename an existing pipeline?
+  - id: Pipeline_CreatePipelineRun
+    intent: Run a pipeline
+    question: How do I trigger a pipeline to run?
+  phrasing_ops: 6
   slug: microsoft-azure-synapse-analytics-pipeline-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: The Role Assignments API from Azure Synapse Analytics, for role assignments.
-  name: Azure Synapse Analytics Role Assignments API
-  slug: microsoft-azure-synapse-analytics-role-assignments-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The SparkBatch API from Azure Synapse Analytics, for sparkbatch.
   name: Azure Synapse Analytics Spark Batch API
+  phrasing_intents:
+  - id: SparkBatch_GetSparkBatchJobs
+    intent: List Spark batch jobs in a pool
+    question: Which Spark batch jobs are running on a Synapse Spark pool?
+  - id: SparkBatch_CreateSparkBatchJob
+    intent: Submit a Spark batch job
+    question: How do I run a Spark job on a Synapse Spark pool?
+  - id: SparkBatch_GetSparkBatchJob
+    intent: Get a Spark batch job
+    question: What is the status of one Spark batch job?
+  - id: SparkBatch_CancelSparkBatchJob
+    intent: Cancel a Spark batch job
+    question: How do I stop a Spark job that is still running?
+  phrasing_ops: 4
   slug: microsoft-azure-synapse-analytics-sparkbatch-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The SparkConfiguration API from Azure Synapse Analytics, for sparkconfiguration.
   name: Azure Synapse Analytics Spark Configuration API
+  phrasing_intents:
+  - id: SparkConfiguration_GetSparkConfigurationsByWorkspace
+    intent: List Spark configurations in the workspace
+    question: Which Spark configurations are available in my Synapse workspace?
+  - id: SparkConfiguration_GetSparkConfiguration
+    intent: Get a Spark configuration
+    question: How do I read the Spark properties of one configuration?
+  - id: SparkConfiguration_CreateOrUpdateSparkConfiguration
+    intent: Create or update a Spark configuration
+    question: How do I create a Spark configuration with custom Spark properties?
+  - id: SparkConfiguration_DeleteSparkConfiguration
+    intent: Delete a Spark configuration
+    question: How do I delete a Spark configuration I no longer use?
+  - id: SparkConfiguration_RenameSparkConfiguration
+    intent: Rename a Spark configuration
+    question: How do I rename a Spark configuration?
+  phrasing_ops: 5
   slug: microsoft-azure-synapse-analytics-sparkconfiguration-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The SparkJobDefinition API from Azure Synapse Analytics, for sparkjobdefinition.
   name: Azure Synapse Analytics Spark Job Definition API
+  phrasing_intents:
+  - id: SparkJobDefinition_GetSparkJobDefinitionsByWorkspace
+    intent: List Spark job definitions
+    question: Which Spark job definitions exist in my Synapse workspace?
+  - id: SparkJobDefinition_GetSparkJobDefinition
+    intent: Get a Spark job definition
+    question: How do I view the configuration of one Spark job definition?
+  - id: SparkJobDefinition_CreateOrUpdateSparkJobDefinition
+    intent: Create or update a Spark job definition
+    question: How do I create a reusable Spark job definition for batch jobs?
+  - id: SparkJobDefinition_DeleteSparkJobDefinition
+    intent: Delete a Spark job definition
+    question: How do I remove a Spark job definition I no longer use?
+  - id: SparkJobDefinition_RenameSparkJobDefinition
+    intent: Rename a Spark job definition
+    question: How do I rename a Spark job definition?
+  - id: SparkJobDefinition_ExecuteSparkJobDefinition
+    intent: Execute a Spark job definition
+    question: How do I run a Spark job definition as a batch job?
+  - id: SparkJobDefinition_DebugSparkJobDefinition
+    intent: Debug a Spark job definition
+    question: How do I debug a Spark job definition before running it?
+  phrasing_ops: 7
   slug: microsoft-azure-synapse-analytics-sparkjobdefinition-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The SparkSession API from Azure Synapse Analytics, for sparksession.
   name: Azure Synapse Analytics Spark Session API
+  phrasing_intents:
+  - id: SparkSession_GetSparkSessions
+    intent: List Spark sessions in a pool
+    question: Which Spark sessions are running on my Synapse Spark pool?
+  - id: SparkSession_CreateSparkSession
+    intent: Create a Spark session
+    question: How do I start a new Spark session on a Synapse Spark pool?
+  - id: SparkSession_GetSparkSession
+    intent: Get a Spark session
+    question: What are the details of one Spark session?
+  - id: SparkSession_CancelSparkSession
+    intent: Cancel a Spark session
+    question: How do I stop a running Spark session?
+  - id: SparkSession_GetSparkStatements
+    intent: List statements in a Spark session
+    question: What statements have been run in a Spark session?
+  - id: SparkSession_CreateSparkStatement
+    intent: Run a statement in a Spark session
+    question: How do I run a Spark code snippet in an existing session?
+  - id: SparkSession_CancelSparkStatement
+    intent: Cancel a statement in a Spark session
+    question: How do I stop a single statement in a Spark session?
+  phrasing_ops: 7
   slug: microsoft-azure-synapse-analytics-sparksession-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The SqlScript API from Azure Synapse Analytics, for sqlscript.
   name: Azure Synapse Analytics Sql Script API
+  phrasing_intents:
+  - id: SqlScript_GetSqlScriptsByWorkspace
+    intent: List SQL scripts in a Synapse workspace
+    question: Which SQL scripts are saved in my Synapse workspace?
+  - id: SqlScript_GetSqlScript
+    intent: Get a SQL script
+    question: How do I read the SQL text of a saved script?
+  - id: SqlScript_CreateOrUpdateSqlScript
+    intent: Create or update a SQL script
+    question: How do I save a new SQL script to Synapse?
+  - id: SqlScript_DeleteSqlScript
+    intent: Delete a SQL script
+    question: How do I delete a SQL script I no longer need?
+  - id: SqlScript_RenameSqlScript
+    intent: Rename a SQL script
+    question: How do I rename a saved SQL script?
+  phrasing_ops: 5
   slug: microsoft-azure-synapse-analytics-sqlscript-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The SynapseLink API from Azure Synapse Analytics, for synapselink.
   name: Azure Synapse Analytics Synapse Link API
+  phrasing_intents:
+  - id: SynapseLinks_ListByWorkspace
+    intent: List Synapse Link configurations
+    question: Which Synapse Link configurations exist in my Synapse workspace?
+  phrasing_ops: 1
   slug: microsoft-azure-synapse-analytics-synapselink-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Trigger API from Azure Synapse Analytics, for trigger.
   name: Azure Synapse Analytics Trigger API
+  phrasing_intents:
+  - id: Trigger_GetTriggersByWorkspace
+    intent: List triggers in the workspace
+    question: Which triggers are defined in my Synapse workspace?
+  - id: Trigger_GetTrigger
+    intent: Get a trigger
+    question: How do I view the definition of one trigger?
+  - id: Trigger_CreateOrUpdateTrigger
+    intent: Create or update a trigger
+    question: How do I create a new schedule trigger?
+  - id: Trigger_DeleteTrigger
+    intent: Delete a trigger
+    question: How do I remove a trigger I no longer need?
+  - id: Trigger_SubscribeTriggerToEvents
+    intent: Subscribe an event trigger to events
+    question: How do I make an event-based trigger listen for events?
+  - id: Trigger_GetEventSubscriptionStatus
+    intent: Check an event trigger's subscription status
+    question: Is my event trigger currently subscribed to events?
+  - id: Trigger_UnsubscribeTriggerFromEvents
+    intent: Unsubscribe an event trigger from events
+    question: How do I stop an event trigger from listening for events?
+  - id: Trigger_StartTrigger
+    intent: Start a trigger
+    question: How do I start a trigger so it runs?
+  phrasing_ops: 9
   slug: microsoft-azure-synapse-analytics-trigger-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The Git Integration API from Azure Synapse Analytics, for git integration.
+  name: Azure Synapse Analytics Git Integration API
+  phrasing_intents:
+  - id: WorkspaceGitRepoManagement_GetGitHubAccessToken
+    intent: Get a GitHub access token for Synapse Git integration
+    question: How do I exchange a GitHub access code for a token Synapse can use?
+  phrasing_ops: 1
+  slug: microsoft-azure-synapse-analytics-git-integration-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The IntegrationRuntimes API from Azure Synapse Analytics, for integrationruntimes.
+  name: Azure Synapse Analytics Integration Runtimes API
+  phrasing_intents:
+  - id: IntegrationRuntimes_ListOutboundNetworkDependenciesEndpoints
+    intent: List outbound network dependencies of an Azure-SSIS IR
+    question: Which outbound network endpoints does an Azure-SSIS integration runtime need to reach?
+  phrasing_ops: 1
+  slug: microsoft-azure-synapse-analytics-integrationruntimes-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The Private Endpoint Connections API from Azure Synapse Analytics, for private endpoint connections.
+  name: Azure Synapse Analytics Private Endpoint Connections API
+  phrasing_intents:
+  - id: PrivateEndpointConnections_List
+    intent: List private endpoint connections on a workspace
+    question: Which private endpoint connections are waiting on my Synapse workspace?
+  - id: PrivateEndpointConnections_Get
+    intent: Get a private endpoint connection
+    question: What is the approval state of a private endpoint connection on my Synapse workspace?
+  - id: PrivateEndpointConnections_Create
+    intent: Approve or reject a private endpoint connection
+    question: How do I approve a private endpoint connection request for my Synapse workspace?
+  - id: PrivateEndpointConnections_Delete
+    intent: Delete a private endpoint connection
+    question: How do I remove a private endpoint connection from my Synapse workspace?
+  - id: PrivateEndpointConnectionsPrivateLinkHub_List
+    intent: List private endpoint connections in a private link hub
+    question: What private endpoint connections are in my private link hub?
+  - id: PrivateEndpointConnectionsPrivateLinkHub_Get
+    intent: Get a private endpoint connection in a private link hub
+    question: What is the state of one private endpoint connection in my private link hub?
+  phrasing_ops: 6
+  slug: microsoft-azure-synapse-analytics-private-endpoint-connections-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The Role Assignments API from Azure Synapse Analytics, for role assignments.
+  name: Azure Synapse Analytics Role Assignments API
+  phrasing_intents:
+  - id: RoleAssignments_ListRoleAssignments
+    intent: List Synapse role assignments
+    question: Which users or groups have Synapse built-in roles assigned?
+  - id: RoleAssignments_GetRoleAssignmentById
+    intent: Get a Synapse role assignment
+    question: How do I look up one Synapse role assignment by its ID?
+  - id: RoleAssignments_CreateRoleAssignment
+    intent: Assign a Synapse built-in role
+    question: How do I grant a user a Synapse built-in role?
+  - id: RoleAssignments_DeleteRoleAssignmentById
+    intent: Revoke a Synapse role assignment
+    question: How do I revoke a user's Synapse role?
+  phrasing_ops: 4
+  slug: microsoft-azure-synapse-analytics-role-assignments-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The SQL Pools API from Azure Synapse Analytics, for sql pools.
+  name: Azure Synapse Analytics SQL Pools API
+  phrasing_intents:
+  - id: SqlPools_Get
+    intent: Get a Synapse SQL pool
+    question: What are the properties of a Synapse SQL pool?
+  - id: SqlPools_Update
+    intent: Update a Synapse SQL pool
+    question: Can I change the SKU of an existing Synapse SQL pool?
+  - id: SqlPools_Create
+    intent: Create a Synapse SQL pool
+    question: How do I create a serverless SQL pool in a Synapse workspace?
+  - id: SqlPools_Delete
+    intent: Delete a Synapse SQL pool
+    question: Can I delete a SQL pool from a Synapse workspace?
+  - id: SqlPools_ListByWorkspace
+    intent: List SQL pools in a Synapse workspace
+    question: Which SQL pools exist in my Synapse workspace?
+  - id: SqlPools_Pause
+    intent: Pause a Synapse SQL pool
+    question: Can I pause a Synapse SQL pool to save costs?
+  - id: SqlPools_Resume
+    intent: Resume a Synapse SQL pool
+    question: Can I resume a paused Synapse SQL pool?
+  phrasing_ops: 7
+  slug: microsoft-azure-synapse-analytics-sql-pools-api
 arazzos:
 - description: Stand up a linked service, a dataset, a pipeline, and trigger a run.
   name: Azure Synapse Analytics Build Data Integration Pipeline
@@ -488,7 +1452,7 @@ arazzos:
 - description: Subscribe an event trigger to its events and poll until the status settles.
   name: Azure Synapse Analytics Subscribe Trigger to Events
   slug: microsoft-azure-synapse-analytics-subscribe-trigger-to-events-workflow
-artifact_total: 424
+artifact_total: 423
 collections:
 - collection_type: postman
   name: Azure Synapse Analytics - Access Control API
@@ -1769,7 +2733,7 @@ modified: '2026-11-04'
 name: Azure Synapse Analytics
 nav: Providers
 network: true
-overview: 'Azure Synapse Analytics publishes 45 API contracts, indexed on the [APIs.io](https://apis.io/) network as 79 APIs, including BigDataPools API, IntegrationRuntimes API, IpFirewallRules API, and 76 more. Tagged areas include Analytics, Apache Spark, Big Data, Data Integration, and Data Warehouse.
+overview: 'Azure Synapse Analytics publishes 45 API contracts, indexed on the [APIs.io](https://apis.io/) network as 78 APIs, including BigDataPools API, IpFirewallRules API, Keys API, and 75 more. Tagged areas include Analytics, Apache Spark, Big Data, Data Integration, and Data Warehouse.
 
 
   The Azure Synapse Analytics catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
@@ -1780,7 +2744,7 @@ plans:
 - name: Azure Synapse Analytics Plans Pricing
   plan_count: 6
   slug: microsoft-azure-synapse-analytics-plans-pricing
-random_paper: 1
+random_paper: 19
 rate_limits:
 - limit_count: 10
   name: Azure Synapse Analytics Rate Limits
@@ -1815,8 +2779,8 @@ scopes:
   slug: microsoft-azure-synapse-analytics-scopes
   summary_line: 1 scope · implicit
 score:
-  band: strong
-  composite: 64.6
+  band: exemplar
+  composite: 68.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1831,33 +2795,33 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 60.23
+    base: 64.08
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.63
+    uncapped: 68.48
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 42
     catalog_earned: 92.8
     catalog_earned_first_party: 24.0
     catalog_gap: 22.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.8
   facets:
     access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 65.1
-    developer_ergonomics: 53.6
+    contract_quality: 65.4
+    developer_ergonomics: 66.3
     discoverability: 89.3
-    operational_transparency: 61.9
-  previous_composite: 64.6
+    operational_transparency: 71.4
+  previous_composite: 64.7
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 99.0
+      callable: 98.7
       derived: 0
       marker_coverage: 0.0
-      total: 192
+      total: 78
     mcp: derived
   regulatory:
     applies: true
@@ -1865,8 +2829,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 34.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

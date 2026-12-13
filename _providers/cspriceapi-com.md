@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 42.5
-  scored_at: '2026-11-28'
+  score: 40.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -60,36 +62,92 @@ apis:
   baseurl_source: declared
   description: 'Buy-order price data from supported marketplaces. **Plan: Pro** (included in Enterprise).'
   name: cspriceapi-com Buyorder Prices API
+  phrasing_intents:
+  - id: getYoupinBuyorders
+    intent: Get YouPin buy-order prices for all skins
+    question: What is the highest YouPin buy order for every tracked skin right now?
+  - id: getYoupinFloatBuyorders
+    intent: Get YouPin buy orders per float, phase or fade
+    question: What is the highest YouPin buy order for a specific float range?
+  - id: getBuffBuyorders
+    intent: Get Buff163 buy-order prices
+    question: What are the current buy-order prices on Buff163?
+  - id: getBuffFloatBuyorders
+    intent: Get Buff163 buy orders per float or fade range
+    question: What is the highest Buff163 buy order for a specific float range?
+  phrasing_ops: 4
   slug: cspriceapi-com-buyorder-prices-api
 - baseURL: https://api.cspriceapi.com
   baseurl_source: declared
   description: 'Float-range filtered listing prices (buckets such as `0.00-0.07`), including listing counts, phase translations for Doppler skins, and fade percentage for Fade skins. **Plan: Pro** (included in Enterp'
   name: cspriceapi-com Float Ranged API
+  phrasing_intents:
+  - id: getFloatRangedPricesV2
+    intent: Get float-ranged listing prices
+    question: What price is a given float range of a CS2 skin selling for right now?
+  - id: getBuffFloatRangedPrices
+    intent: Get Buff163 float-ranged prices
+    question: What are the lowest and average Buff163 listings per float range?
+  phrasing_ops: 2
   slug: cspriceapi-com-float-ranged-api
 - baseURL: https://api.cspriceapi.com
   baseurl_source: declared
   description: 'Aggregate YouPin market-cap time series for the CS2 skin economy (`price × listing count`, outlier-filtered). Same series as the public Market Index page. **Plan: Enterprise**.'
   name: cspriceapi-com Indexes API
+  phrasing_intents:
+  - id: getYoupinMarketCap
+    intent: Get YouPin total market cap
+    question: What is the total YouPin market cap in CNY?
+  phrasing_ops: 1
   slug: cspriceapi-com-indexes-api
 - baseURL: https://api.cspriceapi.com
   baseurl_source: declared
   description: 'Latest listing prices across marketplaces via `/v1/prices/latest`, plus the single-skin `/v1/prices/search` helper. **Plan: Basic** (included in Pro and Enterprise).'
   name: cspriceapi-com Listing Prices API
+  phrasing_intents:
+  - id: getLatestPrices
+    intent: Get latest prices across all marketplaces
+    question: What is the most recent price for every item across YouPin, Buff163 and Skinport?
+  - id: postLatestPrices
+    intent: Get latest prices for selected items
+    question: Can I get the latest price for a specific set of skins in one request?
+  - id: searchSkin
+    intent: Look up one skin's price across all markets
+    question: What is the current price of a single skin across every marketplace?
+  phrasing_ops: 3
   slug: cspriceapi-com-listing-prices-api
 - baseURL: https://api.cspriceapi.com
   baseurl_source: declared
   description: Historical listing prices per marketplace. Use `resolution=hourly` for up to ~100 days (≈24 points/day) or `resolution=daily` for the full daily series (1 point/day). Exactly one `market_hash_name` pe
   name: cspriceapi-com Price History API
+  phrasing_intents:
+  - id: getMarketPriceHistory
+    intent: Get a skin's historical prices
+    question: How has the price of a skin changed on a marketplace over time?
+  phrasing_ops: 1
   slug: cspriceapi-com-price-history-api
 - baseURL: https://api.cspriceapi.com
   baseurl_source: declared
   description: 'Daily ZIP/CSV bulk export of historical marketplace sales. Requires a subscription API key scoped to `/v1/market-sales/export`. **Plan: Enterprise** (includes all API endpoints).'
   name: cspriceapi-com Sales Data API
+  phrasing_intents:
+  - id: searchMarketSales
+    intent: Look up recent sales for skins
+    question: What did a specific CS2 skin sell for recently?
+  - id: exportMarketSalesZip
+    intent: Download the last 24 hours of sales
+    question: Can I download every marketplace sale from the last day?
+  phrasing_ops: 2
   slug: cspriceapi-com-sales-data-api
 - baseURL: https://api.cspriceapi.com
   baseurl_source: declared
   description: 'Steam Community Market data from **`itemordershistogram`**: best ask/bid, spread, order-book depth, and internal liquidity. Requires `item_nameid`. **Plan: Basic** (included in Pro and Enterprise). Le'
   name: cspriceapi-com Steam API
+  phrasing_intents:
+  - id: getSteamMarket
+    intent: Get Steam Community Market prices
+    question: What is the best ask and best bid on the Steam Community Market?
+  phrasing_ops: 1
   slug: cspriceapi-com-steam-api
 artifact_total: 31
 common:
@@ -306,7 +364,7 @@ plans:
 - name: cspriceapi-com Plans Pricing
   plan_count: 10
   slug: cspriceapi-com-plans-pricing
-random_paper: 19
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 58
@@ -322,7 +380,7 @@ rules:
   slug: cspriceapi-com-rules
 score:
   band: strong
-  composite: 59.2
+  composite: 58.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -337,25 +395,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 59.42
+    base: 58.2
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.24
+    uncapped: 58.02
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 34
     catalog_earned: 75.8
     catalog_earned_first_party: 12.0
     catalog_gap: 39.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: -1.2
   facets:
     access_clarity: 78.7
     contract_governance: 22.0
     contract_quality: 75.1
-    developer_ergonomics: 61.2
+    developer_ergonomics: 55.1
     discoverability: 81.7
     operational_transparency: 14.3
-  previous_composite: 58.0
+  previous_composite: 59.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -372,8 +430,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.4
-  scored_at: '2026-11-28'
+  score: 20.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -55,7 +57,9 @@ agentic_access:
   summary_line: 14 operations · 4 acting
 api_count: 1
 apis:
-- description: ModelMinder provides AI model deprecation radar and migration alerts. Free tier available.
+- baseURL: https://modelminder.getingeniousai.com
+  baseurl_source: declared
+  description: ModelMinder provides AI model deprecation radar and migration alerts. Free tier available.
   name: ModelMinder API
   slug: modelminder-api
 artifact_total: 8
@@ -180,11 +184,11 @@ created: '2026-11-17'
 description: ModelMinder (Ingenious AI) provides an AI model deprecation radar and migration alerts platform. It monitors model drift, deprecation dates, and downtime, offering real‑time health checks and instant alerts. Users can paste code or configuration to instantly discover model retirement information, with free scanning and tracking options. The service includes a pricing tier, blog, calendar of retirements, contact form, and sign‑up flow, all hosted at modelminder.getingeniousai.com.
 image: https://modelminder.getingeniousai.com/static/hub-master.jpg
 layout: provider
-modified: '2026-11-17'
+modified: '2026-12-06'
 name: ModelMinder
 nav: Providers
 network: true
-overview: 'ModelMinder is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Model Management, Monitoring, Alerts, and Deprecation.
+overview: 'ModelMinder publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Model Management, Monitoring, Alerts, and Deprecation.
 
 
   The ModelMinder catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -195,23 +199,23 @@ plans:
 - name: ModelMinder Plans Pricing
   plan_count: 3
   slug: modelminder-getingeniousai-com-plans-pricing
-random_paper: 8
+random_paper: 24
 rules:
 - authorship: generated
-  effective_rule_count: 87
+  effective_rule_count: 91
   extends:
   - spectral:oas
   name: ModelMinder API Rules
-  rule_count: 46
+  rule_count: 50
   severity_counts:
-    error: 44
+    error: 48
     hint: 0
     info: 1
     warn: 1
   slug: modelminder-getingeniousai-com-rules
 score:
   band: developing
-  composite: 42.4
+  composite: 45.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -226,9 +230,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 41.15
+    base: 44.31
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.41
+    uncapped: 45.57
   coverage:
     artifact_dirs: 18
     catalog_earned: 53.5
@@ -236,12 +240,12 @@ score:
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.2
   facets:
     access_clarity: 61.7
     contract_governance: 18.2
-    contract_quality: 40.0
-    developer_ergonomics: 35.0
+    contract_quality: 53.3
+    developer_ergonomics: 34.2
     discoverability: 83.9
     operational_transparency: 9.5
   needs_work:
@@ -255,9 +259,9 @@ score:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 100.0
       total: 1
     mcp: derived
     skills: unknown
@@ -267,8 +271,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -18,16 +18,17 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.5
-  scored_at: '2026-11-28'
+  score: 34.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 0
@@ -232,7 +234,7 @@ apis:
     question: How do I remove a scheduled time slot from an experience?
   phrasing_ops: 4
   slug: airbnb-schedules-api
-artifact_total: 113
+artifact_total: 119
 asyncapis:
 - description: The Airbnb Webhooks API enables connectivity partners to receive real-time notifications when events occur on the Airbnb platform. It supports webhook subscriptions for reservation changes, message cr
   name: Airbnb Webhooks API
@@ -272,6 +274,118 @@ collections:
   name: Airbnb Activities Bookings Schedules API
   slug: open-airbnb-schedules-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/airbnb/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/airbnb/rules/airbnb-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/airbnb-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/airbnb/rules/airbnb-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/airbnb-rules.yml
+- group: design
+  href: https://artifacts.apis.io/airbnb/rules/airbnb-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/airbnb-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/airbnb/rules/airbnb-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/airbnb-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/airbnb/vocabulary/airbnb-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/airbnb-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/airbnb/asyncapi/airbnb-webhooks-asyncapi.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/airbnb-webhooks-asyncapi.yml
+- group: design
+  href: https://artifacts.apis.io/airbnb/data-model/airbnb-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/airbnb-data-model.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://hackerone.com/airbnb#overview
+- group: design
+  href: https://artifacts.apis.io/airbnb/errors/airbnb-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/airbnb-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/airbnb/conformance/airbnb-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/airbnb-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/airbnb/overlays/airbnb-bookings-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/airbnb-bookings-api-phrasing-overlay.yaml
+- group: auth
+  href: https://artifacts.apis.io/airbnb/well-known/airbnb-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/airbnb-security.txt
+- group: auth
+  href: https://artifacts.apis.io/airbnb/well-known/airbnb-communitycenter-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/airbnb-communitycenter-security.txt
+- group: auth
+  href: https://artifacts.apis.io/airbnb/well-known/airbnb-api-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/airbnb-api-security.txt
+- group: agent
+  href: https://artifacts.apis.io/airbnb/well-known/airbnb-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/airbnb-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/airbnb/hosts/airbnb-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/airbnb-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/airbnb/integrations/airbnb-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/airbnb-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/airbnb/vendors/airbnb-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/airbnb-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/airbnb/packages/airbnb-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/airbnb-packages.yml
+- group: build
+  href: https://artifacts.apis.io/airbnb/packages/airbnb-packages.yml
+  title: ''
+  type: Packages
+  url: packages/airbnb-packages.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://www.airbnb.com/help
+- group: start
+  title: ''
+  type: SignUp
+  url: https://www.airbnb.com/signup_login
 - group: commercial
   href: https://artifacts.apis.io/airbnb/plans/airbnb-plans-pricing.yml
   title: ''
@@ -345,10 +459,6 @@ common:
   title: ''
   type: JSONSchema
   url: json-schema/airbnb-webhook-event-schema.json
-- group: company
-  title: ''
-  type: Blog
-  url: https://www.airbnb.com/resources/hosting-homes/a/airbnb-newsroom
 - group: build
   title: ''
   type: GitHub
@@ -763,7 +873,15 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/airbnb-privacy-policy.yml
-description: Airbnb is the world's leading home-sharing and short-term rental marketplace, connecting hosts who offer accommodations and experiences with guests worldwide. The Airbnb developer platform provides connectivity partners — property management systems, channel managers, and experience operators — with APIs to manage listings, reservations, calendars, messaging, reviews, and webhook-based event notifications. Access is restricted to approved partners.
+coverage:
+  checked: '2026-12-07'
+  detail: OpenAPI spec requires partner login, redirecting to Airbnb login page.
+  evidence:
+  - status: 200
+    url: https://developer.withairbnb.com/homes/openapi.json
+  reason: auth-required
+  state: gated
+description: Airbnb is a global online marketplace that connects hosts offering unique homes, apartments, and experiences with travelers seeking accommodations worldwide. Through its developer platform, approved partners such as property management systems, channel managers, and experience providers can integrate via APIs to create, update, and retrieve listings, manage reservations and calendars, handle messaging and reviews, and receive webhook notifications for real‑time events. The platform emphasizes secure, partner‑only access to ensure reliable and high‑quality travel experiences for guests and hosts alike.
 examples:
 - key_count: 7
   name: Airbnb Address Example
@@ -907,6 +1025,9 @@ json_schemas:
 - name: Message
   property_count: 5
   slug: airbnb-message
+- name: Pagination
+  property_count: 4
+  slug: airbnb-pagination
 - name: Photo
   property_count: 6
   slug: airbnb-photo
@@ -1023,15 +1144,15 @@ network: true
 overview: 'Airbnb publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Webhooks API, Bookings API, Calendar API, and 8 more. Tagged areas include Reservations, Hospitality, Travel, Airbnb, and Booking.
 
 
-  The Airbnb catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
+  The Airbnb catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 4 Spectral governance rulesets.
 
 
-  Airbnb''s developer surface includes authentication, developer portal, engineering blog, GitHub presence, code examples, and 95 more developer resources.'
+  Airbnb''s developer surface includes support, signup flow, authentication, developer portal, GitHub presence, code examples, and 116 more developer resources.'
 plans:
 - name: Airbnb Plans Pricing
   plan_count: 5
   slug: airbnb-plans-pricing
-random_paper: 24
+random_paper: 6
 rate_limits:
 - limit_count: 1
   name: Airbnb Rate Limits
@@ -1061,6 +1182,18 @@ rules:
     warn: 4
   slug: airbnb-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 110
+  extends:
+  - spectral:oas
+  name: Airbnb API Rules
+  rule_count: 69
+  severity_counts:
+    error: 64
+    hint: 0
+    info: 1
+    warn: 4
+  slug: airbnb-rules
+- authorship: generated
   effective_rule_count: 67
   extends:
   - spectral:oas
@@ -1079,7 +1212,7 @@ scopes:
   summary_line: 13 scopes · authorizationCode
 score:
   band: developing
-  composite: 44.5
+  composite: 53.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1094,41 +1227,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 41.47
+    base: 50.04
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.53
+    uncapped: 53.1
   coverage:
-    artifact_dirs: 28
-    catalog_earned: 56.0
+    artifact_dirs: 39
+    catalog_earned: 65.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 59.0
+    catalog_gap: 50.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 8.6
   facets:
-    access_clarity: 27.7
-    contract_governance: 27.3
-    contract_quality: 71.9
-    developer_ergonomics: 21.4
-    discoverability: 60.7
-    operational_transparency: 33.3
+    access_clarity: 38.3
+    contract_governance: 31.8
+    contract_quality: 77.2
+    developer_ergonomics: 34.3
+    discoverability: 71.4
+    operational_transparency: 40.5
   previous_composite: 44.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 10
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -1146,6 +1282,16 @@ security:
   name: Airbnb Vulnerability Disclosure
   slug: airbnb-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
+skill_count: 4
+skills:
+- name: airbnb-cancel-booking
+  slug: airbnb-cancel-booking
+- name: airbnb-experiences-list-and-get
+  slug: airbnb-experiences-list-and-get
+- name: airbnb-messages-workflow
+  slug: airbnb-messages-workflow
+- name: airbnb-reservation-accept
+  slug: airbnb-reservation-accept
 slug: airbnb
 tags:
 - Reservations

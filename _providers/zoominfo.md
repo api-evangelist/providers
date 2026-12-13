@@ -18,10 +18,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: three_quarters
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 63.0
-  scored_at: '2026-11-28'
+  score: 63.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 82
   human_in_the_loop: 0
@@ -1301,6 +1303,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/zoominfo-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/zoominfo/zoominfo-mcp-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/zoominfo/gtm-ai-cli
 created: '2025-02-09'
 description: 'ZoomInfo is a B2B go-to-market intelligence platform whose contact and company database, buyer-intent signals, scoops and news feeds are sold to sales, marketing, operations and recruiting teams. Its API estate is mid-migration: the legacy Enterprise API on api.zoominfo.com is documented as deprecating, while the current GTM API on api.zoominfo.com/gtm ships six published OpenAPI specifications covering data, Copilot, GTM Studio, marketing, agents and platform. ZoomInfo also operates a hosted, OAuth-gated Model Context Protocol server at mcp.zoominfo.com and publishes 35 agent skills and a first-party CLI that talks to that MCP server rather than to REST.'
 examples:
@@ -4049,12 +4059,12 @@ overview: 'ZoomInfo publishes 7 API contracts, indexed on the [APIs.io](https://
   The ZoomInfo catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  ZoomInfo''s developer surface includes documentation, CLI, changelog, signup flow, authentication, pricing, engineering blog, and 78 more developer resources.'
+  ZoomInfo''s developer surface includes documentation, CLI, changelog, signup flow, authentication, pricing, engineering blog, and 80 more developer resources.'
 plans:
 - name: ZoomInfo Plans Pricing
   plan_count: 3
   slug: zoominfo-plans-pricing
-random_paper: 23
+random_paper: 13
 rate_limits:
 - limit_count: 6
   name: ZoomInfo Rate Limits
@@ -4117,9 +4127,9 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 77.99
+    base: 78.01
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 85.11
+    uncapped: 85.13
   coverage:
     artifact_dirs: 51
     catalog_earned: 90.0
@@ -4132,7 +4142,7 @@ score:
     access_clarity: 85.1
     contract_governance: 31.8
     contract_quality: 76.4
-    developer_ergonomics: 92.9
+    developer_ergonomics: 93.0
     discoverability: 83.3
     operational_transparency: 85.7
   jurisdiction:
@@ -4157,8 +4167,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

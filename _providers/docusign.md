@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -12,40 +12,44 @@ access_model:
   - plans
   - authentication
   - security
+  - sandbox
   trial: false
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
-    mcp_server: documented
+    mcp_server: false
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
     pagination_ratio: false
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 35.9
-  scored_at: '2026-11-28'
+  score: 50.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 331
   human_in_the_loop: 7
@@ -53,7 +57,7 @@ agentic_access:
   operation_count: 590
   slug: docusign-agentic-access
   summary_line: 590 operations · 331 acting · 7 human-in-the-loop
-api_count: 8
+api_count: 10
 apis:
 - description: The Docusign Web Forms API facilitates generating semantic HTML forms around everyday contracts. It enables developers to embed and prefill forms from the systems they control, creating web form confi
   name: Docusign Web Forms API
@@ -2264,6 +2268,31 @@ apis:
     question: How do I replace the tab data on an envelope?
   phrasing_ops: 2
   slug: docusign-tabsblob-api
+- baseURL: https://demo.docusign.net/restapi
+  baseurl_source: declared
+  description: The billing API from Docusign, for billing.
+  name: Docusign Billing API
+  slug: docusign-billing-api
+- baseURL: https://demo.docusign.net/restapi
+  baseurl_source: declared
+  description: The connect API from Docusign, for connect.
+  name: Docusign Connect API
+  slug: docusign-connect-api
+- baseURL: https://demo.docusign.net/restapi
+  baseurl_source: declared
+  description: The diagnostics API from Docusign, for diagnostics.
+  name: Docusign Diagnostics API
+  slug: docusign-diagnostics-api
+- baseURL: https://demo.docusign.net/restapi
+  baseurl_source: declared
+  description: The trustServiceProviders API from Docusign, for trustserviceproviders.
+  name: Docusign Trust Service Providers API
+  slug: docusign-trustserviceproviders-api
+- baseURL: https://demo.docusign.net/restapi
+  baseurl_source: declared
+  description: The uncategorized API from Docusign, for uncategorized.
+  name: Docusign Uncategorized API
+  slug: docusign-uncategorized-api
 - baseURL: https://www.docusign.net/restapi
   baseurl_source: declared
   description: The Billing resource provides methods that allow you to manage the billing plans,associated with an account.
@@ -2578,7 +2607,7 @@ arazzos:
 - description: Check an envelope's status and void it only if signing has not yet completed.
   name: DocuSign Void Envelope If Not Completed
   slug: docusign-void-envelope-if-not-completed-workflow
-artifact_total: 469
+artifact_total: 569
 asyncapis:
 - description: DocuSign Connect is a webhook notification service that sends real-time updates about envelope and recipient events to your application. Connect pushes notifications to your listener endpoint when env
   name: DocuSign Connect Webhooks
@@ -2981,6 +3010,114 @@ collections:
   name: DocuSign Admin AccountBrands Workspaces API
   slug: open-docusign-workspaces-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/docusign/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: operate
+  href: https://artifacts.apis.io/docusign/rate-limits/docusign-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/docusign-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/docusign/rules/docusign-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/docusign-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/docusign/rules/docusign-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/docusign-rules.yml
+- group: design
+  href: https://artifacts.apis.io/docusign/rules/docusign-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/docusign-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/docusign/rules/docusign-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/docusign-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/docusign/json-ld/docusign-esignature-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/docusign-esignature-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/docusign/vocabulary/docusign-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/docusign-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/docusign/data-model/docusign-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/docusign-data-model.yml
+- group: start
+  href: https://artifacts.apis.io/docusign/sandbox/docusign-sandbox.yml
+  title: ''
+  type: Sandbox
+  url: sandbox/docusign-sandbox.yml
+- group: design
+  href: https://artifacts.apis.io/docusign/errors/docusign-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/docusign-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/docusign/conformance/docusign-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/docusign-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/docusign/overlays/docusign-accountbrands-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/docusign-accountbrands-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/docusign/llms/docusign-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/docusign-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/docusign/well-known/docusign-developers-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/docusign-developers-security.txt
+- group: agent
+  href: https://artifacts.apis.io/docusign/well-known/docusign-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/docusign-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/docusign/hosts/docusign-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/docusign-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/docusign/integrations/docusign-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/docusign-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/docusign/vendors/docusign-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/docusign-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/docusign/packages/docusign-packages.yml
+  title: ''
+  type: Packages
+  url: packages/docusign-packages.yml
+- group: auth
+  title: ''
+  type: TrustCenter
+  url: https://www.docusign.com/trust
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developers.docusign.com/
 - group: commercial
   href: https://artifacts.apis.io/docusign/finops/docusign-finops.yml
   title: ''
@@ -3251,8 +3388,16 @@ common:
   title: ''
   type: DataLicense
   url: data-license/docusign-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/docusign/docusign-claude-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/docusign/docusign-antigravity-plugin
 created: '2024-06-07T00:00:00.000Z'
-description: DocuSign helps organizations connect and automate how they prepare, sign, act on, and manage agreements. As part of the DocuSign Agreement Cloud, DocuSign offers eSignature, the world's.
+description: DocuSign provides electronic signature and agreement cloud services that enable organizations to automate and manage the entire agreement lifecycle. Its platform offers APIs for eSignature, Notary, CLM, and various workflow and AI-powered features, allowing developers to embed signing, document generation, and contract management into applications.
 examples:
 - key_count: 5
   name: Docusign Esignature Agent Example
@@ -3422,9 +3567,135 @@ finops:
   template: false
 image: https://www.docusign.com/sites/default/files/docusign_logo.png
 json_schemas:
+- name: accountBillingPlanResponse
+  property_count: 7
+  slug: docusign-account-billing-plan-response
+- name: accountIdentityVerificationResponse
+  property_count: 1
+  slug: docusign-account-identity-verification-response
+- name: accountSeals
+  property_count: 1
+  slug: docusign-account-seals
+- name: accountSignatureDefinition
+  property_count: 17
+  slug: docusign-account-signature-definition
+- name: accountSignature
+  property_count: 32
+  slug: docusign-account-signature
+- name: accountSignaturesInformation
+  property_count: 1
+  slug: docusign-account-signatures-information
+- name: apiRequestLogsResult
+  property_count: 1
+  slug: docusign-api-request-logs-result
+- name: bccEmailArchiveHistoryList
+  property_count: 7
+  slug: docusign-bcc-email-archive-history-list
+- name: bccEmailArchiveList
+  property_count: 7
+  slug: docusign-bcc-email-archive-list
+- name: bccEmailArchive
+  property_count: 10
+  slug: docusign-bcc-email-archive
+- name: billingPlanInformation
+  property_count: 16
+  slug: docusign-billing-plan-information
+- name: billingPlanUpdateResponse
+  property_count: 8
+  slug: docusign-billing-plan-update-response
+- name: bulkSendBatchActionRequest
+  property_count: 3
+  slug: docusign-bulk-send-batch-action-request
+- name: bulkSendBatchStatus
+  property_count: 18
+  slug: docusign-bulk-send-batch-status
+- name: bulkSendBatchSummaries
+  property_count: 12
+  slug: docusign-bulk-send-batch-summaries
+- name: bulkSendResponse
+  property_count: 8
+  slug: docusign-bulk-send-response
+- name: bulkSendTestResponse
+  property_count: 3
+  slug: docusign-bulk-send-test-response
+- name: CancelResponse
+  property_count: 2
+  slug: docusign-cancel-response
+- name: connectConfigResults
+  property_count: 2
+  slug: docusign-connect-config-results
+- name: connectCustomConfiguration
+  property_count: 47
+  slug: docusign-connect-custom-configuration
+- name: connectFailureFilter
+  property_count: 2
+  slug: docusign-connect-failure-filter
+- name: connectHistoricalEnvelopeRepublish
+  property_count: 2
+  slug: docusign-connect-historical-envelope-republish
+- name: connectLog
+  property_count: 18
+  slug: docusign-connect-log
+- name: connectLogs
+  property_count: 4
+  slug: docusign-connect-logs
+- name: creditCardInformation
+  property_count: 6
+  slug: docusign-credit-card-information
+- name: delayedRouting
+  property_count: 3
+  slug: docusign-delayed-routing
+- name: DeployResponse
+  property_count: 4
+  slug: docusign-deploy-response
+- name: Diagnostics_APIRequestLog_DeleteRequestLogs_Response_200
+  property_count: 0
+  slug: docusign-diagnostics-apirequest-log-delete-request-logs-response-200
+- name: diagnosticsSettingsInformation
+  property_count: 3
+  slug: docusign-diagnostics-settings-information
+- name: docGenFormFieldRequest
+  property_count: 1
+  slug: docusign-doc-gen-form-field-request
+- name: docGenFormFieldResponse
+  property_count: 2
+  slug: docusign-doc-gen-form-field-response
+- name: DomainsResponse
+  property_count: 1
+  slug: docusign-domains-response
+- name: downgradePlanUpdateResponse
+  property_count: 13
+  slug: docusign-downgrade-plan-update-response
+- name: envelopePublishTransaction
+  property_count: 13
+  slug: docusign-envelope-publish-transaction
 - name: DocuSign Envelope Schema
   property_count: 1
   slug: docusign-envelope
+- name: envelopeTransferRuleInformation
+  property_count: 7
+  slug: docusign-envelope-transfer-rule-information
+- name: envelopeTransferRuleRequest
+  property_count: 10
+  slug: docusign-envelope-transfer-rule-request
+- name: envelopeTransferRule
+  property_count: 10
+  slug: docusign-envelope-transfer-rule
+- name: envelopesInformation
+  property_count: 12
+  slug: docusign-envelopes-information
+- name: envelopesSharePermissionRequest
+  property_count: 2
+  slug: docusign-envelopes-share-permission-request
+- name: envelopesShareResponse
+  property_count: 9
+  slug: docusign-envelopes-share-response
+- name: envelopesSharesRequest
+  property_count: 1
+  slug: docusign-envelopes-shares-request
+- name: envelopesSharesResponse
+  property_count: 1
+  slug: docusign-envelopes-shares-response
 - name: Agent
   property_count: 5
   slug: docusign-esignature-agent
@@ -3566,6 +3837,147 @@ json_schemas:
 - name: Witness
   property_count: 5
   slug: docusign-esignature-witness
+- name: externalFolder
+  property_count: 10
+  slug: docusign-external-folder
+- name: favoriteTemplatesInfo
+  property_count: 3
+  slug: docusign-favorite-templates-info
+- name: FormGroupForCreate
+  property_count: 1
+  slug: docusign-form-group-for-create
+- name: FormGroupForUpdate
+  property_count: 1
+  slug: docusign-form-group-for-update
+- name: FormGroupFormList
+  property_count: 7
+  slug: docusign-form-group-form-list
+- name: FormGroupFormToAssign
+  property_count: 2
+  slug: docusign-form-group-form-to-assign
+- name: FormGroup
+  property_count: 4
+  slug: docusign-form-group
+- name: FormGroupSummaryList
+  property_count: 7
+  slug: docusign-form-group-summary-list
+- name: FormLibrarySummaryList
+  property_count: 7
+  slug: docusign-form-library-summary-list
+- name: FormSummaryList
+  property_count: 7
+  slug: docusign-form-summary-list
+- name: GetConfigurationInstancesResponse
+  property_count: 3
+  slug: docusign-get-configuration-instances-response
+- name: GlobalPropertyTypes
+  property_count: 1
+  slug: docusign-global-property-types
+- name: GlobalTaskStatuses
+  property_count: 1
+  slug: docusign-global-task-statuses
+- name: groupUsersResponse
+  property_count: 7
+  slug: docusign-group-users-response
+- name: IdentityProvidersResponse
+  property_count: 1
+  slug: docusign-identity-providers-response
+- name: integratedUserInfoList
+  property_count: 8
+  slug: docusign-integrated-user-info-list
+- name: NewOrUpdatedWorkflowDefinitionResponse
+  property_count: 4
+  slug: docusign-new-or-updated-workflow-definition-response
+- name: notaryJurisdictionList
+  property_count: 7
+  slug: docusign-notary-jurisdiction-list
+- name: notaryJurisdiction
+  property_count: 7
+  slug: docusign-notary-jurisdiction
+- name: notaryResult
+  property_count: 2
+  slug: docusign-notary-result
+- name: notary
+  property_count: 4
+  slug: docusign-notary
+- name: OrganizationExportRequest
+  property_count: 3
+  slug: docusign-organization-export-request
+- name: OrganizationExportResponse
+  property_count: 16
+  slug: docusign-organization-export-response
+- name: OrganizationExportsResponse
+  property_count: 1
+  slug: docusign-organization-exports-response
+- name: purchasedEnvelopesInformation
+  property_count: 9
+  slug: docusign-purchased-envelopes-information
+- name: resourceInformation
+  property_count: 1
+  slug: docusign-resource-information
+- name: RoomTemplatesSummaryList
+  property_count: 7
+  slug: docusign-room-templates-summary-list
+- name: scheduledSending
+  property_count: 4
+  slug: docusign-scheduled-sending
+- name: serviceInformation
+  property_count: 6
+  slug: docusign-service-information
+- name: tabMetadataList
+  property_count: 1
+  slug: docusign-tab-metadata-list
+- name: tabMetadata
+  property_count: 48
+  slug: docusign-tab-metadata
+- name: userAuthorizationCreateRequest
+  property_count: 6
+  slug: docusign-user-authorization-create-request
+- name: userAuthorization
+  property_count: 12
+  slug: docusign-user-authorization
+- name: userAuthorizationUpdateRequest
+  property_count: 2
+  slug: docusign-user-authorization-update-request
+- name: userAuthorizationsDeleteResponse
+  property_count: 1
+  slug: docusign-user-authorizations-delete-response
+- name: userAuthorizationsRequest
+  property_count: 1
+  slug: docusign-user-authorizations-request
+- name: userAuthorizations
+  property_count: 7
+  slug: docusign-user-authorizations
+- name: userInfoList
+  property_count: 1
+  slug: docusign-user-info-list
+- name: userProfile
+  property_count: 12
+  slug: docusign-user-profile
+- name: usersResponse
+  property_count: 7
+  slug: docusign-users-response
+- name: WorkflowDefinitionList
+  property_count: 2
+  slug: docusign-workflow-definition-list
+- name: WorkflowDefinitionWithId
+  property_count: 12
+  slug: docusign-workflow-definition-with-id
+- name: WorkflowDeleteResponse
+  property_count: 2
+  slug: docusign-workflow-delete-response
+- name: WorkflowInstance
+  property_count: 11
+  slug: docusign-workflow-instance
+- name: workflow
+  property_count: 5
+  slug: docusign-workflow
+- name: WorkflowStepHistory
+  property_count: 11
+  slug: docusign-workflow-step-history
+- name: workflowStep
+  property_count: 9
+  slug: docusign-workflow-step
 json_structures:
 - name: Docusign Esignature Agent Structure
   property_count: 5
@@ -3726,13 +4138,13 @@ modified: '2026-05-19'
 name: Docusign
 nav: Providers
 network: true
-overview: 'Docusign publishes 8 API contracts, indexed on the [APIs.io](https://apis.io/) network as 146 APIs, including Notary API, AccountBrands API, AccountConsumerDisclosures API, and 143 more. Tagged areas include E-Signature, DocuSign, Agreements, Contracts, and Digital Transaction Management.
+overview: 'Docusign publishes 10 API contracts, indexed on the [APIs.io](https://apis.io/) network as 151 APIs, including Notary API, AccountBrands API, AccountConsumerDisclosures API, and 148 more. Tagged areas include E-Signature, DocuSign, Agreements, Contracts, and Digital Transaction Management.
 
 
-  The Docusign catalog on APIs.io includes 1 event-driven AsyncAPI specification, 2 JSON-LD contexts, and 3 Spectral governance rulesets.
+  The Docusign catalog on APIs.io includes 1 event-driven AsyncAPI specification, 2 JSON-LD contexts, and 4 Spectral governance rulesets.
 
 
-  Docusign''s developer surface includes pricing, authentication, developer portal, support, Stack Overflow tag, FAQ, YouTube channel, and 53 more developer resources.'
+  Docusign''s developer surface includes sandbox, documentation, pricing, authentication, developer portal, support, Stack Overflow tag, and 77 more developer resources.'
 plans:
 - name: Docusign Plans Pricing
   plan_count: 10
@@ -3740,7 +4152,7 @@ plans:
 - name: Docusign Price Estimates
   plan_count: 0
   slug: docusign-price-estimates
-random_paper: 2
+random_paper: 20
 rate_limits:
 - limit_count: 4
   name: Docusign Rate Limits
@@ -3770,6 +4182,18 @@ rules:
     warn: 4
   slug: docusign-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 112
+  extends:
+  - spectral:oas
+  name: Docusign API Rules
+  rule_count: 71
+  severity_counts:
+    error: 45
+    hint: 0
+    info: 4
+    warn: 22
+  slug: docusign-rules
+- authorship: generated
   effective_rule_count: 57
   extends:
   - spectral:oas
@@ -3788,14 +4212,14 @@ scopes:
   summary_line: 13 scopes · authorizationCode/implicit
 score:
   band: exemplar
-  composite: 71.5
+  composite: 79.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.88
+      contribution: 3.62
       facet: regulatory
       mean: 15.1
-      score: 34.3
+      score: 39.2
       weight: 0.15
     - against: peer mean
       contribution: 5.4
@@ -3803,23 +4227,23 @@ score:
       mean: 7.06
       score: 61.1
       weight: 0.1
-    base: 63.18
+    base: 70.33
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 71.46
+    uncapped: 79.35
   coverage:
-    artifact_dirs: 36
-    catalog_earned: 70.9
+    artifact_dirs: 50
+    catalog_earned: 84.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 44.1
+    catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 7.8
   facets:
-    access_clarity: 83.0
-    contract_governance: 13.6
-    contract_quality: 69.1
+    access_clarity: 89.4
+    contract_governance: 31.8
+    contract_quality: 72.8
     developer_ergonomics: 75.0
-    discoverability: 61.7
+    discoverability: 89.3
     operational_transparency: 50.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -3835,20 +4259,23 @@ score:
   previous_composite: 71.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 259
+      marker_coverage: 12.9
+      total: 147
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 39.2
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 61.1
@@ -3862,6 +4289,18 @@ security:
   name: Docusign Domain Security
   slug: docusign-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+skill_count: 5
+skills:
+- name: docusign-connect-configure
+  slug: docusign-connect-configure
+- name: docusign-create-and-configure-template
+  slug: docusign-create-and-configure-template
+- name: docusign-create-and-retrieve-account
+  slug: docusign-create-and-retrieve-account
+- name: docusign-create-and-send-envelope
+  slug: docusign-create-and-send-envelope
+- name: docusign-payments-process
+  slug: docusign-payments-process
 slug: docusign
 tags:
 - E-Signature

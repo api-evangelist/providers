@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: true
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.1
-  scored_at: '2026-11-28'
+  score: 37.2
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: The SurrealDB HTTP REST API provides stateless access to SurrealDB instances over standard HTTP. It supports CRUD operations on tables and records, SurrealQL query execution via POST /sql, GraphQL que
@@ -128,6 +130,38 @@ common:
   title: ''
   type: FinOps
   url: finops/surrealdb-finops.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/surrealdb/agent-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/surrealdb/docs.surrealdb.com
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/surrealdb/ai-codex-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/surrealdb/kiro-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/surrealdb/ai-claude-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/surrealdb/kaig
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/surrealdb/surrealfs
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://surrealdb.com/.well-known/agent-skills/index.json
 created: '2026-06-12'
 description: SurrealDB is a multi-model database that unifies documents, graphs, vectors, time-series, full-text search, and relational data within a single ACID transaction framework. It exposes a native HTTP REST API and supports SurrealQL, a powerful query language designed for multi-model data access. The platform includes built-in authentication with JWT tokens, row-level security, and live query subscriptions for real-time applications. SurrealDB Cloud provides a managed hosting option with usage-based pricing, while the open-source engine can be self-hosted. The database also ships a Model Context Protocol (MCP) server enabling AI agents and tools such as Claude, Cursor, and VS Code to query and manage data directly.
 finops:
@@ -159,19 +193,19 @@ overview: 'SurrealDB is listed with 2 APIs on the [APIs.io](https://apis.io/) ne
   The SurrealDB catalog on APIs.io includes 1 JSON-LD context.
 
 
-  SurrealDB''s developer surface includes documentation, engineering blog, pricing, changelog, and 13 more developer resources.'
+  SurrealDB''s developer surface includes documentation, engineering blog, pricing, changelog, and 21 more developer resources.'
 plans:
 - name: SurrealDB Plans Pricing
   plan_count: 3
   slug: surrealdb-plans-pricing
-random_paper: 2
+random_paper: 12
 rate_limits:
 - limit_count: 1
   name: SurrealDB Rate Limits
   slug: surrealdb-rate-limits
 score:
   band: thin
-  composite: 36.3
+  composite: 37.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -180,9 +214,9 @@ score:
       mean: 15.1
       score: 20.0
       weight: 0.15
-    base: 35.55
+    base: 36.75
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.28
+    uncapped: 37.48
   coverage:
     artifact_dirs: 12
     catalog_earned: 59.0
@@ -190,12 +224,12 @@ score:
     catalog_gap: 56.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.2
   facets:
     access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 50.0
-    developer_ergonomics: 11.9
+    developer_ergonomics: 17.9
     discoverability: 73.2
     operational_transparency: 40.5
   previous_composite: 36.3
@@ -206,8 +240,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 20.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

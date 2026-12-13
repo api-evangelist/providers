@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: full
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 67.1
-  scored_at: '2026-11-28'
+  score: 68.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 77
   human_in_the_loop: 4
@@ -70,154 +72,586 @@ apis:
   baseurl_source: declared
   description: The Content API from AutoContent API — 24 operation(s) for content.
   name: AutoContent API Content API
+  phrasing_intents:
+  - id: getContentUsage
+    intent: Check my content credits and usage
+    question: How many content credits do I have left?
+  - id: getContentQueueStats
+    intent: Check queued and processing content requests
+    question: How many content requests are currently queued or processing?
+  - id: getContentQueueRequests
+    intent: List my queued or processing content requests
+    question: Which content requests are currently queued or processing?
+  - id: getContentPodcasts
+    intent: List my podcasts
+    question: Which podcasts have I created?
+  - id: getContentTranscripts
+    intent: List my transcripts
+    question: Which transcripts have I generated?
+  - id: postContentCreate
+    intent: Generate new content from a topic or feed
+    question: How do I generate a new podcast episode from a topic?
+  - id: postContentRepurpose
+    intent: Repurpose a completed request into new content
+    question: How do I turn an existing completed request into a new podcast episode?
+  - id: getContentStatusById
+    intent: Check the status of a content request
+    question: Has my content generation request finished?
+  phrasing_ops: 25
   slug: autocontent-api-content-api
 - baseURL: https://api.autocontentapi.com
   baseurl_source: declared
   conformant_ops: 0
   description: The Dedicated Account API from AutoContent API — 4 operation(s) for dedicated account.
   name: AutoContent API Dedicated Account API
+  phrasing_intents:
+  - id: dedicatedAccountTest
+    intent: Test the dedicated account API
+    question: Is my dedicated account API key working?
+  - id: createNotebook
+    intent: Create a notebook
+    question: How do I create a new notebook for my dedicated account?
+  - id: deleteNotebook
+    intent: Delete a notebook
+    question: How do I delete a notebook from my dedicated account?
+  - id: getNotebooks
+    intent: List notebooks
+    question: Which notebooks exist in my dedicated account?
+  phrasing_ops: 4
   slug: autocontent-api-dedicated-account-api
 - baseURL: https://api.autocontentapi.com
   baseurl_source: declared
   description: The Podcast API from AutoContent API — 3 operation(s) for podcast.
   name: AutoContent API Podcast API
+  phrasing_intents:
+  - id: getPodcastRssByPodcastId
+    intent: Get a podcast's iTunes-compatible RSS feed
+    question: How do I get the RSS feed for my podcast so I can submit it to Spotify and Apple Podcasts?
+  - id: getPodcastShows
+    intent: List all podcast shows
+    question: Which podcast shows do I have set up for automated distribution?
+  - id: postPodcastShows
+    intent: Create a podcast show with a hosted image
+    question: How do I create a new podcast show and get its RSS feed URL for platform submission?
+  - id: postPodcastShowsWithImage
+    intent: Create a podcast show with an uploaded image
+    question: Can I upload the podcast artwork directly when creating a new show?
+  - id: getPodcastEpisodes
+    intent: List all podcast episodes (deprecated)
+    question: Is the deprecated all-episodes endpoint still available for large accounts?
+  - id: getPodcastEpisodesUnallocated
+    intent: List episodes not assigned to any show
+    question: Which generated episodes are still unallocated to a podcast show?
+  - id: getPodcastShowsByPodcastIdEpisodes
+    intent: List a podcast show's episodes
+    question: What episodes are in a particular podcast show?
+  - id: postPodcastShowsByPodcastIdEpisodes
+    intent: Add generated audio as a podcast episode
+    question: How do I turn an existing audio content request into a podcast episode?
+  phrasing_ops: 20
   slug: autocontent-api-podcast-api
 - baseURL: https://api.autocontentapi.com
   baseurl_source: declared
   description: The Share API from AutoContent API — 5 operation(s) for share.
   name: AutoContent API Share API
+  phrasing_intents:
+  - id: getSharePodcastByRequestIdByT
+    intent: Get a shared podcast
+    question: How do I share a podcast with a link that expires on a given date?
+  - id: getShareVideoByRequestIdByT
+    intent: Get a shared video
+    question: How do I share a generated video with a time-limited link?
+  - id: getShareInfographicByRequestIdByT
+    intent: Get a shared infographic
+    question: How do I share an infographic with a date-locked link?
+  - id: getShareSlideDeckByRequestIdByT
+    intent: Get a shared slide deck
+    question: How do I share a slide deck with a time-limited link?
+  - id: getShareQuizByRequestIdByT
+    intent: Get a shared quiz
+    question: How do I share a quiz with a date-locked link?
+  phrasing_ops: 5
   slug: autocontent-api-share-api
 - baseURL: https://api.autocontentapi.com
   baseurl_source: declared
   description: The Video API from AutoContent API — 12 operation(s) for video.
   name: AutoContent API Video API
+  phrasing_intents:
+  - id: getVideoGetAvatars
+    intent: List avatars available for video generation
+    question: Which talking head avatars can I use to generate videos?
+  - id: getVideoGetShorts
+    intent: List my shorts videos
+    question: What shorts videos have I created, including pending and failed ones?
+  - id: postVideoCreateShorts
+    intent: Create shorts from audio
+    question: How do I turn an audio file into a short video?
+  - id: postVideoCreateShortsFromContent
+    intent: Create shorts from text
+    question: Can I generate a short video from plain text content?
+  - id: postVideoCreateShortsFromScript
+    intent: Create short videos from a script
+    question: Can I turn a script into short videos narrated by avatars?
+  - id: postVideoCreateShortsFromDeepResearch
+    intent: Create shorts from research results
+    question: Can I turn a completed deep research into short videos?
+  - id: postVideoCreateAvatar
+    intent: Create a talking head avatar
+    question: How do I create a new avatar from an image?
+  - id: postVideoUpdateAvatarVoice
+    intent: Change an avatar's voice
+    question: How do I change the voice on an existing avatar?
+  phrasing_ops: 12
   slug: autocontent-api-video-api
 - baseURL: https://api.autocontentapi.com
   baseurl_source: declared
   description: The account API from AutoContent API — 1 operation(s) for account.
   name: AutoContent API Account API
+  phrasing_intents:
+  - id: getAccount
+    intent: Get the current Platform account
+    question: Which Platform account am I currently using?
+  phrasing_ops: 1
   slug: autocontent-api-account-api
 - baseURL: https://api.autocontentapi.com
   baseurl_source: declared
   description: The api-keys API from AutoContent API — 2 operation(s) for api-keys.
   name: AutoContent API API Keys API
+  phrasing_intents:
+  - id: createApiKey
+    intent: Create a scoped Platform API key
+    question: How do I generate a new Platform API key with limited scopes?
+  - id: listApiKeys
+    intent: List my Platform API keys
+    question: Which API keys have I created on the Platform?
+  - id: revokeApiKey
+    intent: Revoke a Platform API key
+    question: How do I revoke a Platform API key I no longer need?
+  phrasing_ops: 3
   slug: autocontent-api-api-keys-api
 - baseURL: https://api.autocontentapi.com
   baseurl_source: declared
   description: The asset-types API from AutoContent API — 1 operation(s) for asset-types.
   name: AutoContent API Asset Types API
+  phrasing_intents:
+  - id: listAssetTypes
+    intent: List first-class asset contracts
+    question: Which first-class asset contracts can I use for content?
+  phrasing_ops: 1
   slug: autocontent-api-asset-types-api
 - baseURL: https://api.autocontentapi.com
   baseurl_source: declared
   description: The assets API from AutoContent API — 3 operation(s) for assets.
   name: AutoContent API Assets API
+  phrasing_intents:
+  - id: listAssets
+    intent: List assets in a project
+    question: Which assets exist in my project?
+  - id: getAsset
+    intent: Get an asset and its artifacts
+    question: What artifacts are attached to a particular asset?
+  - id: recordAssetFeedback
+    intent: Rate an asset's usefulness
+    question: How do I tell the platform whether an asset was useful?
+  phrasing_ops: 3
   slug: autocontent-api-assets-api
 - baseURL: https://api.autocontentapi.com
   baseurl_source: declared
   description: The avatars API from AutoContent API — 2 operation(s) for avatars.
   name: AutoContent API Avatars API
+  phrasing_intents:
+  - id: listAvatars
+    intent: List stock and project avatars
+    question: Which stock avatars are available for my project?
+  - id: getAvatar
+    intent: Get an avatar's readiness state
+    question: Is my custom avatar ready to use?
+  - id: revokeAvatar
+    intent: Revoke a custom avatar
+    question: How do I revoke a custom avatar I no longer use?
+  phrasing_ops: 3
   slug: autocontent-api-avatars-api
 - baseURL: https://api.autocontentapi.com
   baseurl_source: declared
   description: Billing and invoices operations
   name: AutoContent API Billing API
+  phrasing_intents:
+  - id: getBillingInvoices
+    intent: List my Stripe invoices
+    question: Where can I see the Stripe invoices for my account?
+  - id: getBillingUsage
+    intent: Check prepaid usage and counters
+    question: How much prepaid content usage have I used?
+  - id: createPrepaymentSession
+    intent: Buy more prepaid content
+    question: How do I buy more prepaid content?
+  phrasing_ops: 3
   slug: autocontent-api-billing-api
 - baseURL: https://api.autocontentapi.com
   baseurl_source: declared
   description: The collections API from AutoContent API — 1 operation(s) for collections.
   name: AutoContent API Collections API
+  phrasing_intents:
+  - id: updateCollection
+    intent: Rename a Source collection
+    question: How do I rename a Source collection?
+  - id: deleteCollection
+    intent: Delete an empty Source collection
+    question: How do I remove a Source collection I no longer use?
+  phrasing_ops: 2
   slug: autocontent-api-collections-api
 - baseURL: https://api.autocontentapi.com
   baseurl_source: declared
   description: The content-loop-runs API from AutoContent API — 2 operation(s) for content-loop-runs.
   name: AutoContent API Content Loop Runs API
+  phrasing_intents:
+  - id: getContentLoopRun
+    intent: Get a Content Loop Run
+    question: How do I see the details of one content loop run?
+  - id: recordContentLoopRunFeedback
+    intent: Rate a Content Loop Run
+    question: Can I rate a content loop run after it finishes?
+  phrasing_ops: 2
   slug: autocontent-api-content-loop-runs-api
 - baseURL: https://api.autocontentapi.com
   baseurl_source: declared
   description: The content-loops API from AutoContent API — 4 operation(s) for content-loops.
   name: AutoContent API Content Loops API
+  phrasing_intents:
+  - id: createContentLoop
+    intent: Create and schedule a content loop
+    question: How do I schedule a content loop that runs automatically?
+  - id: listContentLoops
+    intent: List content loops
+    question: Which content loops are scheduled in my project?
+  - id: getContentLoop
+    intent: Get a content loop
+    question: What schedule and assets does a content loop use?
+  - id: updateContentLoop
+    intent: Update a content loop's configuration
+    question: Can I change the schedule of a content loop?
+  - id: archiveContentLoop
+    intent: Archive a content loop
+    question: How do I stop a content loop from running?
+  - id: runContentLoop
+    intent: Run a content loop immediately
+    question: Can I trigger a content loop run right now?
+  - id: listContentLoopRuns
+    intent: List a content loop's run history
+    question: What has a content loop produced in past runs?
+  phrasing_ops: 7
   slug: autocontent-api-content-loops-api
 - baseURL: https://api.autocontentapi.com
   baseurl_source: declared
   description: Data table assets generated per token
   name: AutoContent API Data Tables API
+  phrasing_intents:
+  - id: getDataTablesGet
+    intent: List my data tables
+    question: Which data tables have I created?
+  - id: getDataTablesByDataTableIdDownload
+    intent: Download a generated data table
+    question: How do I download the generated file of a data table?
+  phrasing_ops: 2
   slug: autocontent-api-data-tables-api
 - baseURL: https://api.autocontentapi.com
   baseurl_source: declared
   description: Advanced research operations
   name: AutoContent API Deep Research API
+  phrasing_intents:
+  - id: research
+    intent: Run deep research on a query
+    question: How do I get advanced research on a topic?
+  - id: getResearches
+    intent: List my deep research requests
+    question: What deep research requests have I made?
+  - id: getResearchById
+    intent: Get a deep research request
+    question: What are the results of one research request?
+  - id: getDeepResearchRecurring
+    intent: List recurring research templates
+    question: Which recurring research templates do I have?
+  - id: postDeepResearchRecurringById
+    intent: Update a recurring research template
+    question: Can I pause or resume a recurring research template?
+  phrasing_ops: 5
   slug: autocontent-api-deep-research-api
 - baseURL: https://api.autocontentapi.com
   baseurl_source: declared
   description: Briefing document assets generated per token
   name: AutoContent API Documents API
+  phrasing_intents:
+  - id: getDocumentsGet
+    intent: List briefing documents
+    question: Which briefing documents have I created?
+  - id: getDocumentsByDocumentId
+    intent: Get a briefing document
+    question: What is the stored payload of one briefing document?
+  - id: getDocumentsByDocumentIdDownload
+    intent: Download a briefing document
+    question: How do I download a briefing document as PDF, HTML or text?
+  - id: getDocumentsByDocumentIdPreview
+    intent: Preview a briefing document
+    question: Can I preview a briefing document in my browser?
+  phrasing_ops: 4
   slug: autocontent-api-documents-api
 - baseURL: https://api.autocontentapi.com
   baseurl_source: declared
   conformant_ops: 0
   description: Social media feed management operations
   name: AutoContent API Feeds API
+  phrasing_intents:
+  - id: getFeeds
+    intent: List all public and private feeds
+    question: Which RSS and X feeds are available to me?
+  - id: postFeeds
+    intent: Create a feed from a social account or RSS
+    question: How do I add an RSS feed to my content feeds?
+  - id: getFeedsById
+    intent: Get one feed by ID
+    question: What are the details of a specific feed?
+  - id: postFeedsDelete
+    intent: Delete a feed
+    question: How do I remove a feed I no longer use?
+  - id: getFeedsSubscriptions
+    intent: List feed subscriptions
+    question: Which feeds am I subscribed to for content generation?
+  - id: postFeedsSubscriptions
+    intent: Subscribe a feed to a schedule template
+    question: How do I get new feed items to trigger content generation?
+  - id: deleteFeedsSubscriptionsBySubscriptionId
+    intent: Unsubscribe a feed
+    question: How do I stop a feed from triggering content generation?
+  phrasing_ops: 7
   slug: autocontent-api-feeds-api
 - baseURL: https://api.autocontentapi.com
   baseurl_source: declared
   description: Upload and manage private files for resources
   name: AutoContent API Files API
+  phrasing_intents:
+  - id: postFiles
+    intent: Upload a private file
+    question: How do I upload a file to use as a content resource?
+  - id: getFiles
+    intent: List uploaded files
+    question: Which files have I uploaded to the content API?
+  - id: deleteFilesById
+    intent: Delete an uploaded file
+    question: Can I delete a file I uploaded earlier?
+  phrasing_ops: 3
   slug: autocontent-api-files-api
 - baseURL: https://api.autocontentapi.com
   baseurl_source: declared
   description: The generations API from AutoContent API — 6 operation(s) for generations.
   name: AutoContent API Generations API
+  phrasing_intents:
+  - id: previewGeneration
+    intent: Preview a generation before reserving
+    question: Can I see how much a generation will cost before I reserve it?
+  - id: createGeneration
+    intent: Reserve USD and create a generation
+    question: How do I reserve a budget and create a generation?
+  - id: listGenerations
+    intent: List generations in a project
+    question: Which generations have I created in a project?
+  - id: getGeneration
+    intent: Get a generation and its assets
+    question: What assets were generated in a generation?
+  - id: previewGenerationEdit
+    intent: Preview a full asset edit on a generation
+    question: Can I preview what a full asset edit on a generation would cost?
+  - id: createGenerationEdit
+    intent: Reserve USD and rerender a generation's assets
+    question: How do I rerender selected assets from a frozen generation?
+  - id: cancelGeneration
+    intent: Cancel an undispatched generation
+    question: Can I cancel generation work before it is dispatched?
+  phrasing_ops: 7
   slug: autocontent-api-generations-api
 - baseURL: https://api.autocontentapi.com
   baseurl_source: declared
   description: Infographic assets generated per token
   name: AutoContent API Infographics API
+  phrasing_intents:
+  - id: getInfographicsGet
+    intent: List infographics I created
+    question: Which infographics have I created with the API?
+  - id: getInfographicsByInfographicIdDownload
+    intent: Download a generated infographic
+    question: How do I download the image of an infographic I requested?
+  phrasing_ops: 2
   slug: autocontent-api-infographics-api
 - baseURL: https://api.autocontentapi.com
   baseurl_source: declared
   description: The models API from AutoContent API — 1 operation(s) for models.
   name: AutoContent API Models API
+  phrasing_intents:
+  - id: listModels
+    intent: List pinnable models for an asset type
+    question: Which generative models can I pin to an asset type?
+  phrasing_ops: 1
   slug: autocontent-api-models-api
 - baseURL: https://api.autocontentapi.com
   baseurl_source: declared
   description: Project context management for content generation
   name: AutoContent API Projects API
+  phrasing_intents:
+  - id: getProjects
+    intent: List my projects
+    question: What projects have I created?
+  - id: postProjects
+    intent: Create a project
+    question: How do I create a new project?
+  - id: getProjectsById
+    intent: Get a project
+    question: How do I look up one project by ID?
+  - id: updateProject
+    intent: Edit a project's profile
+    question: How do I change a project's name or description?
+  - id: archiveProject
+    intent: Archive a project
+    question: How do I archive a project and its Loops?
+  - id: postProjectsByIdUpdate
+    intent: Update a project's name and description
+    question: How do I rename a project and refresh its description?
+  - id: postProjectsByIdDelete
+    intent: Delete a project
+    question: How do I soft delete a project?
+  - id: replaceProjectLogo
+    intent: Replace a project's logo
+    question: How do I upload a new logo for a project?
+  phrasing_ops: 16
   slug: autocontent-api-projects-api
 - baseURL: https://api.autocontentapi.com
   baseurl_source: declared
   conformant_ops: 1
   description: The Public API from AutoContent API — 4 operation(s) for public.
   name: AutoContent API Public API
+  phrasing_intents:
+  - id: getPublicPodcasts
+    intent: List public podcasts
+    question: Which public podcasts are available without logging in?
+  - id: getPublicPodcastsCategoryByCategoryId
+    intent: List public podcasts in a category
+    question: What public podcasts are in a given category?
+  - id: getPublicPodcastsById
+    intent: Get a public podcast by ID
+    question: How do I fetch one public podcast's full details by its ID?
+  - id: getPublicPodcastsSlugBySlug
+    intent: Get a public podcast by its slug
+    question: Can I look up a public podcast using its URL slug instead of a numeric ID?
+  phrasing_ops: 4
   slug: autocontent-api-public-api
 - baseURL: https://api.autocontentapi.com
   baseurl_source: declared
   description: Quiz assets generated per token
   name: AutoContent API Quizzes API
+  phrasing_intents:
+  - id: getQuizzesGet
+    intent: List generated quizzes
+    question: Which quizzes have I generated?
+  - id: getQuizzesByQuizIdDownload
+    intent: Download a generated quiz
+    question: How do I download the JSON of a quiz I generated?
+  phrasing_ops: 2
   slug: autocontent-api-quizzes-api
 - baseURL: https://api.autocontentapi.com
   baseurl_source: declared
   description: Slide deck assets generated per token
   name: AutoContent API Slide Decks API
+  phrasing_intents:
+  - id: getSlideDecksGet
+    intent: List slide decks I created
+    question: Which slide decks have I generated?
+  - id: getSlideDecksBySlideDeckIdDownload
+    intent: Download a generated slide deck
+    question: How do I download the PDF of a slide deck I created?
+  - id: getSlideDecksBySlideDeckIdPreview
+    intent: Preview a generated slide deck in the browser
+    question: Can I preview a slide deck in my browser before downloading it?
+  - id: getSlideDecksPublicBySlideDeckIdPreview
+    intent: Preview a slide deck without logging in
+    question: Can I share a slide deck on a landing page without requiring login?
+  - id: getSlideDecksPublicPreview
+    intent: Preview a slide deck from a direct URL
+    question: Can I embed a slide deck from a direct URL on a public page?
+  phrasing_ops: 5
   slug: autocontent-api-slide-decks-api
 - baseURL: https://api.autocontentapi.com
   baseurl_source: declared
   description: The sources API from AutoContent API — 2 operation(s) for sources.
   name: AutoContent API Sources API
+  phrasing_intents:
+  - id: getSource
+    intent: Check a source's ingestion status
+    question: Has my source finished ingesting yet?
+  - id: removeSource
+    intent: Stop a source from future generations
+    question: How do I stop a source from being used in future generations?
+  - id: refreshSource
+    intent: Refresh a remote source
+    question: How do I pull fresh data from a remote source?
+  phrasing_ops: 3
   slug: autocontent-api-sources-api
 - baseURL: https://api.autocontentapi.com
   baseurl_source: declared
   description: The voices API from AutoContent API — 2 operation(s) for voices.
   name: AutoContent API Voices API
+  phrasing_intents:
+  - id: listVoices
+    intent: List stock and project voices
+    question: Which voices can I use in my project?
+  - id: getVoice
+    intent: Check a voice's readiness
+    question: Is my custom voice ready to use?
+  - id: revokeVoice
+    intent: Revoke a custom voice
+    question: How do I stop a custom voice from being used?
+  phrasing_ops: 3
   slug: autocontent-api-voices-api
 - baseURL: https://api.autocontentapi.com
   baseurl_source: declared
   description: The webhooks API from AutoContent API — 2 operation(s) for webhooks.
   name: AutoContent API Webhooks API
+  phrasing_intents:
+  - id: createWebhook
+    intent: Register a signed HTTPS webhook destination
+    question: How do I register a webhook URL to receive events?
+  - id: listWebhooks
+    intent: List active webhook destinations
+    question: Which webhook destinations are currently active?
+  - id: deleteWebhook
+    intent: Revoke a webhook destination
+    question: How do I stop a webhook from receiving events?
+  phrasing_ops: 3
   slug: autocontent-api-webhooks-api
 - baseURL: https://api.autocontentapi.com
   baseurl_source: declared
   description: X (Twitter) operations
   name: AutoContent API X API
+  phrasing_intents:
+  - id: createPost
+    intent: Generate and schedule X posts from content sources
+    question: How do I generate a thread of X posts from my feeds and research?
+  - id: createPostQuick
+    intent: Quick-create an X post from a text query
+    question: Can I generate an X post from a short text query in one step?
+  - id: refineTweet
+    intent: Refine an existing X post
+    question: How do I rewrite an X post I already generated?
+  - id: getPosts
+    intent: List generated X posts
+    question: What X posts has my account generated?
+  - id: getPostById
+    intent: Get one generated X post
+    question: What does a specific X post I generated contain?
+  - id: getXRecurring
+    intent: List recurring X templates
+    question: Which recurring X templates do I have set up?
+  - id: postXRecurringById
+    intent: Update a recurring X template
+    question: Can I pause a recurring X template without deleting it?
+  phrasing_ops: 7
   slug: autocontent-api-x-api
 artifact_total: 71
 asyncapis:
@@ -490,7 +924,7 @@ plans:
 - name: AutoContent API Price Estimates
   plan_count: 0
   slug: autocontent-api-price-estimates
-random_paper: 3
+random_paper: 23
 rate_limits:
 - limit_count: 9
   name: AutoContent API Rate Limits
@@ -515,7 +949,7 @@ scopes:
   summary_line: 8 scopes
 score:
   band: strong
-  composite: 61.6
+  composite: 61.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -530,9 +964,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 61.03
+    base: 61.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.6
+    uncapped: 61.78
   coverage:
     artifact_dirs: 39
     catalog_earned: 71.5
@@ -540,12 +974,12 @@ score:
     catalog_gap: 43.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 80.9
     contract_governance: 31.8
     contract_quality: 60.8
-    developer_ergonomics: 61.3
+    developer_ergonomics: 62.2
     discoverability: 80.0
     operational_transparency: 42.9
   previous_composite: 61.6
@@ -565,8 +999,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 26.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -12,19 +12,18 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: bearer
     consent_identity: false
-    delegated_identity: served
+    delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
@@ -35,15 +34,14 @@ agent_readiness:
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.6
-  scored_at: '2026-11-28'
+  score: 25.6
+  scored_at: '2026-11-21'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -182,7 +180,7 @@ modified: '2026-10-06'
 name: Magaya
 nav: Providers
 network: true
-overview: 'Magaya publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Invoices API, Items API, Shipments API, and 2 more. Tagged areas include Logistics, Supply Chain, Freight Forwarding, Warehouse Management, and Shipping.
+overview: 'Magaya publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Invoices API, Items API, Shipments API, and 2 more. Tagged areas include Logistics, Supply Chain, Freight Forwarding, Warehouse Management, and Shipping.
 
 
   The Magaya catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -193,7 +191,7 @@ plans:
 - name: Magaya Plans Pricing
   plan_count: 2
   slug: magaya-plans-pricing
-random_paper: 0
+random_paper: 8
 rate_limits:
 - limit_count: 3
   name: Magaya Rate Limits
@@ -213,7 +211,7 @@ rules:
   slug: magaya-rules
 score:
   band: thin
-  composite: 28.9
+  composite: 28.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -228,9 +226,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 31.01
+    base: 30.06
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.93
+    uncapped: 27.98
   coverage:
     artifact_dirs: 16
     catalog_earned: 46.5
@@ -242,11 +240,11 @@ score:
   facets:
     access_clarity: 14.9
     contract_governance: 13.6
-    contract_quality: 47.3
+    contract_quality: 43.5
     developer_ergonomics: 32.1
     discoverability: 66.1
     operational_transparency: 11.9
-  previous_composite: 28.9
+  previous_composite: 28.0
   provenance:
     agentic_access: derived
     contracts:
@@ -260,8 +258,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 5.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: true

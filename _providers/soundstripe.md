@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.2
-  scored_at: '2026-11-28'
+  score: 30.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -87,7 +89,7 @@ apis:
   description: Asynchronous AI music supervisor for natural-language and image-based catalog matching.
   name: Soundstripe Supe Search API
   slug: soundstripe-supe-search-api
-artifact_total: 23
+artifact_total: 24
 collections:
 - collection_type: open
   name: Soundstripe Categories API
@@ -114,6 +116,59 @@ collections:
   name: Soundstripe API
   slug: open-soundstripe
 common:
+- group: design
+  href: https://artifacts.apis.io/soundstripe/rules/soundstripe-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/soundstripe-rules.yml
+- group: design
+  href: https://artifacts.apis.io/soundstripe/vocabulary/soundstripe-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/soundstripe-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/soundstripe/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/soundstripe/conventions/soundstripe-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/soundstripe-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/soundstripe/conformance/soundstripe-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/soundstripe-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/soundstripe/llms/soundstripe-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/soundstripe-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/soundstripe/mcp/soundstripe-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/soundstripe-mcp.yml
+- group: other
+  href: https://artifacts.apis.io/soundstripe/hosts/soundstripe-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/soundstripe-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/soundstripe/vendors/soundstripe-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/soundstripe-vendors.yml
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.soundstripe.com/reference
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://docs.soundstripe.com/
 - group: other
   href: https://artifacts.apis.io/soundstripe/capabilities/soundstripe-capability-edges.yml
   title: ''
@@ -192,10 +247,6 @@ common:
   url: https://www.soundstripe.com/contact-us
 - group: company
   title: ''
-  type: Twitter
-  url: https://twitter.com/soundstripeinc
-- group: company
-  title: ''
   type: Instagram
   url: https://www.instagram.com/soundstripe
 - group: company
@@ -248,39 +299,39 @@ overview: 'Soundstripe publishes 1 API contract, indexed on the [APIs.io](https:
   The Soundstripe catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Soundstripe''s developer surface includes authentication, signup flow, pricing, engineering blog, YouTube channel, and 20 more developer resources.'
+  Soundstripe''s developer surface includes API reference, documentation, authentication, signup flow, pricing, engineering blog, YouTube channel, and 28 more developer resources.'
 plans:
 - name: Soundstripe Plans Pricing
   plan_count: 7
   slug: soundstripe-plans-pricing
-random_paper: 20
+random_paper: 12
 rate_limits:
 - limit_count: 1
   name: Soundstripe Rate Limits
   slug: soundstripe-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 96
+  effective_rule_count: 98
   extends:
   - spectral:oas
   name: Soundstripe API Rules
-  rule_count: 55
+  rule_count: 57
   severity_counts:
-    error: 53
+    error: 55
     hint: 0
     info: 1
     warn: 1
   slug: soundstripe-rules
 score:
   band: thin
-  composite: 32.6
+  composite: 34.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.38
+      contribution: -0.64
       facet: regulatory
       mean: 15.1
-      score: 5.9
+      score: 10.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -288,22 +339,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 34.66
+    base: 35.86
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.58
+    uncapped: 34.51
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 46.5
+    artifact_dirs: 26
+    catalog_earned: 47.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 68.5
+    catalog_gap: 67.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.9
   facets:
-    access_clarity: 25.5
-    contract_governance: 13.6
-    contract_quality: 48.9
-    developer_ergonomics: 33.3
+    access_clarity: 17.0
+    contract_governance: 22.0
+    contract_quality: 51.9
+    developer_ergonomics: 39.0
     discoverability: 75.0
     operational_transparency: 11.9
   jurisdiction:
@@ -316,20 +367,22 @@ score:
   previous_composite: 32.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 7
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 10.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -343,7 +396,11 @@ security:
 - kind: domain-security
   name: Soundstripe Domain Security
   slug: soundstripe-domain-security
-  summary_line: TLSv1.2 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 1
+skills:
+- name: soundstripe-create-and-retrieve-search
+  slug: soundstripe-create-and-retrieve-search
 slug: soundstripe
 tags:
 - Music

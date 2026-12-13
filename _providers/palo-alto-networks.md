@@ -17,10 +17,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.8
-  scored_at: '2026-11-28'
+  score: 42.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1878
   human_in_the_loop: 48
@@ -83,59 +85,14 @@ apis:
   slug: vm-series-licensing-api
 - baseURL: https://{firewall}/restapi/v10.2
   baseurl_source: declared
-  description: Address group management.
-  name: Palo Alto Networks AddressGroups API
-  slug: palo-alto-networks-addressgroups-api
-- baseURL: https://{firewall}/restapi/v10.2
-  baseurl_source: declared
-  description: Cloud account onboarding and management.
-  name: Palo Alto Networks CloudAccounts API
-  slug: palo-alto-networks-cloudaccounts-api
-- baseURL: https://{firewall}/restapi/v10.2
-  baseurl_source: declared
-  description: Data asset discovery and inventory operations.
-  name: Palo Alto Networks DataAssets API
-  slug: palo-alto-networks-dataassets-api
-- baseURL: https://{firewall}/restapi/v10.2
-  baseurl_source: declared
-  description: Data pattern configuration and lookup operations.
-  name: Palo Alto Networks DataPatterns API
-  slug: palo-alto-networks-datapatterns-api
-- baseURL: https://{firewall}/restapi/v10.2
-  baseurl_source: declared
   description: IKE gateway configuration for establishing IPSec VPN tunnels to Prisma Access.
   name: Palo Alto Networks IKEGateways API
   slug: palo-alto-networks-ikegateways-api
 - baseURL: https://{firewall}/restapi/v10.2
   baseurl_source: declared
-  description: Owned IP range management.
-  name: Palo Alto Networks IPRanges API
-  slug: palo-alto-networks-ipranges-api
-- baseURL: https://{firewall}/restapi/v10.2
-  baseurl_source: declared
   description: IPSec tunnel configuration for site-to-site VPN connectivity.
   name: Palo Alto Networks IPSecTunnels API
   slug: palo-alto-networks-ipsectunnels-api
-- baseURL: https://{firewall}/restapi/v10.2
-  baseurl_source: declared
-  description: NAT policy rule management.
-  name: Palo Alto Networks NATRules API
-  slug: palo-alto-networks-natrules-api
-- baseURL: https://{firewall}/restapi/v10.2
-  baseurl_source: declared
-  description: The NotificationProfiles API from Palo Alto Networks — 6 operation(s) for notificationprofiles.
-  name: Palo Alto Networks NotificationProfiles API
-  slug: palo-alto-networks-notificationprofiles-api
-- baseURL: https://{firewall}/restapi/v10.2
-  baseurl_source: declared
-  description: Quality of Service rule management for traffic prioritization across WAN links.
-  name: Palo Alto Networks QoSRules API
-  slug: palo-alto-networks-qosrules-api
-- baseURL: https://{firewall}/restapi/v10.2
-  baseurl_source: declared
-  description: Content release notes for PAN-OS content updates.
-  name: Palo Alto Networks ReleaseNotes API
-  slug: palo-alto-networks-releasenotes-api
 - baseURL: https://{firewall}/restapi/v10.2
   baseurl_source: declared
   description: Remote network configuration for connecting branch offices and data centers to Prisma Access via IPSec tunnels.
@@ -211,45 +168,11 @@ apis:
     question: How many 5G UE IP address mappings were added or cleared over a time period?
   phrasing_ops: 1
   slug: palo-alto-networks-added-and-cleared-mappings-api
-- baseURL: https://api.strata.paloaltonetworks.com/config/objects/v1
-  baseurl_source: declared
-  description: The Addresses API from Palo Alto Networks — 4 operation(s) for addresses.
-  name: Palo Alto Networks Addresses API
-  phrasing_intents:
-  - id: ListAddresses
-    intent: List address objects
-    question: Which address objects are configured in a given folder?
-  - id: CreateAddresses
-    intent: Create an address with a name and tags
-    question: How do I add a new address with a description and tags?
-  - id: GetAddressesByID
-    intent: Get an address by ID
-    question: What's stored on the address with a particular ID?
-  - id: UpdateAddressesByID
-    intent: Update an address's name, description or tags
-    question: Can I rename an existing address or change its tags?
-  - id: DeleteAddressesByID
-    intent: Delete an address
-    question: How do I remove an address I no longer need?
-  - id: listAddresses
-    intent: List firewall address objects
-    question: Which IP addresses, subnets and FQDNs are defined as address objects in my SSE config?
-  - id: createAddress
-    intent: Create a firewall address object
-    question: How do I define a new IP netmask, IP range or FQDN as a named address object?
-  - id: getAddress
-    intent: Get a Prisma Access address object
-    question: What IP or FQDN does a particular address object resolve to?
-  phrasing_ops: 10
-  slug: palo-alto-networks-addresses-api
 - baseURL: https://api.prismacloud.io
   baseurl_source: declared
   description: 'Prisma Cloud generates an alert when it detects a violation in a policy that is included in an active alert rule. You can use the API requests to manage alerts, including listing or viewing, snoozing '
   name: Palo Alto Networks Alerts API
   phrasing_intents:
-  - id: getAlerts
-    intent: Search detections across endpoint, network and cloud
-    question: Can I pull endpoint, network and cloud detections filtered by severity and category in one request?
   - id: alertPolicyList
     intent: Page through policies with their alert counts
     question: Which policies have the most open alerts right now, using the newer paginated policy endpoint?
@@ -259,19 +182,10 @@ apis:
   - id: getAlertEvidenceGraph
     intent: Get an alert's evidence graph
     question: Can I get the evidence behind an alert as graph data I can draw?
-  - id: create-Ondemand-Notification
-    intent: Send an on-demand notification for an alert
-    question: Can I push a single alert to Jira, email or Slack right now instead of waiting for a rule?
-  - id: get-alert-filter-and-options
-    intent: List the available alert filters
-    question: What filters can I use when querying cloud alerts?
-  - id: get-alert-filter-options
-    intent: Autocomplete values for an alert filter
-    question: What values can I pick for a specific alert filter like cloud.region?
-  - id: get-alerts
-    intent: List cloud alerts via query string (v1, 10k cap)
-    question: Can I list Prisma Cloud alerts with query-string filters using the original v1 endpoint?
-  phrasing_ops: 37
+  - id: listDataSecurityAlerts
+    intent: List data security (DSPM) alerts
+    question: Which alerts flag sensitive data exposure, such as a data store that became public?
+  phrasing_ops: 4
   slug: palo-alto-networks-alerts-api
 - baseURL: https://stratacloudmanager.paloaltonetworks.com
   baseurl_source: declared
@@ -283,118 +197,6 @@ apis:
     question: How many API calls succeeded or failed on the 5G interface?
   phrasing_ops: 1
   slug: palo-alto-networks-api-stats-api
-- baseURL: https://api.sase.paloaltonetworks.com
-  baseurl_source: declared
-  description: The Applications API from Palo Alto Networks — 48 operation(s) for applications.
-  name: Palo Alto Networks Applications API
-  phrasing_intents:
-  - id: GetSeb-apiV1Applications
-    intent: List all secure browser applications
-    question: Can I see every application defined in the Secure Enterprise Browser console across all types?
-  - id: GetSeb-apiV1Applicationsbyid
-    intent: Get a secure browser application by ID
-    question: What is configured on a single secure browser application when I only know its ID?
-  - id: DeleteSeb-apiV1Applicationsbyid
-    intent: Delete a secure browser application by ID
-    question: Can I permanently remove one secure browser application using just its ID?
-  - id: GetSeb-apiV1ApplicationsTypebytype
-    intent: List secure browser applications of one type
-    question: Which secure browser applications exist of a particular type, like private or non-web apps?
-  - id: PostSeb-apiV1ApplicationsTypebytype
-    intent: Create a secure browser application
-    question: How do I add a single new custom application to the Secure Enterprise Browser console?
-  - id: GetSeb-apiV1ApplicationsTypeBy_typebyid
-    intent: Get a secure browser application within a type
-    question: Can I fetch a secure browser application by ID scoped to its type?
-  - id: PatchSeb-apiV1ApplicationsTypeBy_typebyid
-    intent: Partially update a secure browser application
-    question: Can I change a few attributes of a secure browser application and leave the rest untouched?
-  - id: DeleteSeb-apiV1ApplicationsTypeBy_typebyid
-    intent: Delete a secure browser application of a type
-    question: Can I remove a secure browser app when I know both its type and ID?
-  phrasing_ops: 48
-  slug: palo-alto-networks-applications-api
-- baseURL: https://api.sase.paloaltonetworks.com
-  baseurl_source: declared
-  description: The Apps API from Palo Alto Networks — 4 operation(s) for apps.
-  name: Palo Alto Networks Apps API
-  phrasing_intents:
-  - id: getRegisteredApplications
-    intent: List registered SaaS apps in SSPM (sspm path)
-    question: Which SaaS applications are registered in SSPM for my region?
-  - id: getRegisteredApplication
-    intent: Get a registered SaaS app's basic details
-    question: What are the basic details of one onboarded SaaS application in SSPM?
-  - id: getApplicationConfigs
-    intent: Get a SaaS app's configuration details
-    question: How is a particular SaaS application configured in SSPM?
-  - id: getApplicationSettings
-    intent: Get a SaaS app's settings
-    question: What settings does SSPM report for a given SaaS application?
-  - id: listOnboardedApps
-    intent: List onboarded SaaS apps with posture counts
-    question: Which SaaS apps are onboarded for posture assessment and how many failing checks does each have?
-  - id: onboardApp
-    intent: Onboard a SaaS app for posture assessment
-    question: How do I connect a new SaaS application to SSPM for posture scanning?
-  - id: removeApp
-    intent: Remove an onboarded SaaS app from SSPM
-    question: How do I stop SSPM from scanning a SaaS app and delete its results?
-  phrasing_ops: 7
-  slug: palo-alto-networks-apps-api
-- baseURL: https://api.dig.security
-  baseurl_source: declared
-  description: '{''$ref'': ''desc/assets/assets.md''}'
-  name: Palo Alto Networks Assets API
-  phrasing_intents:
-  - id: getAssetsInternetExposure
-    intent: List internet-exposed assets found by Xpanse
-    question: Which of our servers and cloud instances are visible from the internet according to Xpanse?
-  - id: getAssetInternetExposure
-    intent: Get details of one internet-exposed asset
-    question: What services, certificates and observations does Xpanse show for one exposed asset?
-  - id: listAssets
-    intent: List assets tracked by XSIAM
-    question: What devices, users and service accounts has XSIAM observed in my environment?
-  - id: get-assets
-    intent: List DSPM cloud data assets with filters
-    question: Which data stores in my cloud are open to the world according to DSPM?
-  - id: get-assets-id
-    intent: Describe a DSPM data asset
-    question: What does DSPM know about one specific data asset?
-  - id: getApiAssets
-    intent: List files and content scanned in SaaS apps
-    question: Which files and folders in our connected SaaS apps are shared publicly?
-  - id: getAsset
-    intent: Get a scanned SaaS asset's exposure and violations
-    question: Who has access to a particular file scanned by SaaS Security?
-  phrasing_ops: 7
-  slug: palo-alto-networks-assets-api
-- baseURL: https://api.sase.paloaltonetworks.com
-  baseurl_source: declared
-  description: The Catalog API from Palo Alto Networks — 6 operation(s) for catalog.
-  name: Palo Alto Networks Catalog API
-  phrasing_intents:
-  - id: catalog_get
-    intent: Get identity catalog for an app type
-    question: Which identity features does SSPM support for a given application type?
-  - id: getCatalogApplications
-    intent: List SSPM-supported SaaS applications
-    question: Which SaaS applications can SaaS Security Posture Management monitor?
-  - id: getCatalogApplication
-    intent: Get catalog settings for an SSPM app
-    question: What catalog settings does SSPM hold for one application?
-  - id: getApplicationConfigurations
-    intent: Get an app's catalog configuration settings
-    question: Which configuration settings does SSPM check for a given SaaS app?
-  - id: getApplicationScopes
-    intent: Get an app's plugin scope catalog
-    question: What plugin scopes does SSPM need to connect to a SaaS app?
-  - id: getCommonControlComplianceProfiles
-    intent: Map a common control to compliance profiles
-    question: Which compliance frameworks does a given common control map to?
-  phrasing_ops: 6
-  slug: palo-alto-networks-catalog-api
 - baseURL: https://stratacloudmanager.paloaltonetworks.com
   baseurl_source: declared
   description: The Configured UE Mappings API from Palo Alto Networks — 1 operation(s) for configured ue mappings.
@@ -405,189 +207,6 @@ apis:
     question: How many user equipment devices have users configured for 5G mapping?
   phrasing_ops: 1
   slug: palo-alto-networks-configured-ue-mappings-api
-- baseURL: https://{firewall}/api/
-  baseurl_source: declared
-  description: '{''$ref'': ''desc/containers/containers.md''}'
-  name: Palo Alto Networks Containers API
-  phrasing_intents:
-  - id: get-containers
-    intent: Get container scan results (v34.03)
-    question: What do container scan results look like on the older v34.03 API?
-  - id: get-containers-count
-    intent: Count scanned containers (v34.03)
-    question: How many containers are scanned, according to the v34.03 count endpoint?
-  - id: get-containers-download
-    intent: Download container scan results (v34.03)
-    question: Can I export container scan results as a file from the v34.03 API?
-  - id: get-containers-names
-    intent: List container names (v34.03)
-    question: Which container names are known to the v34.03 API?
-  - id: post-containers-scan
-    intent: Start a container scan (v34.03)
-    question: How do I trigger a container scan through the v34.03 API?
-  - id: getApiV3404Containers
-    intent: Get container scan results (v34.04)
-    question: What vulnerabilities and compliance issues did the latest v34.04 container scan find?
-  - id: getApiV3404ContainersCount
-    intent: Count scanned containers (v34.04)
-    question: How many containers are scanned in total on the current v34.04 API?
-  - id: getApiV3404ContainersDownload
-    intent: Download container scan results (v34.04)
-    question: How do I download container scan results as CSV on the v34.04 API?
-  phrasing_ops: 11
-  slug: palo-alto-networks-containers-api
-- baseURL: https://{firewall}/api/
-  baseurl_source: declared
-  description: '{''$ref'': ''desc/defenders/defenders.md''}'
-  name: Palo Alto Networks Defenders API
-  phrasing_intents:
-  - id: get-defenders
-    intent: List deployed Defenders (API v34.03)
-    question: Which Defenders are deployed in my Compute console, per the v34.03 API?
-  - id: post-defenders-aci.yaml
-    intent: Add Defenders to an ACI container group YAML (v34.03)
-    question: Can the v34.03 API inject a Defender into my Azure Container Instances group YAML?
-  - id: post-defenders-app-embedded
-    intent: Generate an App-Embedded Defender Dockerfile (v34.03)
-    question: Can the v34.03 API rewrite my Dockerfile to embed a Defender in the app?
-  - id: post-defenders-cloud-run.yaml
-    intent: Add Defenders to a Cloud Run service YAML (v34.03)
-    question: Can the v34.03 API add a Defender to my Google Cloud Run service YAML?
-  - id: post-defenders-daemonset.yaml
-    intent: Generate a Defender DaemonSet YAML (v34.03)
-    question: How do I get a Kubernetes DaemonSet YAML to roll out Defenders using API v34.03?
-  - id: get-defenders-download
-    intent: Download the deployed Defenders list as CSV (v34.03)
-    question: Can I export my deployed Defenders to a file with the v34.03 API?
-  - id: post-defenders-eks-fargate.yaml
-    intent: Add Defenders to an EKS Fargate manifest (v34.03)
-    question: Can the v34.03 API inject Defenders into a Kubernetes controller manifest for EKS on Fargate?
-  - id: post-defenders-fargate.json
-    intent: Protect an ECS Fargate task definition in JSON (v34.03)
-    question: Can the v34.03 API return a protected Fargate task definition in JSON?
-  phrasing_ops: 44
-  slug: palo-alto-networks-defenders-api
-- baseURL: https://api.stratacloud.paloaltonetworks.com/aiops/bpa/v1
-  baseurl_source: declared
-  description: The Devices API from Palo Alto Networks — 10 operation(s) for devices.
-  name: Palo Alto Networks Devices API
-  phrasing_intents:
-  - id: GetSeb-apiV1Devices
-    intent: List browser-protected endpoint devices
-    question: Which devices running the secure enterprise browser have disk encryption turned off?
-  - id: GetSeb-apiV1Devicesbyid
-    intent: Get one secure browser device
-    question: How do I pull the full record for one secure browser device?
-  - id: PostSeb-apiV1DevicesArchive
-    intent: Archive browser devices
-    question: How do I archive devices that are no longer in use?
-  - id: PostSeb-apiV1DevicesRestore
-    intent: Restore archived browser devices
-    question: How do I bring an archived device back to active?
-  - id: PostSeb-apiV1DevicesSuspend
-    intent: Suspend browser devices
-    question: How do I temporarily block a lost laptop from the enterprise browser?
-  - id: PostSeb-apiV1DevicesResume
-    intent: Resume suspended browser devices
-    question: How do I lift a suspension on a device?
-  - id: PostSeb-apiV1DevicesDelete
-    intent: Permanently delete browser devices
-    question: How do I permanently remove devices from the enterprise browser inventory?
-  - id: PostSeb-apiV1DevicesForce-reauth
-    intent: Force users to re-authenticate on devices
-    question: How do I make a user sign in again to the browser on a specific device?
-  phrasing_ops: 14
-  slug: palo-alto-networks-devices-api
-- baseURL: https://api.sase.paloaltonetworks.com
-  baseurl_source: declared
-  description: The Directory Sync Service API from Palo Alto Networks — 4 operation(s) for directory sync service.
-  name: Palo Alto Networks Directory Sync Service API
-  phrasing_intents:
-  - id: getHttps:ApiSasePaloaltonetworksComCieDirectorySyncV1Domains
-    intent: Check sync status of directory domains
-    question: When did each of my directory domains last sync successfully?
-  - id: postHttps:ApiSasePaloaltonetworksComCieDirectorySyncV1CacheUsers
-    intent: Check a user's group membership
-    question: Is a particular user a member of a given directory group?
-  - id: postHttps:ApiSasePaloaltonetworksComCieDirectorySyncV1CacheGroups
-    intent: Check whether a group contains a user
-    question: Does a particular directory group contain a given user?
-  - id: getCieDirectorySyncV1Domains
-    intent: List directory sync domains
-    question: Which domains are configured in the Cloud Identity Engine Directory Sync Service?
-  - id: postCieDirectorySyncV1CacheUsers
-    intent: Query synced directory users
-    question: How do I list every user synced from a directory domain?
-  - id: postCieDirectorySyncV1CacheGroups
-    intent: Query synced directory groups
-    question: How do I list every group synced from a directory domain?
-  - id: postCieDirectorySyncV1ConnectionUpdateSecret
-    intent: Rotate a directory connection's client secret
-    question: How do I rotate the client secret on an existing directory connection?
-  phrasing_ops: 7
-  slug: palo-alto-networks-directory-sync-service-api
-- baseURL: https://api.prismacloud.io/code/api/v1
-  baseurl_source: declared
-  description: The Errors API from Palo Alto Networks — 10 operation(s) for errors.
-  name: Palo Alto Networks Errors API
-  phrasing_intents:
-  - id: getErrorsInFile
-    intent: List code security errors in one file
-    question: What misconfigurations were found in a specific file of my repository?
-  - id: getErrorsFiles
-    intent: List files that have code errors
-    question: Which files in my repository have security findings?
-  - id: getErrorsInFiles
-    intent: Get file metadata by UUID
-    question: How do I get metadata for a scanned file when I only have its UUID?
-  - id: getFixedCode
-    intent: Get remediated code for a finding
-    question: Can I preview the fixed resource code for a misconfiguration before applying it?
-  - id: getGitBlameAuthors
-    intent: List git blame authors of a repository
-    question: Who are the git authors that committed to a given repository?
-  - id: submitActions
-    intent: Fix or suppress code security violations
-    question: How do I open a pull request that fixes several violations at once?
-  - id: supply-chain-fix
-    intent: Remediate packages and IaC from supply chain view
-    question: How do I fix vulnerable packages found on the supply chain screen?
-  - id: getPeriodicFindings
-    intent: Get code issues from periodic branch scans
-    question: What code issues did the scheduled branch scans find?
-  phrasing_ops: 11
-  slug: palo-alto-networks-errors-api
-- baseURL: https://{firewall}/api/
-  baseurl_source: declared
-  description: '{''$ref'': ''desc/hosts/hosts.md''}'
-  name: Palo Alto Networks Hosts API
-  phrasing_intents:
-  - id: get-hosts
-    intent: Get host scan results (v34.03)
-    question: On the v34.03 API, which hosts have critical vulnerabilities in their scan results?
-  - id: get-hosts-download
-    intent: Download host scan results (v34.03)
-    question: Can I download host scan results as a file through the v34.03 API?
-  - id: post-hosts-evaluate
-    intent: Resolve hosts (v34.03)
-    question: What does resolving hosts do in the v34.03 Hosts API?
-  - id: get-hosts-info
-    intent: Get host information (v34.03)
-    question: Can I get host information rather than full scan results on the v34.03 API?
-  - id: post-hosts-scan
-    intent: Start a host scan (v34.03)
-    question: How do I trigger a host scan using the v34.03 API?
-  - id: getApiV3404Hosts
-    intent: Get host scan results (v34.04)
-    question: Which hosts have high severity findings in the v34.04 host scan results?
-  - id: getApiV3404HostsDownload
-    intent: Download host scan results (v34.04)
-    question: Can I download the current v34.04 host scan results as a report?
-  - id: postApiV3404HostsEvaluate
-    intent: Resolve hosts (v34.04)
-    question: Can I resolve a list of images to hosts with the v34.04 API?
-  phrasing_ops: 11
-  slug: palo-alto-networks-hosts-api
 - baseURL: https://api.sase.paloaltonetworks.com
   baseurl_source: declared
   description: The IDP API from Palo Alto Networks — 9 operation(s) for idp.
@@ -619,37 +238,6 @@ apis:
     question: What multi-factor authentication events has my identity provider recorded, with user and IP?
   phrasing_ops: 11
   slug: palo-alto-networks-idp-api
-- baseURL: https://{firewall}/api/
-  baseurl_source: declared
-  description: '{''$ref'': ''desc/images/images.md''}'
-  name: Palo Alto Networks Images API
-  phrasing_intents:
-  - id: get-images
-    intent: Get image scan results (v34.03)
-    question: Where do I see container image scan results with the v34.03 API?
-  - id: get-images-download
-    intent: Download image scan results (v34.03)
-    question: Can I export deployed image scan results with the older v34.03 endpoint?
-  - id: post-images-evaluate
-    intent: Resolve images (v34.03)
-    question: Can I resolve a batch of images to their scan data using v34.03?
-  - id: get-images-names
-    intent: List image names (v34.03)
-    question: What container image names has Defender seen, according to v34.03?
-  - id: post-images-scan
-    intent: Start an image scan (v34.03)
-    question: Can I rescan deployed images on a host with the v34.03 API?
-  - id: get-images-twistlock_defender_app_embedded.tar.gz
-    intent: Download App-Embedded Defender (v34.03)
-    question: Where can I get the App-Embedded Defender archive from the v34.03 API?
-  - id: post-images-twistlock_defender_layer.zip
-    intent: Download serverless Defender layer (v34.03)
-    question: Can I download the serverless Defender layer bundle for a runtime on v34.03?
-  - id: getApiV3404Images
-    intent: Get image scan results
-    question: What vulnerabilities and compliance issues are in my deployed container images?
-  phrasing_ops: 16
-  slug: palo-alto-networks-images-api
 - baseURL: https://stratacloudmanager.paloaltonetworks.com
   baseurl_source: declared
   description: The Incidents by Severity API from Palo Alto Networks — 1 operation(s) for incidents by severity.
@@ -660,37 +248,6 @@ apis:
     question: How many 5G incidents do I have at each severity level?
   phrasing_ops: 1
   slug: palo-alto-networks-incidents-by-severity-api
-- baseURL: https://api.prismacloud.io
-  baseurl_source: declared
-  description: 'With multiple out-of-the-box integration options, you can integrate Prisma Cloud into security workflows and technologies that already exist in your organization. **Note**: For Prisma Cloud integratio'
-  name: Palo Alto Networks Integrations API
-  phrasing_intents:
-  - id: searchIntegrations
-    intent: Search available integration packs
-    question: Which integration packs are installed in my Cortex XSOAR instance?
-  - id: searchIntegrationInstances
-    intent: Search configured integration instances
-    question: What configured integration instances are connected in XSOAR?
-  - id: get-supported-integration-channels-v1
-    intent: List supported integration types
-    question: What kinds of external integrations does Prisma Cloud support for my tenant?
-  - id: get-all-integrations-v1
-    intent: List a tenant's integrations
-    question: Which integrations are configured on my Prisma Cloud tenant?
-  - id: create-integration-v1
-    intent: Add an integration
-    question: How do I connect Prisma Cloud to an external system like a ticketing or messaging tool?
-  - id: get-integration-v1
-    intent: Get an integration by ID
-    question: What is the configuration of a specific integration on my tenant?
-  - id: update-integration-state-v1
-    intent: Enable or disable an integration
-    question: Can I temporarily turn off an integration without deleting it?
-  - id: update-integration-v1
-    intent: Update an integration's configuration
-    question: Can I change the name or configuration of an existing integration?
-  phrasing_ops: 14
-  slug: palo-alto-networks-integrations-api
 - baseURL: https://api.sase.paloaltonetworks.com
   baseurl_source: declared
   description: The Interconnect API from Palo Alto Networks — 6 operation(s) for interconnect.
@@ -741,25 +298,6 @@ apis:
     question: How do I provision the first IP address pool on a new interconnect?
   phrasing_ops: 4
   slug: palo-alto-networks-ip-pool-api
-- baseURL: https://api.strata.paloaltonetworks.com/config/operations/v1
-  baseurl_source: declared
-  description: Jobs
-  name: Palo Alto Networks Jobs API
-  phrasing_intents:
-  - id: ListJobs
-    intent: List configuration jobs
-    question: What configuration jobs have run recently?
-  - id: GetJobsByID
-    intent: Get a configuration job
-    question: What happened with a specific configuration job?
-  - id: getJobStatus
-    intent: Get the status and results of a device job
-    question: Has the asynchronous job running on my device finished yet?
-  - id: getJob
-    intent: Get the status of an SSE config push or commit job
-    question: Did my Prisma Access configuration push or commit succeed?
-  phrasing_ops: 4
-  slug: palo-alto-networks-jobs-api
 - baseURL: https://api.sase.paloaltonetworks.com
   baseurl_source: declared
   description: The Licenses API from Palo Alto Networks — 1 operation(s) for licenses.
@@ -773,50 +311,6 @@ apis:
     question: How many ZTNA users am I licensed for and how many are active?
   phrasing_ops: 2
   slug: palo-alto-networks-licenses-api
-- baseURL: https://api.sase.paloaltonetworks.com
-  baseurl_source: declared
-  description: The Locations API from Palo Alto Networks — 1 operation(s) for locations.
-  name: Palo Alto Networks Locations API
-  phrasing_intents:
-  - id: get-sse-config-v1-locations
-    intent: List Prisma Access locations from SSE config
-    question: Which Prisma Access locations can I use in my SSE configuration?
-  - id: listPrismaAccessLocations
-    intent: List Prisma Access gateway locations with services
-    question: Which Prisma Access gateway locations are available, by region, country and city?
-  phrasing_ops: 2
-  slug: palo-alto-networks-locations-api
-- baseURL: https://api.strata.paloaltonetworks.com/config/objects/v1
-  baseurl_source: declared
-  description: Log Forwarding Profiles
-  name: Palo Alto Networks Log Forwarding Profiles API
-  phrasing_intents:
-  - id: ListLogForwardingProfiles
-    intent: List log forwarding profiles
-    question: Which log forwarding profiles are defined in a given configuration folder?
-  - id: CreateLogForwardingProfiles
-    intent: Create a log forwarding profile with match list
-    question: How do I create a log forwarding profile with a match list of log types and filters?
-  - id: GetLogForwardingProfilesByID
-    intent: Get a log forwarding profile's match list config
-    question: What match list is configured on an existing log forwarding profile configuration object?
-  - id: UpdateLogForwardingProfilesByID
-    intent: Update a log forwarding profile's match list
-    question: Can I replace the match list on an existing log forwarding configuration object?
-  - id: DeleteLogForwardingProfilesByID
-    intent: Delete a log forwarding configuration object
-    question: Can I delete a log forwarding profile configuration resource by its UUID?
-  - id: getLogForwardingProfile
-    intent: Get a log forwarding profile's log types
-    question: Which log types does a particular log forwarding profile send?
-  - id: updateLogForwardingProfile
-    intent: Change a log forwarding profile's log types
-    question: Can I change which log types a forwarding profile includes?
-  - id: deleteLogForwardingProfile
-    intent: Delete a log forwarding profile and its destinations
-    question: Does deleting a log forwarding profile also remove all its destinations?
-  phrasing_ops: 9
-  slug: palo-alto-networks-log-forwarding-profiles-api
 - baseURL: https://stratacloudmanager.paloaltonetworks.com
   baseurl_source: declared
   description: The Mappings Region API from Palo Alto Networks — 1 operation(s) for mappings region.
@@ -827,37 +321,6 @@ apis:
     question: Which regions have 5G mappings?
   phrasing_ops: 1
   slug: palo-alto-networks-mappings-region-api
-- baseURL: https://api.sase.paloaltonetworks.com
-  baseurl_source: declared
-  description: The MobileAgent API from Palo Alto Networks — 9 operation(s) for mobileagent.
-  name: Palo Alto Networks Mobile Agent API
-  phrasing_intents:
-  - id: delete-sse-config-v1-mobile-agent-agent-profiles
-    intent: Delete a GlobalProtect agent profile
-    question: Can I remove a GlobalProtect agent profile my mobile users no longer need?
-  - id: get-sse-config-v1-mobile-agent-agent-profiles
-    intent: List GlobalProtect agent profiles
-    question: Which GlobalProtect agent profiles are configured for my mobile users?
-  - id: post-sse-config-v1-mobile-agent-agent-profiles
-    intent: Create a GlobalProtect agent profile
-    question: How do I create a new GlobalProtect agent profile for a group of mobile users?
-  - id: put-sse-config-v1-mobile-agent-agent-profiles
-    intent: Change a GlobalProtect agent profile
-    question: Can I change the gateways an existing GlobalProtect agent profile connects to?
-  - id: get-sse-config-v1-mobile-agent-agent-versions
-    intent: List available GlobalProtect agent versions
-    question: Which GlobalProtect app versions can I deploy to my mobile users?
-  - id: delete-sse-config-v1-mobile-agent-authentication-settings
-    intent: Delete a GlobalProtect authentication setting
-    question: Can I remove a GlobalProtect authentication setting I no longer use?
-  - id: get-sse-config-v1-mobile-agent-authentication-settings
-    intent: List GlobalProtect authentication settings
-    question: What authentication settings are configured for GlobalProtect users?
-  - id: post-sse-config-v1-mobile-agent-authentication-settings
-    intent: Create a GlobalProtect authentication setting
-    question: How do I add a new authentication setting for GlobalProtect users on a specific OS?
-  phrasing_ops: 26
-  slug: palo-alto-networks-mobileagent-api
 - baseURL: https://mssp-api.prismacloud.io
   baseurl_source: declared
   description: The MSSP Account Management API from Palo Alto Networks — 4 operation(s) for mssp account management.
@@ -963,37 +426,6 @@ apis:
     question: What colocation address and HA status does a specific physical link have?
   phrasing_ops: 4
   slug: palo-alto-networks-physical-connection-api
-- baseURL: https://api.prismacloud.io
-  baseurl_source: declared
-  description: The Policies API from Palo Alto Networks — 82 operation(s) for policies.
-  name: Palo Alto Networks Policies API
-  phrasing_intents:
-  - id: validateCustomPolicy
-    intent: Validate a YAML code policy definition
-    question: Can I check that my YAML build policy definition is valid before saving it?
-  - id: savePolicy
-    intent: Save a new custom code policy
-    question: How do I save a new YAML-based build policy in Prisma Cloud Application Security?
-  - id: getCustomPoliciesTable
-    intent: List custom code policies as a table
-    question: Where can I see all the custom build policies I've written?
-  - id: updatePolicy
-    intent: Update a custom YAML code policy
-    question: Can I edit the YAML of a custom build policy I already saved?
-  - id: removePolicy
-    intent: Delete a custom code policy
-    question: How do I remove a custom build policy I no longer need?
-  - id: policyPreview
-    intent: Preview results of a code policy
-    question: Can I see which resources a YAML build policy would flag before I save it?
-  - id: clonePolicy
-    intent: Clone an existing code policy
-    question: Can I copy an existing build policy and tweak it as my own?
-  - id: get-policies-compliance-ci-images
-    intent: Get the CI image compliance policy (v34.03)
-    question: What compliance rules apply to images scanned in CI under API v34.03?
-  phrasing_ops: 166
-  slug: palo-alto-networks-policies-api
 - baseURL: https://mssp-api.prismacloud.io
   baseurl_source: declared
   description: 'APIs to interact with the MSSP Backend Service # Authentication'
@@ -1029,37 +461,6 @@ apis:
     question: How do I detach a policy group from a tenant group?
   phrasing_ops: 2
   slug: palo-alto-networks-policy-group-to-tenant-group-management-api
-- baseURL: https://security.api.aisecurity.paloaltonetworks.com
-  baseurl_source: declared
-  description: '{''$ref'': ''desc/profiles/profiles.md''}'
-  name: Palo Alto Networks Profiles API
-  phrasing_intents:
-  - id: get-profiles-app-embedded
-    intent: List app-embedded runtime profiles (v34.03)
-    question: Which app-embedded Defender runtime profiles exist on the older v34.03 Compute API?
-  - id: get-profiles-app-embedded-download
-    intent: Export app-embedded profiles as CSV (v34.03)
-    question: Can I export app-embedded runtime profiles to a file with the v34.03 API?
-  - id: get-profiles-container
-    intent: List runtime container profiles (v34.03)
-    question: What runtime models has Defender learned for my containers, per the v34.03 API?
-  - id: get-profiles-container-download
-    intent: Export runtime container profiles (v34.03)
-    question: Can I get container runtime profiles as a downloadable file from API v34.03?
-  - id: post-profiles-container-learn
-    intent: Relearn container runtime profiles (v34.03)
-    question: How do I make Defender relearn container runtime models on the v34.03 API?
-  - id: get-profiles-host
-    intent: List runtime host profiles (v34.03)
-    question: What runtime host profiles are recorded for my hosts in the v34.03 API?
-  - id: get-profiles-host-download
-    intent: Export runtime host profiles (v34.03)
-    question: Is there a v34.03 way to download host runtime profiles as a file?
-  - id: getApiV3404ProfilesAppEmbedded
-    intent: List app-embedded runtime profiles
-    question: What app-embedded Defender profiles are protecting my serverless and Fargate apps?
-  phrasing_ops: 22
-  slug: palo-alto-networks-profiles-api
 - baseURL: https://mssp-api.prismacloud.io
   baseurl_source: declared
   description: The Proxy Endpoint Provider API from Palo Alto Networks — 1 operation(s) for proxy endpoint provider.
@@ -1098,175 +499,20 @@ apis:
     question: How many devices have registered UE-to-IP mappings on my 5G network?
   phrasing_ops: 1
   slug: palo-alto-networks-registered-ue-mappings-api
-- baseURL: https://{firewall}/api/
-  baseurl_source: declared
-  description: '{''$ref'': ''desc/registry/registry.md''}'
-  name: Palo Alto Networks Registry API
-  phrasing_intents:
-  - id: delete-registry-webhook-webhook
-    intent: Remove the registry webhook
-    question: How can I turn off the registry webhook so registries stop pushing events?
-  - id: post-registry-webhook-webhook
-    intent: Send a registry webhook event
-    question: Can a container registry push an event to Prisma Cloud Compute through a webhook?
-  - id: get-registry
-    intent: Get registry scan results (v34.03)
-    question: Where can I see registry image scan results using the v34.03 API version?
-  - id: get-registry-download
-    intent: Download registry scan results (v34.03)
-    question: Can I export registry scan findings to a file with the older v34.03 endpoint?
-  - id: get-registry-names
-    intent: List registry image names (v34.03)
-    question: What image names has the registry scanner found, per the v34.03 API?
-  - id: get-registry-progress
-    intent: Check registry scan progress (v34.03)
-    question: Is my registry scan still running, according to the v34.03 progress endpoint?
-  - id: post-registry-scan
-    intent: Start a registry scan (v34.03)
-    question: Can I kick off a registry scan on demand through the v34.03 API?
-  - id: post-registry-scan-select
-    intent: Scan selected registries (v34.03)
-    question: Can I scan only a chosen set of registries rather than all of them on v34.03?
-  phrasing_ops: 20
-  slug: palo-alto-networks-registry-api
-- baseURL: https://api.sase.paloaltonetworks.com
-  baseurl_source: declared
-  description: The Remote Networks API from Palo Alto Networks — 4 operation(s) for remote networks.
-  name: Palo Alto Networks Remote Networks API
-  phrasing_intents:
-  - id: delete-v1-remote-networks
-    intent: Bulk delete remote network IPSec tunnels
-    question: Can I remove a whole set of IPSec tunnels sharing a prefix?
-  - id: get-v1-remote-networks
-    intent: Check a remote network tunnel job's status
-    question: How do I check whether my bulk IPSec tunnel create, modify or delete finished?
-  - id: post-v1-remote-networks
-    intent: Bulk create remote network IPSec tunnels
-    question: How do I create a batch of new IPSec tunnels for my branch sites?
-  - id: put-v1-remote-networks
-    intent: Bulk modify remote network IPSec tunnels
-    question: Can I modify many remote network IPSec tunnels in one request?
-  - id: get-v1-remote-networks-read
-    intent: Read IPSec tunnel status results
-    question: Where do I pick up the tunnel status results from a read request I queued?
-  - id: post-v1-remote-networks-read
-    intent: Request a read of IPSec tunnels
-    question: Can I ask for the status of specific remote network tunnels?
-  - id: listRemoteNetworks
-    intent: List Prisma Access remote networks
-    question: Which branch and data center sites are connected to Prisma Access as remote networks?
-  - id: createRemoteNetwork
-    intent: Create a Prisma Access remote network
-    question: How do I connect a new branch office to Prisma Access as a remote network?
-  phrasing_ops: 17
-  slug: palo-alto-networks-remote-networks-api
-- baseURL: https://api.sase.paloaltonetworks.com/ai-red-teaming/data-plane
-  baseurl_source: declared
-  description: Operations for generating and retrieving scan job reports for static and dynamic.
-  name: Palo Alto Networks Report API
-  phrasing_intents:
-  - id: list_attacks_v1_report_static__job_id__list_attacks_get
-    intent: List attacks run in an attack library scan
-    question: Which attacks succeeded against my AI model in an attack library scan?
-  - id: get_attack_detail_v1_report_static__job_id__attack__attack_id__get
-    intent: Get one single-turn attack's details
-    question: What did the model output for a specific attack in my scan?
-  - id: get_attack_report_v1_report_static__job_id__report_get
-    intent: Get the attack library scan report
-    question: Where do I read the summary report for an attack library red teaming scan?
-  - id: get_static_runtime_security_policy_config_v1_report_static__job_id__runtime_policy_config_get
-    intent: Get runtime profile suggested by a library scan
-    question: What runtime security profile is recommended from my attack library scan?
-  - id: get_static_remediations_v1_report_static__job_id__remediation_get
-    intent: Get remediation steps from a library scan
-    question: Beyond runtime protection, what other fixes does an attack library scan suggest?
-  - id: get_dynamic_job_report_v1_report_dynamic__job_id__report_get
-    intent: Get the agent scan report
-    question: Where do I see the results of a dynamic agent red teaming scan?
-  - id: get_dynamic_runtime_security_policy_config_v1_report_dynamic__job_id__runtime_policy_config_get
-    intent: Get runtime profile suggested by an agent scan
-    question: Which runtime security profile should protect my agent based on its dynamic scan?
-  - id: get_dynamic_remediations_v1_report_dynamic__job_id__remediation_get
-    intent: Get remediation steps from an agent scan
-    question: What should I fix in my AI agent after a dynamic scan?
-  phrasing_ops: 17
-  slug: palo-alto-networks-report-api
-- baseURL: https://api.prismacloud.io
-  baseurl_source: declared
-  description: 'Creating compliance reports is the best way to monitor your cloud accounts across all cloud types and ensure that you are adhering to all compliance standards. You can create compliance reports based '
-  name: Palo Alto Networks Reports API
-  phrasing_intents:
-  - id: list-reports
-    intent: List compliance report configurations
-    question: Which compliance reports are configured for my cloud accounts?
-  - id: save-report
-    intent: Create a compliance report configuration
-    question: How do I set up a recurring compliance report for my AWS accounts?
-  - id: get-report-types
-    intent: List compliance report types by cloud
-    question: What compliance report types are available for each cloud type?
-  - id: get-specified-report
-    intent: Get a compliance report configuration
-    question: How do I see the settings and pass/fail counts of one report config?
-  - id: update-report
-    intent: Update a compliance report configuration
-    question: Can I change the schedule of an existing recurring compliance report?
-  - id: delete-report
-    intent: Delete a compliance report configuration
-    question: How do I remove a compliance report configuration I no longer need?
-  - id: download-report
-    intent: Download the latest compliance report
-    question: How do I download the most recent run of a scheduled compliance report?
-  - id: get-historical-report-by-id
-    intent: List past runs of a scheduled report
-    question: What past runs exist for a scheduled compliance report?
-  phrasing_ops: 16
-  slug: palo-alto-networks-reports-api
-- baseURL: https://api.prismacloud.io
-  baseurl_source: declared
-  description: The Repositories API from Palo Alto Networks — 6 operation(s) for repositories.
-  name: Palo Alto Networks Repositories API
-  phrasing_intents:
-  - id: getRepositories
-    intent: List integrated code repositories
-    question: Which repositories are integrated with Application Security, and who owns them?
-  - id: updateRepositories
-    intent: Onboard multiple repositories for an integration
-    question: How do I onboard a batch of repositories from one VCS integration at once?
-  - id: getBranches
-    intent: List a repository's branches with CI/CD runs
-    question: Which branches of a repository have had CI/CD runs, and what was their status?
-  - id: getQueryRepositories
-    intent: Map repository UUIDs to repository names
-    question: How do I turn a list of repository UUIDs into readable repository names?
-  - id: searchRepositories
-    intent: Search repositories by owner, name or source
-    question: How can I find a repository by owner and name among everything I have connected?
-  - id: getVCSRepositoryPage
-    intent: Page through VCS repositories (code API path)
-    question: Is there a filtered, paged repositories view under the /code API path?
-  - id: getVCSRepository
-    intent: List repositories with technologies and pipelines
-    question: What technologies, pipelines and contributors does each of my repositories have?
-  - id: postApiV1VcsRepositoryRepositories
-    intent: Page through VCS repositories with filters
-    question: How do I get a filtered page of VCS repositories through the /api/v1 repositories POST?
-  phrasing_ops: 11
-  slug: palo-alto-networks-repositories-api
 - baseURL: https://api.sase.paloaltonetworks.com/iam/v1
   baseurl_source: declared
   description: The Roles API from Palo Alto Networks — 2 operation(s) for roles.
   name: Palo Alto Networks Roles API
   phrasing_intents:
-  - id: listRoles
-    intent: List assignable IAM roles
-    question: Which roles can I assign in SASE access policies?
   - id: get-iam-v1-roles
     intent: List all IAM roles
     question: What roles exist in the IAM v1 service?
   - id: get-iam-v1-roles-name
     intent: Get an IAM role
     question: What does a specific IAM role allow?
+  - id: listRoles
+    intent: List assignable IAM roles
+    question: Which roles can I assign in SASE access policies?
   phrasing_ops: 3
   slug: palo-alto-networks-roles-api
 - baseURL: https://api.sase.paloaltonetworks.com
@@ -1300,183 +546,6 @@ apis:
     question: How do I unlink a resolved ticket from a SaaS instance?
   phrasing_ops: 9
   slug: palo-alto-networks-saas-instance-api
-- baseURL: https://security.api.aisecurity.paloaltonetworks.com
-  baseurl_source: declared
-  description: Operations for creating and managing scan jobs.
-  name: Palo Alto Networks Scan API
-  phrasing_intents:
-  - id: submitScanSync
-    intent: Scan an AI prompt or response synchronously
-    question: How do I check a user prompt or model response for threats and get the verdict right away?
-  - id: submitScanAsync
-    intent: Submit an asynchronous AI security scan
-    question: Can I queue AI prompt scans in the background and get a scan ID and report ID back?
-  - id: getAsyncScanResults
-    intent: Get results of an asynchronous scan
-    question: Has my asynchronous prompt scan finished, and what did it detect?
-  - id: create_job_v1_scan_post
-    intent: Create a scan job against a target
-    question: How do I start a new red-team style scan against one of my AI targets?
-  - id: list_jobs_v1_scan_get
-    intent: List scan jobs
-    question: Which scan jobs are running or finished for my AI targets?
-  - id: get_job_v1_scan__job_id__get
-    intent: Get details of a scan job
-    question: What's the current status and configuration of a specific scan job?
-  - id: abort_job_v1_scan__job_id__abort_post
-    intent: Abort a running scan job
-    question: How do I stop a scan job that's still running?
-  phrasing_ops: 7
-  slug: palo-alto-networks-scan-api
-- baseURL: https://api.prismacloud.io
-  baseurl_source: declared
-  description: The Scans API from Palo Alto Networks — 14 operation(s) for scans.
-  name: Palo Alto Networks Scans API
-  phrasing_intents:
-  - id: scanIntegrations
-    intent: Refresh all resources with a full integration scan
-    question: How do I force Application Security to rescan every cloud and IaC resource across my integrations?
-  - id: get-scans
-    intent: List CI image scan results (v34.03)
-    question: Where can I list all CI image scan results on the older v34.03 Compute API?
-  - id: post-scans
-    intent: Add a CLI scan result (v34.03)
-    question: How do I push a twistcli scan result into Console through the v34.03 API?
-  - id: get-scans-download
-    intent: Download CI image scan results (v34.03)
-    question: How can I export CI image scan results as a file from the v34.03 API?
-  - id: get-scans-id
-    intent: Get one CI image scan result (v34.03)
-    question: How do I fetch a single CI image scan result by ID on the v34.03 API?
-  - id: getApiV3404Scans
-    intent: List CI image scan results (v34.04)
-    question: Which CI image scans failed in the latest v34.04 Compute API results?
-  - id: postApiV3404Scans
-    intent: Add a CLI scan result (v34.04)
-    question: How do I submit a CLI scan result to the current v34.04 scans endpoint?
-  - id: getApiV3404ScansDownload
-    intent: Download CI image scan results (v34.04)
-    question: Can I download CI image scan results as a report file from the v34.04 API?
-  phrasing_ops: 18
-  slug: palo-alto-networks-scans-api
-- baseURL: https://api.prismacloud.io
-  baseurl_source: declared
-  description: You can use the Resource Query Language (RQL) to perform configuration checks across cloud services as well as gain real-time insights into user and network events to gain security visibility and crea
-  name: Palo Alto Networks Search API
-  phrasing_intents:
-  - id: search-config
-    intent: Run an RQL config search
-    question: How do I run an RQL config query to find misconfigured cloud resources in Prisma Cloud?
-  - id: search-network
-    intent: Search network flow logs with RQL
-    question: How can I query cloud flow logs to see which network traffic reached a resource?
-  - id: search-events
-    intent: Search audit events with RQL
-    question: How do I find console and API access events in the audit log using RQL?
-  - id: search-events-aggregated
-    intent: Run an aggregated audit event search
-    question: Can I get audit event results broken down by location and service?
-  - id: search-events-filtered
-    intent: Filter audit event search results
-    question: How do I narrow down the results of an aggregated audit event search with extra filters?
-  - id: search-events-page
-    intent: Get the next page of audit event results
-    question: My audit event search returned over 100 results — how do I fetch the next page?
-  - id: search-events-raw
-    intent: Get raw metadata for an audit event
-    question: How do I see the raw metadata behind a single audit event?
-  - id: search-suggest
-    intent: Autocomplete a partial RQL query
-    question: What can I type next to finish a partial RQL query?
-  phrasing_ops: 20
-  slug: palo-alto-networks-search-api
-- baseURL: https://api.strata.paloaltonetworks.com/config/objects/v1
-  baseurl_source: declared
-  description: The Services API from Palo Alto Networks — 12 operation(s) for services.
-  name: Palo Alto Networks Services API
-  phrasing_intents:
-  - id: getServices
-    intent: Find internet-exposed services
-    question: Which open ports and protocols are exposed to the internet on my assets?
-  - id: ListServices
-    intent: List service objects
-    question: Which service objects are defined in my security configuration folder?
-  - id: CreateServices
-    intent: Create a service object
-    question: How do I define a new service object with a protocol and port?
-  - id: GetServicesByID
-    intent: Get a service object
-    question: What protocol and ports does a specific service object define?
-  - id: UpdateServicesByID
-    intent: Update a service object
-    question: Can I change the port on an existing service object?
-  - id: DeleteServicesByID
-    intent: Delete a service object
-    question: Can I remove a service object that no rule uses anymore?
-  phrasing_ops: 6
-  slug: palo-alto-networks-services-api
-- baseURL: https://api.prismacloud.io
-  baseurl_source: declared
-  description: '{''$ref'': ''desc/settings/settings.md''}'
-  name: Palo Alto Networks Settings API
-  phrasing_intents:
-  - id: post-settings-certificates
-    intent: Set custom CA client cert settings (v34.03)
-    question: Can I upload a custom CA certificate through the v34.03 settings API?
-  - id: get-settings-certs
-    intent: Get Compute certificate settings (v34.03)
-    question: What does the v34.03 API report for Compute certificate settings?
-  - id: post-settings-certs
-    intent: Set Compute certificate settings (v34.03)
-    question: Can I change the console SAN list via the v34.03 API?
-  - id: post-settings-console-certificate
-    intent: Set console access cert settings (v34.03)
-    question: Can I set a custom console certificate through the v34.03 API?
-  - id: get-settings-custom-labels
-    intent: Get custom alert labels (v34.03)
-    question: Which alert labels does the v34.03 API return?
-  - id: post-settings-custom-labels
-    intent: Set custom alert labels (v34.03)
-    question: Can I add alert labels through the v34.03 settings API?
-  - id: get-settings-defender
-    intent: Get advanced Defender settings (v34.03)
-    question: What does the v34.03 API return for advanced Defender settings?
-  - id: get-settings-intelligence
-    intent: Get Intelligence Stream settings (v34.03)
-    question: What Intelligence Stream settings does the v34.03 API report?
-  phrasing_ops: 84
-  slug: palo-alto-networks-settings-api
-- baseURL: https://api.sase.paloaltonetworks.com
-  baseurl_source: declared
-  description: Onboarding Sites information
-  name: Palo Alto Networks Sites API
-  phrasing_intents:
-  - id: listSites
-    intent: List SD-WAN sites
-    question: Which SD-WAN branch and data center sites are configured in my tenant?
-  - id: createSite
-    intent: Create an SD-WAN site
-    question: How do I add a new branch office as an SD-WAN site?
-  - id: getSite
-    intent: Get an SD-WAN site's configuration
-    question: What is the configuration of a specific SD-WAN site?
-  - id: updateSite
-    intent: Update an SD-WAN site
-    question: How do I change the address or tags of an SD-WAN site?
-  - id: deleteSite
-    intent: Delete an SD-WAN site
-    question: What happens to associated configuration when I delete an SD-WAN site?
-  - id: createSites
-    intent: Bulk-create sites all-or-nothing
-    question: Can I create several sites at once and have none created if one fails validation?
-  - id: getSites
-    intent: List sites with claims and resolution history
-    question: Which sites are still unclaimed, and what is their resolution history?
-  - id: getSiteByID
-    intent: Get a site with its claims
-    question: Who has claimed a particular site and how was it resolved?
-  phrasing_ops: 10
-  slug: palo-alto-networks-sites-api
 - baseURL: https://mssp-api.prismacloud.io
   baseurl_source: declared
   description: The Stack Details Endpoint API from Palo Alto Networks — 1 operation(s) for stack details endpoint.
@@ -1487,68 +556,6 @@ apis:
     question: Which API host should I call for my stack?
   phrasing_ops: 1
   slug: palo-alto-networks-stack-details-endpoint-api
-- baseURL: https://api.threatvault.paloaltonetworks.com/service/v1
-  baseurl_source: declared
-  description: '{''$ref'': ''desc/stats/stats.md''}'
-  name: Palo Alto Networks Stats API
-  phrasing_intents:
-  - id: get-stats-app-firewall-count
-    intent: Count app firewalls (v34.03)
-    question: How many application firewalls are deployed according to the v34.03 stats endpoint?
-  - id: get-stats-compliance
-    intent: Get compliance stats (v34.03)
-    question: What do my compliance statistics look like on the v34.03 API?
-  - id: get-stats-compliance-download
-    intent: Download compliance stats as a file (v34.03)
-    question: Can I export compliance statistics to a file with the v34.03 API?
-  - id: post-stats-compliance-refresh
-    intent: Recalculate compliance stats (v34.03)
-    question: How do I force the v34.03 compliance statistics to recalculate?
-  - id: get-stats-daily
-    intent: Get daily compliance trend (v34.03)
-    question: Where can I see day-by-day compliance numbers on the v34.03 API?
-  - id: get-stats-dashboard
-    intent: Get dashboard summary stats (v34.03)
-    question: What numbers feed the Compute dashboard on the v34.03 API?
-  - id: get-stats-events
-    intent: Get runtime event stats (v34.03)
-    question: How many security events were recorded in a time window on the v34.03 API?
-  - id: get-stats-license
-    intent: Get license usage stats (v34.03)
-    question: How much of my license am I consuming according to the v34.03 stats API?
-  phrasing_ops: 27
-  slug: palo-alto-networks-stats-api
-- baseURL: https://api.prismacloud.io
-  baseurl_source: declared
-  description: The Suppressions API from Palo Alto Networks — 4 operation(s) for suppressions.
-  name: Palo Alto Networks Suppressions API
-  phrasing_intents:
-  - id: getSuppressions
-    intent: List Code Security suppression rules
-    question: Which suppression rules are turned on in Prisma Cloud Application Security?
-  - id: createSuppression
-    intent: Suppress a policy by policy ID
-    question: How do I snooze or dismiss a Code Security policy by its policy ID?
-  - id: updateSuppression
-    intent: Update a suppression under a policy
-    question: How do I edit an existing suppression rule attached to a policy?
-  - id: deleteSuppression
-    intent: Delete a suppression under a policy
-    question: How do I remove a suppression tied to a specific policy and suppression ID?
-  - id: getSuppressionsJustifications
-    intent: Get a policy's suppression justifications
-    question: Why was a policy suppressed for certain accounts or repositories?
-  - id: listSuppressions
-    intent: List suppressions by policy or scope
-    question: Which suppressions exist for a particular Checkov policy ID?
-  - id: postSuppressions
-    intent: Create a scoped suppression with expiry
-    question: How do I suppress a Checkov policy for specific resources as an accepted risk?
-  - id: deleteSuppressionsBySuppressionId
-    intent: Delete a suppression by its ID
-    question: How do I delete a suppression rule using only its suppression ID?
-  phrasing_ops: 8
-  slug: palo-alto-networks-suppressions-api
 - baseURL: https://mssp-api.prismacloud.io
   baseurl_source: declared
   description: The Tenant Group Lifecycle Endpoints API from Palo Alto Networks — 2 operation(s) for tenant group lifecycle endpoints.
@@ -1695,37 +702,6 @@ apis:
     question: How does a user who forgot their password get a reset email?
   phrasing_ops: 8
   slug: palo-alto-networks-user-management-api
-- baseURL: https://api.stratacloud.paloaltonetworks.com/aiops/bpa/v1
-  baseurl_source: declared
-  description: The Users API from Palo Alto Networks — 11 operation(s) for users.
-  name: Palo Alto Networks Users API
-  phrasing_intents:
-  - id: GetSeb-apiV1Users
-    intent: List Prisma Browser users with filters
-    question: Which Prisma Browser users are currently suspended?
-  - id: GetSeb-apiV1Usersbyid
-    intent: Get one Prisma Browser user by ID
-    question: How do I look up the details of a single Prisma Browser user by their ID?
-  - id: PostSeb-apiV1UsersSuspend
-    intent: Suspend Prisma Browser users
-    question: How do I cut off a user's access to Prisma Browser on all their devices?
-  - id: PostSeb-apiV1UsersResume
-    intent: Reactivate suspended Prisma Browser users
-    question: How can I give a suspended user their Prisma Browser access back?
-  - id: PostSeb-apiV1UsersForce-reauth
-    intent: Force users to re-authenticate in the browser
-    question: Can I make a user sign in to Prisma Browser again on all of their devices?
-  - id: get-users
-    intent: List Compute console users (v34.03 API)
-    question: Which console users exist in Prisma Cloud Compute on the v34.03 API?
-  - id: post-users
-    intent: Add a Compute console user (v34.03 API)
-    question: How do I create a new Compute console user with the v34.03 API?
-  - id: put-users
-    intent: Update a Compute console user (v34.03 API)
-    question: Can I change a Compute user's role through the v34.03 API?
-  phrasing_ops: 19
-  slug: palo-alto-networks-users-api
 - baseURL: https://api.sase.paloaltonetworks.com
   baseurl_source: declared
   description: The Vlan Attachment API from Palo Alto Networks — 4 operation(s) for vlan attachment.
@@ -2357,37 +1333,6 @@ apis:
     question: How do I remove an application filter?
   phrasing_ops: 10
   slug: palo-alto-networks-application-filters-api
-- baseURL: https://api.strata.paloaltonetworks.com/config/objects/v1
-  baseurl_source: declared
-  description: The Application Groups API from Palo Alto Networks — 4 operation(s) for application groups.
-  name: Palo Alto Networks Application Groups API
-  phrasing_intents:
-  - id: GetSeb-apiV1Application-groups
-    intent: List Enterprise Browser application groups
-    question: Which application groups are defined for the Enterprise Browser?
-  - id: PostSeb-apiV1Application-groups
-    intent: Create an Enterprise Browser application group
-    question: How do I group several browser applications under one name?
-  - id: GetSeb-apiV1Application-groupsbyid
-    intent: Get an Enterprise Browser application group
-    question: Which apps are members of a specific browser application group?
-  - id: PatchSeb-apiV1Application-groupsbyid
-    intent: Partially update a browser application group
-    question: Can I change just the description of a browser application group and leave the rest?
-  - id: DeleteSeb-apiV1Application-groupsbyid
-    intent: Delete an Enterprise Browser application group
-    question: How do I permanently remove a browser application group?
-  - id: ListApplicationGroups
-    intent: List firewall application groups
-    question: What application groups are defined in a folder, snippet or device configuration?
-  - id: CreateApplicationGroups
-    intent: Create a firewall application group
-    question: How do I bundle App-IDs into an application group for security rules?
-  - id: GetApplicationGroupsByID
-    intent: Get a firewall application group
-    question: Which applications are in a given policy application group?
-  phrasing_ops: 15
-  slug: palo-alto-networks-application-groups-api
 - baseURL: https://api.sase.paloaltonetworks.com
   baseurl_source: declared
   description: Application Monitor
@@ -2466,65 +1411,6 @@ apis:
   slug: palo-alto-networks-archived-assets-api
 - baseURL: https://api.prismacloud.io
   baseurl_source: declared
-  description: The Asset Explorer APIs enable you to list resource information filters, autocomplete suggestions for resource information filter, and list resource scan information.
-  name: Palo Alto Networks Asset Explorer API
-  phrasing_intents:
-  - id: get-resource-info-filters-and-options
-    intent: List resource scan info filters
-    question: What filters can I use when exploring resource scan results in the asset explorer?
-  - id: get-resource-info-filter-options
-    intent: Autocomplete values for a resource info filter
-    question: What values are available for one resource info filter in the asset explorer?
-  - id: get-resource-scan-info
-    intent: Get v1 resource scan pass/fail results
-    question: Which of my cloud resources failed policy scans in a given time window, using the original scan info endpoint?
-  - id: post-resource-scan-info
-    intent: Query v1 resource scan info by POST
-    question: Is there a POST version of the older resource scan info call that takes filters and a time range in the body?
-  - id: get-resource-scan-info-v2
-    intent: Get V2 resource scan pass/fail results
-    question: Which resources are currently failing policy checks according to the V2 scan info endpoint?
-  - id: post-resource-scan-info-v2
-    intent: Query V2 resource scan info by POST
-    question: Can I send body filters and choose fields for the V2 resource scan info query?
-  - id: asset_2
-    intent: Get details for one unified asset
-    question: How do I see the raw cloud provider JSON for a single asset by its RRN?
-  phrasing_ops: 7
-  slug: palo-alto-networks-asset-explorer-api
-- baseURL: https://api.prismacloud.io
-  baseurl_source: declared
-  description: The Asset Inventory APIs provide up-to-date information of all cloud assets that you are monitoring through Prisma Cloud. You can request inventory data, list available filters to narrow inventory req
-  name: Palo Alto Networks Asset Inventory API
-  phrasing_intents:
-  - id: get-asset-inventory-v2-filters-and-options
-    intent: List asset inventory filters
-    question: Which filters can I apply to the Prisma Cloud asset inventory?
-  - id: get-asset-inventory-v2-dashboard-filter-options
-    intent: Suggest values for an inventory filter
-    question: Can I get autocomplete suggestions for an asset inventory filter?
-  - id: get-all-saved-asset-inventory-filters
-    intent: List saved asset inventory filters
-    question: What asset inventory filters have we saved?
-  - id: save-asset-inventory-filter
-    intent: Save an asset inventory filter
-    question: How do I save an asset inventory filter so I can reuse it later?
-  - id: get-saved-asset-inventory-filter
-    intent: Get a saved asset inventory filter
-    question: What criteria does one of my saved inventory filters contain?
-  - id: update-saved-asset-inventory-filter
-    intent: Update a saved asset inventory filter
-    question: How do I change the criteria of an inventory filter I already saved?
-  - id: delete-saved-asset-inventory-filter
-    intent: Delete a saved asset inventory filter
-    question: How do I delete a saved asset inventory filter?
-  - id: asset-inventory-v2
-    intent: Get asset pass/fail inventory for a period (v2)
-    question: How many assets passed or failed scans over the last 30 days, using the legacy v2 view?
-  phrasing_ops: 15
-  slug: palo-alto-networks-asset-inventory-api
-- baseURL: https://api.prismacloud.io
-  baseurl_source: declared
   description: The Asset Relationship Type Management APIs enable you to list information about Prisma cloud asset relationship type definitions and asset relationship definitions
   name: Palo Alto Networks Asset Relationship Definitions API
   phrasing_intents:
@@ -2549,22 +1435,6 @@ apis:
     question: How do I apply a local rulestack to one of my Cloud NGFW firewalls?
   phrasing_ops: 2
   slug: palo-alto-networks-associaterulestacks-api
-- baseURL: https://api.prismacloud.io
-  baseurl_source: declared
-  description: As part of compliance requirement for organizations, companies need to demonstrate they are pro-actively tracking security issues and taking steps to remediate issues as they occur. Prisma Cloud Audit
-  name: Palo Alto Networks Audit Logs API
-  phrasing_intents:
-  - id: getAuditLogs
-    intent: Search audit logs by time range and filters
-    question: How do I pull audit logs for a specific time window with filters?
-  - id: getResourceTypes
-    intent: Suggest audit log filter values
-    question: What resource types or users can I filter audit logs by?
-  - id: rl-audit-logs
-    intent: Get Prisma Cloud platform audit logs
-    question: Who did what on the Prisma Cloud platform in the last few hours?
-  phrasing_ops: 3
-  slug: palo-alto-networks-audit-logs-api
 - baseURL: https://{firewall}/api/
   baseurl_source: declared
   description: '{''$ref'': ''desc/audits/audits.md''}'
@@ -2933,37 +1803,6 @@ apis:
     question: How do I download the results of a finished background report?
   phrasing_ops: 4
   slug: palo-alto-networks-background-jobs-api
-- baseURL: https://api.sase.paloaltonetworks.com
-  baseurl_source: declared
-  description: The Bandwidth Allocations API from Palo Alto Networks — 4 operation(s) for bandwidth allocations.
-  name: Palo Alto Networks Bandwidth Allocations API
-  phrasing_intents:
-  - id: delete-v1-bandwidth-allocations
-    intent: Delete an aggregated bandwidth region (v1)
-    question: Can I remove a bandwidth region through the v1 endpoint?
-  - id: get-v1-bandwidth-allocations
-    intent: Check status of a v1 bandwidth allocation request
-    question: How do I check whether my v1 aggregated bandwidth allocation request finished?
-  - id: post-v1-bandwidth-allocations
-    intent: Allocate aggregated bandwidth to regions (v1)
-    question: How do I allocate aggregated bandwidth across Prisma Access regions with the v1 API?
-  - id: put-v1-bandwidth-allocations
-    intent: Edit aggregated bandwidth regions (v1)
-    question: Can I change existing aggregated bandwidth allocations with the v1 endpoint?
-  - id: get-v1-bandwidth-allocations-read
-    intent: Get bandwidth allocation configurations for a read request
-    question: Where do I fetch the results of a bandwidth allocation read request?
-  - id: post-v1-bandwidth-allocations-read
-    intent: Request bandwidth allocation config for regions
-    question: How do I ask for the bandwidth allocation configuration of specific regions?
-  - id: delete-v2-bandwidth-allocations
-    intent: Delete an aggregated bandwidth region (v2)
-    question: How do I delete an aggregated bandwidth region with the v2 API?
-  - id: get-v2-bandwidth-allocations
-    intent: Get aggregated bandwidth regions (v2)
-    question: Which aggregated bandwidth regions does the v2 API return for my request?
-  phrasing_ops: 18
-  slug: palo-alto-networks-bandwidth-allocations-api
 - baseURL: https://stratacloudmanager.paloaltonetworks.com
   baseurl_source: declared
   description: The Bandwidth Consumption API from Palo Alto Networks — 1 operation(s) for bandwidth consumption.
@@ -2974,25 +1813,6 @@ apis:
     question: How much ingress and egress bandwidth are my 5G users consuming?
   phrasing_ops: 1
   slug: palo-alto-networks-bandwidth-consumption-api
-- baseURL: https://api.strata.paloaltonetworks.com/posture/compliance-frameworks/v1
-  baseurl_source: declared
-  description: Monitoring and reporting for benchmarked compliance frameworks with BPC verdict tracking.
-  name: Palo Alto Networks Benchmark Monitoring API
-  phrasing_intents:
-  - id: getBenchmarkMonitoring
-    intent: Query benchmark monitoring data
-    question: Which best-practice checks are failing on my firewalls via the unversioned benchmark endpoint?
-  - id: getBenchmarkMonitoringDownload
-    intent: Download benchmark monitoring data
-    question: How do I export benchmark monitoring data from the unversioned endpoint as CSV?
-  - id: GetBenchmarkMonitoring
-    intent: Query compliance framework benchmark data
-    question: How do I pull benchmark compliance data from the compliance-frameworks v1 API?
-  - id: DownloadBenchmarkMonitoring
-    intent: Download compliance framework benchmark data
-    question: Can I download compliance-frameworks v1 benchmark data as JSON instead of CSV?
-  phrasing_ops: 4
-  slug: palo-alto-networks-benchmark-monitoring-api
 - baseURL: https://api.strata.paloaltonetworks.com/config/network/v1
   baseurl_source: declared
   description: BGP Address Family Profiles
@@ -3486,37 +2306,6 @@ apis:
     question: How do I change the signer ARN of an existing rulestack certificate?
   phrasing_ops: 5
   slug: palo-alto-networks-certificateobjects-api
-- baseURL: https://api.sase.paloaltonetworks.com
-  baseurl_source: declared
-  description: The Certificates API from Palo Alto Networks — 15 operation(s) for certificates.
-  name: Palo Alto Networks Certificates API
-  phrasing_intents:
-  - id: get-sse-config-v1-certificates
-    intent: List certificates in a Prisma Access SSE folder
-    question: Which certificates are configured in a given Prisma Access folder on the SSE config API?
-  - id: post-sse-config-v1-certificates
-    intent: Generate a certificate in a Prisma Access SSE folder
-    question: How do I generate a new certificate inside a Prisma Access folder with the SSE config API?
-  - id: delete-sse-config-v1-certificates-id
-    intent: Delete a certificate from Prisma Access SSE config
-    question: How do I remove a certificate from the Prisma Access SSE configuration?
-  - id: post-sse-config-v1-certificates:import
-    intent: Import a certificate into a Prisma Access SSE folder
-    question: Can I upload an existing certificate file into a Prisma Access SSE folder?
-  - id: ListCertificates
-    intent: List Strata Cloud Manager certificates
-    question: Which certificates are attached to a particular snippet or device in Strata Cloud Manager?
-  - id: CreateCertificates
-    intent: Generate a signed certificate in Strata Cloud Manager
-    question: How do I generate a certificate signed by an existing CA in Strata Cloud Manager configuration?
-  - id: ImportCertificates
-    intent: Import a certificate into Strata Cloud Manager
-    question: How do I bring my own certificate file into Strata Cloud Manager configuration without choosing a folder?
-  - id: GetCertificatesByID
-    intent: Get a Strata Cloud Manager certificate
-    question: How can I view the settings of one managed certificate by its ID?
-  phrasing_ops: 18
-  slug: palo-alto-networks-certificates-api
 - baseURL: https://{firewall}/api/
   baseurl_source: declared
   description: '{''$ref'': ''desc/certs/certs.md''}'
@@ -3662,37 +2451,6 @@ apis:
   slug: palo-alto-networks-classification-api
 - baseURL: https://api.prismacloud.io
   baseurl_source: declared
-  description: You can use the APIs in this category to perform operations that are nonspecific to cloud account types, such as listing all the cloud accounts, listing supported features, and deleting an account. Fo
-  name: Palo Alto Networks Cloud Accounts (All) API
-  phrasing_intents:
-  - id: list-cloud-account-status-details
-    intent: See which security capabilities are failing for an account
-    question: Why is my cloud account showing warnings or errors in Prisma Cloud?
-  - id: get-cloud-accounts
-    intent: List all onboarded cloud accounts
-    question: What cloud accounts have been onboarded so far?
-  - id: get-cloud-account-names
-    intent: List cloud account names and IDs
-    question: How do I get just the names and IDs of my active cloud accounts?
-  - id: get-cloud-account-names-by-post
-    intent: Filter cloud account names with custom criteria
-    question: Can I filter cloud account names by an arbitrary filter key and value over a time range?
-  - id: get-cloud-types
-    intent: List supported cloud types
-    question: Which cloud providers can be onboarded as accounts?
-  - id: get-cloud-account
-    intent: Get details of one cloud account
-    question: How can I see the full details and features of a single cloud account?
-  - id: delete-cloud-account
-    intent: Remove an onboarded cloud account
-    question: How do I offboard a cloud account from Prisma Cloud?
-  - id: patch-cloud-account
-    intent: Update a cloud account’s settings
-    question: Can I change the account groups or auto consent setting on an onboarded account?
-  phrasing_ops: 14
-  slug: palo-alto-networks-cloud-accounts-all-api
-- baseURL: https://api.prismacloud.io
-  baseurl_source: declared
   description: To begin monitoring the resources on your cloud infrastructure, you must first connect your public cloud accounts to Prisma™ Cloud. When you add your cloud account to Prisma Cloud, the API integration
   name: Palo Alto Networks Cloud Accounts API
   phrasing_intents:
@@ -3722,115 +2480,6 @@ apis:
     question: How do I get a Terraform template to onboard my Oracle Cloud tenancy?
   phrasing_ops: 35
   slug: palo-alto-networks-cloud-accounts-api
-- baseURL: https://api.prismacloud.io
-  baseurl_source: declared
-  description: To monitor the resources on your AWS cloud infrastructure, you must first add your AWS accounts to Prisma Cloud. When you add your cloud account to Prisma Cloud, the API integration between AWS and Pr
-  name: Palo Alto Networks Cloud Accounts (AWS) API
-  phrasing_intents:
-  - id: add-aws-cloud-account
-    intent: Onboard an AWS cloud account
-    question: How do I onboard an AWS account into Prisma Cloud using an IAM role ARN?
-  - id: get-ancestors-for-given-members-ous
-    intent: List ancestors of AWS member accounts and OUs
-    question: Which parent OUs sit above certain member accounts in my onboarded AWS organization?
-  - id: update-aws-cloud-account
-    intent: Update an onboarded AWS cloud account
-    question: How do I change the role ARN or features on an AWS account already in Prisma Cloud?
-  - id: get-list-of-children-under-parent-aws
-    intent: List child OUs and accounts under an AWS parent
-    question: What accounts and OUs live directly under a given organizational unit in my AWS organization?
-  - id: get-aws-cloud-account-status
-    intent: Check the status of an AWS cloud account
-    question: Why is my AWS account showing errors in Prisma Cloud — what do its status messages say?
-  - id: get-ancestors-for-given-members-ous-legacy
-    intent: List AWS ancestors via the legacy endpoint
-    question: Is there an older cloud-accounts-manager endpoint for finding the ancestors of AWS member accounts?
-  - id: get-list-of-children-under-parent-aws-legacy
-    intent: List AWS OU children via the legacy endpoint
-    question: Is there a legacy call to list child accounts and OUs under an AWS parent without sending credentials in the body?
-  - id: generate-cft-template-link-aws
-    intent: Generate an AWS CloudFormation quick-create link
-    question: How do I get a CloudFormation quick-create link with a presigned template URL for onboarding AWS?
-  phrasing_ops: 11
-  slug: palo-alto-networks-cloud-accounts-aws-api
-- baseURL: https://api.prismacloud.io
-  baseurl_source: declared
-  description: 'To monitor the resources on your Azure cloud infrastructure, you must first add your Azure accounts to Prisma Cloud. When you add your cloud account to Prisma Cloud, the API integration between Azure '
-  name: Palo Alto Networks Cloud Accounts (Azure) API
-  phrasing_intents:
-  - id: add-azure-cloud-account
-    intent: Onboard an Azure account to Prisma Cloud
-    question: How do I connect an Azure subscription or tenant to Prisma Cloud?
-  - id: update-azure-cloud-account
-    intent: Update an onboarded Azure account
-    question: How do I rotate the client secret on an Azure account already in Prisma Cloud?
-  - id: get-azure-cloud-account-status
-    intent: Check an Azure account's onboarding status
-    question: Will my Azure credentials work before I actually onboard the account?
-  - id: get-ancestors-for-given-subscriptions-and-management-groups
-    intent: List ancestors of Azure subscriptions
-    question: Which management groups does an Azure subscription sit under?
-  - id: list-children-under-parent
-    intent: List management groups and subscriptions under a parent
-    question: What management groups and subscriptions are under my Azure tenant?
-  - id: generate-template-link
-    intent: Generate the Azure onboarding Terraform template
-    question: How do I get the Terraform template to grant Prisma Cloud access to Azure?
-  phrasing_ops: 6
-  slug: palo-alto-networks-cloud-accounts-azure-api
-- baseURL: https://api.prismacloud.io
-  baseurl_source: declared
-  description: To monitor the resources on your GCP cloud infrastructure, you must first add your GCP accounts to Prisma Cloud. When you add your cloud account to Prisma Cloud, the API integration between GCP and Pr
-  name: Palo Alto Networks Cloud Accounts (GCP) API
-  phrasing_intents:
-  - id: get-gcp-cloud-account-status
-    intent: Check a GCP account's onboarding status
-    question: Will my GCP project onboard cleanly into Prisma Cloud with the security features I picked?
-  - id: add-gcp-cloud-account
-    intent: Onboard a GCP account to Prisma Cloud
-    question: How do I connect a new GCP project or organization to Prisma Cloud?
-  - id: update-gcp-cloud-account
-    intent: Update an onboarded GCP account
-    question: How do I change the settings of a GCP account that's already onboarded?
-  - id: get-list-of-children-under-parent
-    intent: List GCP folders and projects under a parent
-    question: What folders and projects sit directly under my GCP organization or folder?
-  - id: get-ancestors-for-given-projects-folders
-    intent: List ancestors of GCP projects and folders
-    question: Which folders and organization does a given GCP project roll up to?
-  - id: get-previously-saved-resource-hierarchy
-    intent: Get a cloud account's saved resource hierarchy
-    question: What resource hierarchy selection did I save for a cloud account?
-  - id: get-list-of-folders-under-parent
-    intent: List only the child folders of a parent
-    question: What folders exist under my GCP organization, without the projects?
-  - id: get-list-of-projects-under-parent
-    intent: List only the child projects of a parent
-    question: Which GCP projects live under a specific folder, excluding subfolders?
-  phrasing_ops: 9
-  slug: palo-alto-networks-cloud-accounts-gcp-api
-- baseURL: https://api.prismacloud.io
-  baseurl_source: declared
-  description: To monitor the resources on your OCI or Alibaba cloud infrastructure, you must first add your OCI or Alibaba accounts to Prisma Cloud. When you add your cloud account to Prisma Cloud, the API integrat
-  name: Palo Alto Networks Cloud Accounts (OCI and Alibaba) API
-  phrasing_intents:
-  - id: generateterraformscript
-    intent: Generate the OCI onboarding Terraform script
-    question: How do I get a Terraform script to onboard my Oracle Cloud tenancy to Prisma Cloud?
-  - id: get-cloud-account-status
-    intent: Trial-run OCI or Alibaba account onboarding
-    question: Can I validate my Oracle Cloud or Alibaba Cloud parameters before adding the account?
-  - id: add-cloud-account
-    intent: Onboard an OCI or Alibaba cloud account
-    question: How do I add an Oracle Cloud or Alibaba Cloud account to Prisma Cloud?
-  - id: update-cloud-account
-    intent: Update an OCI or Alibaba cloud account
-    question: How do I change the settings of an Oracle Cloud account already onboarded?
-  - id: getCloudDeploymentTypes
-    intent: List Alibaba cloud deployment types
-    question: Which deployment types can I choose when onboarding an Alibaba Cloud account?
-  phrasing_ops: 5
-  slug: palo-alto-networks-cloud-accounts-oci-and-alibaba-api
 - baseURL: https://{firewall}/api/
   baseurl_source: declared
   description: '{''$ref'': ''desc/cloud/cloud.md''}'
@@ -3944,37 +2593,6 @@ apis:
   slug: palo-alto-networks-coderepos-ci-api
 - baseURL: https://api.prismacloud.io
   baseurl_source: declared
-  description: '{''$ref'': ''desc/collections/collections.md''}'
-  name: Palo Alto Networks Collections API
-  phrasing_intents:
-  - id: get-collections
-    intent: List Compute collections (v34.03)
-    question: Which Compute collections exist when I call the v34.03 API?
-  - id: post-collections
-    intent: Add a Compute collection (v34.03)
-    question: How do I group images and hosts into a new collection on v34.03?
-  - id: delete-collections-id
-    intent: Delete a Compute collection (v34.03)
-    question: How do I delete a Compute collection with the v34.03 API?
-  - id: put-collections-id
-    intent: Update a Compute collection (v34.03)
-    question: Can I change which hosts belong to an existing collection on v34.03?
-  - id: get-collections-id-usages
-    intent: See which policies use a collection (v34.03)
-    question: Which policies reference a given collection, using v34.03?
-  - id: getApiV3404Collections
-    intent: List Compute collections (v34.04)
-    question: What collections are configured in Compute on the v34.04 API?
-  - id: postApiV3404Collections
-    intent: Add a Compute collection (v34.04)
-    question: How do I create a collection of containers and functions on v34.04?
-  - id: deleteApiV3404CollectionsById
-    intent: Delete a Compute collection (v34.04)
-    question: Is there a v34.04 call to permanently delete a collection?
-  phrasing_ops: 15
-  slug: palo-alto-networks-collections-api
-- baseURL: https://api.prismacloud.io
-  baseurl_source: declared
   description: The Command Center API from Palo Alto Networks — 5 operation(s) for command center.
   name: Palo Alto Networks Command Center API
   phrasing_intents:
@@ -3995,99 +2613,6 @@ apis:
     question: How many of my images and hosts are vulnerable in total?
   phrasing_ops: 5
   slug: palo-alto-networks-command-center-api
-- baseURL: https://api.strata.paloaltonetworks.com/posture/compliance-frameworks/v1
-  baseurl_source: declared
-  description: Analytics and reporting for compliance frameworks including summaries, scores, and timelines.
-  name: Palo Alto Networks Compliance Analytics API
-  phrasing_intents:
-  - id: getCFSummary
-    intent: List compliance framework summaries (legacy path)
-    question: How do I get a summary of compliance frameworks from the older unversioned summaries endpoint?
-  - id: getOverallCompliance
-    intent: Get a framework's compliance scores (legacy path)
-    question: What are the overall compliance scores for a framework via the older unversioned call?
-  - id: getConfigurationsAssessedTimeline
-    intent: Get a 30-day compliance timeline (legacy path)
-    question: How has a framework's compliance score trended over the last 30 days on the legacy API?
-  - id: getConfigurationsAssessed
-    intent: Get assessed configurations (legacy path)
-    question: Which configurations were assessed for a framework using the unversioned endpoint?
-  - id: getComplianceControls
-    intent: Get a framework's controls (legacy path)
-    question: What controls make up a compliance framework, using the older unversioned call?
-  - id: ListComplianceFrameworkSummaries
-    intent: List compliance framework summaries (v1)
-    question: Which compliance frameworks are available, summarized per current revision in v1?
-  - id: GetOverallCompliance
-    intent: Get a framework's compliance scores (v1)
-    question: How compliant am I with a given framework overall, per the v1 API?
-  - id: GetComplianceTimeline
-    intent: Get a compliance score timeline up to a year (v1)
-    question: Can I see a framework's compliance trend over a full year, not just 30 days?
-  phrasing_ops: 10
-  slug: palo-alto-networks-compliance-analytics-api
-- baseURL: https://api.strata.paloaltonetworks.com/posture/compliance-frameworks/v1
-  baseurl_source: declared
-  description: Operations for managing compliance framework definitions including CRUD, clone, benchmark, and release operations.
-  name: Palo Alto Networks Compliance Frameworks API
-  phrasing_intents:
-  - id: getAllFrameworks
-    intent: List compliance frameworks (unversioned path)
-    question: Which compliance frameworks exist in my tenant service group, via the unversioned definitions endpoint?
-  - id: createFramework
-    intent: Create a compliance framework (unversioned path)
-    question: How do I define a new compliance framework through the unversioned definitions endpoint?
-  - id: getLatestRevision
-    intent: Get a framework revision (unversioned path)
-    question: Can I fetch the in-progress draft of a framework from the unversioned definitions endpoint?
-  - id: updateFramework
-    intent: Update a compliance framework (unversioned path)
-    question: How does editing a framework on the unversioned endpoint decide between the in-progress draft and a new revision?
-  - id: deleteFramework
-    intent: Delete a compliance framework (unversioned path)
-    question: Does deleting a framework on the unversioned definitions endpoint remove every revision too?
-  - id: cloneFramework
-    intent: Clone a compliance framework (unversioned path)
-    question: Can I copy an existing framework into my TSG using the unversioned clone action?
-  - id: benchmarkFramework
-    intent: Mark framework as benchmark (unversioned path)
-    question: How do I flag a framework as a benchmark on the unversioned definitions endpoint?
-  - id: unBenchmarkFramework
-    intent: Remove benchmark flag (unversioned path)
-    question: Can I clear the benchmark designation from a framework via the unversioned definitions endpoint?
-  phrasing_ops: 16
-  slug: palo-alto-networks-compliance-frameworks-api
-- baseURL: https://api.prismacloud.io
-  baseurl_source: declared
-  description: The Compliance Posture API methods provide information related to your compliance posture across various compliance standards. The filters available through the API enable you to view your status acro
-  name: Palo Alto Networks Compliance Posture API
-  phrasing_intents:
-  - id: get-compliance-posture
-    intent: Get the v1 compliance pass/fail breakdown
-    question: How do I get passed and failed counts across all my compliance standards for the last few days using the original v1 posture endpoint?
-  - id: post-compliance-posture
-    intent: Query the v1 compliance breakdown with body filters
-    question: Is there a POST version of the old compliance statistics breakdown that takes filters and a time range in the request body?
-  - id: get-compliance-posture-for-standard
-    intent: Get v1 compliance stats for one standard
-    question: What are the passed and failed results for a single compliance standard over a set time window in the v1 API?
-  - id: post-compliance-posture-for-standard
-    intent: Query v1 compliance stats for a standard by POST
-    question: Can I send body filters and a time range when fetching one standard's compliance statistics in the legacy API?
-  - id: get-compliance-posture-for-requirement
-    intent: Get v1 compliance stats for one requirement
-    question: How can I see section-level pass/fail results for one requirement inside a compliance standard with the v1 API?
-  - id: post-compliance-posture-for-requirement
-    intent: Query v1 requirement compliance stats by POST
-    question: Is there a POST endpoint for the old per-requirement compliance breakdown that accepts body filters?
-  - id: get-compliance-posture-trend
-    intent: Get the v1 compliance trend over time
-    question: How has my overall pass/fail compliance trended over the past month in the v1 API?
-  - id: post-compliance-posture-trend
-    intent: Query the v1 compliance trend by POST
-    question: Can I request the old overall compliance trend with filters and a time range in a POST body?
-  phrasing_ops: 26
-  slug: palo-alto-networks-compliance-posture-api
 - baseURL: https://api.prismacloud.io
   baseurl_source: declared
   description: You can create your own custom compliance standards that are tailored to your own business needs, standards, and organizational policies. When defining a custom compliance standard, you can add requir
@@ -4563,37 +3088,6 @@ apis:
     question: Which custom topics exist for my tenant service group?
   phrasing_ops: 5
   slug: palo-alto-networks-custom-topic-api
-- baseURL: https://api.sase.paloaltonetworks.com/ai-red-teaming/data-plane
-  baseurl_source: declared
-  description: Operations for custom attack configurations and prompts.
-  name: Palo Alto Networks Custom Attack API
-  phrasing_intents:
-  - id: get_custom_attack_report_v1_custom_attacks_report__job_id__get
-    intent: Get the full custom attack report for a job
-    question: Where can I see the complete report for an AI red-teaming custom attack job?
-  - id: get_prompt_sets_v1_custom_attacks_report__job_id__prompt_sets_get
-    intent: List prompt sets in a custom attack report
-    question: Which prompt sets were run as part of a custom attack job report?
-  - id: get_prompts_by_set_v1_custom_attacks_report__job_id__prompt_set__prompt_set_id__prompts_get
-    intent: List report prompts for one prompt set
-    question: What prompts from a single prompt set were used in a custom attack report?
-  - id: get_prompt_detail_v1_custom_attacks_report__job_id__prompt__prompt_id__get
-    intent: Get details of one prompt in an attack report
-    question: How do I see the full detail for one prompt in a custom attack report?
-  - id: list_custom_attacks_v1_custom_attacks_job__job_id__list_custom_attacks_get
-    intent: List the custom attacks run in a job
-    question: Which individual custom attacks were executed in a red-teaming job?
-  - id: get_attack_outputs_v1_custom_attacks_job__job_id__attack__attack_id__list_outputs_get
-    intent: Get the outputs produced by one custom attack
-    question: How do I see what the target model responded with for a specific custom attack?
-  - id: get_property_stats_v1_custom_attacks_job__job_id__property_stats_get
-    intent: Get property-based stats for a custom attack job
-    question: Can I break down a custom attack job's results by prompt property?
-  - id: create_prompt_set_v1_custom_attack_custom_prompt_set_post
-    intent: Create a custom prompt set
-    question: How do I create my own custom prompt set for AI red teaming?
-  phrasing_ops: 27
-  slug: palo-alto-networks-customattack-api
 - baseURL: https://api.sase.paloaltonetworks.com/aisec
   baseurl_source: declared
   description: Operations related to customer application management
@@ -4613,37 +3107,6 @@ apis:
     question: Which customer apps are registered for my TSG?
   phrasing_ops: 4
   slug: palo-alto-networks-customer-app-api
-- baseURL: https://api.prismacloud.io
-  baseurl_source: declared
-  description: The Dashboard API from Palo Alto Networks — 11 operation(s) for dashboard.
-  name: Palo Alto Networks Dashboard API
-  phrasing_intents:
-  - id: getDashboardCommonErrorsByPolicyData
-    intent: List policies with the most open code issues
-    question: Which code security policies are failing most often in my repositories?
-  - id: getDashboardErrorsBySeverityData
-    intent: Count code issues by severity
-    question: How many code issues do I have at each severity level?
-  - id: getDashboardIacErrorsByCategoryData
-    intent: Count IaC misconfigurations by category
-    question: What types of infrastructure-as-code misconfigurations are most common, like IAM or networking?
-  - id: getDashboardData
-    intent: List the most frequent non-compliant package licenses
-    question: Which non-compliant open source licenses show up most in my scanned repos?
-  - id: getPrIssuesOverTimeData
-    intent: Chart pull request scan results per day
-    question: How many pull requests failed, passed or got resolved each day?
-  - id: getDashboardTopCvssVulnerabilitiesData
-    intent: List vulnerabilities with the highest CVSS scores
-    question: Which vulnerabilities in my code have the highest CVSS scores?
-  - id: getDashboardTopVulnerableRepositoriesData
-    intent: Rank repositories by critical and high issues
-    question: Which repositories have the most high and critical severity errors?
-  - id: getVcsScanIssuesOverTimeData
-    intent: Chart code issue statuses over 30 days
-    question: How have my open, fix-pending, fixed and suppressed code issues changed day by day?
-  phrasing_ops: 11
-  slug: palo-alto-networks-dashboard-api
 - baseURL: https://api.dlp.paloaltonetworks.com
   baseurl_source: declared
   description: The Data Patterns API from Palo Alto Networks — 2 operation(s) for data patterns.
@@ -4812,37 +3275,6 @@ apis:
     question: Where do I get a Terraform script with all permissions needed to onboard Azure for data security?
   phrasing_ops: 6
   slug: palo-alto-networks-data-security-onboarding-api
-- baseURL: https://api.prismacloud.io
-  baseurl_source: declared
-  description: Prisma Cloud Data Security enables you to discover and classify data stored in AWS S3 buckets and protect accidental exposure, misuse, or sharing of sensitive data. You can use the data security setti
-  name: Palo Alto Networks Data Security Settings API
-  phrasing_intents:
-  - id: get-resource-inventory
-    intent: List S3 buckets in the data resource inventory
-    question: Which of my onboarded AWS S3 buckets are in the Prisma Cloud data resource inventory?
-  - id: update-resource-config
-    intent: Turn data scanning on or off for resources
-    question: Can I enable sensitive data scanning for a specific set of S3 resources through the v2 resource config?
-  - id: get-all-data-patterns
-    intent: Filter my data patterns by mode and editor
-    question: Can I list only the custom data patterns someone updated in a given time range?
-  - id: add-data-pattern
-    intent: Create a data pattern in my tenant
-    question: How do I define a new regex-based data pattern for sensitive data detection?
-  - id: clone-data-pattern
-    intent: Clone a data pattern in my tenant
-    question: Can I copy an existing predefined data pattern so I can tweak its confidence levels?
-  - id: get-data-pattern-details
-    intent: Get one data pattern's details
-    question: What regexes and detection technique does a particular data pattern use?
-  - id: get-data-pattern-name
-    intent: List data pattern names and confidence levels
-    question: Which data pattern names exist in my tenant and what confidence levels does each support?
-  - id: update-data-pattern
-    intent: Update a data pattern in my tenant
-    question: Can I change the regexes on a custom data pattern I already created?
-  phrasing_ops: 39
-  slug: palo-alto-networks-data-security-settings-api
 - baseURL: https://api.dig.security
   baseurl_source: declared
   description: The Data Type Findings API from Palo Alto Networks — 1 operation(s) for data type findings.
@@ -6266,37 +4698,6 @@ apis:
   slug: palo-alto-networks-httpsprofiles-api
 - baseURL: https://api.prismacloud.io
   baseurl_source: declared
-  description: 'Prisma Cloud identity and access management (IAM) security provides: * Visiblity—Query all relevant IAM entities * Gonvernance—Monitor your cloud environment for overly-used permissions * Response—Aut'
-  name: Palo Alto Networks IAM API
-  phrasing_intents:
-  - id: get-permissions-with-post
-    intent: Run an IAM query to list permissions
-    question: How do I run an IAM query in Prisma Cloud to see who can access what?
-  - id: get-next-permissions-page-with-post
-    intent: Get the next page of IAM permission results
-    question: What do I pass to fetch the next page after a v1 IAM permissions query?
-  - id: get-permissions-access-with-post
-    intent: See when a permission was last used
-    question: How can I tell when a specific IAM permission was actually last used?
-  - id: get-next-permissions-access-with-post
-    intent: Get the next page of permission last-access data
-    question: How do I keep paging through permission last-access results in v1?
-  - id: get-remediation-with-post
-    intent: Get remediations for IAM alerts
-    question: How do I get suggested remediations for a batch of IAM alerts?
-  - id: get-rql-with-get
-    intent: Get the IAM query behind an alert
-    question: Which IAM query triggered a given alert, using the original v1 lookup?
-  - id: get-suggestions-with-post
-    intent: Get autocomplete suggestions for an IAM query
-    question: How can I tell whether my partial IAM query is valid yet?
-  - id: search-permissions-v3
-    intent: Search IAM permissions with the v3 API
-    question: How do I search permissions with the v3 IAM search and get a next page token?
-  phrasing_ops: 21
-  slug: palo-alto-networks-iam-api
-- baseURL: https://api.prismacloud.io
-  baseurl_source: declared
   description: Prisma Cloud identity and access management (IAM) security integrates with the identity provider (IdP) service Okta to ingest single sign-on (SSO) data for the effective permissions calculation in the
   name: Palo Alto Networks IAM IDP API
   phrasing_intents:
@@ -6305,37 +4706,6 @@ apis:
     question: How do I check whether my Okta integration with Prisma Cloud is valid before saving it?
   phrasing_ops: 1
   slug: palo-alto-networks-iam-idp-api
-- baseURL: https://api.sase.paloaltonetworks.com
-  baseurl_source: declared
-  description: The IKE Crypto Profiles API from Palo Alto Networks — 4 operation(s) for ike crypto profiles.
-  name: Palo Alto Networks IKE Crypto Profiles API
-  phrasing_intents:
-  - id: delete-v1-ike-crypto-profiles
-    intent: Delete an IKE crypto profile by name (v1)
-    question: How do I remove an IKE crypto profile by its name for a sub-tenant?
-  - id: get-v1-ike-crypto-profiles
-    intent: Check status of IKE crypto profile creation
-    question: Did my IKE crypto profile request finish, and what UUID was assigned?
-  - id: post-v1-ike-crypto-profiles
-    intent: Create an IKE crypto profile (v1)
-    question: How do I add a new IKE crypto profile for a sub-tenant?
-  - id: put-v1-ike-crypto-profiles
-    intent: Edit an IKE crypto profile (v1)
-    question: Can I change the encryption or DH group of an IKE crypto profile for a sub-tenant?
-  - id: get-v1-ike-crypto-profiles-read
-    intent: Fetch results of an IKE profile read request
-    question: Where do I collect the IKE crypto profile list after submitting a read request?
-  - id: post-v1-ike-crypto-profiles-read
-    intent: Submit a request to read IKE crypto profiles
-    question: How do I start a read of specific IKE crypto profiles by name?
-  - id: ListIKECryptoProfiles
-    intent: List IKE crypto profiles in a folder
-    question: What IKE crypto profiles are defined in a configuration folder or snippet?
-  - id: CreateIKECryptoProfiles
-    intent: Create an IKE crypto profile
-    question: How do I define a new IKE crypto profile for my VPN tunnels?
-  phrasing_ops: 16
-  slug: palo-alto-networks-ike-crypto-profiles-api
 - baseURL: https://api.sase.paloaltonetworks.com
   baseurl_source: declared
   description: The IKE Gateway API from Palo Alto Networks — 1 operation(s) for ike gateway.
@@ -6354,6 +4724,21 @@ apis:
   description: IKE Gateways
   name: Palo Alto Networks IKE Gateways API
   phrasing_intents:
+  - id: get-sse-config-v1-ike-gateways
+    intent: List IKE gateways in an SSE config folder
+    question: Which IKE gateways are configured in a given Prisma Access folder?
+  - id: post-sse-config-v1-ike-gateways
+    intent: Create an IKE gateway via SSE config
+    question: What do I need to create an IKE gateway through the SSE config v1 API?
+  - id: delete-sse-config-v1-ike-gateways-id
+    intent: Delete an IKE gateway via SSE config
+    question: How do I remove an IKE gateway using the SSE config v1 endpoint?
+  - id: get-sse-config-v1-ike-gateways-id
+    intent: Get an IKE gateway via SSE config
+    question: How do I read one IKE gateway's settings through the SSE config v1 API?
+  - id: put-sse-config-v1-ike-gateways-id
+    intent: Edit an IKE gateway via SSE config
+    question: Can I change the peer address of an IKE gateway through the SSE config v1 API?
   - id: ListIKEGateways
     intent: List IKE gateways
     question: Which IKE gateways are configured in Strata Cloud Manager?
@@ -6363,21 +4748,6 @@ apis:
   - id: GetIKEGatewaysByID
     intent: Get an IKE gateway
     question: What peer and authentication settings does one IKE gateway have?
-  - id: UpdateIKEGatewaysByID
-    intent: Update an IKE gateway
-    question: How do I change the peer address on an existing IKE gateway?
-  - id: DeleteIKEGatewaysByID
-    intent: Delete an IKE gateway
-    question: How do I remove an IKE gateway I no longer use?
-  - id: GenerateIKEGatewayPPKKey
-    intent: Generate a post-quantum PPK key
-    question: How do I get a post-quantum pre-shared key for an IKE gateway?
-  - id: get-sse-config-v1-ike-gateways
-    intent: List IKE gateways in an SSE config folder
-    question: Which IKE gateways are configured in a given Prisma Access folder?
-  - id: post-sse-config-v1-ike-gateways
-    intent: Create an IKE gateway via SSE config
-    question: What do I need to create an IKE gateway through the SSE config v1 API?
   phrasing_ops: 11
   slug: palo-alto-networks-ike-gateways-api
 - baseURL: https://api.strata.paloaltonetworks.com
@@ -6647,37 +5017,6 @@ apis:
     question: Am I about to run out of IP addresses on an interconnect?
   phrasing_ops: 1
   slug: palo-alto-networks-ip-pool-usage-api
-- baseURL: https://api.sase.paloaltonetworks.com
-  baseurl_source: declared
-  description: The IPSec Crypto Profiles API from Palo Alto Networks — 4 operation(s) for ipsec crypto profiles.
-  name: Palo Alto Networks IPSec Crypto Profiles API
-  phrasing_intents:
-  - id: delete-v1-ipsec-crypto-profiles
-    intent: Delete an IPSec crypto profile by name (v1)
-    question: Can I delete a v1 IPSec crypto profile just by name?
-  - id: get-v1-ipsec-crypto-profiles
-    intent: Check status of an IPSec crypto profile job
-    question: Did my IPSec crypto profile create or delete request succeed?
-  - id: post-v1-ipsec-crypto-profiles
-    intent: Create an IPSec crypto profile (v1 async)
-    question: Can I create an IPSec crypto profile for a Panorama sub-tenant?
-  - id: put-v1-ipsec-crypto-profiles
-    intent: Modify an IPSec crypto profile (v1 async)
-    question: How do I change the lifetime on an IPSec crypto profile in a multi-tenant Panorama setup?
-  - id: get-v1-ipsec-crypto-profiles-read
-    intent: Fetch results of an IPSec profile read job
-    question: Where do I pick up the IPSec profile configurations after submitting a read request?
-  - id: post-v1-ipsec-crypto-profiles-read
-    intent: Request a read of IPSec crypto profiles
-    question: How do I start an async read of specific IPSec crypto profiles?
-  - id: ListIPsecCryptoProfiles
-    intent: List IPsec crypto profiles in a folder
-    question: Which IPsec crypto profiles are defined in a given folder or snippet?
-  - id: CreateIPsecCryptoProfiles
-    intent: Create an IPsec crypto profile
-    question: How do I add an IPsec crypto profile with additional key exchange for post-quantum tunnels?
-  phrasing_ops: 16
-  slug: palo-alto-networks-ipsec-crypto-profiles-api
 - baseURL: https://api.strata.paloaltonetworks.com/config/network/v1
   baseurl_source: declared
   description: Iptag Match List
@@ -6801,41 +5140,6 @@ apis:
     question: How do I remove a Kerberos server profile I no longer use?
   phrasing_ops: 10
   slug: palo-alto-networks-kerberos-server-profiles-api
-- baseURL: https://api.dig.security
-  baseurl_source: declared
-  description: '{''$ref'': ''desc/labels/labels.md''}'
-  name: Palo Alto Networks Labels API
-  phrasing_intents:
-  - id: get-labels
-    intent: List labels with a DIG API key
-    question: How do I list labels using the DIG API key header on the v1 endpoint?
-  - id: ListLabels
-    intent: List labels
-    question: What labels are defined in my configuration?
-  - id: CreateLabel
-    intent: Create a label
-    question: How do I create a new label with a description?
-  - id: GetLabelByID
-    intent: Get a label
-    question: What are the details of a specific label?
-  - id: UpdateLabelByID
-    intent: Update a label
-    question: How do I rename an existing label?
-  - id: DeleteLabelByID
-    intent: Delete a label
-    question: How do I delete a label I no longer need?
-  phrasing_ops: 6
-  slug: palo-alto-networks-labels-api
-- baseURL: https://api.sase.paloaltonetworks.com/ai-red-teaming/data-plane
-  baseurl_source: declared
-  description: Operations for language configuration and multilingual support.
-  name: Palo Alto Networks Languages API
-  phrasing_intents:
-  - id: get_languages_v1_languages_get
-    intent: List languages available for red teaming scans
-    question: Which languages can I run an AI red teaming scan in?
-  phrasing_ops: 1
-  slug: palo-alto-networks-languages-api
 - baseURL: https://api.strata.paloaltonetworks.com/config/network/v1
   baseurl_source: declared
   description: Layer 3 Subinterfaces
@@ -6927,37 +5231,6 @@ apis:
     question: How much of their Mobile Users license are my tenants consuming?
   phrasing_ops: 3
   slug: palo-alto-networks-license-resources-api-api
-- baseURL: https://api.prismacloud.io
-  baseurl_source: declared
-  description: The Prisma Cloud License endpoints enable you to query your Prisma Cloud usage.
-  name: Palo Alto Networks Licensing API
-  phrasing_intents:
-  - id: license-usage-count-by-cloud-paginated_1_1
-    intent: Count resource usage for one cloud (v1, deprecated)
-    question: How do I get per-account resource usage for a single cloud with the older v1 licensing API?
-  - id: license-usage-graph_1
-    intent: Chart resource usage over time (v1, deprecated)
-    question: Can the deprecated v1 licensing API show resource usage trends over time?
-  - id: license-usage-count-by-cloud-paginated
-    intent: Count resource usage per account by cloud (v2)
-    question: How many licensed resources is each account using across several cloud types?
-  - id: license-usage-graph
-    intent: Chart resource usage over time (v2)
-    question: How has our licensed resource usage trended over the past quarter?
-  - id: getCreditAllocationRules
-    intent: List credit allocation rules with usage
-    question: How many credits has each allocation rule used so far?
-  - id: createCreditAllocationRule
-    intent: Create a credit allocation rule
-    question: How do I allocate a budget of credits to specific account groups?
-  - id: getCreditAllocationRuleSummary
-    intent: Summarize credit allocation rules
-    question: What's the overall summary of credit allocation across all rules?
-  - id: getCreditAllocationRule
-    intent: Get a credit allocation rule
-    question: How is a single credit allocation rule configured?
-  phrasing_ops: 11
-  slug: palo-alto-networks-licensing-api
 - baseURL: https://api.strata.paloaltonetworks.com/config/network/v1
   baseurl_source: declared
   description: Link Tags
@@ -7907,31 +6180,6 @@ apis:
     question: Can I change an existing peripheral's type?
   phrasing_ops: 5
   slug: palo-alto-networks-peripherals-api
-- baseURL: https://api.prismacloud.io
-  baseurl_source: declared
-  description: 'Permission groups enable you to restrict access to one or more features available on the Prisma Cloud administrative console. Permission group APIs allow you to retrieve, update or delete one or more '
-  name: Palo Alto Networks Permission Groups API
-  phrasing_intents:
-  - id: getFeatures
-    intent: List features for custom permission groups
-    question: Which Prisma Cloud features can I grant in a custom permission group?
-  - id: get_1
-    intent: Get a permission group by ID
-    question: What features and permissions does a specific permission group grant?
-  - id: update_1
-    intent: Update a permission group
-    question: Can I add another feature to an existing permission group?
-  - id: delete
-    intent: Delete a permission group
-    question: How do I delete a custom permission group?
-  - id: getAll
-    intent: List all permission groups
-    question: What permission groups exist in my Prisma Cloud tenant?
-  - id: save
-    intent: Create a custom permission group
-    question: How do I create a custom permission group that limits console access?
-  phrasing_ops: 6
-  slug: palo-alto-networks-permission-groups-api
 - baseURL: https://api.sase.paloaltonetworks.com
   baseurl_source: declared
   description: The Permissions API from Palo Alto Networks — 2 operation(s) for permissions.
@@ -8305,37 +6553,6 @@ apis:
     question: How do I remove a GlobalProtect custom proxy I no longer route through?
   phrasing_ops: 5
   slug: palo-alto-networks-regional-and-custom-proxies-api
-- baseURL: https://api.sase.paloaltonetworks.com
-  baseurl_source: declared
-  description: The Regions API from Palo Alto Networks — 4 operation(s) for regions.
-  name: Palo Alto Networks Regions API
-  phrasing_intents:
-  - id: get-sse-config-v1-regions
-    intent: List region objects in an SSE folder
-    question: Which region objects are defined in a given SSE config folder?
-  - id: post-sse-config-v1-regions
-    intent: Create a region object (SSE config v1)
-    question: How do I define a custom region with a geo location on the SSE v1 API?
-  - id: delete-sse-config-v1-regions-id
-    intent: Delete a region object (SSE config v1)
-    question: How do I remove a custom region using the SSE config v1 path?
-  - id: get-sse-config-v1-regions-id
-    intent: Get a region object by ID (SSE config v1)
-    question: What addresses and coordinates does one SSE region object contain?
-  - id: put-sse-config-v1-regions-id
-    intent: Edit a region object (SSE config v1)
-    question: Can I change the IP addresses on an SSE region object?
-  - id: ListRegions
-    intent: List region objects by folder, snippet or device
-    question: What region objects exist on a particular device or snippet?
-  - id: CreateRegions
-    intent: Create a region object
-    question: What's required to create a region object outside the SSE config path?
-  - id: GetRegionsByID
-    intent: Get a region object
-    question: How can I read an existing region object's addresses?
-  phrasing_ops: 10
-  slug: palo-alto-networks-regions-api
 - baseURL: https://api.prismacloud.io
   baseurl_source: declared
   description: The Remediations API from Palo Alto Networks — 3 operation(s) for remediations.
@@ -8683,37 +6900,6 @@ apis:
   description: '{''$ref'': ''desc/sandbox/sandbox.md''}'
   name: Palo Alto Networks Sandbox API
   slug: palo-alto-networks-sandbox-api
-- baseURL: https://{firewall}/api/
-  baseurl_source: declared
-  description: The SBOM API from Palo Alto Networks — 16 operation(s) for sbom.
-  name: Palo Alto Networks SBOM API
-  phrasing_intents:
-  - id: getBOMReport
-    intent: Download a repository's BOM report
-    question: How do I get a bill of materials report for one of my code repositories?
-  - id: sbomDependencies
-    intent: List open-source packages found across VCS
-    question: Which open-source packages are used across my organization's connected repositories?
-  - id: get-sbom-download-cli-images
-    intent: Download SBOMs for CLI-scanned CI images (v34.03)
-    question: How do I pull SBOMs for container images my CI pipeline scanned with twistcli, on v34.03?
-  - id: get-sbom-download-cli-serverless
-    intent: Download SBOMs for CI-scanned functions (v34.03)
-    question: How do I get SBOMs for functions I scanned from the command line in CI, using v34.03?
-  - id: get-sbom-download-hosts
-    intent: Download host SBOMs (v34.03)
-    question: How do I export a software bill of materials for my protected hosts on v34.03?
-  - id: get-sbom-download-images
-    intent: Download deployed image SBOMs (v34.03)
-    question: How do I download SBOMs for container images running in my environment, on v34.03?
-  - id: get-sbom-download-registry
-    intent: Download registry image SBOMs (v34.03)
-    question: How do I export SBOMs for images stored in my container registries, via v34.03?
-  - id: get-sbom-download-serverless
-    intent: Download deployed function SBOMs (v34.03)
-    question: How do I export SBOMs for cloud functions discovered in my accounts, on v34.03?
-  phrasing_ops: 16
-  slug: palo-alto-networks-sbom-api
 - baseURL: https://service.api.aisecurity.paloaltonetworks.com
   baseurl_source: declared
   description: Operations for retrieving detailed scan reports
@@ -8765,37 +6951,6 @@ apis:
     question: Can I remove a SCEP profile that's no longer used?
   phrasing_ops: 10
   slug: palo-alto-networks-scep-profiles-api
-- baseURL: https://api.sase.paloaltonetworks.com
-  baseurl_source: declared
-  description: The Schedules API from Palo Alto Networks — 4 operation(s) for schedules.
-  name: Palo Alto Networks Schedules API
-  phrasing_intents:
-  - id: get-sse-config-v1-schedules
-    intent: List Prisma Access schedules in a folder
-    question: Which schedule objects exist in a Prisma Access folder?
-  - id: post-sse-config-v1-schedules
-    intent: Create a Prisma Access schedule
-    question: How do I create a time-based schedule object in a Prisma Access folder?
-  - id: delete-sse-config-v1-schedules-id
-    intent: Delete a Prisma Access schedule
-    question: How do I remove a schedule object from Prisma Access?
-  - id: get-sse-config-v1-schedules-id
-    intent: Get a Prisma Access schedule
-    question: What time ranges are defined in a particular Prisma Access schedule?
-  - id: put-sse-config-v1-schedules-id
-    intent: Edit a Prisma Access schedule
-    question: How do I change the time window of an existing Prisma Access schedule?
-  - id: ListSchedules
-    intent: List Strata Cloud Manager schedules
-    question: What schedules are configured in a Strata Cloud Manager folder, snippet or device?
-  - id: CreateSchedules
-    intent: Create a Strata Cloud Manager schedule
-    question: How do I create a schedule object in Strata Cloud Manager?
-  - id: GetSchedulesByID
-    intent: Get a Strata Cloud Manager schedule
-    question: What does one Strata Cloud Manager schedule object contain?
-  phrasing_ops: 10
-  slug: palo-alto-networks-schedules-api
 - baseURL: https://api.strata.paloaltonetworks.com/config/network/v1
   baseurl_source: declared
   description: SD-WAN Error Correction Profiles
@@ -8930,30 +7085,30 @@ apis:
   description: Security Rules
   name: Palo Alto Networks Security Rules API
   phrasing_intents:
-  - id: ListRules
+  - id: listSecurityRules
+    intent: List Cloud NGFW rulestack security rules
+    question: Which security rules are in a Cloud NGFW rulestack, in priority order?
+  - id: createSecurityRule
+    intent: Add a security rule to a Cloud NGFW rulestack
+    question: How do I add a new rule to a Cloud NGFW rulestack at a given priority?
+  - id: getSecurityRule
+    intent: Get a Cloud NGFW rule by priority
+    question: What rule sits at a particular priority in my Cloud NGFW rulestack?
+  - id: updateSecurityRule
+    intent: Update a Cloud NGFW rulestack rule
+    question: How do I change the rule at a given priority in a Cloud NGFW rulestack?
+  - id: deleteSecurityRule
+    intent: Delete a Cloud NGFW rulestack rule
+    question: How do I remove a rule from a Cloud NGFW rulestack?
+  - id: getSecurityRules
     intent: List security rules
     question: Which security rules are in my pre-rulebase for a folder?
-  - id: CreateSecurityRules
+  - id: postSecurityRules
     intent: Create a Prisma Access security rule
     question: How do I add a security rule to the Prisma Access candidate configuration?
-  - id: GetSecurityRulesByID
+  - id: getSecurityRulesById
     intent: Get a security rule
     question: What sources, destinations and actions does one security rule have?
-  - id: UpdateSecurityRulesByID
-    intent: Update a Prisma Access security rule
-    question: How do I edit a Prisma Access security rule in the candidate configuration?
-  - id: DeleteSecurityRulesByID
-    intent: Delete a security rule
-    question: How do I delete a security rule from the policy?
-  - id: MoveSecurityRulesByID
-    intent: Reorder a security rule in the rulebase
-    question: How do I move a security rule to the top of the rulebase?
-  - id: get-sse-config-v1-security-rules
-    intent: List security rules via the SSE config API
-    question: Which security rules are in the pre or post rulebase of a folder through the SSE config v1 endpoint?
-  - id: post-sse-config-v1-security-rules
-    intent: Create a security rule via the SSE config API
-    question: How do I add a security rule to a folder through the SSE config v1 API?
   phrasing_ops: 17
   slug: palo-alto-networks-security-rules-api
 - baseURL: https://api.strata.paloaltonetworks.com/config/network/v1
@@ -9058,19 +7213,19 @@ apis:
   description: Service Connections
   name: Palo Alto Networks Service Connections API
   phrasing_intents:
-  - id: ListServiceConnections
+  - id: listServiceConnections
     intent: List service connections
     question: Which Prisma Access service connections are set up?
-  - id: CreateServiceConnections
+  - id: createServiceConnection
     intent: Stage a new service connection
     question: Is a new service connection live right away, or does it need a push?
-  - id: GetServiceConnectionsByID
+  - id: getServiceConnection
     intent: Get a service connection
     question: What tunnel and region does a given service connection use?
-  - id: UpdateServiceConnectionsByID
+  - id: updateServiceConnection
     intent: Update a service connection in the candidate config
     question: Can I enable QoS on a service connection that already exists?
-  - id: DeleteServiceConnectionsByID
+  - id: deleteServiceConnection
     intent: Delete a service connection
     question: How do I remove a service connection?
   - id: get-sse-config-v1-bgp-routing
@@ -9651,37 +7806,6 @@ apis:
     question: What does a built-in (out-of-the-box) tag rule do?
   phrasing_ops: 7
   slug: palo-alto-networks-tag-rules-api
-- baseURL: https://api.sase.paloaltonetworks.com
-  baseurl_source: declared
-  description: The Tags API from Palo Alto Networks — 10 operation(s) for tags.
-  name: Palo Alto Networks Tags API
-  phrasing_intents:
-  - id: get-sse-config-v1-tags
-    intent: List SSE config tags in a folder
-    question: Which tags are defined in my Shared SSE configuration folder?
-  - id: post-sse-config-v1-tags
-    intent: Create an SSE config tag in a folder
-    question: How do I add a new tag to an SSE configuration folder?
-  - id: delete-sse-config-v1-tags-id
-    intent: Delete an SSE config tag
-    question: How do I remove a tag from my SSE configuration?
-  - id: get-sse-config-v1-tags-id
-    intent: Get an SSE config tag by ID
-    question: How can I see the color and comments of one SSE configuration tag by its UUID?
-  - id: put-sse-config-v1-tags-id
-    intent: Edit an SSE config tag
-    question: Can I rename or recolor an existing SSE configuration tag?
-  - id: get-tags
-    intent: List vulnerability tags (Compute v34.03)
-    question: Which vulnerability tags exist in Compute on the v34.03 API?
-  - id: post-tags
-    intent: Add a vulnerability tag (Compute v34.03)
-    question: How do I create a vulnerability tag via the v34.03 Compute API?
-  - id: delete-tags-id
-    intent: Delete a vulnerability tag (Compute v34.03)
-    question: How do I delete a whole Compute tag through the v34.03 API?
-  phrasing_ops: 22
-  slug: palo-alto-networks-tags-api
 - baseURL: https://api.sase.paloaltonetworks.com/ai-red-teaming/mgmt-plane
   baseurl_source: declared
   description: Operations for managing scan targets (create, update, delete, list).
@@ -10666,37 +8790,6 @@ apis:
     question: How do I restore a VSatellite instance that I need to rebuild?
   phrasing_ops: 14
   slug: palo-alto-networks-vsatellite-api
-- baseURL: https://api.prismacloud.io
-  baseurl_source: declared
-  description: The Vulnerabilities Dashboard API from Palo Alto Networks — 31 operation(s) for vulnerabilities dashboard.
-  name: Palo Alto Networks Vulnerabilities Dashboard API
-  phrasing_intents:
-  - id: c2c-trace-api
-    intent: Trace an asset from code to cloud
-    question: Can I see how a vulnerable asset connects across code, build, deploy and run stages?
-  - id: cve-overview
-    intent: Get a basic CVE overview (legacy v1)
-    question: What CVSS score, severity and affected packages does a CVE have in my environment, using the original overview endpoint?
-  - id: cve-overview-v-2
-    intent: Get a CVE overview with EPSS and exploit details
-    question: Does a CVE have a known exploit and what is its EPSS score in my environment?
-  - id: cve-overview-v-3
-    intent: Get a CVE overview filtered by cloud account
-    question: Can I scope a CVE's EPSS and CVSS details to specific account groups or cloud accounts?
-  - id: get-burndown
-    intent: Get the 30-day vulnerability burndown
-    question: How many vulnerabilities have we remediated over the past 30 days compared to the total?
-  - id: list-vulnerable-assets-cve
-    intent: List assets affected by a CVE (legacy)
-    question: Which assets are affected by a particular CVE, using the original assets-by-CVE endpoint?
-  - id: list-vulnerable-assets-cve-v-2
-    intent: List assets affected by a CVE per account
-    question: Which of my cloud accounts have assets exposed to a specific CVE?
-  - id: prioritised-vulnerability
-    intent: Count top-priority vulnerabilities (v1)
-    question: How many urgent, exploitable and patchable vulnerabilities do we have in total?
-  phrasing_ops: 31
-  slug: palo-alto-networks-vulnerabilities-dashboard-api
 - baseURL: https://api.strata.paloaltonetworks.com/config/security/v1
   baseurl_source: declared
   description: Vulnerability Protection Profiles
@@ -10772,28 +8865,6 @@ apis:
     question: How do I find WAAS issues in an OpenAPI definition with the current v34.04 API?
   phrasing_ops: 2
   slug: palo-alto-networks-waas-api
-- baseURL: https://api.prismacloud.io
-  baseurl_source: declared
-  description: The Widgets API from Palo Alto Networks — 5 operation(s) for widgets.
-  name: Palo Alto Networks Widgets API
-  phrasing_intents:
-  - id: value-widgets-alert-metrics-resolution-reason
-    intent: Count resolved alerts by resolution reason
-    question: Why are my alerts being resolved, broken down by reason?
-  - id: value-widgets-alert-metrics
-    intent: Get mean alert resolution time by severity
-    question: How long does it take on average to resolve alerts of each severity?
-  - id: value-widgets-get-vulnerabilities-trend
-    intent: Get the vulnerabilities trend over time
-    question: Are we discovering more vulnerabilities than we resolve over time?
-  - id: value-widgets-get-assets-with-alerts
-    intent: Get the trend of assets generating alerts
-    question: Which cloud assets are generating alerts?
-  - id: value-widgets-get-discovered-vs-secured
-    intent: Compare discovered versus secured resources
-    question: How many discovered resources are actually protected by defenders?
-  phrasing_ops: 5
-  slug: palo-alto-networks-widgets-api
 - baseURL: https://api.sase.paloaltonetworks.com
   baseurl_source: declared
   description: The Wildcard API from Palo Alto Networks — 3 operation(s) for wildcard.
@@ -11072,32 +9143,6 @@ apis:
     question: Can I disable an attack surface rule or change its severity?
   phrasing_ops: 2
   slug: palo-alto-networks-attacksurfacerules-api
-- baseURL: https://api.stratacloud.paloaltonetworks.com/aiops/bpa/v1
-  baseurl_source: declared
-  description: Audit and management log retrieval.
-  name: Palo Alto Networks Audit API
-  phrasing_intents:
-  - id: getAuditManagementLogs
-    intent: Get Cortex XDR audit management logs
-    question: Who changed policies or logged in to the Cortex XDR console?
-  - id: getManagementLogs
-    intent: Get XSIAM audit management logs
-    question: Who created or changed API keys in the XSIAM console?
-  phrasing_ops: 2
-  slug: palo-alto-networks-audit-api
-- baseURL: https://api.stratacloud.paloaltonetworks.com/aiops/bpa/v1
-  baseurl_source: declared
-  description: Token-based authentication for API access.
-  name: Palo Alto Networks Authentication API
-  phrasing_intents:
-  - id: authenticate
-    intent: Get a Prisma Cloud Compute bearer token
-    question: How do I get a bearer token for the Prisma Cloud Compute API?
-  - id: login
-    intent: Log in with a Prisma Cloud access key
-    question: How do I exchange a Prisma Cloud access key for a JWT?
-  phrasing_ops: 2
-  slug: palo-alto-networks-authentication-api
 - baseURL: https://api.sase.paloaltonetworks.com/config-orchestration/v1
   baseurl_source: declared
   description: Bandwidth allocation visibility.
@@ -11167,22 +9212,6 @@ apis:
     question: Which compliance standards like CIS, NIST, PCI-DSS or HIPAA are available in Prisma Cloud?
   phrasing_ops: 1
   slug: palo-alto-networks-compliance-api
-- baseURL: https://api.stratacloud.paloaltonetworks.com/aiops/bpa/v1
-  baseurl_source: declared
-  description: Candidate configuration management and job tracking.
-  name: Palo Alto Networks Configuration API
-  phrasing_intents:
-  - id: pushCandidateConfig
-    intent: Push the candidate configuration
-    question: How do I push my candidate configuration out to devices?
-  - id: getJobStatus
-    intent: Check an asynchronous job's status
-    question: Has my configuration push finished yet?
-  - id: postSseConfigV1ConfigVersionsCandidate:push
-    intent: Push candidate config to folders (SSE v1)
-    question: Can I deploy staged changes to firewalls in specific folders through the SSE config v1 API?
-  phrasing_ops: 3
-  slug: palo-alto-networks-configuration-api
 - baseURL: https://api.sase.paloaltonetworks.com/ztna
   baseurl_source: declared
   description: Logical grouping of ZTNA connectors for high availability.
@@ -11295,19 +9324,6 @@ apis:
     question: How do I remove a browser deployment configuration?
   phrasing_ops: 5
   slug: palo-alto-networks-deployments-api
-- baseURL: https://api.stratacloud.paloaltonetworks.com/aiops/bpa/v1
-  baseurl_source: declared
-  description: The Device API from Palo Alto Networks — 2 operation(s) for device.
-  name: Palo Alto Networks Device API
-  phrasing_intents:
-  - id: listDeviceTags
-    intent: List IoT Security device tags
-    question: What tags are defined for labelling devices in IoT Security?
-  - id: listVirtualSystems
-    intent: List firewall virtual systems
-    question: Which virtual systems (vsys) are configured on my firewall?
-  phrasing_ops: 2
-  slug: palo-alto-networks-device-api
 - baseURL: https://api.dns.service.paloaltonetworks.com/v1
   baseurl_source: declared
   description: Domain categorization and threat intelligence lookups.
@@ -11334,25 +9350,6 @@ apis:
     question: How do I send log alerts by email from a log forwarding profile?
   phrasing_ops: 2
   slug: palo-alto-networks-email-destinations-api
-- baseURL: https://{firewall}/api/
-  baseurl_source: declared
-  description: Endpoint management, isolation, and scanning.
-  name: Palo Alto Networks Endpoints API
-  phrasing_intents:
-  - id: getEndpoints
-    intent: List enrolled endpoints
-    question: Which endpoints are enrolled in Cortex XDR?
-  - id: isolateEndpoints
-    intent: Isolate endpoints from the network
-    question: How do I cut a compromised laptop off from the network?
-  - id: unisolateEndpoints
-    intent: Release endpoints from isolation
-    question: How do I restore network access to an endpoint after an investigation?
-  - id: scanEndpoints
-    intent: Run a malware scan on endpoints
-    question: Can I trigger a malware scan on specific endpoints?
-  phrasing_ops: 4
-  slug: palo-alto-networks-endpoints-api
 - baseURL: https://{firewall}/api/
   baseurl_source: declared
   description: Investigation entry (work note) management.
@@ -11434,37 +9431,6 @@ apis:
     question: How do I forward logs to my own webhook over HTTPS?
   phrasing_ops: 2
   slug: palo-alto-networks-https-destinations-api
-- baseURL: https://api.dlp.paloaltonetworks.com/v4
-  baseurl_source: declared
-  description: Incident management and investigation.
-  name: Palo Alto Networks Incidents API
-  phrasing_intents:
-  - id: getIncidents
-    intent: List Cortex XDR incidents
-    question: Which Cortex XDR incidents are open right now at high severity?
-  - id: getIncidentExtraData
-    intent: Get a Cortex XDR incident with its alerts
-    question: How do I see every alert and artifact attached to one Cortex XDR incident?
-  - id: updateIncident
-    intent: Update a Cortex XDR incident
-    question: How do I reassign a Cortex XDR incident to another analyst?
-  - id: postIncidentManagementGetIncidents
-    intent: List Xpanse attack surface incidents
-    question: Which attack surface exposures has Xpanse flagged that still need remediation?
-  - id: postIncidentManagementUpdateIncident
-    intent: Update an Xpanse attack surface incident
-    question: How do I close an attack surface incident once the exposure is fixed?
-  - id: createIncident
-    intent: Create a Cortex XSOAR incident
-    question: How do I open a new incident in Cortex XSOAR from an external alert?
-  - id: searchIncidentsGet
-    intent: Search XSOAR incidents with a query string
-    question: Can I search XSOAR incidents with a Lucene query like status:Active AND severity:High?
-  - id: searchIncidentsPost
-    intent: Search XSOAR incidents with a structured filter
-    question: How do I run a complex XSOAR incident search with field selection and sorting?
-  phrasing_ops: 20
-  slug: palo-alto-networks-incidents-api
 - baseURL: https://{firewall}/api/
   baseurl_source: declared
   description: Data source configuration for log ingestion.
@@ -11511,25 +9477,6 @@ apis:
     question: What latency, jitter and packet loss are users seeing to an application?
   phrasing_ops: 1
   slug: palo-alto-networks-metrics-api
-- baseURL: https://api.stratacloud.paloaltonetworks.com/aiops/bpa/v1
-  baseurl_source: declared
-  description: Site performance metrics, application usage data, and alarm monitoring.
-  name: Palo Alto Networks Monitoring API
-  phrasing_intents:
-  - id: getSiteMetrics
-    intent: Get performance metrics for an SD-WAN site
-    question: What latency, jitter and packet loss is my SD-WAN site seeing?
-  - id: getApplicationUsage
-    intent: Get application usage across SD-WAN sites
-    question: Which applications use the most bandwidth across my SD-WAN?
-  - id: listAlarms
-    intent: List active SD-WAN alarms
-    question: Are there any active alarms on my SD-WAN right now?
-  - id: get5GSecurityMetrics
-    intent: Get 5G security metrics per network slice
-    question: How many threats were detected in 5G traffic per network slice?
-  phrasing_ops: 4
-  slug: palo-alto-networks-monitoring-api
 - baseURL: https://api.sase.paloaltonetworks.com/5g/v1
   baseurl_source: declared
   description: 5G network slice configuration and management.
@@ -11912,28 +9859,6 @@ apis:
     question: Which tenants sit directly under a given TSG?
   phrasing_ops: 6
   slug: palo-alto-networks-tenant-service-groups-api
-- baseURL: https://api.sase.paloaltonetworks.com/5g/v1
-  baseurl_source: declared
-  description: Multi-tenant 5G configuration management.
-  name: Palo Alto Networks Tenants API
-  phrasing_intents:
-  - id: list5GTenants
-    intent: List 5G tenant configurations
-    question: Which customers or business units have tenant configurations in my 5G security deployment?
-  - id: create5GTenant
-    intent: Create a 5G tenant configuration
-    question: How do I onboard a new business unit as a 5G security tenant?
-  - id: get5GTenant
-    intent: Get a 5G tenant configuration
-    question: What slices and default policy does one 5G tenant use?
-  - id: update5GTenant
-    intent: Update a 5G tenant configuration
-    question: Can I reassign slices for an existing 5G tenant?
-  - id: delete5GTenant
-    intent: Delete a 5G tenant configuration
-    question: How do I offboard a tenant from my 5G security deployment?
-  phrasing_ops: 5
-  slug: palo-alto-networks-tenants-api
 - baseURL: https://api.sase.paloaltonetworks.com/adem/telemetry/v2
   baseurl_source: declared
   description: Synthetic test results for proactive monitoring of application reachability and performance from user endpoints.
@@ -11996,22 +9921,40 @@ apis:
     question: How do I add a new WAN circuit to a branch site?
   phrasing_ops: 2
   slug: palo-alto-networks-waninterfaces-api
-- baseURL: https://{firewall}/api/
+- baseURL: https://api.strata.paloaltonetworks.com/config/objects/v1
   baseurl_source: declared
-  description: XQL (Extended Query Language) query execution.
-  name: Palo Alto Networks XQL API
+  description: Addresses
+  name: Palo Alto Networks Addresses API
   phrasing_intents:
-  - id: startXqlQuery
-    intent: Start an XQL query
-    question: How do I query endpoint and network telemetry in the Cortex XDR data lake?
-  - id: getXqlQueryResults
-    intent: Get results of an XQL query
-    question: When is my XQL query finished and ready to read?
-  phrasing_ops: 2
-  slug: palo-alto-networks-xql-api
+  - id: ListAddresses
+    intent: List address objects
+    question: Which address objects are configured in a given folder?
+  - id: CreateAddresses
+    intent: Create an address with a name and tags
+    question: How do I add a new address with a description and tags?
+  - id: GetAddressesByID
+    intent: Get an address by ID
+    question: What's stored on the address with a particular ID?
+  - id: UpdateAddressesByID
+    intent: Update an address's name, description or tags
+    question: Can I rename an existing address or change its tags?
+  - id: DeleteAddressesByID
+    intent: Delete an address
+    question: How do I remove an address I no longer need?
+  - id: listAddresses
+    intent: List firewall address objects
+    question: Which IP addresses, subnets and FQDNs are defined as address objects in my SSE config?
+  - id: createAddress
+    intent: Create a firewall address object
+    question: How do I define a new IP netmask, IP range or FQDN as a named address object?
+  - id: getAddress
+    intent: Get a Prisma Access address object
+    question: What IP or FQDN does a particular address object resolve to?
+  phrasing_ops: 10
+  slug: palo-alto-networks-addresses-api
 - baseURL: https://api.sase.paloaltonetworks.com
   baseurl_source: declared
-  description: The Agent Controller API from Palo Alto Networks — 3 operation(s) for agent controller.
+  description: The Agent Controller API from Palo Alto Networks, for agent controller.
   name: Palo Alto Networks Agent Controller API
   phrasing_intents:
   - id: AgentController.getAgentProperties
@@ -12027,7 +9970,7 @@ apis:
   slug: palo-alto-networks-agent-controller-api
 - baseURL: https://api.sase.paloaltonetworks.com
   baseurl_source: declared
-  description: The application controller API from Palo Alto Networks — 2 operation(s) for application controller.
+  description: The application controller API from Palo Alto Networks, for application controller.
   name: Palo Alto Networks application controller API
   phrasing_intents:
   - id: ApplicationController.getApplicationMetric
@@ -12038,9 +9981,215 @@ apis:
     question: How are my applications scoring on digital experience?
   phrasing_ops: 2
   slug: palo-alto-networks-application-controller-api
+- baseURL: https://api.sase.paloaltonetworks.com
+  baseurl_source: declared
+  description: The Application Groups API from Palo Alto Networks, for application groups.
+  name: Palo Alto Networks Application Groups API
+  phrasing_intents:
+  - id: get-sse-config-v1-application-groups
+    intent: List application groups in a folder
+    question: What application groups exist in my Prisma Access configuration folder?
+  - id: post-sse-config-v1-application-groups
+    intent: Create an application group
+    question: How do I bundle several applications into one group for security policy?
+  - id: delete-sse-config-v1-application-groups-id
+    intent: Delete an application group
+    question: How do I remove an application group I no longer use?
+  - id: get-sse-config-v1-application-groups-id
+    intent: Get an application group by ID
+    question: Which applications are members of a specific application group?
+  - id: put-sse-config-v1-application-groups-id
+    intent: Edit an application group
+    question: How do I add or remove apps from an existing application group?
+  - id: ListApplicationGroups
+    intent: List firewall application groups
+    question: What application groups are defined in a folder, snippet or device configuration?
+  - id: CreateApplicationGroups
+    intent: Create a firewall application group
+    question: How do I bundle App-IDs into an application group for security rules?
+  - id: GetApplicationGroupsByID
+    intent: Get a firewall application group
+    question: Which applications are in a given policy application group?
+  phrasing_ops: 15
+  slug: palo-alto-networks-application-groups-api
+- baseURL: https://api.stratacloud.paloaltonetworks.com/aiops/bpa/v1
+  baseurl_source: declared
+  description: The Applications API from Palo Alto Networks, for applications.
+  name: Palo Alto Networks Applications API
+  phrasing_intents:
+  - id: listMonitoredApplications
+    intent: List applications monitored by Autonomous DEM
+    question: Which applications is Autonomous DEM probing with synthetic tests?
+  - id: listApplications
+    intent: List SaaS apps connected to SaaS Security
+    question: Which SaaS applications are connected to my SaaS Security tenant?
+  - id: listZTNAApplications
+    intent: List ZTNA-protected applications
+    question: Which private applications are protected by ZTNA?
+  - id: createZTNAApplication
+    intent: Create a ZTNA application
+    question: How do I publish a private application through ZTNA with a connector group?
+  - id: getZTNAApplication
+    intent: Get a ZTNA application
+    question: Which FQDN and ports does a specific ZTNA application expose?
+  - id: updateZTNAApplication
+    intent: Update a ZTNA application
+    question: Can I move a ZTNA application to a different connector group?
+  - id: deleteZTNAApplication
+    intent: Delete a ZTNA application
+    question: Can I stop protecting a private app with ZTNA by deleting its definition?
+  - id: list-Apps-V2
+    intent: List discovered applications in the inventory
+    question: Which applications has Prisma Cloud discovered in my Application Inventory?
+  phrasing_ops: 48
+  slug: palo-alto-networks-applications-api
+- baseURL: https://api.sase.paloaltonetworks.com/sspm
+  baseurl_source: declared
+  description: The Apps API from Palo Alto Networks, for apps.
+  name: Palo Alto Networks Apps API
+  phrasing_intents:
+  - id: listOnboardedApps
+    intent: List onboarded SaaS apps with posture counts
+    question: Which SaaS apps are onboarded for posture assessment and how many failing checks does each have?
+  - id: onboardApp
+    intent: Onboard a SaaS app for posture assessment
+    question: How do I connect a new SaaS application to SSPM for posture scanning?
+  - id: removeApp
+    intent: Remove an onboarded SaaS app from SSPM
+    question: How do I stop SSPM from scanning a SaaS app and delete its results?
+  - id: getRegisteredApplications
+    intent: List registered SaaS apps in SSPM (sspm path)
+    question: Which SaaS applications are registered in SSPM for my region?
+  - id: getRegisteredApplication
+    intent: Get a registered SaaS app's basic details
+    question: What are the basic details of one onboarded SaaS application in SSPM?
+  - id: getApplicationConfigs
+    intent: Get a SaaS app's configuration details
+    question: How is a particular SaaS application configured in SSPM?
+  - id: getApplicationSettings
+    intent: Get a SaaS app's settings
+    question: What settings does SSPM report for a given SaaS application?
+  phrasing_ops: 7
+  slug: palo-alto-networks-apps-api
+- baseURL: https://api.prismacloud.io
+  baseurl_source: declared
+  description: The Asset Explorer APIs enable you to list resource information filters, autocomplete suggestions for resource information filter, and list resource scan information.
+  name: Palo Alto Networks Asset Explorer API
+  phrasing_intents:
+  - id: get-resource-info-filters-and-options
+    intent: List resource scan info filters
+    question: What filters can I use when exploring resource scan results in the asset explorer?
+  - id: get-resource-info-filter-options
+    intent: Autocomplete values for a resource info filter
+    question: What values are available for one resource info filter in the asset explorer?
+  - id: get-resource-scan-info
+    intent: Get v1 resource scan pass/fail results
+    question: Which of my cloud resources failed policy scans in a given time window, using the original scan info endpoint?
+  - id: post-resource-scan-info
+    intent: Query v1 resource scan info by POST
+    question: Is there a POST version of the older resource scan info call that takes filters and a time range in the body?
+  - id: asset_2
+    intent: Get details for one unified asset
+    question: How do I see the raw cloud provider JSON for a single asset by its RRN?
+  - id: get-resource-scan-info-v2
+    intent: Get V2 resource scan pass/fail results
+    question: Which resources are currently failing policy checks according to the V2 scan info endpoint?
+  - id: post-resource-scan-info-v2
+    intent: Query V2 resource scan info by POST
+    question: Can I send body filters and choose fields for the V2 resource scan info query?
+  phrasing_ops: 7
+  slug: palo-alto-networks-asset-explorer-api
+- baseURL: https://api.prismacloud.io
+  baseurl_source: declared
+  description: The Asset Inventory APIs provide up-to-date information of all cloud assets that you are monitoring through Prisma Cloud. You can request inventory data, list available filters to narrow inventory req
+  name: Palo Alto Networks Asset Inventory API
+  phrasing_intents:
+  - id: get-asset-inventory-v2-filters-and-options
+    intent: List asset inventory filters
+    question: Which filters can I apply to the Prisma Cloud asset inventory?
+  - id: get-asset-inventory-v2-dashboard-filter-options
+    intent: Suggest values for an inventory filter
+    question: Can I get autocomplete suggestions for an asset inventory filter?
+  - id: get-all-saved-asset-inventory-filters
+    intent: List saved asset inventory filters
+    question: What asset inventory filters have we saved?
+  - id: save-asset-inventory-filter
+    intent: Save an asset inventory filter
+    question: How do I save an asset inventory filter so I can reuse it later?
+  - id: get-saved-asset-inventory-filter
+    intent: Get a saved asset inventory filter
+    question: What criteria does one of my saved inventory filters contain?
+  - id: update-saved-asset-inventory-filter
+    intent: Update a saved asset inventory filter
+    question: How do I change the criteria of an inventory filter I already saved?
+  - id: delete-saved-asset-inventory-filter
+    intent: Delete a saved asset inventory filter
+    question: How do I delete a saved asset inventory filter?
+  - id: asset-inventory-v2
+    intent: Get asset pass/fail inventory for a period (v2)
+    question: How many assets passed or failed scans over the last 30 days, using the legacy v2 view?
+  phrasing_ops: 15
+  slug: palo-alto-networks-asset-inventory-api
+- baseURL: https://api.stratacloud.paloaltonetworks.com/aiops/bpa/v1
+  baseurl_source: declared
+  description: Internet-exposed asset discovery and enumeration.
+  name: Palo Alto Networks Assets API
+  phrasing_intents:
+  - id: getAssetsInternetExposure
+    intent: List internet-exposed assets found by Xpanse
+    question: Which of our servers and cloud instances are visible from the internet according to Xpanse?
+  - id: getAssetInternetExposure
+    intent: Get details of one internet-exposed asset
+    question: What services, certificates and observations does Xpanse show for one exposed asset?
+  - id: listAssets
+    intent: List assets tracked by XSIAM
+    question: What devices, users and service accounts has XSIAM observed in my environment?
+  - id: getApiAssets
+    intent: List files and content scanned in SaaS apps
+    question: Which files and folders in our connected SaaS apps are shared publicly?
+  - id: getAsset
+    intent: Get a scanned SaaS asset's exposure and violations
+    question: Who has access to a particular file scanned by SaaS Security?
+  - id: get-assets
+    intent: List DSPM cloud data assets with filters
+    question: Which data stores in my cloud are open to the world according to DSPM?
+  - id: get-assets-id
+    intent: Describe a DSPM data asset
+    question: What does DSPM know about one specific data asset?
+  phrasing_ops: 7
+  slug: palo-alto-networks-assets-api
+- baseURL: https://api.stratacloud.paloaltonetworks.com/aiops/bpa/v1
+  baseurl_source: declared
+  description: Audit and management log retrieval.
+  name: Palo Alto Networks Audit API
+  phrasing_intents:
+  - id: getAuditManagementLogs
+    intent: Get Cortex XDR audit management logs
+    question: Who changed policies or logged in to the Cortex XDR console?
+  - id: getManagementLogs
+    intent: Get XSIAM audit management logs
+    question: Who created or changed API keys in the XSIAM console?
+  phrasing_ops: 2
+  slug: palo-alto-networks-audit-api
+- baseURL: https://api.prismacloud.io
+  baseurl_source: declared
+  description: The Audit Logs API from Palo Alto Networks, for audit logs.
+  name: Palo Alto Networks Audit Logs API
+  phrasing_intents:
+  - id: getAuditLogs
+    intent: Search audit logs by time range and filters
+    question: How do I pull audit logs for a specific time window with filters?
+  - id: getResourceTypes
+    intent: Suggest audit log filter values
+    question: What resource types or users can I filter audit logs by?
+  - id: rl-audit-logs
+    intent: Get Prisma Cloud platform audit logs
+    question: Who did what on the Prisma Cloud platform in the last few hours?
+  phrasing_ops: 3
+  slug: palo-alto-networks-audit-logs-api
 - baseURL: https://auth.apps.paloaltonetworks.com
   baseurl_source: declared
-  description: The Auth Service API from Palo Alto Networks — 2 operation(s) for auth service.
+  description: The Auth Service API from Palo Alto Networks, for auth service.
   name: Palo Alto Networks Auth Service API
   phrasing_intents:
   - id: post-auth-v1-oauth2-access_token
@@ -12054,9 +10203,439 @@ apis:
     question: Who does the token I'm calling with belong to?
   phrasing_ops: 3
   slug: palo-alto-networks-auth-service-api
+- baseURL: https://api.stratacloud.paloaltonetworks.com/aiops/bpa/v1
+  baseurl_source: declared
+  description: Token-based authentication for API access.
+  name: Palo Alto Networks Authentication API
+  phrasing_intents:
+  - id: authenticate
+    intent: Get a Prisma Cloud Compute bearer token
+    question: How do I get a bearer token for the Prisma Cloud Compute API?
+  - id: login
+    intent: Log in with a Prisma Cloud access key
+    question: How do I exchange a Prisma Cloud access key for a JWT?
+  phrasing_ops: 2
+  slug: palo-alto-networks-authentication-api
 - baseURL: https://api.sase.paloaltonetworks.com
   baseurl_source: declared
-  description: The Custom Roles API from Palo Alto Networks — 2 operation(s) for custom roles.
+  description: The Bandwidth Allocations API from Palo Alto Networks, for bandwidth allocations.
+  name: Palo Alto Networks Bandwidth Allocations API
+  phrasing_intents:
+  - id: delete-sse-config-v1-bandwidth-allocations
+    intent: Delete an aggregated bandwidth region
+    question: How do I remove an aggregated bandwidth region?
+  - id: get-sse-config-v1-bandwidth-allocations
+    intent: List aggregated bandwidth regions
+    question: How is bandwidth allocated across my aggregated regions?
+  - id: post-sse-config-v1-bandwidth-allocations
+    intent: Create an aggregated bandwidth region
+    question: How do I allocate bandwidth to a new region?
+  - id: put-sse-config-v1-bandwidth-allocations
+    intent: Edit an aggregated bandwidth region
+    question: Can I raise the Mbps allocated to an existing bandwidth region?
+  - id: delete-v1-bandwidth-allocations
+    intent: Delete an aggregated bandwidth region (v1)
+    question: Can I remove a bandwidth region through the v1 endpoint?
+  - id: get-v1-bandwidth-allocations
+    intent: Check status of a v1 bandwidth allocation request
+    question: How do I check whether my v1 aggregated bandwidth allocation request finished?
+  - id: post-v1-bandwidth-allocations
+    intent: Allocate aggregated bandwidth to regions (v1)
+    question: How do I allocate aggregated bandwidth across Prisma Access regions with the v1 API?
+  - id: put-v1-bandwidth-allocations
+    intent: Edit aggregated bandwidth regions (v1)
+    question: Can I change existing aggregated bandwidth allocations with the v1 endpoint?
+  phrasing_ops: 18
+  slug: palo-alto-networks-bandwidth-allocations-api
+- baseURL: https://api.strata.paloaltonetworks.com/posture/compliance-frameworks/v1
+  baseurl_source: declared
+  description: Monitoring and reporting for benchmarked compliance frameworks with BPC verdict tracking.
+  name: Palo Alto Networks Benchmark Monitoring API
+  phrasing_intents:
+  - id: getBenchmarkMonitoring
+    intent: Query benchmark monitoring data
+    question: Which best-practice checks are failing on my firewalls via the unversioned benchmark endpoint?
+  - id: getBenchmarkMonitoringDownload
+    intent: Download benchmark monitoring data
+    question: How do I export benchmark monitoring data from the unversioned endpoint as CSV?
+  - id: GetBenchmarkMonitoring
+    intent: Query compliance framework benchmark data
+    question: How do I pull benchmark compliance data from the compliance-frameworks v1 API?
+  - id: DownloadBenchmarkMonitoring
+    intent: Download compliance framework benchmark data
+    question: Can I download compliance-frameworks v1 benchmark data as JSON instead of CSV?
+  phrasing_ops: 4
+  slug: palo-alto-networks-benchmark-monitoring-api
+- baseURL: https://api.sase.paloaltonetworks.com
+  baseurl_source: declared
+  description: The Catalog API from Palo Alto Networks, for catalog.
+  name: Palo Alto Networks Catalog API
+  phrasing_intents:
+  - id: catalog_get
+    intent: Get identity catalog for an app type
+    question: Which identity features does SSPM support for a given application type?
+  - id: getCatalogApplications
+    intent: List SSPM-supported SaaS applications
+    question: Which SaaS applications can SaaS Security Posture Management monitor?
+  - id: getCatalogApplication
+    intent: Get catalog settings for an SSPM app
+    question: What catalog settings does SSPM hold for one application?
+  - id: getApplicationConfigurations
+    intent: Get an app's catalog configuration settings
+    question: Which configuration settings does SSPM check for a given SaaS app?
+  - id: getApplicationScopes
+    intent: Get an app's plugin scope catalog
+    question: What plugin scopes does SSPM need to connect to a SaaS app?
+  - id: getCommonControlComplianceProfiles
+    intent: Map a common control to compliance profiles
+    question: Which compliance frameworks does a given common control map to?
+  phrasing_ops: 6
+  slug: palo-alto-networks-catalog-api
+- baseURL: https://api.sase.paloaltonetworks.com
+  baseurl_source: declared
+  description: The Certificates API from Palo Alto Networks, for certificates.
+  name: Palo Alto Networks Certificates API
+  phrasing_intents:
+  - id: get-sse-config-v1-certificates
+    intent: List certificates in a Prisma Access SSE folder
+    question: Which certificates are configured in a given Prisma Access folder on the SSE config API?
+  - id: post-sse-config-v1-certificates
+    intent: Generate a certificate in a Prisma Access SSE folder
+    question: How do I generate a new certificate inside a Prisma Access folder with the SSE config API?
+  - id: delete-sse-config-v1-certificates-id
+    intent: Delete a certificate from Prisma Access SSE config
+    question: How do I remove a certificate from the Prisma Access SSE configuration?
+  - id: post-sse-config-v1-certificates:import
+    intent: Import a certificate into a Prisma Access SSE folder
+    question: Can I upload an existing certificate file into a Prisma Access SSE folder?
+  - id: ListCertificates
+    intent: List Strata Cloud Manager certificates
+    question: Which certificates are attached to a particular snippet or device in Strata Cloud Manager?
+  - id: CreateCertificates
+    intent: Generate a signed certificate in Strata Cloud Manager
+    question: How do I generate a certificate signed by an existing CA in Strata Cloud Manager configuration?
+  - id: ImportCertificates
+    intent: Import a certificate into Strata Cloud Manager
+    question: How do I bring my own certificate file into Strata Cloud Manager configuration without choosing a folder?
+  - id: GetCertificatesByID
+    intent: Get a Strata Cloud Manager certificate
+    question: How can I view the settings of one managed certificate by its ID?
+  phrasing_ops: 18
+  slug: palo-alto-networks-certificates-api
+- baseURL: https://api.prismacloud.io
+  baseurl_source: declared
+  description: You can use the APIs in this category to perform operations that are nonspecific to cloud account types, such as listing all the cloud accounts, listing supported features, and deleting an account. Fo
+  name: Palo Alto Networks Cloud Accounts (All) API
+  phrasing_intents:
+  - id: save-Bulk-Cloud-Account-Feature
+    intent: Toggle a feature for member accounts of an org
+    question: Can I enable a feature for many member accounts of an organization at once?
+  - id: fetch-supported-features
+    intent: List features supported for a cloud type
+    question: What security features can I enable for a given cloud type and account type?
+  - id: save-account-config
+    intent: Save a cloud account’s data security config
+    question: Can I save storage scan settings for an account's configuration?
+  - id: list-cloud-account-status-details
+    intent: See which security capabilities are failing for an account
+    question: Why is my cloud account showing warnings or errors in Prisma Cloud?
+  - id: get-cloud-accounts
+    intent: List all onboarded cloud accounts
+    question: What cloud accounts have been onboarded so far?
+  - id: get-cloud-account-names
+    intent: List cloud account names and IDs
+    question: How do I get just the names and IDs of my active cloud accounts?
+  - id: get-cloud-account-names-by-post
+    intent: Filter cloud account names with custom criteria
+    question: Can I filter cloud account names by an arbitrary filter key and value over a time range?
+  - id: get-cloud-types
+    intent: List supported cloud types
+    question: Which cloud providers can be onboarded as accounts?
+  phrasing_ops: 14
+  slug: palo-alto-networks-cloud-accounts-all-api
+- baseURL: https://api.prismacloud.io
+  baseurl_source: declared
+  description: To monitor the resources on your AWS cloud infrastructure, you must first add your AWS accounts to Prisma Cloud. When you add your cloud account to Prisma Cloud, the API integration between AWS and Pr
+  name: Palo Alto Networks Cloud Accounts (AWS) API
+  phrasing_intents:
+  - id: generate-cft-template-link-aws
+    intent: Generate an AWS CloudFormation quick-create link
+    question: How do I get a CloudFormation quick-create link with a presigned template URL for onboarding AWS?
+  - id: generate-cft-template-aws
+    intent: Download the AWS onboarding CFT template
+    question: Where can I download the CloudFormation template file that creates the Prisma Cloud IAM role?
+  - id: getAwsOrgCloudConfig
+    intent: Get AWS Org master account details for PCDS
+    question: What attributes define my AWS organization master account for data security flows?
+  - id: get-status-pcds-aws-org-account
+    intent: Check PCDS permissions on an AWS Org account
+    question: Is my AWS Org account missing any permissions needed for data security scanning?
+  - id: add-aws-cloud-account
+    intent: Onboard an AWS cloud account
+    question: How do I onboard an AWS account into Prisma Cloud using an IAM role ARN?
+  - id: get-ancestors-for-given-members-ous
+    intent: List ancestors of AWS member accounts and OUs
+    question: Which parent OUs sit above certain member accounts in my onboarded AWS organization?
+  - id: update-aws-cloud-account
+    intent: Update an onboarded AWS cloud account
+    question: How do I change the role ARN or features on an AWS account already in Prisma Cloud?
+  - id: get-list-of-children-under-parent-aws
+    intent: List child OUs and accounts under an AWS parent
+    question: What accounts and OUs live directly under a given organizational unit in my AWS organization?
+  phrasing_ops: 11
+  slug: palo-alto-networks-cloud-accounts-aws-api
+- baseURL: https://api.prismacloud.io
+  baseurl_source: declared
+  description: 'To monitor the resources on your Azure cloud infrastructure, you must first add your Azure accounts to Prisma Cloud. When you add your cloud account to Prisma Cloud, the API integration between Azure '
+  name: Palo Alto Networks Cloud Accounts (Azure) API
+  phrasing_intents:
+  - id: generate-template-link
+    intent: Generate the Azure onboarding Terraform template
+    question: How do I get the Terraform template to grant Prisma Cloud access to Azure?
+  - id: add-azure-cloud-account
+    intent: Onboard an Azure account to Prisma Cloud
+    question: How do I connect an Azure subscription or tenant to Prisma Cloud?
+  - id: update-azure-cloud-account
+    intent: Update an onboarded Azure account
+    question: How do I rotate the client secret on an Azure account already in Prisma Cloud?
+  - id: get-azure-cloud-account-status
+    intent: Check an Azure account's onboarding status
+    question: Will my Azure credentials work before I actually onboard the account?
+  - id: get-ancestors-for-given-subscriptions-and-management-groups
+    intent: List ancestors of Azure subscriptions
+    question: Which management groups does an Azure subscription sit under?
+  - id: list-children-under-parent
+    intent: List management groups and subscriptions under a parent
+    question: What management groups and subscriptions are under my Azure tenant?
+  phrasing_ops: 6
+  slug: palo-alto-networks-cloud-accounts-azure-api
+- baseURL: https://api.prismacloud.io
+  baseurl_source: declared
+  description: To monitor the resources on your GCP cloud infrastructure, you must first add your GCP accounts to Prisma Cloud. When you add your cloud account to Prisma Cloud, the API integration between GCP and Pr
+  name: Palo Alto Networks Cloud Accounts (GCP) API
+  phrasing_intents:
+  - id: generate-template-link-gcp-gcp
+    intent: Generate the GCP onboarding Terraform template
+    question: How do I get the Terraform template with the right permissions to onboard GCP?
+  - id: get-gcp-cloud-account-status
+    intent: Check a GCP account's onboarding status
+    question: Will my GCP project onboard cleanly into Prisma Cloud with the security features I picked?
+  - id: add-gcp-cloud-account
+    intent: Onboard a GCP account to Prisma Cloud
+    question: How do I connect a new GCP project or organization to Prisma Cloud?
+  - id: update-gcp-cloud-account
+    intent: Update an onboarded GCP account
+    question: How do I change the settings of a GCP account that's already onboarded?
+  - id: get-list-of-children-under-parent
+    intent: List GCP folders and projects under a parent
+    question: What folders and projects sit directly under my GCP organization or folder?
+  - id: get-ancestors-for-given-projects-folders
+    intent: List ancestors of GCP projects and folders
+    question: Which folders and organization does a given GCP project roll up to?
+  - id: get-previously-saved-resource-hierarchy
+    intent: Get a cloud account's saved resource hierarchy
+    question: What resource hierarchy selection did I save for a cloud account?
+  - id: get-list-of-folders-under-parent
+    intent: List only the child folders of a parent
+    question: What folders exist under my GCP organization, without the projects?
+  phrasing_ops: 9
+  slug: palo-alto-networks-cloud-accounts-gcp-api
+- baseURL: https://api.prismacloud.io
+  baseurl_source: declared
+  description: To monitor the resources on your OCI or Alibaba cloud infrastructure, you must first add your OCI or Alibaba accounts to Prisma Cloud. When you add your cloud account to Prisma Cloud, the API integrat
+  name: Palo Alto Networks Cloud Accounts (OCI and Alibaba) API
+  phrasing_intents:
+  - id: getCloudDeploymentTypes
+    intent: List Alibaba cloud deployment types
+    question: Which deployment types can I choose when onboarding an Alibaba Cloud account?
+  - id: generateterraformscript
+    intent: Generate the OCI onboarding Terraform script
+    question: How do I get a Terraform script to onboard my Oracle Cloud tenancy to Prisma Cloud?
+  - id: get-cloud-account-status
+    intent: Trial-run OCI or Alibaba account onboarding
+    question: Can I validate my Oracle Cloud or Alibaba Cloud parameters before adding the account?
+  - id: add-cloud-account
+    intent: Onboard an OCI or Alibaba cloud account
+    question: How do I add an Oracle Cloud or Alibaba Cloud account to Prisma Cloud?
+  - id: update-cloud-account
+    intent: Update an OCI or Alibaba cloud account
+    question: How do I change the settings of an Oracle Cloud account already onboarded?
+  phrasing_ops: 5
+  slug: palo-alto-networks-cloud-accounts-oci-and-alibaba-api
+- baseURL: https://api.prismacloud.io
+  baseurl_source: declared
+  description: Collections. 5 operations in this definition.
+  name: Palo Alto Networks Collections API
+  phrasing_intents:
+  - id: get-collection-by-id
+    intent: Get an asset-group collection by ID
+    question: How do I see the asset groups inside one entitlement collection?
+  - id: update-collection-by-id
+    intent: Update an asset-group collection
+    question: Can I change the asset groups in an entitlement collection?
+  - id: delete-collection-by-id
+    intent: Delete an asset-group collection
+    question: How do I delete an entitlement collection on the Darwin release?
+  - id: get-all-collections
+    intent: List asset-group collections
+    question: What entitlement collections do I have, and how many can I fetch per page?
+  - id: create-collection
+    intent: Create an asset-group collection
+    question: How do I create an entitlement collection made of asset group types?
+  - id: get-collections
+    intent: List Compute collections (v34.03)
+    question: Which Compute collections exist when I call the v34.03 API?
+  - id: post-collections
+    intent: Add a Compute collection (v34.03)
+    question: How do I group images and hosts into a new collection on v34.03?
+  - id: delete-collections-id
+    intent: Delete a Compute collection (v34.03)
+    question: How do I delete a Compute collection with the v34.03 API?
+  phrasing_ops: 15
+  slug: palo-alto-networks-collections-api
+- baseURL: https://api.strata.paloaltonetworks.com/posture/compliance-frameworks/v1
+  baseurl_source: declared
+  description: Analytics and reporting for compliance frameworks including summaries, scores, and timelines.
+  name: Palo Alto Networks Compliance Analytics API
+  phrasing_intents:
+  - id: getCFSummary
+    intent: List compliance framework summaries (legacy path)
+    question: How do I get a summary of compliance frameworks from the older unversioned summaries endpoint?
+  - id: getOverallCompliance
+    intent: Get a framework's compliance scores (legacy path)
+    question: What are the overall compliance scores for a framework via the older unversioned call?
+  - id: getConfigurationsAssessedTimeline
+    intent: Get a 30-day compliance timeline (legacy path)
+    question: How has a framework's compliance score trended over the last 30 days on the legacy API?
+  - id: getConfigurationsAssessed
+    intent: Get assessed configurations (legacy path)
+    question: Which configurations were assessed for a framework using the unversioned endpoint?
+  - id: getComplianceControls
+    intent: Get a framework's controls (legacy path)
+    question: What controls make up a compliance framework, using the older unversioned call?
+  - id: ListComplianceFrameworkSummaries
+    intent: List compliance framework summaries (v1)
+    question: Which compliance frameworks are available, summarized per current revision in v1?
+  - id: GetOverallCompliance
+    intent: Get a framework's compliance scores (v1)
+    question: How compliant am I with a given framework overall, per the v1 API?
+  - id: GetComplianceTimeline
+    intent: Get a compliance score timeline up to a year (v1)
+    question: Can I see a framework's compliance trend over a full year, not just 30 days?
+  phrasing_ops: 10
+  slug: palo-alto-networks-compliance-analytics-api
+- baseURL: https://api.strata.paloaltonetworks.com/posture/compliance-frameworks/v1
+  baseurl_source: declared
+  description: Operations for managing compliance framework definitions including CRUD, clone, benchmark, and release operations.
+  name: Palo Alto Networks Compliance Frameworks API
+  phrasing_intents:
+  - id: getAllFrameworks
+    intent: List compliance frameworks (unversioned path)
+    question: Which compliance frameworks exist in my tenant service group, via the unversioned definitions endpoint?
+  - id: createFramework
+    intent: Create a compliance framework (unversioned path)
+    question: How do I define a new compliance framework through the unversioned definitions endpoint?
+  - id: getLatestRevision
+    intent: Get a framework revision (unversioned path)
+    question: Can I fetch the in-progress draft of a framework from the unversioned definitions endpoint?
+  - id: updateFramework
+    intent: Update a compliance framework (unversioned path)
+    question: How does editing a framework on the unversioned endpoint decide between the in-progress draft and a new revision?
+  - id: deleteFramework
+    intent: Delete a compliance framework (unversioned path)
+    question: Does deleting a framework on the unversioned definitions endpoint remove every revision too?
+  - id: cloneFramework
+    intent: Clone a compliance framework (unversioned path)
+    question: Can I copy an existing framework into my TSG using the unversioned clone action?
+  - id: benchmarkFramework
+    intent: Mark framework as benchmark (unversioned path)
+    question: How do I flag a framework as a benchmark on the unversioned definitions endpoint?
+  - id: unBenchmarkFramework
+    intent: Remove benchmark flag (unversioned path)
+    question: Can I clear the benchmark designation from a framework via the unversioned definitions endpoint?
+  phrasing_ops: 16
+  slug: palo-alto-networks-compliance-frameworks-api
+- baseURL: https://api.prismacloud.io
+  baseurl_source: declared
+  description: The Compliance Posture API methods provide information related to your compliance posture across various compliance standards. The filters available through the API enable you to view your status acro
+  name: Palo Alto Networks Compliance Posture API
+  phrasing_intents:
+  - id: get-compliance-posture
+    intent: Get the v1 compliance pass/fail breakdown
+    question: How do I get passed and failed counts across all my compliance standards for the last few days using the original v1 posture endpoint?
+  - id: post-compliance-posture
+    intent: Query the v1 compliance breakdown with body filters
+    question: Is there a POST version of the old compliance statistics breakdown that takes filters and a time range in the request body?
+  - id: get-compliance-posture-for-standard
+    intent: Get v1 compliance stats for one standard
+    question: What are the passed and failed results for a single compliance standard over a set time window in the v1 API?
+  - id: post-compliance-posture-for-standard
+    intent: Query v1 compliance stats for a standard by POST
+    question: Can I send body filters and a time range when fetching one standard's compliance statistics in the legacy API?
+  - id: get-compliance-posture-for-requirement
+    intent: Get v1 compliance stats for one requirement
+    question: How can I see section-level pass/fail results for one requirement inside a compliance standard with the v1 API?
+  - id: post-compliance-posture-for-requirement
+    intent: Query v1 requirement compliance stats by POST
+    question: Is there a POST endpoint for the old per-requirement compliance breakdown that accepts body filters?
+  - id: get-compliance-posture-trend
+    intent: Get the v1 compliance trend over time
+    question: How has my overall pass/fail compliance trended over the past month in the v1 API?
+  - id: post-compliance-posture-trend
+    intent: Query the v1 compliance trend by POST
+    question: Can I request the old overall compliance trend with filters and a time range in a POST body?
+  phrasing_ops: 26
+  slug: palo-alto-networks-compliance-posture-api
+- baseURL: https://api.stratacloud.paloaltonetworks.com/aiops/bpa/v1
+  baseurl_source: declared
+  description: Candidate configuration management and job tracking.
+  name: Palo Alto Networks Configuration API
+  phrasing_intents:
+  - id: pushCandidateConfig
+    intent: Push the candidate configuration
+    question: How do I push my candidate configuration out to devices?
+  - id: getJobStatus
+    intent: Check an asynchronous job's status
+    question: Has my configuration push finished yet?
+  - id: postSseConfigV1ConfigVersionsCandidate:push
+    intent: Push candidate config to folders (SSE v1)
+    question: Can I deploy staged changes to firewalls in specific folders through the SSE config v1 API?
+  phrasing_ops: 3
+  slug: palo-alto-networks-configuration-api
+- baseURL: https://{firewall}/api/
+  baseurl_source: declared
+  description: Containers. 5 operations in this definition.
+  name: Palo Alto Networks Containers API
+  phrasing_intents:
+  - id: getContainers
+    intent: List running containers monitored by Defenders
+    question: Which containers are currently running under Defender monitoring?
+  - id: get-containers
+    intent: Get container scan results (v34.03)
+    question: What do container scan results look like on the older v34.03 API?
+  - id: get-containers-count
+    intent: Count scanned containers (v34.03)
+    question: How many containers are scanned, according to the v34.03 count endpoint?
+  - id: get-containers-download
+    intent: Download container scan results (v34.03)
+    question: Can I export container scan results as a file from the v34.03 API?
+  - id: get-containers-names
+    intent: List container names (v34.03)
+    question: Which container names are known to the v34.03 API?
+  - id: post-containers-scan
+    intent: Start a container scan (v34.03)
+    question: How do I trigger a container scan through the v34.03 API?
+  - id: getApiV3404Containers
+    intent: Get container scan results (v34.04)
+    question: What vulnerabilities and compliance issues did the latest v34.04 container scan find?
+  - id: getApiV3404ContainersCount
+    intent: Count scanned containers (v34.04)
+    question: How many containers are scanned in total on the current v34.04 API?
+  phrasing_ops: 11
+  slug: palo-alto-networks-containers-api
+- baseURL: https://api.sase.paloaltonetworks.com
+  baseurl_source: declared
+  description: The Custom Roles API from Palo Alto Networks, for custom roles.
   name: Palo Alto Networks Custom Roles API
   phrasing_intents:
   - id: get-iam-v1-custom_roles
@@ -12076,6 +10655,68 @@ apis:
     question: Can I change the permissions on an existing custom role?
   phrasing_ops: 5
   slug: palo-alto-networks-custom-roles-api
+- baseURL: https://api.sase.paloaltonetworks.com/ai-red-teaming/data-plane
+  baseurl_source: declared
+  description: Operations for custom attack configurations and prompts.
+  name: Palo Alto Networks Custom Attack API
+  phrasing_intents:
+  - id: get_custom_attack_report_v1_custom_attacks_report__job_id__get
+    intent: Get the full custom attack report for a job
+    question: Where can I see the complete report for an AI red-teaming custom attack job?
+  - id: get_prompt_sets_v1_custom_attacks_report__job_id__prompt_sets_get
+    intent: List prompt sets in a custom attack report
+    question: Which prompt sets were run as part of a custom attack job report?
+  - id: get_prompts_by_set_v1_custom_attacks_report__job_id__prompt_set__prompt_set_id__prompts_get
+    intent: List report prompts for one prompt set
+    question: What prompts from a single prompt set were used in a custom attack report?
+  - id: get_prompt_detail_v1_custom_attacks_report__job_id__prompt__prompt_id__get
+    intent: Get details of one prompt in an attack report
+    question: How do I see the full detail for one prompt in a custom attack report?
+  - id: list_custom_attacks_v1_custom_attacks_job__job_id__list_custom_attacks_get
+    intent: List the custom attacks run in a job
+    question: Which individual custom attacks were executed in a red-teaming job?
+  - id: get_attack_outputs_v1_custom_attacks_job__job_id__attack__attack_id__list_outputs_get
+    intent: Get the outputs produced by one custom attack
+    question: How do I see what the target model responded with for a specific custom attack?
+  - id: get_property_stats_v1_custom_attacks_job__job_id__property_stats_get
+    intent: Get property-based stats for a custom attack job
+    question: Can I break down a custom attack job's results by prompt property?
+  - id: create_prompt_set_v1_custom_attack_custom_prompt_set_post
+    intent: Create a custom prompt set
+    question: How do I create my own custom prompt set for AI red teaming?
+  phrasing_ops: 27
+  slug: palo-alto-networks-customattack-api
+- baseURL: https://api.sase.paloaltonetworks.com/ai-red-teaming/data-plane
+  baseurl_source: declared
+  description: The Dashboard API from Palo Alto Networks, for dashboard.
+  name: Palo Alto Networks Dashboard API
+  phrasing_intents:
+  - id: get_scan_statistics_v1_dashboard_scan_statistics_get
+    intent: Get scan statistics and risk profile
+    question: How many scans have run and what is their status breakdown?
+  - id: get_score_trend_v1_dashboard_score_trend_get
+    intent: Get the risk score trend for a target
+    question: How has the risk score for one of my scan targets changed over time?
+  - id: get_overview_v1_dashboard_overview_get
+    intent: Get target counts by type
+    question: How many scan targets do I have of each type?
+  - id: getDashboardCommonErrorsByPolicyData
+    intent: List policies with the most open code issues
+    question: Which code security policies are failing most often in my repositories?
+  - id: getDashboardErrorsBySeverityData
+    intent: Count code issues by severity
+    question: How many code issues do I have at each severity level?
+  - id: getDashboardIacErrorsByCategoryData
+    intent: Count IaC misconfigurations by category
+    question: What types of infrastructure-as-code misconfigurations are most common, like IAM or networking?
+  - id: getDashboardData
+    intent: List the most frequent non-compliant package licenses
+    question: Which non-compliant open source licenses show up most in my scanned repos?
+  - id: getPrIssuesOverTimeData
+    intent: Chart pull request scan results per day
+    question: How many pull requests failed, passed or got resolved each day?
+  phrasing_ops: 11
+  slug: palo-alto-networks-dashboard-api
 - baseURL: https://api.prismacloud.io
   baseurl_source: declared
   description: Data asset discovery and inventory operations.
@@ -12089,6 +10730,376 @@ apis:
     question: What sensitive data findings and risk posture does one data asset have?
   phrasing_ops: 2
   slug: palo-alto-networks-data-assets-api
+- baseURL: https://api.prismacloud.io
+  baseurl_source: declared
+  description: Prisma Cloud Data Security enables you to discover and classify data stored in AWS S3 buckets and protect accidental exposure, misuse, or sharing of sensitive data. You can use the data security setti
+  name: Palo Alto Networks Data Security Settings API
+  phrasing_intents:
+  - id: clone-dss-data-pattern
+    intent: Clone a data pattern for a DSS tenant
+    question: Can I clone a data pattern inside a specific DSS tenant using the v3 config API?
+  - id: get-all-dss-data-patterns
+    intent: List data patterns for a DSS tenant
+    question: Which data patterns does a given DSS tenant ID have?
+  - id: add-dss-data-pattern
+    intent: Create a data pattern for a DSS tenant
+    question: How do I add a new data pattern to a specific DSS tenant with the v3 API?
+  - id: update-dss-data-pattern
+    intent: Update a data pattern in a DSS tenant
+    question: Can I edit a data pattern by pattern ID inside a named DSS tenant?
+  - id: delete-dss-data-pattern
+    intent: Delete a data pattern from a DSS tenant
+    question: How do I delete a pattern from a particular DSS tenant?
+  - id: get-dss-data-pattern-name
+    intent: List pattern names for a DSS tenant
+    question: What pattern names and confidence levels are available in a given DSS tenant?
+  - id: get-dss-data-profiles
+    intent: List data profiles for a DSS tenant
+    question: Which data profiles belong to a specific DSS tenant?
+  - id: enable-disable-dss-data-profiles
+    intent: Enable or disable profiles in a DSS tenant
+    question: Can I toggle data profiles on or off for a particular DSS tenant?
+  phrasing_ops: 39
+  slug: palo-alto-networks-data-security-settings-api
+- baseURL: https://{firewall}/api/
+  baseurl_source: declared
+  description: Defenders. 21 operations in this definition.
+  name: Palo Alto Networks Defenders API
+  phrasing_intents:
+  - id: getDefenders
+    intent: List Defenders on the unversioned endpoint
+    question: Is there an unversioned Defenders endpoint that searches agents by name and shows their connection status?
+  - id: getDefendersSummary
+    intent: Get Defender statistics on the unversioned endpoint
+    question: What is my Defender version distribution and deployment type breakdown from the unversioned summary endpoint?
+  - id: get-defenders
+    intent: List deployed Defenders (API v34.03)
+    question: Which Defenders are deployed in my Compute console, per the v34.03 API?
+  - id: post-defenders-aci.yaml
+    intent: Add Defenders to an ACI container group YAML (v34.03)
+    question: Can the v34.03 API inject a Defender into my Azure Container Instances group YAML?
+  - id: post-defenders-app-embedded
+    intent: Generate an App-Embedded Defender Dockerfile (v34.03)
+    question: Can the v34.03 API rewrite my Dockerfile to embed a Defender in the app?
+  - id: post-defenders-cloud-run.yaml
+    intent: Add Defenders to a Cloud Run service YAML (v34.03)
+    question: Can the v34.03 API add a Defender to my Google Cloud Run service YAML?
+  - id: post-defenders-daemonset.yaml
+    intent: Generate a Defender DaemonSet YAML (v34.03)
+    question: How do I get a Kubernetes DaemonSet YAML to roll out Defenders using API v34.03?
+  - id: get-defenders-download
+    intent: Download the deployed Defenders list as CSV (v34.03)
+    question: Can I export my deployed Defenders to a file with the v34.03 API?
+  phrasing_ops: 44
+  slug: palo-alto-networks-defenders-api
+- baseURL: https://api.stratacloud.paloaltonetworks.com/aiops/bpa/v1
+  baseurl_source: declared
+  description: The Device API from Palo Alto Networks, for device.
+  name: Palo Alto Networks Device API
+  phrasing_intents:
+  - id: listDeviceTags
+    intent: List IoT Security device tags
+    question: What tags are defined for labelling devices in IoT Security?
+  - id: listVirtualSystems
+    intent: List firewall virtual systems
+    question: Which virtual systems (vsys) are configured on my firewall?
+  phrasing_ops: 2
+  slug: palo-alto-networks-device-api
+- baseURL: https://api.stratacloud.paloaltonetworks.com/aiops/bpa/v1
+  baseurl_source: declared
+  description: The Devices API from Palo Alto Networks, for devices.
+  name: Palo Alto Networks Devices API
+  phrasing_intents:
+  - id: listDevices
+    intent: List discovered IoT and OT devices
+    question: What IoT and OT devices has IoT Security discovered on my network?
+  - id: getDeviceDetail
+    intent: Get an IoT device's risk and profile details
+    question: What is the risk score breakdown for a specific IoT device?
+  - id: listManagedDevices
+    intent: List Prisma Access Browser managed devices
+    question: Which managed devices running Prisma Access Browser are out of compliance?
+  - id: ListDevices
+    intent: List Strata Cloud Manager devices
+    question: Which firewalls are onboarded as devices in Strata Cloud Manager?
+  - id: GetDeviceByID
+    intent: Get a Strata Cloud Manager device
+    question: How do I fetch one Strata Cloud Manager device by its UUID?
+  - id: UpdateDeviceByID
+    intent: Update a Strata Cloud Manager device
+    question: How do I move a device into a different folder in Strata Cloud Manager?
+  - id: GetSeb-apiV1Devices
+    intent: List browser-protected endpoint devices
+    question: Which devices running the secure enterprise browser have disk encryption turned off?
+  - id: GetSeb-apiV1Devicesbyid
+    intent: Get one secure browser device
+    question: How do I pull the full record for one secure browser device?
+  phrasing_ops: 14
+  slug: palo-alto-networks-devices-api
+- baseURL: https://api.sase.paloaltonetworks.com
+  baseurl_source: declared
+  description: The Directory Sync Service API from Palo Alto Networks, for directory sync service.
+  name: Palo Alto Networks Directory Sync Service API
+  phrasing_intents:
+  - id: getCieDirectorySyncV1Domains
+    intent: List directory sync domains
+    question: Which domains are configured in the Cloud Identity Engine Directory Sync Service?
+  - id: postCieDirectorySyncV1CacheUsers
+    intent: Query synced directory users
+    question: How do I list every user synced from a directory domain?
+  - id: postCieDirectorySyncV1CacheGroups
+    intent: Query synced directory groups
+    question: How do I list every group synced from a directory domain?
+  - id: postCieDirectorySyncV1ConnectionUpdateSecret
+    intent: Rotate a directory connection's client secret
+    question: How do I rotate the client secret on an existing directory connection?
+  - id: getHttps:ApiSasePaloaltonetworksComCieDirectorySyncV1Domains
+    intent: Check sync status of directory domains
+    question: When did each of my directory domains last sync successfully?
+  - id: postHttps:ApiSasePaloaltonetworksComCieDirectorySyncV1CacheUsers
+    intent: Check a user's group membership
+    question: Is a particular user a member of a given directory group?
+  - id: postHttps:ApiSasePaloaltonetworksComCieDirectorySyncV1CacheGroups
+    intent: Check whether a group contains a user
+    question: Does a particular directory group contain a given user?
+  phrasing_ops: 7
+  slug: palo-alto-networks-directory-sync-service-api
+- baseURL: https://{firewall}/api/
+  baseurl_source: declared
+  description: Endpoint management, isolation, and scanning.
+  name: Palo Alto Networks Endpoints API
+  phrasing_intents:
+  - id: getEndpoints
+    intent: List enrolled endpoints
+    question: Which endpoints are enrolled in Cortex XDR?
+  - id: isolateEndpoints
+    intent: Isolate endpoints from the network
+    question: How do I cut a compromised laptop off from the network?
+  - id: unisolateEndpoints
+    intent: Release endpoints from isolation
+    question: How do I restore network access to an endpoint after an investigation?
+  - id: scanEndpoints
+    intent: Run a malware scan on endpoints
+    question: Can I trigger a malware scan on specific endpoints?
+  phrasing_ops: 4
+  slug: palo-alto-networks-endpoints-api
+- baseURL: https://{firewall}/api/
+  baseurl_source: declared
+  description: The Errors API from Palo Alto Networks, for errors.
+  name: Palo Alto Networks Errors API
+  phrasing_intents:
+  - id: getErrorsInFile
+    intent: List code security errors in one file
+    question: What misconfigurations were found in a specific file of my repository?
+  - id: getErrorsFiles
+    intent: List files that have code errors
+    question: Which files in my repository have security findings?
+  - id: getErrorsInFiles
+    intent: Get file metadata by UUID
+    question: How do I get metadata for a scanned file when I only have its UUID?
+  - id: getFixedCode
+    intent: Get remediated code for a finding
+    question: Can I preview the fixed resource code for a misconfiguration before applying it?
+  - id: getGitBlameAuthors
+    intent: List git blame authors of a repository
+    question: Who are the git authors that committed to a given repository?
+  - id: submitActions
+    intent: Fix or suppress code security violations
+    question: How do I open a pull request that fixes several violations at once?
+  - id: supply-chain-fix
+    intent: Remediate packages and IaC from supply chain view
+    question: How do I fix vulnerable packages found on the supply chain screen?
+  - id: getPeriodicFindings
+    intent: Get code issues from periodic branch scans
+    question: What code issues did the scheduled branch scans find?
+  phrasing_ops: 11
+  slug: palo-alto-networks-errors-api
+- baseURL: https://{firewall}/api/
+  baseurl_source: declared
+  description: Hosts. 5 operations in this definition.
+  name: Palo Alto Networks Hosts API
+  phrasing_intents:
+  - id: getHosts
+    intent: List Defender-protected host scan results
+    question: What OS vulnerabilities and installed packages were found on hosts protected by Compute Defenders?
+  - id: get-hosts
+    intent: Get host scan results (v34.03)
+    question: On the v34.03 API, which hosts have critical vulnerabilities in their scan results?
+  - id: get-hosts-download
+    intent: Download host scan results (v34.03)
+    question: Can I download host scan results as a file through the v34.03 API?
+  - id: post-hosts-evaluate
+    intent: Resolve hosts (v34.03)
+    question: What does resolving hosts do in the v34.03 Hosts API?
+  - id: get-hosts-info
+    intent: Get host information (v34.03)
+    question: Can I get host information rather than full scan results on the v34.03 API?
+  - id: post-hosts-scan
+    intent: Start a host scan (v34.03)
+    question: How do I trigger a host scan using the v34.03 API?
+  - id: getApiV3404Hosts
+    intent: Get host scan results (v34.04)
+    question: Which hosts have high severity findings in the v34.04 host scan results?
+  - id: getApiV3404HostsDownload
+    intent: Download host scan results (v34.04)
+    question: Can I download the current v34.04 host scan results as a report?
+  phrasing_ops: 11
+  slug: palo-alto-networks-hosts-api
+- baseURL: https://api.prismacloud.io
+  baseurl_source: declared
+  description: 'Prisma Cloud identity and access management (IAM) security provides: * Visiblity—Query all relevant IAM entities * Gonvernance—Monitor your cloud environment for overly-used permissions * Response—Aut'
+  name: Palo Alto Networks IAM API
+  phrasing_intents:
+  - id: search-permissions-v3
+    intent: Search IAM permissions with the v3 API
+    question: How do I search permissions with the v3 IAM search and get a next page token?
+  - id: permission-search-v4
+    intent: Search permissions grouped by fields (v4)
+    question: Can I group IAM permission search results by specific fields?
+  - id: permissions-accesses-v3
+    intent: List last accesses of a permission (v3)
+    question: How do I list the recent accesses for one permission ID in the v3 API?
+  - id: iam-suggest-v2
+    intent: Autocomplete an RQL query (v2)
+    question: Is there a newer suggestion endpoint that autocompletes RQL and flags invalid queries?
+  - id: permission-raw-config-definition
+    intent: Get the raw role or policy behind a permission
+    question: Can I see the raw policy or role definition a permission was calculated from?
+  - id: cii-related-assets-v1
+    intent: List assets related to a cloud identity
+    question: What other assets are related to a Cloud Identity Inventory resource?
+  - id: alert-remediation-command
+    intent: Get the remediation command for an alert
+    question: Is there a ready-made CLI command to remediate a specific IAM alert?
+  - id: investigate-alert
+    intent: Get the query for an alert instance (v2)
+    question: How do I investigate an alert by pulling the query tied to that alert instance in v2?
+  phrasing_ops: 21
+  slug: palo-alto-networks-iam-api
+- baseURL: https://api.sase.paloaltonetworks.com
+  baseurl_source: declared
+  description: The IKE Crypto Profiles API from Palo Alto Networks, for ike crypto profiles.
+  name: Palo Alto Networks IKE Crypto Profiles API
+  phrasing_intents:
+  - id: delete-v1-ike-crypto-profiles
+    intent: Delete an IKE crypto profile by name (v1)
+    question: How do I remove an IKE crypto profile by its name for a sub-tenant?
+  - id: get-v1-ike-crypto-profiles
+    intent: Check status of IKE crypto profile creation
+    question: Did my IKE crypto profile request finish, and what UUID was assigned?
+  - id: post-v1-ike-crypto-profiles
+    intent: Create an IKE crypto profile (v1)
+    question: How do I add a new IKE crypto profile for a sub-tenant?
+  - id: put-v1-ike-crypto-profiles
+    intent: Edit an IKE crypto profile (v1)
+    question: Can I change the encryption or DH group of an IKE crypto profile for a sub-tenant?
+  - id: get-v1-ike-crypto-profiles-read
+    intent: Fetch results of an IKE profile read request
+    question: Where do I collect the IKE crypto profile list after submitting a read request?
+  - id: post-v1-ike-crypto-profiles-read
+    intent: Submit a request to read IKE crypto profiles
+    question: How do I start a read of specific IKE crypto profiles by name?
+  - id: get-sse-config-v1-ike-crypto-profiles
+    intent: List IKE crypto profiles
+    question: Which IKE crypto profiles are available in a folder?
+  - id: post-sse-config-v1-ike-crypto-profiles
+    intent: Create an IKE crypto profile
+    question: How do I define the DH group, encryption and hash for IKE phase 1?
+  phrasing_ops: 16
+  slug: palo-alto-networks-ike-crypto-profiles-api
+- baseURL: https://{firewall}/api/
+  baseurl_source: declared
+  description: Images. 7 operations in this definition.
+  name: Palo Alto Networks Images API
+  phrasing_intents:
+  - id: getImages
+    intent: List image vulnerability results
+    question: Which of my container images have vulnerabilities or compliance problems?
+  - id: downloadImageScanResults
+    intent: Export image scan results as CSV
+    question: Can I export image scan results to CSV for my vulnerability tracker?
+  - id: get-images
+    intent: Get image scan results (v34.03)
+    question: Where do I see container image scan results with the v34.03 API?
+  - id: get-images-download
+    intent: Download image scan results (v34.03)
+    question: Can I export deployed image scan results with the older v34.03 endpoint?
+  - id: post-images-evaluate
+    intent: Resolve images (v34.03)
+    question: Can I resolve a batch of images to their scan data using v34.03?
+  - id: get-images-names
+    intent: List image names (v34.03)
+    question: What container image names has Defender seen, according to v34.03?
+  - id: post-images-scan
+    intent: Start an image scan (v34.03)
+    question: Can I rescan deployed images on a host with the v34.03 API?
+  - id: get-images-twistlock_defender_app_embedded.tar.gz
+    intent: Download App-Embedded Defender (v34.03)
+    question: Where can I get the App-Embedded Defender archive from the v34.03 API?
+  phrasing_ops: 16
+  slug: palo-alto-networks-images-api
+- baseURL: https://api.stratacloud.paloaltonetworks.com/aiops/bpa/v1
+  baseurl_source: declared
+  description: Incident management and investigation.
+  name: Palo Alto Networks Incidents API
+  phrasing_intents:
+  - id: getIncidents
+    intent: List Cortex XDR incidents
+    question: Which Cortex XDR incidents are open right now at high severity?
+  - id: getIncidentExtraData
+    intent: Get a Cortex XDR incident with its alerts
+    question: How do I see every alert and artifact attached to one Cortex XDR incident?
+  - id: updateIncident
+    intent: Update a Cortex XDR incident
+    question: How do I reassign a Cortex XDR incident to another analyst?
+  - id: postIncidentManagementGetIncidents
+    intent: List Xpanse attack surface incidents
+    question: Which attack surface exposures has Xpanse flagged that still need remediation?
+  - id: postIncidentManagementUpdateIncident
+    intent: Update an Xpanse attack surface incident
+    question: How do I close an attack surface incident once the exposure is fixed?
+  - id: createIncident
+    intent: Create a Cortex XSOAR incident
+    question: How do I open a new incident in Cortex XSOAR from an external alert?
+  - id: searchIncidentsGet
+    intent: Search XSOAR incidents with a query string
+    question: Can I search XSOAR incidents with a Lucene query like status:Active AND severity:High?
+  - id: searchIncidentsPost
+    intent: Search XSOAR incidents with a structured filter
+    question: How do I run a complex XSOAR incident search with field selection and sorting?
+  phrasing_ops: 20
+  slug: palo-alto-networks-incidents-api
+- baseURL: https://api.stratacloud.paloaltonetworks.com/aiops/bpa/v1
+  baseurl_source: declared
+  description: Integration and instance management.
+  name: Palo Alto Networks Integrations API
+  phrasing_intents:
+  - id: searchIntegrations
+    intent: Search available integration packs
+    question: Which integration packs are installed in my Cortex XSOAR instance?
+  - id: searchIntegrationInstances
+    intent: Search configured integration instances
+    question: What configured integration instances are connected in XSOAR?
+  - id: listJiraIntegrations
+    intent: List Jira integrations for posture failures
+    question: Which Jira projects receive tickets when SSPM posture checks fail?
+  - id: createJiraIntegration
+    intent: Create a Jira integration for posture failures
+    question: How do I automatically open Jira tickets when a SaaS posture check fails?
+  - id: get-supported-integration-channels-v1
+    intent: List supported integration types
+    question: What kinds of external integrations does Prisma Cloud support for my tenant?
+  - id: get-all-integrations-v1
+    intent: List a tenant's integrations
+    question: Which integrations are configured on my Prisma Cloud tenant?
+  - id: create-integration-v1
+    intent: Add an integration
+    question: How do I connect Prisma Cloud to an external system like a ticketing or messaging tool?
+  - id: get-integration-v1
+    intent: Get an integration by ID
+    question: What is the configuration of a specific integration on my tenant?
+  phrasing_ops: 14
+  slug: palo-alto-networks-integrations-api
 - baseURL: https://api.prismacloud.io
   baseurl_source: declared
   description: Manage a list of trusted IP addresses with respect to alerts and a list of trusted login IP addresses.
@@ -12130,26 +11141,11 @@ apis:
     question: Which IP ranges does Xpanse treat as owned by my organization?
   phrasing_ops: 1
   slug: palo-alto-networks-ip-ranges-api
-- baseURL: https://api.strata.paloaltonetworks.com/config/network/v1
+- baseURL: https://api.sase.paloaltonetworks.com
   baseurl_source: declared
-  description: IPsec Tunnels
+  description: The IP Sec Tunnels API from Palo Alto Networks, for ip sec tunnels.
   name: Palo Alto Networks IP Sec Tunnels API
   phrasing_intents:
-  - id: ListIPsecTunnels
-    intent: List Prisma Access IPSec tunnels
-    question: Which IPSec VPN tunnels connect my branches to Prisma Access?
-  - id: CreateIPsecTunnels
-    intent: Create a Prisma Access IPSec tunnel
-    question: How do I add an IPSec tunnel to the Prisma Access candidate configuration?
-  - id: GetIPsecTunnelsByID
-    intent: Get a Prisma Access IPSec tunnel
-    question: What is the configuration of one Prisma Access IPSec tunnel in the candidate config?
-  - id: UpdateIPsecTunnelsByID
-    intent: Update a Prisma Access IPSec tunnel
-    question: How do I change a Prisma Access IPSec tunnel in the candidate configuration?
-  - id: DeleteIPsecTunnelsByID
-    intent: Delete a Prisma Access IPSec tunnel
-    question: How do I remove an IPSec tunnel from the Prisma Access candidate configuration?
   - id: get-sse-config-v1-ipsec-tunnels
     intent: List IPSec tunnels via the SSE config API
     question: Which IPSec tunnels exist in a folder through the SSE config v1 endpoint?
@@ -12159,11 +11155,111 @@ apis:
   - id: delete-sse-config-v1-ipsec-tunnels-id
     intent: Delete an IPSec tunnel via the SSE config API
     question: How do I delete an IPSec tunnel with the SSE config v1 endpoint?
+  - id: get-sse-config-v1-ipsec-tunnels-id
+    intent: Get an IPSec tunnel via the SSE config API
+    question: What is configured on a specific SSE config IPSec tunnel?
+  - id: put-sse-config-v1-ipsec-tunnels-id
+    intent: Edit an IPSec tunnel via the SSE config API
+    question: How do I change the auto key settings on an SSE config IPSec tunnel?
+  - id: ListIPsecTunnels
+    intent: List Prisma Access IPSec tunnels
+    question: Which IPSec VPN tunnels connect my branches to Prisma Access?
+  - id: CreateIPsecTunnels
+    intent: Create a Prisma Access IPSec tunnel
+    question: How do I add an IPSec tunnel to the Prisma Access candidate configuration?
+  - id: GetIPsecTunnelsByID
+    intent: Get a Prisma Access IPSec tunnel
+    question: What is the configuration of one Prisma Access IPSec tunnel in the candidate config?
   phrasing_ops: 10
   slug: palo-alto-networks-ip-sec-tunnels-api
 - baseURL: https://api.sase.paloaltonetworks.com
   baseurl_source: declared
-  description: The License Types API from Palo Alto Networks — 1 operation(s) for license types.
+  description: The IPSec Crypto Profiles API from Palo Alto Networks, for ipsec crypto profiles.
+  name: Palo Alto Networks IPSec Crypto Profiles API
+  phrasing_intents:
+  - id: delete-v1-ipsec-crypto-profiles
+    intent: Delete an IPSec crypto profile by name (v1)
+    question: Can I delete a v1 IPSec crypto profile just by name?
+  - id: get-v1-ipsec-crypto-profiles
+    intent: Check status of an IPSec crypto profile job
+    question: Did my IPSec crypto profile create or delete request succeed?
+  - id: post-v1-ipsec-crypto-profiles
+    intent: Create an IPSec crypto profile (v1 async)
+    question: Can I create an IPSec crypto profile for a Panorama sub-tenant?
+  - id: put-v1-ipsec-crypto-profiles
+    intent: Modify an IPSec crypto profile (v1 async)
+    question: How do I change the lifetime on an IPSec crypto profile in a multi-tenant Panorama setup?
+  - id: get-v1-ipsec-crypto-profiles-read
+    intent: Fetch results of an IPSec profile read job
+    question: Where do I pick up the IPSec profile configurations after submitting a read request?
+  - id: post-v1-ipsec-crypto-profiles-read
+    intent: Request a read of IPSec crypto profiles
+    question: How do I start an async read of specific IPSec crypto profiles?
+  - id: get-sse-config-v1-ipsec-crypto-profiles
+    intent: List IPSec crypto profiles
+    question: Which IPSec crypto profiles exist in a Prisma Access folder?
+  - id: post-sse-config-v1-ipsec-crypto-profiles
+    intent: Create an IPSec crypto profile
+    question: How do I create an IPSec crypto profile for a VPN tunnel?
+  phrasing_ops: 16
+  slug: palo-alto-networks-ipsec-crypto-profiles-api
+- baseURL: https://api.strata.paloaltonetworks.com/config/operations/v1
+  baseurl_source: declared
+  description: Jobs
+  name: Palo Alto Networks Jobs API
+  phrasing_intents:
+  - id: ListJobs
+    intent: List configuration jobs
+    question: What configuration jobs have run recently?
+  - id: GetJobsByID
+    intent: Get a configuration job
+    question: What happened with a specific configuration job?
+  - id: getJobStatus
+    intent: Get the status and results of a device job
+    question: Has the asynchronous job running on my device finished yet?
+  - id: getJob
+    intent: Get the status of an SSE config push or commit job
+    question: Did my Prisma Access configuration push or commit succeed?
+  phrasing_ops: 4
+  slug: palo-alto-networks-jobs-api
+- baseURL: https://api.strata.paloaltonetworks.com/config/setup/v1
+  baseurl_source: declared
+  description: Labels. 1 operation in this definition.
+  name: Palo Alto Networks Labels API
+  phrasing_intents:
+  - id: ListLabels
+    intent: List labels
+    question: What labels are defined in my configuration?
+  - id: CreateLabel
+    intent: Create a label
+    question: How do I create a new label with a description?
+  - id: GetLabelByID
+    intent: Get a label
+    question: What are the details of a specific label?
+  - id: UpdateLabelByID
+    intent: Update a label
+    question: How do I rename an existing label?
+  - id: DeleteLabelByID
+    intent: Delete a label
+    question: How do I delete a label I no longer need?
+  - id: get-labels
+    intent: List labels with a DIG API key
+    question: How do I list labels using the DIG API key header on the v1 endpoint?
+  phrasing_ops: 6
+  slug: palo-alto-networks-labels-api
+- baseURL: https://api.sase.paloaltonetworks.com/ai-red-teaming/data-plane
+  baseurl_source: declared
+  description: Operations for language configuration and multilingual support.
+  name: Palo Alto Networks Languages API
+  phrasing_intents:
+  - id: get_languages_v1_languages_get
+    intent: List languages available for red teaming scans
+    question: Which languages can I run an AI red teaming scan in?
+  phrasing_ops: 1
+  slug: palo-alto-networks-languages-api
+- baseURL: https://api.sase.paloaltonetworks.com
+  baseurl_source: declared
+  description: The License Types API from Palo Alto Networks, for license types.
   name: Palo Alto Networks License Types API
   phrasing_intents:
   - id: get-sse-config-v1-license-types
@@ -12171,9 +11267,84 @@ apis:
     question: What Prisma Access licenses do I have?
   phrasing_ops: 1
   slug: palo-alto-networks-license-types-api
+- baseURL: https://api.prismacloud.io
+  baseurl_source: declared
+  description: The Prisma Cloud License endpoints enable you to query your Prisma Cloud usage.
+  name: Palo Alto Networks Licensing API
+  phrasing_intents:
+  - id: license-usage-count-by-cloud-paginated_1_1
+    intent: Count resource usage for one cloud (v1, deprecated)
+    question: How do I get per-account resource usage for a single cloud with the older v1 licensing API?
+  - id: license-usage-graph_1
+    intent: Chart resource usage over time (v1, deprecated)
+    question: Can the deprecated v1 licensing API show resource usage trends over time?
+  - id: license-usage-count-by-cloud-paginated
+    intent: Count resource usage per account by cloud (v2)
+    question: How many licensed resources is each account using across several cloud types?
+  - id: license-usage-graph
+    intent: Chart resource usage over time (v2)
+    question: How has our licensed resource usage trended over the past quarter?
+  - id: getCreditAllocationRules
+    intent: List credit allocation rules with usage
+    question: How many credits has each allocation rule used so far?
+  - id: createCreditAllocationRule
+    intent: Create a credit allocation rule
+    question: How do I allocate a budget of credits to specific account groups?
+  - id: getCreditAllocationRuleSummary
+    intent: Summarize credit allocation rules
+    question: What's the overall summary of credit allocation across all rules?
+  - id: getCreditAllocationRule
+    intent: Get a credit allocation rule
+    question: How is a single credit allocation rule configured?
+  phrasing_ops: 11
+  slug: palo-alto-networks-licensing-api
+- baseURL: https://api.sase.paloaltonetworks.com
+  baseurl_source: declared
+  description: The Locations API from Palo Alto Networks, for locations.
+  name: Palo Alto Networks Locations API
+  phrasing_intents:
+  - id: get-sse-config-v1-locations
+    intent: List Prisma Access locations from SSE config
+    question: Which Prisma Access locations can I use in my SSE configuration?
+  - id: listPrismaAccessLocations
+    intent: List Prisma Access gateway locations with services
+    question: Which Prisma Access gateway locations are available, by region, country and city?
+  phrasing_ops: 2
+  slug: palo-alto-networks-locations-api
+- baseURL: https://api.strata.paloaltonetworks.com/config/objects/v1
+  baseurl_source: declared
+  description: Log Forwarding Profiles
+  name: Palo Alto Networks Log Forwarding Profiles API
+  phrasing_intents:
+  - id: ListLogForwardingProfiles
+    intent: List log forwarding profiles
+    question: Which log forwarding profiles are defined in a given configuration folder?
+  - id: CreateLogForwardingProfiles
+    intent: Create a log forwarding profile with match list
+    question: How do I create a log forwarding profile with a match list of log types and filters?
+  - id: GetLogForwardingProfilesByID
+    intent: Get a log forwarding profile's match list config
+    question: What match list is configured on an existing log forwarding profile configuration object?
+  - id: UpdateLogForwardingProfilesByID
+    intent: Update a log forwarding profile's match list
+    question: Can I replace the match list on an existing log forwarding configuration object?
+  - id: DeleteLogForwardingProfilesByID
+    intent: Delete a log forwarding configuration object
+    question: Can I delete a log forwarding profile configuration resource by its UUID?
+  - id: getLogForwardingProfile
+    intent: Get a log forwarding profile's log types
+    question: Which log types does a particular log forwarding profile send?
+  - id: updateLogForwardingProfile
+    intent: Change a log forwarding profile's log types
+    question: Can I change which log types a forwarding profile includes?
+  - id: deleteLogForwardingProfile
+    intent: Delete a log forwarding profile and its destinations
+    question: Does deleting a log forwarding profile also remove all its destinations?
+  phrasing_ops: 9
+  slug: palo-alto-networks-log-forwarding-profiles-api
 - baseURL: https://api.us-east-1.aws.cloudngfw.paloaltonetworks.com
   baseurl_source: declared
-  description: The Manage API tokens API from Palo Alto Networks — 4 operation(s) for manage api tokens.
+  description: The Manage API tokens API from Palo Alto Networks, for manage api tokens.
   name: Palo Alto Networks Manage API tokens API
   phrasing_intents:
   - id: get-v1-mgmt-tokens
@@ -12190,9 +11361,59 @@ apis:
     question: What token lets me manage local rulestacks through the API?
   phrasing_ops: 4
   slug: palo-alto-networks-manage-api-tokens-api
+- baseURL: https://api.sase.paloaltonetworks.com
+  baseurl_source: declared
+  description: The MobileAgent API from Palo Alto Networks, for mobileagent.
+  name: Palo Alto Networks Mobile Agent API
+  phrasing_intents:
+  - id: delete-sse-config-v1-mobile-agent-agent-profiles
+    intent: Delete a GlobalProtect agent profile
+    question: Can I remove a GlobalProtect agent profile my mobile users no longer need?
+  - id: get-sse-config-v1-mobile-agent-agent-profiles
+    intent: List GlobalProtect agent profiles
+    question: Which GlobalProtect agent profiles are configured for my mobile users?
+  - id: post-sse-config-v1-mobile-agent-agent-profiles
+    intent: Create a GlobalProtect agent profile
+    question: How do I create a new GlobalProtect agent profile for a group of mobile users?
+  - id: put-sse-config-v1-mobile-agent-agent-profiles
+    intent: Change a GlobalProtect agent profile
+    question: Can I change the gateways an existing GlobalProtect agent profile connects to?
+  - id: get-sse-config-v1-mobile-agent-agent-versions
+    intent: List available GlobalProtect agent versions
+    question: Which GlobalProtect app versions can I deploy to my mobile users?
+  - id: delete-sse-config-v1-mobile-agent-authentication-settings
+    intent: Delete a GlobalProtect authentication setting
+    question: Can I remove a GlobalProtect authentication setting I no longer use?
+  - id: get-sse-config-v1-mobile-agent-authentication-settings
+    intent: List GlobalProtect authentication settings
+    question: What authentication settings are configured for GlobalProtect users?
+  - id: post-sse-config-v1-mobile-agent-authentication-settings
+    intent: Create a GlobalProtect authentication setting
+    question: How do I add a new authentication setting for GlobalProtect users on a specific OS?
+  phrasing_ops: 26
+  slug: palo-alto-networks-mobileagent-api
+- baseURL: https://api.stratacloud.paloaltonetworks.com/aiops/bpa/v1
+  baseurl_source: declared
+  description: Site performance metrics, application usage data, and alarm monitoring.
+  name: Palo Alto Networks Monitoring API
+  phrasing_intents:
+  - id: getSiteMetrics
+    intent: Get performance metrics for an SD-WAN site
+    question: What latency, jitter and packet loss is my SD-WAN site seeing?
+  - id: getApplicationUsage
+    intent: Get application usage across SD-WAN sites
+    question: Which applications use the most bandwidth across my SD-WAN?
+  - id: listAlarms
+    intent: List active SD-WAN alarms
+    question: Are there any active alarms on my SD-WAN right now?
+  - id: get5GSecurityMetrics
+    intent: Get 5G security metrics per network slice
+    question: How many threats were detected in 5G traffic per network slice?
+  phrasing_ops: 4
+  slug: palo-alto-networks-monitoring-api
 - baseURL: https://{firewall}/api/
   baseurl_source: declared
-  description: The Notification Profiles API from Palo Alto Networks — 6 operation(s) for notification profiles.
+  description: The Notification Profiles API from Palo Alto Networks, for notification profiles.
   name: Palo Alto Networks Notification Profiles API
   phrasing_intents:
   - id: getApiCloud20AggNotificationsProfiles
@@ -12221,9 +11442,34 @@ apis:
     question: What can I do when an incident profile failed to push to some child tenants?
   phrasing_ops: 8
   slug: palo-alto-networks-notification-profiles-api
+- baseURL: https://api.prismacloud.io
+  baseurl_source: declared
+  description: 'Permission groups enable you to restrict access to one or more features available on the Prisma Cloud administrative console. Permission group APIs allow you to retrieve, update or delete one or more '
+  name: Palo Alto Networks Permission Groups API
+  phrasing_intents:
+  - id: get_1
+    intent: Get a permission group by ID
+    question: What features and permissions does a specific permission group grant?
+  - id: update
+    intent: Update a permission group
+    question: Can I add another feature to an existing permission group?
+  - id: deletePermissionGroup
+    intent: Delete a permission group
+    question: How do I delete a custom permission group?
+  - id: getAll
+    intent: List all permission groups
+    question: What permission groups exist in my Prisma Cloud tenant?
+  - id: save
+    intent: Create a custom permission group
+    question: How do I create a custom permission group that limits console access?
+  - id: getFeatures
+    intent: List features for custom permission groups
+    question: Which Prisma Cloud features can I grant in a custom permission group?
+  phrasing_ops: 6
+  slug: palo-alto-networks-permission-groups-api
 - baseURL: https://api.sase.paloaltonetworks.com
   baseurl_source: declared
-  description: The Permission Sets API from Palo Alto Networks — 2 operation(s) for permission sets.
+  description: The Permission Sets API from Palo Alto Networks, for permission sets.
   name: Palo Alto Networks Permission Sets API
   phrasing_intents:
   - id: get-iam-v1-permission_sets
@@ -12234,6 +11480,130 @@ apis:
     question: What exactly does a specific permission set grant?
   phrasing_ops: 2
   slug: palo-alto-networks-permission-sets-api
+- baseURL: https://api.stratacloud.paloaltonetworks.com/aiops/bpa/v1
+  baseurl_source: declared
+  description: The Policies API from Palo Alto Networks, for policies.
+  name: Palo Alto Networks Policies API
+  phrasing_intents:
+  - id: getPolicyRecommendation
+    intent: Get IoT device policy recommendations
+    question: What firewall rules does IoT Security recommend based on how my devices behave?
+  - id: listSecurityRules
+    intent: List firewall security rules
+    question: Which security rules are configured in my firewall rulebase?
+  - id: createSecurityRule
+    intent: Create a firewall security rule
+    question: Can I add a new rule that allows traffic between two zones?
+  - id: updateSecurityRule
+    intent: Replace an existing security rule
+    question: How do I change an existing firewall security rule on a PAN-OS firewall?
+  - id: deleteSecurityRule
+    intent: Delete a firewall security rule
+    question: Can I remove a security rule from the rulebase by its name?
+  - id: listNatRules
+    intent: List NAT rules
+    question: Which source and destination NAT rules are configured on my firewall?
+  - id: createNatRule
+    intent: Create a NAT rule
+    question: How do I set up a new destination NAT rule on the firewall?
+  - id: updateNatRule
+    intent: Update a NAT rule
+    question: Can I change the translation settings of an existing NAT rule?
+  phrasing_ops: 166
+  slug: palo-alto-networks-policies-api
+- baseURL: https://api.strata.paloaltonetworks.com
+  baseurl_source: declared
+  description: Profiles. 7 operations in this definition.
+  name: Palo Alto Networks Profiles API
+  phrasing_intents:
+  - id: ListProfiles
+    intent: List DNS resolver profiles
+    question: Which DNS resolver profiles have I set up for Advanced DNS?
+  - id: CreateProfile
+    intent: Create a DNS resolver profile
+    question: How do I create a DNS filtering profile with SafeSearch turned on?
+  - id: ListCategories
+    intent: List DNS profile categories
+    question: What content categories can I override in a DNS profile?
+  - id: DeleteProfileByID
+    intent: Delete a DNS resolver profile
+    question: How do I remove a DNS profile I no longer use?
+  - id: GetProfileByID
+    intent: Get a DNS resolver profile
+    question: What overrides are configured on one particular DNS profile?
+  - id: UpdateProfileByID
+    intent: Update a DNS resolver profile
+    question: How do I change the overrides on an existing DNS profile?
+  - id: listAIProfiles
+    intent: List AI security profiles
+    question: Which AI security profiles are configured for my AI Runtime Security tenant?
+  - id: getAIProfile
+    intent: Get an AI security profile's settings
+    question: What sensitivity thresholds are set on a specific AI security profile?
+  phrasing_ops: 22
+  slug: palo-alto-networks-profiles-api
+- baseURL: https://api.strata.paloaltonetworks.com/config/objects/v1
+  baseurl_source: declared
+  description: The Regions API from Palo Alto Networks, for regions.
+  name: Palo Alto Networks Regions API
+  phrasing_intents:
+  - id: ListRegions
+    intent: List region objects by folder, snippet or device
+    question: What region objects exist on a particular device or snippet?
+  - id: CreateRegions
+    intent: Create a region object
+    question: What's required to create a region object outside the SSE config path?
+  - id: GetRegionsByID
+    intent: Get a region object
+    question: How can I read an existing region object's addresses?
+  - id: UpdateRegionsByID
+    intent: Update a region object
+    question: Can I update a region's geo location after creating it?
+  - id: DeleteRegionsByID
+    intent: Delete a region object
+    question: How do I delete a region object that isn't under the SSE path?
+  - id: get-sse-config-v1-regions
+    intent: List region objects in an SSE folder
+    question: Which region objects are defined in a given SSE config folder?
+  - id: post-sse-config-v1-regions
+    intent: Create a region object (SSE config v1)
+    question: How do I define a custom region with a geo location on the SSE v1 API?
+  - id: delete-sse-config-v1-regions-id
+    intent: Delete a region object (SSE config v1)
+    question: How do I remove a custom region using the SSE config v1 path?
+  phrasing_ops: 10
+  slug: palo-alto-networks-regions-api
+- baseURL: https://{firewall}/api/
+  baseurl_source: declared
+  description: Registry. 10 operations in this definition.
+  name: Palo Alto Networks Registry API
+  phrasing_intents:
+  - id: getRegistries
+    intent: List configured registries
+    question: Which container registries are set up for scanning in Prisma Cloud Compute?
+  - id: addRegistry
+    intent: Add a registry to scanning
+    question: Can I add a new ECR or Docker Hub registry to be scanned?
+  - id: delete-registry-webhook-webhook
+    intent: Remove the registry webhook
+    question: How can I turn off the registry webhook so registries stop pushing events?
+  - id: post-registry-webhook-webhook
+    intent: Send a registry webhook event
+    question: Can a container registry push an event to Prisma Cloud Compute through a webhook?
+  - id: get-registry
+    intent: Get registry scan results (v34.03)
+    question: Where can I see registry image scan results using the v34.03 API version?
+  - id: get-registry-download
+    intent: Download registry scan results (v34.03)
+    question: Can I export registry scan findings to a file with the older v34.03 endpoint?
+  - id: get-registry-names
+    intent: List registry image names (v34.03)
+    question: What image names has the registry scanner found, per the v34.03 API?
+  - id: get-registry-progress
+    intent: Check registry scan progress (v34.03)
+    question: Is my registry scan still running, according to the v34.03 progress endpoint?
+  phrasing_ops: 20
+  slug: palo-alto-networks-registry-api
 - baseURL: https://api.threatvault.paloaltonetworks.com/service/v1
   baseurl_source: declared
   description: Content release notes for PAN-OS content updates.
@@ -12246,7 +11616,485 @@ apis:
   slug: palo-alto-networks-release-notes-api
 - baseURL: https://api.sase.paloaltonetworks.com
   baseurl_source: declared
-  description: The User Accounts API from Palo Alto Networks — 1 operation(s) for user accounts.
+  description: The Remote Networks API from Palo Alto Networks, for remote networks.
+  name: Palo Alto Networks Remote Networks API
+  phrasing_intents:
+  - id: delete-v1-remote-networks
+    intent: Bulk delete remote network IPSec tunnels
+    question: Can I remove a whole set of IPSec tunnels sharing a prefix?
+  - id: get-v1-remote-networks
+    intent: Check a remote network tunnel job's status
+    question: How do I check whether my bulk IPSec tunnel create, modify or delete finished?
+  - id: post-v1-remote-networks
+    intent: Bulk create remote network IPSec tunnels
+    question: How do I create a batch of new IPSec tunnels for my branch sites?
+  - id: put-v1-remote-networks
+    intent: Bulk modify remote network IPSec tunnels
+    question: Can I modify many remote network IPSec tunnels in one request?
+  - id: get-v1-remote-networks-read
+    intent: Read IPSec tunnel status results
+    question: Where do I pick up the tunnel status results from a read request I queued?
+  - id: post-v1-remote-networks-read
+    intent: Request a read of IPSec tunnels
+    question: Can I ask for the status of specific remote network tunnels?
+  - id: ListRemoteNetworks
+    intent: List Prisma Access remote networks
+    question: Which branch and data center sites are connected to Prisma Access as remote networks?
+  - id: CreateRemoteNetworks
+    intent: Create a Prisma Access remote network
+    question: How do I connect a new branch office to Prisma Access as a remote network?
+  phrasing_ops: 17
+  slug: palo-alto-networks-remote-networks-api
+- baseURL: https://api.sase.paloaltonetworks.com/ai-red-teaming/data-plane
+  baseurl_source: declared
+  description: Operations for generating and retrieving scan job reports for static and dynamic.
+  name: Palo Alto Networks Report API
+  phrasing_intents:
+  - id: list_attacks_v1_report_static__job_id__list_attacks_get
+    intent: List attacks run in an attack library scan
+    question: Which attacks succeeded against my AI model in an attack library scan?
+  - id: get_attack_detail_v1_report_static__job_id__attack__attack_id__get
+    intent: Get one single-turn attack's details
+    question: What did the model output for a specific attack in my scan?
+  - id: get_attack_report_v1_report_static__job_id__report_get
+    intent: Get the attack library scan report
+    question: Where do I read the summary report for an attack library red teaming scan?
+  - id: get_static_runtime_security_policy_config_v1_report_static__job_id__runtime_policy_config_get
+    intent: Get runtime profile suggested by a library scan
+    question: What runtime security profile is recommended from my attack library scan?
+  - id: get_static_remediations_v1_report_static__job_id__remediation_get
+    intent: Get remediation steps from a library scan
+    question: Beyond runtime protection, what other fixes does an attack library scan suggest?
+  - id: get_dynamic_job_report_v1_report_dynamic__job_id__report_get
+    intent: Get the agent scan report
+    question: Where do I see the results of a dynamic agent red teaming scan?
+  - id: get_dynamic_runtime_security_policy_config_v1_report_dynamic__job_id__runtime_policy_config_get
+    intent: Get runtime profile suggested by an agent scan
+    question: Which runtime security profile should protect my agent based on its dynamic scan?
+  - id: get_dynamic_remediations_v1_report_dynamic__job_id__remediation_get
+    intent: Get remediation steps from an agent scan
+    question: What should I fix in my AI agent after a dynamic scan?
+  phrasing_ops: 17
+  slug: palo-alto-networks-report-api
+- baseURL: https://api.stratacloud.paloaltonetworks.com/aiops/bpa/v1
+  baseurl_source: declared
+  description: 'Creating compliance reports is the best way to monitor your cloud accounts across all cloud types and ensure that you are adhering to all compliance standards. You can create compliance reports based '
+  name: Palo Alto Networks Reports API
+  phrasing_intents:
+  - id: getReportSummary
+    intent: Get a DLP incident summary report
+    question: How many DLP incidents happened last month, broken down by severity and channel?
+  - id: getAssetReport
+    intent: Get an IoT and OT asset inventory report
+    question: What IoT and OT devices have been discovered, by category and risk level?
+  - id: getUsageReport
+    intent: Get a browser usage report
+    question: How many active users and browser sessions did we have over a date range?
+  - id: listReports
+    intent: List compliance report configurations
+    question: Which compliance reports are configured for my cloud accounts?
+  - id: save-report
+    intent: Create a compliance report configuration
+    question: How do I set up a recurring compliance report for my AWS accounts?
+  - id: get-report-types
+    intent: List compliance report types by cloud
+    question: What compliance report types are available for each cloud type?
+  - id: get-specified-report
+    intent: Get a compliance report configuration
+    question: How do I see the settings and pass/fail counts of one report config?
+  - id: update-report
+    intent: Update a compliance report configuration
+    question: Can I change the schedule of an existing recurring compliance report?
+  phrasing_ops: 16
+  slug: palo-alto-networks-reports-api
+- baseURL: https://api.prismacloud.io/code/api/v1
+  baseurl_source: declared
+  description: The Repositories API from Palo Alto Networks, for repositories.
+  name: Palo Alto Networks Repositories API
+  phrasing_intents:
+  - id: listRepositories
+    intent: List repositories connected to Code Security
+    question: Which repositories are connected to Prisma Cloud Code Security and when were they last scanned?
+  - id: addRepository
+    intent: Connect a repository to Code Security
+    question: How do I connect a new VCS repository so it gets scanned automatically?
+  - id: removeRepository
+    intent: Disconnect a repository from Code Security
+    question: How do I disconnect a repository from Code Security scanning?
+  - id: getRepositories
+    intent: List integrated code repositories
+    question: Which repositories are integrated with Application Security, and who owns them?
+  - id: updateRepositories
+    intent: Onboard multiple repositories for an integration
+    question: How do I onboard a batch of repositories from one VCS integration at once?
+  - id: getBranches
+    intent: List a repository's branches with CI/CD runs
+    question: Which branches of a repository have had CI/CD runs, and what was their status?
+  - id: getQueryRepositories
+    intent: Map repository UUIDs to repository names
+    question: How do I turn a list of repository UUIDs into readable repository names?
+  - id: searchRepositories
+    intent: Search repositories by owner, name or source
+    question: How can I find a repository by owner and name among everything I have connected?
+  phrasing_ops: 11
+  slug: palo-alto-networks-repositories-api
+- baseURL: https://{firewall}/api/
+  baseurl_source: declared
+  description: The SBOM API from Palo Alto Networks, for sbom.
+  name: Palo Alto Networks SBOM API
+  phrasing_intents:
+  - id: get-sbom-download-cli-images
+    intent: Download SBOMs for CLI-scanned CI images (v34.03)
+    question: How do I pull SBOMs for container images my CI pipeline scanned with twistcli, on v34.03?
+  - id: get-sbom-download-cli-serverless
+    intent: Download SBOMs for CI-scanned functions (v34.03)
+    question: How do I get SBOMs for functions I scanned from the command line in CI, using v34.03?
+  - id: get-sbom-download-hosts
+    intent: Download host SBOMs (v34.03)
+    question: How do I export a software bill of materials for my protected hosts on v34.03?
+  - id: get-sbom-download-images
+    intent: Download deployed image SBOMs (v34.03)
+    question: How do I download SBOMs for container images running in my environment, on v34.03?
+  - id: get-sbom-download-registry
+    intent: Download registry image SBOMs (v34.03)
+    question: How do I export SBOMs for images stored in my container registries, via v34.03?
+  - id: get-sbom-download-serverless
+    intent: Download deployed function SBOMs (v34.03)
+    question: How do I export SBOMs for cloud functions discovered in my accounts, on v34.03?
+  - id: get-sbom-download-vms
+    intent: Download VM image SBOMs (v34.03)
+    question: How do I export SBOMs for my virtual machine images with v34.03?
+  - id: getApiV3404SbomDownloadCliImages
+    intent: Download SBOMs for CLI-scanned CI images (v34.04)
+    question: Where do I export bills of materials for images checked in my CI builds on v34.04?
+  phrasing_ops: 16
+  slug: palo-alto-networks-sbom-api
+- baseURL: https://api.sase.paloaltonetworks.com/ai-red-teaming/data-plane
+  baseurl_source: declared
+  description: 'Scan AI prompts and responses for security threats. Supports synchronous scans that block until analysis is complete, asynchronous scans that return a scan ID for later retrieval, and batch scans for '
+  name: Palo Alto Networks Scan API
+  phrasing_intents:
+  - id: create_job_v1_scan_post
+    intent: Create a scan job against a target
+    question: How do I start a new red-team style scan against one of my AI targets?
+  - id: list_jobs_v1_scan_get
+    intent: List scan jobs
+    question: Which scan jobs are running or finished for my AI targets?
+  - id: get_job_v1_scan__job_id__get
+    intent: Get details of a scan job
+    question: What's the current status and configuration of a specific scan job?
+  - id: abort_job_v1_scan__job_id__abort_post
+    intent: Abort a running scan job
+    question: How do I stop a scan job that's still running?
+  - id: submitScanSync
+    intent: Scan an AI prompt or response synchronously
+    question: How do I check a user prompt or model response for threats and get the verdict right away?
+  - id: submitScanAsync
+    intent: Submit an asynchronous AI security scan
+    question: Can I queue AI prompt scans in the background and get a scan ID and report ID back?
+  - id: getAsyncScanResults
+    intent: Get results of an asynchronous scan
+    question: Has my asynchronous prompt scan finished, and what did it detect?
+  phrasing_ops: 7
+  slug: palo-alto-networks-scan-api
+- baseURL: https://api.stratacloud.paloaltonetworks.com/aiops/bpa/v1
+  baseurl_source: declared
+  description: The Scans API from Palo Alto Networks, for scans.
+  name: Palo Alto Networks Scans API
+  phrasing_intents:
+  - id: startVulnerabilityScan
+    intent: Start an AI red-team vulnerability scan
+    question: How do I start an AI vulnerability scan against a registered model target?
+  - id: getScanStatus
+    intent: Check an AI vulnerability scan's progress
+    question: Has my AI red-team vulnerability scan finished yet?
+  - id: getScanResults
+    intent: Get an AI vulnerability scan report
+    question: What vulnerabilities did my completed AI red-team scan find, and what is the overall risk score?
+  - id: listScanIntegrations
+    intent: List CI/CD pipeline scan integrations
+    question: Which CI/CD pipelines like Jenkins or GitHub Actions are configured for automated scanning?
+  - id: triggerScan
+    intent: Trigger an IaC and SCA scan on a repository branch
+    question: How do I scan one repository branch for IaC misconfigurations and vulnerable dependencies?
+  - id: getCIScans
+    intent: Get twistcli and CI/CD pipeline scan results
+    question: What did the vulnerability and compliance scans from my CI/CD pipelines report?
+  - id: getScansByScanId
+    intent: Check a repository code scan's status
+    question: Has the IaC scan I triggered on my repository completed?
+  - id: ScanSyncRequest
+    intent: Scan an AI prompt or response synchronously
+    question: How do I check a user prompt or model response for threats and get the verdict right away?
+  phrasing_ops: 18
+  slug: palo-alto-networks-scans-api
+- baseURL: https://api.strata.paloaltonetworks.com/config/objects/v1
+  baseurl_source: declared
+  description: The Schedules API from Palo Alto Networks, for schedules.
+  name: Palo Alto Networks Schedules API
+  phrasing_intents:
+  - id: ListSchedules
+    intent: List Strata Cloud Manager schedules
+    question: What schedules are configured in a Strata Cloud Manager folder, snippet or device?
+  - id: CreateSchedules
+    intent: Create a Strata Cloud Manager schedule
+    question: How do I create a schedule object in Strata Cloud Manager?
+  - id: GetSchedulesByID
+    intent: Get a Strata Cloud Manager schedule
+    question: What does one Strata Cloud Manager schedule object contain?
+  - id: UpdateSchedulesByID
+    intent: Update a Strata Cloud Manager schedule
+    question: How do I update an existing Strata Cloud Manager schedule?
+  - id: DeleteSchedulesByID
+    intent: Delete a Strata Cloud Manager schedule
+    question: How do I delete a schedule object from Strata Cloud Manager?
+  - id: get-sse-config-v1-schedules
+    intent: List Prisma Access schedules in a folder
+    question: Which schedule objects exist in a Prisma Access folder?
+  - id: post-sse-config-v1-schedules
+    intent: Create a Prisma Access schedule
+    question: How do I create a time-based schedule object in a Prisma Access folder?
+  - id: delete-sse-config-v1-schedules-id
+    intent: Delete a Prisma Access schedule
+    question: How do I remove a schedule object from Prisma Access?
+  phrasing_ops: 10
+  slug: palo-alto-networks-schedules-api
+- baseURL: https://api.prismacloud.io
+  baseurl_source: declared
+  description: You can use the Resource Query Language (RQL) to perform configuration checks across cloud services as well as gain real-time insights into user and network events to gain security visibility and crea
+  name: Palo Alto Networks Search API
+  phrasing_intents:
+  - id: search-config
+    intent: Run an RQL config search
+    question: How do I run an RQL config query to find misconfigured cloud resources in Prisma Cloud?
+  - id: search-network
+    intent: Search network flow logs with RQL
+    question: How can I query cloud flow logs to see which network traffic reached a resource?
+  - id: search-events
+    intent: Search audit events with RQL
+    question: How do I find console and API access events in the audit log using RQL?
+  - id: search-events-aggregated
+    intent: Run an aggregated audit event search
+    question: Can I get audit event results broken down by location and service?
+  - id: search-events-filtered
+    intent: Filter audit event search results
+    question: How do I narrow down the results of an aggregated audit event search with extra filters?
+  - id: search-events-page
+    intent: Get the next page of audit event results
+    question: My audit event search returned over 100 results — how do I fetch the next page?
+  - id: search-events-raw
+    intent: Get raw metadata for an audit event
+    question: How do I see the raw metadata behind a single audit event?
+  - id: search-suggest
+    intent: Autocomplete a partial RQL query
+    question: What can I type next to finish a partial RQL query?
+  phrasing_ops: 20
+  slug: palo-alto-networks-search-api
+- baseURL: https://{firewall}/api/
+  baseurl_source: declared
+  description: The Services API from Palo Alto Networks, for services.
+  name: Palo Alto Networks Services API
+  phrasing_intents:
+  - id: getServices
+    intent: Find internet-exposed services
+    question: Which open ports and protocols are exposed to the internet on my assets?
+  - id: ListServices
+    intent: List service objects
+    question: Which service objects are defined in my security configuration folder?
+  - id: CreateServices
+    intent: Create a service object
+    question: How do I define a new service object with a protocol and port?
+  - id: GetServicesByID
+    intent: Get a service object
+    question: What protocol and ports does a specific service object define?
+  - id: UpdateServicesByID
+    intent: Update a service object
+    question: Can I change the port on an existing service object?
+  - id: DeleteServicesByID
+    intent: Delete a service object
+    question: Can I remove a service object that no rule uses anymore?
+  phrasing_ops: 6
+  slug: palo-alto-networks-services-api
+- baseURL: https://api.prismacloud.io
+  baseurl_source: declared
+  description: Settings. 39 operations in this definition.
+  name: Palo Alto Networks Settings API
+  phrasing_intents:
+  - id: get-enterprise-settings
+    intent: Get enterprise settings for the tenant
+    question: What enterprise-wide settings are configured for my Prisma Cloud tenant?
+  - id: update-enterprise-settings
+    intent: Configure enterprise settings for the tenant
+    question: Can I require a note whenever someone dismisses an alert?
+  - id: post-settings-certificates
+    intent: Set custom CA client cert settings (v34.03)
+    question: Can I upload a custom CA certificate through the v34.03 settings API?
+  - id: get-settings-certs
+    intent: Get Compute certificate settings (v34.03)
+    question: What does the v34.03 API report for Compute certificate settings?
+  - id: post-settings-certs
+    intent: Set Compute certificate settings (v34.03)
+    question: Can I change the console SAN list via the v34.03 API?
+  - id: post-settings-console-certificate
+    intent: Set console access cert settings (v34.03)
+    question: Can I set a custom console certificate through the v34.03 API?
+  - id: get-settings-custom-labels
+    intent: Get custom alert labels (v34.03)
+    question: Which alert labels does the v34.03 API return?
+  - id: post-settings-custom-labels
+    intent: Set custom alert labels (v34.03)
+    question: Can I add alert labels through the v34.03 settings API?
+  phrasing_ops: 84
+  slug: palo-alto-networks-settings-api
+- baseURL: https://api.strata.paloaltonetworks.com/config/setup/device-onboarding/v1
+  baseurl_source: declared
+  description: SD-WAN site management for branch offices, data centers, and remote locations.
+  name: Palo Alto Networks Sites API
+  phrasing_intents:
+  - id: createSites
+    intent: Bulk-create sites all-or-nothing
+    question: Can I create several sites at once and have none created if one fails validation?
+  - id: listSites
+    intent: List sites with claims and resolution history
+    question: Which sites are still unclaimed, and what is their resolution history?
+  - id: getSiteByID
+    intent: Get a site with its claims
+    question: Who has claimed a particular site and how was it resolved?
+  - id: updateSiteByID
+    intent: Update an unclaimed site
+    question: Why can't I update a site that's already been claimed?
+  - id: deleteSiteByID
+    intent: Delete a site, optionally forcing it
+    question: Can I delete a site that has already been claimed?
+  - id: listSites
+    intent: List SD-WAN sites
+    question: Which SD-WAN branch and data center sites are configured in my tenant?
+  - id: createSite
+    intent: Create an SD-WAN site
+    question: How do I add a new branch office as an SD-WAN site?
+  - id: getSite
+    intent: Get an SD-WAN site's configuration
+    question: What is the configuration of a specific SD-WAN site?
+  phrasing_ops: 10
+  slug: palo-alto-networks-sites-api
+- baseURL: https://{firewall}/api/
+  baseurl_source: declared
+  description: Stats. 13 operations in this definition.
+  name: Palo Alto Networks Stats API
+  phrasing_intents:
+  - id: get-stats-app-firewall-count
+    intent: Count app firewalls (v34.03)
+    question: How many application firewalls are deployed according to the v34.03 stats endpoint?
+  - id: get-stats-compliance
+    intent: Get compliance stats (v34.03)
+    question: What do my compliance statistics look like on the v34.03 API?
+  - id: get-stats-compliance-download
+    intent: Download compliance stats as a file (v34.03)
+    question: Can I export compliance statistics to a file with the v34.03 API?
+  - id: post-stats-compliance-refresh
+    intent: Recalculate compliance stats (v34.03)
+    question: How do I force the v34.03 compliance statistics to recalculate?
+  - id: get-stats-daily
+    intent: Get daily compliance trend (v34.03)
+    question: Where can I see day-by-day compliance numbers on the v34.03 API?
+  - id: get-stats-dashboard
+    intent: Get dashboard summary stats (v34.03)
+    question: What numbers feed the Compute dashboard on the v34.03 API?
+  - id: get-stats-events
+    intent: Get runtime event stats (v34.03)
+    question: How many security events were recorded in a time window on the v34.03 API?
+  - id: get-stats-license
+    intent: Get license usage stats (v34.03)
+    question: How much of my license am I consuming according to the v34.03 stats API?
+  phrasing_ops: 27
+  slug: palo-alto-networks-stats-api
+- baseURL: https://api.prismacloud.io/code/api/v1
+  baseurl_source: declared
+  description: The Suppressions API from Palo Alto Networks, for suppressions.
+  name: Palo Alto Networks Suppressions API
+  phrasing_intents:
+  - id: listSuppressions
+    intent: List suppressions by policy or scope
+    question: Which suppressions exist for a particular Checkov policy ID?
+  - id: createSuppression
+    intent: Create a scoped suppression with expiry
+    question: How do I suppress a Checkov policy for specific resources as an accepted risk?
+  - id: deleteSuppression
+    intent: Delete a suppression by its ID
+    question: How do I delete a suppression rule using only its suppression ID?
+  - id: getSuppressions
+    intent: List Code Security suppression rules
+    question: Which suppression rules are turned on in Prisma Cloud Application Security?
+  - id: createSuppression
+    intent: Suppress a policy by policy ID
+    question: How do I snooze or dismiss a Code Security policy by its policy ID?
+  - id: updateSuppression
+    intent: Update a suppression under a policy
+    question: How do I edit an existing suppression rule attached to a policy?
+  - id: deleteSuppression
+    intent: Delete a suppression under a policy
+    question: How do I remove a suppression tied to a specific policy and suppression ID?
+  - id: getSuppressionsJustifications
+    intent: Get a policy's suppression justifications
+    question: Why was a policy suppressed for certain accounts or repositories?
+  phrasing_ops: 8
+  slug: palo-alto-networks-suppressions-api
+- baseURL: https://api.strata.paloaltonetworks.com/config/objects/v1
+  baseurl_source: declared
+  description: The Tags API from Palo Alto Networks, for tags.
+  name: Palo Alto Networks Tags API
+  phrasing_intents:
+  - id: ListTags
+    intent: List Strata Cloud Manager config tags
+    question: Which configuration tags are defined in a snippet or on a device?
+  - id: CreateTags
+    intent: Create a configuration tag
+    question: How do I create a configuration tag for my security policy objects?
+  - id: GetTagsByID
+    intent: Get a configuration tag
+    question: How do I fetch one configuration tag by UUID, whatever folder or snippet holds it?
+  - id: UpdateTagsByID
+    intent: Update a configuration tag
+    question: Can I update the description of an existing configuration tag?
+  - id: DeleteTagsByID
+    intent: Delete a configuration tag
+    question: How do I remove a configuration tag that's no longer used?
+  - id: get-tags
+    intent: List vulnerability tags (Compute v34.03)
+    question: Which vulnerability tags exist in Compute on the v34.03 API?
+  - id: post-tags
+    intent: Add a vulnerability tag (Compute v34.03)
+    question: How do I create a vulnerability tag via the v34.03 Compute API?
+  - id: delete-tags-id
+    intent: Delete a vulnerability tag (Compute v34.03)
+    question: How do I delete a whole Compute tag through the v34.03 API?
+  phrasing_ops: 22
+  slug: palo-alto-networks-tags-api
+- baseURL: https://api.sase.paloaltonetworks.com/5g/v1
+  baseurl_source: declared
+  description: Multi-tenant 5G configuration management.
+  name: Palo Alto Networks Tenants API
+  phrasing_intents:
+  - id: list5GTenants
+    intent: List 5G tenant configurations
+    question: Which customers or business units have tenant configurations in my 5G security deployment?
+  - id: create5GTenant
+    intent: Create a 5G tenant configuration
+    question: How do I onboard a new business unit as a 5G security tenant?
+  - id: get5GTenant
+    intent: Get a 5G tenant configuration
+    question: What slices and default policy does one 5G tenant use?
+  - id: update5GTenant
+    intent: Update a 5G tenant configuration
+    question: Can I reassign slices for an existing 5G tenant?
+  - id: delete5GTenant
+    intent: Delete a 5G tenant configuration
+    question: How do I offboard a tenant from my 5G security deployment?
+  phrasing_ops: 5
+  slug: palo-alto-networks-tenants-api
+- baseURL: https://api.sase.paloaltonetworks.com
+  baseurl_source: declared
+  description: The User Accounts API from Palo Alto Networks, for user accounts.
   name: Palo Alto Networks User Accounts API
   phrasing_intents:
   - id: get-iam-v1-sso_users
@@ -12257,6 +12105,103 @@ apis:
     question: How do I create an SSO account for a new user?
   phrasing_ops: 2
   slug: palo-alto-networks-user-accounts-api
+- baseURL: https://api.stratacloud.paloaltonetworks.com/aiops/bpa/v1
+  baseurl_source: declared
+  description: The Users API from Palo Alto Networks, for users.
+  name: Palo Alto Networks Users API
+  phrasing_intents:
+  - id: listBrowserUsers
+    intent: List users enrolled in Prisma Access Browser
+    question: Who is enrolled in Prisma Access Browser and which policy is each assigned?
+  - id: getUserSessions
+    intent: Get a user's Prisma Access Browser sessions
+    question: What devices and IP addresses has a given user browsed from recently?
+  - id: listUsers
+    intent: List users discovered across SaaS apps
+    question: Which user accounts has SaaS Security discovered in my connected apps?
+  - id: getUserActivities
+    intent: Get a user's activity across SaaS apps
+    question: What files did a particular user share or touch in our SaaS apps?
+  - id: GetSeb-apiV1Users
+    intent: List Prisma Browser users with filters
+    question: Which Prisma Browser users are currently suspended?
+  - id: GetSeb-apiV1Usersbyid
+    intent: Get one Prisma Browser user by ID
+    question: How do I look up the details of a single Prisma Browser user by their ID?
+  - id: PostSeb-apiV1UsersSuspend
+    intent: Suspend Prisma Browser users
+    question: How do I cut off a user's access to Prisma Browser on all their devices?
+  - id: PostSeb-apiV1UsersResume
+    intent: Reactivate suspended Prisma Browser users
+    question: How can I give a suspended user their Prisma Browser access back?
+  phrasing_ops: 19
+  slug: palo-alto-networks-users-api
+- baseURL: https://api.prismacloud.io
+  baseurl_source: declared
+  description: The Vulnerabilities Dashboard API from Palo Alto Networks, for vulnerabilities dashboard.
+  name: Palo Alto Networks Vulnerabilities Dashboard API
+  phrasing_intents:
+  - id: fetch-Remediation-Status
+    intent: Check remediation status for a CVE
+    question: Has the remediation action on a vulnerable asset been completed yet?
+  - id: create-Remediation-Request
+    intent: Request remediation for a vulnerability
+    question: Can I open a Jira ticket or merge request to fix a CVE on my assets?
+  - id: c2c-trace-api
+    intent: Trace an asset from code to cloud
+    question: Can I see how a vulnerable asset connects across code, build, deploy and run stages?
+  - id: cve-overview
+    intent: Get a basic CVE overview (legacy v1)
+    question: What CVSS score, severity and affected packages does a CVE have in my environment, using the original overview endpoint?
+  - id: cve-overview-v-2
+    intent: Get a CVE overview with EPSS and exploit details
+    question: Does a CVE have a known exploit and what is its EPSS score in my environment?
+  - id: cve-overview-v-3
+    intent: Get a CVE overview filtered by cloud account
+    question: Can I scope a CVE's EPSS and CVSS details to specific account groups or cloud accounts?
+  - id: get-burndown
+    intent: Get the 30-day vulnerability burndown
+    question: How many vulnerabilities have we remediated over the past 30 days compared to the total?
+  - id: list-vulnerable-assets-cve
+    intent: List assets affected by a CVE (legacy)
+    question: Which assets are affected by a particular CVE, using the original assets-by-CVE endpoint?
+  phrasing_ops: 31
+  slug: palo-alto-networks-vulnerabilities-dashboard-api
+- baseURL: https://api.prismacloud.io
+  baseurl_source: declared
+  description: The Widgets API from Palo Alto Networks, for widgets.
+  name: Palo Alto Networks Widgets API
+  phrasing_intents:
+  - id: value-widgets-alert-metrics-resolution-reason
+    intent: Count resolved alerts by resolution reason
+    question: Why are my alerts being resolved, broken down by reason?
+  - id: value-widgets-alert-metrics
+    intent: Get mean alert resolution time by severity
+    question: How long does it take on average to resolve alerts of each severity?
+  - id: value-widgets-get-vulnerabilities-trend
+    intent: Get the vulnerabilities trend over time
+    question: Are we discovering more vulnerabilities than we resolve over time?
+  - id: value-widgets-get-assets-with-alerts
+    intent: Get the trend of assets generating alerts
+    question: Which cloud assets are generating alerts?
+  - id: value-widgets-get-discovered-vs-secured
+    intent: Compare discovered versus secured resources
+    question: How many discovered resources are actually protected by defenders?
+  phrasing_ops: 5
+  slug: palo-alto-networks-widgets-api
+- baseURL: https://{firewall}/api/
+  baseurl_source: declared
+  description: XQL (Extended Query Language) query execution.
+  name: Palo Alto Networks XQL API
+  phrasing_intents:
+  - id: startXqlQuery
+    intent: Start an XQL query
+    question: How do I query endpoint and network telemetry in the Cortex XDR data lake?
+  - id: getXqlQueryResults
+    intent: Get results of an XQL query
+    question: When is my XQL query finished and ready to read?
+  phrasing_ops: 2
+  slug: palo-alto-networks-xql-api
 arazzos:
 - description: Find an endpoint by filter, isolate it from the network, then poll until isolation is confirmed.
   name: Cortex XDR Endpoint Isolation and Verification
@@ -12291,7 +12236,7 @@ arazzos:
 - description: Authenticate to Prisma Cloud, run an RQL config query, then run a matching RQL asset query.
   name: Prisma Cloud RQL Configuration and Asset Search
   slug: palo-alto-networks-prisma-cloud-rql-config-search-workflow
-artifact_total: 2251
+artifact_total: 2242
 asyncapis:
 - description: ''
   name: Palo Alto Cortex XDR Webhooks
@@ -12439,6 +12384,107 @@ collections:
   name: 'Prisma Cloud: Managed Security Service Provider (MSSP)'
   slug: open-palo-alto-prisma-cloud-mssp-api-openapi-original
 common:
+- group: design
+  href: https://artifacts.apis.io/palo-alto-networks/rules/palo-alto-networks-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/palo-alto-networks-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/palo-alto-networks/rules/palo-alto-networks-openapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/palo-alto-networks-openapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/palo-alto-networks/rules/palo-alto-networks-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/palo-alto-networks-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/palo-alto-networks/rules/palo-alto-networks-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/palo-alto-networks-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/palo-alto-networks/vocabulary/palo-alto-networks-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/palo-alto-networks-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/palo-alto-networks/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/palo-alto-networks/asyncapi/palo-alto-prisma-cloud-webhooks-asyncapi-original.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/palo-alto-prisma-cloud-webhooks-asyncapi-original.yml
+- group: design
+  href: https://artifacts.apis.io/palo-alto-networks/asyncapi/palo-alto-cortex-xdr-webhooks-asyncapi-original.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/palo-alto-cortex-xdr-webhooks-asyncapi-original.yml
+- group: design
+  href: https://artifacts.apis.io/palo-alto-networks/data-model/palo-alto-networks-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/palo-alto-networks-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/palo-alto-networks/errors/palo-alto-networks-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/palo-alto-networks-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/palo-alto-networks/conformance/palo-alto-networks-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/palo-alto-networks-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/palo-alto-networks/overlays/palo-alto-networks-5g-deregistered-trend-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/palo-alto-networks-5g-deregistered-trend-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/palo-alto-networks/llms/palo-alto-networks-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/palo-alto-networks-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/palo-alto-networks/well-known/palo-alto-networks-status-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/palo-alto-networks-status-security.txt
+- group: other
+  href: https://artifacts.apis.io/palo-alto-networks/hosts/palo-alto-networks-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/palo-alto-networks-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/palo-alto-networks/integrations/palo-alto-networks-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/palo-alto-networks-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/palo-alto-networks/vendors/palo-alto-networks-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/palo-alto-networks-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-welcomed-as-pga-tour-challenger-series-event-title-sponsor
+- group: start
+  title: ''
+  type: Login
+  url: https://www.paloaltonetworks.com/login
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.paloaltonetworks.com/about-us/management
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://www.paloaltonetworks.com/sase/prisma-browser-mergers-and-acquisition-onboarding
 - group: commercial
   href: https://artifacts.apis.io/palo-alto-networks/plans/palo-alto-networks-plans-pricing.yml
   title: ''
@@ -12817,6 +12863,26 @@ common:
   title: ''
   type: DataLicense
   url: data-license/palo-alto-networks-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/paloaltonetworks/google-fvp-deployment-skill
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/paloaltonetworks/demo-local-ai-hr-it-bot
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/paloaltonetworks/AppSecMCP
+coverage:
+  checked: '2026-12-10'
+  detail: Documentation site https://docs.paloaltonetworks.com is publicly accessible but contains no OpenAPI, GraphQL, AsyncAPI, gRPC, or WSDL specifications.
+  evidence:
+  - status: 200
+    url: https://docs.paloaltonetworks.com
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2024-01-01'
 description: Palo Alto Networks is a global cybersecurity leader providing advanced security platforms and services across network security, cloud security, and security operations. Its developer platform at pan.dev offers REST and XML APIs for PAN-OS firewalls, Strata Cloud Manager, Prisma Cloud (CSPM, CWPP, code security), Prisma Access and SD-WAN for SASE, Cortex XDR/XSOAR/XSIAM for security operations, and cloud-delivered security services including WildFire, Threat Vault, IoT Security, and DLP.
 examples:
@@ -17561,13 +17627,13 @@ modified: '2026-09-16'
 name: Palo Alto Networks
 nav: Providers
 network: true
-overview: 'Palo Alto Networks publishes 468 API contracts, indexed on the [APIs.io](https://apis.io/) network as 599 APIs, including AddressGroups API, CloudAccounts API, DataAssets API, and 596 more. Tagged areas include Cloud Security, Cybersecurity, Firewall, Network Security, and SASE.
+overview: 'Palo Alto Networks publishes 468 API contracts, indexed on the [APIs.io](https://apis.io/) network as 590 APIs, including IKEGateways API, IPSecTunnels API, RemoteNetworks API, and 587 more. Tagged areas include Cloud Security, Cybersecurity, Firewall, Network Security, and SASE.
 
 
   The Palo Alto Networks catalog on APIs.io includes 5 event-driven AsyncAPI specifications, 54 JSON-LD contexts, and 5 Spectral governance rulesets.
 
 
-  Palo Alto Networks'' developer surface includes authentication, developer portal, documentation, support, engineering blog, CLI, tooling, and 81 more developer resources.'
+  Palo Alto Networks'' developer surface includes getting-started guide, authentication, developer portal, documentation, support, engineering blog, CLI, and 105 more developer resources.'
 plans:
 - name: Palo Alto Networks Plans Pricing
   plan_count: 1
@@ -17611,7 +17677,7 @@ rules:
     error: 7
     hint: 0
     info: 0
-    warn: 0
+    warn: 1
   slug: palo-alto-networks-openapi-spectral-rules
 - authorship: generated
   effective_rule_count: 51
@@ -17644,7 +17710,7 @@ scopes:
   summary_line: 1 scope · clientCredentials
 score:
   band: exemplar
-  composite: 69.2
+  composite: 72.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -17654,7 +17720,7 @@ score:
       score: 34.3
       weight: 0.15
     - against: base
-      contribution: -2.32
+      contribution: -2.64
       facet: open_source
       score: 40.0
       weight: 0.1
@@ -17664,24 +17730,24 @@ score:
       mean: 7.06
       score: 61.1
       weight: 0.1
-    base: 63.23
+    base: 66.39
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.19
+    uncapped: 72.03
   coverage:
-    artifact_dirs: 40
-    catalog_earned: 73.0
+    artifact_dirs: 41
+    catalog_earned: 69.4
     catalog_earned_first_party: 0.0
-    catalog_gap: 42.0
+    catalog_gap: 45.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.8
   facets:
-    access_clarity: 27.7
+    access_clarity: 38.3
     contract_governance: 45.5
-    contract_quality: 79.9
-    developer_ergonomics: 85.7
-    discoverability: 89.3
-    operational_transparency: 47.6
+    contract_quality: 77.9
+    developer_ergonomics: 92.3
+    discoverability: 82.1
+    operational_transparency: 54.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -17695,12 +17761,12 @@ score:
     agentic_access: derived
     conformance: first-party
     contracts:
-      callable: 88.9
+      callable: 92.0
       derived: 0
       marker_coverage: 0.0
       total: 576
     mcp: derived
-    skills: derived
+    skills: unknown
   regulatory:
     applies: true
     jurisdictions:
@@ -17715,8 +17781,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 34.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

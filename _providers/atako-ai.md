@@ -17,10 +17,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: flavored
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: false
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 47.8
-  scored_at: '2026-11-28'
+  score: 45.2
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: The Atako customer API — manage AI agents, their files, integrations, billing, and your company/team, programmatically.
@@ -55,7 +57,7 @@ apis:
   description: The Atako customer API — manage AI agents, their files, integrations, billing, and your company/team, programmatically.
   name: Atako API API
   slug: atako-api-api
-artifact_total: 17
+artifact_total: 16
 common:
 - group: design
   href: https://artifacts.apis.io/atako-ai/rules/atako-ai-rules.yml
@@ -223,6 +225,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/atako-ai-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.atako.ai/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.atako.ai/.well-known/skills/index.json
 created: '2026-11-01'
 description: 'Atako is the autonomous AI workforce platform that lets businesses deploy specialized AI agents in under a minute, with no technical setup required. Meet the team building the infrastructure for AI-native companies: making autonomous AI agents accessible to every business.'
 finops:
@@ -273,12 +283,12 @@ overview: 'Atako publishes 1 API contract, indexed on the [APIs.io](https://apis
   The Atako catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Atako''s developer surface includes authentication, changelog, getting-started guide, documentation, engineering blog, pricing, signup flow, and 29 more developer resources.'
+  Atako''s developer surface includes authentication, changelog, getting-started guide, documentation, engineering blog, pricing, signup flow, and 31 more developer resources.'
 plans:
 - name: Atako Plans Pricing
   plan_count: 2
   slug: atako-ai-plans-pricing
-random_paper: 21
+random_paper: 19
 rate_limits:
 - limit_count: 0
   name: Atako Rate Limits
@@ -296,21 +306,16 @@ rules:
     info: 1
     warn: 15
   slug: atako-ai-rules
-scopes:
-- name: Atako Scopes
-  scope_count: 0
-  slug: atako-ai-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 58.0
+  composite: 56.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.69
+      contribution: 0.33
       facet: regulatory
       mean: 15.1
-      score: 26.4
+      score: 17.3
       weight: 0.15
     - against: peer mean
       contribution: 2.62
@@ -318,22 +323,22 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 53.72
+    base: 53.48
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.04
+    uncapped: 56.43
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 42
     catalog_earned: 73.8
     catalog_earned_first_party: 8.0
     catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: -1.6
   facets:
     access_clarity: 74.5
     contract_governance: 22.0
     contract_quality: 60.3
-    developer_ergonomics: 51.7
+    developer_ergonomics: 50.5
     discoverability: 76.7
     operational_transparency: 23.8
   needs_work:
@@ -342,7 +347,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 56.8
+  previous_composite: 58.0
   provenance:
     conformance: derived
     mcp: unknown
@@ -352,13 +357,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 17.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 33.3
+screenshot: https://apis.io/screenshots/atako-ai/atako-ai-2026-12-08T193128.png
 security:
 - kind: authentication
   name: Atako Authentication

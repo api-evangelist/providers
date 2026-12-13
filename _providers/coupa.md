@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,8 +32,9 @@ agent_readiness:
     mcp_server: false
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.0
-  scored_at: '2026-11-28'
+  score: 36.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 0
@@ -67,8 +69,36 @@ apis:
 - description: The Coupa Sourcing Optimization (CSO) API is a RESTful web service for importing and exporting fact sheet data, enabling integration between CSO and third-party systems for sourcing optimization workf
   name: Coupa CSO API
   slug: coupa-cso-api
-- description: REST API for retrieving and updating Coupa Treasury Management data such as cash flows and account balances. Treasury APIs follow the Coupa Core API structure but support JSON only.
+- baseURL: https://instance.ctm.coupahost.com/api
+  baseurl_source: declared
+  description: REST API for retrieving and updating Coupa Treasury Management data such as cash flows, account balances and statements, GL entries, reconciliation, financial instruments (FX, money market, loans, gua
   name: Coupa Treasury API
+  phrasing_intents:
+  - id: getAccountBalances
+    intent: Get bank account balances
+    question: What is the balance of a particular bank account?
+  - id: getAccountStatementsByCreationDate
+    intent: List bank account statements
+    question: Which bank statements were created on a given date?
+  - id: getOriginalAccountStatementsByCreationDate
+    intent: List original bank statements
+    question: Where can I get the original bank statements for a date?
+  - id: getOrginialBankFilesByCreationDateAndType
+    intent: List original bank files
+    question: What original bank files were created on a certain date?
+  - id: postCreateCashFlow
+    intent: Record a realized cash flow
+    question: How do I record a cash flow that has already happened?
+  - id: getRealizedCashFlowsByDateAndAccount
+    intent: Get realized cash flows
+    question: What cash flows were realized on a given value date?
+  - id: deleteCashFlow
+    intent: Delete a realized cash flow
+    question: How do I remove a cash flow I recorded by mistake?
+  - id: putUpdateRealizedCashFlows
+    intent: Update a realized cash flow
+    question: Can I correct a cash flow I already recorded?
+  phrasing_ops: 57
   slug: coupa-treasury-api
 - description: The Open Buy API provides a faster, standard, and secure interface for searching and purchasing items in real-time. It follows common eCommerce API patterns and supports authentication, search, detail
   name: Coupa Open Buy API
@@ -215,6 +245,11 @@ collections:
   name: Coupa Core Invoices Suppliers API
   slug: open-coupa-suppliers-api
 common:
+- group: other
+  href: https://artifacts.apis.io/coupa/overlays/coupa-invoices-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/coupa-invoices-api-phrasing-overlay.yaml
 - group: operate
   href: https://artifacts.apis.io/coupa/rate-limits/coupa-rate-limits.yml
   title: ''
@@ -569,18 +604,18 @@ modified: '2026-05-19'
 name: Coupa
 nav: Providers
 network: true
-overview: 'Coupa publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Invoices API, Purchase Orders API, Requisitions API, and 13 more. Tagged areas include BSM, Business Spend Management, Cloud Platform, Enterprise, and Financial Management.
+overview: 'Coupa publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Treasury API, Invoices API, Purchase Orders API, and 13 more. Tagged areas include BSM, Business Spend Management, Cloud Platform, Enterprise, and Financial Management.
 
 
   The Coupa catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Coupa''s developer surface includes authentication, getting-started guide, release notes, support, engineering blog, and 53 more developer resources.'
+  Coupa''s developer surface includes authentication, getting-started guide, release notes, support, engineering blog, and 54 more developer resources.'
 plans:
 - name: Coupa Plans Pricing
   plan_count: 1
   slug: coupa-plans-pricing
-random_paper: 16
+random_paper: 4
 rate_limits:
 - limit_count: 1
   name: Coupa Rate Limits
@@ -610,15 +645,15 @@ rules:
     warn: 4
   slug: coupa-jsonschema-spectral-rules
 - authorship: generated
-  effective_rule_count: 113
+  effective_rule_count: 110
   extends:
   - spectral:oas
   name: Coupa API Rules
-  rule_count: 72
+  rule_count: 69
   severity_counts:
-    error: 63
+    error: 57
     hint: 0
-    info: 1
+    info: 4
     warn: 8
   slug: coupa-rules
 scopes:
@@ -627,8 +662,8 @@ scopes:
   slug: coupa-scopes
   summary_line: 8 scopes · clientCredentials
 score:
-  band: developing
-  composite: 53.0
+  band: strong
+  composite: 56.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -643,25 +678,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 49.23
+    base: 52.94
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.03
+    uncapped: 56.73
   coverage:
     artifact_dirs: 37
-    catalog_earned: 67.0
-    catalog_earned_first_party: 0.0
-    catalog_gap: 48.0
+    catalog_earned: 67.5
+    catalog_earned_first_party: 5.0
+    catalog_gap: 47.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.2
   facets:
     access_clarity: 31.9
-    contract_governance: 31.8
-    contract_quality: 67.8
-    developer_ergonomics: 38.7
+    contract_governance: 33.3
+    contract_quality: 66.8
+    developer_ergonomics: 62.2
     discoverability: 66.1
-    operational_transparency: 59.5
-  previous_composite: 53.0
+    operational_transparency: 52.4
+  previous_composite: 53.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -669,7 +704,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 4
+      total: 5
     mcp: derived
     skills: derived
   regulatory:
@@ -678,8 +713,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

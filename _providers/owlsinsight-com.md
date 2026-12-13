@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -56,31 +58,109 @@ apis:
   baseurl_source: declared
   description: The Betting splits API from owlsinsight-com — 1 operation(s) for betting splits.
   name: owlsinsight-com Betting splits API
+  phrasing_intents:
+  - id: getSplits
+    intent: Get betting splits for a sport
+    question: What handle and ticket splits do bookmakers give for a sport?
+  phrasing_ops: 1
   slug: owlsinsight-com-betting-splits-api
 - baseURL: https://api.owlsinsight.com
   baseurl_source: declared
   description: The EV / value bets API from owlsinsight-com — 1 operation(s) for ev / value bets.
   name: owlsinsight-com EV / value bets API
+  phrasing_intents:
+  - id: getEV
+    intent: Find positive expected value bets
+    question: Which sportsbooks offer moneyline prices that beat the fair price?
+  phrasing_ops: 1
   slug: owlsinsight-com-ev-value-bets-api
 - baseURL: https://api.owlsinsight.com
   baseurl_source: declared
   description: The Hard Rock Bet (v2) API from owlsinsight-com — 3 operation(s) for hard rock bet (v2).
   name: owlsinsight-com Hard Rock Bet (v2) API
+  phrasing_intents:
+  - id: getHardRockLadder
+    intent: Get the root index to American odds ladder
+    question: What American odds price does each root index map to?
+  - id: getHardRockEvents
+    intent: Get Hard Rock Bet events for a sport and state
+    question: What events and markets does Hard Rock Bet offer in a state?
+  - id: getHardRockLeagues
+    intent: List leagues for a Hard Rock sport in a state
+    question: Which leagues can I pass to the Hard Rock events endpoint?
+  phrasing_ops: 3
   slug: owlsinsight-com-hard-rock-bet-v2-api
 - baseURL: https://api.owlsinsight.com
   baseurl_source: declared
   description: The Historical data API from owlsinsight-com — 14 operation(s) for historical data.
   name: owlsinsight-com Historical data API
+  phrasing_intents:
+  - id: getClosingOdds
+    intent: Get closing odds for archived games
+    question: What were the final moneyline, spread and total lines for an archived game?
+  - id: getHistoryCoverage
+    intent: See how far back historical data goes
+    question: How far back does the historical archive go for each sport?
+  - id: getCS2Matches
+    intent: List archived CS2 esports matches
+    question: What were the results of past CS2 esports matches?
+  - id: getCS2Match
+    intent: Get one archived CS2 match
+    question: What maps were played in a specific CS2 match and what were the per-player stats?
+  - id: getCS2Players
+    intent: Search archived CS2 player performances
+    question: Which CS2 players performed best on a given map?
+  - id: getGameStatsDetail
+    intent: Get archived stats detail for a game
+    question: What were the team stats, lineups and incidents for a completed game?
+  - id: getHistoryGames
+    intent: List archived games with scores
+    question: Which completed games are in the archive and what were their scores?
+  - id: getHistoryOdds
+    intent: Get odds snapshots for an archived game
+    question: What were the odds snapshots recorded for an archived game?
+  phrasing_ops: 14
   slug: owlsinsight-com-historical-data-api
 - baseURL: https://api.owlsinsight.com
   baseurl_source: declared
   description: The Live scores API from owlsinsight-com — 2 operation(s) for live scores.
   name: owlsinsight-com Live scores API
+  phrasing_intents:
+  - id: getScores
+    intent: Get live scores across all sports
+    question: What is the current score of every game across every sport right now?
+  - id: getSportScores
+    intent: Get live scores for a sport
+    question: What is the current score and period for live games in a sport?
+  phrasing_ops: 2
   slug: owlsinsight-com-live-scores-api
 - baseURL: https://api.owlsinsight.com
   baseurl_source: declared
   description: The Odds API from owlsinsight-com — 7 operation(s) for odds.
   name: owlsinsight-com Odds API
+  phrasing_intents:
+  - id: getOddsHistory
+    intent: Get line movement history for a market
+    question: How has the point spread moved for a particular game since opening?
+  - id: getOneXBetSoccer
+    intent: Get the 1xBet soccer board
+    question: Where can I get the 1xBet soccer board separately from the main feed?
+  - id: listEvents
+    intent: List events without prices
+    question: Which events are scheduled in a sport without their prices?
+  - id: getMoneyline
+    intent: Get the moneyline board for a sport
+    question: What are the moneyline odds for a sport across all books?
+  - id: getOdds
+    intent: Get the merged odds board for a sport
+    question: What are the moneyline, spread and total odds for a sport in one board?
+  - id: getSpreads
+    intent: Get the point spread board for a sport
+    question: What are the point spread lines for a sport across all books?
+  - id: getTotals
+    intent: Get the over/under totals board for a sport
+    question: What are the over/under totals for a sport across all books?
+  phrasing_ops: 7
   slug: owlsinsight-com-odds-api
 - baseURL: https://api.owlsinsight.com
   baseurl_source: declared
@@ -91,51 +171,170 @@ apis:
   baseurl_source: declared
   description: The Player props API from owlsinsight-com — 10 operation(s) for player props.
   name: owlsinsight-com Player props API
+  phrasing_intents:
+  - id: getPropsStats
+    intent: Summarize the merged player props feed
+    question: What is the latest refresh time of the merged player props feed?
+  - id: getBookPropsStats
+    intent: Summarize one sportsbook's player props feed
+    question: How fresh is the player props feed from one sportsbook?
+  - id: getInjuries
+    intent: Get player injury designations for a sport
+    question: Which players are out, questionable or doubtful for a sport?
+  - id: getProps
+    intent: Get the merged player props board for a sport
+    question: What player props are available across all sportsbooks for a sport?
+  - id: getBookPropsBetmgm
+    intent: Get BetMGM's player props for a sport
+    question: What player props does BetMGM offer for a sport?
+  - id: getPropsHistory
+    intent: Track a player prop's line movement
+    question: How has a player prop line changed over time?
+  - id: getPropResults
+    intent: Get graded player props for a completed game
+    question: Did a player hit their prop line in a completed game?
+  - id: getPropTrends
+    intent: Show a player's recent form for a prop
+    question: How has a player performed recently in a prop category?
+  phrasing_ops: 10
   slug: owlsinsight-com-player-props-api
 - baseURL: https://api.owlsinsight.com
   baseurl_source: declared
   description: The Player stats API from owlsinsight-com — 4 operation(s) for player stats.
   name: owlsinsight-com Player stats API
+  phrasing_intents:
+  - id: getStats
+    intent: Get team stats for every game on a date
+    question: How do I see the scores and team stats for every game in a sport today?
+  - id: getPlayerAverages
+    intent: Get a player's rolling averages
+    question: What are a player's scoring averages over their last 20 games?
+  - id: getH2H
+    intent: Get head-to-head history and form
+    question: What is the head-to-head record between two teams?
+  - id: getMatchStats
+    intent: Get full detail for one event
+    question: What are the full stats, lineups and incidents for a single game?
+  phrasing_ops: 4
   slug: owlsinsight-com-player-stats-api
 - baseURL: https://api.owlsinsight.com
   baseurl_source: declared
   description: The ProphetX API from owlsinsight-com — 1 operation(s) for prophetx.
   name: owlsinsight-com Prophet X API
+  phrasing_intents:
+  - id: getProphetxOdds
+    intent: Get ProphetX exchange markets
+    question: Where can I get live exchange markets for a sport?
+  phrasing_ops: 1
   slug: owlsinsight-com-prophetx-api
 - baseURL: https://api.owlsinsight.com
   baseurl_source: declared
   description: The Real-time odds API from owlsinsight-com — 2 operation(s) for real-time odds.
   name: owlsinsight-com Real-time odds API
+  phrasing_intents:
+  - id: getPS3838Realtime
+    intent: Get real-time PS3838 odds for a sport
+    question: What are the live PS3838 lines for a league?
+  - id: getRealtime
+    intent: Get real-time Pinnacle odds for a sport
+    question: What are the live Pinnacle lines for a sport?
+  phrasing_ops: 2
   slug: owlsinsight-com-real-time-odds-api
 - baseURL: https://api.owlsinsight.com
   baseurl_source: declared
   description: The Same Game Parlay API from owlsinsight-com — 2 operation(s) for same game parlay.
   name: owlsinsight-com Same Game Parlay API
+  phrasing_intents:
+  - id: buildSgp
+    intent: Price a same game parlay
+    question: How do I get a same game parlay price from FanDuel or DraftKings?
+  - id: getSgpEvents
+    intent: List games for same game parlays
+    question: Which games can I build a same game parlay on?
+  phrasing_ops: 2
   slug: owlsinsight-com-same-game-parlay-api
 - baseURL: https://api.owlsinsight.com
   baseurl_source: declared
   description: The Schedule and results API from owlsinsight-com — 3 operation(s) for schedule and results.
   name: owlsinsight-com Schedule and results API
+  phrasing_intents:
+  - id: getDaySchedule
+    intent: Get the schedule for a calendar day
+    question: What are all the games scheduled for today across every sport?
+  - id: getResults
+    intent: Get final scores for a completed sport
+    question: What were the final scores for the completed games in a sport?
+  - id: getSchedule
+    intent: Get the upcoming schedule for a sport
+    question: What matchups and start times are coming up in a sport?
+  phrasing_ops: 3
   slug: owlsinsight-com-schedule-and-results-api
 - baseURL: https://api.owlsinsight.com
   baseurl_source: declared
   description: The Source API (v2) API from owlsinsight-com — 2 operation(s) for source api (v2).
   name: owlsinsight-com Source API (v2) API
+  phrasing_intents:
+  - id: getV2
+    intent: Get a book's native markets for a sport
+    question: What does a sportsbook return for a sport before any normalization?
+  - id: getV2Leagues
+    intent: List a book's leagues for a sport
+    question: Which leagues exist for a sport at one book?
+  phrasing_ops: 2
   slug: owlsinsight-com-source-api-v2-api
 - baseURL: https://api.owlsinsight.com
   baseurl_source: declared
   description: The Stake (v2) API from owlsinsight-com — 1 operation(s) for stake (v2).
   name: owlsinsight-com Stake (v2) API
+  phrasing_intents:
+  - id: getStakeBets
+    intent: Sample recent sportsbook bets
+    question: What are the latest sportsbook bets on Stake?
+  phrasing_ops: 1
   slug: owlsinsight-com-stake-v2-api
 - baseURL: https://api.owlsinsight.com
   baseurl_source: declared
   description: The Team normalization API from owlsinsight-com — 2 operation(s) for team normalization.
   name: owlsinsight-com Team normalization API
+  phrasing_intents:
+  - id: normalize
+    intent: Find the canonical team name for a raw name
+    question: How do I map a sportsbook's team name to the canonical one for a sport?
+  - id: normalizeBatch
+    intent: Normalize several team names at once
+    question: Can I normalize up to 25 team names in a single request?
+  phrasing_ops: 2
   slug: owlsinsight-com-team-normalization-api
 - baseURL: https://api.owlsinsight.com
   baseurl_source: declared
   description: The Webhooks API from owlsinsight-com — 5 operation(s) for webhooks.
   name: owlsinsight-com Webhooks API
+  phrasing_intents:
+  - id: listWebhooks
+    intent: List webhook endpoints
+    question: Which webhook endpoints have I registered?
+  - id: createWebhook
+    intent: Register a webhook endpoint
+    question: How do I start receiving signed event notifications at my own HTTPS endpoint?
+  - id: deleteWebhook
+    intent: Delete a webhook endpoint
+    question: How do I stop all event deliveries to an endpoint?
+  - id: getWebhook
+    intent: Get a webhook endpoint
+    question: What URL and event types does a particular webhook use?
+  - id: updateWebhook
+    intent: Update a webhook endpoint
+    question: Can I change the URL of an existing webhook?
+  - id: listWebhookDeliveries
+    intent: List deliveries to a webhook
+    question: Which events has a webhook endpoint received?
+  - id: rotateWebhookSecret
+    intent: Rotate a webhook's signing secret
+    question: How do I rotate the signing secret on a webhook?
+  - id: testWebhook
+    intent: Send a test event to a webhook
+    question: How do I check that my receiver can handle signed webhook events?
+  phrasing_ops: 8
   slug: owlsinsight-com-webhooks-api
 artifact_total: 63
 asyncapis:
@@ -143,6 +342,11 @@ asyncapis:
   name: Owlsinsight Com Webhooks
   slug: owlsinsight-com-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/owlsinsight-com/capabilities/owlsinsight-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/owlsinsight-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/owlsinsight-com/agentic-access/owlsinsight-com-agentic-access.yml
   title: ''
@@ -441,12 +645,12 @@ overview: 'owlsinsight-com publishes 1 API contract, indexed on the [APIs.io](ht
   The owlsinsight-com catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  owlsinsight-com''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 27 more developer resources.'
+  owlsinsight-com''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 28 more developer resources.'
 plans:
 - name: owlsinsight-com Plans Pricing
   plan_count: 4
   slug: owlsinsight-com-plans-pricing
-random_paper: 15
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -462,7 +666,7 @@ rules:
   slug: owlsinsight-com-rules
 score:
   band: strong
-  composite: 61.2
+  composite: 61.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -477,22 +681,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 59.64
+    base: 59.42
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.23
+    uncapped: 61.01
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 35
     catalog_earned: 72.8
     catalog_earned_first_party: 12.0
     catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: -0.2
   facets:
     access_clarity: 83.0
     contract_governance: 22.0
     contract_quality: 77.4
-    developer_ergonomics: 47.6
+    developer_ergonomics: 46.5
     discoverability: 75.0
     operational_transparency: 31.0
   needs_work:
@@ -501,7 +705,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 59.9
+  previous_composite: 61.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -517,8 +721,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

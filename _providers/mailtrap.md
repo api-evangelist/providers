@@ -41,11 +41,10 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 21.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 1
@@ -199,7 +198,7 @@ modified: '2026-09-16'
 name: Mailtrap
 nav: Providers
 network: true
-overview: 'Mailtrap publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Inboxes API, Messages API, and Send API. Tagged areas include Email, Email Delivery, Email Sandbox, Email Testing, and Transactional Email.
+overview: 'Mailtrap publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Inboxes API, Messages API, and Send API. Tagged areas include Email, Email Delivery, Email Sandbox, Email Testing, and Transactional Email.
 
 
   The Mailtrap catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -210,7 +209,7 @@ plans:
 - name: Mailtrap Plans Pricing
   plan_count: 3
   slug: mailtrap-plans-pricing
-random_paper: 0
+random_paper: 18
 rate_limits:
 - limit_count: 5
   name: Mailtrap Rate Limits
@@ -230,7 +229,7 @@ rules:
   slug: mailtrap-mailtrap-openapi-spectral-rules
 score:
   band: thin
-  composite: 38.7
+  composite: 37.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -245,9 +244,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 40.74
+    base: 39.19
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.66
+    uncapped: 37.11
   coverage:
     artifact_dirs: 17
     catalog_earned: 48.0
@@ -259,11 +258,11 @@ score:
   facets:
     access_clarity: 25.5
     contract_governance: 15.2
-    contract_quality: 54.2
+    contract_quality: 48.0
     developer_ergonomics: 52.4
     discoverability: 73.2
     operational_transparency: 19.0
-  previous_composite: 38.7
+  previous_composite: 37.1
   provenance:
     agentic_access: derived
     contracts:
@@ -277,8 +276,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 5.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: true

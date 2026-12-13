@@ -18,34 +18,36 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: verified
     markdown_negotiation: true
-    mcp_server: false
+    mcp_server: documented
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
-    pagination_ratio: false
+    oss_agent_tooling: na
+    pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 39.1
-  scored_at: '2026-11-28'
+  score: 51.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 46
   human_in_the_loop: 0
@@ -53,7 +55,7 @@ agentic_access:
   operation_count: 84
   slug: e2b-dev-agentic-access
   summary_line: 84 operations · 46 acting
-api_count: 2
+api_count: 3
 apis:
 - description: 'Higher-level SDK on top of the Sandbox API that exposes a Jupyter-style code interpreter for LLM-driven Python and JavaScript execution. Returns structured execution results including stdout, stderr, '
   name: E2B Code Interpreter SDK
@@ -303,7 +305,11 @@ apis:
     question: What was the highest CPU usage my team hit in a time window?
   phrasing_ops: 2
   slug: e2b-dev-teams-api
-artifact_total: 72
+artifact_total: 81
+asyncapis:
+- description: ''
+  name: E2B Dev Webhooks
+  slug: e2b-dev-webhooks
 collections:
 - collection_type: postman
   name: E2B access-tokens API
@@ -387,6 +393,137 @@ collections:
   name: E2B API
   slug: open-e2b-volumes
 common:
+- group: agent
+  href: https://artifacts.apis.io/e2b-dev/mcp/e2b-dev-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/e2b-dev-mcp.yml
+- group: build
+  href: https://artifacts.apis.io/e2b-dev/packages/e2b-dev-packages.yml
+  title: ''
+  type: Packages
+  url: packages/e2b-dev-packages.yml
+- group: design
+  href: https://artifacts.apis.io/e2b-dev/rules/e2b-dev-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/e2b-dev-rules.yml
+- group: design
+  href: https://artifacts.apis.io/e2b-dev/rules/e2b-dev-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/e2b-dev-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/e2b-dev/vocabulary/e2b-dev-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/e2b-dev-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/e2b-dev/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/e2b-dev/asyncapi/e2b-dev-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/e2b-dev-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/e2b-dev/data-model/e2b-dev-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/e2b-dev-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/e2b-dev/cli/e2b-dev-cli.yml
+  title: ''
+  type: CLI
+  url: cli/e2b-dev-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/e2b-dev/changelog/e2b-dev-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/e2b-dev-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/e2b-dev/conventions/e2b-dev-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/e2b-dev-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/e2b-dev/conventions/e2b-dev-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/e2b-dev-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://e2b.dev/security
+- group: design
+  href: https://artifacts.apis.io/e2b-dev/errors/e2b-dev-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/e2b-dev-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/e2b-dev/conformance/e2b-dev-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/e2b-dev-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/e2b-dev/overlays/e2b-dev-envd-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/e2b-dev-envd-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/e2b-dev/llms/e2b-dev-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/e2b-dev-llms.txt
+- group: other
+  href: https://artifacts.apis.io/e2b-dev/a2a/e2b-dev-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/e2b-dev-a2a.yml
+- group: auth
+  href: https://artifacts.apis.io/e2b-dev/well-known/e2b-dev-console-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/e2b-dev-console-security.txt
+- group: agent
+  href: https://artifacts.apis.io/e2b-dev/well-known/e2b-dev-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/e2b-dev-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/e2b-dev/hosts/e2b-dev-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/e2b-dev-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/e2b-dev/integrations/e2b-dev-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/e2b-dev-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/e2b-dev/vendors/e2b-dev-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/e2b-dev-vendors.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.e2b.dev/
+- group: start
+  title: ''
+  type: SignUp
+  url: https://console.e2b.dev/sign-up?signup_source=nav
+- group: auth
+  title: ''
+  type: Security
+  url: https://e2b.dev/security
+- group: auth
+  href: https://artifacts.apis.io/e2b-dev/security/e2b-dev-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/e2b-dev-trust-center.yml
 - group: commercial
   title: ''
   type: Pricing
@@ -636,6 +773,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/e2b-dev-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/e2b-dev/herdr-e2b-sandbox
 created: '2026-05-25'
 description: E2B (e2b-dev) provides secure, isolated cloud sandboxes for AI agents and AI-generated code, built on a forked Firecracker microVM runtime. The platform ships a REST Sandbox API, JavaScript and Python SDKs, a Code Interpreter SDK, a Desktop Sandbox for computer-use agents, persistent volumes, a custom template build system, and an e2b CLI. The Apache-2.0 licensed core repos — E2B, infra, firecracker, code-interpreter, and desktop — also support self-hosted deployments on AWS, GCP, Azure, or bare Linux. E2B is LLM-agnostic and used by labs and enterprises building code interpreters, deep-research agents, data analysis features, reinforcement-learning environments, and computer-use agents.
 examples:
@@ -685,17 +826,21 @@ jsonld:
   property_count: 11
   slug: e2b-dev-context
 layout: provider
+mcp_servers:
+- description: Remote MCP server at e2b.dev.
+  name: E2B MCP Server
+  slug: e2b-dev-mcp-yml
 modified: '2026-10-06'
 name: E2B
 nav: Providers
 network: true
-overview: 'E2B publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Events API, Sandboxes API, Tags API, and 11 more. Tagged areas include Artificial Intelligence, Agents, Code Execution, Code Interpreter, and Sandbox.
+overview: 'E2B publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Events API, Sandboxes API, Tags API, and 11 more. Tagged areas include Artificial Intelligence, Agents, Code Execution, Code Interpreter, and Sandbox.
 
 
-  The E2B catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The E2B catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  E2B''s developer surface includes pricing, engineering blog, authentication, developer portal, documentation, getting-started guide, API reference, and 52 more developer resources.'
+  E2B''s developer surface includes CLI, changelog, signup flow, pricing, engineering blog, authentication, developer portal, and 80 more developer resources.'
 plans:
 - name: E2B Plans Pricing
   plan_count: 5
@@ -703,9 +848,9 @@ plans:
 - name: E2B Price Estimates
   plan_count: 0
   slug: e2b-dev-price-estimates
-random_paper: 15
+random_paper: 25
 rate_limits:
-- limit_count: 8
+- limit_count: 9
   name: E2B Rate Limits
   slug: e2b-dev-rate-limits
 rules:
@@ -720,9 +865,21 @@ rules:
     info: 2
     warn: 3
   slug: e2b-dev-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 101
+  extends:
+  - spectral:oas
+  name: E2B API Rules
+  rule_count: 60
+  severity_counts:
+    error: 38
+    hint: 0
+    info: 3
+    warn: 19
+  slug: e2b-dev-rules
 score:
   band: exemplar
-  composite: 69.8
+  composite: 79.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -737,24 +894,24 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 66.74
+    base: 76.91
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.79
+    uncapped: 79.95
   coverage:
-    artifact_dirs: 30
-    catalog_earned: 73.3
+    artifact_dirs: 49
+    catalog_earned: 78.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 41.8
+    catalog_gap: 36.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 10.1
   facets:
-    access_clarity: 91.5
-    contract_governance: 9.8
-    contract_quality: 79.1
-    developer_ergonomics: 82.1
-    discoverability: 64.3
-    operational_transparency: 35.7
+    access_clarity: 97.9
+    contract_governance: 35.6
+    contract_quality: 82.4
+    developer_ergonomics: 84.3
+    discoverability: 81.7
+    operational_transparency: 57.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -763,20 +920,23 @@ score:
   previous_composite: 69.8
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 40.0
-      total: 25
+      marker_coverage: 83.3
+      total: 12
+    mcp: unknown
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 11.1
@@ -794,6 +954,22 @@ security:
   name: E2B Vulnerability Disclosure
   slug: e2b-dev-vulnerability-disclosure
   summary_line: security.txt · contact published
+- kind: trust-center
+  name: E2B Trust Center
+  slug: e2b-dev-trust-center
+  summary_line: SOC 2, HIPAA, GDPR
+skill_count: 5
+skills:
+- name: e2b-dev-create-and-build-template
+  slug: e2b-dev-create-and-build-template
+- name: e2b-dev-create-and-connect-sandbox
+  slug: e2b-dev-create-and-connect-sandbox
+- name: e2b-dev-create-webhook
+  slug: e2b-dev-create-webhook
+- name: e2b-dev-process-run
+  slug: e2b-dev-process-run
+- name: e2b-dev-upload-and-download-file
+  slug: e2b-dev-upload-and-download-file
 slug: e2b-dev
 tags:
 - Artificial Intelligence

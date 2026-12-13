@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 46.7
-  scored_at: '2026-11-28'
+  score: 48.7
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Unified API for Lindo.ai - Includes workspace management, websites, pages, blogs, workflows, credits, and analytics
@@ -205,6 +207,38 @@ common:
   title: ''
   type: Website
   url: https://lindo.ai/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/lindoai/agent-skill
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/lindoai/codex-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/lindoai/lindoai-claude-marketplace
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/lindoai/claude-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/lindoai/lindoai-cli
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://lindo.ai/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.lindo.ai/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.lindo.ai/.well-known/skills/index.json
 created: '2026-11-17'
 description: Lindo.ai provides a white‑label AI website builder platform that enables agencies and developers to generate, customize, and deliver client websites automatically. Using large language models, the service can turn business information, Google Business profiles, PDFs, or design files into fully functional, branded sites. Features include AI‑driven content creation, multilingual support, SEO tools, client management, billing, and integration with popular AI agents like Claude and Hermes. The platform targets web‑design agencies, digital‑marketing firms, freelancers, SaaS providers, and entrepreneurs looking to scale website production under their own brand.
 image: https://lindo.ai/img/og-image.webp
@@ -247,12 +281,12 @@ overview: 'lindo.ai publishes 1 API contract, indexed on the [APIs.io](https://a
   The lindo.ai catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  lindo.ai''s developer surface includes CLI, changelog, pricing, getting-started guide, documentation, and 26 more developer resources.'
+  lindo.ai''s developer surface includes CLI, changelog, pricing, getting-started guide, documentation, and 34 more developer resources.'
 plans:
 - name: lindo.ai Plans Pricing
   plan_count: 4
   slug: lindo-ai-plans-pricing
-random_paper: 1
+random_paper: 25
 rate_limits:
 - limit_count: 2
   name: lindo.ai Rate Limits
@@ -271,8 +305,8 @@ rules:
     warn: 9
   slug: lindo-ai-rules
 score:
-  band: developing
-  composite: 54.1
+  band: strong
+  composite: 55.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -287,22 +321,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 54.52
+    base: 56.08
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.15
+    uncapped: 55.71
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 26
     catalog_earned: 82.8
     catalog_earned_first_party: 20.0
     catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.6
   facets:
     access_clarity: 61.7
     contract_governance: 35.6
     contract_quality: 64.9
-    developer_ergonomics: 35.7
+    developer_ergonomics: 43.5
     discoverability: 86.7
     operational_transparency: 45.2
   needs_work:
@@ -325,12 +359,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/lindo-ai/lindo-ai-2026-12-08T224745.png
 security:
 - kind: domain-security
   name: lindo.ai Domain Security

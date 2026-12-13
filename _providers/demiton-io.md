@@ -24,6 +24,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 3
 apis:
 - description: The Demiton API is the platform's REST interface for programmatic access, exposing the same registers, workflow runs and reports visible in the app. It is available on the Baseline tier and authentica
@@ -828,7 +830,7 @@ plans:
 - name: Demiton Plans Pricing
   plan_count: 5
   slug: demiton-io-plans-pricing
-random_paper: 25
+random_paper: 5
 rate_limits:
 - limit_count: 0
   name: Demiton Rate Limits
@@ -840,7 +842,7 @@ scopes:
   summary_line: 3 scopes
 score:
   band: developing
-  composite: 49.5
+  composite: 46.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -849,9 +851,9 @@ score:
       mean: 15.1
       score: 37.3
       weight: 0.15
-    base: 46.14
+    base: 42.82
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.47
+    uncapped: 46.15
   coverage:
     artifact_dirs: 29
     catalog_earned: 55.4
@@ -859,21 +861,21 @@ score:
     catalog_gap: 59.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: -3.3
   facets:
-    access_clarity: 80.9
+    access_clarity: 70.2
     contract_governance: 18.2
     contract_quality: 8.6
-    developer_ergonomics: 54.8
+    developer_ergonomics: 53.5
     discoverability: 81.7
-    operational_transparency: 50.0
+    operational_transparency: 42.9
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 48.2
+  previous_composite: 49.5
   provenance:
     conformance: first-party
     mcp: first-party
@@ -883,8 +885,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 37.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

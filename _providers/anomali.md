@@ -20,6 +20,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -43,7 +45,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 38.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 3
 apis:
 - description: REST API for the Anomali ThreatStream Threat Intelligence Platform — manage threat intelligence, observables, investigations, imports, and integrations. Authentication uses an apikey credential in the
@@ -59,6 +61,11 @@ apis:
   slug: anomali-api
 artifact_total: 14
 common:
+- group: other
+  href: https://artifacts.apis.io/anomali/capabilities/anomali-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/anomali-capability-edges.yml
 - group: operate
   href: https://artifacts.apis.io/anomali/lifecycle/anomali-lifecycle.yml
   title: ''
@@ -275,7 +282,7 @@ overview: 'Anomali is listed with 3 APIs on the [APIs.io](https://apis.io/) netw
   The Anomali catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Anomali''s developer surface includes authentication, engineering blog, support, documentation, API reference, getting-started guide, changelog, and 33 more developer resources.'
+  Anomali''s developer surface includes authentication, engineering blog, support, documentation, API reference, getting-started guide, changelog, and 34 more developer resources.'
 random_paper: 9
 rate_limits:
 - limit_count: 6
@@ -310,11 +317,11 @@ score:
       mean: 15.1
       score: 40.2
       weight: 0.15
-    base: 44.38
+    base: 44.35
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.15
+    uncapped: 48.11
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 31
     catalog_earned: 71.0
     catalog_earned_first_party: 12.0
     catalog_gap: 44.0
@@ -324,15 +331,15 @@ score:
   facets:
     access_clarity: 29.8
     contract_governance: 19.7
-    contract_quality: 22.2
-    developer_ergonomics: 54.8
+    contract_quality: 23.1
+    developer_ergonomics: 53.5
     discoverability: 93.3
     operational_transparency: 78.6
   previous_composite: 48.1
   provenance:
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 1
       marker_coverage: 100.0
       total: 1
@@ -343,8 +350,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

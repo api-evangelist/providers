@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: REST API for sending and receiving Bitcoin/Lightning payments. Manage wallets, create send/receive payments (BOLT11, on-chain, BIP21), lock BTC/USD exchange rates with quotes, view lines of credit, an
@@ -258,6 +260,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/voltage-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/voltagecloud/agent-skills
 created: '2026-07-17'
 description: Voltage is Bitcoin and Lightning Network money infrastructure that lets financial platforms send and receive instant, permissionless payments at scale. Its Payments API (voltageapi.com/v1) exposes wallets, payments, quotes, and lines of credit for BTC and USD settlement, backed either by a Voltage-managed line of credit or your own Lightning node. Voltage also runs managed Lightning node infrastructure (LND, Core Lightning, BTCPay Server) with macaroon-based access, webhooks for real-time payment events, a Mutinynet staging sandbox, and built-in OFAC/compliance risk screening via Amboss Reflex. The platform is SOC 2 Type II and NMLS compliant.
 finops:
@@ -280,15 +286,15 @@ overview: 'Voltage is listed with 1 API on the [APIs.io](https://apis.io/) netwo
   The Voltage catalog on APIs.io includes 2 event-driven AsyncAPI specifications.
 
 
-  Voltage''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 36 more developer resources.'
+  Voltage''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 37 more developer resources.'
 plans:
 - name: Voltage Plans Pricing
   plan_count: 0
   slug: voltage-plans-pricing
-random_paper: 0
+random_paper: 26
 score:
   band: strong
-  composite: 54.9
+  composite: 55.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -297,9 +303,9 @@ score:
       mean: 19.5
       score: 32.1
       weight: 0.15
-    base: 53.0
+    base: 53.08
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.89
+    uncapped: 54.97
   coverage:
     artifact_dirs: 31
     catalog_earned: 37.0
@@ -307,12 +313,12 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 57.4
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 80.4
+    developer_ergonomics: 80.8
     discoverability: 73.2
     operational_transparency: 47.6
   previous_composite: 54.9
@@ -326,8 +332,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 32.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

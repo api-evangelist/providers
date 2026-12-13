@@ -1,0 +1,174 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: served
+    cli: na
+    consent_identity: false
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: true
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    pagination_ratio: na
+    protected_resource_metadata: verified
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 18.3
+  scored_at: '2026-12-12'
+api_count: 1
+apis:
+- description: KloudGin provides data-driven solutions for utilities but does not expose a public API.
+  name: KloudGin API
+  slug: kloudgin-api
+artifact_total: 2
+common:
+- group: agent
+  href: https://artifacts.apis.io/kloudgin/llms/kloudgin-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/kloudgin-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/kloudgin/well-known/kloudgin-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/kloudgin-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/kloudgin/hosts/kloudgin-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/kloudgin-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/kloudgin/vendors/kloudgin-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/kloudgin-vendors.yml
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://kloudgin.com/privacy/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://kloudgin.com/news/storm-watch-blog/
+- group: other
+  title: ''
+  type: Leadership
+  url: https://kloudgin.com/leadership/
+- group: auth
+  href: https://artifacts.apis.io/kloudgin/security/kloudgin-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/kloudgin-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://kloudgin.com/
+coverage:
+  checked: '2026-12-05'
+  detail: KloudGin's website provides no public API documentation or contract.
+  evidence:
+  - status: unreachable
+    url: https://api.kloudgin.com/openapi.json
+  reason: no-developer-program
+  state: none
+created: '2026-12-05'
+description: KloudGin provides data-driven solutions for utility and public sector organizations, helping them automate compliance, safety, and asset management. Their platform offers tools for backflow prevention, 811 ticket automation, hydrant inspection, leak management, and digital construction project portfolio management, enabling utilities to improve operational efficiency and regulatory adherence.
+image: https://kloudgin.com/wp-content/uploads/2025/08/44038507-1752073670103-ee0bd65e524c2-scaled.jpg
+layout: provider
+modified: '2026-12-05'
+name: KloudGin
+nav: Providers
+network: true
+overview: KloudGin is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Utility, Data, Compliance, Asset Management, and Public Sector.
+random_paper: 21
+score:
+  band: minimal
+  composite: 7.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.75
+      facet: regulatory
+      mean: 13.2
+      score: 8.2
+      weight: 0.15
+    base: 8.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 7.74
+  coverage:
+    artifact_dirs: 9
+    catalog_earned: 32.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 83.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 8.5
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 0.0
+    discoverability: 67.9
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    mcp: derived
+  regulatory:
+    applies: true
+    matched_via: tags
+    regime: Energy & Utilities
+    regime_id: energy_utilities
+    score: 8.2
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+screenshot: https://apis.io/screenshots/kloudgin/kloudgin-2026-12-08T223035.png
+security:
+- kind: domain-security
+  name: KloudGin Domain Security
+  slug: kloudgin-domain-security
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+slug: kloudgin
+tags:
+- Utility
+- Data
+- Compliance
+- Asset Management
+- Public Sector
+website: https://kloudgin.com/
+---

@@ -4,10 +4,10 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Free · Self-serve signup
-  onboarding: self-serve
+  label: Free · Open access
+  onboarding: open
   pricing: free
-  public: false
+  public: true
   source:
   - plans
   - authentication
@@ -16,13 +16,14 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-native
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.9
-  scored_at: '2026-11-28'
+  score: 38.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -70,54 +72,129 @@ apis:
   conformant_ops: 0
   description: The technical details of an endpoint that can be used for electronic services.
   name: Jefferson Health Endpoint API
+  phrasing_intents:
+  - id: getEndpoint
+    intent: Search Endpoint resources
+    question: Which endpoints are registered for an organization?
+  - id: getEndpointSearch
+    intent: Search Endpoint resources using the search interaction
+    question: Can I search endpoints with the search interaction?
+  phrasing_ops: 2
   slug: jefferson-health-endpoint-api
 - baseURL: https://providerfhirapi.healthpartnersplans.com
   baseurl_source: declared
   conformant_ops: 0
   description: Details and position information for a physical place.
   name: Jefferson Health Location API
+  phrasing_intents:
+  - id: getLocation
+    intent: Search healthcare locations
+    question: Which Jefferson Health locations are in a given city?
+  - id: getLocationSearch
+    intent: Search healthcare locations via _search
+    question: Can I search locations by postal code using the _search endpoint?
+  phrasing_ops: 2
   slug: jefferson-health-location-api
 - baseURL: https://providerfhirapi.healthpartnersplans.com
   baseurl_source: declared
   conformant_ops: 0
   description: A formally or informally recognized grouping of people or organizations.
   name: Jefferson Health Organization API
+  phrasing_intents:
+  - id: getOrganizationById
+    intent: Get one organization
+    question: How do I look up a single healthcare organization by ID?
+  - id: getOrganization
+    intent: Search organizations
+    question: Which hospitals or clinics are in a given area?
+  - id: getOrganizationSearch
+    intent: Search organizations via _search
+    question: Is there a _search endpoint for organizations?
+  phrasing_ops: 3
   slug: jefferson-health-organization-api
 - baseURL: https://providerfhirapi.healthpartnersplans.com
   baseurl_source: declared
   conformant_ops: 0
   description: A person who is directly or indirectly involved in the provisioning of healthcare.
   name: Jefferson Health Practitioner API
+  phrasing_intents:
+  - id: getPractitionerById
+    intent: Get a practitioner
+    question: How do I look up a single doctor's profile by ID?
+  - id: getPractitioner
+    intent: Search practitioners by name
+    question: How do I find a doctor by last name?
+  - id: getPractitionerSearch
+    intent: Search practitioners with _search
+    question: Is there a _search endpoint for practitioners?
+  phrasing_ops: 3
   slug: jefferson-health-practitioner-api
 - baseURL: https://fhir.jefferson.edu/FHIRProxy/api/FHIR/DSTU2
   baseurl_source: declared
   conformant_ops: 0
   description: The OrganizationAffiliation FHIR resource type
   name: Jefferson Health Organization Affiliation API
+  phrasing_intents:
+  - id: getOrganizationAffiliation
+    intent: Find an organization's affiliations
+    question: Which organizations participate in a given specialty?
+  - id: getOrganizationAffiliationSearch
+    intent: Search organization affiliations
+    question: How do I search affiliations by specialty and role?
+  phrasing_ops: 2
   slug: jefferson-health-organizationaffiliation-api
 - baseURL: https://fhir.jefferson.edu/FHIRProxy/api/FHIR/DSTU2
   baseurl_source: declared
   conformant_ops: 0
   description: Server-level operations
   name: Jefferson Health System Level Operations API
+  phrasing_intents:
+  - id: getMetadata
+    intent: Get the server capability statement
+    question: What FHIR capabilities does the server advertise?
+  phrasing_ops: 1
   slug: jefferson-health-system-level-operations-api
 - baseURL: https://fhir.jefferson.edu/FHIRProxy/api/FHIR/DSTU2
   baseurl_source: declared
   conformant_ops: 0
   description: The HealthcareService FHIR resource type
   name: Jefferson Health Healthcare Service API
+  phrasing_intents:
+  - id: getHealthcareService
+    intent: Search HealthcareService resources
+    question: Which healthcare services are available in a given location?
+  - id: getHealthcareServiceSearch
+    intent: Search HealthcareService resources via _search
+    question: Is there a _search endpoint for healthcare services?
+  phrasing_ops: 2
   slug: jefferson-health-healthcare-service-api
 - baseURL: https://fhir.jefferson.edu/FHIRProxy/api/FHIR/DSTU2
   baseurl_source: declared
   conformant_ops: 0
   description: The InsurancePlan FHIR resource type
   name: Jefferson Health Insurance Plan API
+  phrasing_intents:
+  - id: getInsurancePlan
+    intent: Search insurance plans
+    question: Which health plans are offered in a given coverage area?
+  - id: getInsurancePlanSearch
+    intent: Search insurance plans via the search endpoint
+    question: Is there a separate search endpoint for insurance plans?
+  phrasing_ops: 2
   slug: jefferson-health-insurance-plan-api
 - baseURL: https://fhir.jefferson.edu/FHIRProxy/api/FHIR/DSTU2
   baseurl_source: declared
   conformant_ops: 0
   description: The PractitionerRole FHIR resource type
   name: Jefferson Health Practitioner Role API
+  phrasing_intents:
+  - id: getPractitionerRole
+    intent: Search practitioner roles
+    question: Which practitioners can perform a given role at an organization?
+  - id: getPractitionerRoleSearch
+    intent: Search practitioner roles with the search interaction
+    question: Is there a search interaction for practitioner roles?
+  phrasing_ops: 2
   slug: jefferson-health-practitioner-role-api
 artifact_total: 58
 collections:
@@ -513,7 +590,7 @@ plans:
 - name: Jefferson Health Plans Pricing
   plan_count: 4
   slug: jefferson-health-plans-pricing
-random_paper: 25
+random_paper: 13
 rate_limits:
 - limit_count: 0
   name: Jefferson Health Rate Limits
@@ -573,7 +650,7 @@ scopes:
   summary_line: 15 scopes · authorizationCode
 score:
   band: strong
-  composite: 59.5
+  composite: 60.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -582,9 +659,9 @@ score:
       mean: 12.1
       score: 43.0
       weight: 0.15
-    base: 54.89
+    base: 55.33
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.52
+    uncapped: 59.96
   coverage:
     artifact_dirs: 42
     catalog_earned: 71.8
@@ -592,12 +669,12 @@ score:
     catalog_gap: 43.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
     access_clarity: 70.2
     contract_governance: 35.6
-    contract_quality: 63.0
-    developer_ergonomics: 58.9
+    contract_quality: 65.8
+    developer_ergonomics: 57.6
     discoverability: 75.0
     operational_transparency: 11.9
   jurisdiction:
@@ -614,8 +691,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 33.3
-      total: 27
+      marker_coverage: 100.0
+      total: 9
     mcp: derived
     skills: derived
   regulatory:
@@ -624,8 +701,8 @@ score:
     regime: Health
     regime_id: health
     score: 43.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

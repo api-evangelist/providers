@@ -15,8 +15,9 @@ agent_readiness:
     agent_card: false
     agent_skills: false
     agentic_access: false
-    agentic_commerce: false
+    agentic_commerce: platform
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,19 +32,42 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-28'
+  score: 4.4
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 1
 common:
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.essity.com/terms-and-conditions
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.essity.com/privacy-policy
+- group: agent
+  href: https://artifacts.apis.io/essity/well-known/essity-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/essity-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/essity/hosts/essity-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/essity-hosts.yml
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.essity.com/company/corporate-governance/management
 - group: company
   title: ''
   type: Blog
@@ -57,10 +81,6 @@ common:
   title: ''
   type: Website
   url: https://www.essity.com
-- group: company
-  title: ''
-  type: AboutUs
-  url: https://www.essity.com/this-is-essity/
 - group: other
   title: ''
   type: Brands
@@ -93,22 +113,6 @@ common:
   title: ''
   type: Innovation
   url: https://www.essity.com/innovation/
-- group: other
-  title: ''
-  type: Suppliers
-  url: https://www.essity.com/suppliers/
-- group: operate
-  title: ''
-  type: ContactUs
-  url: https://www.essity.com/contact/
-- group: commercial
-  title: ''
-  type: PrivacyPolicy
-  url: https://www.essity.com/cookies-and-privacy-policy/
-- group: commercial
-  title: ''
-  type: TermsOfService
-  url: https://www.essity.com/legal-information/
 - group: company
   title: ''
   type: LinkedIn
@@ -237,6 +241,18 @@ common:
   title: ''
   type: BrandSite
   url: https://www.tomorganic.com.au
+coverage:
+  checked: '2026-12-08'
+  detail: No public OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contracts were found despite probing known API hosts and the documented Modibodi API page returned 404.
+  evidence:
+  - status: 200
+    url: https://api.co.uk/openapi.json
+  - status: 503
+    url: https://api.essity.com/openapi.json
+  - status: 404
+    url: https://www.modibodi.com/api
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-05-23'
 description: 'Essity is a Swedish-headquartered global hygiene and health company operating across four business areas: Health & Medical, Personal Care, Consumer Tissue, and Professional Hygiene. The company is listed on Nasdaq Stockholm (ESSITY) and owns roughly 40 brands including TENA (incontinence care), Tork (professional hygiene), Libero (baby diapers), Libresse / Bodyform / Nana / Saba / Nuvenia / Libra (feminine care), Modibodi and Knix (period underwear), JOBST (compression hosiery), Leukoplast (adhesive bandages), Cutimed, Sorbact, Hydrofera and Actimove (wound care, sports medicine, orthopedic supports), Delta-Cast (casting), and consumer tissue brands Lotus, Zewa, Tempo, Cushelle, Plenty, Velvet, Regio, Sorbent and Purex. No public developer-facing APIs or developer portal have been identified for Essity; this repository tracks corporate, brand, sustainability, investor, and integration surfaces for ongoing API discovery. The company''s Tork brand ships a connected washroom data
   platform — Tork Vision Cleaning — which is the closest thing to a public data surface in the portfolio.'
@@ -250,10 +266,10 @@ overview: 'Essity is profiled on the [APIs.io](https://apis.io/) network. Tagged
 
 
   Essity''s developer surface includes engineering blog, product news, and 46 more developer resources.'
-random_paper: 23
+random_paper: 1
 score:
   band: minimal
-  composite: 4.3
+  composite: 4.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -262,23 +278,23 @@ score:
       mean: 12.1
       score: 0.0
       weight: 0.15
-    base: 6.1
+    base: 6.26
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 4.29
+    uncapped: 4.45
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
-    discoverability: 50.0
+    developer_ergonomics: 2.3
+    discoverability: 51.8
     operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -289,15 +305,16 @@ score:
     - europe
     - nordics
   previous_composite: 4.3
-  provenance: null
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

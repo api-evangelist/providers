@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: McDonald's does not expose a public, self-service API. Ordering, delivery integration, menu data, loyalty, and restaurant information flow through bilateral partner integrations rather than open devel
@@ -49,6 +51,26 @@ apis:
   slug: mcdonalds-api
 artifact_total: 5
 common:
+- group: agent
+  href: https://artifacts.apis.io/mcdonalds/llms/mcdonalds-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/mcdonalds-llms.txt
+- group: other
+  href: https://artifacts.apis.io/mcdonalds/hosts/mcdonalds-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/mcdonalds-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/mcdonalds/integrations/mcdonalds-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/mcdonalds-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/mcdonalds/vendors/mcdonalds-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/mcdonalds-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/mcdonalds/security/mcdonalds-domain-security.yml
   title: ''
@@ -100,7 +122,7 @@ network: true
 overview: 'McDonald''s is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Delivery, Fast Food, Loyalty, Mobile Ordering, and Ordering.
 
 
-  McDonald''s'' developer surface includes engineering blog and 6 more developer resources.'
+  McDonald''s'' developer surface includes engineering blog and 10 more developer resources.'
 plans:
 - name: McDonald's Plans Pricing
   plan_count: 1
@@ -121,14 +143,14 @@ press:
 - date: ''
   title: McDonald's is experimenting with AI in ways that could ...
   url: https://www.facebook.com/masslive/posts/mcdonalds-is-experimenting-with-ai-in-ways-that-could-change-your-drive-thru-exp/1330329255807686/
-random_paper: 13
+random_paper: 25
 rate_limits:
 - limit_count: 1
   name: McDonald's Rate Limits
   slug: mcdonalds-rate-limits
 score:
   band: minimal
-  composite: 5.4
+  composite: 6.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -137,23 +159,23 @@ score:
       mean: 15.1
       score: 0.0
       weight: 0.15
-    base: 7.67
+    base: 8.37
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 5.41
+    uncapped: 6.11
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 15
     catalog_earned: 36.0
     catalog_earned_first_party: 0.0
     catalog_gap: 79.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.7
   facets:
     access_clarity: 4.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
-    discoverability: 57.1
+    developer_ergonomics: 2.3
+    discoverability: 64.3
     operational_transparency: 4.8
   previous_composite: 5.4
   provenance: null
@@ -163,8 +185,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
@@ -175,7 +197,7 @@ security:
 - kind: domain-security
   name: McDonald's Domain Security
   slug: mcdonalds-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 slug: mcdonalds
 tags:
 - Delivery

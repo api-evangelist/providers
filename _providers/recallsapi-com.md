@@ -19,15 +19,16 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: documented
     error_semantics: verified
     event_surface_described: false
     idempotency: false
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 39.2
-  scored_at: '2026-11-28'
+  score: 42.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
@@ -60,76 +62,196 @@ apis:
   baseurl_source: declared
   description: The Account API from recallsapi-com — 1 operation(s) for account.
   name: recallsapi-com Account API
+  phrasing_intents:
+  - id: account
+    intent: Check my plan, limits and usage
+    question: What plan am I on and what are my limits?
+  phrasing_ops: 1
   slug: recallsapi-com-account-api
 - baseURL: https://api.recallsapi.com
   baseurl_source: declared
   description: The Alerts API from recallsapi-com — 1 operation(s) for alerts.
   name: recallsapi-com Alerts API
+  phrasing_intents:
+  - id: unsubscribePage
+    intent: Open the alert unsubscribe confirmation page
+    question: How do I open the page that confirms I'm unsubscribing from alert emails?
+  - id: unsubscribe
+    intent: Unsubscribe from a catalog's alert emails
+    question: How do I stop getting alert emails for a catalog without deleting the catalog?
+  phrasing_ops: 2
   slug: recallsapi-com-alerts-api
 - baseURL: https://api.recallsapi.com
   baseurl_source: declared
   description: The Billing API from recallsapi-com — 2 operation(s) for billing.
   name: recallsapi-com Billing API
+  phrasing_intents:
+  - id: checkout
+    intent: Start a paid plan checkout
+    question: How do I sign up for a paid plan through Stripe Checkout?
+  - id: billingPortal
+    intent: Open the customer billing portal
+    question: How do I open the customer portal to manage my subscription?
+  phrasing_ops: 2
   slug: recallsapi-com-billing-api
 - baseURL: https://api.recallsapi.com
   baseurl_source: declared
   description: The Catalogs API from recallsapi-com — 7 operation(s) for catalogs.
   name: recallsapi-com Catalogs API
+  phrasing_intents:
+  - id: listCatalogs
+    intent: List my monitored catalogs
+    question: Which recall catalogs am I monitoring?
+  - id: createCatalog
+    intent: Create a monitored recall catalog
+    question: How do I start monitoring a new product recall catalog?
+  - id: addItems
+    intent: Add or replace items in a catalog
+    question: How do I upload my product SKUs to a catalog?
+  - id: listItems
+    intent: List items in a catalog
+    question: What SKUs are in my recall catalog?
+  - id: listMatches
+    intent: List recall matches for a catalog
+    question: Which recalls match the products in my catalog?
+  - id: listCatalogSignals
+    intent: List early-warning signals for a catalog
+    question: What early-warning signals apply to my catalog?
+  - id: dismissCatalogSignal
+    intent: Dismiss an early-warning signal
+    question: How do I dismiss a signal that doesn't apply to my products?
+  - id: updateCatalogAlertEmail
+    intent: Change a catalog's alert email
+    question: Can I change the email that gets recall alerts for a catalog?
+  phrasing_ops: 10
   slug: recallsapi-com-catalogs-api
 - baseURL: https://api.recallsapi.com
   baseurl_source: declared
   description: The Check API from recallsapi-com — 2 operation(s) for check.
   name: recallsapi-com Check API
+  phrasing_intents:
+  - id: checkProduct
+    intent: Check whether a product is recalled
+    question: Is this brand-new baby bottle on my shelf actually recalled?
+  - id: checkProducts
+    intent: Check up to 100 products at once
+    question: Can I check a whole shopping list of products for recalls in one request?
+  phrasing_ops: 2
   slug: recallsapi-com-check-api
 - baseURL: https://api.recallsapi.com
   baseurl_source: declared
   description: The Credits API from recallsapi-com — 2 operation(s) for credits.
   name: recallsapi-com Credits API
+  phrasing_intents:
+  - id: creditTopup
+    intent: Buy prepaid x402 credit
+    question: How do I buy prepaid x402 credit for my agents?
+  - id: creditBalance
+    intent: Check a prepaid x402 credit balance
+    question: How much prepaid x402 credit is left on my token?
+  phrasing_ops: 2
   slug: recallsapi-com-credits-api
 - baseURL: https://api.recallsapi.com
   baseurl_source: declared
   conformant_ops: 0
   description: The Health API from recallsapi-com — 1 operation(s) for health.
   name: recallsapi-com Health API
+  phrasing_intents:
+  - id: health
+    intent: Check freshness of recall sources
+    question: How fresh are the recall records from each agency source?
+  phrasing_ops: 1
   slug: recallsapi-com-health-api
 - baseURL: https://api.recallsapi.com
   baseurl_source: declared
   description: The Keys API from recallsapi-com — 1 operation(s) for keys.
   name: recallsapi-com Keys API
+  phrasing_intents:
+  - id: createKey
+    intent: Get a free API key
+    question: How do I get a free API key for recallsapi.com?
+  phrasing_ops: 1
   slug: recallsapi-com-keys-api
 - baseURL: https://api.recallsapi.com
   baseurl_source: declared
   description: The Mcp API from recallsapi-com — 1 operation(s) for mcp.
   name: recallsapi-com MCP API
+  phrasing_intents:
+  - id: mcp
+    intent: Connect to the MCP server
+    question: How do I stream MCP data over HTTP with JSON responses?
+  phrasing_ops: 1
   slug: recallsapi-com-mcp-api
 - baseURL: https://api.recallsapi.com
   baseurl_source: declared
   description: The Recalls API from recallsapi-com — 2 operation(s) for recalls.
   name: recallsapi-com Recalls API
+  phrasing_intents:
+  - id: searchRecalls
+    intent: Search product recalls
+    question: Which food or drug recalls match a keyword?
+  - id: getRecall
+    intent: Get one recall with identifiers
+    question: What identifiers are on a specific recall?
+  phrasing_ops: 2
   slug: recallsapi-com-recalls-api
 - baseURL: https://api.recallsapi.com
   baseurl_source: declared
   description: The Receipts API from recallsapi-com — 2 operation(s) for receipts.
   name: recallsapi-com Receipts API
+  phrasing_intents:
+  - id: getReceipt
+    intent: Get a stored check receipt
+    question: Where can I see the receipt a check returned for a product?
+  - id: verifyReceipt
+    intent: Verify a receipt signature
+    question: How do I check that a receipt was really issued by recallsapi.com?
+  phrasing_ops: 2
   slug: recallsapi-com-receipts-api
 - baseURL: https://api.recallsapi.com
   baseurl_source: declared
   description: The Signals API from recallsapi-com — 2 operation(s) for signals.
   name: recallsapi-com Signals API
+  phrasing_intents:
+  - id: searchSignals
+    intent: Search early-warning signals
+    question: What investigations, violation notices or Prop 65 filings have been issued?
+  - id: getSignal
+    intent: Get one early-warning signal
+    question: What identifiers are on a specific signal?
+  phrasing_ops: 2
   slug: recallsapi-com-signals-api
 - baseURL: https://api.recallsapi.com
   baseurl_source: declared
   description: The Vehicles API from recallsapi-com — 2 operation(s) for vehicles.
   name: recallsapi-com Vehicles API
+  phrasing_intents:
+  - id: checkVin
+    intent: Check NHTSA recall campaigns for a VIN
+    question: Has my car been recalled by NHTSA?
+  - id: checkVehicle
+    intent: Check recall campaigns for a vehicle
+    question: Has there been an NHTSA recall campaign for my car's VIN?
+  phrasing_ops: 2
   slug: recallsapi-com-vehicles-api
 - baseURL: https://api.recallsapi.com
   baseurl_source: declared
   conformant_ops: 1
   description: The .well Known API from recallsapi-com — 1 operation(s) for .well known.
   name: recallsapi-com .well Known API
+  phrasing_intents:
+  - id: receiptKeys
+    intent: Get the public keys for receipt signatures
+    question: Where do I get the public keys to verify signed receipts?
+  phrasing_ops: 1
   slug: recallsapi-com-well-known-api
-artifact_total: 29
+artifact_total: 28
 common:
+- group: other
+  href: https://artifacts.apis.io/recallsapi-com/capabilities/recallsapi-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/recallsapi-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/recallsapi-com/agentic-access/recallsapi-com-agentic-access.yml
   title: ''
@@ -333,12 +455,12 @@ overview: 'recallsapi-com publishes 1 API contract, indexed on the [APIs.io](htt
   The recallsapi-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  recallsapi-com''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, support, signup flow, and 30 more developer resources.'
+  recallsapi-com''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, support, signup flow, and 31 more developer resources.'
 plans:
 - name: recallsapi-com Plans Pricing
   plan_count: 4
   slug: recallsapi-com-plans-pricing
-random_paper: 16
+random_paper: 20
 rate_limits:
 - limit_count: 0
   name: recallsapi-com Rate Limits
@@ -356,21 +478,16 @@ rules:
     info: 1
     warn: 2
   slug: recallsapi-com-rules
-scopes:
-- name: recallsapi-com Scopes
-  scope_count: 0
-  slug: recallsapi-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 58.7
+  composite: 57.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.77
+      contribution: 2.3
       facet: regulatory
       mean: 15.1
-      score: 40.2
+      score: 30.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -378,22 +495,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 55.63
+    base: 55.39
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.69
+    uncapped: 56.98
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 39
     catalog_earned: 63.8
     catalog_earned_first_party: 12.0
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.7
   facets:
     access_clarity: 74.5
     contract_governance: 22.0
     contract_quality: 65.3
-    developer_ergonomics: 51.7
+    developer_ergonomics: 50.5
     discoverability: 83.3
     operational_transparency: 23.8
   needs_work:
@@ -418,9 +535,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 30.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

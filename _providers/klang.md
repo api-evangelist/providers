@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 10.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: The OpenID Connect and OAuth 2.0 provider behind SEED player accounts. Klang publishes no documentation for it; this entry is recorded from the public discovery documents at seed.game and login.seed.g
@@ -162,7 +164,7 @@ overview: 'Klang Games is listed with 1 API on the [APIs.io](https://apis.io/) n
 
 
   Klang Games'' developer surface includes engineering blog, support, signup flow, authentication, and 18 more developer resources.'
-random_paper: 5
+random_paper: 21
 scopes:
 - name: Klang Games Scopes
   scope_count: 5
@@ -179,9 +181,9 @@ score:
       mean: 15.1
       score: 28.4
       weight: 0.15
-    base: 22.65
+    base: 22.57
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 24.65
+    uncapped: 24.57
   coverage:
     artifact_dirs: 16
     catalog_earned: 37.0
@@ -194,7 +196,7 @@ score:
     access_clarity: 42.6
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 19.0
+    developer_ergonomics: 18.6
     discoverability: 73.2
     operational_transparency: 19.0
   jurisdiction:
@@ -214,8 +216,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

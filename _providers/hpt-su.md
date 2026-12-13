@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Provides searchable vehicle documentation via a web interface and API.
@@ -52,6 +54,11 @@ apis:
   slug: hpt-su-api
 artifact_total: 12
 common:
+- group: other
+  href: https://artifacts.apis.io/hpt-su/capabilities/hpt-su-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/hpt-su-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/hpt-su/plans/hpt-su-plans-pricing.yml
   title: ''
@@ -171,12 +178,12 @@ overview: 'HPT.SU is listed with 2 APIs on the [APIs.io](https://apis.io/) netwo
   The HPT.SU catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  HPT.SU''s developer surface includes pricing, engineering blog, API reference, documentation, and 12 more developer resources.'
+  HPT.SU''s developer surface includes pricing, engineering blog, API reference, documentation, and 13 more developer resources.'
 plans:
 - name: HPT.SU Plans Pricing
   plan_count: 9
   slug: hpt-su-plans-pricing
-random_paper: 11
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 78
@@ -201,11 +208,11 @@ score:
       mean: 15.1
       score: 14.7
       weight: 0.15
-    base: 27.2
+    base: 27.12
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.14
+    uncapped: 27.06
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 19
     catalog_earned: 69.8
     catalog_earned_first_party: 12.0
     catalog_gap: 45.3
@@ -216,7 +223,7 @@ score:
     access_clarity: 42.6
     contract_governance: 22.0
     contract_quality: 26.1
-    developer_ergonomics: 19.0
+    developer_ergonomics: 18.6
     discoverability: 57.1
     operational_transparency: 0.0
   needs_work:
@@ -240,13 +247,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 14.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/hpt-su/hpt-su-2026-12-08T215211.png
 security:
 - kind: domain-security
   name: HPT.SU Domain Security

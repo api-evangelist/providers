@@ -1,9 +1,9 @@
 ---
 access_model:
-  confidence: medium
-  label: Paid
+  confidence: low
+  label: Unknown
   onboarding: unknown
-  pricing: paid
+  pricing: unknown
   public: false
   source:
   - plans
@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.4
-  scored_at: '2026-11-28'
+  score: 25.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -84,7 +86,7 @@ apis:
   slug: deepseek-user-api
 - baseURL: https://api.deepseek.com
   baseurl_source: declared
-  description: The Chat Completions API from DeepSeek — 1 operation(s) for chat completions.
+  description: The Chat Completions API from DeepSeek, for chat completions.
   name: DeepSeek Chat Completions API
   phrasing_intents:
   - id: createChatCompletion
@@ -92,7 +94,7 @@ apis:
     question: How do I get a model reply to a chat I'm sending?
   phrasing_ops: 1
   slug: deepseek-chat-completions-api
-artifact_total: 25
+artifact_total: 26
 asyncapis:
 - description: AsyncAPI definition for the streaming surface of the DeepSeek API. DeepSeek exposes an OpenAI-compatible HTTP API. When the `stream` request parameter is set to `true`, the server upgrades the respons
   name: DeepSeek Streaming API (HTTP + SSE)
@@ -123,6 +125,80 @@ collections:
   name: DeepSeek User Balance API
   slug: open-deepseek-user-balance-api
 common:
+- group: operate
+  href: https://artifacts.apis.io/deepseek/rate-limits/deepseek-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/deepseek-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/deepseek/rules/deepseek-user-balance-api-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/deepseek-user-balance-api-rules.yml
+- group: design
+  href: https://artifacts.apis.io/deepseek/rules/deepseek-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/deepseek-rules.yml
+- group: design
+  href: https://artifacts.apis.io/deepseek/rules/deepseek-lists-models-api-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/deepseek-lists-models-api-rules.yml
+- group: design
+  href: https://artifacts.apis.io/deepseek/rules/deepseek-fim-completion-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/deepseek-fim-completion-rules.yml
+- group: design
+  href: https://artifacts.apis.io/deepseek/rules/deepseek-chat-completion-api-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/deepseek-chat-completion-api-rules.yml
+- group: design
+  href: https://artifacts.apis.io/deepseek/rules/deepseek-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/deepseek-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/deepseek/conformance/deepseek-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/deepseek-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/deepseek/overlays/deepseek-chat-completions-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/deepseek-chat-completions-api-phrasing-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/deepseek/hosts/deepseek-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/deepseek-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/deepseek/integrations/deepseek-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/deepseek-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/deepseek/vendors/deepseek-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/deepseek-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/deepseek/packages/deepseek-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/deepseek-packages.yml
+- group: build
+  href: https://artifacts.apis.io/deepseek/packages/deepseek-packages.yml
+  title: ''
+  type: Packages
+  url: packages/deepseek-packages.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://api-docs.deepseek.com/news/news261113/
 - group: other
   href: https://artifacts.apis.io/deepseek/capabilities/deepseek-capability-edges.yml
   title: ''
@@ -219,6 +295,22 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/deepseek-vocabulary.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/deepseek-ai/deepseek-harness
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/deepseek-ai/dsh-superagent-prototype
+coverage:
+  checked: '2026-12-08'
+  detail: OpenAPI spec requires authentication and returns 401 without an API key.
+  evidence:
+  - status: 401
+    url: https://api.deepseek.com/openapi.json
+  reason: auth-required
+  state: gated
 created: '2025-01-27'
 description: DeepSeek is an artificial intelligence company that provides advanced large language models accessible through an API that is compatible with the OpenAI and Anthropic SDKs. The DeepSeek API offers chat completions, fill-in-the-middle completions, function calling, JSON output, streaming, multi-turn conversations, context caching, and a thinking/reasoning mode for complex problem solving.
 finops:
@@ -243,15 +335,15 @@ network: true
 overview: 'DeepSeek publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Completions API, Models API, User API, and 1 more. Tagged areas include Artificial Intelligence, Chat, Chat Completions, LLM, and Reasoning.
 
 
-  The DeepSeek catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 5 Spectral governance rulesets.
+  The DeepSeek catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 6 Spectral governance rulesets.
 
 
-  DeepSeek''s developer surface includes engineering blog, authentication, documentation, pricing, FAQ, changelog, and 16 more developer resources.'
+  DeepSeek''s developer surface includes engineering blog, authentication, documentation, pricing, FAQ, changelog, and 33 more developer resources.'
 plans:
 - name: DeepSeek Plans Pricing
-  plan_count: 2
+  plan_count: 1
   slug: deepseek-plans-pricing
-random_paper: 6
+random_paper: 26
 rate_limits:
 - limit_count: 2
   name: DeepSeek Rate Limits
@@ -305,6 +397,18 @@ rules:
     info: 0
     warn: 2
   slug: deepseek-lists-models-api-rules
+- authorship: generated
+  effective_rule_count: 77
+  extends:
+  - spectral:oas
+  name: DeepSeek API Rules
+  rule_count: 36
+  severity_counts:
+    error: 34
+    hint: 0
+    info: 1
+    warn: 1
+  slug: deepseek-rules
 - authorship: unmarked
   effective_rule_count: 44
   extends:
@@ -319,7 +423,7 @@ rules:
   slug: deepseek-user-balance-api-rules
 score:
   band: developing
-  composite: 41.7
+  composite: 46.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -334,41 +438,43 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 42.47
+    base: 47.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.67
+    uncapped: 46.81
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 63.3
-    catalog_earned_first_party: 0.0
-    catalog_gap: 51.8
+    artifact_dirs: 32
+    catalog_earned: 70.0
+    catalog_earned_first_party: 8.0
+    catalog_gap: 45.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 5.1
   facets:
-    access_clarity: 36.2
-    contract_governance: 25.0
+    access_clarity: 48.9
+    contract_governance: 31.8
     contract_quality: 59.0
-    developer_ergonomics: 23.8
-    discoverability: 71.4
-    operational_transparency: 42.9
+    developer_ergonomics: 36.5
+    discoverability: 73.2
+    operational_transparency: 35.7
   previous_composite: 41.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 4
+    mcp: derived
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0

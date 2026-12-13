@@ -18,34 +18,36 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: half
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: verified
-    markdown_negotiation: na
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 49.9
-  scored_at: '2026-11-28'
+  score: 65.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 227
   human_in_the_loop: 5
@@ -53,7 +55,7 @@ agentic_access:
   operation_count: 428
   slug: incident-io-agentic-access
   summary_line: 428 operations · 227 acting · 5 human-in-the-loop
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://api.incident.io/v2
   baseurl_source: spec
@@ -1018,21 +1020,6 @@ apis:
   description: Create and manage escalation paths, and create, list, filter and respond to escalations. With incident.io On-call you can create escalation paths that describe how a page should be escalated to people
   name: Incident.io Escalations V2 API
   phrasing_intents:
-  - id: EscalationsV2#ListPaths
-    intent: List escalation paths
-    question: What escalation paths are configured for on-call paging?
-  - id: EscalationsV2#CreatePath
-    intent: Create an escalation path
-    question: How do I define how a page escalates over time?
-  - id: EscalationsV2#DestroyPath
-    intent: Archive an escalation path
-    question: How do I archive an escalation path I no longer use?
-  - id: EscalationsV2#ShowPath
-    intent: Show an escalation path
-    question: What does a particular escalation path look like?
-  - id: EscalationsV2#UpdatePath
-    intent: Update an escalation path
-    question: Can I change the nodes or working hours of an existing escalation path?
   - id: EscalationsV2#List
     intent: List escalations
     question: Who is currently being paged in my account?
@@ -1042,7 +1029,19 @@ apis:
   - id: EscalationsV2#CheckEscalationPermissions
     intent: Check who can acknowledge or snooze an escalation
     question: Which users are allowed to acknowledge an escalation?
-  phrasing_ops: 12
+  - id: EscalationsV2#ReassignEscalation
+    intent: Reassign an escalation to a new path or users
+    question: How do I send a page to the right people after it went to the wrong ones?
+  - id: EscalationsV2#RespondEscalation
+    intent: Acknowledge, decline or snooze an escalation
+    question: How do I acknowledge an escalation so it stops paging?
+  - id: EscalationsV2#Show
+    intent: Show an escalation
+    question: What is the current status of a specific escalation?
+  - id: EscalationsV2#CancelEscalation
+    intent: Cancel an escalation
+    question: How do I stop a page from continuing after an incident is resolved?
+  phrasing_ops: 7
   slug: incident-io-escalations-v2-api
 - baseURL: https://api.incident.io
   baseurl_source: spec
@@ -1835,7 +1834,66 @@ apis:
     question: How do I change the conditions or steps on an existing workflow?
   phrasing_ops: 5
   slug: incident-io-workflows-v2-api
-artifact_total: 147
+- baseURL: https://api.incident.io
+  baseurl_source: declared
+  description: Attach tickets, pull requests and links to an alert or alert group, so responders can find related work.
+  name: Incident.io Alert Attachments V2 API
+  slug: incident-io-alert-attachments-v2-api
+- baseURL: https://api.incident.io
+  baseurl_source: declared
+  description: 'Manage how alerts are grouped: each team''s grouping preference, and the organisation''s default. A team''s preference takes priority over the default grouping of every alert route its alerts match. The '
+  name: Incident.io Alert Grouping Preferences V3 API
+  slug: incident-io-alert-grouping-preferences-v3-api
+- baseURL: https://api.incident.io
+  baseurl_source: declared
+  description: 'Read and replace the alert rules in your account. Alert rules decide what happens to each alert: who is paged, where it is posted, and whether an incident is created. They are stored as sets: the orga'
+  name: Incident.io Alert Rules V3 API
+  slug: incident-io-alert-rules-v3-api
+- baseURL: https://api.incident.io
+  baseurl_source: declared
+  description: 'View and manage call routes: phone numbers your customers can call to reach whoever is on call. Use these endpoints to read how a route is configured, and to change who it pages, the language it speak'
+  name: Incident.io Call Routes V3 API
+  slug: incident-io-call-routes-v3-api
+- baseURL: https://api.incident.io
+  baseurl_source: declared
+  description: Create and manage reusable, parameterised escalation path templates. An escalation path template declares parameters and a binding-aware path. Escalation paths built from a template bind those paramet
+  name: Incident.io Escalation Path Templates V3 API
+  slug: incident-io-escalation-path-templates-v3-api
+- baseURL: https://api.incident.io
+  baseurl_source: declared
+  description: Create and manage escalation paths, and import them from external providers. An escalation path describes how a page should be escalated to people and schedules.
+  name: Incident.io Escalation Paths V2 API
+  slug: incident-io-escalation-paths-v2-api
+- baseURL: https://api.incident.io
+  baseurl_source: declared
+  description: Create and manage escalation paths, and import them from external providers. An escalation path describes how a page should be escalated to people and schedules. Its branches are on escalation urgency
+  name: Incident.io Escalation Paths V3 API
+  slug: incident-io-escalation-paths-v3-api
+- baseURL: https://api.incident.io
+  baseurl_source: declared
+  description: Create, list, filter and respond to escalations. Each escalation pages at an escalation urgency, which V3 returns as urgency.
+  name: Incident.io Escalations V3 API
+  slug: incident-io-escalations-v3-api
+- baseURL: https://api.incident.io
+  baseurl_source: declared
+  description: Manage the organisation glossary. The glossary is the organisation's own terms (service names, acronyms, internal jargon) and what they mean. AI features use it so they understand those terms wherever
+  name: Incident.io Glossary Entries V2 API
+  slug: incident-io-glossary-entries-v2-api
+- baseURL: https://api.incident.io
+  baseurl_source: declared
+  description: Record whether an incident.io resource is managed in the dashboard or by an external tool such as Terraform.
+  name: Incident.io Managed Resources V2 API
+  slug: incident-io-managed-resources-v2-api
+- baseURL: https://api.incident.io
+  baseurl_source: declared
+  description: Manage how each team's alerts are grouped, on every alert route. A team's grouping preference takes priority over the default grouping of any alert route its alerts match. A team without one groups by
+  name: Incident.io Team Grouping Preferences V3 API
+  slug: incident-io-team-grouping-preferences-v3-api
+artifact_total: 402
+asyncapis:
+- description: ''
+  name: Incident Io Webhooks
+  slug: incident-io-webhooks
 collections:
 - collection_type: open
   name: Incident.io Actions API
@@ -1916,6 +1974,172 @@ collections:
   name: Incident.io API
   slug: open-incident-io
 common:
+- group: design
+  href: https://artifacts.apis.io/incident-io/rules/incident-io-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/incident-io-rules.yml
+- group: design
+  href: https://artifacts.apis.io/incident-io/rules/incident-io-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/incident-io-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/incident-io/json-ld/incident-io-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/incident-io-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/incident-io/vocabulary/incident-io-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/incident-io-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/incident-io/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/incident-io/asyncapi/incident-io-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/incident-io-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/incident-io/data-model/incident-io-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/incident-io-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/incident-io/cli/incident-io-cli.yml
+  title: ''
+  type: CLI
+  url: cli/incident-io-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/incident-io/changelog/incident-io-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/incident-io-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/incident-io/conventions/incident-io-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/incident-io-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/incident-io/conventions/incident-io-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/incident-io-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/incident-io/errors/incident-io-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/incident-io-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/incident-io/conformance/incident-io-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/incident-io-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/incident-io/overlays/incident-io-actions-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/incident-io-actions-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/incident-io/llms/incident-io-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/incident-io-llms.txt
+- group: other
+  href: https://artifacts.apis.io/incident-io/a2a/incident-io-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/incident-io-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/incident-io/mcp/incident-io-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/incident-io-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/incident-io/well-known/incident-io-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/incident-io-security.txt
+- group: auth
+  href: https://artifacts.apis.io/incident-io/well-known/incident-io-mcp-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/incident-io-mcp-security.txt
+- group: auth
+  href: https://artifacts.apis.io/incident-io/well-known/incident-io-app-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/incident-io-app-security.txt
+- group: agent
+  href: https://artifacts.apis.io/incident-io/well-known/incident-io-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/incident-io-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/incident-io/hosts/incident-io-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/incident-io-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/incident-io/integrations/incident-io-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/incident-io-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/incident-io/vendors/incident-io-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/incident-io-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/incident-io/packages/incident-io-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/incident-io-packages.yml
+- group: build
+  href: https://artifacts.apis.io/incident-io/packages/incident-io-packages.yml
+  title: ''
+  type: Packages
+  url: packages/incident-io-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://incident.io/terms
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.incident.io
+- group: auth
+  title: ''
+  type: Security
+  url: https://incident.io/security
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://incident.io/privacy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://incident.io/pricing
+- group: other
+  title: ''
+  type: Leadership
+  url: https://incident.io/team/data
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://incident.io/changelog
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.incident.io/alerts/getting-started
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.incident.io/api-reference/introduction
 - group: commercial
   href: https://artifacts.apis.io/incident-io/plans/incident-io-plans-pricing.yml
   title: ''
@@ -1995,8 +2219,24 @@ common:
   title: ''
   type: Attestations
   url: compliance/incident-io-compliance.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/incident-io/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/incident-io/claude-skills
+coverage:
+  checked: '2026-12-09'
+  detail: API documentation is served as JavaScript-rendered pages, preventing easy machine-readable contract discovery.
+  evidence:
+  - status: 200
+    url: https://api-docs.incident.io
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-03-27'
-description: incident.io is an incident management platform that helps teams declare, manage, and learn from incidents.
+description: incident.io provides an AI‑powered software reliability platform that helps engineering teams investigate, respond to, and prevent incidents. The platform offers on‑call routing, automated investigations, incident response tools, and status pages for companies that need to maintain high availability.
 features:
 - 'Basic: free Slack/MS Teams native incident response'
 - 'Team: $15/user/mo annual + $10/user for on-call'
@@ -2024,16 +2264,738 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/incident-io.png
 json_schemas:
+- name: ActionsCreatePayloadV2
+  property_count: 3
+  slug: incident-io-actions-create-payload-v2
+- name: ActionsCreatePayloadV3
+  property_count: 3
+  slug: incident-io-actions-create-payload-v3
+- name: ActionsCreateResultV2
+  property_count: 1
+  slug: incident-io-actions-create-result-v2
+- name: ActionsCreateResultV3
+  property_count: 1
+  slug: incident-io-actions-create-result-v3
+- name: ActionsListResultV1
+  property_count: 1
+  slug: incident-io-actions-list-result-v1
+- name: ActionsListResultV2
+  property_count: 1
+  slug: incident-io-actions-list-result-v2
+- name: ActionsListResultV3
+  property_count: 2
+  slug: incident-io-actions-list-result-v3
+- name: ActionsShowResultV1
+  property_count: 1
+  slug: incident-io-actions-show-result-v1
+- name: ActionsShowResultV2
+  property_count: 1
+  slug: incident-io-actions-show-result-v2
+- name: ActionsShowResultV3
+  property_count: 1
+  slug: incident-io-actions-show-result-v3
+- name: ActionsUpdatePayloadV2
+  property_count: 3
+  slug: incident-io-actions-update-payload-v2
+- name: ActionsUpdatePayloadV3
+  property_count: 3
+  slug: incident-io-actions-update-payload-v3
+- name: ActionsUpdateResultV2
+  property_count: 1
+  slug: incident-io-actions-update-result-v2
+- name: ActionsUpdateResultV3
+  property_count: 1
+  slug: incident-io-actions-update-result-v3
+- name: AlertAttributesCreatePayloadV2
+  property_count: 5
+  slug: incident-io-alert-attributes-create-payload-v2
+- name: AlertAttributesCreateResultV2
+  property_count: 1
+  slug: incident-io-alert-attributes-create-result-v2
+- name: AlertAttributesListResultV2
+  property_count: 1
+  slug: incident-io-alert-attributes-list-result-v2
+- name: AlertAttributesShowResultV2
+  property_count: 1
+  slug: incident-io-alert-attributes-show-result-v2
+- name: AlertAttributesUpdatePayloadV2
+  property_count: 5
+  slug: incident-io-alert-attributes-update-payload-v2
+- name: AlertAttributesUpdateResultV2
+  property_count: 1
+  slug: incident-io-alert-attributes-update-result-v2
+- name: AlertEventsCreateHTTPPayloadV2
+  property_count: 6
+  slug: incident-io-alert-events-create-httppayload-v2
+- name: AlertEventsCreateHTTPResultV2
+  property_count: 3
+  slug: incident-io-alert-events-create-httpresult-v2
+- name: AlertNotesCreatePayloadV1
+  property_count: 3
+  slug: incident-io-alert-notes-create-payload-v1
+- name: AlertNotesCreateResultV1
+  property_count: 1
+  slug: incident-io-alert-notes-create-result-v1
+- name: AlertNotesListResultV1
+  property_count: 2
+  slug: incident-io-alert-notes-list-result-v1
+- name: AlertNotesShowResultV1
+  property_count: 1
+  slug: incident-io-alert-notes-show-result-v1
+- name: AlertNotesUpdatePayloadV1
+  property_count: 1
+  slug: incident-io-alert-notes-update-payload-v1
+- name: AlertNotesUpdateResultV1
+  property_count: 1
+  slug: incident-io-alert-notes-update-result-v1
+- name: AlertRoutesCreatePayloadV2
+  property_count: 14
+  slug: incident-io-alert-routes-create-payload-v2
+- name: AlertRoutesCreatePayloadV3
+  property_count: 11
+  slug: incident-io-alert-routes-create-payload-v3
+- name: AlertRoutesCreateResultV2
+  property_count: 1
+  slug: incident-io-alert-routes-create-result-v2
+- name: AlertRoutesCreateResultV3
+  property_count: 1
+  slug: incident-io-alert-routes-create-result-v3
+- name: AlertRoutesListResultV2
+  property_count: 2
+  slug: incident-io-alert-routes-list-result-v2
+- name: AlertRoutesListResultV3
+  property_count: 2
+  slug: incident-io-alert-routes-list-result-v3
+- name: AlertRoutesShowResultV2
+  property_count: 1
+  slug: incident-io-alert-routes-show-result-v2
+- name: AlertRoutesShowResultV3
+  property_count: 1
+  slug: incident-io-alert-routes-show-result-v3
+- name: AlertRoutesUpdatePayloadV2
+  property_count: 15
+  slug: incident-io-alert-routes-update-payload-v2
+- name: AlertRoutesUpdatePayloadV3
+  property_count: 12
+  slug: incident-io-alert-routes-update-payload-v3
+- name: AlertRoutesUpdateResultV2
+  property_count: 1
+  slug: incident-io-alert-routes-update-result-v2
+- name: AlertRoutesUpdateResultV3
+  property_count: 1
+  slug: incident-io-alert-routes-update-result-v3
+- name: AlertSourcesCreatePayloadV2
+  property_count: 14
+  slug: incident-io-alert-sources-create-payload-v2
+- name: AlertSourcesCreateResultV2
+  property_count: 1
+  slug: incident-io-alert-sources-create-result-v2
+- name: AlertSourcesListResultV2
+  property_count: 1
+  slug: incident-io-alert-sources-list-result-v2
+- name: AlertSourcesShowResultV2
+  property_count: 1
+  slug: incident-io-alert-sources-show-result-v2
+- name: AlertSourcesUpdatePayloadV2
+  property_count: 14
+  slug: incident-io-alert-sources-update-payload-v2
+- name: AlertSourcesUpdateResultV2
+  property_count: 1
+  slug: incident-io-alert-sources-update-result-v2
+- name: AlertsAddTagsResultV2
+  property_count: 1
+  slug: incident-io-alerts-add-tags-result-v2
+- name: AlertsListIncidentAlertsResultV2
+  property_count: 2
+  slug: incident-io-alerts-list-incident-alerts-result-v2
+- name: AlertsListResultV2
+  property_count: 2
+  slug: incident-io-alerts-list-result-v2
+- name: AlertsRemoveTagsResultV2
+  property_count: 1
+  slug: incident-io-alerts-remove-tags-result-v2
+- name: AlertsResolveResultV2
+  property_count: 1
+  slug: incident-io-alerts-resolve-result-v2
+- name: AlertsSetTagsResultV2
+  property_count: 1
+  slug: incident-io-alerts-set-tags-result-v2
+- name: AnnouncementRulesCreatePayloadV2
+  property_count: 10
+  slug: incident-io-announcement-rules-create-payload-v2
+- name: AnnouncementRulesCreateResultV2
+  property_count: 1
+  slug: incident-io-announcement-rules-create-result-v2
+- name: AnnouncementRulesListResultV2
+  property_count: 2
+  slug: incident-io-announcement-rules-list-result-v2
+- name: AnnouncementRulesShowResultV2
+  property_count: 1
+  slug: incident-io-announcement-rules-show-result-v2
+- name: AnnouncementRulesUpdatePayloadV2
+  property_count: 10
+  slug: incident-io-announcement-rules-update-payload-v2
+- name: AnnouncementRulesUpdateResultV2
+  property_count: 1
+  slug: incident-io-announcement-rules-update-result-v2
+- name: AnnouncementTemplatesCreatePayloadV2
+  property_count: 4
+  slug: incident-io-announcement-templates-create-payload-v2
+- name: AnnouncementTemplatesCreateResultV2
+  property_count: 1
+  slug: incident-io-announcement-templates-create-result-v2
+- name: AnnouncementTemplatesListResultV2
+  property_count: 1
+  slug: incident-io-announcement-templates-list-result-v2
+- name: AnnouncementTemplatesShowResultV2
+  property_count: 1
+  slug: incident-io-announcement-templates-show-result-v2
+- name: AnnouncementTemplatesUpdatePayloadV2
+  property_count: 4
+  slug: incident-io-announcement-templates-update-payload-v2
+- name: AnnouncementTemplatesUpdateResultV2
+  property_count: 1
+  slug: incident-io-announcement-templates-update-result-v2
+- name: APIKeysCreatePayloadV1
+  property_count: 5
+  slug: incident-io-apikeys-create-payload-v1
+- name: APIKeysCreateResultV1
+  property_count: 2
+  slug: incident-io-apikeys-create-result-v1
+- name: APIKeysListResultV1
+  property_count: 2
+  slug: incident-io-apikeys-list-result-v1
+- name: APIKeysRotateResultV1
+  property_count: 2
+  slug: incident-io-apikeys-rotate-result-v1
+- name: APIKeysShowResultV1
+  property_count: 1
+  slug: incident-io-apikeys-show-result-v1
+- name: APIKeysUpdatePayloadV1
+  property_count: 5
+  slug: incident-io-apikeys-update-payload-v1
+- name: CallRoutesCreateOptionPayloadV2
+  property_count: 3
+  slug: incident-io-call-routes-create-option-payload-v2
+- name: CallRoutesListResultV2
+  property_count: 2
+  slug: incident-io-call-routes-list-result-v2
+- name: CallRoutesShowResultV2
+  property_count: 1
+  slug: incident-io-call-routes-show-result-v2
+- name: CallRoutesUpdateOptionPayloadV2
+  property_count: 3
+  slug: incident-io-call-routes-update-option-payload-v2
+- name: CallRoutesUpdatePayloadV2
+  property_count: 5
+  slug: incident-io-call-routes-update-payload-v2
+- name: CallRoutesUpdateResultV2
+  property_count: 1
+  slug: incident-io-call-routes-update-result-v2
+- name: CallSessionsListResultV2
+  property_count: 2
+  slug: incident-io-call-sessions-list-result-v2
+- name: CallTranscriptEntriesListResultV2
+  property_count: 2
+  slug: incident-io-call-transcript-entries-list-result-v2
+- name: CatalogBulkUpdateEntriesPayloadV3
+  property_count: 3
+  slug: incident-io-catalog-bulk-update-entries-payload-v3
+- name: CatalogCreateTypePayloadV2
+  property_count: 9
+  slug: incident-io-catalog-create-type-payload-v2
+- name: CatalogCreateTypePayloadV3
+  property_count: 11
+  slug: incident-io-catalog-create-type-payload-v3
+- name: CatalogListEntriesResultV2
+  property_count: 3
+  slug: incident-io-catalog-list-entries-result-v2
+- name: CatalogListEntriesResultV3
+  property_count: 3
+  slug: incident-io-catalog-list-entries-result-v3
+- name: CatalogListTypesResultV2
+  property_count: 1
+  slug: incident-io-catalog-list-types-result-v2
+- name: CatalogListTypesResultV3
+  property_count: 1
+  slug: incident-io-catalog-list-types-result-v3
+- name: CatalogShowEntryResultV2
+  property_count: 2
+  slug: incident-io-catalog-show-entry-result-v2
+- name: CatalogShowEntryResultV3
+  property_count: 2
+  slug: incident-io-catalog-show-entry-result-v3
+- name: CatalogUpdateEntryResultV2
+  property_count: 2
+  slug: incident-io-catalog-update-entry-result-v2
+- name: CatalogUpdateTypePayloadV2
+  property_count: 8
+  slug: incident-io-catalog-update-type-payload-v2
+- name: CatalogUpdateTypePayloadV3
+  property_count: 10
+  slug: incident-io-catalog-update-type-payload-v3
+- name: CustomFieldOptionsCreatePayloadV1
+  property_count: 3
+  slug: incident-io-custom-field-options-create-payload-v1
+- name: CustomFieldOptionsCreateResultV1
+  property_count: 1
+  slug: incident-io-custom-field-options-create-result-v1
+- name: CustomFieldOptionsListResultV1
+  property_count: 2
+  slug: incident-io-custom-field-options-list-result-v1
+- name: CustomFieldOptionsShowResultV1
+  property_count: 1
+  slug: incident-io-custom-field-options-show-result-v1
+- name: CustomFieldOptionsUpdatePayloadV1
+  property_count: 2
+  slug: incident-io-custom-field-options-update-payload-v1
+- name: CustomFieldOptionsUpdateResultV1
+  property_count: 1
+  slug: incident-io-custom-field-options-update-result-v1
+- name: CustomFieldsCreatePayloadV1
+  property_count: 9
+  slug: incident-io-custom-fields-create-payload-v1
+- name: CustomFieldsCreatePayloadV2
+  property_count: 8
+  slug: incident-io-custom-fields-create-payload-v2
+- name: CustomFieldsCreateResultV1
+  property_count: 1
+  slug: incident-io-custom-fields-create-result-v1
+- name: CustomFieldsCreateResultV2
+  property_count: 1
+  slug: incident-io-custom-fields-create-result-v2
+- name: CustomFieldsListResultV1
+  property_count: 1
+  slug: incident-io-custom-fields-list-result-v1
+- name: CustomFieldsListResultV2
+  property_count: 1
+  slug: incident-io-custom-fields-list-result-v2
+- name: CustomFieldsShowResultV1
+  property_count: 1
+  slug: incident-io-custom-fields-show-result-v1
+- name: CustomFieldsShowResultV2
+  property_count: 1
+  slug: incident-io-custom-fields-show-result-v2
+- name: CustomFieldsUpdatePayloadV1
+  property_count: 8
+  slug: incident-io-custom-fields-update-payload-v1
+- name: CustomFieldsUpdatePayloadV2
+  property_count: 6
+  slug: incident-io-custom-fields-update-payload-v2
+- name: CustomFieldsUpdateResultV1
+  property_count: 1
+  slug: incident-io-custom-fields-update-result-v1
+- name: CustomFieldsUpdateResultV2
+  property_count: 1
+  slug: incident-io-custom-fields-update-result-v2
+- name: EscalationPathTemplatesCreatePayloadV2
+  property_count: 7
+  slug: incident-io-escalation-path-templates-create-payload-v2
+- name: EscalationPathTemplatesCreateResultV2
+  property_count: 1
+  slug: incident-io-escalation-path-templates-create-result-v2
+- name: EscalationPathTemplatesListResultV2
+  property_count: 2
+  slug: incident-io-escalation-path-templates-list-result-v2
+- name: EscalationPathTemplatesShowResultV2
+  property_count: 1
+  slug: incident-io-escalation-path-templates-show-result-v2
+- name: EscalationPathTemplatesUpdatePayloadV2
+  property_count: 7
+  slug: incident-io-escalation-path-templates-update-payload-v2
+- name: EscalationPathTemplatesUpdateResultV2
+  property_count: 1
+  slug: incident-io-escalation-path-templates-update-result-v2
+- name: EscalationsCreatePathPayloadV2
+  property_count: 8
+  slug: incident-io-escalations-create-path-payload-v2
+- name: EscalationsListPathsResultV2
+  property_count: 2
+  slug: incident-io-escalations-list-paths-result-v2
+- name: EscalationsListResultV2
+  property_count: 2
+  slug: incident-io-escalations-list-result-v2
+- name: EscalationsUpdatePathPayloadV2
+  property_count: 8
+  slug: incident-io-escalations-update-path-payload-v2
+- name: FollowUpsConnectExternalIssueResultV2
+  property_count: 1
+  slug: incident-io-follow-ups-connect-external-issue-result-v2
+- name: FollowUpsConnectExternalIssueResultV3
+  property_count: 1
+  slug: incident-io-follow-ups-connect-external-issue-result-v3
+- name: FollowUpsCreateFromLinkResultV3
+  property_count: 1
+  slug: incident-io-follow-ups-create-from-link-result-v3
+- name: FollowUpsCreatePayloadV2
+  property_count: 9
+  slug: incident-io-follow-ups-create-payload-v2
+- name: FollowUpsCreatePayloadV3
+  property_count: 9
+  slug: incident-io-follow-ups-create-payload-v3
+- name: FollowUpsCreateResultV2
+  property_count: 1
+  slug: incident-io-follow-ups-create-result-v2
+- name: FollowUpsCreateResultV3
+  property_count: 1
+  slug: incident-io-follow-ups-create-result-v3
+- name: FollowUpsListResultV2
+  property_count: 1
+  slug: incident-io-follow-ups-list-result-v2
+- name: FollowUpsListResultV3
+  property_count: 2
+  slug: incident-io-follow-ups-list-result-v3
+- name: FollowUpsShowResultV2
+  property_count: 1
+  slug: incident-io-follow-ups-show-result-v2
+- name: FollowUpsUpdatePayloadV2
+  property_count: 8
+  slug: incident-io-follow-ups-update-payload-v2
+- name: FollowUpsUpdatePayloadV3
+  property_count: 8
+  slug: incident-io-follow-ups-update-payload-v3
+- name: IncidentActivityLogEntriesListResultV2
+  property_count: 2
+  slug: incident-io-incident-activity-log-entries-list-result-v2
+- name: IncidentAttachmentsCreatePayloadV1
+  property_count: 2
+  slug: incident-io-incident-attachments-create-payload-v1
+- name: IncidentAttachmentsCreateResultV1
+  property_count: 1
+  slug: incident-io-incident-attachments-create-result-v1
+- name: IncidentAttachmentsListResultV1
+  property_count: 1
+  slug: incident-io-incident-attachments-list-result-v1
+- name: IncidentFormsCreatePayloadV3
+  property_count: 4
+  slug: incident-io-incident-forms-create-payload-v3
+- name: IncidentFormsCreateResultV3
+  property_count: 1
+  slug: incident-io-incident-forms-create-result-v3
+- name: IncidentFormsListResultV3
+  property_count: 2
+  slug: incident-io-incident-forms-list-result-v3
+- name: IncidentFormsShowResultV3
+  property_count: 1
+  slug: incident-io-incident-forms-show-result-v3
+- name: IncidentFormsUpdatePayloadV3
+  property_count: 4
+  slug: incident-io-incident-forms-update-payload-v3
+- name: IncidentFormsUpdateResultV3
+  property_count: 1
+  slug: incident-io-incident-forms-update-result-v3
+- name: IncidentMembershipsCreatePayloadV1
+  property_count: 2
+  slug: incident-io-incident-memberships-create-payload-v1
+- name: IncidentMembershipsCreateResultV1
+  property_count: 1
+  slug: incident-io-incident-memberships-create-result-v1
+- name: IncidentMembershipsRevokePayloadV1
+  property_count: 2
+  slug: incident-io-incident-memberships-revoke-payload-v1
+- name: IncidentParticipantWorkloadsListHoursResultV2
+  property_count: 3
+  slug: incident-io-incident-participant-workloads-list-hours-result-v2
+- name: IncidentParticipantWorkloadsListResultV2
+  property_count: 2
+  slug: incident-io-incident-participant-workloads-list-result-v2
+- name: IncidentParticipantsListResultV2
+  property_count: 1
+  slug: incident-io-incident-participants-list-result-v2
+- name: IncidentRelationshipsListResultV1
+  property_count: 2
+  slug: incident-io-incident-relationships-list-result-v1
+- name: IncidentRolesCreatePayloadV1
+  property_count: 5
+  slug: incident-io-incident-roles-create-payload-v1
+- name: IncidentRolesCreatePayloadV2
+  property_count: 4
+  slug: incident-io-incident-roles-create-payload-v2
+- name: IncidentRolesCreateResultV1
+  property_count: 1
+  slug: incident-io-incident-roles-create-result-v1
+- name: IncidentRolesCreateResultV2
+  property_count: 1
+  slug: incident-io-incident-roles-create-result-v2
+- name: IncidentRolesListResultV1
+  property_count: 1
+  slug: incident-io-incident-roles-list-result-v1
+- name: IncidentRolesListResultV2
+  property_count: 1
+  slug: incident-io-incident-roles-list-result-v2
+- name: IncidentRolesShowResultV1
+  property_count: 1
+  slug: incident-io-incident-roles-show-result-v1
+- name: IncidentRolesShowResultV2
+  property_count: 1
+  slug: incident-io-incident-roles-show-result-v2
+- name: IncidentRolesUpdatePayloadV1
+  property_count: 5
+  slug: incident-io-incident-roles-update-payload-v1
+- name: IncidentRolesUpdatePayloadV2
+  property_count: 4
+  slug: incident-io-incident-roles-update-payload-v2
+- name: IncidentRolesUpdateResultV1
+  property_count: 1
+  slug: incident-io-incident-roles-update-result-v1
+- name: IncidentRolesUpdateResultV2
+  property_count: 1
+  slug: incident-io-incident-roles-update-result-v2
+- name: IncidentStatusesCreatePayloadV1
+  property_count: 4
+  slug: incident-io-incident-statuses-create-payload-v1
+- name: IncidentStatusesCreateResultV1
+  property_count: 1
+  slug: incident-io-incident-statuses-create-result-v1
+- name: IncidentStatusesListResultV1
+  property_count: 1
+  slug: incident-io-incident-statuses-list-result-v1
+- name: IncidentStatusesShowResultV1
+  property_count: 1
+  slug: incident-io-incident-statuses-show-result-v1
+- name: IncidentStatusesUpdatePayloadV1
+  property_count: 3
+  slug: incident-io-incident-statuses-update-payload-v1
+- name: IncidentStatusesUpdateResultV1
+  property_count: 1
+  slug: incident-io-incident-statuses-update-result-v1
+- name: IncidentTeamMembershipsCreatePayloadV1
+  property_count: 2
+  slug: incident-io-incident-team-memberships-create-payload-v1
+- name: IncidentTeamMembershipsCreateResultV1
+  property_count: 1
+  slug: incident-io-incident-team-memberships-create-result-v1
+- name: IncidentTeamMembershipsRevokePayloadV1
+  property_count: 2
+  slug: incident-io-incident-team-memberships-revoke-payload-v1
+- name: IncidentTemplatesCreatePayloadV1
+  property_count: 3
+  slug: incident-io-incident-templates-create-payload-v1
+- name: IncidentTemplatesCreateResultV1
+  property_count: 1
+  slug: incident-io-incident-templates-create-result-v1
+- name: IncidentTemplatesListResultV1
+  property_count: 2
+  slug: incident-io-incident-templates-list-result-v1
+- name: IncidentTemplatesShowResultV1
+  property_count: 1
+  slug: incident-io-incident-templates-show-result-v1
+- name: IncidentTemplatesUpdatePayloadV1
+  property_count: 3
+  slug: incident-io-incident-templates-update-payload-v1
+- name: IncidentTemplatesValidatePayloadV1
+  property_count: 3
+  slug: incident-io-incident-templates-validate-payload-v1
+- name: IncidentTimelineItemsCreatePayloadV2
+  property_count: 5
+  slug: incident-io-incident-timeline-items-create-payload-v2
+- name: IncidentTimelineItemsCreateResultV2
+  property_count: 1
+  slug: incident-io-incident-timeline-items-create-result-v2
+- name: IncidentTimelineItemsListResultV2
+  property_count: 2
+  slug: incident-io-incident-timeline-items-list-result-v2
+- name: IncidentTimelineItemsUpdatePayloadV2
+  property_count: 3
+  slug: incident-io-incident-timeline-items-update-payload-v2
+- name: IncidentTimelineItemsUpdateResultV2
+  property_count: 1
+  slug: incident-io-incident-timeline-items-update-result-v2
+- name: IncidentTimestampsListResultV2
+  property_count: 1
+  slug: incident-io-incident-timestamps-list-result-v2
+- name: IncidentTimestampsShowResultV2
+  property_count: 1
+  slug: incident-io-incident-timestamps-show-result-v2
+- name: IncidentTypesListResultV1
+  property_count: 1
+  slug: incident-io-incident-types-list-result-v1
+- name: IncidentTypesShowResultV1
+  property_count: 1
+  slug: incident-io-incident-types-show-result-v1
+- name: IncidentUpdatesCreatePayloadV2
+  property_count: 5
+  slug: incident-io-incident-updates-create-payload-v2
+- name: IncidentUpdatesCreateResultV2
+  property_count: 1
+  slug: incident-io-incident-updates-create-result-v2
+- name: IncidentUpdatesListResultV2
+  property_count: 2
+  slug: incident-io-incident-updates-list-result-v2
+- name: IncidentsCreatePayloadV1
+  property_count: 13
+  slug: incident-io-incidents-create-payload-v1
+- name: IncidentsCreatePayloadV2
+  property_count: 14
+  slug: incident-io-incidents-create-payload-v2
+- name: IncidentsCreateResultV1
+  property_count: 1
+  slug: incident-io-incidents-create-result-v1
+- name: IncidentsCreateResultV2
+  property_count: 1
+  slug: incident-io-incidents-create-result-v2
+- name: IncidentsEditPayloadV2
+  property_count: 2
+  slug: incident-io-incidents-edit-payload-v2
+- name: IncidentsEditResultV2
+  property_count: 1
+  slug: incident-io-incidents-edit-result-v2
+- name: IncidentsListResultV1
+  property_count: 2
+  slug: incident-io-incidents-list-result-v1
+- name: IncidentsListResultV2
+  property_count: 2
+  slug: incident-io-incidents-list-result-v2
+- name: IncidentsShowResultV1
+  property_count: 1
+  slug: incident-io-incidents-show-result-v1
+- name: IncidentsShowResultV2
+  property_count: 1
+  slug: incident-io-incidents-show-result-v2
+- name: IPAllowlistsShowIPAllowlistResultV1
+  property_count: 1
+  slug: incident-io-ipallowlists-show-ipallowlist-result-v1
+- name: IPAllowlistsUpdateIPAllowlistPayloadV1
+  property_count: 3
+  slug: incident-io-ipallowlists-update-ipallowlist-payload-v1
+- name: IPAllowlistsUpdateIPAllowlistResultV1
+  property_count: 1
+  slug: incident-io-ipallowlists-update-ipallowlist-result-v1
+- name: ListResponse
+  property_count: 2
+  slug: incident-io-list-response
 - name: ListResponse
   property_count: 2
   slug: incident-io-listresponse
+- name: MaintenanceWindowsCreatePayloadV1
+  property_count: 15
+  slug: incident-io-maintenance-windows-create-payload-v1
+- name: MaintenanceWindowsCreateResultV1
+  property_count: 1
+  slug: incident-io-maintenance-windows-create-result-v1
+- name: MaintenanceWindowsListResultV1
+  property_count: 2
+  slug: incident-io-maintenance-windows-list-result-v1
+- name: MaintenanceWindowsShowResultV1
+  property_count: 1
+  slug: incident-io-maintenance-windows-show-result-v1
+- name: MaintenanceWindowsUpdatePayloadV1
+  property_count: 15
+  slug: incident-io-maintenance-windows-update-payload-v1
+- name: MaintenanceWindowsUpdateResultV1
+  property_count: 1
+  slug: incident-io-maintenance-windows-update-result-v1
+- name: OnCallNotificationPausesListResultV2
+  property_count: 2
+  slug: incident-io-on-call-notification-pauses-list-result-v2
+- name: OnCallNotificationPausesShowResultV2
+  property_count: 1
+  slug: incident-io-on-call-notification-pauses-show-result-v2
+- name: PayConfigsCreateOneOffRulePayloadV2
+  property_count: 4
+  slug: incident-io-pay-configs-create-one-off-rule-payload-v2
+- name: PayConfigsCreatePayloadV2
+  property_count: 7
+  slug: incident-io-pay-configs-create-payload-v2
+- name: PayConfigsCreateWeeklyRulePayloadV2
+  property_count: 4
+  slug: incident-io-pay-configs-create-weekly-rule-payload-v2
+- name: PayConfigsListResultV2
+  property_count: 2
+  slug: incident-io-pay-configs-list-result-v2
+- name: PayConfigsUpdatePayloadV2
+  property_count: 5
+  slug: incident-io-pay-configs-update-payload-v2
+- name: PayConfigsUpdateWeeklyRulePayloadV2
+  property_count: 4
+  slug: incident-io-pay-configs-update-weekly-rule-payload-v2
+- name: PayReportsCreatePayloadV2
+  property_count: 9
+  slug: incident-io-pay-reports-create-payload-v2
+- name: PayReportsCreateResultV2
+  property_count: 1
+  slug: incident-io-pay-reports-create-result-v2
+- name: PayReportsListResultV2
+  property_count: 2
+  slug: incident-io-pay-reports-list-result-v2
+- name: PayReportsPublishResultV2
+  property_count: 1
+  slug: incident-io-pay-reports-publish-result-v2
+- name: PayReportsShowResultV2
+  property_count: 1
+  slug: incident-io-pay-reports-show-result-v2
+- name: PayReportsUnpublishResultV2
+  property_count: 1
+  slug: incident-io-pay-reports-unpublish-result-v2
+- name: PoliciesCreatePayloadV2
+  property_count: 12
+  slug: incident-io-policies-create-payload-v2
+- name: PoliciesCreateResultV2
+  property_count: 1
+  slug: incident-io-policies-create-result-v2
+- name: PoliciesListResultV2
+  property_count: 2
+  slug: incident-io-policies-list-result-v2
+- name: PoliciesShowResultV2
+  property_count: 1
+  slug: incident-io-policies-show-result-v2
+- name: PoliciesUpdatePayloadV2
+  property_count: 12
+  slug: incident-io-policies-update-payload-v2
+- name: PoliciesUpdateResultV2
+  property_count: 1
+  slug: incident-io-policies-update-result-v2
+- name: PolicyFindingsDismissPayloadV2
+  property_count: 1
+  slug: incident-io-policy-findings-dismiss-payload-v2
+- name: PolicyFindingsDismissResultV2
+  property_count: 1
+  slug: incident-io-policy-findings-dismiss-result-v2
+- name: PolicyFindingsListResultV2
+  property_count: 2
+  slug: incident-io-policy-findings-list-result-v2
+- name: PolicyFindingsRestoreResultV2
+  property_count: 1
+  slug: incident-io-policy-findings-restore-result-v2
+- name: PolicyFindingsShowResultV2
+  property_count: 1
+  slug: incident-io-policy-findings-show-result-v2
+- name: PostmortemDocumentsAttachPayloadV1
+  property_count: 3
+  slug: incident-io-postmortem-documents-attach-payload-v1
+- name: PostmortemDocumentsAttachResultV1
+  property_count: 1
+  slug: incident-io-postmortem-documents-attach-result-v1
+- name: PostmortemDocumentsListResultV1
+  property_count: 2
+  slug: incident-io-postmortem-documents-list-result-v1
+- name: PostmortemDocumentsShowContentResultV1
+  property_count: 1
+  slug: incident-io-postmortem-documents-show-content-result-v1
+- name: PostmortemDocumentsShowResultV1
+  property_count: 1
+  slug: incident-io-postmortem-documents-show-result-v1
+- name: PostmortemDocumentsUpdateStatusResultV1
+  property_count: 1
+  slug: incident-io-postmortem-documents-update-status-result-v1
 - name: Resource
   property_count: 0
   slug: incident-io-resource
+- name: ScheduleSyncTargetsCreateResultV2
+  property_count: 1
+  slug: incident-io-schedule-sync-targets-create-result-v2
+- name: ScheduleSyncTargetsListResultV2
+  property_count: 2
+  slug: incident-io-schedule-sync-targets-list-result-v2
 json_structures:
 - name: Incident.io Structure
   property_count: 0
   slug: incident-io-structure
+jsonld:
+- class_count: 120
+  name: Incident Io Context
+  property_count: 123
+  slug: incident-io-context
 layout: provider
 mcp_servers:
 - description: Remote MCP server at mcp.incident.io over HTTP.
@@ -2043,13 +3005,13 @@ modified: '2026-05-19'
 name: Incident.io
 nav: Providers
 network: true
-overview: 'Incident.io publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 92 APIs, including Actions API, Alert Attributes API, Alert Routes API, and 89 more. Tagged areas include AIOps, Incident Management, Monitoring, and Incident Response.
+overview: 'Incident.io publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 103 APIs, including Actions API, Alert Attributes API, Alert Routes API, and 100 more. Tagged areas include AIOps, Incident Management, Monitoring, Incident Response, and Root Cause Analysis.
 
 
-  The Incident.io catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Incident.io catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Incident.io''s developer surface includes authentication, documentation, engineering blog, and 14 more developer resources.'
+  Incident.io''s developer surface includes CLI, changelog, pricing, getting-started guide, API reference, authentication, documentation, and 47 more developer resources.'
 plans:
 - name: Incident.io Plans Pricing
   plan_count: 5
@@ -2071,16 +3033,28 @@ rules:
     info: 1
     warn: 3
   slug: incident-io-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 106
+  extends:
+  - spectral:oas
+  name: Incident.io API Rules
+  rule_count: 65
+  severity_counts:
+    error: 48
+    hint: 0
+    info: 1
+    warn: 16
+  slug: incident-io-rules
 score:
-  band: thin
-  composite: 36.8
+  band: exemplar
+  composite: 66.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.11
+      contribution: 3.03
       facet: regulatory
       mean: 15.1
-      score: 22.5
+      score: 35.3
       weight: 0.15
     - against: peer mean
       contribution: 3.18
@@ -2088,42 +3062,44 @@ score:
       mean: 7.06
       score: 38.9
       weight: 0.1
-    base: 32.54
+    base: 60.33
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.84
+    uncapped: 66.54
   coverage:
-    artifact_dirs: 25
-    catalog_earned: 31.3
+    artifact_dirs: 41
+    catalog_earned: 67.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 83.8
+    catalog_gap: 48.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 29.7
   facets:
-    access_clarity: 17.0
-    contract_governance: 9.8
-    contract_quality: 69.3
-    developer_ergonomics: 14.3
-    discoverability: 50.0
-    operational_transparency: 21.4
+    access_clarity: 42.6
+    contract_governance: 45.5
+    contract_quality: 83.9
+    developer_ergonomics: 50.6
+    discoverability: 78.3
+    operational_transparency: 57.1
   previous_composite: 36.8
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 69.9
-      total: 93
+      marker_coverage: 58.7
+      total: 104
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 35.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 38.9
@@ -2144,12 +3120,21 @@ security:
 - kind: trust-center
   name: Incident.io Trust Center
   slug: incident-io-trust-center
-  summary_line: SOC 2
+  summary_line: trust center published
+skill_count: 2
+skills:
+- name: incident-io-create-and-show-incident
+  slug: incident-io-create-and-show-incident
+- name: incident-io-resolve-alert
+  slug: incident-io-resolve-alert
 slug: incident-io
 tags:
 - AIOps
 - Incident Management
 - Monitoring
 - Incident Response
+- Root Cause Analysis
+- Status Pages
+- Software Reliability
 website: https://incident.io
 ---

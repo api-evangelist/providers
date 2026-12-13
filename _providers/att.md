@@ -14,11 +14,12 @@ access_model:
 agent_readiness:
   band: agent-ready
   dimensions:
-    agent_card: false
-    agent_skills: false
+    agent_card: flavored
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: documented
     dns_aid_index: na
@@ -33,16 +34,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 33.2
-  scored_at: '2026-11-28'
+  score: 37.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 26
   human_in_the_loop: 1
@@ -50,7 +52,7 @@ agentic_access:
   operation_count: 53
   slug: att-agentic-access
   summary_line: 53 operations · 26 acting · 1 human-in-the-loop
-api_count: 3
+api_count: 4
 apis:
 - description: 'Wireline business APIs enabling partners to expedite quoting, service qualification, and ordering of AT&T wireline products. Includes Quick Quote, Product Catalog, Service Qualification, Price Offer, '
   name: AT&T Alliance Wireline APIs
@@ -144,26 +146,11 @@ apis:
   description: The Network Metrics API from AT&T — 1 operation(s) for network metrics.
   name: AT&T Network Metrics API
   slug: att-network-metrics-api
-- baseURL: https://api.att.com/camara/number-verification/v1
-  baseurl_source: declared
-  description: The Number Verification API from AT&T — 1 operation(s) for number verification.
-  name: AT&T Number Verification API
-  slug: att-number-verification-api
 - baseURL: https://api.att.com/camara/qod/v1
   baseurl_source: declared
   description: The QoD Sessions API from AT&T — 2 operation(s) for qod sessions.
   name: AT&T Quality on Demand API
   slug: att-qod-sessions-api
-- baseURL: https://api.att.com/camara/sim-swap/v1
-  baseurl_source: declared
-  description: The SIM Swap API from AT&T — 2 operation(s) for sim swap.
-  name: AT&T SIM Swap API
-  slug: att-sim-swap-api
-- baseURL: https://api.att.com/camara
-  baseurl_source: contract
-  description: The Threat Detection API from AT&T — 1 operation(s) for threat detection.
-  name: AT&T Threat Detection API
-  slug: att-threat-detection-api
 - baseURL: https://api.att.com/network/threat-detection/v1
   baseurl_source: declared
   description: The Threat Subscriptions API from AT&T — 1 operation(s) for threat subscriptions.
@@ -194,7 +181,27 @@ apis:
   description: 'AT&T OAuth 2.0 authentication API providing access tokens for all AT&T REST APIs. Supports Authorization Code, Client Credentials, and Refresh Token grant types. Scopes include ADS, MMS, SMS, SPEECH, '
   name: AT&T OAuth 2.0 API
   slug: att-oauth-api
-artifact_total: 342
+- baseURL: https://myhomenetwork.att.com
+  baseurl_source: declared
+  description: The Chatgptapps API from AT&T, for chatgptapps.
+  name: AT&T Chatgptapps API
+  slug: att-chatgptapps-api
+- baseURL: https://api.att.com/camara
+  baseurl_source: declared
+  description: Silent phone number verification
+  name: AT&T Number Verification API
+  slug: att-number-verification-api
+- baseURL: https://api.att.com/camara
+  baseurl_source: declared
+  description: SIM card change detection for fraud prevention
+  name: AT&T SIM Swap API
+  slug: att-sim-swap-api
+- baseURL: https://api.att.com/camara
+  baseurl_source: declared
+  description: Mobility threat and anomaly detection
+  name: AT&T Threat Detection API
+  slug: att-threat-detection-api
+artifact_total: 408
 collections:
 - collection_type: postman
   name: AT&T Authentication API
@@ -335,6 +342,131 @@ collections:
   name: AT&T Threat Subscriptions API
   slug: open-att-threat-subscriptions-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/att/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/att/rules/att-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/att-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/att/rules/att-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/att-rules.yml
+- group: design
+  href: https://artifacts.apis.io/att/rules/att-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/att-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/att/json-ld/enterprise-apis-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/enterprise-apis-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/att/json-ld/att-sms-api-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/att-sms-api-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/att/json-ld/att-sim-swap-api-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/att-sim-swap-api-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/att/json-ld/att-quality-on-demand-api-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/att-quality-on-demand-api-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/att/json-ld/att-number-verification-api-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/att-number-verification-api-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/att/json-ld/att-network-insights-api-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/att-network-insights-api-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/att/json-ld/att-mvnx-api-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/att-mvnx-api-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/att/json-ld/att-mobility-threat-anomaly-detection-api-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/att-mobility-threat-anomaly-detection-api-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/att/json-ld/att-in-app-messaging-api-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/att-in-app-messaging-api-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/att/json-ld/att-device-status-api-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/att-device-status-api-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/att/json-ld/att-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/att-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/att/vocabulary/att-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/att-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/att/data-model/att-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/att-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/att/errors/att-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/att-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/att/conformance/att-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/att-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/att/llms/att-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/att-llms.txt
+- group: other
+  href: https://artifacts.apis.io/att/a2a/att-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/att-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/att/well-known/att-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/att-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/att/hosts/att-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/att-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/att/integrations/att-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/att-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/att/vendors/att-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/att-vendors.yml
 - group: commercial
   href: https://artifacts.apis.io/att/plans/att-plans-pricing.yml
   title: ''
@@ -488,6 +620,22 @@ common:
   title: ''
   type: DataLicense
   url: data-license/att-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://att.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.att.com/.well-known/agent-skills/index.json
+coverage:
+  checked: '2026-12-07'
+  detail: AT&T's public site provides no accessible OpenAPI/GraphQL/AsyncAPI spec; attempts to fetch common spec URLs returned either unrelated or non‑spec content.
+  evidence:
+  - status: 200
+    url: https://www.att.com/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2025-05-02'
 description: 'AT&T Inc. is a multinational telecommunications holding company providing wireless and wireline communications, broadband, and business networking to consumers and enterprises. Its developer surface spans four programs: the legacy AT&T Developer Program (SMS, MMS, in-app messaging, speech and OAuth), the MVNX APIs for mobile virtual network operators, the Alliance enterprise wireline APIs for service qualification and ordering, and the invite-only Network API Accelerator Program exposing GSMA CAMARA network APIs — SIM swap, device status, number verification, quality on demand, network insights and mobility threat detection.'
 examples:
@@ -747,12 +895,39 @@ integrations:
 - description: MVNX APIs align with TM Forum Open API standards including TMF 622, 637, 639, 640, 654, 674, 689, 702, 716, and 761.
   name: TM Forum APIs
 json_schemas:
+- name: CancelPortabilityOrder
+  property_count: 2
+  slug: att-cancel-portability-order
+- name: CreateSessionRequest
+  property_count: 5
+  slug: att-create-session-request
 - name: CreateSessionRequest
   property_count: 5
   slug: att-createsessionrequest
+- name: DeliveryInfoResponse
+  property_count: 1
+  slug: att-delivery-info-response
+- name: DeltaResponse
+  property_count: 1
+  slug: att-delta-response
+- name: DeviceConnectivityRequest
+  property_count: 1
+  slug: att-device-connectivity-request
+- name: DeviceConnectivityStatus
+  property_count: 2
+  slug: att-device-connectivity-status
+- name: DeviceRoamingRequest
+  property_count: 1
+  slug: att-device-roaming-request
+- name: DeviceRoamingStatus
+  property_count: 3
+  slug: att-device-roaming-status
 - name: Device
   property_count: 3
   slug: att-device
+- name: DeviceStatusRequest
+  property_count: 1
+  slug: att-device-status-request
 - name: DeviceConnectivityRequest
   property_count: 1
   slug: att-deviceconnectivityrequest
@@ -768,21 +943,141 @@ json_schemas:
 - name: ErrorInfo
   property_count: 3
   slug: att-errorinfo
+- name: GeographicSite
+  property_count: 4
+  slug: att-geographic-site
+- name: InboundSmsResponse
+  property_count: 1
+  slug: att-inbound-sms-response
+- name: JsonRpcRequest
+  property_count: 4
+  slug: att-json-rpc-request
+- name: JsonRpcResponse
+  property_count: 4
+  slug: att-json-rpc-response
+- name: MessageDetail
+  property_count: 1
+  slug: att-message-detail
+- name: MessageIndexResponse
+  property_count: 1
+  slug: att-message-index-response
+- name: MessageListResponse
+  property_count: 1
+  slug: att-message-list-response
+- name: NetworkMetricsRequest
+  property_count: 1
+  slug: att-network-metrics-request
+- name: NetworkMetrics
+  property_count: 6
+  slug: att-network-metrics
 - name: NetworkMetrics
   property_count: 6
   slug: att-networkmetrics
 - name: NetworkMetricsRequest
   property_count: 1
   slug: att-networkmetricsrequest
+- name: NumberVerificationRequest_2
+  property_count: 1
+  slug: att-number-verification-request-2
+- name: NumberVerificationRequest
+  property_count: 1
+  slug: att-number-verification-request
+- name: NumberVerificationResponse_2
+  property_count: 1
+  slug: att-number-verification-response-2
+- name: NumberVerificationResponse
+  property_count: 1
+  slug: att-number-verification-response
 - name: NumberVerificationRequest
   property_count: 1
   slug: att-numberverificationrequest
 - name: NumberVerificationResponse
   property_count: 1
   slug: att-numberverificationresponse
+- name: PortabilityOrderCancellation
+  property_count: 3
+  slug: att-portability-order-cancellation
+- name: PortabilityOrderCreate
+  property_count: 1
+  slug: att-portability-order-create
+- name: PortabilityOrder
+  property_count: 4
+  slug: att-portability-order
+- name: PortabilityOrderUpdate
+  property_count: 1
+  slug: att-portability-order-update
+- name: ProductOrderCreate
+  property_count: 2
+  slug: att-product-order-create
+- name: ProductOrderRequest
+  property_count: 4
+  slug: att-product-order-request
+- name: ProductOrder
+  property_count: 4
+  slug: att-product-order
+- name: Product
+  property_count: 4
+  slug: att-product
+- name: ResourceReservationCreate
+  property_count: 1
+  slug: att-resource-reservation-create
+- name: ResourceReservation
+  property_count: 4
+  slug: att-resource-reservation
+- name: ResourceReservationUpdate
+  property_count: 1
+  slug: att-resource-reservation-update
+- name: Resource
+  property_count: 5
+  slug: att-resource
+- name: ResourceUpdate
+  property_count: 1
+  slug: att-resource-update
+- name: SendMessageRequest
+  property_count: 1
+  slug: att-send-message-request
+- name: SendMessageResponse
+  property_count: 2
+  slug: att-send-message-response
+- name: SendSmsRequest
+  property_count: 1
+  slug: att-send-sms-request
+- name: SendSmsResponse
+  property_count: 1
+  slug: att-send-sms-response
+- name: ServiceQualificationRequest
+  property_count: 1
+  slug: att-service-qualification-request
+- name: ServiceQualificationResponse
+  property_count: 3
+  slug: att-service-qualification-response
+- name: Service
+  property_count: 4
+  slug: att-service
+- name: SessionInfo
+  property_count: 7
+  slug: att-session-info
 - name: SessionInfo
   property_count: 7
   slug: att-sessioninfo
+- name: SimSwapCheckRequest_2
+  property_count: 2
+  slug: att-sim-swap-check-request-2
+- name: SimSwapCheckRequest
+  property_count: 2
+  slug: att-sim-swap-check-request
+- name: SimSwapCheckResponse_2
+  property_count: 1
+  slug: att-sim-swap-check-response-2
+- name: SimSwapDateRequest_2
+  property_count: 1
+  slug: att-sim-swap-date-request-2
+- name: SimSwapDateRequest
+  property_count: 1
+  slug: att-sim-swap-date-request
+- name: SimSwapDateResponse_2
+  property_count: 1
+  slug: att-sim-swap-date-response-2
 - name: SimSwapCheckRequest
   property_count: 2
   slug: att-simswapcheckrequest
@@ -795,6 +1090,21 @@ json_schemas:
 - name: SimSwapDateResponse
   property_count: 1
   slug: att-simswapdateresponse
+- name: ThreatAssessment_2
+  property_count: 4
+  slug: att-threat-assessment-2
+- name: ThreatAssessmentRequest
+  property_count: 1
+  slug: att-threat-assessment-request
+- name: ThreatAssessment
+  property_count: 3
+  slug: att-threat-assessment
+- name: ThreatSubscriptionRequest
+  property_count: 4
+  slug: att-threat-subscription-request
+- name: ThreatSubscription
+  property_count: 4
+  slug: att-threat-subscription
 - name: ThreatAssessment
   property_count: 4
   slug: att-threatassessment
@@ -810,6 +1120,24 @@ json_schemas:
 - name: ThreatSubscriptionRequest
   property_count: 4
   slug: att-threatsubscriptionrequest
+- name: TokenRequest
+  property_count: 6
+  slug: att-token-request
+- name: TokenResponse
+  property_count: 5
+  slug: att-token-response
+- name: TopupBalanceCreate
+  property_count: 3
+  slug: att-topup-balance-create
+- name: TopupBalance
+  property_count: 3
+  slug: att-topup-balance
+- name: UpdateMessageRequest
+  property_count: 1
+  slug: att-update-message-request
+- name: UpdateMessageResponse
+  property_count: 1
+  slug: att-update-message-response
 - name: DeviceConnectivityRequest
   property_count: 1
   slug: device-status-api-device-connectivity-request
@@ -1181,6 +1509,10 @@ json_structures:
   property_count: 4
   slug: sms-api-token-response-structure
 jsonld:
+- class_count: 74
+  name: Att Context
+  property_count: 109
+  slug: att-context
 - class_count: 5
   name: Att Device Status Api Context
   property_count: 11
@@ -1226,13 +1558,13 @@ modified: '2026-07-25'
 name: AT&T
 nav: Providers
 network: true
-overview: 'AT&T publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 30 APIs, including Balance Management API, Device Management API, Geographic Sites API, and 27 more. Tagged areas include 5G, Broadband, CAMARA, Connectivity, and Device Status.
+overview: 'AT&T publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 31 APIs, including Balance Management API, Device Management API, Geographic Sites API, and 28 more. Tagged areas include 5G, Broadband, CAMARA, Connectivity, and Device Status.
 
 
-  The AT&T catalog on APIs.io includes 10 JSON-LD contexts and 2 Spectral governance rulesets.
+  The AT&T catalog on APIs.io includes 11 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  AT&T''s developer surface includes authentication, developer portal, documentation, getting-started guide, support, FAQ, signup flow, and 28 more developer resources.'
+  AT&T''s developer surface includes authentication, developer portal, documentation, getting-started guide, support, FAQ, signup flow, and 55 more developer resources.'
 plans:
 - name: AT&T Plans Pricing
   plan_count: 2
@@ -1253,7 +1585,7 @@ press:
 - date: ''
   title: AT&T Tests New AI Digital Receptionist
   url: https://about.att.com/blogs/2025/ai-digital-receptionist.html
-random_paper: 17
+random_paper: 21
 rate_limits:
 - limit_count: 2
   name: AT&T Rate Limits
@@ -1270,6 +1602,18 @@ rules:
     info: 1
     warn: 3
   slug: att-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 105
+  extends:
+  - spectral:oas
+  name: AT&T API Rules
+  rule_count: 64
+  severity_counts:
+    error: 46
+    hint: 0
+    info: 1
+    warn: 17
+  slug: att-rules
 - authorship: unmarked
   effective_rule_count: 84
   extends:
@@ -1289,7 +1633,7 @@ scopes:
   summary_line: 10 scopes · authorizationCode/clientCredentials
 score:
   band: developing
-  composite: 45.2
+  composite: 48.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1304,22 +1648,22 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 41.7
+    base: 44.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.21
+    uncapped: 48.15
   coverage:
-    artifact_dirs: 30
-    catalog_earned: 61.0
+    artifact_dirs: 42
+    catalog_earned: 70.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 54.0
+    catalog_gap: 45.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.0
   facets:
     access_clarity: 42.6
-    contract_governance: 27.3
-    contract_quality: 37.0
-    developer_ergonomics: 51.2
+    contract_governance: 31.8
+    contract_quality: 46.2
+    developer_ergonomics: 51.7
     discoverability: 73.2
     operational_transparency: 23.8
   needs_work:
@@ -1331,19 +1675,22 @@ score:
   previous_composite: 45.2
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 24
-      marker_coverage: 68.6
-      total: 35
+      marker_coverage: 69.4
+      total: 36
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
     score: 30.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -1357,6 +1704,14 @@ security:
   name: AT&T Domain Security
   slug: att-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 3
+skills:
+- name: att-inbox-management
+  slug: att-inbox-management
+- name: att-send-and-retrieve-message
+  slug: att-send-and-retrieve-message
+- name: att-sms-send-and-track
+  slug: att-sms-send-and-track
 slug: att
 solutions:
 - description: Comprehensive connectivity, cloud, cybersecurity, and collaboration solutions for small, medium, and enterprise businesses.

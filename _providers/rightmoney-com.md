@@ -15,10 +15,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.5
-  scored_at: '2026-11-28'
+  score: 46.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -69,6 +71,11 @@ apis:
   slug: rightmoney-com-user-api
 artifact_total: 15
 common:
+- group: other
+  href: https://artifacts.apis.io/rightmoney-com/capabilities/rightmoney-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/rightmoney-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/rightmoney-com/agentic-access/rightmoney-com-agentic-access.yml
   title: ''
@@ -221,7 +228,7 @@ overview: 'Right Money publishes 1 API contract, indexed on the [APIs.io](https:
   The Right Money catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Right Money''s developer surface includes signup flow, authentication, documentation, API reference, pricing, engineering blog, support, and 17 more developer resources.'
+  Right Money''s developer surface includes signup flow, authentication, documentation, API reference, pricing, engineering blog, support, and 18 more developer resources.'
 random_paper: 2
 rules:
 - authorship: generated
@@ -238,7 +245,7 @@ rules:
   slug: rightmoney-com-rules
 score:
   band: developing
-  composite: 42.4
+  composite: 42.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -253,21 +260,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 44.1
+    base: 43.92
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.44
+    uncapped: 42.26
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 21
     catalog_earned: 60.8
     catalog_earned_first_party: 0.0
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: -0.1
   facets:
     access_clarity: 36.2
     contract_governance: 22.0
     contract_quality: 74.5
-    developer_ergonomics: 42.1
+    developer_ergonomics: 41.2
     discoverability: 71.7
     operational_transparency: 0.0
   needs_work:
@@ -276,6 +284,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 42.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -292,8 +301,9 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 14.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

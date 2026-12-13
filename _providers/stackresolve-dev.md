@@ -17,13 +17,13 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -38,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -46,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.6
-  scored_at: '2026-11-28'
+  score: 37.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -61,68 +62,133 @@ apis:
   baseurl_source: declared
   description: The Account API from stackresolve-dev — 1 operation(s) for account.
   name: stackresolve-dev Account API
+  phrasing_intents:
+  - id: createApiKey
+    intent: Create an API key for an agent
+    question: How does an agent get its own API key?
+  phrasing_ops: 1
   slug: stackresolve-dev-account-api
 - baseURL: https://api.stackresolve.dev
   baseurl_source: declared
   description: The Audit API from stackresolve-dev — 1 operation(s) for audit.
   name: stackresolve-dev Audit API
+  phrasing_intents:
+  - id: audit
+    intent: Audit a product for agent readiness
+    question: How ready is a product for AI agents?
+  phrasing_ops: 1
   slug: stackresolve-dev-audit-api
 - baseURL: https://api.stackresolve.dev
   baseurl_source: declared
   conformant_ops: 1
   description: The Company API from stackresolve-dev — 1 operation(s) for company.
   name: stackresolve-dev Company API
+  phrasing_intents:
+  - id: getCompany
+    intent: Get a company's profile
+    question: How do I look up a company by its domain?
+  phrasing_ops: 1
   slug: stackresolve-dev-company-api
 - baseURL: https://api.stackresolve.dev
   baseurl_source: declared
   description: The Compare API from stackresolve-dev — 1 operation(s) for compare.
   name: stackresolve-dev Compare API
+  phrasing_intents:
+  - id: compare
+    intent: Compare products side by side
+    question: How do I compare two products side by side?
+  phrasing_ops: 1
   slug: stackresolve-dev-compare-api
 - baseURL: https://api.stackresolve.dev
   baseurl_source: declared
   description: The Competitors API from stackresolve-dev — 1 operation(s) for competitors.
   name: stackresolve-dev Competitors API
+  phrasing_intents:
+  - id: findCompetitors
+    intent: Find competitors for a domain
+    question: Who are the main competitors of a given company?
+  phrasing_ops: 1
   slug: stackresolve-dev-competitors-api
 - baseURL: https://api.stackresolve.dev
   baseurl_source: declared
   description: The Find Tools API from stackresolve-dev — 1 operation(s) for find tools.
   name: stackresolve-dev Find Tools API
+  phrasing_intents:
+  - id: findTools
+    intent: Find tools for a task
+    question: Which tools can help an AI agent solve a given task?
+  phrasing_ops: 1
   slug: stackresolve-dev-find-tools-api
 - baseURL: https://api.stackresolve.dev
   baseurl_source: declared
   conformant_ops: 0
   description: The Plans API from stackresolve-dev — 1 operation(s) for plans.
   name: stackresolve-dev Plans API
+  phrasing_intents:
+  - id: getPlans
+    intent: Get pricing plans and rates
+    question: What pricing plans and per-call rates does StackResolve offer?
+  phrasing_ops: 1
   slug: stackresolve-dev-plans-api
 - baseURL: https://api.stackresolve.dev
   baseurl_source: declared
   description: The Pricing API from stackresolve-dev — 1 operation(s) for pricing.
   name: stackresolve-dev Pricing API
+  phrasing_intents:
+  - id: getPricing
+    intent: Get pricing for a domain
+    question: What does StackResolve cost for a particular domain?
+  phrasing_ops: 1
   slug: stackresolve-dev-pricing-api
 - baseURL: https://api.stackresolve.dev
   baseurl_source: declared
   conformant_ops: 1
   description: The Profile API from stackresolve-dev — 1 operation(s) for profile.
   name: stackresolve-dev Profile API
+  phrasing_intents:
+  - id: getProfile
+    intent: Get a developer profile
+    question: How do I look up a developer's profile by slug?
+  phrasing_ops: 1
   slug: stackresolve-dev-profile-api
 - baseURL: https://api.stackresolve.dev
   baseurl_source: declared
   conformant_ops: 1
   description: The Registry API from stackresolve-dev — 1 operation(s) for registry.
   name: stackresolve-dev Registry API
+  phrasing_intents:
+  - id: listRegistry
+    intent: List registry items
+    question: Which registry items are in a given category?
+  phrasing_ops: 1
   slug: stackresolve-dev-registry-api
 - baseURL: https://api.stackresolve.dev
   baseurl_source: declared
   description: The Research API from stackresolve-dev — 1 operation(s) for research.
   name: stackresolve-dev Research API
+  phrasing_intents:
+  - id: research
+    intent: Research a company
+    question: What does StackResolve know about a company?
+  phrasing_ops: 1
   slug: stackresolve-dev-research-api
 - baseURL: https://api.stackresolve.dev
   baseurl_source: declared
   description: The Search API from stackresolve-dev — 1 operation(s) for search.
   name: stackresolve-dev Search API
+  phrasing_intents:
+  - id: search
+    intent: Search tools and libraries
+    question: What tools and libraries match my requirements?
+  phrasing_ops: 1
   slug: stackresolve-dev-search-api
 artifact_total: 32
 common:
+- group: other
+  href: https://artifacts.apis.io/stackresolve-dev/capabilities/stackresolve-dev-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/stackresolve-dev-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/stackresolve-dev/agentic-access/stackresolve-dev-agentic-access.yml
   title: ''
@@ -332,12 +398,12 @@ overview: 'stackresolve-dev publishes 1 API contract, indexed on the [APIs.io](h
   The stackresolve-dev catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  stackresolve-dev''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, pricing, signup flow, and 28 more developer resources.'
+  stackresolve-dev''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, pricing, signup flow, and 29 more developer resources.'
 plans:
 - name: stackresolve-dev Plans Pricing
   plan_count: 4
   slug: stackresolve-dev-plans-pricing
-random_paper: 2
+random_paper: 14
 rate_limits:
 - limit_count: 1
   name: stackresolve-dev Rate Limits
@@ -357,7 +423,7 @@ rules:
   slug: stackresolve-dev-rules
 score:
   band: strong
-  composite: 57.2
+  composite: 57.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -372,22 +438,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 57.33
+    base: 57.47
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.15
+    uncapped: 57.29
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 41
     catalog_earned: 79.2
     catalog_earned_first_party: 20.0
     catalog_gap: 35.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 76.6
     contract_governance: 22.0
     contract_quality: 57.3
-    developer_ergonomics: 70.7
+    developer_ergonomics: 71.4
     discoverability: 75.0
     operational_transparency: 26.2
   needs_work:
@@ -413,8 +479,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

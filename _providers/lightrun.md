@@ -20,10 +20,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 58.2
-  scored_at: '2026-11-28'
+  score: 56.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 37
   human_in_the_loop: 5
@@ -61,103 +63,344 @@ apis:
   baseurl_source: declared
   description: Actions API.
   name: Lightrun Actions API
+  phrasing_intents:
+  - id: listActions
+    intent: List log and snapshot actions
+    question: Which log and snapshot actions are set up in my agent pool?
+  - id: createLogAction
+    intent: Add a log action to a file
+    question: How do I log a variable's value when a line of code runs?
+  - id: getLogResults
+    intent: Get log messages from a log action
+    question: What log messages did a log action produce?
+  - id: getLogAction
+    intent: Get a log action
+    question: What condition and format does a specific log action have?
+  - id: createSnapshotAction
+    intent: Add a snapshot action
+    question: How do I capture a snapshot of a variable's value at a line?
+  - id: getSnapshotHitData
+    intent: Get the data captured by a snapshot hit
+    question: What values were captured in a particular snapshot hit?
+  - id: getSnapshotActionHits
+    intent: List snapshot hits for an action
+    question: Which agents triggered a snapshot action and what did they capture?
+  - id: getSnapshotAction
+    intent: Get a snapshot action
+    question: What expressions does a snapshot action watch?
+  phrasing_ops: 9
   slug: lightrun-actions-api
 - baseURL: https://app.lightrun.com/api/v1
   baseurl_source: declared
   description: Agent Pools API.
   name: Lightrun Agent Pools API
+  phrasing_intents:
+  - id: listAgentPools
+    intent: List agent pools
+    question: Which agent pools are set up for my agents?
+  - id: createAgentPool
+    intent: Create an agent pool
+    question: How do I create a new pool for my agents?
+  - id: getAgentPool
+    intent: Get an agent pool
+    question: What is the description of a given agent pool?
+  - id: updateAgentPool
+    intent: Update an agent pool
+    question: Can I rename an existing agent pool?
+  - id: deleteAgentPool
+    intent: Delete an agent pool
+    question: How do I delete an agent pool?
+  - id: detachAgents
+    intent: Disable an agent pool
+    question: How do I disconnect active agents from a pool?
+  - id: enableAgents
+    intent: Re-enable an agent pool
+    question: Can I turn an agent pool back on after disabling it?
+  phrasing_ops: 7
   slug: lightrun-agent-pools-api
 - baseURL: https://app.lightrun.com/api/v1
   baseurl_source: declared
   description: Agents API.
   name: Lightrun Agents API
+  phrasing_intents:
+  - id: listAgents
+    intent: List agents
+    question: Which agents are running in my agent pool?
+  phrasing_ops: 1
   slug: lightrun-agents-api
 - baseURL: https://app.lightrun.com/api/v1
   baseurl_source: declared
   description: Custom sources API.
   name: Lightrun Custom sources API
+  phrasing_intents:
+  - id: listCustomSources
+    intent: List custom sources
+    question: Which custom sources have I created?
+  phrasing_ops: 1
   slug: lightrun-custom-sources-api
 - baseURL: https://app.lightrun.com/api/v1
   baseurl_source: declared
   description: Debug Cases API.
   name: Lightrun Debug Cases API
+  phrasing_intents:
+  - id: listDebugCases
+    intent: List debug cases
+    question: Which debug cases have been created in my agent pool?
+  - id: createDebugCase
+    intent: Create a debug case
+    question: How do I start a new debug case?
+  - id: getDebugCase
+    intent: Get a debug case
+    question: How do I look up one debug case by ID?
+  phrasing_ops: 3
   slug: lightrun-debug-cases-api
 - baseURL: https://app.lightrun.com/api/v1
   baseurl_source: declared
   description: The Debug Runbook methods API from Lightrun — 1 operation(s) for debug runbook methods.
   name: Lightrun Debug Runbook methods API
+  phrasing_intents:
+  - id: getRunbookMethod
+    intent: Get one method in a runbook
+    question: How do I read a single method inside a debug runbook?
+  phrasing_ops: 1
   slug: lightrun-debug-runbook-methods-api
 - baseURL: https://app.lightrun.com/api/v1
   baseurl_source: declared
   description: Debug Runbooks API.
   name: Lightrun Debug Runbooks API
+  phrasing_intents:
+  - id: addRunbook
+    intent: Add a runbook to a debug case
+    question: How do I add a new runbook to a debug case?
+  - id: stopAllRunbooks
+    intent: Stop all runbooks in a debug case
+    question: How do I stop every runbook running in a debug case?
+  - id: getRunbook
+    intent: Get a runbook in a debug case
+    question: What is the status of a runbook in a debug case?
+  - id: getRunbookMethod
+    intent: Get a method inside a runbook
+    question: How do I see the steps of a single method in a runbook?
+  - id: startRunbook
+    intent: Start a runbook in a debug case
+    question: How do I start a runbook that is attached to a debug case?
+  - id: stopRunbook
+    intent: Stop a runbook in a debug case
+    question: How do I stop one runbook that is running in a debug case?
+  phrasing_ops: 6
   slug: lightrun-debug-runbooks-api
 - baseURL: https://app.lightrun.com/api/v1
   baseurl_source: declared
   description: Debug Runbooks Configuration API.
   name: Lightrun Debug Runbooks Configuration API
+  phrasing_intents:
+  - id: listRunbookConfigurations
+    intent: List debug runbook configurations
+    question: Which debug runbooks are configured for my app?
+  phrasing_ops: 1
   slug: lightrun-debug-runbooks-configuration-api
 - baseURL: https://app.lightrun.com/api/v1
   baseurl_source: declared
   description: Dynamic SBOM API.
   name: Lightrun Dynamic SBOM API
+  phrasing_intents:
+  - id: getSBOM
+    intent: Get a software bill of materials
+    question: How do I get the SBOM for a package version?
+  phrasing_ops: 1
   slug: lightrun-dynamic-sbom-api
 - baseURL: https://app.lightrun.com/api/v1
   baseurl_source: declared
   description: Identity Management (IdM) configuration API
   name: Lightrun Identity Management (IdM) configuration API
+  phrasing_intents:
+  - id: getAuthConfig
+    intent: Get the IdM authentication settings
+    question: What login method is configured for my identity management?
+  - id: setAuthConfig
+    intent: Set the IdM authentication settings
+    question: How do I change the login method for identity management?
+  - id: getProvisioningConfig
+    intent: Get the IdM provisioning settings
+    question: What provisioning settings are configured for identity management?
+  - id: setProvisioningConfig
+    intent: Set the IdM provisioning settings
+    question: How do I enable just-in-time provisioning for identity management?
+  phrasing_ops: 4
   slug: lightrun-identity-management-idm-configuration-api
 - baseURL: https://app.lightrun.com/api/v1
   baseurl_source: declared
   description: Just-In-Time Access API.
   name: Lightrun Just-In-Time Access API
+  phrasing_intents:
+  - id: listTempAccesses
+    intent: List active temporary access sessions
+    question: Which temporary access sessions are currently active?
+  - id: addTempAccess
+    intent: Grant temporary access to users
+    question: How do I give a few engineers temporary access to agent pools?
+  - id: revokeTempAccess
+    intent: Revoke temporary access
+    question: How do I revoke a temporary access session?
+  phrasing_ops: 3
   slug: lightrun-just-in-time-access-api
 - baseURL: https://app.lightrun.com/api/v1
   baseurl_source: declared
   description: Company License API.
   name: Lightrun License API
+  phrasing_intents:
+  - id: getCompanyLicense
+    intent: Get the company license
+    question: What is the current license for my organization?
+  - id: updateCompanyLicense
+    intent: Update the company license
+    question: How do I upload a new license for my organization?
+  phrasing_ops: 2
   slug: lightrun-license-api
 - baseURL: https://app.lightrun.com/api/v1
   baseurl_source: declared
   description: Lightrun feature flags status API.
   name: Lightrun feature flags status API
+  phrasing_intents:
+  - id: getFeatureConfig
+    intent: Get the status of Lightrun feature flags
+    question: Which Lightrun feature flags are currently turned on?
+  - id: setFeatureConfig
+    intent: Toggle feature flags on or off
+    question: How do I turn on a feature flag for everyone in a deployment?
+  phrasing_ops: 2
   slug: lightrun-lightrun-feature-flags-status-api
 - baseURL: https://app.lightrun.com/api/v1
   baseurl_source: declared
   description: Loaded packages API.
   name: Lightrun Loaded packages API
+  phrasing_intents:
+  - id: listLoadedPackages
+    intent: List packages loaded in agent pools
+    question: Which npm packages are loaded in my agent pools right now?
+  phrasing_ops: 1
   slug: lightrun-loaded-packages-api
 - baseURL: https://app.lightrun.com/api/v1
   baseurl_source: declared
   description: SMTP connectivity configuration API
   name: Lightrun SMTP connectivity configuration API
+  phrasing_intents:
+  - id: get
+    intent: Get the SMTP connectivity configuration
+    question: What SMTP settings are currently configured for Lightrun connectivity?
+  - id: set
+    intent: Set the SMTP connectivity configuration
+    question: How do I configure a custom SMTP server for Lightrun connectivity?
+  phrasing_ops: 2
   slug: lightrun-smtp-connectivity-configuration-api
 - baseURL: https://app.lightrun.com/api/v1
   baseurl_source: declared
   description: System access API key management API.
   name: Lightrun System access API key API
+  phrasing_intents:
+  - id: getSystemApiKeyList
+    intent: List a company's system API keys
+    question: Which system API keys exist for my company?
+  - id: createSystemApiKey
+    intent: Create a system API key
+    question: How do I issue a new system API key for a company?
+  - id: updateSystemApiKeyLabel
+    intent: Rename a system API key
+    question: Can I relabel an existing system API key?
+  - id: deleteSystemApiKey
+    intent: Delete a system API key
+    question: How do I revoke a leaked system API key?
+  phrasing_ops: 4
   slug: lightrun-system-access-api-key-api
 - baseURL: https://app.lightrun.com/api/v1
   baseurl_source: declared
   description: Tags API.
   name: Lightrun Tags API
+  phrasing_intents:
+  - id: listTags
+    intent: List tags
+    question: What tags have been defined in my agent pool?
+  phrasing_ops: 1
   slug: lightrun-tags-api
 - baseURL: https://app.lightrun.com/api/v1
   baseurl_source: declared
   description: User Groups API.
   name: Lightrun User Groups API
+  phrasing_intents:
+  - id: listGroups
+    intent: List user groups
+    question: Which user groups exist in my company?
+  - id: createGroup
+    intent: Create a user group
+    question: How do I create a new group of users?
+  - id: getGroup
+    intent: Get a user group
+    question: What agent pools does a particular group have?
+  - id: updateGroup
+    intent: Update a user group
+    question: Can I rename an existing group?
+  - id: deleteGroup
+    intent: Delete a user group
+    question: How do I delete a user group?
+  - id: addMembers
+    intent: Add members to a group
+    question: How do I add users to an existing group?
+  - id: removeMembers
+    intent: Remove members from a group
+    question: How do I remove several users from a group at once?
+  - id: updateMember
+    intent: Update a group member's roles
+    question: How do I make a member of a group an admin?
+  phrasing_ops: 8
   slug: lightrun-user-groups-api
 - baseURL: https://app.lightrun.com/api/v1
   baseurl_source: declared
   description: Users API.
   name: Lightrun Users API
+  phrasing_intents:
+  - id: listUsers
+    intent: List company users
+    question: Who are the users in my company?
+  - id: createUser
+    intent: Create a company user
+    question: How do I add a new developer to my company?
+  - id: getUser
+    intent: Get a company user
+    question: What roles and permissions does a particular user have?
+  - id: updateUser
+    intent: Update a company user
+    question: How do I rename an existing user?
+  - id: deleteUser
+    intent: Delete a company user
+    question: How do I permanently remove a user from my company?
+  - id: disable
+    intent: Disable a company user
+    question: How do I deactivate a user without deleting them?
+  - id: enable
+    intent: Enable a disabled company user
+    question: How do I reactivate a disabled user?
+  phrasing_ops: 7
   slug: lightrun-users-api
 - baseURL: https://app.lightrun.com/api/v1
   baseurl_source: declared
   description: Watched packages API.
   name: Lightrun Watched packages API
+  phrasing_intents:
+  - id: listWatchedPackages
+    intent: List watched packages
+    question: Which packages am I watching for runtime events?
+  - id: addWatchedPackages
+    intent: Add packages to the watch list
+    question: How do I start watching a new package for runtime events?
+  - id: removeWatchedPackages
+    intent: Remove packages from the watch list
+    question: How do I stop watching a package?
+  - id: updateWatchedPackage
+    intent: Update a watched package
+    question: How do I change the classes a watched package is instrumented for?
+  phrasing_ops: 4
   slug: lightrun-watched-packages-api
-artifact_total: 54
+artifact_total: 53
 asyncapis:
 - description: ''
   name: Lightrun Webhooks
@@ -413,6 +656,10 @@ common:
   title: ''
   type: DeprecationSchedule
   url: deprecation/lightrun-deprecation-policy.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/lightrun-platform/lightrun-ai
 created: '2026-07-17'
 description: Lightrun is a developer-native observability and live-debugging platform. Language agents embedded in a running JVM, Python, Node.js or .NET process accept dynamic actions — logs, snapshots, counters, tic-toc timings and custom metrics — placed on a file and line while the application keeps serving traffic, so engineers can inspect production behavior without redeploying, restarting or attaching a traditional debugger. The platform is driven from JetBrains, VS Code and Visual Studio plugins, a Java CLI, a bearer-authenticated Public REST API, and a published MCP server that gives AI coding assistants live runtime context. Around that core it adds agent-pool RBAC, PII redaction, SSO and SCIM provisioning, and a Dynamic SBOM surface that reports which third-party packages are actually reachable at runtime.
 finops:
@@ -439,12 +686,12 @@ overview: 'Lightrun publishes 1 API contract, indexed on the [APIs.io](https://a
   The Lightrun catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Lightrun''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, changelog, and 34 more developer resources.'
+  Lightrun''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, changelog, and 35 more developer resources.'
 plans:
 - name: Lightrun Plans Pricing
   plan_count: 5
   slug: lightrun-plans-pricing
-random_paper: 19
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 96
@@ -458,14 +705,9 @@ rules:
     info: 1
     warn: 10
   slug: lightrun-rules
-scopes:
-- name: Lightrun Scopes
-  scope_count: 0
-  slug: lightrun-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 63.2
+  composite: 63.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -480,9 +722,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 61.76
+    base: 61.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.2
+    uncapped: 63.32
   coverage:
     artifact_dirs: 37
     catalog_earned: 53.5
@@ -490,12 +732,12 @@ score:
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 70.2
     contract_governance: 31.8
     contract_quality: 62.1
-    developer_ergonomics: 75.0
+    developer_ergonomics: 75.6
     discoverability: 75.0
     operational_transparency: 45.2
   previous_composite: 63.2
@@ -515,8 +757,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: true
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.2
-  scored_at: '2026-11-28'
+  score: 30.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -60,21 +62,62 @@ apis:
   baseurl_source: declared
   description: The Media Transformation API from Leia — 9 operation(s) for media transformation.
   name: Leia Media Transformation API
+  phrasing_intents:
+  - id: TransactionController_estimateMonoDepth
+    intent: Generate a disparity map from a 2D image
+    question: How do I turn a single 2D photo into a depth map?
+  - id: TransactionController_generateAnimation
+    intent: Animate a 2D image with a disparity map
+    question: Can I turn a 2D image and its disparity map into a 3D animation?
+  - id: TransactionController_transactionCallback
+    intent: Handle a transaction callback
+    question: What does the transaction callback endpoint receive when a processing job finishes?
+  - id: TransactionController_generateStereoSbs
+    intent: Create side-by-side stereo images
+    question: How do I turn a 2D image and disparity map into a side-by-side stereo image?
+  - id: TransactionController_generateStereoTopBottom
+    intent: Create top-and-bottom stereo images
+    question: Can I generate a top-and-bottom stereo image from a 2D photo and its disparity map?
+  - id: TransactionController_decodeLif
+    intent: Decode a LIF file into a 2D image
+    question: How do I turn a LIF file back into a 2D image?
+  - id: TransactionController_encodeLif
+    intent: Encode a 2D image into a LIF file
+    question: Can I encode a single 2D image into a LIF file?
+  - id: TransactionController_generateVideoConversion
+    intent: Convert a 2D video to 3D
+    question: How do I convert a 2D video into a 3D stereo video?
+  phrasing_ops: 9
   slug: leia-media-transformation-api
 - baseURL: https://api.immersity.ai
   baseurl_source: declared
   description: The Product Pricing API from Leia — 1 operation(s) for product pricing.
   name: Leia Product Pricing API
+  phrasing_intents:
+  - id: ProductPricingController_getPrices
+    intent: Get prices for all products
+    question: What are the current prices for every product?
+  phrasing_ops: 1
   slug: leia-product-pricing-api
 - baseURL: https://auth.immersity.ai/auth/realms/immersity
   baseurl_source: contract
   description: The Protocol API from Leia — 1 operation(s) for protocol.
   name: Leia Protocol API
+  phrasing_intents:
+  - id: get-access-token-1
+    intent: Get an access token for the protocol
+    question: How do I get an access token to call the protocol endpoints?
+  phrasing_ops: 1
   slug: leia-protocol-api
 - baseURL: https://api.immersity.ai
   baseurl_source: declared
   description: The Storage API from Leia — 1 operation(s) for storage.
   name: Leia Storage API
+  phrasing_intents:
+  - id: StorageController_getStoragePresignedUrl
+    intent: Get a presigned upload URL
+    question: How do I upload a file to Leia Storage with a presigned URL?
+  phrasing_ops: 1
   slug: leia-storage-api
 artifact_total: 17
 asyncapis:
@@ -299,7 +342,7 @@ plans:
 - name: Leia Plans
   plan_count: 6
   slug: leia-plans
-random_paper: 21
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 99
@@ -320,7 +363,7 @@ scopes:
   summary_line: 20 scopes · clientCredentials/authorizationCode
 score:
   band: strong
-  composite: 55.0
+  composite: 54.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -335,9 +378,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 54.4
+    base: 54.12
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.96
+    uncapped: 54.68
   coverage:
     artifact_dirs: 39
     catalog_earned: 53.5
@@ -345,12 +388,12 @@ score:
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 66.0
     contract_governance: 18.2
     contract_quality: 64.1
-    developer_ergonomics: 61.3
+    developer_ergonomics: 59.9
     discoverability: 73.2
     operational_transparency: 26.2
   needs_work:
@@ -376,8 +419,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 26.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

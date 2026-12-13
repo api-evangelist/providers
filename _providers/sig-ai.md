@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.3
-  scored_at: '2026-11-28'
+  score: 32.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 60
   human_in_the_loop: 3
@@ -176,8 +178,13 @@ apis:
   description: The waitlist API from sig-ai — 1 operation(s) for waitlist.
   name: sig-ai Waitlist API
   slug: sig-ai-waitlist-api
-artifact_total: 67
+artifact_total: 66
 common:
+- group: other
+  href: https://artifacts.apis.io/sig-ai/capabilities/sig-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/sig-ai-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/sig-ai/mcp/sig-ai-hosted-mcp.yml
   title: ''
@@ -419,8 +426,8 @@ overview: 'sig-ai publishes 1 API contract, indexed on the [APIs.io](https://api
   The sig-ai catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  sig-ai''s developer surface includes authentication, engineering blog, support, and 22 more developer resources.'
-random_paper: 24
+  sig-ai''s developer surface includes authentication, engineering blog, support, and 23 more developer resources.'
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -434,21 +441,16 @@ rules:
     info: 3
     warn: 2
   slug: sig-ai-rules
-scopes:
-- name: sig-ai Scopes
-  scope_count: 0
-  slug: sig-ai-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 43.9
+  composite: 42.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.69
+      contribution: 0.33
       facet: regulatory
       mean: 15.1
-      score: 26.4
+      score: 17.3
       weight: 0.15
     - against: peer mean
       contribution: 4.29
@@ -456,22 +458,22 @@ score:
       mean: 7.06
       score: 50.0
       weight: 0.1
-    base: 37.89
+    base: 37.77
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.88
+    uncapped: 42.4
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 35
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.5
   facets:
     access_clarity: 31.9
     contract_governance: 22.0
     contract_quality: 62.6
-    developer_ergonomics: 25.5
+    developer_ergonomics: 24.9
     discoverability: 75.0
     operational_transparency: 4.8
   needs_work:
@@ -496,9 +498,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 17.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

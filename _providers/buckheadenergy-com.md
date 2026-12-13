@@ -10,13 +10,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-native
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 39.9
-  scored_at: '2026-11-28'
+  score: 37.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -91,6 +93,11 @@ apis:
   slug: buckheadenergy-com-state-api
 artifact_total: 19
 common:
+- group: other
+  href: https://artifacts.apis.io/buckheadenergy-com/capabilities/buckheadenergy-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/buckheadenergy-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/buckheadenergy-com/agentic-access/buckheadenergy-com-agentic-access.yml
   title: ''
@@ -246,11 +253,11 @@ score:
       mean: 13.2
       score: 7.4
       weight: 0.15
-    base: 33.99
+    base: 33.97
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.12
+    uncapped: 33.1
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 37.3
@@ -261,7 +268,7 @@ score:
     access_clarity: 26.1
     contract_governance: 22.0
     contract_quality: 64.7
-    developer_ergonomics: 6.4
+    developer_ergonomics: 6.3
     discoverability: 86.7
     operational_transparency: 0.0
   previous_composite: 33.1
@@ -281,8 +288,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 7.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

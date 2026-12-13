@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -43,7 +45,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 54.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 34
   human_in_the_loop: 0
@@ -315,6 +317,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/gc-ai-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://gc.ai/.well-known/agent-skills/index.json
 created: '2026-07-17'
 description: GC AI is the AI platform for in-house legal teams, built by three-time General Counsel Cecilia Ziniti. It helps corporate counsel draft and review contracts, run reusable review Playbooks, conduct grounded legal research across 13M+ US court opinions, and work directly inside Microsoft Word. The GC AI External API (v1) gives programmatic access to chat completions, files, folders, projects, playbooks, and skills for workflow automation (Zapier, Make, n8n, or custom apps), and GC AI also operates an OAuth-protected Model Context Protocol (MCP) server. The platform is SOC 2 Type II, SOC 3, and GDPR compliant, with zero data-retention agreements with its model providers.
 finops:
@@ -341,12 +347,12 @@ overview: 'GC AI publishes 1 API contract, indexed on the [APIs.io](https://apis
   The GC AI catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  GC AI''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 34 more developer resources.'
+  GC AI''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 35 more developer resources.'
 plans:
 - name: GC AI Plans Pricing
   plan_count: 0
   slug: gc-ai-plans-pricing
-random_paper: 7
+random_paper: 1
 rate_limits:
 - limit_count: 2
   name: GC AI Rate Limits
@@ -366,7 +372,7 @@ rules:
   slug: gc-ai-rules
 score:
   band: strong
-  composite: 54.8
+  composite: 54.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -381,9 +387,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 54.48
+    base: 54.2
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.78
+    uncapped: 54.5
   coverage:
     artifact_dirs: 37
     catalog_earned: 49.5
@@ -391,12 +397,12 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 53.2
     contract_governance: 18.2
     contract_quality: 61.3
-    developer_ergonomics: 60.1
+    developer_ergonomics: 58.7
     discoverability: 75.0
     operational_transparency: 52.4
   previous_composite: 54.8
@@ -420,8 +426,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 21.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

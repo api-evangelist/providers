@@ -1,0 +1,174 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    cli: na
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 0.0
+  scored_at: '2026-12-12'
+api_count: 1
+apis:
+- description: Liquidnet provides a trading platform for institutional investors; the public documentation redirects to a login portal, preventing access to machine-readable specifications.
+  name: Liquidnet API
+  slug: liquidnet-api
+artifact_total: 2
+common:
+- group: other
+  href: https://artifacts.apis.io/liquidnet-8/hosts/liquidnet-8-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/liquidnet-8-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/liquidnet-8/vendors/liquidnet-8-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/liquidnet-8-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.liquidnet.com/terms-of-use
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.liquidnet.com/privacy-notice
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.liquidnet.com/newsroom
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://docs.liquidnet.com/
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/forgeglobal
+- group: auth
+  href: https://artifacts.apis.io/liquidnet-8/security/liquidnet-8-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/liquidnet-8-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://www.liquidnet.com/
+coverage:
+  detail: Documentation redirects to a login page, providing no machine‑readable API spec.
+  evidence:
+  - status: 200
+    url: https://docs.liquidnet.com/
+  reason: js-rendered-docs
+  state: unreadable
+created: '2026-12-05'
+description: Liquidnet is a technology-driven agency execution specialist that empowers institutional asset managers to meet their trading and liquidity needs. It connects a global community of institutional investors to a versatile liquidity ecosystem, offering solutions across equities, fixed income, listed derivatives, and advanced technology platforms. The firm provides market insights, research, and a suite of tools to help clients generate alpha and navigate complex market dynamics.
+image: http://static1.squarespace.com/static/5bedbc974eddecbfbb0c217e/t/66f405e0eaacef29d4c9ca3f/1727268320470/gradient-wave.png?format=1500w
+layout: provider
+modified: '2026-12-05'
+name: Liquidnet
+nav: Providers
+network: true
+overview: 'Liquidnet is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Finance, Trading, Institutional, Liquidity, and Technology.
+
+
+  Liquidnet''s developer surface includes documentation and 8 more developer resources.'
+random_paper: 12
+score:
+  band: minimal
+  composite: 10.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.98
+      facet: regulatory
+      mean: 20.6
+      score: 7.4
+      weight: 0.15
+    base: 12.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.51
+  coverage:
+    artifact_dirs: 8
+    catalog_earned: 32.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 83.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 17.0
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 9.3
+    discoverability: 66.1
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    mcp: unknown
+  regulatory:
+    applies: true
+    matched_via: weak_tags
+    regime: Securities & Market Data
+    regime_id: securities_market_data
+    score: 7.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+screenshot: https://apis.io/screenshots/liquidnet-8/liquidnet-8-2026-12-08T224908.png
+security:
+- kind: domain-security
+  name: Liquidnet Domain Security
+  slug: liquidnet-8-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: liquidnet-8
+tags:
+- Finance
+- Trading
+- Institutional
+- Liquidity
+- Technology
+website: https://www.liquidnet.com/
+---

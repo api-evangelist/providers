@@ -1,12 +1,13 @@
 ---
 access_model:
-  confidence: low
+  confidence: medium
   label: Freemium
   onboarding: unknown
   pricing: freemium
   public: false
   source:
   - plans
+  - authentication
   - security
   trial: false
   try_now: false
@@ -14,35 +15,44 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
-    agentic_access: false
+    agent_skills: documented
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: documented
+    event_surface_described: verified
     idempotency: verified
-    markdown_negotiation: na
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
-    pagination_ratio: partial
+    oss_agent_tooling: na
+    pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 41.6
-  scored_at: '2026-11-28'
-api_count: 1
+  score: 48.3
+  scored_at: '2026-12-12'
+agentic_access:
+- acting_count: 75
+  human_in_the_loop: 0
+  name: Lob Agentic Access
+  operation_count: 127
+  slug: lob-agentic-access
+  summary_line: 127 operations · 75 acting
+api_count: 2
 apis:
 - baseURL: https://api.lob.com/v1
   baseurl_source: spec
@@ -717,8 +727,8 @@ apis:
   name: Lob Tracking Events API
   slug: lob-tracking-events-api
 - baseURL: https://api.lob.com/v1
-  baseurl_source: spec
-  description: The QR Codes API from Lob — 1 operation(s) for qr codes.
+  baseurl_source: declared
+  description: The QR Codes API from Lob, for qr codes.
   name: Lob QR Codes API
   phrasing_intents:
   - id: qr_codes_list
@@ -727,8 +737,8 @@ apis:
   phrasing_ops: 1
   slug: lob-qr-codes-api
 - baseURL: https://api.lob.com/v1
-  baseurl_source: spec
-  description: The URL Shortener API from Lob — 2 operation(s) for url shortener.
+  baseurl_source: declared
+  description: The URL Shortener API from Lob, for url shortener.
   name: Lob URL Shortener API
   phrasing_intents:
   - id: domain_get
@@ -748,7 +758,11 @@ apis:
     question: How do I remove a short link I no longer need?
   phrasing_ops: 5
   slug: lob-url-shortener-api
-artifact_total: 101
+artifact_total: 180
+asyncapis:
+- description: ''
+  name: Lob Webhooks
+  slug: lob-webhooks
 collections:
 - collection_type: open
   name: Lob Accounts API
@@ -889,6 +903,130 @@ collections:
   name: Lob Zip  Lookups API
   slug: open-lob-zip-lookups-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/lob/agentic-access/lob-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/lob-agentic-access.yml
+- group: operate
+  href: https://artifacts.apis.io/lob/rate-limits/lob-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/lob-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/lob/rules/lob-lob-openapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/lob-lob-openapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/lob/json-ld/lob-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/lob-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/lob/vocabulary/lob-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/lob-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/lob/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/lob/asyncapi/lob-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/lob-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/lob/data-model/lob-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/lob-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/lob/conventions/lob-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/lob-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/lob/conventions/lob-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/lob-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://www.lob.com/security
+- group: auth
+  href: https://artifacts.apis.io/lob/authentication/lob-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/lob-authentication.yml
+- group: design
+  href: https://artifacts.apis.io/lob/errors/lob-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/lob-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/lob/conformance/lob-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/lob-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/lob/overlays/lob-accounts-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/lob-accounts-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/lob/llms/lob-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/lob-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/lob/well-known/lob-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/lob-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/lob/hosts/lob-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/lob-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/lob/integrations/lob-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/lob-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/lob/vendors/lob-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/lob-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/lob/packages/lob-packages.yml
+  title: ''
+  type: Packages
+  url: packages/lob-packages.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.lob.com
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.lob.com/security
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.lob.com/newsroom
+- group: start
+  title: ''
+  type: Login
+  url: https://www.lob.com/log-in
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://lob.com/developers
 - group: commercial
   href: https://artifacts.apis.io/lob/plans/lob-plans-pricing.yml
   title: ''
@@ -1021,7 +1159,7 @@ common:
   type: DataLicense
   url: data-license/lob-data-license.yml
 created: '2024-07-02'
-description: Lob is a software platform that automates the process of sending direct mail, allowing businesses to create, personalize, and track physical mail pieces at scale through a digital interface, essentially bringing the convenience of email marketing to traditional mail by integrating with existing CRM systems and automating printing, addressing, and postage processes.
+description: Lob is a comprehensive direct‑mail automation platform that enables businesses to design, personalize, and dispatch physical mail pieces at scale. Through a robust API and web interface, Lob integrates with CRM and marketing systems, handling address verification, printing, postage, and tracking. It offers analytics, template management, and compliance tools, helping enterprises replace manual mailing processes with a programmable, cost‑effective solution for letters, postcards, checks, and more. The company’s website highlights its focus on secure, HIPAA‑compliant direct mail solutions for healthcare, financial services, and retail, emphasizing modern postal IQ, production tracking, and a no‑code design suite for marketers. Lob’s platform also provides detailed security features, privacy policies, and modern slavery statements, reflecting a commitment to regulatory compliance and data protection.
 finops:
 - has_sources: true
   method: derived
@@ -1031,18 +1169,243 @@ finops:
   slug: lob-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/lob.png
+json_schemas:
+- name: address_editable
+  property_count: 0
+  slug: lob-address-editable
+- name: bank_account_base
+  property_count: 11
+  slug: lob-bank-account-base
+- name: bank_account
+  property_count: 19
+  slug: lob-bank-account
+- name: bank_account_verify
+  property_count: 1
+  slug: lob-bank-account-verify
+- name: billing_group_base
+  property_count: 2
+  slug: lob-billing-group-base
+- name: billing_group_editable
+  property_count: 2
+  slug: lob-billing-group-editable
+- name: billing_group
+  property_count: 6
+  slug: lob-billing-group
+- name: booklet_editable
+  property_count: 15
+  slug: lob-booklet-editable
+- name: booklet
+  property_count: 27
+  slug: lob-booklet
+- name: buckslip_editable
+  property_count: 4
+  slug: lob-buckslip-editable
+- name: buckslip_order_editable
+  property_count: 1
+  slug: lob-buckslip-order-editable
+- name: buckslip_order
+  property_count: 13
+  slug: lob-buckslip-order
+- name: buckslip
+  property_count: 25
+  slug: lob-buckslip
+- name: buckslip_updatable
+  property_count: 3
+  slug: lob-buckslip-updatable
+- name: campaign
+  property_count: 18
+  slug: lob-campaign
+- name: campaign_updatable
+  property_count: 10
+  slug: lob-campaign-updatable
+- name: campaign_writable
+  property_count: 10
+  slug: lob-campaign-writable
+- name: card_editable
+  property_count: 4
+  slug: lob-card-editable
+- name: card_order_editable
+  property_count: 1
+  slug: lob-card-order-editable
+- name: card_order
+  property_count: 13
+  slug: lob-card-order
+- name: card
+  property_count: 19
+  slug: lob-card
+- name: card_updatable
+  property_count: 3
+  slug: lob-card-updatable
+- name: check_editable
+  property_count: 0
+  slug: lob-check-editable
+- name: check
+  property_count: 29
+  slug: lob-check
+- name: count
+  property_count: 0
+  slug: lob-count
+- name: create
+  property_count: 9
+  slug: lob-create
+- name: creative_base
+  property_count: 3
+  slug: lob-creative-base
+- name: creative
+  property_count: 8
+  slug: lob-creative
+- name: creative_writable
+  property_count: 0
+  slug: lob-creative-writable
+- name: domain_delete
+  property_count: 2
+  slug: lob-domain-delete
+- name: domain_response
+  property_count: 6
+  slug: lob-domain-response
+- name: domains_response
+  property_count: 6
+  slug: lob-domains-response
+- name: domains
+  property_count: 2
+  slug: lob-domains
+- name: ex_id
+  property_count: 0
+  slug: lob-ex-id
+- name: identity_validation_writable
+  property_count: 0
+  slug: lob-identity-validation-writable
+- name: intl_verification_writable
+  property_count: 0
+  slug: lob-intl-verification-writable
+- name: intl_verifications_payload
+  property_count: 1
+  slug: lob-intl-verifications-payload
+- name: letter_editable
+  property_count: 21
+  slug: lob-letter-editable
+- name: letter
+  property_count: 0
+  slug: lob-letter
+- name: link_delete_response
+  property_count: 2
+  slug: lob-link-delete-response
+- name: link_response
+  property_count: 8
+  slug: lob-link-response
+- name: link_single
+  property_count: 5
+  slug: lob-link-single
+- name: link_update
+  property_count: 3
+  slug: lob-link-update
+- name: links_response
+  property_count: 6
+  slug: lob-links-response
+- name: list
+  property_count: 5
+  slug: lob-list
+- name: lob_credits_balance
+  property_count: 1
+  slug: lob-lob-credits-balance
+- name: location
+  property_count: 2
+  slug: lob-location
+- name: multiple_components_list
+  property_count: 1
+  slug: lob-multiple-components-list
+- name: object
+  property_count: 0
+  slug: lob-object
+- name: postcard_editable
+  property_count: 14
+  slug: lob-postcard-editable
+- name: postcard
+  property_count: 27
+  slug: lob-postcard
+- name: qr_code_scans
+  property_count: 4
+  slug: lob-qr-code-scans
+- name: response
+  property_count: 22
+  slug: lob-response
+- name: self_mailer_editable
+  property_count: 14
+  slug: lob-self-mailer-editable
+- name: self_mailer
+  property_count: 27
+  slug: lob-self-mailer
+- name: snap_pack_editable
+  property_count: 14
+  slug: lob-snap-pack-editable
+- name: snap_pack
+  property_count: 28
+  slug: lob-snap-pack
+- name: template
+  property_count: 9
+  slug: lob-template
+- name: template_update
+  property_count: 2
+  slug: lob-template-update
+- name: template_version
+  property_count: 11
+  slug: lob-template-version
+- name: template_version_updatable
+  property_count: 3
+  slug: lob-template-version-updatable
+- name: template_version_writable
+  property_count: 4
+  slug: lob-template-version-writable
+- name: template_writable
+  property_count: 5
+  slug: lob-template-writable
+- name: update
+  property_count: 9
+  slug: lob-update
+- name: upl_id
+  property_count: 0
+  slug: lob-upl-id
+- name: upload_create_export
+  property_count: 2
+  slug: lob-upload-create-export
+- name: upload_file
+  property_count: 2
+  slug: lob-upload-file
+- name: upload
+  property_count: 17
+  slug: lob-upload
+- name: upload_updatable
+  property_count: 5
+  slug: lob-upload-updatable
+- name: upload_writable
+  property_count: 5
+  slug: lob-upload-writable
+- name: us_autocompletions_writable
+  property_count: 5
+  slug: lob-us-autocompletions-writable
+- name: us_verifications_writable
+  property_count: 0
+  slug: lob-us-verifications-writable
+- name: zip5
+  property_count: 1
+  slug: lob-zip5
+jsonld:
+- class_count: 120
+  name: Lob Context
+  property_count: 158
+  slug: lob-context
 layout: provider
 modified: '2026-08-08'
 name: Lob
 nav: Providers
 network: true
-overview: 'Lob publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 48 APIs, including Accounts API, Addresses API, Bank  Accounts API, and 45 more. Tagged areas include Direct Mail, Print, and Address Verification.
+overview: 'Lob publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 48 APIs, including Accounts API, Addresses API, Bank  Accounts API, and 45 more. Tagged areas include Direct Mail, Print, Address Verification, Automation, and Print Delivery.
 
 
-  The Lob catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Lob catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Lob''s developer surface includes authentication, getting-started guide, changelog, pricing, support, engineering blog, and 24 more developer resources.'
+  Lob''s developer surface includes authentication, getting-started guide, changelog, pricing, support, engineering blog, and 50 more developer resources.'
 plans:
 - name: Lob Plans Pricing
   plan_count: 4
@@ -1050,7 +1413,7 @@ plans:
 - name: Lob Price Estimates
   plan_count: 0
   slug: lob-price-estimates
-random_paper: 5
+random_paper: 9
 rate_limits:
 - limit_count: 5
   name: Lob Rate Limits
@@ -1069,15 +1432,15 @@ rules:
     warn: 2
   slug: lob-lob-openapi-spectral-rules
 score:
-  band: developing
-  composite: 50.2
+  band: exemplar
+  composite: 68.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: 2.14
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 29.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1085,45 +1448,53 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 50.38
+    base: 67.05
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.2
+    uncapped: 68.49
   coverage:
-    artifact_dirs: 25
-    catalog_earned: 60.0
+    artifact_dirs: 44
+    catalog_earned: 86.3
     catalog_earned_first_party: 27.0
-    catalog_gap: 55.0
+    catalog_gap: 28.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 18.3
   facets:
-    access_clarity: 83.0
-    contract_governance: 45.5
-    contract_quality: 53.7
-    developer_ergonomics: 35.7
-    discoverability: 48.2
-    operational_transparency: 22.6
+    access_clarity: 100.0
+    contract_governance: 53.8
+    contract_quality: 75.1
+    developer_ergonomics: 45.9
+    discoverability: 66.1
+    operational_transparency: 46.4
   previous_composite: 50.2
   provenance:
+    agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 48
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 29.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/lob/lob-2026-06-20T184627.png
 security:
+- kind: authentication
+  name: Lob Authentication
+  slug: lob-authentication
+  summary_line: 1 scheme
 - kind: domain-security
   name: Lob Domain Security
   slug: lob-domain-security
@@ -1132,10 +1503,21 @@ security:
   name: Lob Trust Center
   slug: lob-trust-center
   summary_line: SOC 2, HIPAA, GDPR
+skill_count: 2
+skills:
+- name: lob-checks-create-and-retrieve
+  slug: lob-checks-create-and-retrieve
+- name: lob-create-buckslip-order
+  slug: lob-create-buckslip-order
 slug: lob
 tags:
 - Direct Mail
 - Print
 - Address Verification
+- Automation
+- Print Delivery
+- Postal Routing
+- Marketing
+- Compliance
 website: https://www.lob.com
 ---

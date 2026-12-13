@@ -18,15 +18,16 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: platform
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: verified
     idempotency: verified
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 47.9
-  scored_at: '2026-11-28'
+  score: 55.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 50
   human_in_the_loop: 0
@@ -453,12 +455,59 @@ apis:
     question: How do I remove a webhook I no longer need?
   phrasing_ops: 5
   slug: spendesk-webhooks-api
-artifact_total: 52
+artifact_total: 56
 asyncapis:
 - description: ''
   name: Spendesk Webhooks
   slug: spendesk-webhooks
 common:
+- group: agent
+  href: https://artifacts.apis.io/spendesk/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://developer.spendesk.com/reference/versioning-deprecation.md
+- group: design
+  href: https://artifacts.apis.io/spendesk/lifecycle/spendesk-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/spendesk-lifecycle.yml
+- group: other
+  href: https://artifacts.apis.io/spendesk/overlays/spendesk-accounting-exports-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/spendesk-accounting-exports-api-phrasing-overlay.yaml
+- group: auth
+  href: https://artifacts.apis.io/spendesk/well-known/spendesk-helpcenter-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/spendesk-helpcenter-security.txt
+- group: build
+  href: https://artifacts.apis.io/spendesk/integrations/spendesk-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/spendesk-integration-edges.yml
+- group: build
+  href: https://artifacts.apis.io/spendesk/packages/spendesk-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/spendesk-packages.yml
+- group: build
+  href: https://artifacts.apis.io/spendesk/packages/spendesk-packages.yml
+  title: ''
+  type: Packages
+  url: packages/spendesk-packages.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.spendesk.com/reference/quickstart
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://developer.spendesk.com/reference/introduction.md
 - group: other
   href: https://artifacts.apis.io/spendesk/capabilities/spendesk-capability-edges.yml
   title: ''
@@ -494,16 +543,6 @@ common:
   title: ''
   type: DataModel
   url: data-model/spendesk-data-model.yml
-- group: design
-  href: https://artifacts.apis.io/spendesk/conventions/spendesk-conventions.yml
-  title: ''
-  type: Idempotency
-  url: conventions/spendesk-conventions.yml
-- group: design
-  href: https://artifacts.apis.io/spendesk/conventions/spendesk-conventions.yml
-  title: ''
-  type: Conventions
-  url: conventions/spendesk-conventions.yml
 - group: design
   href: https://artifacts.apis.io/spendesk/errors/spendesk-problem-types.yml
   title: ''
@@ -757,28 +796,28 @@ overview: 'Spendesk publishes 1 API contract, indexed on the [APIs.io](https://a
   The Spendesk catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Spendesk''s developer surface includes authentication, documentation, engineering blog, pricing, and 39 more developer resources.'
+  Spendesk''s developer surface includes getting-started guide, API reference, authentication, documentation, engineering blog, pricing, and 45 more developer resources.'
 plans:
 - name: Spendesk Plans Pricing
   plan_count: 1
   slug: spendesk-plans-pricing
-random_paper: 3
+random_paper: 21
 rate_limits:
 - limit_count: 3
   name: Spendesk Rate Limits
   slug: spendesk-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 61
+  effective_rule_count: 119
   extends:
   - spectral:oas
   name: Spendesk API Rules
-  rule_count: 20
+  rule_count: 78
   severity_counts:
-    error: 11
+    error: 54
     hint: 0
-    info: 2
-    warn: 7
+    info: 3
+    warn: 21
   slug: spendesk-rules
 scopes:
 - name: Spendesk Scopes
@@ -786,8 +825,8 @@ scopes:
   slug: spendesk-scopes
   summary_line: 39 scopes · clientCredentials/authorizationCode
 score:
-  band: strong
-  composite: 65.2
+  band: exemplar
+  composite: 71.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -802,24 +841,24 @@ score:
       mean: 7.06
       score: 61.1
       weight: 0.1
-    base: 56.59
+    base: 62.83
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.23
+    uncapped: 71.48
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 42
     catalog_earned: 73.8
     catalog_earned_first_party: 8.0
     catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 6.3
   facets:
     access_clarity: 63.8
     contract_governance: 22.0
     contract_quality: 81.6
-    developer_ergonomics: 28.6
+    developer_ergonomics: 55.2
     discoverability: 85.7
-    operational_transparency: 50.0
+    operational_transparency: 57.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -835,15 +874,16 @@ score:
       marker_coverage: 100.0
       total: 18
     mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
     score: 41.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 61.1
@@ -861,6 +901,16 @@ security:
   name: Spendesk Vulnerability Disclosure
   slug: spendesk-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 4
+skills:
+- name: spendesk-create-intake-with-file
+  slug: spendesk-create-intake-with-file
+- name: spendesk-create-purchase-order
+  slug: spendesk-create-purchase-order
+- name: spendesk-manage-webhook-lifecycle
+  slug: spendesk-manage-webhook-lifecycle
+- name: spendesk-payables-process
+  slug: spendesk-payables-process
 slug: spendesk
 tags:
 - Spend Management

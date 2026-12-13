@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.3
-  scored_at: '2026-11-28'
+  score: 27.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 50
   human_in_the_loop: 0
@@ -383,6 +385,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/unicef-data-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/unicef/design.md
 created: '2026-06-13'
 description: UNICEF Data is the official open data platform of the United Nations Children's Fund, providing programmatic access to global child welfare statistics, health and nutrition indicators, education data, child protection metrics, MICS (Multiple Indicator Cluster Survey) results, and SDG indicators for children across countries worldwide. The primary API is an SDMX REST web service exposing UNICEF's Data Warehouse, which contains 748+ indicators organized into thematic dataflows covering demography, maternal and child health, nutrition, HIV/AIDS, WASH, education, and gender. All data is freely accessible without authentication, licensed under Creative Commons Attribution 3.0 IGO.
 examples:
@@ -429,12 +435,12 @@ overview: 'UNICEF Data publishes 2 API contracts, indexed on the [APIs.io](https
   The UNICEF Data catalog on APIs.io includes 3 JSON-LD contexts and 1 Spectral governance ruleset.
 
 
-  UNICEF Data''s developer surface includes engineering blog, authentication, documentation, support, and 20 more developer resources.'
+  UNICEF Data''s developer surface includes engineering blog, authentication, documentation, support, and 21 more developer resources.'
 plans:
 - name: UNICEF Data Plans Pricing
   plan_count: 3
   slug: unicef-data-plans-pricing
-random_paper: 23
+random_paper: 25
 rate_limits:
 - limit_count: 0
   name: UNICEF Data Rate Limits
@@ -453,7 +459,7 @@ rules:
   slug: unicef-data-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 29.4
+  composite: 30.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -468,9 +474,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 31.25
+    base: 32.37
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.4
+    uncapped: 30.52
   coverage:
     artifact_dirs: 21
     catalog_earned: 55.8
@@ -478,12 +484,12 @@ score:
     catalog_gap: 59.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 8.5
     contract_governance: 23.5
     contract_quality: 55.1
-    developer_ergonomics: 28.6
+    developer_ergonomics: 34.2
     discoverability: 66.1
     operational_transparency: 4.8
   previous_composite: 29.4
@@ -500,8 +506,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

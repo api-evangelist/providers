@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: near-conformant
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 72.6
-  scored_at: '2026-11-28'
+  score: 69.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 279
   human_in_the_loop: 5
@@ -645,8 +647,13 @@ apis:
     question: How do I resend a delivery that failed?
   phrasing_ops: 8
   slug: audiopod-ai-webhooks-api
-artifact_total: 103
+artifact_total: 102
 common:
+- group: other
+  href: https://artifacts.apis.io/audiopod-ai/capabilities/audiopod-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/audiopod-ai-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/audiopod-ai/agentic-access/audiopod-ai-agentic-access.yml
   title: ''
@@ -850,6 +857,7 @@ common:
   type: PrivacyPolicy
   url: https://audiopod.ai/privacy
 - group: build
+  href: https://god.gw.postman.com/run-collection/58401244-916ddbda-1a70-4c07-8ccd-fe524703a84b?action=collection%2Ffork&source=rip_markdown&collection-url=entityId%3D58401244-916ddbda-1a70-4c07-8ccd-fe524703a84b%26entityType%3Dcollection%26workspaceId%3D8013472d-5897-47d1-bf5c-92683a027b35
   title: ''
   type: Postman
   url: https://god.gw.postman.com/run-collection/58401244-916ddbda-1a70-4c07-8ccd-fe524703a84b?action=collection%2Ffork&source=rip_markdown&collection-url=entityId%3D58401244-916ddbda-1a70-4c07-8ccd-fe524703a84b%26entityType%3Dcollection%26workspaceId%3D8013472d-5897-47d1-bf5c-92683a027b35&utm_source=audiopod-docs-quickstart
@@ -883,6 +891,26 @@ common:
   title: ''
   type: DataLicense
   url: data-license/audiopod-ai-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/audiopodai/claude-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/audiopodai/audiopod-plugins
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://audiopod.ai/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.audiopod.ai/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.audiopod.ai/.well-known/skills/index.json
 created: '2026-10-29'
 description: AudioPod AI is an AI audio workstation for creating, editing, and publishing podcasts and audiobooks. It offers a unified studio‑grade platform that combines text‑to‑speech, voice cloning, music generation, transcription, denoising, source separation, and more under a single login, priced like software rather than a recording studio. Built to address fragmented, overpriced, and unconsented AI audio production, AudioPod provides creators with a consent‑first, studio‑grade output, all accessible via a comprehensive REST API.
 finops:
@@ -1113,7 +1141,7 @@ overview: 'audiopod-ai publishes 1 API contract, indexed on the [APIs.io](https:
   The audiopod-ai catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  audiopod-ai''s developer surface includes CLI, authentication, changelog, documentation, API reference, getting-started guide, support, and 44 more developer resources.'
+  audiopod-ai''s developer surface includes CLI, authentication, changelog, documentation, API reference, getting-started guide, support, and 50 more developer resources.'
 plans:
 - name: audiopod-ai Plans Pricing
   plan_count: 3
@@ -1136,21 +1164,16 @@ rules:
     info: 2
     warn: 16
   slug: audiopod-ai-rules
-scopes:
-- name: audiopod-ai Scopes
-  scope_count: 0
-  slug: audiopod-ai-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: exemplar
-  composite: 72.7
+  composite: 71.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.0
+      contribution: 2.64
       facet: regulatory
       mean: 15.1
-      score: 41.8
+      score: 32.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1158,22 +1181,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 69.43
+    base: 69.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 72.73
+    uncapped: 71.44
   coverage:
-    artifact_dirs: 48
+    artifact_dirs: 49
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.3
   facets:
     access_clarity: 93.6
     contract_governance: 22.0
     contract_quality: 69.2
-    developer_ergonomics: 82.6
+    developer_ergonomics: 83.0
     discoverability: 86.7
     operational_transparency: 42.9
   needs_work:
@@ -1198,9 +1221,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 41.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 32.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

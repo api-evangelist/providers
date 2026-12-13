@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: bearer
+    cli: false
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.5
-  scored_at: '2026-11-28'
+  score: 42.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -387,7 +389,7 @@ apis:
   description: 'World Bank Indicators: GDP, population, inflation, debt, trade, development and climate indicators for every country.'
   name: fourzerotwo-si World Bank API
   slug: fourzerotwo-si-world-bank-api
-artifact_total: 75
+artifact_total: 74
 common:
 - group: other
   href: https://artifacts.apis.io/fourzerotwo-si/capabilities/fourzerotwo-si-capability-edges.yml
@@ -516,7 +518,7 @@ overview: 'fourzerotwo-si publishes 1 API contract, indexed on the [APIs.io](htt
 
 
   fourzerotwo-si''s developer surface includes signup flow, documentation, API reference, and 20 more developer resources.'
-random_paper: 21
+random_paper: 19
 rate_limits:
 - limit_count: 0
   name: fourzerotwo-si Rate Limits
@@ -534,25 +536,20 @@ rules:
     info: 1
     warn: 1
   slug: fourzerotwo-si-rules
-scopes:
-- name: fourzerotwo-si Scopes
-  scope_count: 0
-  slug: fourzerotwo-si-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 35.6
+  composite: 34.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.55
+      contribution: -1.8
       facet: regulatory
       mean: 19.5
-      score: 15.8
+      score: 7.5
       weight: 0.15
-    base: 36.14
+    base: 36.04
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.59
+    uncapped: 34.24
   coverage:
     artifact_dirs: 30
     catalog_earned: 42.8
@@ -560,12 +557,12 @@ score:
     catalog_gap: 72.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.4
   facets:
     access_clarity: 27.7
     contract_governance: 22.0
     contract_quality: 60.2
-    developer_ergonomics: 23.1
+    developer_ergonomics: 22.6
     discoverability: 76.7
     operational_transparency: 4.8
   needs_work:
@@ -590,9 +587,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 15.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 7.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

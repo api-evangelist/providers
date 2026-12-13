@@ -16,16 +16,17 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.7
-  scored_at: '2026-11-28'
+  score: 33.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 172
   human_in_the_loop: 8
@@ -51,7 +53,7 @@ agentic_access:
   operation_count: 329
   slug: daytona-io-agentic-access
   summary_line: 329 operations · 172 acting · 8 human-in-the-loop
-api_count: 3
+api_count: 4
 apis:
 - baseURL: https://app.daytona.io/api
   baseurl_source: declared
@@ -585,11 +587,6 @@ apis:
   slug: daytona-io-webhooks-api
 - baseURL: https://app.daytona.io/api
   baseurl_source: declared
-  description: The Daytona Toolbox API API from Daytona — 0 operation(s) for daytona toolbox api.
-  name: Daytona Toolbox API
-  slug: daytona-io-daytona-toolbox-api-api
-- baseURL: https://app.daytona.io/api
-  baseurl_source: declared
   description: The secret API from Daytona — 3 operation(s) for secret.
   name: Daytona Secret API
   phrasing_intents:
@@ -633,7 +630,7 @@ apis:
   phrasing_ops: 4
   slug: daytona-io-warm-pools-api
 - baseURL: https://proxy.app.daytona.io/toolbox
-  baseurl_source: contract
+  baseurl_source: declared
   description: The Filesystem API from Daytona — 12 operation(s) for filesystem.
   name: Daytona Filesystem API
   phrasing_intents:
@@ -663,6 +660,11 @@ apis:
     question: What are the size, permissions and owner of a file?
   phrasing_ops: 13
   slug: daytona-io-filesystem-api
+- baseURL: https://app.daytona.io/api
+  baseurl_source: declared
+  description: The Daytona Toolbox API API from Daytona, for daytona toolbox api.
+  name: Daytona Daytona Toolbox API
+  slug: daytona-io-daytona-toolbox-api-api
 arazzos:
 - description: Register a snapshot from a container image, poll until it builds, and activate it if it lands inactive.
   name: Daytona Build and Activate a Snapshot
@@ -688,7 +690,11 @@ arazzos:
 - description: Stop a running sandbox, wait until it is fully stopped, then archive it to cold storage.
   name: Daytona Stop and Archive a Sandbox
   slug: daytona-io-stop-and-archive-sandbox-workflow
-artifact_total: 212
+artifact_total: 244
+asyncapis:
+- description: ''
+  name: Daytona Io Webhooks
+  slug: daytona-io-webhooks
 collections:
 - collection_type: postman
   name: Daytona Admin API
@@ -841,6 +847,98 @@ collections:
   name: Daytona Webhooks API
   slug: open-daytona-webhooks-api
 common:
+- group: design
+  href: https://artifacts.apis.io/daytona-io/rules/daytona-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/daytona-rules.yml
+- group: design
+  href: https://artifacts.apis.io/daytona-io/rules/daytona-io-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/daytona-io-rules.yml
+- group: design
+  href: https://artifacts.apis.io/daytona-io/rules/daytona-io-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/daytona-io-jsonschema-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/daytona-io/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/daytona-io/asyncapi/daytona-io-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/daytona-io-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/daytona-io/data-model/daytona-io-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/daytona-io-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/daytona-io/cli/daytona-io-cli.yml
+  title: ''
+  type: CLI
+  url: cli/daytona-io-cli.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://trust.daytona.io/
+- group: design
+  href: https://artifacts.apis.io/daytona-io/errors/daytona-io-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/daytona-io-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/daytona-io/conformance/daytona-io-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/daytona-io-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/daytona-io/overlays/daytona-io-api-keys-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/daytona-io-api-keys-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/daytona-io/llms/daytona-io-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/daytona-io-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/daytona-io/well-known/daytona-io-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/daytona-io-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/daytona-io/hosts/daytona-io-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/daytona-io-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/daytona-io/integrations/daytona-io-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/daytona-io-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/daytona-io/vendors/daytona-io-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/daytona-io-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/daytona-io/packages/daytona-io-packages.yml
+  title: ''
+  type: Packages
+  url: packages/daytona-io-packages.yml
+- group: build
+  title: ''
+  type: Postman
+  url: https://www.postman.com/
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://www.daytona.io/changelog
 - group: commercial
   title: ''
   type: Pricing
@@ -1197,6 +1295,9 @@ json_schemas:
 - name: AccessibilityNodesResponse
   property_count: 2
   slug: daytona-io-accessibility-nodes-response
+- name: AccountProvider
+  property_count: 3
+  slug: daytona-io-account-provider
 - name: ApiKeyList
   property_count: 8
   slug: daytona-io-api-key-list
@@ -1212,6 +1313,15 @@ json_schemas:
 - name: CompletionList
   property_count: 2
   slug: daytona-io-completion-list
+- name: CompressedScreenshotResponse
+  property_count: 3
+  slug: daytona-io-compressed-screenshot-response
+- name: ComputerUseStartResponse
+  property_count: 2
+  slug: daytona-io-computer-use-start-response
+- name: ComputerUseStopResponse
+  property_count: 2
+  slug: daytona-io-computer-use-stop-response
 - name: CreateApiKey
   property_count: 3
   slug: daytona-io-create-api-key
@@ -1224,12 +1334,27 @@ json_schemas:
 - name: CreateIdentityProvider
   property_count: 7
   slug: daytona-io-create-identity-provider
+- name: CreateLinkedAccount
+  property_count: 2
+  slug: daytona-io-create-linked-account
 - name: CreateRunnerResponse
   property_count: 2
   slug: daytona-io-create-runner-response
 - name: CreateRunner
   property_count: 4
   slug: daytona-io-create-runner
+- name: CreateSecret
+  property_count: 4
+  slug: daytona-io-create-secret
+- name: CreateSnapshot
+  property_count: 11
+  slug: daytona-io-create-snapshot
+- name: CreateVolume
+  property_count: 1
+  slug: daytona-io-create-volume
+- name: CreateWarmPool
+  property_count: 3
+  slug: daytona-io-create-warm-pool
 - name: DaytonaConfiguration
   property_count: 26
   slug: daytona-io-daytona-configuration
@@ -1239,6 +1364,12 @@ json_schemas:
 - name: ExecuteRequest
   property_count: 4
   slug: daytona-io-execute-request
+- name: FileInfo
+  property_count: 8
+  slug: daytona-io-file-info
+- name: FilesDownloadRequest
+  property_count: 1
+  slug: daytona-io-files-download-request
 - name: FindAccessibilityNodesRequest
   property_count: 7
   slug: daytona-io-find-accessibility-nodes-request
@@ -1281,6 +1412,9 @@ json_schemas:
 - name: ListContextsResponse
   property_count: 1
   slug: daytona-io-list-contexts-response
+- name: ListSecretsResponse
+  property_count: 3
+  slug: daytona-io-list-secrets-response
 - name: LspCompletionParams
   property_count: 5
   slug: daytona-io-lsp-completion-params
@@ -1293,6 +1427,9 @@ json_schemas:
 - name: LspSymbol
   property_count: 3
   slug: daytona-io-lsp-symbol
+- name: Match
+  property_count: 3
+  slug: daytona-io-match
 - name: MouseClickRequest
   property_count: 4
   slug: daytona-io-mouse-click-request
@@ -1314,6 +1451,12 @@ json_schemas:
 - name: PaginatedJobs
   property_count: 4
   slug: daytona-io-paginated-jobs
+- name: PaginatedSnapshots
+  property_count: 4
+  slug: daytona-io-paginated-snapshots
+- name: PendingSsoLink
+  property_count: 6
+  slug: daytona-io-pending-sso-link
 - name: PollJobsResponse
   property_count: 1
   slug: daytona-io-poll-jobs-response
@@ -1338,6 +1481,12 @@ json_schemas:
 - name: RegistryPushAccessDto
   property_count: 6
   slug: daytona-io-registry-push-access-dto
+- name: ReplaceRequest
+  property_count: 3
+  slug: daytona-io-replace-request
+- name: ReplaceResult
+  property_count: 3
+  slug: daytona-io-replace-result
 - name: RunnerFull
   property_count: 34
   slug: daytona-io-runner-full
@@ -1350,12 +1499,21 @@ json_schemas:
 - name: RunnerSnapshotDto
   property_count: 3
   slug: daytona-io-runner-snapshot-dto
+- name: SearchFilesResponse
+  property_count: 1
+  slug: daytona-io-search-files-response
+- name: Secret
+  property_count: 7
+  slug: daytona-io-secret
 - name: SessionExecuteRequest
   property_count: 4
   slug: daytona-io-session-execute-request
 - name: SessionExecuteResponse
   property_count: 5
   slug: daytona-io-session-execute-response
+- name: SnapshotDto
+  property_count: 23
+  slug: daytona-io-snapshot-dto
 - name: StorageAccessDto
   property_count: 7
   slug: daytona-io-storage-access-dto
@@ -1368,9 +1526,33 @@ json_schemas:
 - name: UpdateJobStatus
   property_count: 3
   slug: daytona-io-update-job-status
+- name: UpdateSecret
+  property_count: 3
+  slug: daytona-io-update-secret
+- name: UpdateWarmPool
+  property_count: 1
+  slug: daytona-io-update-warm-pool
+- name: Url
+  property_count: 1
+  slug: daytona-io-url
 - name: UserHomeDirResponse
   property_count: 1
   slug: daytona-io-user-home-dir-response
+- name: User
+  property_count: 8
+  slug: daytona-io-user
+- name: VolumeDto
+  property_count: 8
+  slug: daytona-io-volume-dto
+- name: WarmPool
+  property_count: 14
+  slug: daytona-io-warm-pool
+- name: WebhookAppPortalAccess
+  property_count: 2
+  slug: daytona-io-webhook-app-portal-access
+- name: WebhookInitializationStatus
+  property_count: 6
+  slug: daytona-io-webhook-initialization-status
 - name: WorkDirResponse
   property_count: 1
   slug: daytona-io-work-dir-response
@@ -1424,18 +1606,18 @@ modified: '2026-09-16'
 name: Daytona
 nav: Providers
 network: true
-overview: 'Daytona publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 29 APIs, including API Keys API, Audit API, Computer Use API, and 26 more. Tagged areas include Artificial Intelligence, Agents, Cloud, Code Execution, and Computer Use.
+overview: 'Daytona publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 29 APIs, including API Keys API, Audit API, Computer Use API, and 26 more. Tagged areas include Artificial Intelligence, Agents, Cloud, Code Execution, and Computer Use.
 
 
-  The Daytona catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Daytona catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Daytona''s developer surface includes pricing, authentication, documentation, getting-started guide, API reference, developer console, signup flow, and 54 more developer resources.'
+  Daytona''s developer surface includes CLI, changelog, pricing, authentication, documentation, getting-started guide, API reference, and 73 more developer resources.'
 plans:
 - name: Daytona Plans Pricing
   plan_count: 21
   slug: daytona-io-plans-pricing
-random_paper: 25
+random_paper: 5
 rate_limits:
 - limit_count: 8
   name: Daytona Rate Limits
@@ -1452,6 +1634,18 @@ rules:
     info: 2
     warn: 3
   slug: daytona-io-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 94
+  extends:
+  - spectral:oas
+  name: Daytona API Rules
+  rule_count: 53
+  severity_counts:
+    error: 43
+    hint: 0
+    info: 2
+    warn: 8
+  slug: daytona-io-rules
 - authorship: unmarked
   effective_rule_count: 51
   extends:
@@ -1466,7 +1660,7 @@ rules:
   slug: daytona-rules
 score:
   band: exemplar
-  composite: 71.6
+  composite: 80.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1481,24 +1675,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 70.5
+    base: 79.01
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 71.62
+    uncapped: 80.13
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 48
     catalog_earned: 96.0
     catalog_earned_first_party: 24.0
     catalog_gap: 19.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 8.5
   facets:
-    access_clarity: 89.4
-    contract_governance: 27.3
-    contract_quality: 62.3
-    developer_ergonomics: 89.3
+    access_clarity: 95.7
+    contract_governance: 31.8
+    contract_quality: 73.6
+    developer_ergonomics: 94.8
     discoverability: 78.6
-    operational_transparency: 61.9
+    operational_transparency: 83.3
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
@@ -1508,20 +1702,23 @@ score:
   previous_composite: 71.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
-      callable: 23.1
+      callable: 100.0
       derived: 0
-      marker_coverage: 31.6
-      total: 57
+      marker_coverage: 48.3
+      total: 29
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -1539,6 +1736,12 @@ security:
   name: Daytona Trust Center
   slug: daytona-io-trust-center
   summary_line: SOC 2, ISO 27001, HIPAA, GDPR
+skill_count: 2
+skills:
+- name: daytona-io-create-and-activate-snapshot
+  slug: daytona-io-create-and-activate-snapshot
+- name: daytona-io-create-organization-with-defaults
+  slug: daytona-io-create-organization-with-defaults
 slug: daytona-io
 solutions:
 - description: Fully managed sandbox infrastructure at app.daytona.io with pay-as-you-go pricing and $200 free credit.

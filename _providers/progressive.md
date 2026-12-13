@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.2
-  scored_at: '2026-11-28'
+  score: 19.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -86,7 +88,7 @@ apis:
 - description: Quoting product for commercial auto policies; enables partners to surface Progressive commercial-lines coverage and rate options within their onboarding or fleet-management flows.
   name: Commercial Auto Quoting API
   slug: commercial-auto-quoting
-artifact_total: 22
+artifact_total: 24
 collections:
 - collection_type: open
   name: Progressive Auto Quote API
@@ -110,6 +112,62 @@ collections:
   name: Progressive Auto Quote Certificates Vehicles API
   slug: open-progressive-vehicles-api
 common:
+- group: design
+  href: https://artifacts.apis.io/progressive/rules/progressive-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/progressive-rules.yml
+- group: design
+  href: https://artifacts.apis.io/progressive/vocabulary/progressive-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/progressive-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/progressive/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/progressive/conformance/progressive-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/progressive-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/progressive/well-known/progressive-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/progressive-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/progressive/hosts/progressive-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/progressive-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/progressive/integrations/progressive-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/progressive-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/progressive/vendors/progressive-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/progressive-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.progressive.com/answers/insurance-basics/terms-definitions/
+- group: operate
+  title: ''
+  type: Support
+  url: https://www.progressive.com/help/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.progressive.com/privacy/
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.progressive.com/about/leadership/
 - group: commercial
   href: https://artifacts.apis.io/progressive/plans/progressive-plans-pricing.yml
   title: ''
@@ -165,6 +223,14 @@ common:
   title: ''
   type: DeveloperPortal
   url: https://developer.progressive.com/
+coverage:
+  checked: '2026-12-10'
+  detail: Developer portal pages are JavaScript-rendered and do not expose a parsable OpenAPI spec.
+  evidence:
+  - status: 200
+    url: https://developer.progressive.com/s/
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-03-21'
 description: The Progressive Corporation is one of the largest providers of car insurance in the United States, also offering personal and commercial auto, home, renters, boat, motorcycle, and other insurance products. Progressive operates a developer portal at developer.progressive.com offering APIs for auto insurance quoting, certificate of insurance generation, and agent portal integrations.
 finops:
@@ -187,7 +253,7 @@ overview: 'Progressive publishes 2 API contracts, indexed on the [APIs.io](https
   The Progressive catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Progressive''s developer surface includes authentication, developer portal, and 10 more developer resources.'
+  Progressive''s developer surface includes support, authentication, developer portal, and 21 more developer resources.'
 plans:
 - name: Progressive Plans Pricing
   plan_count: 1
@@ -208,7 +274,7 @@ press:
 - date: ''
   title: Progressive Insurance tests limits of AI-generated ads
   url: https://www.thedrum.com/news/progressive-insurance-tests-limits-ai-generated-ads-and-learns-when-pull-back
-random_paper: 13
+random_paper: 5
 rate_limits:
 - limit_count: 1
   name: Progressive Rate Limits
@@ -227,15 +293,15 @@ rules:
     warn: 1
   slug: progressive-rules
 score:
-  band: emerging
-  composite: 25.9
+  band: thin
+  composite: 33.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.7
+      contribution: 0.01
       facet: regulatory
       mean: 16.6
-      score: 5.3
+      score: 16.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -243,41 +309,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 28.31
+    base: 34.02
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.91
+    uncapped: 33.33
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 40.5
+    artifact_dirs: 26
+    catalog_earned: 41.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 74.5
+    catalog_gap: 73.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 7.4
   facets:
-    access_clarity: 4.3
-    contract_governance: 13.6
+    access_clarity: 21.3
+    contract_governance: 22.0
     contract_quality: 50.7
-    developer_ergonomics: 31.0
-    discoverability: 57.1
+    developer_ergonomics: 36.6
+    discoverability: 58.9
     operational_transparency: 9.5
   previous_composite: 25.9
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 5
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 5.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 16.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -291,6 +360,12 @@ security:
   name: Progressive Domain Security
   slug: progressive-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 2
+skills:
+- name: progressive-certificates-management
+  slug: progressive-certificates-management
+- name: progressive-quotes-create-and-list
+  slug: progressive-quotes-create-and-list
 slug: progressive
 tags:
 - Auto Insurance

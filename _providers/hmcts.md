@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,7 +33,8 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
-    pagination_ratio: false
+    oss_agent_tooling: na
+    pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.2
-  scored_at: '2026-11-28'
+  score: 36.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 35
   human_in_the_loop: 2
@@ -355,6 +357,22 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/hmcts-privacy-policy.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/hmcts/agentic-plugins-marketplace
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/hmcts/claude
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/hmcts/dtsse-agent-hub
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/hmcts/apim-claude-template
 created: '2026-10-09'
 description: HM Courts & Tribunals Service (HMCTS) is the executive agency of the UK Ministry of Justice responsible for administering the criminal, civil and family courts in England and Wales and the reserved unified tribunals across the United Kingdom. Its engineering teams publish open source code on GitHub (github.com/hmcts) and the "HMCTS way" engineering standards at hmcts.github.io, including Spectral API linting rulesets used in its API repositories.
 image: https://avatars.githubusercontent.com/u/22817111?v=4
@@ -525,12 +543,12 @@ overview: 'HM Courts & Tribunals Service publishes 7 API contracts, indexed on t
   The HM Courts & Tribunals Service catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  HM Courts & Tribunals Service''s developer surface includes pricing, signup flow, authentication, documentation, engineering blog, support, YouTube channel, and 35 more developer resources.'
+  HM Courts & Tribunals Service''s developer surface includes pricing, signup flow, authentication, documentation, engineering blog, support, YouTube channel, and 39 more developer resources.'
 plans:
 - name: HM Courts & Tribunals Service Plans Pricing
   plan_count: 0
   slug: hmcts-plans-pricing
-random_paper: 23
+random_paper: 11
 rate_limits:
 - limit_count: 0
   name: HM Courts & Tribunals Service Rate Limits
@@ -562,7 +580,7 @@ rules:
   slug: hmcts-rules
 score:
   band: developing
-  composite: 50.9
+  composite: 50.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -577,9 +595,9 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 47.89
+    base: 47.71
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.86
+    uncapped: 50.68
   coverage:
     artifact_dirs: 34
     catalog_earned: 63.3
@@ -587,12 +605,12 @@ score:
     catalog_gap: 51.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 40.4
     contract_governance: 28.0
     contract_quality: 71.1
-    developer_ergonomics: 37.5
+    developer_ergonomics: 36.6
     discoverability: 83.9
     operational_transparency: 21.4
   jurisdiction:
@@ -620,8 +638,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

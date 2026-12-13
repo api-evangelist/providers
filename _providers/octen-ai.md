@@ -20,10 +20,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: three_quarters
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 51.4
-  scored_at: '2026-11-28'
+  score: 52.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
@@ -437,6 +439,38 @@ common:
   title: ''
   type: Attestations
   url: compliance/octen-ai-compliance.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/octen-team/octen-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/octen-team/octen-mcp
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/octen-team/octen-antigravity-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/octen-team/octen-grok-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/octen-team/octen-cli
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/octen-team/octen-search
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.octen.ai/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.octen.ai/.well-known/skills/index.json
 created: '2026-10-07'
 description: Octen (Octen.AI) is an AI-native web search and retrieval platform built for LLM applications and agents. Its REST API at api.octen.ai exposes Broad Search (multi-angle query decomposition), Web Search, News Search, Business Search, Image Search, Video Search, URL Extract, text and vision-language Embeddings, Answer, Deep Research, Grounded Generation, and an OpenAI/Anthropic-compatible Model Gateway, alongside a hosted MCP server (mcp.octen.ai), a CLI, a Python SDK, and published agent skills.
 finops:
@@ -562,7 +596,7 @@ overview: 'Octen publishes 1 API contract, indexed on the [APIs.io](https://apis
   The Octen catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Octen''s developer surface includes CLI, changelog, authentication, documentation, API reference, getting-started guide, signup flow, and 38 more developer resources.'
+  Octen''s developer surface includes CLI, changelog, authentication, documentation, API reference, getting-started guide, signup flow, and 46 more developer resources.'
 plans:
 - name: Octen Plans Pricing
   plan_count: 5
@@ -570,7 +604,7 @@ plans:
 - name: Octen Price Estimates
   plan_count: 0
   slug: octen-ai-price-estimates
-random_paper: 4
+random_paper: 0
 rate_limits:
 - limit_count: 17
   name: Octen Rate Limits
@@ -590,7 +624,7 @@ rules:
   slug: octen-ai-rules
 score:
   band: exemplar
-  composite: 71.1
+  composite: 71.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -605,9 +639,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 70.78
+    base: 71.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 71.08
+    uncapped: 71.94
   coverage:
     artifact_dirs: 40
     catalog_earned: 89.8
@@ -615,22 +649,22 @@ score:
     catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.9
   facets:
     access_clarity: 85.1
     contract_governance: 35.6
-    contract_quality: 74.7
-    developer_ergonomics: 73.2
+    contract_quality: 81.4
+    developer_ergonomics: 73.8
     discoverability: 75.0
-    operational_transparency: 66.7
-  previous_composite: 71.1
+    operational_transparency: 59.5
+  previous_composite: 72.8
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 100.0
       total: 16
     mcp: first-party
     skills: derived
@@ -646,8 +680,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 21.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

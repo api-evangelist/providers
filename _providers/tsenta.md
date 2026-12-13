@@ -14,13 +14,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.3
-  scored_at: '2026-11-28'
+  score: 30.4
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Tsenta's backend API (api.autojobs.me) powers the job-matching, resume tailoring, and application-submission agent, and is exposed to AI clients as a hosted MCP server authorized over OAuth 2.0 (autho
@@ -190,6 +192,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/tsenta-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/tsenta/tsenta-mcp
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://tsenta.com/.well-known/agent-skills/index.json
 created: '2026-07-17'
 description: Tsenta is a Y Combinator-backed (S26) AI job-application agent that watches 50,000+ company career pages, tailors a resume and cover letter per role from the actual job description, and submits applications across 19 applicant tracking systems (Workday, Greenhouse, Lever, Ashby, Rippling, iCIMS, BambooHR, Workable, JazzHR, Jobvite, BreezyHR, Oracle Cloud, SmartRecruiters, Paylocity, UltiPro, ADP, Dover, Gem, Zoho Recruit). Every change is shown to the user before it goes out ("Review Before Submit"), or it can run headless. Tsenta is available on web, native iOS and Android apps, desktop, iMessage, WhatsApp, a Chrome extension, and as a hosted Model Context Protocol (MCP) server / CLI at api.autojobs.me for Claude, Cursor, Codex and any tool-using AI agent, authorized over OAuth 2.0 with PKCE and dynamic client registration.
 image: https://tsenta.com/og-image.jpg
@@ -205,11 +215,11 @@ network: true
 overview: 'Tsenta is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Job, Recruiting, Job Search, and AI Agents.
 
 
-  Tsenta''s developer surface includes documentation, getting-started guide, engineering blog, pricing, signup flow, support, changelog, and 24 more developer resources.'
-random_paper: 5
+  Tsenta''s developer surface includes documentation, getting-started guide, engineering blog, pricing, signup flow, support, changelog, and 26 more developer resources.'
+random_paper: 11
 score:
   band: thin
-  composite: 35.4
+  composite: 36.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -218,9 +228,9 @@ score:
       mean: 15.1
       score: 30.4
       weight: 0.15
-    base: 33.14
+    base: 34.18
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.44
+    uncapped: 36.48
   coverage:
     artifact_dirs: 17
     catalog_earned: 37.0
@@ -228,12 +238,12 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 51.1
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 47.6
+    developer_ergonomics: 52.8
     discoverability: 75.0
     operational_transparency: 28.6
   previous_composite: 35.4
@@ -246,8 +256,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

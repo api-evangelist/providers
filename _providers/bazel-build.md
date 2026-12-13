@@ -10,13 +10,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.3
-  scored_at: '2026-11-28'
+  score: 31.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -313,6 +315,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/bazel-build-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://bazel.build/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://bazel.build/.well-known/skills/index.json
 created: '2026-05-25'
 description: Bazel is a fast, scalable, multi-language and extensible build tool open-sourced by Google. It supports software projects of any size across Java, C++, Go, Python, Rust, Swift, Kotlin, Scala, Android, iOS, and many other languages and platforms. Bazel uses a hermetic, sandboxed execution model with content-addressable caching, parallel builds, and remote execution. The project ships the `bazel` CLI, the Starlark extension language for build rules, the MODULE.bazel external-dependency system (Bzlmod), and the Bazel Central Registry — a public HTTP index registry that hosts community-maintained Bazel modules.
 examples:
@@ -378,7 +388,7 @@ overview: 'Bazel publishes 1 API contract, indexed on the [APIs.io](https://apis
   The Bazel catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Bazel''s developer surface includes developer portal, documentation, getting-started guide, API reference, engineering blog, changelog, Stack Overflow tag, and 48 more developer resources.'
+  Bazel''s developer surface includes developer portal, documentation, getting-started guide, API reference, engineering blog, changelog, Stack Overflow tag, and 50 more developer resources.'
 random_paper: 7
 rules:
 - authorship: generated
@@ -406,7 +416,7 @@ rules:
   slug: bazel-build-rules
 score:
   band: developing
-  composite: 48.4
+  composite: 48.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -415,9 +425,9 @@ score:
       mean: 15.1
       score: 14.7
       weight: 0.15
-    base: 48.48
+    base: 48.81
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.42
+    uncapped: 48.75
   coverage:
     artifact_dirs: 22
     catalog_earned: 58.0
@@ -425,14 +435,14 @@ score:
     catalog_gap: 42.0
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
     access_clarity: 30.4
     contract_governance: 27.3
     contract_quality: 67.9
-    developer_ergonomics: 61.9
+    developer_ergonomics: 66.7
     discoverability: 66.7
-    operational_transparency: 23.8
+    operational_transparency: 19.0
   previous_composite: 48.4
   provenance:
     agentic_access: derived
@@ -448,8 +458,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 14.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.8
-  scored_at: '2026-11-28'
+  score: 29.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -185,7 +187,7 @@ apis:
     question: What features does a specific product on offer have?
   phrasing_ops: 2
   slug: anz-banking-products-api
-artifact_total: 30
+artifact_total: 44
 collections:
 - collection_type: open
   name: CDR Banking Banking Account Balances API
@@ -209,6 +211,44 @@ collections:
   name: CDR Banking Banking Account Balances Banking Products API
   slug: open-anz-banking-products-api
 common:
+- group: design
+  href: https://artifacts.apis.io/anz/rules/anz-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/anz-rules.yml
+- group: design
+  href: https://artifacts.apis.io/anz/json-ld/anz-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/anz-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/anz/vocabulary/anz-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/anz-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/anz/hosts/anz-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/anz-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/anz/integrations/anz-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/anz-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/anz/vendors/anz-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/anz-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.anz.com.au/newsroom/home/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://help.online.anz.com/hc/en-au/categories/360002456073-Getting-Started
 - group: other
   href: https://artifacts.apis.io/anz/capabilities/anz-capability-edges.yml
   title: ''
@@ -272,11 +312,6 @@ common:
   title: ''
   type: X-MCPServerCandidate
   url: mcp/anz-mcp.yml
-- group: agent
-  href: https://artifacts.apis.io/anz/llms/anz-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/anz-llms.txt
 - group: other
   href: https://artifacts.apis.io/anz/overlays/anz-cds-banking-products-overlay.yaml
   title: ''
@@ -352,9 +387,62 @@ common:
   title: ''
   type: DataLicense
   url: data-license/anz-data-license.yml
+coverage:
+  checked: '2026-12-07'
+  detail: ANZ developer portal requires partner login and no public OpenAPI spec is available.
+  evidence:
+  - status: 200
+    url: https://developer.online.anz.com/
+  reason: auth-required
+  state: gated
 created: '2026-07-20'
 description: Australia and New Zealand Banking Group Limited (ANZ) is one of Australia's "Big Four" banks, a publicly listed company (ASX and NZX code ANZ) headquartered in Melbourne that provides retail, commercial, and institutional banking across Australia, New Zealand, and internationally. ANZ is not a mutual or customer-owned institution; it is a shareholder-owned Authorised Deposit-taking Institution (ADI) regulated by APRA. As a designated data holder under Australia's Consumer Data Right (CDR / Open Banking), ANZ exposes a public, unauthenticated Product Reference Data (PRD) API conforming to the Data Standards Body (DSB) Consumer Data Standards, and operates a separate CDR brand endpoint for ANZ Plus. Consumer data sharing beyond product reference data is gated behind the CDR accredited-data-recipient (ADR) model using OAuth2 / OpenID Connect FAPI security profiles.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/anz.png
+json_schemas:
+- name: ResponseBankingAccountByIdV5
+  property_count: 3
+  slug: anz-response-banking-account-by-id-v5
+- name: ResponseBankingAccountListV3
+  property_count: 3
+  slug: anz-response-banking-account-list-v3
+- name: ResponseBankingAccountsBalanceById
+  property_count: 3
+  slug: anz-response-banking-accounts-balance-by-id
+- name: ResponseBankingAccountsBalanceList
+  property_count: 3
+  slug: anz-response-banking-accounts-balance-list
+- name: ResponseBankingDirectDebitAuthorisationList
+  property_count: 3
+  slug: anz-response-banking-direct-debit-authorisation-list
+- name: ResponseBankingInstalmentPlanList
+  property_count: 3
+  slug: anz-response-banking-instalment-plan-list
+- name: ResponseBankingPayeeByIdV2
+  property_count: 3
+  slug: anz-response-banking-payee-by-id-v2
+- name: ResponseBankingPayeeListV2
+  property_count: 3
+  slug: anz-response-banking-payee-list-v2
+- name: ResponseBankingProductByIdV7
+  property_count: 3
+  slug: anz-response-banking-product-by-id-v7
+- name: ResponseBankingProductListV4
+  property_count: 3
+  slug: anz-response-banking-product-list-v4
+- name: ResponseBankingScheduledPaymentsListV2
+  property_count: 3
+  slug: anz-response-banking-scheduled-payments-list-v2
+- name: ResponseBankingTransactionByIdV3
+  property_count: 3
+  slug: anz-response-banking-transaction-by-id-v3
+- name: ResponseBankingTransactionListV2
+  property_count: 3
+  slug: anz-response-banking-transaction-list-v2
+jsonld:
+- class_count: 95
+  name: Anz Context
+  property_count: 280
+  slug: anz-context
 layout: provider
 modified: '2026-07-21'
 name: Australia and New Zealand Banking Group (ANZ)
@@ -363,11 +451,11 @@ network: true
 overview: 'Australia and New Zealand Banking Group (ANZ) publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Banking Account Balances API, Banking Account Direct Debits API, Banking Account Scheduled Payments API, and 13 more. Tagged areas include Finance, Banks, Open Banking, CDR, and Consumer Banking.
 
 
-  The Australia and New Zealand Banking Group (ANZ) catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Australia and New Zealand Banking Group (ANZ) catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Australia and New Zealand Banking Group (ANZ)''s developer surface includes authentication, API reference, support, documentation, and 27 more developer resources.'
-random_paper: 17
+  Australia and New Zealand Banking Group (ANZ)''s developer surface includes getting-started guide, authentication, API reference, support, documentation, and 33 more developer resources.'
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 109
@@ -387,8 +475,8 @@ scopes:
   slug: anz-scopes
   summary_line: 5 scopes · authorizationCode
 score:
-  band: developing
-  composite: 50.8
+  band: strong
+  composite: 58.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -397,23 +485,23 @@ score:
       mean: 20.4
       score: 48.8
       weight: 0.15
-    base: 46.5
+    base: 53.87
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.76
+    uncapped: 58.13
   coverage:
-    artifact_dirs: 31
-    catalog_earned: 41.5
+    artifact_dirs: 37
+    catalog_earned: 62.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 58.5
+    catalog_gap: 37.3
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 7.3
   facets:
     access_clarity: 60.9
-    contract_governance: 18.2
-    contract_quality: 48.7
-    developer_ergonomics: 44.6
-    discoverability: 73.2
+    contract_governance: 22.0
+    contract_quality: 63.5
+    developer_ergonomics: 59.8
+    discoverability: 75.0
     operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -432,7 +520,7 @@ score:
       marker_coverage: 0.0
       total: 7
     mcp: derived
-    skills: derived
+    skills: unknown
   regulatory:
     applies: true
     jurisdictions:
@@ -443,9 +531,9 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 48.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -459,14 +547,14 @@ security:
 - kind: domain-security
   name: Australia and New Zealand Banking Group (ANZ) Domain Security
   slug: anz-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Australia and New Zealand Banking Group (ANZ) Vulnerability Disclosure
   slug: anz-vulnerability-disclosure
   summary_line: Bugcrowd · contact published
 skill_count: 1
 skills:
-- name: List ANZ banking products (CDR Product Reference Data)
+- name: list-anz-banking-products-cdr-product-reference-data
   slug: anz-product-reference-data
 slug: anz
 tags:

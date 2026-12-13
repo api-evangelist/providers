@@ -18,10 +18,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 62.5
-  scored_at: '2026-11-28'
+  score: 63.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 87
   human_in_the_loop: 1
@@ -1242,6 +1244,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/firstpromoter-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/firstpromoter/skills
 created: '2026-06-13'
 description: FirstPromoter is an affiliate, referral and influencer marketing platform for SaaS and subscription businesses, run by Igil Web SRL since 2016. It tracks clicks, leads and sales, manages promoters and campaigns, calculates multi-tier commissions and rewards, and pays affiliates through PayPal, Wise, Stripe and managed payouts. The public v2 REST API spans 37 first-party OpenAPI definitions and 179 operations across an admin surface, a promoter-facing surface and a server-side tracking surface, alongside a 44-event webhooks v2 system, a browser tracking library, and a remote MCP server for AI clients.
 examples:
@@ -1293,7 +1299,7 @@ overview: 'FirstPromoter publishes 37 API contracts, indexed on the [APIs.io](ht
   The FirstPromoter catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  FirstPromoter''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 87 more developer resources.'
+  FirstPromoter''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 88 more developer resources.'
 plans:
 - name: FirstPromoter Plans Pricing
   plan_count: 6
@@ -1301,7 +1307,7 @@ plans:
 - name: FirstPromoter Price Estimates
   plan_count: 0
   slug: firstpromoter-price-estimates
-random_paper: 10
+random_paper: 12
 rate_limits:
 - limit_count: 1
   name: FirstPromoter Rate Limits
@@ -1325,14 +1331,14 @@ scopes:
   summary_line: 2 scopes
 score:
   band: strong
-  composite: 62.9
+  composite: 60.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.73
+      contribution: 1.99
       facet: regulatory
       mean: 15.1
-      score: 33.3
+      score: 28.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1340,22 +1346,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 60.86
+    base: 59.26
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.88
+    uncapped: 60.55
   coverage:
-    artifact_dirs: 45
+    artifact_dirs: 46
     catalog_earned: 75.5
     catalog_earned_first_party: 20.0
     catalog_gap: 39.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.4
   facets:
-    access_clarity: 78.7
+    access_clarity: 72.3
     contract_governance: 18.2
     contract_quality: 66.5
-    developer_ergonomics: 71.4
+    developer_ergonomics: 69.8
     discoverability: 80.0
     operational_transparency: 31.0
   needs_work:
@@ -1372,7 +1378,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 43
+      total: 30
     mcp: first-party
     skills: first-party
   regulatory:
@@ -1380,9 +1386,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 33.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 28.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

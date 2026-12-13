@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.3
-  scored_at: '2026-11-28'
+  score: 28.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 59
   human_in_the_loop: 1
@@ -57,97 +59,393 @@ apis:
   conformant_ops: 2
   description: The Ai API from Oxen — 17 operation(s) for ai.
   name: Oxen Ai API
+  phrasing_intents:
+  - id: OxenApiWeb.Controllers.ModelController.generate_audio
+    intent: Generate speech from a text prompt
+    question: How do I turn a text prompt into spoken audio?
+  - id: OxenApiWeb.Controllers.ModelController.get_model_response
+    intent: Chat with a language model
+    question: How do I send a chat conversation to a model and get a reply?
+  - id: OxenApiWeb.Controllers.GenerationsController.index
+    intent: List completed and in-flight generations
+    question: What image and video generations have run in my namespace?
+  - id: OxenApiWeb.Controllers.GenerationsController.show
+    intent: Get details of one generation
+    question: How much did a particular generation cost and who triggered it?
+  - id: OxenApiWeb.Controllers.ModelController.edit_image
+    intent: Edit an existing image with a prompt
+    question: How do I change part of an existing image with a text prompt?
+  - id: OxenApiWeb.Controllers.ModelController.generate_image
+    intent: Generate an image from a text prompt
+    question: How do I create an image from a text description?
+  - id: OxenApiWeb.Controllers.ModelsController.index
+    intent: List all available models
+    question: Which language and image models are available to me?
+  - id: OxenApiWeb.Controllers.ModelsController.list_favorites
+    intent: List my favorite models
+    question: Which models have I marked as favorites?
+  phrasing_ops: 22
   slug: oxen-ai-api
 - baseURL: https://hub.oxen.ai
   baseurl_source: declared
   description: The Branches API from Oxen — 4 operation(s) for branches.
   name: Oxen Branches API
+  phrasing_intents:
+  - id: maybe_create_merge
+    intent: Merge a client commit into a branch
+    question: How do I merge a client commit into a branch during a push?
+  - id: delete
+    intent: Delete a branch
+    question: How do I force delete a branch?
+  - id: show
+    intent: Get a branch's details and current commit
+    question: Which commit is a given branch pointing at?
+  - id: update
+    intent: Point a branch at a different commit
+    question: How do I move a branch to a different commit?
+  - id: list_entry_versions
+    intent: List a file's versions on a branch
+    question: How do I see every version of a file on a branch?
+  - id: index
+    intent: List all branches in a repository
+    question: What branches exist in my repository?
+  - id: create
+    intent: Create a new branch
+    question: How do I create a new branch from a commit or another branch?
+  phrasing_ops: 7
   slug: oxen-branches-api
 - baseURL: https://hub.oxen.ai
   baseurl_source: declared
   description: The Commits API from Oxen — 17 operation(s) for commits.
   name: Oxen Commits API
+  phrasing_intents:
+  - id: upload
+    intent: Upload a commits database tarball
+    question: How do I push a commits database tarball to a repository?
+  - id: download_commits_db
+    intent: Download a repository's commits database
+    question: How do I download the commits database for cloning?
+  - id: upload_chunk
+    intent: Upload a chunk of file data
+    question: How do I upload a chunk of file data for a large file upload?
+  - id: complete
+    intent: Notify a commit upload is finished
+    question: How do I tell the server a commit upload is complete?
+  - id: mark_commits_as_synced
+    intent: Mark commits as synced (deprecated)
+    question: Is the mark-commits-as-synced endpoint still supported?
+  - id: root_commit
+    intent: Get a repository's root commit
+    question: What is the root commit of a repository?
+  - id: show
+    intent: Get a commit's details
+    question: How do I see the details of one commit?
+  - id: download_commit_entries_db
+    intent: Download a commit's entries database
+    question: How do I download the entries database for a commit?
+  phrasing_ops: 18
   slug: oxen-commits-api
 - baseURL: https://hub.oxen.ai
   baseurl_source: declared
   description: The Compare API from Oxen — 6 operation(s) for compare.
   name: Oxen Compare API
+  phrasing_intents:
+  - id: get_derived_df
+    intent: Get derived diff rows for a comparison
+    question: Can I page through the derived diff rows of a data frame comparison?
+  - id: dir_entries
+    intent: List changed files in a directory
+    question: Which files and sub-directories changed between two revisions in a directory?
+  - id: file
+    intent: Get a file diff between revisions
+    question: How do I see the line-by-line diff of one file between two revisions?
+  - id: dir_tree
+    intent: Get the changed directory tree
+    question: What directories changed between two revisions of a repository?
+  - id: entries
+    intent: List changed files and directories
+    question: Which files and directories changed between two revisions of a repository?
+  - id: commits
+    intent: List commits between two revisions
+    question: Which commits were made between two revisions of a repository?
+  phrasing_ops: 6
   slug: oxen-compare-api
 - baseURL: https://hub.oxen.ai
   baseurl_source: declared
   description: The Data Frames API from Oxen — 5 operation(s) for data frames.
   name: Oxen Data Frames API
+  phrasing_intents:
+  - id: get
+    intent: Read a slice of a tabular data frame
+    question: How do I read a subset of rows from a large tabular file in a repo?
+  - id: create_df_diff
+    intent: Create a cached tabular diff
+    question: How do I compare two data frames and cache the differences?
+  - id: delete_df_diff
+    intent: Delete a cached tabular diff
+    question: How do I remove a tabular diff I no longer need?
+  - id: get_df_diff
+    intent: Get a cached tabular diff
+    question: How do I retrieve a tabular diff I already created?
+  - id: update_df_diff
+    intent: Update a cached tabular diff
+    question: How do I change the configuration of a diff I already created?
+  - id: from_directory
+    intent: Create a data frame from directory contents
+    question: How do I turn a directory of files into a data frame?
+  - id: index
+    intent: Index a tabular file for querying
+    question: How do I make a large tabular file queryable?
+  phrasing_ops: 7
   slug: oxen-data-frames-api
 - baseURL: https://hub.oxen.ai
   baseurl_source: declared
   description: The Directories API from Oxen — 1 operation(s) for directories.
   name: Oxen Directories API
+  phrasing_intents:
+  - id: get
+    intent: List directory contents at a revision
+    question: How do I list the files in a directory at a specific commit?
+  phrasing_ops: 1
   slug: oxen-directories-api
 - baseURL: https://hub.oxen.ai
   baseurl_source: declared
   description: The evaluations API from Oxen — 2 operation(s) for evaluations.
   name: Oxen Evaluations API
+  phrasing_intents:
+  - id: OxenApiWeb.Controllers.EvaluationController.create_evaluation
+    intent: Run model inference over a dataset
+    question: How do I run a model on a dataset in my repo?
+  - id: OxenApiWeb.Controllers.EvaluationController.get_evaluation
+    intent: Check an evaluation's progress
+    question: Has my model evaluation finished?
+  phrasing_ops: 2
   slug: oxen-evaluations-api
 - baseURL: https://hub.oxen.ai
   baseurl_source: declared
   description: The Export API from Oxen — 1 operation(s) for export.
   name: Oxen Export API
+  phrasing_intents:
+  - id: download_zip
+    intent: Download a directory as a zip
+    question: How do I download a directory from an Oxen repo as a zip?
+  phrasing_ops: 1
   slug: oxen-export-api
 - baseURL: https://hub.oxen.ai
   baseurl_source: declared
   description: The Files API from Oxen — 1 operation(s) for files.
   name: Oxen Files API
+  phrasing_intents:
+  - id: delete
+    intent: Delete a file or directory
+    question: How do I remove a file from an Oxen repo?
+  - id: get
+    intent: Download a file from a repo
+    question: How do I download an image from an Oxen repo and resize it?
+  - id: mv
+    intent: Move or rename a file
+    question: How do I rename a file in an Oxen repo?
+  - id: put
+    intent: Upload files to a repo
+    question: How do I upload a file into an Oxen repo?
+  phrasing_ops: 4
   slug: oxen-files-api
 - baseURL: https://hub.oxen.ai
   baseurl_source: declared
   description: The fine_tunes API from Oxen — 13 operation(s) for fine_tunes.
   name: Oxen Fine Tunes API
+  phrasing_intents:
+  - id: OxenApiWeb.Controllers.FineTuneController.list_for_org
+    intent: List an organization's fine-tunes
+    question: Which fine-tuning jobs does my organization own?
+  - id: OxenApiWeb.Controllers.FineTuneController.index
+    intent: List fine-tunes in a repository
+    question: What fine-tuning jobs are in one of my repositories?
+  - id: OxenApiWeb.Controllers.FineTuneController.create
+    intent: Start a fine-tuning job
+    question: How do I fine-tune a model on my training data?
+  - id: OxenApiWeb.Controllers.FineTuneController.delete
+    intent: Delete a fine-tuning job
+    question: How do I delete a fine-tuning job I no longer need?
+  - id: OxenApiWeb.Controllers.FineTuneController.show
+    intent: Get a fine-tuning job
+    question: What are the details of one fine-tuning job?
+  - id: OxenApiWeb.Controllers.FineTuneController.update
+    intent: Update a fine-tuning job
+    question: Can I change attributes of a fine-tuning job after creating it?
+  - id: OxenApiWeb.Controllers.FineTuneController.run
+    intent: Start a fine-tuning job
+    question: How do I kick off a fine-tuning job that is waiting?
+  - id: OxenApiWeb.Controllers.FineTuneController.stop
+    intent: Stop a running fine-tuning job
+    question: How do I stop a fine-tuning job that is running or queued?
+  phrasing_ops: 16
   slug: oxen-fine-tunes-api
 - baseURL: https://hub.oxen.ai
   baseurl_source: declared
   conformant_ops: 1
   description: The Health API from Oxen — 1 operation(s) for health.
   name: Oxen Health API
+  phrasing_intents:
+  - id: index
+    intent: Check the Oxen server status
+    question: Is the Oxen server up and responding?
+  phrasing_ops: 1
   slug: oxen-health-api
 - baseURL: https://hub.oxen.ai
   baseurl_source: declared
   description: The Import API from Oxen — 2 operation(s) for import.
   name: Oxen Import API
+  phrasing_intents:
+  - id: import
+    intent: Import a file from a URL into a repo
+    question: How do I pull a file from a remote URL into an Oxen repo?
+  - id: upload_zip
+    intent: Upload and decompress a zip archive
+    question: Can I upload a zip file and have its contents committed to a repo?
+  phrasing_ops: 2
   slug: oxen-import-api
 - baseURL: https://hub.oxen.ai
   baseurl_source: declared
   description: The Merge API from Oxen — 1 operation(s) for merge.
   name: Oxen Merge API
+  phrasing_intents:
+  - id: show
+    intent: Check if two branches can be merged
+    question: Can I merge these two branches before pushing?
+  - id: merge
+    intent: Merge one branch into another
+    question: How do I merge a feature branch into main?
+  phrasing_ops: 2
   slug: oxen-merge-api
 - baseURL: https://hub.oxen.ai
   baseurl_source: declared
   description: The Metadata API from Oxen — 1 operation(s) for metadata.
   name: Oxen Metadata API
+  phrasing_intents:
+  - id: file
+    intent: Get metadata for a file or directory
+    question: What metadata is stored for a file in an Oxen repo?
+  - id: update_metadata
+    intent: Update metadata for a file version
+    question: How do I change the metadata of a file in the version store?
+  phrasing_ops: 2
   slug: oxen-metadata-api
 - baseURL: https://hub.oxen.ai
   baseurl_source: declared
   description: Namespace management endpoints
   name: Oxen Namespaces API
+  phrasing_intents:
+  - id: show
+    intent: Get a namespace
+    question: What details are stored for a namespace?
+  - id: index
+    intent: List namespaces
+    question: Which namespaces exist on the server?
+  phrasing_ops: 2
   slug: oxen-namespaces-api
 - baseURL: https://hub.oxen.ai
   baseurl_source: declared
   description: Repository management endpoints.
   name: Oxen Repositories API
+  phrasing_intents:
+  - id: stats
+    intent: Get file count, size and types of a repo
+    question: How many files and file types are in a repository?
+  - id: index
+    intent: List repositories in a namespace
+    question: Which repositories exist in a namespace?
+  - id: transfer_namespace
+    intent: Move a repository to another namespace
+    question: How do I move a repository into a different namespace?
+  - id: get_size
+    intent: Get a cached repo size
+    question: How big is a repository, according to its cached size?
+  - id: update_size
+    intent: Recalculate a repository's cached size
+    question: How do I force the server to recalculate a repo's size?
+  - id: delete
+    intent: Delete a repository
+    question: How do I delete a repository?
+  - id: show
+    intent: Get a repository's details and data types
+    question: What are the details of a repository, including its size and data types?
+  - id: create
+    intent: Create a repository with files
+    question: How do I create a new repository with initial files?
+  phrasing_ops: 8
   slug: oxen-repositories-api
 - baseURL: https://hub.oxen.ai
   baseurl_source: declared
   description: The Version Files API from Oxen — 4 operation(s) for version files.
   name: Oxen Version Files API
+  phrasing_intents:
+  - id: batch_download
+    intent: Download versioned files as a tarball
+    question: How do I download several files from an Oxen repository at once?
+  - id: download
+    intent: Download a file by resource path
+    question: How do I download a file from a versioned repo by its path?
+  - id: metadata
+    intent: Get metadata for a file version
+    question: What metadata is stored for a file version by its hash?
+  - id: batch_upload
+    intent: Upload files by content hash
+    question: How do I upload multiple files to a versioned repo by their content hashes?
+  phrasing_ops: 4
   slug: oxen-version-files-api
 - baseURL: https://hub.oxen.ai
   baseurl_source: declared
   description: The Workspace Files API from Oxen — 5 operation(s) for workspace files.
   name: Oxen Workspace Files API
+  phrasing_intents:
+  - id: add_version_files
+    intent: Stage files into a workspace directory
+    question: How do I stage a batch of file nodes into a directory of a workspace without uploading their contents?
+  - id: get
+    intent: Get a file from a workspace
+    question: How do I download a file from a workspace?
+  - id: add
+    intent: Upload and stage a file into a workspace
+    question: How do I upload a file into a workspace and have its hash computed?
+  - id: unstage
+    intent: Unstage a single file from a workspace
+    question: How do I unstage one file from a workspace without removing it from the repo?
+  - id: unstage_many
+    intent: Unstage several files or directories from a workspace
+    question: How do I unstage multiple files and directories from a workspace at once?
+  - id: rm_files
+    intent: Stage files for removal from the repository
+    question: How do I mark files for removal from a repository?
+  phrasing_ops: 6
   slug: oxen-workspace-files-api
 - baseURL: https://hub.oxen.ai
   baseurl_source: declared
   description: The Workspaces API from Oxen — 5 operation(s) for workspaces.
   name: Oxen Workspaces API
+  phrasing_intents:
+  - id: clear
+    intent: Delete all workspaces of a repo
+    question: How do I wipe every workspace out of a repository?
+  - id: mergeability
+    intent: Check if a workspace can be committed
+    question: Can I commit my workspace onto a branch without conflicts?
+  - id: commit
+    intent: Commit a workspace into a branch
+    question: How do I commit a workspace into a branch with a message?
+  - id: delete
+    intent: Delete a workspace
+    question: How do I delete a workspace I no longer need?
+  - id: get
+    intent: Get a workspace
+    question: How do I look up a workspace by its ID?
+  - id: get_or_create
+    intent: Get or create a workspace
+    question: How do I create a workspace if it doesn't exist?
+  - id: list
+    intent: List workspaces in a repo
+    question: Which workspaces exist in my repository?
+  phrasing_ops: 7
   slug: oxen-workspaces-api
 artifact_total: 47
 collections:
@@ -409,7 +707,7 @@ plans:
 - name: Oxen Price Estimates
   plan_count: 0
   slug: oxen-price-estimates
-random_paper: 0
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 98
@@ -424,8 +722,8 @@ rules:
     warn: 12
   slug: oxen-rules
 score:
-  band: developing
-  composite: 54.0
+  band: strong
+  composite: 55.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -440,9 +738,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 54.91
+    base: 56.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.98
+    uncapped: 55.66
   coverage:
     artifact_dirs: 38
     catalog_earned: 56.5
@@ -450,12 +748,12 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.7
   facets:
-    access_clarity: 64.9
+    access_clarity: 69.1
     contract_governance: 18.2
     contract_quality: 60.4
-    developer_ergonomics: 69.6
+    developer_ergonomics: 73.8
     discoverability: 73.2
     operational_transparency: 26.2
   previous_composite: 54.0
@@ -475,8 +773,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 13.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

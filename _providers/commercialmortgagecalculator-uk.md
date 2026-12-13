@@ -41,6 +41,11 @@ apis:
   slug: commercialmortgagecalculator-uk-mcp-api
 artifact_total: 13
 common:
+- group: other
+  href: https://artifacts.apis.io/commercialmortgagecalculator-uk/capabilities/commercialmortgagecalculator-uk-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/commercialmortgagecalculator-uk-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/commercialmortgagecalculator-uk/agentic-access/commercialmortgagecalculator-uk-agentic-access.yml
   title: ''
@@ -209,12 +214,12 @@ overview: 'Commercial Mortgage Calculator publishes 1 API contract, indexed on t
   The Commercial Mortgage Calculator catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Commercial Mortgage Calculator''s developer surface includes authentication, support, and 29 more developer resources.'
+  Commercial Mortgage Calculator''s developer surface includes authentication, support, and 30 more developer resources.'
 plans:
 - name: Commercial Mortgage Calculator Plans Pricing
   plan_count: 2
   slug: commercialmortgagecalculator-uk-plans-pricing
-random_paper: 17
+random_paper: 21
 rate_limits:
 - limit_count: 1
   name: Commercial Mortgage Calculator Rate Limits

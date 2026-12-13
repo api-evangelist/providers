@@ -13,19 +13,21 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
     mcp_server: false
@@ -33,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.0
-  scored_at: '2026-11-28'
+  score: 45.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 163
   human_in_the_loop: 0
@@ -50,7 +53,7 @@ agentic_access:
   operation_count: 318
   slug: clio-agentic-access
   summary_line: 318 operations · 163 acting
-api_count: 1
+api_count: 2
 apis:
 - description: Clio Webhooks deliver near real-time notifications when matters, contacts, activities, tasks, calendar entries, bills, and other Clio resources are created, updated, or deleted. Subscriptions are mana
   name: Clio Webhooks
@@ -1663,7 +1666,16 @@ apis:
     question: Can I change an existing custody record?
   phrasing_ops: 5
   slug: clio-safe-custody-records-api
-artifact_total: 189
+- baseURL: https://app.clio.com/api/v4
+  baseurl_source: declared
+  description: Fixed Fee Categories are custom templates for fixed fee Activities. Each Fixed Fee Category holds a name and a default amount, so a firm can bill the same fixed fee consistently across Matters.
+  name: Clio Fixed Fee Categories API
+  slug: clio-fixed-fee-categories-api
+artifact_total: 313
+asyncapis:
+- description: ''
+  name: Clio Webhooks
+  slug: clio-webhooks
 collections:
 - collection_type: open
   name: Clio API Documentation Activities API
@@ -1918,6 +1930,124 @@ collections:
   name: Clio API Documentation
   slug: open-clio
 common:
+- group: commercial
+  href: https://artifacts.apis.io/clio/finops/clio-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/clio-finops.yml
+- group: design
+  href: https://artifacts.apis.io/clio/vocabulary/clio-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/clio-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/clio/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/clio/asyncapi/clio-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/clio-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/clio/data-model/clio-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/clio-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/clio/changelog/clio-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/clio-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/clio/conventions/clio-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/clio-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://trust.clio.com/
+- group: auth
+  href: https://artifacts.apis.io/clio/security/clio-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/clio-vulnerability-disclosure.yml
+- group: operate
+  href: https://artifacts.apis.io/clio/lifecycle/clio-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/clio-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/clio/lifecycle/clio-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/clio-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/clio/errors/clio-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/clio-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/clio/conformance/clio-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/clio-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/clio/overlays/clio-activities-api-certification-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/clio-activities-api-certification-overlay.yaml
+- group: auth
+  href: https://artifacts.apis.io/clio/well-known/clio-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/clio-security.txt
+- group: auth
+  href: https://artifacts.apis.io/clio/well-known/clio-eu-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/clio-eu-security.txt
+- group: auth
+  href: https://artifacts.apis.io/clio/well-known/clio-ca-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/clio-ca-security.txt
+- group: auth
+  href: https://artifacts.apis.io/clio/well-known/clio-au-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/clio-au-security.txt
+- group: auth
+  href: https://artifacts.apis.io/clio/well-known/clio-app-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/clio-app-security.txt
+- group: agent
+  href: https://artifacts.apis.io/clio/well-known/clio-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/clio-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/clio/hosts/clio-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/clio-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/clio/integrations/clio-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/clio-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/clio/vendors/clio-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/clio-vendors.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.developers.clio.com/category/getting-started/
 - group: operate
   href: https://artifacts.apis.io/clio/rate-limits/clio-rate-limits.yml
   title: ''
@@ -1971,10 +2101,6 @@ common:
   url: https://www.clio.com/pricing/
 - group: start
   title: ''
-  type: Signup
-  url: https://app.clio.com/sign-up
-- group: start
-  title: ''
   type: Portal
   url: https://docs.developers.clio.com/
 - group: docs
@@ -2009,10 +2135,6 @@ common:
   title: ''
   type: TermsOfService
   url: https://www.clio.com/terms/
-- group: other
-  title: ''
-  type: App Directory
-  url: https://app.clio.com/companion
 - group: build
   title: ''
   type: GitHub
@@ -2033,7 +2155,7 @@ common:
   type: DataProcessing
   url: privacy/clio-privacy-policy.yml
 created: '2026-05-11'
-description: Clio is a cloud-based legal practice management platform used by law firms for matter management, contacts, calendaring, time and billing, trust accounting, document management, tasks, and client communications. The Clio Manage API is a REST/JSON API at app.clio.com/api/v4 that uses OAuth 2.0 (authorization code flow) for authentication and exposes the full data model behind Clio Manage, with regional endpoints for the U.S., Canada, EU/UK, and Australia. Webhooks deliver near real-time event notifications, and the Clio App Directory hosts certified third-party integrations.
+description: Clio is the Intelligent Legal Work Platform that connects the business and practice of law in one place, offering cloud‑based practice management, billing, trust accounting, document management, and AI‑driven tools to streamline intake, drafting, and decision‑making for law firms of all sizes. It serves over 400,000 legal professionals across 130 countries, providing integrations, secure data handling, and a 99.9% uptime guarantee.API is a REST/JSON API at app.clio.com/api/v4 that uses OAuth 2.0 (authorization code flow) for authentication and exposes the full data model behind Clio Manage, with regional endpoints for the U.S., Canada, EU/UK, and Australia. Webhooks deliver near real-time event notifications, and the Clio App Directory hosts certified third-party integrations.
 finops:
 - has_sources: true
   method: derived
@@ -2043,6 +2165,367 @@ finops:
   slug: clio-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/clio.png
+json_schemas:
+- name: ActivityDescription_List
+  property_count: 1
+  slug: clio-activity-description-list
+- name: ActivityDescription_Show
+  property_count: 1
+  slug: clio-activity-description-show
+- name: Activity_List
+  property_count: 1
+  slug: clio-activity-list
+- name: ActivityRate_List
+  property_count: 1
+  slug: clio-activity-rate-list
+- name: ActivityRate_Show
+  property_count: 1
+  slug: clio-activity-rate-show
+- name: Activity_Show
+  property_count: 1
+  slug: clio-activity-show
+- name: Allocation_List
+  property_count: 1
+  slug: clio-allocation-list
+- name: Allocation_Show
+  property_count: 1
+  slug: clio-allocation-show
+- name: BankAccount_List
+  property_count: 1
+  slug: clio-bank-account-list
+- name: BankAccount_Show
+  property_count: 1
+  slug: clio-bank-account-show
+- name: BankTransaction_List
+  property_count: 1
+  slug: clio-bank-transaction-list
+- name: BankTransaction_Show
+  property_count: 1
+  slug: clio-bank-transaction-show
+- name: BankTransfer_Show
+  property_count: 1
+  slug: clio-bank-transfer-show
+- name: Bill_List
+  property_count: 1
+  slug: clio-bill-list
+- name: Bill_Show
+  property_count: 1
+  slug: clio-bill-show
+- name: BillTheme_List
+  property_count: 1
+  slug: clio-bill-theme-list
+- name: BillTheme_Show
+  property_count: 1
+  slug: clio-bill-theme-show
+- name: BillableClient_List
+  property_count: 1
+  slug: clio-billable-client-list
+- name: BillableMatter_List
+  property_count: 1
+  slug: clio-billable-matter-list
+- name: BillableMatter_Show
+  property_count: 1
+  slug: clio-billable-matter-show
+- name: BillingSetting_Show
+  property_count: 1
+  slug: clio-billing-setting-show
+- name: CalendarEntryEventType
+  property_count: 6
+  slug: clio-calendar-entry-event-type
+- name: CalendarEntry_List
+  property_count: 1
+  slug: clio-calendar-entry-list
+- name: CalendarEntry_Show
+  property_count: 1
+  slug: clio-calendar-entry-show
+- name: Calendar_List
+  property_count: 1
+  slug: clio-calendar-list
+- name: Calendar_Show
+  property_count: 1
+  slug: clio-calendar-show
+- name: CalendarVisibility_List
+  property_count: 1
+  slug: clio-calendar-visibility-list
+- name: CalendarVisibility_Show
+  property_count: 1
+  slug: clio-calendar-visibility-show
+- name: Client_Show
+  property_count: 1
+  slug: clio-client-show
+- name: ClioPaymentsLink_List
+  property_count: 1
+  slug: clio-clio-payments-link-list
+- name: ClioPaymentsLink_Show
+  property_count: 1
+  slug: clio-clio-payments-link-show
+- name: ClioPaymentsPayment_List
+  property_count: 1
+  slug: clio-clio-payments-payment-list
+- name: ClioPaymentsPayment_Show
+  property_count: 1
+  slug: clio-clio-payments-payment-show
+- name: Comment_List
+  property_count: 1
+  slug: clio-comment-list
+- name: Comment_Show
+  property_count: 1
+  slug: clio-comment-show
+- name: Communication_List
+  property_count: 1
+  slug: clio-communication-list
+- name: Communication_Show
+  property_count: 1
+  slug: clio-communication-show
+- name: Contact_List
+  property_count: 1
+  slug: clio-contact-list
+- name: Contact_Show
+  property_count: 1
+  slug: clio-contact-show
+- name: Conversation_List
+  property_count: 1
+  slug: clio-conversation-list
+- name: ConversationMessage_List
+  property_count: 1
+  slug: clio-conversation-message-list
+- name: ConversationMessage_Show
+  property_count: 1
+  slug: clio-conversation-message-show
+- name: Conversation_Show
+  property_count: 1
+  slug: clio-conversation-show
+- name: CreditMemo_List
+  property_count: 1
+  slug: clio-credit-memo-list
+- name: CreditMemo_Show
+  property_count: 1
+  slug: clio-credit-memo-show
+- name: Currency_List
+  property_count: 1
+  slug: clio-currency-list
+- name: CustomAction_List
+  property_count: 1
+  slug: clio-custom-action-list
+- name: CustomAction_Show
+  property_count: 1
+  slug: clio-custom-action-show
+- name: CustomField_List
+  property_count: 1
+  slug: clio-custom-field-list
+- name: CustomFieldSet_List
+  property_count: 1
+  slug: clio-custom-field-set-list
+- name: CustomFieldSet_Show
+  property_count: 1
+  slug: clio-custom-field-set-show
+- name: CustomField_Show
+  property_count: 1
+  slug: clio-custom-field-show
+- name: Damage_List
+  property_count: 1
+  slug: clio-damage-list
+- name: Damage_Show
+  property_count: 1
+  slug: clio-damage-show
+- name: DocumentArchive_Show
+  property_count: 1
+  slug: clio-document-archive-show
+- name: DocumentAutomation_List
+  property_count: 1
+  slug: clio-document-automation-list
+- name: DocumentAutomation_Show
+  property_count: 1
+  slug: clio-document-automation-show
+- name: DocumentCategory_List
+  property_count: 1
+  slug: clio-document-category-list
+- name: DocumentCategory_Show
+  property_count: 1
+  slug: clio-document-category-show
+- name: Document_List
+  property_count: 1
+  slug: clio-document-list
+- name: Document_Show
+  property_count: 1
+  slug: clio-document-show
+- name: DocumentTemplate_List
+  property_count: 1
+  slug: clio-document-template-list
+- name: DocumentTemplate_Show
+  property_count: 1
+  slug: clio-document-template-show
+- name: DocumentVersion_List
+  property_count: 1
+  slug: clio-document-version-list
+- name: EmailAddress_List
+  property_count: 1
+  slug: clio-email-address-list
+- name: EventMetrics_Show
+  property_count: 1
+  slug: clio-event-metrics-show
+- name: ExpenseCategory_List
+  property_count: 1
+  slug: clio-expense-category-list
+- name: ExpenseCategory_Show
+  property_count: 1
+  slug: clio-expense-category-show
+- name: Folder_List
+  property_count: 1
+  slug: clio-folder-list
+- name: Folder_Show
+  property_count: 1
+  slug: clio-folder-show
+- name: GrantFundingSource_List
+  property_count: 1
+  slug: clio-grant-funding-source-list
+- name: GrantFundingSource_Show
+  property_count: 1
+  slug: clio-grant-funding-source-show
+- name: Grant_List
+  property_count: 1
+  slug: clio-grant-list
+- name: Grant_Show
+  property_count: 1
+  slug: clio-grant-show
+- name: Group_List
+  property_count: 1
+  slug: clio-group-list
+- name: Group_Show
+  property_count: 1
+  slug: clio-group-show
+- name: InterestCharge_List
+  property_count: 1
+  slug: clio-interest-charge-list
+- name: Item_List
+  property_count: 1
+  slug: clio-item-list
+- name: Jurisdiction_List
+  property_count: 1
+  slug: clio-jurisdiction-list
+- name: Jurisdiction_Show
+  property_count: 1
+  slug: clio-jurisdiction-show
+- name: JurisdictionsToTrigger_List
+  property_count: 1
+  slug: clio-jurisdictions-to-trigger-list
+- name: JurisdictionsToTrigger_Show
+  property_count: 1
+  slug: clio-jurisdictions-to-trigger-show
+- name: LaukCivilCertificatedRate_List
+  property_count: 1
+  slug: clio-lauk-civil-certificated-rate-list
+- name: LaukCivilControlledRate_List
+  property_count: 1
+  slug: clio-lauk-civil-controlled-rate-list
+- name: LaukCriminalControlledRate_List
+  property_count: 1
+  slug: clio-lauk-criminal-controlled-rate-list
+- name: LaukExpenseCategory_List
+  property_count: 1
+  slug: clio-lauk-expense-category-list
+- name: LineItem_List
+  property_count: 1
+  slug: clio-line-item-list
+- name: LineItem_Show
+  property_count: 1
+  slug: clio-line-item-show
+- name: LogEntry_List
+  property_count: 1
+  slug: clio-log-entry-list
+- name: MatterContacts_List
+  property_count: 1
+  slug: clio-matter-contacts-list
+- name: MatterDocket_List
+  property_count: 1
+  slug: clio-matter-docket-list
+- name: MatterDocket_Show
+  property_count: 1
+  slug: clio-matter-docket-show
+- name: Matter_List
+  property_count: 1
+  slug: clio-matter-list
+- name: Matter_Show
+  property_count: 1
+  slug: clio-matter-show
+- name: MatterStage_List
+  property_count: 1
+  slug: clio-matter-stage-list
+- name: MedicalBill_Show
+  property_count: 1
+  slug: clio-medical-bill-show
+- name: MedicalRecord_Show
+  property_count: 1
+  slug: clio-medical-record-show
+- name: MedicalRecordsRequest_List
+  property_count: 1
+  slug: clio-medical-records-request-list
+- name: MedicalRecordsRequest_Show
+  property_count: 1
+  slug: clio-medical-records-request-show
+- name: MyEvent_List
+  property_count: 1
+  slug: clio-my-event-list
+- name: MyEvent_Show
+  property_count: 1
+  slug: clio-my-event-show
+- name: Note_List
+  property_count: 1
+  slug: clio-note-list
+- name: Note_Show
+  property_count: 1
+  slug: clio-note-show
+- name: OutstandingClientBalance_List
+  property_count: 1
+  slug: clio-outstanding-client-balance-list
+- name: PhoneNumber_List
+  property_count: 1
+  slug: clio-phone-number-list
+- name: PracticeArea_List
+  property_count: 1
+  slug: clio-practice-area-list
+- name: PracticeArea_Show
+  property_count: 1
+  slug: clio-practice-area-show
+- name: RelatedContacts_List
+  property_count: 1
+  slug: clio-related-contacts-list
+- name: Relationship_List
+  property_count: 1
+  slug: clio-relationship-list
+- name: Relationship_Show
+  property_count: 1
+  slug: clio-relationship-show
+- name: Reminder_List
+  property_count: 1
+  slug: clio-reminder-list
+- name: Reminder_Show
+  property_count: 1
+  slug: clio-reminder-show
+- name: Report_List
+  property_count: 1
+  slug: clio-report-list
+- name: ReportPreset_List
+  property_count: 1
+  slug: clio-report-preset-list
+- name: ReportPreset_Show
+  property_count: 1
+  slug: clio-report-preset-show
+- name: ReportSchedule_List
+  property_count: 1
+  slug: clio-report-schedule-list
+- name: ReportSchedule_Show
+  property_count: 1
+  slug: clio-report-schedule-show
+- name: Report_Show
+  property_count: 1
+  slug: clio-report-show
+- name: ServiceType_List
+  property_count: 1
+  slug: clio-service-type-list
+- name: ServiceType_Show
+  property_count: 1
+  slug: clio-service-type-show
 jsonld:
 - class_count: 0
   name: Clio Context
@@ -2053,13 +2536,13 @@ modified: '2026-09-16'
 name: Clio
 nav: Providers
 network: true
-overview: 'Clio publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 95 APIs, including Activities API, Activity Descriptions API, Activity Rates API, and 92 more. Tagged areas include Billing, Calendaring, Document Management, Law Firms, and Legal.
+overview: 'Clio publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 96 APIs, including Activities API, Activity Descriptions API, Activity Rates API, and 93 more. Tagged areas include Billing, Calendaring, Document Management, Law Firms, and Legal.
 
 
-  The Clio catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Clio catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Clio''s developer surface includes documentation, pricing, signup flow, developer portal, authentication, support, engineering blog, and 19 more developer resources.'
+  Clio''s developer surface includes changelog, getting-started guide, documentation, pricing, developer portal, authentication, support, and 41 more developer resources.'
 plans:
 - name: Clio Plans Pricing
   plan_count: 4
@@ -2067,7 +2550,7 @@ plans:
 - name: Clio Price Estimates
   plan_count: 0
   slug: clio-price-estimates
-random_paper: 7
+random_paper: 3
 rate_limits:
 - limit_count: 1
   name: Clio Rate Limits
@@ -2086,15 +2569,15 @@ rules:
     warn: 5
   slug: clio-rules
 score:
-  band: developing
-  composite: 53.0
+  band: exemplar
+  composite: 67.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.44
+      contribution: 3.03
       facet: regulatory
       mean: 15.1
-      score: 31.4
+      score: 35.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -2102,24 +2585,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 51.22
+    base: 65.11
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.96
+    uncapped: 67.44
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 64.5
+    artifact_dirs: 38
+    catalog_earned: 74.8
     catalog_earned_first_party: 20.0
-    catalog_gap: 50.5
+    catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 14.4
   facets:
-    access_clarity: 70.2
-    contract_governance: 13.6
-    contract_quality: 62.2
-    developer_ergonomics: 40.5
-    discoverability: 57.1
-    operational_transparency: 47.6
+    access_clarity: 85.1
+    contract_governance: 22.0
+    contract_quality: 72.7
+    developer_ergonomics: 52.9
+    discoverability: 67.9
+    operational_transparency: 76.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -2130,20 +2613,23 @@ score:
   previous_composite: 53.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 52.5
-      total: 177
+      marker_coverage: 95.7
+      total: 94
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 35.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -2152,7 +2638,7 @@ security:
 - kind: domain-security
   name: Clio Domain Security
   slug: clio-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
   name: Clio Vulnerability Disclosure
   slug: clio-vulnerability-disclosure
@@ -2161,6 +2647,12 @@ security:
   name: Clio Trust Center
   slug: clio-trust-center
   summary_line: SOC 2, HIPAA, GDPR
+skill_count: 2
+skills:
+- name: clio-bank-accounts-create-and-retrieve
+  slug: clio-bank-accounts-create-and-retrieve
+- name: clio-create-and-retrieve-payment-link
+  slug: clio-create-and-retrieve-payment-link
 slug: clio
 tags:
 - Billing

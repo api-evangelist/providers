@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.3
-  scored_at: '2026-11-28'
+  score: 45.6
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: WebSocket API for the Crypto.com Exchange, split into a Market Data stream (public channels for book, ticker, trade, candlestick, index, mark price, settlement, funding and open interest) and a User A
@@ -574,6 +576,14 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/crypto-com-eligibility.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/crypto-com/crypto-agent-trading
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/crypto-com/cdcx-cli
 created: '2026-08-11'
 description: 'Crypto.com is a cryptocurrency exchange, brokerage and payments company serving retail and institutional customers across spot, margin and derivatives trading, staking, custody, card and payment acceptance, and on-chain development on the Cronos EVM and Cronos zkEVM networks. Its public developer surface spans four programmable products: the Crypto.com Exchange API v1 (REST, WebSocket and FIX 4.4) for market data, order entry, advanced OCO/OTO/OTOCO orders, trading bots, portfolio, wallet and staking operations; the Crypto.com Pay API for merchant payment acceptance, refunds, subscriptions and invoicing with webhooks and idempotent refunds; the Crypto.com Developer Platform API for Cronos tokens, contracts, transactions, blocks, wallets, CronosID and DeFi; and an agent layer consisting of a published MCP server, an agent-first Rust CLI, and provider-authored Agent Skills for trading through the Crypto.com App and Exchange.'
 finops:
@@ -600,12 +610,12 @@ overview: 'Crypto.com publishes 1 API contract, indexed on the [APIs.io](https:/
   The Crypto.com catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Crypto.com''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 41 more developer resources.'
+  Crypto.com''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 43 more developer resources.'
 plans:
 - name: Crypto.com Plans Pricing
   plan_count: 0
   slug: crypto-com-plans-pricing
-random_paper: 23
+random_paper: 1
 rate_limits:
 - limit_count: 11
   name: Crypto.com Rate Limits
@@ -640,9 +650,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 63.91
+    base: 63.97
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.95
+    uncapped: 66.01
   coverage:
     artifact_dirs: 38
     catalog_earned: 48.5
@@ -655,7 +665,7 @@ score:
     access_clarity: 55.3
     contract_governance: 31.8
     contract_quality: 55.2
-    developer_ergonomics: 85.7
+    developer_ergonomics: 86.0
     discoverability: 63.3
     operational_transparency: 90.5
   jurisdiction:
@@ -679,8 +689,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 38.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

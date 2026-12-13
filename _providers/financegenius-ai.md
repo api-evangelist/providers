@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.0
-  scored_at: '2026-11-28'
+  score: 30.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 360
   human_in_the_loop: 8
@@ -388,6 +390,11 @@ apis:
   slug: financegenius-ai-users-api
 artifact_total: 147
 common:
+- group: other
+  href: https://artifacts.apis.io/financegenius-ai/capabilities/financegenius-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/financegenius-ai-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/financegenius-ai/agentic-access/financegenius-ai-agentic-access.yml
   title: ''
@@ -696,8 +703,8 @@ overview: 'FinanceGenius.AI publishes 1 API contract, indexed on the [APIs.io](h
   The FinanceGenius.AI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  FinanceGenius.AI''s developer surface includes authentication and 17 more developer resources.'
-random_paper: 10
+  FinanceGenius.AI''s developer surface includes authentication and 18 more developer resources.'
+random_paper: 26
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -713,7 +720,7 @@ rules:
   slug: financegenius-ai-rules
 score:
   band: thin
-  composite: 31.2
+  composite: 32.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -728,11 +735,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 31.01
+    base: 32.15
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.24
+    uncapped: 32.38
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 60.8
     catalog_earned_first_party: 0.0
     catalog_gap: 54.3
@@ -742,8 +749,8 @@ score:
   facets:
     access_clarity: 17.0
     contract_governance: 35.6
-    contract_quality: 56.4
-    developer_ergonomics: 13.7
+    contract_quality: 61.2
+    developer_ergonomics: 13.4
     discoverability: 65.0
     operational_transparency: 0.0
   jurisdiction:
@@ -753,14 +760,14 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 31.2
+  previous_composite: 32.4
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 0.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 100.0
       total: 67
     mcp: first-party
     skills: derived
@@ -770,8 +777,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 22.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

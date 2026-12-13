@@ -17,10 +17,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 57.1
-  scored_at: '2026-11-28'
+  score: 56.7
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Cross-cutting account API for the useapi.net subscription itself — retrieve account details and the configured service accounts, set the default replyUrl webhook applied to every API, and query per-bo
@@ -448,6 +450,26 @@ common:
   title: ''
   type: DataLicense
   url: data-license/useapi-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/useapi/google-flow-api
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/useapi/muse-api
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/useapi/google-vids-api
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/useapi/notebooklm-api
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://useapi.net/.well-known/agent-skills/index.json
 created: '2026-07-27'
 description: useapi.net is a third-party, unified REST API platform, in production since 2023, that fronts a set of consumer AI content-generation services — video, image, music, speech and face-swap models — behind one flat $15/month subscription and a single bearer-token API surface, so developers do not have to hold a separate developer account with each underlying provider. Thirteen services are exposed today (Google Flow, Flow Music, Google Vids, Gemini Notebook (NotebookLM), Meta Muse, Dreamina, Kling, MiniMax/Hailuo, Runway, PixVerse, Mureka, TemPolor and InsightFaceSwap), each as its own versioned REST API under api.useapi.net with its own native request/response shapes, and seven of them (Google Flow, Google Vids, Muse, Gemini Notebook, Kling, Mureka, Flow Music) also as hosted MCP servers (Streamable HTTP, Bearer token) listed in the official MCP Registry under net.useapi/*. useapi.net is an independent third-party service, not affiliated with Google, Meta or the other model vendors.
   The platform is built around bring-your-own-account access — the caller links one or more of their existing accounts on the underlying AI service and useapi.net performs automated multi-account load balancing, quarantine of rate-limited accounts, asynchronous job handling and replyUrl webhook callbacks on job completion or failure. It is positioned as substantially cheaper than the official first-party APIs of the services it wraps.
@@ -493,7 +515,7 @@ overview: 'useapi.net publishes 2 API contracts, indexed on the [APIs.io](https:
   The useapi.net catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  useapi.net''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 54 more developer resources.'
+  useapi.net''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 59 more developer resources.'
 plans:
 - name: useapi.net Plans Pricing
   plan_count: 2
@@ -501,7 +523,7 @@ plans:
 - name: useapi.net Price Estimates
   plan_count: 0
   slug: useapi-price-estimates
-random_paper: 23
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 104
@@ -517,7 +539,7 @@ rules:
   slug: useapi-rules
 score:
   band: developing
-  composite: 48.2
+  composite: 47.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -532,9 +554,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 49.04
+    base: 48.68
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.16
+    uncapped: 47.8
   coverage:
     artifact_dirs: 37
     catalog_earned: 52.5
@@ -542,12 +564,12 @@ score:
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.4
   facets:
     access_clarity: 72.3
     contract_governance: 18.2
     contract_quality: 21.8
-    developer_ergonomics: 75.6
+    developer_ergonomics: 73.8
     discoverability: 75.0
     operational_transparency: 33.3
   needs_work:
@@ -572,8 +594,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 16.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

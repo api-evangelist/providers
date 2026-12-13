@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 60
   human_in_the_loop: 4
@@ -59,146 +61,318 @@ apis:
   baseurl_source: declared
   description: The BatchGetChannel API from Amazon Interactive Video Service — 1 operation(s) for batchgetchannel.
   name: Amazon Interactive Video Service BatchGetChannel API
+  phrasing_intents:
+  - id: BatchGetChannel
+    intent: Get several channels at once
+    question: Can I fetch the details of multiple channels in one request?
+  phrasing_ops: 1
   slug: amazon-interactive-video-service-batchgetchannel-api
 - baseURL: https://ivs.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The BatchGetStreamKey API from Amazon Interactive Video Service — 1 operation(s) for batchgetstreamkey.
   name: Amazon Interactive Video Service BatchGetStreamKey API
+  phrasing_intents:
+  - id: BatchGetStreamKey
+    intent: Get stream keys for several streams at once
+    question: Can I fetch the stream keys for several channels in one call?
+  phrasing_ops: 1
   slug: amazon-interactive-video-service-batchgetstreamkey-api
 - baseURL: https://ivs.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The BatchStartViewerSessionRevocation API from Amazon Interactive Video Service — 1 operation(s) for batchstartviewersessionrevocation.
   name: Amazon Interactive Video Service BatchStartViewerSessionRevocation API
+  phrasing_intents:
+  - id: BatchStartViewerSessionRevocation
+    intent: Revoke viewer sessions in bulk
+    question: How do I revoke several viewer sessions across channels at once?
+  phrasing_ops: 1
   slug: amazon-interactive-video-service-batchstartviewersessionrevocation-api
 - baseURL: https://ivs.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The CreateChannel API from Amazon Interactive Video Service — 1 operation(s) for createchannel.
   name: Amazon Interactive Video Service CreateChannel API
+  phrasing_intents:
+  - id: CreateChannel
+    intent: Create a live video channel with a stream key
+    question: How do I start streaming live video with a stream key?
+  phrasing_ops: 1
   slug: amazon-interactive-video-service-createchannel-api
 - baseURL: https://ivs.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The CreateRecordingConfiguration API from Amazon Interactive Video Service — 1 operation(s) for createrecordingconfiguration.
   name: Amazon Interactive Video Service CreateRecordingConfiguration API
+  phrasing_intents:
+  - id: CreateRecordingConfiguration
+    intent: Create a recording configuration
+    question: How do I start recording a channel's stream to S3?
+  phrasing_ops: 1
   slug: amazon-interactive-video-service-createrecordingconfiguration-api
 - baseURL: https://ivs.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The CreateStreamKey API from Amazon Interactive Video Service — 1 operation(s) for createstreamkey.
   name: Amazon Interactive Video Service CreateStreamKey API
+  phrasing_intents:
+  - id: CreateStreamKey
+    intent: Create a stream key for a channel
+    question: How do I get a stream key so a broadcaster can start streaming to a channel?
+  phrasing_ops: 1
   slug: amazon-interactive-video-service-createstreamkey-api
 - baseURL: https://ivs.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The DeleteChannel API from Amazon Interactive Video Service — 1 operation(s) for deletechannel.
   name: Amazon Interactive Video Service DeleteChannel API
+  phrasing_intents:
+  - id: DeleteChannel
+    intent: Delete an IVS channel and its stream keys
+    question: How do I delete an IVS channel and its stream keys?
+  phrasing_ops: 1
   slug: amazon-interactive-video-service-deletechannel-api
 - baseURL: https://ivs.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The DeletePlaybackKeyPair API from Amazon Interactive Video Service — 1 operation(s) for deleteplaybackkeypair.
   name: Amazon Interactive Video Service DeletePlaybackKeyPair API
+  phrasing_intents:
+  - id: DeletePlaybackKeyPair
+    intent: Delete a playback key pair
+    question: How do I revoke a playback key pair so viewers can no longer use its tokens?
+  phrasing_ops: 1
   slug: amazon-interactive-video-service-deleteplaybackkeypair-api
 - baseURL: https://ivs.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The DeleteRecordingConfiguration API from Amazon Interactive Video Service — 1 operation(s) for deleterecordingconfiguration.
   name: Amazon Interactive Video Service DeleteRecordingConfiguration API
+  phrasing_intents:
+  - id: DeleteRecordingConfiguration
+    intent: Delete a recording configuration
+    question: How do I delete a recording configuration I no longer use?
+  phrasing_ops: 1
   slug: amazon-interactive-video-service-deleterecordingconfiguration-api
 - baseURL: https://ivs.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The DeleteStreamKey API from Amazon Interactive Video Service — 1 operation(s) for deletestreamkey.
   name: Amazon Interactive Video Service DeleteStreamKey API
+  phrasing_intents:
+  - id: DeleteStreamKey
+    intent: Delete a stream key
+    question: How do I stop a stream key from being used to stream?
+  phrasing_ops: 1
   slug: amazon-interactive-video-service-deletestreamkey-api
 - baseURL: https://ivs.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The GetChannel API from Amazon Interactive Video Service — 1 operation(s) for getchannel.
   name: Amazon Interactive Video Service GetChannel API
+  phrasing_intents:
+  - id: GetChannel
+    intent: Get an interactive video channel's configuration
+    question: How do I fetch the configuration of an IVS channel by its ARN?
+  phrasing_ops: 1
   slug: amazon-interactive-video-service-getchannel-api
 - baseURL: https://ivs.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The GetPlaybackKeyPair API from Amazon Interactive Video Service — 1 operation(s) for getplaybackkeypair.
   name: Amazon Interactive Video Service GetPlaybackKeyPair API
+  phrasing_intents:
+  - id: GetPlaybackKeyPair
+    intent: Get a playback key pair
+    question: How do I get the private key for a playback key pair?
+  phrasing_ops: 1
   slug: amazon-interactive-video-service-getplaybackkeypair-api
 - baseURL: https://ivs.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The GetRecordingConfiguration API from Amazon Interactive Video Service — 1 operation(s) for getrecordingconfiguration.
   name: Amazon Interactive Video Service GetRecordingConfiguration API
+  phrasing_intents:
+  - id: GetRecordingConfiguration
+    intent: Get a channel recording configuration
+    question: How do I get the recording configuration for an IVS channel?
+  phrasing_ops: 1
   slug: amazon-interactive-video-service-getrecordingconfiguration-api
 - baseURL: https://ivs.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The GetStream API from Amazon Interactive Video Service — 1 operation(s) for getstream.
   name: Amazon Interactive Video Service GetStream API
+  phrasing_intents:
+  - id: GetStream
+    intent: Get a channel's live stream
+    question: Is a channel currently live, and what is its stream URL?
+  phrasing_ops: 1
   slug: amazon-interactive-video-service-getstream-api
 - baseURL: https://ivs.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The GetStreamKey API from Amazon Interactive Video Service — 1 operation(s) for getstreamkey.
   name: Amazon Interactive Video Service GetStreamKey API
+  phrasing_intents:
+  - id: GetStreamKey
+    intent: Get a stream key for a channel
+    question: How do I get the stream key for an IVS channel?
+  phrasing_ops: 1
   slug: amazon-interactive-video-service-getstreamkey-api
 - baseURL: https://ivs.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The GetStreamSession API from Amazon Interactive Video Service — 1 operation(s) for getstreamsession.
   name: Amazon Interactive Video Service GetStreamSession API
+  phrasing_intents:
+  - id: GetStreamSession
+    intent: Get metadata for a live stream session
+    question: How do I get the playback URL and metadata for a live stream?
+  phrasing_ops: 1
   slug: amazon-interactive-video-service-getstreamsession-api
 - baseURL: https://ivs.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The ImportPlaybackKeyPair API from Amazon Interactive Video Service — 1 operation(s) for importplaybackkeypair.
   name: Amazon Interactive Video Service ImportPlaybackKeyPair API
+  phrasing_intents:
+  - id: ImportPlaybackKeyPair
+    intent: Import a playback key pair
+    question: How do I import a public key so viewers can access private channels?
+  phrasing_ops: 1
   slug: amazon-interactive-video-service-importplaybackkeypair-api
 - baseURL: https://ivs.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The ListChannels API from Amazon Interactive Video Service — 1 operation(s) for listchannels.
   name: Amazon Interactive Video Service ListChannels API
+  phrasing_intents:
+  - id: ListChannels
+    intent: List channels in my account
+    question: Which channels do I have in my account?
+  phrasing_ops: 1
   slug: amazon-interactive-video-service-listchannels-api
 - baseURL: https://ivs.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The ListPlaybackKeyPairs API from Amazon Interactive Video Service — 1 operation(s) for listplaybackkeypairs.
   name: Amazon Interactive Video Service ListPlaybackKeyPairs API
+  phrasing_intents:
+  - id: ListPlaybackKeyPairs
+    intent: List playback key pairs
+    question: Which playback key pairs have I set up for private channels?
+  phrasing_ops: 1
   slug: amazon-interactive-video-service-listplaybackkeypairs-api
 - baseURL: https://ivs.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The ListRecordingConfigurations API from Amazon Interactive Video Service — 1 operation(s) for listrecordingconfigurations.
   name: Amazon Interactive Video Service ListRecordingConfigurations API
+  phrasing_intents:
+  - id: ListRecordingConfigurations
+    intent: List recording configurations
+    question: Which recording configurations are set up in my account?
+  phrasing_ops: 1
   slug: amazon-interactive-video-service-listrecordingconfigurations-api
 - baseURL: https://ivs.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The ListStreamKeys API from Amazon Interactive Video Service — 1 operation(s) for liststreamkeys.
   name: Amazon Interactive Video Service ListStreamKeys API
+  phrasing_intents:
+  - id: ListStreamKeys
+    intent: List stream keys for a channel
+    question: Which stream keys are set up for my channel?
+  phrasing_ops: 1
   slug: amazon-interactive-video-service-liststreamkeys-api
 - baseURL: https://ivs.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The ListStreams API from Amazon Interactive Video Service — 1 operation(s) for liststreams.
   name: Amazon Interactive Video Service ListStreams API
+  phrasing_intents:
+  - id: ListStreams
+    intent: List live streams in my account
+    question: Which live streams are running in my account?
+  phrasing_ops: 1
   slug: amazon-interactive-video-service-liststreams-api
 - baseURL: https://ivs.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The ListStreamSessions API from Amazon Interactive Video Service — 1 operation(s) for liststreamsessions.
   name: Amazon Interactive Video Service ListStreamSessions API
+  phrasing_intents:
+  - id: ListStreamSessions
+    intent: List a channel's stream sessions
+    question: What stream sessions have run on a channel in my account?
+  phrasing_ops: 1
   slug: amazon-interactive-video-service-liststreamsessions-api
 - baseURL: https://ivs.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The PutMetadata API from Amazon Interactive Video Service — 1 operation(s) for putmetadata.
   name: Amazon Interactive Video Service PutMetadata API
+  phrasing_intents:
+  - id: PutMetadata
+    intent: Insert metadata into a live stream
+    question: How do I send metadata into the active stream of an IVS channel?
+  phrasing_ops: 1
   slug: amazon-interactive-video-service-putmetadata-api
 - baseURL: https://ivs.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The StartViewerSessionRevocation API from Amazon Interactive Video Service — 1 operation(s) for startviewersessionrevocation.
   name: Amazon Interactive Video Service StartViewerSessionRevocation API
+  phrasing_intents:
+  - id: StartViewerSessionRevocation
+    intent: Revoke a viewer's session on a channel
+    question: How do I revoke a viewer's session on a channel?
+  phrasing_ops: 1
   slug: amazon-interactive-video-service-startviewersessionrevocation-api
 - baseURL: https://ivs.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The StopStream API from Amazon Interactive Video Service — 1 operation(s) for stopstream.
   name: Amazon Interactive Video Service StopStream API
+  phrasing_intents:
+  - id: StopStream
+    intent: Stop an RTMPS stream
+    question: How do I disconnect the incoming RTMPS stream for a channel?
+  phrasing_ops: 1
   slug: amazon-interactive-video-service-stopstream-api
 - baseURL: https://ivs.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Tags API from Amazon Interactive Video Service — 2 operation(s) for tags.
   name: Amazon Interactive Video Service Tags API
+  phrasing_intents:
+  - id: ListTagsForResource
+    intent: List tags on a resource
+    question: Which tags are attached to an IVS channel or stream key?
+  - id: TagResource
+    intent: Add or update tags on a resource
+    question: How do I tag an IVS channel with a department and owner?
+  - id: UntagResource
+    intent: Remove tags from a resource
+    question: How do I remove a tag key from an IVS resource?
+  phrasing_ops: 3
   slug: amazon-interactive-video-service-tags-api
 - baseURL: https://ivs.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The UpdateChannel API from Amazon Interactive Video Service — 1 operation(s) for updatechannel.
   name: Amazon Interactive Video Service UpdateChannel API
+  phrasing_intents:
+  - id: UpdateChannel
+    intent: Update a channel's configuration
+    question: Can I change a channel's latency mode or type after it's created?
+  phrasing_ops: 1
   slug: amazon-interactive-video-service-updatechannel-api
 - baseURL: https://ivsrealtime.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Interactive Video Service Operations API from Amazon Interactive Video Service — 67 operation(s) for interactive video service operations.
   name: Amazon Interactive Video Service Interactive Video Service Operations API
+  phrasing_intents:
+  - id: CreateAdConfiguration
+    intent: Create a server-side ad insertion configuration
+    question: How do I set up server-side ad insertion for my channel?
+  - id: CreateFailoverSlateConfiguration
+    intent: Create a failover slate configuration
+    question: How do I show a slate when live stream ingest drops?
+  - id: CreatePlaybackRestrictionPolicy
+    intent: Create a playback restriction policy
+    question: How do I block playback of a channel from certain countries?
+  - id: DeleteAdConfiguration
+    intent: Delete an ad configuration
+    question: How do I remove an ad configuration I no longer use?
+  - id: DeleteFailoverSlateConfiguration
+    intent: Delete a failover slate configuration
+    question: How do I delete a failover slate config?
+  - id: DeletePlaybackRestrictionPolicy
+    intent: Delete a playback restriction policy
+    question: How do I delete a playback restriction policy?
+  - id: GetAdConfiguration
+    intent: Get an ad configuration
+    question: What playback configurations does a given ad config use?
+  - id: GetFailoverSlateConfiguration
+    intent: Get a failover slate configuration
+    question: What activation and display settings does a failover slate config have?
+  phrasing_ops: 67
   slug: amazon-interactive-video-service-operations-api
 artifact_total: 480
 collections:
@@ -1790,7 +1964,7 @@ plans:
 - name: Amazon Interactive Video Service Plans Pricing
   plan_count: 11
   slug: amazon-interactive-video-service-plans-pricing
-random_paper: 1
+random_paper: 3
 rate_limits:
 - limit_count: 5
   name: Amazon Interactive Video Service Rate Limits
@@ -1833,7 +2007,7 @@ rules:
   slug: amazon-interactive-video-service-spectral-rules
 score:
   band: exemplar
-  composite: 75.1
+  composite: 74.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1848,22 +2022,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 72.75
+    base: 72.5
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 75.08
+    uncapped: 74.83
   coverage:
-    artifact_dirs: 45
+    artifact_dirs: 46
     catalog_earned: 87.0
     catalog_earned_first_party: 12.0
     catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 100.0
     contract_governance: 31.8
-    contract_quality: 80.9
-    developer_ergonomics: 65.5
+    contract_quality: 81.1
+    developer_ergonomics: 64.0
     discoverability: 91.1
     operational_transparency: 50.0
   previous_composite: 75.1
@@ -1873,8 +2047,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 96.7
-      total: 30
+      marker_coverage: 100.0
+      total: 29
     mcp: derived
   regulatory:
     applies: true
@@ -1882,8 +2056,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

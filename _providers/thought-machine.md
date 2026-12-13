@@ -20,6 +20,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -43,7 +45,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Vault Core is Thought Machine's cloud-native core banking engine. Its API surface spans a REST Core API for external integrations (channels, CRM, operator UI), a Posting API that manages financial mov
@@ -175,7 +177,7 @@ overview: 'Thought Machine is listed with 2 APIs on the [APIs.io](https://apis.i
 
 
   Thought Machine''s developer surface includes documentation, engineering blog, support, sandbox, authentication, and 17 more developer resources.'
-random_paper: 7
+random_paper: 1
 scopes:
 - name: Thought Machine Scopes
   scope_count: 5
@@ -183,7 +185,7 @@ scopes:
   summary_line: 5 scopes · authorizationCode/clientCredentials/deviceCode
 score:
   band: thin
-  composite: 34.5
+  composite: 34.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -192,9 +194,9 @@ score:
       mean: 20.4
       score: 32.3
       weight: 0.15
-    base: 32.7
+    base: 32.58
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.49
+    uncapped: 34.37
   coverage:
     artifact_dirs: 18
     catalog_earned: 32.0
@@ -202,12 +204,12 @@ score:
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 36.2
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 26.2
+    developer_ergonomics: 25.6
     discoverability: 64.3
     operational_transparency: 14.3
   jurisdiction:
@@ -227,8 +229,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 32.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

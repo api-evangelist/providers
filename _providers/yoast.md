@@ -21,10 +21,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -39,6 +40,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -47,8 +49,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.1
-  scored_at: '2026-11-28'
+  score: 40.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -506,6 +508,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/yoast-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/yoast/wordpress-seo
 created: '2025-01-14'
 description: 'Yoast is the maker of the world''s most popular WordPress SEO plugin, active on over 13 million sites, and is part of Newfold Digital. Yoast provides developer APIs for integrating SEO metadata, structured data (Schema.org), meta tags, sitemaps, and SEO analysis into headless WordPress sites and third-party platforms. Most of that surface ships as plugin code and runs on the customer''s own WordPress install: the Yoast REST API (/wp-json/yoast/v1/get_head plus yoast_head_json on WP posts and pages), the Schema Aggregator API that emits a site''s whole Schema.org graph as JSON-L, the Surfaces, Metadata and Schema PHP APIs, and — since Yoast SEO 27.5 — three read-only WordPress Abilities that hand SEO, readability and inclusive-language scores to AI agents. Yoast additionally operates one hosted API of its own, the MyYoast Provisioning (Subscription) API at my.yoast.com, a partner-gated Basic Auth surface for resellers, backed by an OpenID Connect issuer with dynamic client registration,
   PKCE and DPoP. Key products include Yoast SEO Free, Yoast SEO Premium, Yoast SEO for Shopify, WooCommerce SEO, Local SEO, Video SEO, and News SEO.'
@@ -549,12 +555,12 @@ overview: 'Yoast publishes 3 API contracts, indexed on the [APIs.io](https://api
   The Yoast catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Yoast''s developer surface includes documentation, engineering blog, pricing, API reference, getting-started guide, support, signup flow, and 56 more developer resources.'
+  Yoast''s developer surface includes documentation, engineering blog, pricing, API reference, getting-started guide, support, signup flow, and 57 more developer resources.'
 plans:
 - name: Yoast Plans Pricing
   plan_count: 2
   slug: yoast-plans-pricing
-random_paper: 14
+random_paper: 0
 rate_limits:
 - limit_count: 0
   name: Yoast Rate Limits
@@ -590,7 +596,7 @@ scopes:
   summary_line: 6 scopes · authorizationCode/clientCredentials/refreshToken
 score:
   band: strong
-  composite: 64.6
+  composite: 63.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -605,22 +611,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 61.55
+    base: 60.03
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.61
+    uncapped: 63.08
   coverage:
     artifact_dirs: 45
-    catalog_earned: 68.0
+    catalog_earned: 63.5
     catalog_earned_first_party: 8.0
-    catalog_gap: 47.0
+    catalog_gap: 51.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.5
   facets:
     access_clarity: 53.2
-    contract_governance: 45.5
+    contract_governance: 31.8
     contract_quality: 63.3
-    developer_ergonomics: 73.2
+    developer_ergonomics: 73.8
     discoverability: 78.6
     operational_transparency: 54.8
   previous_composite: 64.6
@@ -640,8 +646,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

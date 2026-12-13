@@ -13,17 +13,19 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
-    agent_card: false
-    agent_skills: false
+    agent_card: conformant
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: verified
     idempotency: false
@@ -33,16 +35,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 35.9
-  scored_at: '2026-11-28'
+  score: 58.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 26
   human_in_the_loop: 0
@@ -50,7 +53,7 @@ agentic_access:
   operation_count: 53
   slug: deepgram-agentic-access
   summary_line: 53 operations · 26 acting
-api_count: 4
+api_count: 5
 apis:
 - baseURL: https://api.deepgram.com
   baseurl_source: declared
@@ -341,6 +344,52 @@ apis:
     question: How do I remove a template variable from an agent project?
   phrasing_ops: 5
   slug: deepgram-variables-api
+- baseURL: https://api.deepgram.com
+  baseurl_source: declared
+  description: Manage project invitations.
+  name: Deepgram Invitations API
+  phrasing_intents:
+  - id: listProjectInvitations
+    intent: List pending project invitations
+    question: Who is still waiting on an invitation to join my project?
+  - id: sendProjectInvitation
+    intent: Invite someone to a project
+    question: How do I add a teammate to a project by email?
+  - id: deleteProjectInvitation
+    intent: Revoke a pending project invitation
+    question: Can I withdraw an invitation before the person accepts it?
+  phrasing_ops: 3
+  slug: deepgram-invitations-api
+- baseURL: https://api.deepgram.com
+  baseurl_source: declared
+  description: Transcribe pre-recorded audio files or audio from URLs.
+  name: Deepgram Pre Recorded API
+  phrasing_intents:
+  - id: transcribePreRecordedAudio
+    intent: Transcribe a pre-recorded audio file
+    question: How do I get a transcript of a long audio file I already have?
+  phrasing_ops: 1
+  slug: deepgram-pre-recorded-api
+- baseURL: https://api.deepgram.com
+  baseurl_source: declared
+  description: Analyze text content for summarization, sentiment, topics, and intents.
+  name: Deepgram Text Intelligence API
+  phrasing_intents:
+  - id: analyzeText
+    intent: Analyze text for sentiment, topics and intents
+    question: Can I get a sentiment score for a transcript?
+  phrasing_ops: 1
+  slug: deepgram-text-intelligence-api
+- baseURL: https://api.deepgram.com
+  baseurl_source: declared
+  description: Convert text into natural-sounding speech audio.
+  name: Deepgram Text To Speech API
+  phrasing_intents:
+  - id: synthesizeSpeech
+    intent: Convert text to natural-sounding speech
+    question: How do I turn a script into spoken audio with Deepgram?
+  phrasing_ops: 1
+  slug: deepgram-text-to-speech-api
 arazzos:
 - description: Pull a project's details, usage summary, request log, and billing balances into a single audit snapshot.
   name: Deepgram Audit Project Usage and Billing
@@ -372,7 +421,7 @@ arazzos:
 - description: Locate a project member, read their current scopes, update them, and confirm the new scopes took effect.
   name: Deepgram Update a Member's Scopes
   slug: deepgram-update-member-scopes-workflow
-artifact_total: 127
+artifact_total: 196
 asyncapis:
 - description: The Deepgram Speech-to-Text streaming API provides real-time transcription of audio using a WebSocket connection. Audio data is sent as binary WebSocket messages and transcription results are returned
   name: Deepgram Speech-to-Text Streaming Events
@@ -436,6 +485,162 @@ collections:
   name: Deepgram Management Balances Usage API
   slug: open-deepgram-usage-api
 common:
+- group: design
+  href: https://artifacts.apis.io/deepgram/rules/deepgram-text-to-speech-api-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/deepgram-text-to-speech-api-rules.yml
+- group: design
+  href: https://artifacts.apis.io/deepgram/rules/deepgram-speech-to-text-api-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/deepgram-speech-to-text-api-rules.yml
+- group: design
+  href: https://artifacts.apis.io/deepgram/rules/deepgram-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/deepgram-rules.yml
+- group: design
+  href: https://artifacts.apis.io/deepgram/rules/deepgram-management-api-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/deepgram-management-api-rules.yml
+- group: design
+  href: https://artifacts.apis.io/deepgram/rules/deepgram-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/deepgram-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/deepgram/rules/deepgram-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/deepgram-asyncapi-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/deepgram/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/deepgram/data-model/deepgram-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/deepgram-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/deepgram/changelog/deepgram-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/deepgram-changelog.yml
+- group: auth
+  href: https://artifacts.apis.io/deepgram/security/deepgram-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/deepgram-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/deepgram/errors/deepgram-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/deepgram-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/deepgram/conformance/deepgram-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/deepgram-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/deepgram/overlays/deepgram-audio-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/deepgram-audio-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/deepgram/llms/deepgram-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/deepgram-llms.txt
+- group: other
+  href: https://artifacts.apis.io/deepgram/a2a/deepgram-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/deepgram-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/deepgram/mcp/deepgram-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/deepgram-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/deepgram/well-known/deepgram-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/deepgram-security.txt
+- group: auth
+  href: https://artifacts.apis.io/deepgram/well-known/deepgram-developers-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/deepgram-developers-security.txt
+- group: agent
+  href: https://artifacts.apis.io/deepgram/well-known/deepgram-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/deepgram-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/deepgram/hosts/deepgram-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/deepgram-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/deepgram/integrations/deepgram-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/deepgram-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/deepgram/vendors/deepgram-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/deepgram-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/deepgram/packages/deepgram-packages.yml
+  title: ''
+  type: Packages
+  url: packages/deepgram-packages.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://help.deepgram.com
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.deepgram.com
+- group: start
+  title: ''
+  type: SignUp
+  url: https://console.deepgram.com/signup
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://deepgram.com/company/newsroom
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/deepgram
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developers.deepgram.com/developer-tools/cli/getting-started
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://developers.deepgram.com/home
+- group: company
+  title: ''
+  type: Blog
+  url: https://deepgram.com/blog
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://developers.deepgram.com/llms.txt
+- group: auth
+  href: https://artifacts.apis.io/deepgram/security/deepgram-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/deepgram-vulnerability-disclosure.yml
 - group: operate
   href: https://artifacts.apis.io/deepgram/rate-limits/deepgram-rate-limits.yml
   title: ''
@@ -593,6 +798,26 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/deepgram-privacy-policy.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/deepgram/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/deepgram/deepgram-go-sdk
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/deepgram/deepgram-dotnet-sdk
+coverage:
+  checked: '2026-12-08'
+  detail: Deepgram's API specifications are already present in the repository; no additional contracts discovered.
+  evidence:
+  - status: 200
+    url: https://developers.deepgram.com/openapi.json
+  reason: no-developer-program
+  state: none
 created: '2026-03-20'
 description: Deepgram is an enterprise voice AI platform that provides speech-to-text, text-to-speech, and voice agent APIs powered by advanced AI models. The platform offers real-time and batch transcription through its Nova model family, natural-sounding speech synthesis through its Aura model family, and an end-to-end Voice Agent API that combines STT, LLM orchestration, and TTS into a single real-time interface.
 features:
@@ -622,6 +847,15 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/deepgram.png
 json_schemas:
+- name: AgentConfigurationV1
+  property_count: 5
+  slug: deepgram-agent-configuration-v1
+- name: AgentThinkModelsV1Response
+  property_count: 1
+  slug: deepgram-agent-think-models-v1-response
+- name: AgentVariableV1
+  property_count: 5
+  slug: deepgram-agent-variable-v1
 - name: Alternative
   property_count: 4
   slug: deepgram-alternative
@@ -634,12 +868,84 @@ json_schemas:
 - name: BalanceList
   property_count: 1
   slug: deepgram-balancelist
+- name: BillingBreakdownV1Response
+  property_count: 4
+  slug: deepgram-billing-breakdown-v1-response
 - name: Channel
   property_count: 3
   slug: deepgram-channel
+- name: CreateAgentConfigurationV1Request
+  property_count: 3
+  slug: deepgram-create-agent-configuration-v1-request
+- name: CreateAgentConfigurationV1Response
+  property_count: 3
+  slug: deepgram-create-agent-configuration-v1-response
+- name: CreateAgentVariableV1Request
+  property_count: 3
+  slug: deepgram-create-agent-variable-v1-request
+- name: CreateKeyV1Request
+  property_count: 0
+  slug: deepgram-create-key-v1-request
+- name: CreateKeyV1Response
+  property_count: 6
+  slug: deepgram-create-key-v1-response
+- name: CreateProjectDistributionCredentialsV1Request
+  property_count: 1
+  slug: deepgram-create-project-distribution-credentials-v1-request
+- name: CreateProjectDistributionCredentialsV1Response
+  property_count: 2
+  slug: deepgram-create-project-distribution-credentials-v1-response
+- name: CreateProjectInviteV1Request
+  property_count: 2
+  slug: deepgram-create-project-invite-v1-request
+- name: CreateProjectInviteV1Response
+  property_count: 1
+  slug: deepgram-create-project-invite-v1-response
+- name: DeleteAgentConfigurationV1Response
+  property_count: 0
+  slug: deepgram-delete-agent-configuration-v1-response
+- name: DeleteAgentVariableV1Response
+  property_count: 0
+  slug: deepgram-delete-agent-variable-v1-response
+- name: DeleteProjectInviteV1Response
+  property_count: 1
+  slug: deepgram-delete-project-invite-v1-response
+- name: DeleteProjectKeyV1Response
+  property_count: 1
+  slug: deepgram-delete-project-key-v1-response
+- name: DeleteProjectMemberV1Response
+  property_count: 1
+  slug: deepgram-delete-project-member-v1-response
+- name: DeleteProjectV1Response
+  property_count: 1
+  slug: deepgram-delete-project-v1-response
 - name: Error
   property_count: 3
   slug: deepgram-error
+- name: GetModelV1Response
+  property_count: 0
+  slug: deepgram-get-model-v1-response
+- name: GetProjectBalanceV1Response
+  property_count: 4
+  slug: deepgram-get-project-balance-v1-response
+- name: GetProjectDistributionCredentialsV1Response
+  property_count: 2
+  slug: deepgram-get-project-distribution-credentials-v1-response
+- name: GetProjectKeyV1Response
+  property_count: 1
+  slug: deepgram-get-project-key-v1-response
+- name: GetProjectRequestV1Response
+  property_count: 1
+  slug: deepgram-get-project-request-v1-response
+- name: GetProjectV1Response
+  property_count: 3
+  slug: deepgram-get-project-v1-response
+- name: GrantV1Request
+  property_count: 1
+  slug: deepgram-grant-v1-request
+- name: GrantV1Response
+  property_count: 2
+  slug: deepgram-grant-v1-response
 - name: Intent
   property_count: 2
   slug: deepgram-intent
@@ -670,6 +976,54 @@ json_schemas:
 - name: KeyWithSecret
   property_count: 5
   slug: deepgram-keywithsecret
+- name: LeaveProjectV1Response
+  property_count: 1
+  slug: deepgram-leave-project-v1-response
+- name: ListAgentConfigurationsV1Response
+  property_count: 1
+  slug: deepgram-list-agent-configurations-v1-response
+- name: ListAgentVariablesV1Response
+  property_count: 1
+  slug: deepgram-list-agent-variables-v1-response
+- name: ListBillingFieldsV1Response
+  property_count: 4
+  slug: deepgram-list-billing-fields-v1-response
+- name: ListModelsV1Response
+  property_count: 2
+  slug: deepgram-list-models-v1-response
+- name: ListProjectBalancesV1Response
+  property_count: 1
+  slug: deepgram-list-project-balances-v1-response
+- name: ListProjectDistributionCredentialsV1Response
+  property_count: 1
+  slug: deepgram-list-project-distribution-credentials-v1-response
+- name: ListProjectInvitesV1Response
+  property_count: 1
+  slug: deepgram-list-project-invites-v1-response
+- name: ListProjectKeysV1Response
+  property_count: 1
+  slug: deepgram-list-project-keys-v1-response
+- name: ListProjectMemberScopesV1Response
+  property_count: 1
+  slug: deepgram-list-project-member-scopes-v1-response
+- name: ListProjectMembersV1Response
+  property_count: 1
+  slug: deepgram-list-project-members-v1-response
+- name: ListProjectPurchasesV1Response
+  property_count: 1
+  slug: deepgram-list-project-purchases-v1-response
+- name: ListProjectRequestsV1Response
+  property_count: 3
+  slug: deepgram-list-project-requests-v1-response
+- name: ListProjectsV1Response
+  property_count: 1
+  slug: deepgram-list-projects-v1-response
+- name: listen_v1_media_transcribe_Response_200
+  property_count: 0
+  slug: deepgram-listen-v1-media-transcribe-response-200
+- name: ListenV1RequestUrl
+  property_count: 1
+  slug: deepgram-listen-v1-request-url
 - name: Member
   property_count: 5
   slug: deepgram-member
@@ -703,6 +1057,12 @@ json_schemas:
 - name: ProjectUpdate
   property_count: 2
   slug: deepgram-projectupdate
+- name: ReadV1Request
+  property_count: 0
+  slug: deepgram-read-v1-request
+- name: ReadV1Response
+  property_count: 2
+  slug: deepgram-read-v1-response
 - name: RequestList
   property_count: 3
   slug: deepgram-requestlist
@@ -727,6 +1087,18 @@ json_schemas:
 - name: SentimentSegment
   property_count: 5
   slug: deepgram-sentimentsegment
+- name: speak_v1_audio_generate_Response_200
+  property_count: 0
+  slug: deepgram-speak-v1-audio-generate-response-200
+- name: SpeakV1Request
+  property_count: 1
+  slug: deepgram-speak-v1-request
+- name: SpeakV2AcceptedResponse
+  property_count: 1
+  slug: deepgram-speak-v2-accepted-response
+- name: SpeakV2Request
+  property_count: 1
+  slug: deepgram-speak-v2-request
 - name: SpeakRequest
   property_count: 1
   slug: deepgram-speakrequest
@@ -754,6 +1126,33 @@ json_schemas:
 - name: TranscriptionResponse
   property_count: 2
   slug: deepgram-transcriptionresponse
+- name: UpdateAgentMetadataV1Request
+  property_count: 1
+  slug: deepgram-update-agent-metadata-v1-request
+- name: UpdateAgentVariableV1Request
+  property_count: 1
+  slug: deepgram-update-agent-variable-v1-request
+- name: UpdateProjectMemberScopesV1Request
+  property_count: 1
+  slug: deepgram-update-project-member-scopes-v1-request
+- name: UpdateProjectMemberScopesV1Response
+  property_count: 1
+  slug: deepgram-update-project-member-scopes-v1-response
+- name: UpdateProjectV1Request
+  property_count: 1
+  slug: deepgram-update-project-v1-request
+- name: UpdateProjectV1Response
+  property_count: 1
+  slug: deepgram-update-project-v1-response
+- name: UsageBreakdownV1Response
+  property_count: 4
+  slug: deepgram-usage-breakdown-v1-response
+- name: UsageFieldsV1Response
+  property_count: 4
+  slug: deepgram-usage-fields-v1-response
+- name: UsageV1Response
+  property_count: 3
+  slug: deepgram-usage-v1-response
 - name: UsageSummary
   property_count: 4
   slug: deepgram-usagesummary
@@ -773,17 +1172,21 @@ jsonld:
   property_count: 11
   slug: deepgram-context
 layout: provider
+mcp_servers:
+- description: Remote MCP server at developers.deepgram.com over HTTP.
+  name: Deepgram MCP Server
+  slug: deepgram
 modified: '2026-05-19'
 name: Deepgram
 nav: Providers
 network: true
-overview: 'Deepgram publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Voice Agent API, Balances API, Keys API, and 17 more. Tagged areas include Artificial Intelligence, Speech-to-Text, Text-to-Speech, Transcription, and Voice AI.
+overview: 'Deepgram publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including Voice Agent API, Balances API, Keys API, and 21 more. Tagged areas include Artificial Intelligence, Speech-to-Text, Text-to-Speech, Transcription, and Voice AI.
 
 
-  The Deepgram catalog on APIs.io includes 3 event-driven AsyncAPI specifications, 1 JSON-LD context, and 5 Spectral governance rulesets.
+  The Deepgram catalog on APIs.io includes 3 event-driven AsyncAPI specifications, 1 JSON-LD context, and 6 Spectral governance rulesets.
 
 
-  Deepgram''s developer surface includes authentication, documentation, pricing, changelog, and 30 more developer resources.'
+  Deepgram''s developer surface includes changelog, support, signup flow, getting-started guide, engineering blog, API reference, authentication, and 63 more developer resources.'
 plans:
 - name: Deepgram Plans Pricing
   plan_count: 15
@@ -791,7 +1194,7 @@ plans:
 - name: Deepgram Price Estimates
   plan_count: 0
   slug: deepgram-price-estimates
-random_paper: 5
+random_paper: 25
 rate_limits:
 - limit_count: 4
   name: Deepgram Rate Limits
@@ -832,6 +1235,18 @@ rules:
     info: 0
     warn: 4
   slug: deepgram-management-api-rules
+- authorship: generated
+  effective_rule_count: 103
+  extends:
+  - spectral:oas
+  name: Deepgram API Rules
+  rule_count: 62
+  severity_counts:
+    error: 47
+    hint: 0
+    info: 1
+    warn: 14
+  slug: deepgram-rules
 - authorship: unmarked
   effective_rule_count: 46
   extends:
@@ -857,15 +1272,15 @@ rules:
     warn: 2
   slug: deepgram-text-to-speech-api-rules
 score:
-  band: developing
-  composite: 47.8
+  band: exemplar
+  composite: 66.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.09
+      contribution: 1.55
       facet: regulatory
       mean: 17.9
-      score: 17.3
+      score: 28.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -873,48 +1288,50 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 48.63
+    base: 65.99
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.84
+    uncapped: 66.82
   coverage:
-    artifact_dirs: 30
-    catalog_earned: 75.0
+    artifact_dirs: 41
+    catalog_earned: 84.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.0
+    catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 18.2
   facets:
-    access_clarity: 61.7
-    contract_governance: 27.3
-    contract_quality: 65.1
-    developer_ergonomics: 29.8
-    discoverability: 80.0
-    operational_transparency: 21.4
+    access_clarity: 72.3
+    contract_governance: 31.8
+    contract_quality: 75.6
+    developer_ergonomics: 65.7
+    discoverability: 91.7
+    operational_transparency: 50.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 47.8
+  previous_composite: 48.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 37
+      marker_coverage: 100.0
+      total: 23
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 28.2
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -928,6 +1345,20 @@ security:
   name: Deepgram Domain Security
   slug: deepgram-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: Deepgram Vulnerability Disclosure
+  slug: deepgram-vulnerability-disclosure
+  summary_line: security.txt · contact published
+skill_count: 4
+skills:
+- name: deepgram-audio-generate-speech
+  slug: deepgram-audio-generate-speech
+- name: deepgram-audio-generate
+  slug: deepgram-audio-generate
+- name: deepgram-configurations-manage
+  slug: deepgram-configurations-manage
+- name: deepgram-manage-keys
+  slug: deepgram-manage-keys
 slug: deepgram
 tags:
 - Artificial Intelligence

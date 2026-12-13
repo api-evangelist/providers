@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.6
-  scored_at: '2026-11-28'
+  score: 30.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -252,7 +254,7 @@ plans:
 - name: Gemfury Plans Pricing
   plan_count: 14
   slug: gemfury-plans-pricing
-random_paper: 13
+random_paper: 11
 rate_limits:
 - limit_count: 2
   name: Gemfury Rate Limits
@@ -271,7 +273,7 @@ rules:
   slug: gemfury-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 38.1
+  composite: 38.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -281,7 +283,7 @@ score:
       score: 10.8
       weight: 0.15
     - against: base
-      contribution: -1.61
+      contribution: -1.63
       facet: open_source
       score: 25.0
       weight: 0.1
@@ -291,9 +293,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 41.05
+    base: 41.31
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.1
+    uncapped: 38.33
   coverage:
     artifact_dirs: 18
     catalog_earned: 53.3
@@ -301,12 +303,12 @@ score:
     catalog_gap: 61.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 14.9
     contract_governance: 9.8
     contract_quality: 63.3
-    developer_ergonomics: 44.0
+    developer_ergonomics: 45.3
     discoverability: 73.2
     operational_transparency: 38.1
   open_source:
@@ -326,8 +328,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

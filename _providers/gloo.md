@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 33.8
-  scored_at: '2026-11-28'
+  score: 32.9
+  scored_at: '2026-12-12'
 api_count: 4
 apis:
 - description: Gloo Edge is a feature-rich, Kubernetes-native ingress controller and API gateway built on Envoy Proxy, supporting advanced routing, security policies, and observability for cloud-native workloads. It
@@ -53,41 +55,153 @@ apis:
   baseurl_source: declared
   description: The API Products API from Gloo — 3 operation(s) for api products.
   name: Gloo API Products API
+  phrasing_intents:
+  - id: ListApiProducts
+    intent: List API products I can access
+    question: Which API products am I allowed to see?
+  - id: GetApiProductById
+    intent: Get an API product by ID
+    question: How do I fetch one API product's details from its ID?
+  - id: ListProductVersions
+    intent: List versions of an API product
+    question: Which versions exist for a given API product?
+  phrasing_ops: 3
   slug: gloo-api-products-api
 - baseURL: https://docs.solo.io/gloo-edge/latest/
   baseurl_source: declared
   description: The Applications API from Gloo — 8 operation(s) for applications.
   name: Gloo Applications API
+  phrasing_intents:
+  - id: CreateOAuthApplication
+    intent: Create an OAuth client for the OIDC provider
+    question: How do I create an OAuth2 client in the OIDC provider that protects my Portal APIs?
+  - id: DeleteOAuthApplication
+    intent: Delete an OAuth client from the OIDC provider
+    question: How do I remove an OAuth2 client from the OIDC provider?
+  - id: DeleteAPIKey
+    intent: Delete an API key by its ID
+    question: How do I delete an API key I no longer need?
+  - id: DeleteApplication
+    intent: Delete an application
+    question: How do I delete an application?
+  - id: GetApplicationById
+    intent: Get an application's information
+    question: What are the details of a specific application?
+  - id: UpdateApplication
+    intent: Update an application
+    question: How do I rename an application or change its description?
+  - id: ListApplicationAPIKeys
+    intent: List API keys for an application
+    question: Which API keys does an application have?
+  - id: CreateApplicationAPIKey
+    intent: Create an API key for an application
+    question: How do I generate an API key for an application?
+  phrasing_ops: 13
   slug: gloo-applications-api
 - baseURL: https://docs.solo.io/gloo-edge/latest/
   baseurl_source: declared
   description: The Me API from Gloo — 1 operation(s) for me.
   name: Gloo Me API
+  phrasing_intents:
+  - id: GetCurrentUser
+    intent: Get the current user
+    question: Who am I logged in as on the developer portal?
+  - id: UpsertCurrentUser
+    intent: Update the current user profile
+    question: How do I refresh my user profile after logging in?
+  phrasing_ops: 2
   slug: gloo-me-api
 - baseURL: https://docs.solo.io/gloo-edge/latest/
   baseurl_source: declared
   description: The Subscriptions API from Gloo — 2 operation(s) for subscriptions.
   name: Gloo Subscriptions API
+  phrasing_intents:
+  - id: ListSubscriptionsByStatus
+    intent: List subscriptions by approval status
+    question: Which API product subscriptions are still pending approval?
+  - id: DeleteApplicationProductSubscription
+    intent: Revoke an application's subscription
+    question: How do I revoke an application's access to an API product?
+  phrasing_ops: 2
   slug: gloo-subscriptions-api
 - baseURL: https://docs.solo.io/gloo-edge/latest/
   baseurl_source: declared
   description: The Teams API from Gloo — 5 operation(s) for teams.
   name: Gloo Teams API
+  phrasing_intents:
+  - id: ListTeams
+    intent: List my teams
+    question: Which teams do I belong to?
+  - id: CreateTeam
+    intent: Create a team
+    question: How do I create a new team?
+  - id: DeleteTeam
+    intent: Delete a team
+    question: How do I delete a team?
+  - id: GetTeamById
+    intent: Get a team
+    question: What are the details of a specific team?
+  - id: UpdateTeam
+    intent: Rename or edit a team
+    question: Can I rename an existing team?
+  - id: ListTeamApplications
+    intent: List a team's applications
+    question: Which applications belong to a team?
+  - id: CreateTeamApplication
+    intent: Create an application for a team
+    question: How do I create an application under a team?
+  - id: ListTeamMembers
+    intent: List a team's members
+    question: Who are the members of a team?
+  phrasing_ops: 10
   slug: gloo-teams-api
 - baseURL: https://docs.solo.io/gloo-edge/latest/
   baseurl_source: declared
   description: The User API from Gloo — 1 operation(s) for user.
   name: Gloo User API
+  phrasing_intents:
+  - id: GetCurrentUser
+    intent: Get the user for the current session
+    question: Which user is my current session signed in as?
+  phrasing_ops: 1
   slug: gloo-user-api
 - baseURL: https://docs.solo.io/gloo-edge/latest/
   baseurl_source: declared
   description: The Webhooks API from Gloo — 2 operation(s) for webhooks.
   name: Gloo Webhooks API
+  phrasing_intents:
+  - id: process_prompts_request_post
+    intent: Intercept and filter user prompts before an LLM call
+    question: How do I stop a user's prompt from reaching an LLM?
+  - id: process_responses_response_post
+    intent: Intercept and filter LLM responses before a user gets them
+    question: Can I filter an LLM's response before it's sent back to the user?
+  phrasing_ops: 2
   slug: gloo-webhooks-api
 - baseURL: https://docs.solo.io/gloo-edge/latest/
   baseurl_source: declared
   description: The APIs API from Gloo — 5 operation(s) for apis.
   name: Gloo APIs API
+  phrasing_intents:
+  - id: ListAPIs
+    intent: List APIs exposed in the developer portal
+    question: Which APIs does the developer portal expose to me?
+  - id: GetApiSchema
+    intent: Get the schema of an API
+    question: What does the schema of a particular API look like?
+  - id: GetUsagePlans
+    intent: List usage plans in the developer portal
+    question: What usage plans are available in the developer portal?
+  - id: ListAPIKeys
+    intent: List my API keys
+    question: Which API keys have I created?
+  - id: CreateAPIKey
+    intent: Create an API key for a usage plan
+    question: How do I get an API key to call one of my APIs?
+  - id: DeleteAPIKey
+    intent: Delete my API key
+    question: How do I revoke an API key I no longer use?
+  phrasing_ops: 6
   slug: gloo-apis-api
 artifact_total: 21
 asyncapis:
@@ -355,7 +469,7 @@ plans:
 - name: Gloo Plans Pricing
   plan_count: 0
   slug: gloo-plans-pricing
-random_paper: 17
+random_paper: 13
 rate_limits:
 - limit_count: 0
   name: Gloo Rate Limits
@@ -375,7 +489,7 @@ rules:
   slug: gloo-rules
 score:
   band: strong
-  composite: 60.6
+  composite: 60.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -390,9 +504,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 56.63
+    base: 56.71
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.59
+    uncapped: 60.67
   coverage:
     artifact_dirs: 42
     catalog_earned: 44.5
@@ -400,12 +514,12 @@ score:
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 42.6
     contract_governance: 31.8
     contract_quality: 59.1
-    developer_ergonomics: 80.4
+    developer_ergonomics: 80.8
     discoverability: 78.6
     operational_transparency: 42.9
   previous_composite: 60.6
@@ -424,8 +538,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 31.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

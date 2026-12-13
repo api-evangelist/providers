@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.4
-  scored_at: '2026-11-28'
+  score: 37.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 219
   human_in_the_loop: 1
@@ -52,7 +54,7 @@ agentic_access:
   operation_count: 335
   slug: 3gpp-agentic-access
   summary_line: 335 operations · 219 acting · 1 human-in-the-loop
-api_count: 116
+api_count: 117
 apis:
 - description: 'The 3GPP Forge (forge.3gpp.org) is a self-managed GitLab instance where 3GPP publishes the machine-readable OpenAPI for the 5G Service Based Architecture, the NEF/SCEF northbound exposure APIs, CAPIF '
   name: 3GPP Forge API
@@ -182,11 +184,6 @@ apis:
   description: The Data Reporting Sessions API from 3GPP — 1 operation(s) for data reporting sessions.
   name: 3GPP Data Reporting Sessions API
   slug: 3gpp-data-reporting-sessions-api
-- baseURL: '{notificationRecipientAddress}'
-  baseurl_source: declared
-  description: The Delivery via MBMS Operation API from 3GPP — 2 operation(s) for delivery via mbms operation.
-  name: 3GPP Delivery via MBMS Operation API
-  slug: 3gpp-delivery-via-mbms-operation-api
 - baseURL: '{notificationRecipientAddress}'
   baseurl_source: declared
   description: The EAS Deployment Information (Collection) API from 3GPP — 1 operation(s) for eas deployment information (collection).
@@ -322,11 +319,6 @@ apis:
   description: The Individual Data Reporting Session API from 3GPP — 2 operation(s) for individual data reporting session.
   name: 3GPP Individual Data Reporting Session API
   slug: 3gpp-individual-data-reporting-session-api
-- baseURL: '{notificationRecipientAddress}'
-  baseurl_source: declared
-  description: The Individual Delivery via MBMS resource Operation API from 3GPP — 2 operation(s) for individual delivery via mbms resource operation.
-  name: 3GPP Individual Delivery via MBMS resource Operation API
-  slug: 3gpp-individual-delivery-via-mbms-resource-operation-api
 - baseURL: '{notificationRecipientAddress}'
   baseurl_source: declared
   description: The Individual EAS Deployment Information API from 3GPP — 1 operation(s) for individual eas deployment information.
@@ -769,10 +761,20 @@ apis:
   slug: 3gpp-vfl-training-subscriptions-collection-api
 - baseURL: https://forge.3gpp.org/rep/api/v4
   baseurl_source: declared
+  description: The Delivery via MBMS Operation API from 3GPP — 2 operation(s) for delivery via mbms operation.
+  name: 3GPP Delivery via MBMS Operation API
+  slug: 3gpp-delivery-via-mbms-operation-api
+- baseURL: https://forge.3gpp.org/rep/api/v4
+  baseurl_source: declared
+  description: The Individual Delivery via MBMS resource Operation API from 3GPP — 2 operation(s) for individual delivery via mbms resource operation.
+  name: 3GPP Individual Delivery via MBMS resource Operation API
+  slug: 3gpp-individual-delivery-via-mbms-resource-operation-api
+- baseURL: https://forge.3gpp.org/rep/api/v4
+  baseurl_source: declared
   description: The Service Profiles API from 3GPP — 2 operation(s) for service profiles.
   name: 3GPP Service Profiles API
   slug: 3gpp-service-profiles-api
-artifact_total: 271
+artifact_total: 422
 asyncapis:
 - description: ''
   name: 3Gpp Notifications Webhooks
@@ -1128,6 +1130,36 @@ collections:
   slug: open-3gpp-ts29571-commondata
 common:
 - group: other
+  href: https://artifacts.apis.io/3gpp/overlays/3gpp-ts28104-mdanrm-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/3gpp-ts28104-mdanrm-overlay.yaml
+- group: design
+  href: https://artifacts.apis.io/3gpp/rules/3gpp-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/3gpp-rules.yml
+- group: design
+  href: https://artifacts.apis.io/3gpp/json-ld/3gpp-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/3gpp-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/3gpp/vocabulary/3gpp-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/3gpp-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/3gpp/hosts/3gpp-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/3gpp-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/3gpp/vendors/3gpp-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/3gpp-vendors.yml
+- group: other
   href: https://artifacts.apis.io/3gpp/capabilities/3gpp-capability-edges.yml
   title: ''
   type: CapabilityMap
@@ -1193,31 +1225,11 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/3gpp
-- group: build
-  href: https://artifacts.apis.io/3gpp/packages/3gpp-packages.yml
-  title: ''
-  type: Packages
-  url: packages/3gpp-packages.yml
 - group: agent
   href: https://artifacts.apis.io/3gpp/mcp/3gpp-mcp.yml
   title: ''
   type: X-MCPServerCandidate
   url: mcp/3gpp-mcp.yml
-- group: build
-  href: https://artifacts.apis.io/3gpp/mcp/3gpp-tool-crosswalk.yml
-  title: ''
-  type: ToolCrosswalk
-  url: mcp/3gpp-tool-crosswalk.yml
-- group: agent
-  href: https://artifacts.apis.io/3gpp/llms/3gpp-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/3gpp-llms.txt
-- group: other
-  href: https://artifacts.apis.io/3gpp/overlays/_index.yml
-  title: ''
-  type: Overlay
-  url: overlays/_index.yml
 - group: design
   href: https://artifacts.apis.io/3gpp/conformance/3gpp-conformance.yml
   title: ''
@@ -1309,28 +1321,484 @@ created: '2026-07-25'
 description: '3GPP (the 3rd Generation Partnership Project) is the global standards partnership that writes the technical specifications for mobile networks — GSM, UMTS, LTE, 5G and the ongoing 6G work — through seven regional Organizational Partners (ARIB, ATIS, CCSA, ETSI, TSDSI, TTA and TTC) and a membership of operators, vendors and chipset makers. It is not a service provider and sells nothing to developers; it sits at the very top of the telecom value chain, defining the network functions that every mobile operator on earth deploys and that every CPaaS aggregator ultimately resells. Its API posture is unusually open for a standards body: all 3GPP specifications are published free of charge with no membership or login, and since Release 15 the RESTful Service-Based Architecture, the SCEF/NEF northbound exposure APIs and the SA5 management services have been published as machine-readable OpenAPI 3.0 YAML in a public GitLab instance at forge.3gpp.org. What 3GPP does not run is a developer
   programme — there is no portal, no key, no sandbox and no callable endpoint; the specifications describe interfaces that operators instantiate, and the developer-facing abstraction over them is CAMARA and GSMA Open Gateway, not 3GPP itself.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/apis-json-logo.jpg
+json_schemas:
+- name: 5GLanParametersProvisionPatch
+  property_count: 2
+  slug: 3gpp-5-glan-parameters-provision-patch
+- name: 5GLanParametersProvision
+  property_count: 3
+  slug: 3gpp-5-glan-parameters-provision
+- name: AccessControlPolicyList
+  property_count: 1
+  slug: 3gpp-access-control-policy-list
+- name: AccessTimeDistributionData
+  property_count: 7
+  slug: 3gpp-access-time-distribution-data
+- name: AccessTokenReq
+  property_count: 7
+  slug: 3gpp-access-token-req
+- name: AccessTokenRsp
+  property_count: 4
+  slug: 3gpp-access-token-rsp
+- name: ActivationJob
+  property_count: 16
+  slug: 3gpp-activation-job
+- name: ActivationJobStatus
+  property_count: 4
+  slug: 3gpp-activation-job-status
+- name: ActivationJobWritableProperties
+  property_count: 6
+  slug: 3gpp-activation-job-writable-properties
+- name: AddrPpDataPatch
+  property_count: 1
+  slug: 3gpp-addr-pp-data-patch
+- name: AddrPpData
+  property_count: 3
+  slug: 3gpp-addr-pp-data
+- name: AnalyticsData
+  property_count: 21
+  slug: 3gpp-analytics-data
+- name: AnalyticsExposureSubsc
+  property_count: 10
+  slug: 3gpp-analytics-exposure-subsc
+- name: AnalyticsRequest
+  property_count: 5
+  slug: 3gpp-analytics-request
+- name: AnalyticsSubscriptionsTransfer
+  property_count: 1
+  slug: 3gpp-analytics-subscriptions-transfer
+- name: APIInvokerEnrolmentDetailsPatch
+  property_count: 5
+  slug: 3gpp-apiinvoker-enrolment-details-patch
+- name: APIInvokerEnrolmentDetails
+  property_count: 10
+  slug: 3gpp-apiinvoker-enrolment-details
+- name: APIProviderEnrolmentDetailsPatch
+  property_count: 2
+  slug: 3gpp-apiprovider-enrolment-details-patch
+- name: APIProviderEnrolmentDetails
+  property_count: 7
+  slug: 3gpp-apiprovider-enrolment-details
+- name: AppAmContextExpData
+  property_count: 10
+  slug: 3gpp-app-am-context-exp-data
+- name: AppAmContextExpRespData
+  property_count: 0
+  slug: 3gpp-app-am-context-exp-resp-data
+- name: AppAmContextExpUpdateData
+  property_count: 5
+  slug: 3gpp-app-am-context-exp-update-data
+- name: AppSessionContext
+  property_count: 3
+  slug: 3gpp-app-session-context
+- name: AppSessionContextUpdateDataPatch
+  property_count: 1
+  slug: 3gpp-app-session-context-update-data-patch
+- name: AsSessionWithQoSSubscriptionPatch
+  property_count: 40
+  slug: 3gpp-as-session-with-qo-ssubscription-patch
+- name: AsSessionWithQoSSubscription
+  property_count: 55
+  slug: 3gpp-as-session-with-qo-ssubscription
+- name: CancelRequest
+  property_count: 1
+  slug: 3gpp-cancel-request
+- name: CheckAuthenticationReq
+  property_count: 2
+  slug: 3gpp-check-authentication-req
+- name: CheckAuthenticationRsp
+  property_count: 1
+  slug: 3gpp-check-authentication-rsp
+- name: CommandReq
+  property_count: 12
+  slug: 3gpp-command-req
+- name: CommandResp
+  property_count: 2
+  slug: 3gpp-command-resp
+- name: connectionId-Type
+  property_count: 0
+  slug: 3gpp-connection-id-type
+- name: connectionInfo-Type
+  property_count: 3
+  slug: 3gpp-connection-info-type
+- name: connectionRequest-Type
+  property_count: 2
+  slug: 3gpp-connection-request-type
+- name: ContextData
+  property_count: 1
+  slug: 3gpp-context-data
+- name: CpInfo
+  property_count: 12
+  slug: 3gpp-cp-info
+- name: CpParameterSet
+  property_count: 17
+  slug: 3gpp-cp-parameter-set
+- name: DescriptorListEntry
+  property_count: 4
+  slug: 3gpp-descriptor-list-entry
+- name: DiscoveredAPIs
+  property_count: 2
+  slug: 3gpp-discovered-apis
+- name: EasDeployInfo
+  property_count: 11
+  slug: 3gpp-eas-deploy-info
+- name: ECRControl
+  property_count: 8
+  slug: 3gpp-ecrcontrol
+- name: ECRData
+  property_count: 5
+  slug: 3gpp-ecrdata
+- name: EcsAddrDeleteCriteria
+  property_count: 5
+  slug: 3gpp-ecs-addr-delete-criteria
+- name: EcsAddrInfoPatch
+  property_count: 4
+  slug: 3gpp-ecs-addr-info-patch
+- name: EcsAddrInfo
+  property_count: 8
+  slug: 3gpp-ecs-addr-info
+- name: EdiDeleteCriteria
+  property_count: 2
+  slug: 3gpp-edi-delete-criteria
+- name: EventSubscriptionPatch
+  property_count: 4
+  slug: 3gpp-event-subscription-patch
+- name: EventSubscription
+  property_count: 7
+  slug: 3gpp-event-subscription
+- name: EventsSubscPutData
+  property_count: 0
+  slug: 3gpp-events-subsc-put-data
+- name: EventsSubscReqData
+  property_count: 6
+  slug: 3gpp-events-subsc-req-data
+- name: ExecutionDetails
+  property_count: 3
+  slug: 3gpp-execution-details
+- name: FallbackConfigurationDescriptorResponse
+  property_count: 7
+  slug: 3gpp-fallback-configuration-descriptor-response
+- name: FileInfo
+  property_count: 8
+  slug: 3gpp-file-info
+- name: GMDViaMBMSByMb2Patch
+  property_count: 5
+  slug: 3gpp-gmdvia-mbmsby-mb2-patch
+- name: GMDViaMBMSByMb2
+  property_count: 11
+  slug: 3gpp-gmdvia-mbmsby-mb2
+- name: GMDViaMBMSByxMB
+  property_count: 11
+  slug: 3gpp-gmdvia-mbmsbyx-mb
+- name: GMDViaMBMSByxMBPatch
+  property_count: 5
+  slug: 3gpp-gmdvia-mbmsbyx-mbpatch
+- name: ImsSession
+  property_count: 3
+  slug: 3gpp-ims-session
+- name: InventoryReq
+  property_count: 8
+  slug: 3gpp-inventory-req
+- name: InventoryResp
+  property_count: 2
+  slug: 3gpp-inventory-resp
+- name: InvocationLog
+  property_count: 4
+  slug: 3gpp-invocation-log
+- name: InvocationLogsRetrieveRes
+  property_count: 0
+  slug: 3gpp-invocation-logs-retrieve-res
+- name: JobListEntry
+  property_count: 4
+  slug: 3gpp-job-list-entry
+- name: LpiParametersProvisionPatch
+  property_count: 2
+  slug: 3gpp-lpi-parameters-provision-patch
+- name: LpiParametersProvision
+  property_count: 6
+  slug: 3gpp-lpi-parameters-provision
+- name: ManagePort
+  property_count: 6
+  slug: 3gpp-manage-port
+- name: MbsGroupMsgDelPatch
+  property_count: 6
+  slug: 3gpp-mbs-group-msg-del-patch
+- name: MbsGroupMsgDel
+  property_count: 12
+  slug: 3gpp-mbs-group-msg-del
+- name: MbsPpDataPatch
+  property_count: 2
+  slug: 3gpp-mbs-pp-data-patch
+- name: MbsPpData
+  property_count: 5
+  slug: 3gpp-mbs-pp-data
+- name: MbsSessionCreateReq
+  property_count: 3
+  slug: 3gpp-mbs-session-create-req
+- name: MbsSessionCreateRsp
+  property_count: 3
+  slug: 3gpp-mbs-session-create-rsp
+- name: MbsSessionSubsc
+  property_count: 3
+  slug: 3gpp-mbs-session-subsc
+- name: MbsSessionUpdateResp
+  property_count: 2
+  slug: 3gpp-mbs-session-update-resp
+- name: measJobCreation-RequestType
+  property_count: 12
+  slug: 3gpp-meas-job-creation-request-type
+- name: measJobCreation-ResponseType
+  property_count: 1
+  slug: 3gpp-meas-job-creation-response-type
+- name: measJobsRetrieval-ResponseType
+  property_count: 1
+  slug: 3gpp-meas-jobs-retrieval-response-type
+- name: MsisdnInfo
+  property_count: 2
+  slug: 3gpp-msisdn-info
+- name: MsisdnReq
+  property_count: 10
+  slug: 3gpp-msisdn-req
+- name: MsisdnVerifReq
+  property_count: 11
+  slug: 3gpp-msisdn-verif-req
+- name: MsisdnVerifResp
+  property_count: 1
+  slug: 3gpp-msisdn-verif-resp
+- name: NiddConfigurationPatch
+  property_count: 5
+  slug: 3gpp-nidd-configuration-patch
+- name: NiddConfiguration
+  property_count: 16
+  slug: 3gpp-nidd-configuration
+- name: NiddDownlinkDataTransferPatch
+  property_count: 6
+  slug: 3gpp-nidd-downlink-data-transfer-patch
+- name: NiddDownlinkDataTransfer
+  property_count: 12
+  slug: 3gpp-nidd-downlink-data-transfer
+- name: NnwdafEventsSubscription
+  property_count: 8
+  slug: 3gpp-nnwdaf-events-subscription
+- name: NotifyThresholdCrossing
+  property_count: 7
+  slug: 3gpp-notify-threshold-crossing
+- name: NpConfigurationPatch
+  property_count: 7
+  slug: 3gpp-np-configuration-patch
+- name: NpConfiguration
+  property_count: 19
+  slug: 3gpp-np-configuration
+- name: NwdafDiscoveryRequest
+  property_count: 6
+  slug: 3gpp-nwdaf-discovery-request
+- name: NwdafDiscoveryResponse
+  property_count: 1
+  slug: 3gpp-nwdaf-discovery-response
+- name: NwdafReleaseRequest
+  property_count: 1
+  slug: 3gpp-nwdaf-release-request
+- name: OpenDiscoveryResp
+  property_count: 2
+  slug: 3gpp-open-discovery-resp
+- name: PatchItem
+  property_count: 4
+  slug: 3gpp-patch-item
+- name: PcscfRestorationRequestData
+  property_count: 6
+  slug: 3gpp-pcscf-restoration-request-data
+- name: PfdData
+  property_count: 5
+  slug: 3gpp-pfd-data
+- name: PfdManagementPatch
+  property_count: 2
+  slug: 3gpp-pfd-management-patch
+- name: PfdManagement
+  property_count: 7
+  slug: 3gpp-pfd-management
+- name: PlanConfigurationDescriptorRequest
+  property_count: 7
+  slug: 3gpp-plan-configuration-descriptor-request
+- name: PlanConfigurationDescriptorResponse
+  property_count: 12
+  slug: 3gpp-plan-configuration-descriptor-response
+- name: PlanConfigurationGroupDescriptorResponse
+  property_count: 13
+  slug: 3gpp-plan-configuration-group-descriptor-response
+- name: PlanConfigurationGroupDescriptor
+  property_count: 12
+  slug: 3gpp-plan-configuration-group-descriptor
+- name: RacsProvisioningDataPatch
+  property_count: 1
+  slug: 3gpp-racs-provisioning-data-patch
+- name: RacsProvisioningData
+  property_count: 4
+  slug: 3gpp-racs-provisioning-data
+- name: Resource
+  property_count: 0
+  slug: 3gpp-resource
+- name: RevokeAuthorizationReq
+  property_count: 2
+  slug: 3gpp-revoke-authorization-req
+- name: RevokeAuthorizationRsp
+  property_count: 1
+  slug: 3gpp-revoke-authorization-rsp
+- name: RoutingInfo
+  property_count: 1
+  slug: 3gpp-routing-info
+- name: SecurityNotification
+  property_count: 5
+  slug: 3gpp-security-notification
+- name: ServiceAPIDescriptionPatch
+  property_count: 8
+  slug: 3gpp-service-apidescription-patch
+- name: ServiceAPIDescription
+  property_count: 13
+  slug: 3gpp-service-apidescription
+- name: ServiceCreation
+  property_count: 9
+  slug: 3gpp-service-creation
+- name: ServiceProfileId-Type
+  property_count: 0
+  slug: 3gpp-service-profile-id-type
+- name: ServiceProfile-Type
+  property_count: 0
+  slug: 3gpp-service-profile-type
+- name: ServiceSecurity
+  property_count: 5
+  slug: 3gpp-service-security
+- name: SliceProfileId-Type
+  property_count: 0
+  slug: 3gpp-slice-profile-id-type
+- name: SmPolicyContextData
+  property_count: 40
+  slug: 3gpp-sm-policy-context-data
+- name: SmPolicyControl
+  property_count: 2
+  slug: 3gpp-sm-policy-control
+- name: SmPolicyDecision
+  property_count: 26
+  slug: 3gpp-sm-policy-decision
+- name: SmPolicyDeleteData
+  property_count: 8
+  slug: 3gpp-sm-policy-delete-data
+- name: SmPolicyUpdateContextData
+  property_count: 50
+  slug: 3gpp-sm-policy-update-context-data
+- name: StatusRequestData
+  property_count: 1
+  slug: 3gpp-status-request-data
+- name: StatusResponseData
+  property_count: 2
+  slug: 3gpp-status-response-data
+- name: streamInfo-Type
+  property_count: 4
+  slug: 3gpp-stream-info-type
+- name: streamInfoWithReporters-Type
+  property_count: 2
+  slug: 3gpp-stream-info-with-reporters-type
+- name: TimeSyncExposureConfig
+  property_count: 12
+  slug: 3gpp-time-sync-exposure-config
+- name: TimeSyncExposureSubsc
+  property_count: 17
+  slug: 3gpp-time-sync-exposure-subsc
+- name: TmgiAllocRequest
+  property_count: 8
+  slug: 3gpp-tmgi-alloc-request
+- name: TmgiAllocResponse
+  property_count: 2
+  slug: 3gpp-tmgi-alloc-response
+- name: TmgiDeallocRequest
+  property_count: 2
+  slug: 3gpp-tmgi-dealloc-request
+- name: TMGIAllocationPatch
+  property_count: 2
+  slug: 3gpp-tmgiallocation-patch
+- name: TMGIAllocation
+  property_count: 5
+  slug: 3gpp-tmgiallocation
+- name: TriggerDescriptorRequest
+  property_count: 11
+  slug: 3gpp-trigger-descriptor-request
+- name: TriggerDescriptorResponse
+  property_count: 17
+  slug: 3gpp-trigger-descriptor-response
+- name: UavFlightAssistancePatch
+  property_count: 5
+  slug: 3gpp-uav-flight-assistance-patch
+- name: UavFlightAssistance
+  property_count: 12
+  slug: 3gpp-uav-flight-assistance
+- name: UAVFlightInfoReq
+  property_count: 5
+  slug: 3gpp-uavflight-info-req
+- name: UAVFlightInfoResp
+  property_count: 2
+  slug: 3gpp-uavflight-info-resp
+- name: UeAddrSubsc
+  property_count: 7
+  slug: 3gpp-ue-addr-subsc
+- name: UeAddressInfo
+  property_count: 2
+  slug: 3gpp-ue-address-info
+- name: UeAddressReq
+  property_count: 3
+  slug: 3gpp-ue-address-req
+- name: UeIdInfo
+  property_count: 2
+  slug: 3gpp-ue-id-info
+- name: UeIdMappingInfoPatch
+  property_count: 1
+  slug: 3gpp-ue-id-mapping-info-patch
+- name: UeIdMappingInfo
+  property_count: 2
+  slug: 3gpp-ue-id-mapping-info
+- name: UeIdReq
+  property_count: 10
+  slug: 3gpp-ue-id-req
+- name: ValidationJobRequest
+  property_count: 4
+  slug: 3gpp-validation-job-request
+- name: ValidationJob
+  property_count: 14
+  slug: 3gpp-validation-job
+- name: ValidationJobStatus
+  property_count: 4
+  slug: 3gpp-validation-job-status
+- name: VflTrainingSubsPatch
+  property_count: 4
+  slug: 3gpp-vfl-training-subs-patch
+- name: VflTrainingSubs
+  property_count: 8
+  slug: 3gpp-vfl-training-subs
+jsonld:
+- class_count: 120
+  name: 3Gpp Context
+  property_count: 542
+  slug: 3gpp-context
 layout: provider
 modified: '2026-09-16'
 name: 3GPP
 nav: Providers
 network: true
-overview: '3GPP publishes 116 API contracts, indexed on the [APIs.io](https://apis.io/) network as 144 APIs, including 5GLAN Parameters Provision Subscriptions API, Access Control Policy List (Collection) API, Activation Management API, and 141 more. Tagged areas include Telecommunications, Global, Standards, Standards Body, and Network APIs.
+overview: '3GPP publishes 117 API contracts, indexed on the [APIs.io](https://apis.io/) network as 144 APIs, including 5GLAN Parameters Provision Subscriptions API, Access Control Policy List (Collection) API, Activation Management API, and 141 more. Tagged areas include Telecommunications, Global, Standards, Standards Body, and Network APIs.
 
 
-  The 3GPP catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The 3GPP catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  3GPP''s developer surface includes authentication, documentation, developer portal, tooling, engineering blog, changelog, support, and 32 more developer resources.'
+  3GPP''s developer surface includes authentication, documentation, developer portal, tooling, engineering blog, changelog, support, and 34 more developer resources.'
 random_paper: 14
 rules:
 - authorship: generated
-  effective_rule_count: 95
+  effective_rule_count: 96
   extends:
   - spectral:oas
   name: 3GPP API Rules
-  rule_count: 54
+  rule_count: 55
   severity_counts:
-    error: 33
+    error: 34
     hint: 0
     info: 7
     warn: 14
@@ -1341,15 +1809,15 @@ scopes:
   slug: 3gpp-scopes
   summary_line: 6 scopes · clientCredentials
 score:
-  band: developing
-  composite: 49.2
+  band: strong
+  composite: 58.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.2
+      contribution: 3.69
       facet: regulatory
       mean: 20.4
-      score: 41.7
+      score: 45.0
       weight: 0.15
     - against: peer mean
       contribution: 3.18
@@ -1357,24 +1825,24 @@ score:
       mean: 7.06
       score: 38.9
       weight: 0.1
-    base: 42.82
+    base: 51.58
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.2
+    uncapped: 58.45
   coverage:
-    artifact_dirs: 34
-    catalog_earned: 44.5
+    artifact_dirs: 40
+    catalog_earned: 62.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 70.5
+    catalog_gap: 52.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 9.3
   facets:
-    access_clarity: 19.1
-    contract_governance: 18.2
-    contract_quality: 50.8
-    developer_ergonomics: 56.5
+    access_clarity: 27.7
+    contract_governance: 35.6
+    contract_quality: 64.8
+    developer_ergonomics: 57.6
     discoverability: 78.6
-    operational_transparency: 38.1
+    operational_transparency: 47.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
@@ -1383,9 +1851,9 @@ score:
   previous_composite: 49.2
   provenance:
     agentic_access: derived
-    conformance: derived
+    conformance: first-party
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 143
@@ -1393,13 +1861,17 @@ score:
     skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 41.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 45.0
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 38.9
@@ -1419,13 +1891,13 @@ security:
   summary_line: disclosure policy published
 skill_count: 4
 skills:
-- name: Onboard an API invoker and discover northbound service APIs with CAPIF
+- name: onboard-an-api-invoker-and-discover-northbound-service-apis-with
   slug: 3gpp-capif-onboard-and-discover
-- name: Subscribe to UE monitoring events through the NEF
+- name: subscribe-to-ue-monitoring-events-through-the-nef
   slug: 3gpp-nef-monitoring-events
-- name: Deliver non-IP data and trigger IoT devices through the NEF
+- name: deliver-non-ip-data-and-trigger-iot-devices-through-the-nef
   slug: 3gpp-nef-nidd-and-device-triggering
-- name: Request quality of service on demand for an application session
+- name: request-quality-of-service-on-demand-for-an-application-session
   slug: 3gpp-nef-qos-on-demand
 slug: 3gpp
 tags:

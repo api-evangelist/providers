@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 51.4
-  scored_at: '2026-11-28'
+  score: 50.8
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://api.unified.com
@@ -220,9 +222,9 @@ score:
       mean: 15.1
       score: 28.4
       weight: 0.15
-    base: 32.55
+    base: 32.47
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.54
+    uncapped: 34.46
   coverage:
     artifact_dirs: 24
     catalog_earned: 41.5
@@ -235,7 +237,7 @@ score:
     access_clarity: 27.7
     contract_governance: 31.8
     contract_quality: 47.4
-    developer_ergonomics: 16.1
+    developer_ergonomics: 15.7
     discoverability: 75.0
     operational_transparency: 4.8
   previous_composite: 34.5
@@ -254,8 +256,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

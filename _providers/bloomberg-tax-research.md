@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 14.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Bloomberg Tax Research web application (subscription, login required). No public developer API, API documentation or machine-readable contract is published; the previously recorded api.bloombergtax.co
@@ -194,14 +196,14 @@ plans:
 - name: Bloomberg Tax Research Plans Pricing
   plan_count: 3
   slug: bloomberg-tax-research-plans-pricing
-random_paper: 11
+random_paper: 9
 rate_limits:
 - limit_count: 5
   name: Bloomberg Tax Research Rate Limits
   slug: bloomberg-tax-research-rate-limits
 score:
   band: emerging
-  composite: 22.1
+  composite: 24.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -210,9 +212,9 @@ score:
       mean: 13.3
       score: 19.6
       weight: 0.15
-    base: 21.17
+    base: 23.91
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 22.12
+    uncapped: 24.86
   coverage:
     artifact_dirs: 15
     catalog_earned: 43.0
@@ -220,15 +222,15 @@ score:
     catalog_gap: 72.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.5
+  delta: 2.8
   facets:
     access_clarity: 44.7
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 11.9
+    developer_ergonomics: 25.6
     discoverability: 76.8
     operational_transparency: 16.7
-  previous_composite: 18.6
+  previous_composite: 22.1
   provenance: null
   regulatory:
     applies: true
@@ -236,8 +238,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 19.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: platform
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.8
-  scored_at: '2026-11-28'
+  score: 31.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 1
@@ -229,7 +231,7 @@ overview: 'Bespoken Spirits is listed with 3 APIs on the [APIs.io](https://apis.
 
 
   Bespoken Spirits'' developer surface includes documentation, authentication, code examples, engineering blog, support, pricing, and 26 more developer resources.'
-random_paper: 18
+random_paper: 2
 scopes:
 - name: Bespoken Spirits Scopes
   scope_count: 4
@@ -237,7 +239,7 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: thin
-  composite: 28.7
+  composite: 28.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -246,9 +248,9 @@ score:
       mean: 15.1
       score: 28.4
       weight: 0.15
-    base: 26.68
+    base: 26.52
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.68
+    uncapped: 28.52
   coverage:
     artifact_dirs: 21
     catalog_earned: 40.0
@@ -256,12 +258,12 @@ score:
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 36.2
     contract_governance: 18.2
     contract_quality: 7.8
-    developer_ergonomics: 35.7
+    developer_ergonomics: 34.9
     discoverability: 81.7
     operational_transparency: 0.0
   previous_composite: 28.7
@@ -276,8 +278,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -40,11 +40,10 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 42.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 1
@@ -591,7 +590,7 @@ modified: '2026-09-19'
 name: MandateShield
 nav: Providers
 network: true
-overview: 'MandateShield publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Account execution control API, Advisory intelligence API, Analysis only API, and 19 more. Tagged areas include Company, Payments, Agentic Commerce, AI Agents, and Payment Authorization.
+overview: 'MandateShield publishes 22 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account execution control API, Advisory intelligence API, Analysis only API, and 19 more. Tagged areas include Company, Payments, Agentic Commerce, AI Agents, and Payment Authorization.
 
 
   The MandateShield catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -605,7 +604,7 @@ plans:
 - name: MandateShield Price Estimates
   plan_count: 0
   slug: mandateshield-com-price-estimates
-random_paper: 11
+random_paper: 19
 rate_limits:
 - limit_count: 2
   name: MandateShield Rate Limits
@@ -625,7 +624,7 @@ rules:
   slug: mandateshield-com-rules
 score:
   band: exemplar
-  composite: 77.1
+  composite: 78.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -635,16 +634,16 @@ score:
       score: 50.0
       weight: 0.15
     - against: peer mean
-      contribution: 3.18
+      contribution: 5.96
       facet: upsert
       mean: 7.06
-      score: 38.9
+      score: 66.7
       weight: 0.1
-    base: 69.36
+    base: 67.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 77.12
+    uncapped: 78.05
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 35
     catalog_earned: 73.5
     catalog_earned_first_party: 20.0
     catalog_gap: 41.5
@@ -654,7 +653,7 @@ score:
   facets:
     access_clarity: 85.1
     contract_governance: 31.8
-    contract_quality: 66.1
+    contract_quality: 58.7
     developer_ergonomics: 80.4
     discoverability: 85.0
     operational_transparency: 57.1
@@ -666,7 +665,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 77.1
+  previous_composite: 78.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -683,12 +682,12 @@ score:
     regime: Payments
     regime_id: payments
     score: 50.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: true
-    score: 38.9
+    score: 66.7
 screenshot: https://apis.io/screenshots/mandateshield-com/mandateshield-com-2026-10-11T110655.png
 security:
 - kind: authentication

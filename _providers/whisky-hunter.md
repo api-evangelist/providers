@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 50.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -197,7 +199,7 @@ plans:
 - name: Whisky Hunter Plans Pricing
   plan_count: 3
   slug: whisky-hunter-plans-pricing
-random_paper: 0
+random_paper: 6
 rate_limits:
 - limit_count: 5
   name: Whisky Hunter Rate Limits
@@ -237,9 +239,9 @@ score:
       mean: 20.6
       score: 10.2
       weight: 0.15
-    base: 29.18
+    base: 29.12
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.62
+    uncapped: 27.56
   coverage:
     artifact_dirs: 21
     catalog_earned: 60.0
@@ -252,7 +254,7 @@ score:
     access_clarity: 6.4
     contract_governance: 27.3
     contract_quality: 55.3
-    developer_ergonomics: 11.9
+    developer_ergonomics: 11.6
     discoverability: 75.0
     operational_transparency: 7.1
   previous_composite: 27.6
@@ -270,8 +272,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 10.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

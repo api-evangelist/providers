@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 32.0
-  scored_at: '2026-11-28'
+  score: 33.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -150,6 +152,18 @@ common:
   title: ''
   type: DataLicense
   url: data-license/fizzl-eu-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/fizzl13/fizzl-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/fizzl13/x402-doctor
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/fizzl13/x402-examples
 created: '2026-10-29'
 description: Fizzl provides a suite of tools that enable AI agents to make and verify payments autonomously. By checking payments before an agent signs them and after responses, Fizzl ensures safe transactions across multiple payment networks without requiring API keys. The platform offers live services, a wallet, and a marketplace of over 50,000 paid endpoints, supporting AI-driven applications in finance, data retrieval, and more.
 image: https://fizzl.eu/og-image.jpg?v=4
@@ -164,8 +178,8 @@ overview: 'fizzl-eu is listed with 1 API on the [APIs.io](https://apis.io/) netw
   The fizzl-eu catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  fizzl-eu''s developer surface includes documentation and 19 more developer resources.'
-random_paper: 16
+  fizzl-eu''s developer surface includes documentation and 22 more developer resources.'
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -181,7 +195,7 @@ rules:
   slug: fizzl-eu-rules
 score:
   band: emerging
-  composite: 18.0
+  composite: 19.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -190,9 +204,9 @@ score:
       mean: 19.5
       score: 15.8
       weight: 0.15
-    base: 18.59
+    base: 19.81
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 18.03
+    uncapped: 19.25
   coverage:
     artifact_dirs: 18
     catalog_earned: 41.5
@@ -200,12 +214,12 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.3
   facets:
     access_clarity: 31.9
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 9.5
+    developer_ergonomics: 15.6
     discoverability: 75.0
     operational_transparency: 4.8
   needs_work:
@@ -225,8 +239,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 15.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -131,7 +131,8 @@ plans:
 - name: Accent Plans Pricing
   plan_count: 7
   slug: accentvoice-com-plans-pricing
-random_paper: 12
+random_paper: 8
+screenshot: https://apis.io/screenshots/accentvoice-com/accentvoice-com-2026-12-08T090840.png
 security:
 - kind: domain-security
   name: Accent Domain Security

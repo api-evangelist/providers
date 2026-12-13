@@ -13,10 +13,11 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-28'
+  score: 1.9
+  scored_at: '2026-12-12'
 api_count: 7
 apis:
 - description: 'The Collibra Core REST API exposes the full Collibra Platform for programmatic management of communities, domains, assets, relations, attributes, tags, comments, workflows, and policies. The API uses '
@@ -112,6 +114,10 @@ common:
   title: ''
   type: Pricing
   url: https://www.collibra.com/pricing
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/collibra/chip
 created: '2026-05-05'
 description: Collibra is a data intelligence company providing a cloud-based platform for data governance, cataloging, quality, lineage, and AI governance. The Collibra Data Intelligence Platform helps enterprises discover, understand, govern, and trust their data assets through automated lineage tracking, policy management, data observability, and collaborative stewardship. The Collibra developer ecosystem includes REST APIs, GraphQL Knowledge Graph API, workflow automation, and a broad library of source connectors.
 features:
@@ -161,11 +167,11 @@ network: true
 overview: 'Collibra is listed with 7 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Data Governance, Data Management, Data Catalog, Data Quality, and AI Governance.
 
 
-  Collibra''s developer surface includes engineering blog, developer portal, documentation, pricing, and 7 more developer resources.'
-random_paper: 8
+  Collibra''s developer surface includes engineering blog, developer portal, documentation, pricing, and 8 more developer resources.'
+random_paper: 0
 score:
   band: emerging
-  composite: 15.0
+  composite: 16.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -174,9 +180,9 @@ score:
       mean: 15.1
       score: 11.8
       weight: 0.15
-    base: 15.48
+    base: 16.58
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 14.98
+    uncapped: 16.08
   coverage:
     artifact_dirs: 7
     catalog_earned: 35.0
@@ -184,12 +190,12 @@ score:
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 33.3
+    developer_ergonomics: 38.8
     discoverability: 69.6
     operational_transparency: 14.3
   previous_composite: 15.0
@@ -200,8 +206,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 11.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

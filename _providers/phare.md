@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: deployed
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 54.4
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 26
   human_in_the_loop: 0
@@ -60,51 +62,206 @@ apis:
   baseurl_source: declared
   description: Alert Rules
   name: Phare Alert Rules API
+  phrasing_intents:
+  - id: getAlertRules
+    intent: List uptime alert rules
+    question: Which uptime alert rules are set up for my project?
+  - id: createUptimeAlertRule
+    intent: Create an uptime alert rule
+    question: How do I get notified when uptime drops below a threshold?
+  - id: getAlertRule
+    intent: Get an uptime alert rule
+    question: What event and integration does a specific uptime alert rule use?
+  - id: updateUptimeAlertRule
+    intent: Update an uptime alert rule
+    question: Can I change the event or integration on an existing uptime alert?
+  - id: deleteUptimeAlertRule
+    intent: Delete an uptime alert rule
+    question: How do I remove an uptime alert rule?
+  phrasing_ops: 5
   slug: phare-alert-rules-api
 - baseURL: https://api.phare.io
   baseurl_source: declared
   description: Incidents
   name: Phare Incidents API
+  phrasing_intents:
+  - id: getUptimeIncidents
+    intent: List uptime incidents
+    question: Which uptime incidents have been recorded?
+  - id: createUptimeIncident
+    intent: Create an uptime incident
+    question: How do I record a new uptime incident?
+  - id: getUptimeIncident
+    intent: Get an uptime incident
+    question: What are the details of a recorded uptime incident?
+  - id: updateUptimeIncident
+    intent: Update an uptime incident
+    question: Can I change the title or impact of an existing incident?
+  - id: deleteUptimeIncident
+    intent: Delete an uptime incident
+    question: How do I remove an incident I recorded by mistake?
+  - id: recoverUptimeIncident
+    intent: Mark an incident as recovered
+    question: How do I mark an incident as resolved?
+  - id: getUptimeIncidentUpdates
+    intent: List an incident's updates
+    question: What has been published about an incident so far?
+  - id: createUptimeIncidentUpdate
+    intent: Publish an incident update
+    question: How do I post an update on an incident?
+  phrasing_ops: 11
   slug: phare-incidents-api
 - baseURL: https://api.phare.io
   baseurl_source: declared
   description: Integrations
   name: Phare Integrations API
+  phrasing_intents:
+  - id: getIntegrations
+    intent: List an app's integrations
+    question: Which integrations are connected to my app?
+  - id: getIntegration
+    intent: Get one app integration
+    question: How do I look up a single integration on an app?
+  phrasing_ops: 2
   slug: phare-integrations-api
 - baseURL: https://api.phare.io
   baseurl_source: declared
   description: Maintenance Windows
   name: Phare Maintenance Windows API
+  phrasing_intents:
+  - id: getUptimeMaintenanceWindows
+    intent: List uptime maintenance windows
+    question: Which maintenance windows are scheduled for my uptime monitors?
+  - id: createUptimeMaintenanceWindow
+    intent: Create an uptime maintenance window
+    question: How do I schedule a maintenance window for my uptime monitors?
+  - id: getUptimeMaintenanceWindow
+    intent: Get an uptime maintenance window
+    question: What are the start and end times of a specific uptime maintenance window?
+  - id: updateUptimeMaintenanceWindow
+    intent: Update an uptime maintenance window
+    question: Can I change the end time of an existing uptime maintenance window?
+  - id: deleteUptimeMaintenanceWindow
+    intent: Delete an uptime maintenance window
+    question: How do I remove a maintenance window I scheduled by mistake?
+  - id: cancelUptimeMaintenanceWindow
+    intent: Cancel an uptime maintenance window
+    question: Can I cancel a maintenance window before it starts?
+  - id: completeUptimeMaintenanceWindow
+    intent: Complete an uptime maintenance window
+    question: How do I mark an uptime maintenance window as finished?
+  phrasing_ops: 7
   slug: phare-maintenance-windows-api
 - baseURL: https://api.phare.io
   baseurl_source: declared
   description: Monitors
   name: Phare Monitors API
+  phrasing_intents:
+  - id: getUptimeMonitors
+    intent: List uptime monitors
+    question: Which uptime monitors are set up for my project?
+  - id: createUptimeMonitor
+    intent: Create an uptime monitor
+    question: How do I add a new uptime monitor?
+  - id: getUptimeMonitor
+    intent: Get an uptime monitor
+    question: What protocol and regions does a specific uptime monitor use?
+  - id: updateUptimeMonitor
+    intent: Update an uptime monitor
+    question: Can I change the regions or interval of an existing uptime monitor?
+  - id: deleteUptimeMonitor
+    intent: Delete an uptime monitor
+    question: How do I remove an uptime monitor I no longer need?
+  - id: pauseUptimeMonitor
+    intent: Pause an uptime monitor
+    question: Can I temporarily stop an uptime monitor without deleting it?
+  - id: resumeUptimeMonitor
+    intent: Resume an uptime monitor
+    question: How do I turn an uptime monitor back on after pausing it?
+  - id: getUptimeMonitorReport
+    intent: Get uptime statistics for a monitor
+    question: What was the uptime percentage of one monitor over a date range?
+  phrasing_ops: 8
   slug: phare-monitors-api
 - baseURL: https://api.phare.io
   baseurl_source: declared
   description: Platform
   name: Phare Platform API
+  phrasing_intents:
+  - id: getInfo
+    intent: Get basic API information
+    question: What does the Phare API document say about itself?
+  phrasing_ops: 1
   slug: phare-platform-api
 - baseURL: https://api.phare.io
   baseurl_source: declared
   description: Projects
   name: Phare Projects API
+  phrasing_intents:
+  - id: getProjects
+    intent: List projects
+    question: Which projects exist in my Phare account?
+  - id: createProject
+    intent: Create a project
+    question: How do I create a new project with a team?
+  - id: getProject
+    intent: Get a project
+    question: What are the details of one project?
+  - id: updateProject
+    intent: Update a project
+    question: How do I rename an existing project?
+  - id: deleteProject
+    intent: Delete a project
+    question: How do I delete a project?
+  phrasing_ops: 5
   slug: phare-projects-api
 - baseURL: https://api.phare.io
   baseurl_source: declared
   description: Reports
   name: Phare Reports API
+  phrasing_intents:
+  - id: getUptimeReport
+    intent: Get uptime statistics for a time window
+    question: How much uptime did my site have last month?
+  phrasing_ops: 1
   slug: phare-reports-api
 - baseURL: https://api.phare.io
   baseurl_source: declared
   description: Status Pages
   name: Phare Status Pages API
+  phrasing_intents:
+  - id: getUptimeStatusPages
+    intent: List uptime status pages
+    question: Which uptime status pages exist for my project?
+  - id: createUptimeStatusPage
+    intent: Create an uptime status page
+    question: How do I publish a status page for my uptime monitors?
+  - id: getUptimeStatusPage
+    intent: Get an uptime status page
+    question: What are the settings of one uptime status page?
+  - id: updateUptimeStatusPage
+    intent: Update an uptime status page
+    question: How do I change the components shown on an existing status page?
+  - id: deleteUptimeStatusPage
+    intent: Delete an uptime status page
+    question: How do I remove a status page I no longer use?
+  - id: getUptimeStatusPageCurrentStatus
+    intent: Get a status page's current status
+    question: What is the current status of each component on my status page?
+  phrasing_ops: 6
   slug: phare-status-pages-api
 - baseURL: https://api.phare.io
   baseurl_source: declared
   description: Users
   name: Phare Users API
+  phrasing_intents:
+  - id: getUsers
+    intent: List users
+    question: How do I list all users in a Phare project?
+  - id: getUser
+    intent: Get a user
+    question: How do I look up one user by ID?
+  phrasing_ops: 2
   slug: phare-users-api
 artifact_total: 33
 asyncapis:
@@ -317,6 +474,22 @@ common:
   title: ''
   type: DataLicense
   url: data-license/phare-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/phare/cursor-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://phare.io/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.phare.io/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.phare.io/.well-known/skills/index.json
 created: '2026-09-27'
 description: Phare provides European uptime monitoring, incident management, and analytics solutions. Their platform offers real‑time website and server uptime checks, customizable alerts, AI‑assisted incident handling, and privacy‑first analytics without cookies. Users can create status pages, integrate with various services, and access detailed traffic insights, all tailored for European compliance and reliability.
 finops:
@@ -375,7 +548,7 @@ overview: 'Phare publishes 1 API contract, indexed on the [APIs.io](https://apis
   The Phare catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Phare''s developer surface includes changelog, getting-started guide, API reference, authentication, documentation, pricing, engineering blog, and 37 more developer resources.'
+  Phare''s developer surface includes changelog, getting-started guide, API reference, authentication, documentation, pricing, engineering blog, and 41 more developer resources.'
 plans:
 - name: Phare Plans Pricing
   plan_count: 2
@@ -383,7 +556,7 @@ plans:
 - name: Phare Price Estimates
   plan_count: 0
   slug: phare-price-estimates
-random_paper: 8
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 104
@@ -399,7 +572,7 @@ rules:
   slug: phare-rules
 score:
   band: strong
-  composite: 65.7
+  composite: 65.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -414,22 +587,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 64.12
+    base: 63.86
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.71
+    uncapped: 65.45
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 40
     catalog_earned: 73.8
     catalog_earned_first_party: 8.0
     catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 74.5
     contract_governance: 22.0
     contract_quality: 83.4
-    developer_ergonomics: 54.2
+    developer_ergonomics: 52.9
     discoverability: 83.9
     operational_transparency: 50.0
   jurisdiction:
@@ -454,8 +627,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

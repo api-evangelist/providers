@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.3
-  scored_at: '2026-11-28'
+  score: 46.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 350
   human_in_the_loop: 18
@@ -56,136 +58,610 @@ apis:
   baseurl_source: declared
   description: Address standardization and validation preview (CP-28784)
   name: Certifyos Address Standardization API
+  phrasing_intents:
+  - id: standardizeAddress
+    intent: Standardize and validate a postal address
+    question: How do I check whether a customer's address is valid before saving it?
+  phrasing_ops: 1
   slug: certifyos-addressstandardization-api
 - baseURL: https://api-service.certifyos.com
   baseurl_source: declared
   description: Authentication endpoints
   name: Certifyos Auth API
+  phrasing_intents:
+  - id: clientCredentials
+    intent: Get an access token for a service account
+    question: How do I get an access token for a background job that acts on its own, without a user?
+  - id: authenticateUser
+    intent: Log in a human user with email and password
+    question: How does a human user sign in with their email and password?
+  phrasing_ops: 2
   slug: certifyos-auth-api
 - baseURL: https://api-service.certifyos.com
   baseurl_source: declared
   description: APIs for managing contracts entities
   name: Certifyos Contracts API
+  phrasing_intents:
+  - id: contractsFindMany
+    intent: List contracts
+    question: Which contracts does my tenant have?
+  - id: contractsCreate
+    intent: Create a contract
+    question: How do I register a new contract for my tenant?
+  - id: contractsReplace
+    intent: Fully replace a contract's data
+    question: How do I overwrite all the data on an existing contract?
+  - id: contractsFindById
+    intent: Get a contract by ID
+    question: What are the details of one contract?
+  - id: contractsDelete
+    intent: Permanently delete a contract
+    question: How do I permanently remove a contract?
+  phrasing_ops: 5
   slug: certifyos-contracts-api
 - baseURL: https://api-service.certifyos.com
   baseurl_source: declared
   description: The Credentialing Outreach Resource API from Certifyos — 5 operation(s) for credentialing outreach resource.
   name: Certifyos Credentialing Outreach Resource API
+  phrasing_intents:
+  - id: sendCredentialingOutreach
+    intent: Email a practitioner credentialing outreach
+    question: How do I email a credentialing request to a practitioner?
+  - id: downloadEmailAttachment
+    intent: Download an email attachment from a credentialing outreach
+    question: How do I download an attachment from a credentialing outreach email?
+  - id: listBundlableWorkflows
+    intent: Find workflows for bundling credentialing outreach
+    question: Which credentialing workflows can I bundle into one outreach email?
+  - id: listCredentialingOutreaches
+    intent: List credentialing outreach emails for a practitioner
+    question: What credentialing outreach emails have been sent for a practitioner?
+  - id: getCredentialingOutreach
+    intent: Check lightweight status of a credentialing outreach
+    question: Has a credentialing outreach email been sent yet?
+  - id: getCredentialingOutreachDetail
+    intent: Get full credentialing outreach history
+    question: Can I see the full email thread and replies of a credentialing outreach?
+  phrasing_ops: 6
   slug: certifyos-credentialing-outreach-resource-api
 - baseURL: https://api-service.certifyos.com
   baseurl_source: declared
   description: APIs for managing credentialing workflows
   name: Certifyos Credentialing Workflow API
+  phrasing_intents:
+  - id: getCredentialingWorkflows
+    intent: List credentialing workflows
+    question: Which credentialing workflows exist for a practitioner?
+  - id: createCredentialingWorkflow
+    intent: Start credentialing for one practitioner
+    question: How do I kick off credentialing for a single practitioner?
+  - id: createBulkAssignment
+    intent: Assign workflows to users in bulk
+    question: How do I assign many credentialing workflows to staff users at once?
+  - id: createBulkCredentialingWorkflows
+    intent: Create workflows for many practitioners (v1)
+    question: How do I create credentialing workflows for a whole list of practitioners in one call?
+  - id: bulkDeleteCredentialingWorkflows
+    intent: Delete credentialing workflows in bulk
+    question: How do I delete many credentialing workflows at once?
+  - id: cloudCreateCredentialingWorkflow
+    intent: Create one workflow from a bulk job callback
+    question: What is the internal Cloud Tasks callback that creates a single workflow inside a v2 bulk job?
+  - id: dataPipelineCallback
+    intent: Sync data pipeline results to workflows
+    question: How do I mark a credentialing workflow's data pipeline as complete?
+  - id: dmfCheck
+    intent: Check a practitioner against the Death Master File
+    question: How do I verify a practitioner is still alive using the Death Master File?
+  phrasing_ops: 62
   slug: certifyos-credentialingworkflow-api
 - baseURL: https://api-service.certifyos.com
   baseurl_source: declared
   description: The Dal Reactive Test Resource API from Certifyos — 1 operation(s) for dal reactive test resource.
   name: Certifyos Dal Reactive Test Resource API
+  phrasing_intents:
+  - id: getHealthStatus
+    intent: Probe reactive DAL connectivity
+    question: Can I check that the reactive data access layer is reachable?
+  phrasing_ops: 1
   slug: certifyos-dal-reactive-test-resource-api
 - baseURL: https://api-service.certifyos.com
   baseurl_source: declared
   description: APIs for directory operations
   name: Certifyos Directory API
+  phrasing_intents:
+  - id: listExportJobs
+    intent: List directory export jobs
+    question: Which asynchronous exports of practitioners, facilities or groups have been run for the Activity Center?
+  - id: listExportInitiators
+    intent: List who started directory exports
+    question: Who has triggered directory exports in the Activity Center?
+  - id: getExportJobDetail
+    intent: Get a directory export job's detail
+    question: What are the full details of one directory export job?
+  - id: cancelExportJob
+    intent: Cancel a directory export job
+    question: Can I stop an in-progress directory export?
+  - id: startDirectoryJob
+    intent: Start a directory export
+    question: How do I export practitioners or facilities for the Activity Center?
+  - id: getDirectoryJobStatus
+    intent: Check a directory export job's status
+    question: Has my directory export finished yet?
+  phrasing_ops: 6
   slug: certifyos-directory-api
 - baseURL: https://api-service.certifyos.com
   baseurl_source: declared
   description: Operations for managing egress template configurations
   name: Certifyos Egress Template API
+  phrasing_intents:
+  - id: listEgressTemplates
+    intent: List egress templates for a tenant
+    question: Which export templates are available for my tenant?
+  - id: createEgressTemplate
+    intent: Create an egress template from a CSV
+    question: How do I upload a column-mapping CSV to create a new export template?
+  - id: listTemplateCreators
+    intent: List users who created egress templates
+    question: Who has created egress templates in my tenant?
+  - id: listEgressTemplateFields
+    intent: List egress template attributes
+    question: What attributes can I include in an egress template?
+  - id: suggestEgressColumnMappings
+    intent: Suggest column mappings from uploaded column names
+    question: Can the builder suggest which attributes match the column names in my file?
+  - id: listEgressTemplateTransformations
+    intent: List data transformations for egress columns
+    question: What data transformations can I apply to egress template columns?
+  - id: updateEgressTemplate
+    intent: Update an existing egress template
+    question: How do I replace the column-mapping CSV on a template I already created?
+  - id: getEgressTemplate
+    intent: Fetch an egress template by ID
+    question: How do I see the full configuration of an egress template?
+  phrasing_ops: 11
   slug: certifyos-egresstemplate-api
 - baseURL: https://api-service.certifyos.com
   baseurl_source: declared
   description: Manage event email notification settings
   name: Certifyos Event Email Settings API
+  phrasing_intents:
+  - id: getAllEventEmailSettings
+    intent: Get an organization's full event email settings
+    question: What event email settings are configured across practitioner, facility and global contexts?
+  - id: updateEventEmailCcEmail
+    intent: Set the CC email for practitioner or facility emails
+    question: How do I add a CC address to practitioner event emails?
+  - id: updateEventEmailLogoSettings
+    intent: Set logo URL and width for event emails
+    question: How do I change both the logo URL and width in one call?
+  - id: updateEventEmailLogoUrl
+    intent: Set the logo URL for practitioner or facility emails
+    question: How do I set the logo image URL on practitioner event emails?
+  - id: updateMmoOutcomeFilter
+    intent: Set which MMO outcomes trigger event emails
+    question: How do I make event emails trigger only on positive managed medical outcomes?
+  - id: updateEventEmailRecipientPreferences
+    intent: Set who receives practitioner or facility event emails
+    question: How do I stop credentialing office managers from receiving practitioner event emails?
+  - id: updateEventEmailSettings
+    intent: Save event email settings for one context and mode
+    question: How do I replace the event email settings for one context and mode?
+  - id: getEventEmailSettings
+    intent: Get event email settings for one context and mode
+    question: What subject and body template does a practitioner credentialing email use?
+  phrasing_ops: 10
   slug: certifyos-event-email-settings-api
 - baseURL: https://api-service.certifyos.com
   baseurl_source: declared
   description: APIs for managing facility entities
   name: Certifyos Facility API
+  phrasing_intents:
+  - id: facilityUpsert
+    intent: Create a facility record
+    question: How do I add a new pharmacy facility with an NCPDP ID?
+  - id: facilityFindMany
+    intent: Search or list facilities
+    question: How do I find facilities by NPI, TIN or roster?
+  - id: bulkCreateFacilitySupportingDocuments
+    intent: Upload supporting documents to facilities
+    question: Can I upload the same file to many facilities at once?
+  - id: updateTenantFacilitySpecialty
+    intent: Correct a facility's direct specialty
+    question: How do I fix a facility's direct specialty association without triggering credentialing?
+  - id: correctTenantGroupFacilityLocationSpecialty
+    intent: Correct a facility-location specialty
+    question: How do I fix the specialty on a single facility-location record?
+  - id: correctTenantGroupFacilityNetworkSpecialty
+    intent: Correct a facility-network specialty
+    question: How do I fix the specialty on a facility's network participation?
+  - id: correctTenantGroupFacilitySpecialty
+    intent: Correct a facility's group-level specialty
+    question: How do I fix a facility's group-level specialty and have it cascade to locations and networks?
+  - id: terminateFacilitiesGlobal
+    intent: Terminate facilities globally
+    question: How do I terminate several facilities at once?
+  phrasing_ops: 32
   slug: certifyos-facility-api
 - baseURL: https://api-service.certifyos.com
   baseurl_source: declared
   description: The Facility Credentialing Outreach Resource API from Certifyos — 4 operation(s) for facility credentialing outreach resource.
   name: Certifyos Facility Credentialing Outreach Resource API
+  phrasing_intents:
+  - id: sendFacilityCredentialingOutreach
+    intent: Send a credentialing outreach email to a facility
+    question: How do I email a facility to start credentialing outreach?
+  - id: downloadFacilityOutreachEmailAttachment
+    intent: Download an attachment from a facility outreach email
+    question: How do I download an attachment that came in a facility credentialing email?
+  - id: listBundlableFacilityWorkflows
+    intent: Find facility workflows eligible for bundled outreach
+    question: Which facility workflows share the same NPI and credentialing cycle as mine?
+  - id: listFacilityCredentialingOutreaches
+    intent: List credentialing outreach emails for a facility workflow
+    question: What credentialing outreach emails have been sent for a facility workflow?
+  - id: getFacilityCredentialingOutreachDetail
+    intent: Get the full email thread of a facility outreach
+    question: What did the facility actually receive in a credentialing outreach email?
+  phrasing_ops: 5
   slug: certifyos-facility-credentialing-outreach-resource-api
 - baseURL: https://api-service.certifyos.com
   baseurl_source: declared
   description: APIs for managing notes in facility credentialing workflows
   name: Certifyos Facility Note API
+  phrasing_intents:
+  - id: getFacilityNotes
+    intent: List notes on a facility credentialing workflow
+    question: What comments have been added to a facility credentialing workflow?
+  - id: createFacilityNote
+    intent: Add a note to a facility credentialing workflow
+    question: How do I add a comment to a facility credentialing workflow?
+  - id: updateFacilityNote
+    intent: Edit the message on a facility workflow note
+    question: How do I correct the text of a note on a facility workflow?
+  - id: getFacilityNoteById
+    intent: Fetch one note on a facility workflow
+    question: How do I read a single note on a facility credentialing workflow?
+  - id: deleteFacilityNote
+    intent: Remove a note from a facility credentialing workflow
+    question: How do I remove an outdated comment from a facility workflow?
+  phrasing_ops: 5
   slug: certifyos-facility-note-api
 - baseURL: https://api-service.certifyos.com
   baseurl_source: declared
   description: APIs for managing facility credentialing workflows
   name: Certifyos Facility Credentialing Workflow API
+  phrasing_intents:
+  - id: getFacilityCredentialingWorkflows
+    intent: List facility credentialing workflows
+    question: Which credentialing workflows exist for my facilities?
+  - id: createFacilityCredentialingWorkflow
+    intent: Onboard a facility into credentialing
+    question: How do I start credentialing for a new facility?
+  - id: createBulkFacilityAssignment
+    intent: Assign or unassign facility credentialing workflows
+    question: How do I reassign many credentialing workflows to users at once?
+  - id: createBulkFacilityCredentialingWorkflows
+    intent: Create credentialing workflows for many facilities (v1)
+    question: Can I create credentialing workflows for multiple facilities in one call?
+  - id: bulkDeleteFacilityCredentialingWorkflows
+    intent: Delete facility credentialing workflows
+    question: How do I delete several credentialing workflows at once?
+  - id: cloudCreateFacilityCredentialingWorkflow
+    intent: Create a facility workflow (internal v2 task)
+    question: Is there an internal task that creates a facility credentialing workflow for a bulk request item?
+  - id: replayFacilityWebhooks
+    intent: Replay missed credentialing webhooks
+    question: How do I resend credentialing webhooks that a system missed?
+  - id: bulkFacilityStatusChange
+    intent: Advance many facility workflows to a status
+    question: How do I move a batch of credentialing workflows to a new stage?
+  phrasing_ops: 45
   slug: certifyos-facilitycredentialingworkflow-api
 - baseURL: https://api-service.certifyos.com
   baseurl_source: declared
   description: The File Storage Resource API from Certifyos — 3 operation(s) for file storage resource.
   name: Certifyos File Storage Resource API
+  phrasing_intents:
+  - id: downloadFile
+    intent: Download a CSV file from storage
+    question: How do I download a CSV file from the imports bucket as a raw attachment?
+  - id: readFile
+    intent: Parse a CSV file into JSON
+    question: Can I read a CSV file from storage and get its column headers and rows as JSON?
+  - id: uploadFile
+    intent: Upload a CSV file to the imports prefix
+    question: How do I upload a CSV file so it can be read later?
+  phrasing_ops: 3
   slug: certifyos-file-storage-resource-api
 - baseURL: https://api-service.certifyos.com
   baseurl_source: declared
   description: APIs for managing flag entities
   name: Certifyos Flag API
+  phrasing_intents:
+  - id: getAllFlags
+    intent: List all flags across record types
+    question: How do I see every flag across all tabs in one list?
+  - id: bulkUpdateFlagStatus
+    intent: Move many flags to a status in one call
+    question: Can I close or reopen a batch of flags in a single request?
+  - id: addStateToCredential
+    intent: Add states to a practitioner's credential
+    question: How do I add a state to a practitioner's credential from a New License Found flag?
+  - id: getFlagDetails
+    intent: Get a flag with its audit history
+    question: What is the full history of a flag, newest first?
+  - id: regenerateNpdbPdf
+    intent: Regenerate a flag's NPDB PDF
+    question: How do I fix a failed NPDB PDF render for a flag?
+  - id: updateFlagStatus
+    intent: Move one flag to a status
+    question: How do I close a single flag?
+  - id: getFlagsByRecordType
+    intent: List flags for one record type
+    question: How do I see only the state license flags?
+  phrasing_ops: 7
   slug: certifyos-flag-api
 - baseURL: https://api-service.certifyos.com
   baseurl_source: declared
   description: APIs for calculating and managing flags for monitoring workflows
   name: Certifyos Flag Calculator API
+  phrasing_intents:
+  - id: calculateFlags
+    intent: Calculate flags for a monitoring workflow
+    question: How do I trigger on-demand flag calculation for a monitoring workflow?
+  phrasing_ops: 1
   slug: certifyos-flagcalculator-api
 - baseURL: https://api-service.certifyos.com
   baseurl_source: declared
   description: APIs for managing form submissions
   name: Certifyos Form Submissions API
+  phrasing_intents:
+  - id: createFormSubmission
+    intent: Submit a form and create a practitioner
+    question: How do I submit a form and create a practitioner at the same time?
+  - id: getFormSubmission
+    intent: Get a form submission
+    question: How do I look up a form submission by its ID?
+  - id: createMultiTenantFormSubmission
+    intent: Submit a form across many tenants
+    question: Can I submit one form and fan out practitioner crosswalks to several tenants at once?
+  phrasing_ops: 3
   slug: certifyos-form-submissions-api
 - baseURL: https://api-service.certifyos.com
   baseurl_source: declared
   description: APIs for managing group entities
   name: Certifyos Group API
+  phrasing_intents:
+  - id: groupFindMany
+    intent: List groups matching filters
+    question: Which groups belong to a particular healthcare organization?
+  - id: groupCreate
+    intent: Create a group
+    question: How do I add a new group to a healthcare organization?
+  - id: updateGroupLocationNetworkDates
+    intent: Set the same effective date on all a location's networks
+    question: How do I set the same effective date on every network a location belongs to?
+  - id: associateGroupLocationNetworks
+    intent: Add a location to networks
+    question: How do I put a group location into a network?
+  - id: terminateGroupLocationFromNetwork
+    intent: Remove a location from networks
+    question: How do I take a group location out of a network?
+  - id: updateGroupLocationNetworkEffectiveDate
+    intent: Change one network participation date for a location
+    question: How do I change the effective date of a single network for a location?
+  - id: updateGroupLocationNetworkNpiParDate
+    intent: Set a location's billing NPI and participation date
+    question: How do I record the billing NPI and participation date for a location on a network?
+  - id: terminateGroupLocation
+    intent: Terminate a group location
+    question: How do I end a group location's participation in a group?
+  phrasing_ops: 24
   slug: certifyos-group-api
 - baseURL: https://api-service.certifyos.com
   baseurl_source: declared
   description: Endpoints for managing locations.
   name: Certifyos Locations API
+  phrasing_intents:
+  - id: locationFindMany
+    intent: List a tenant's locations
+    question: What locations does my tenant have?
+  - id: locationCreate
+    intent: Create a location for a tenant
+    question: How do I add a new location for a tenant?
+  - id: locationSearch
+    intent: Search a tenant's locations by name
+    question: How do I find a location by its name?
+  - id: locationBatchRebase
+    intent: Update a location and its sub-entities in one call
+    question: Can I change a location's address, network and specialties in one update?
+  - id: locationUpdate
+    intent: Update an existing location by ID
+    question: How do I update a location's core fields when I know its crosswalkId?
+  - id: locationGet
+    intent: Get a single location by ID
+    question: What are the full details of one location?
+  phrasing_ops: 6
   slug: certifyos-locations-api
 - baseURL: https://api-service.certifyos.com
   baseurl_source: declared
   description: APIs for managing monitoring workflows
   name: Certifyos Monitoring Workflow API
+  phrasing_intents:
+  - id: getMonitoringWorkflows
+    intent: List monitoring workflows
+    question: Which monitoring workflows are open for review in my tenant?
+  - id: bulkAssignMonitoringWorkflows
+    intent: Assign workflows to users in bulk
+    question: How do I assign many monitoring workflows to a team at once?
+  - id: bulkUpdateMonitoringWorkflowStatus
+    intent: Bulk update monitoring workflow statuses
+    question: Can I move a batch of monitoring workflows to IN_PROGRESS at once?
+  - id: bulkUnassignMonitoringWorkflows
+    intent: Unassign workflows from users in bulk
+    question: How do I remove a team's assignment from many monitoring workflows at once?
+  - id: getMonitoringWorkflow
+    intent: Get one monitoring workflow
+    question: What is the current status of a specific monitoring workflow?
+  - id: assignMonitoringWorkflow
+    intent: Assign a monitoring workflow to a user
+    question: How do I assign a monitoring workflow to a specific reviewer?
+  - id: unassignMonitoringWorkflow
+    intent: Unassign a monitoring workflow
+    question: How do I take a monitoring workflow off a reviewer's plate?
+  - id: uploadMonitoringWorkflowAttachment
+    intent: Attach a file to a workflow record
+    question: How do I upload an evidence file to a DEA or license row in a monitoring workflow?
+  phrasing_ops: 19
   slug: certifyos-monitoringworkflow-api
 - baseURL: https://api-service.certifyos.com
   baseurl_source: declared
   description: APIs for managing network entities
   name: Certifyos Network API
+  phrasing_intents:
+  - id: getNetworks
+    intent: List a tenant's networks
+    question: Which networks exist for my tenant?
+  - id: createNetwork
+    intent: Create a network
+    question: How do I create a new network for my tenant?
+  - id: updatePractitionerEffectiveDateInGroupForNetwork
+    intent: Set a practitioner's network enrollment start date
+    question: How do I set when a practitioner started in a network group?
+  - id: updateNetwork
+    intent: Update an existing network
+    question: How do I rename an existing network?
+  - id: findNetworkById
+    intent: Retrieve a network by ID
+    question: What are the details of one network?
+  - id: deleteNetwork
+    intent: Delete a network
+    question: How do I permanently remove a network?
+  - id: updatePractitionerSpecialtyDatesInGroupForNetwork
+    intent: Update a practitioner's specialty dates in a network group
+    question: How do I change when a practitioner started or stopped in a specialty for a network group?
+  phrasing_ops: 7
   slug: certifyos-network-api
 - baseURL: https://api-service.certifyos.com
   baseurl_source: declared
   description: APIs for managing notes in credentialing workflows
   name: Certifyos Note API
+  phrasing_intents:
+  - id: getNotes
+    intent: List notes on a credentialing workflow
+    question: What annotations have been added to a practitioner credentialing workflow?
+  - id: createNote
+    intent: Add a note to a credentialing workflow
+    question: How do I record a comment on a practitioner credentialing workflow?
+  - id: updateNote
+    intent: Edit the message on a workflow note
+    question: Can I correct a typo in a note already on a credentialing workflow?
+  - id: getNoteById
+    intent: Fetch one note on a credentialing workflow
+    question: Can I fetch a single annotation from a credentialing workflow by its ID?
+  - id: deleteNote
+    intent: Remove a note from a credentialing workflow
+    question: How do I delete an annotation from a credentialing workflow?
+  phrasing_ops: 5
   slug: certifyos-note-api
 - baseURL: https://api-service.certifyos.com
   baseurl_source: declared
   description: NPI validation operations
   name: Certifyos Npi Validation API
+  phrasing_intents:
+  - id: validateNpi
+    intent: Validate an NPI number
+    question: Is this National Provider Identifier valid?
+  phrasing_ops: 1
   slug: certifyos-npivalidation-api
 - baseURL: https://api-service.certifyos.com
   baseurl_source: declared
   description: The Organization Outreach Settings Resource API from Certifyos — 4 operation(s) for organization outreach settings resource.
   name: Certifyos Organization Outreach Settings Resource API
+  phrasing_intents:
+  - id: getAllOutreachSettings
+    intent: List an organization's outreach settings
+    question: What outreach settings are configured for each credentialing type in my organization?
+  - id: updateOutreachCcEmailAddresses
+    intent: Set the organization's global outreach CC addresses
+    question: How do I change the global CC list on outreach emails for my organization?
+  - id: getOutreachCcEmailAddresses
+    intent: Get the organization's global outreach CC addresses
+    question: Which email addresses get CC'd on every outreach email across the organization?
+  - id: updateProviderPortalSettings
+    intent: Enable or disable the provider portal
+    question: How do I turn the provider portal on or off for my organization?
+  - id: getProviderPortalSettings
+    intent: Get the organization's provider portal settings
+    question: Is the provider outreach portal enabled for my organization?
+  - id: updateStateSpecificPlanSettings
+    intent: Set the organization's state-specific plan settings
+    question: How do I map states to specific plans in outreach emails?
+  - id: getStateSpecificPlanSettings
+    intent: Get the organization's state-specific plan settings
+    question: Which states get a state-specific plan in outreach emails?
+  - id: updateOutreachSettingsByType
+    intent: Update email outreach settings for a credentialing type
+    question: How do I change the email template used for practitioner credentialing outreach?
+  phrasing_ops: 12
   slug: certifyos-organization-outreach-settings-resource-api
 - baseURL: https://api-service.certifyos.com
   baseurl_source: declared
   description: This resource represents a payer in the healthcare system. A payer refers to an entity that finances or reimburses the cost of health services. Use it to get, create, and update payers.
   name: Certifyos Payers API
+  phrasing_intents:
+  - id: getPayers
+    intent: Browse the shared payer catalog
+    question: Which payers exist in the shared payer catalog?
+  - id: createPayer
+    intent: Create a payer record
+    question: How do I add a new payer to the shared catalog?
+  - id: updatePayer
+    intent: Replace a payer's full record
+    question: How do I overwrite a payer's record completely?
+  - id: getPayerById
+    intent: Fetch a payer by ID
+    question: What details are stored for a specific payer?
+  phrasing_ops: 4
   slug: certifyos-payers-api
 - baseURL: https://api-service.certifyos.com
   baseurl_source: declared
   description: APIs for managing permissions
   name: Certifyos Permission API
+  phrasing_intents:
+  - id: getAllPermissions
+    intent: List a tenant's permission catalog
+    question: What permissions exist in my tenant's catalog?
+  - id: createPermission
+    intent: Create a permission definition
+    question: How do I add a new permission to my tenant's catalog?
+  - id: updatePermission
+    intent: Fully replace a permission's fields
+    question: How do I change the resource or action of an existing permission?
+  - id: getPermissionById
+    intent: Retrieve a permission by ID
+    question: What resource and action does a specific permission cover?
+  - id: deletePermission
+    intent: Delete a permission definition
+    question: How do I retire a resource and action pair no one uses anymore?
+  phrasing_ops: 5
   slug: certifyos-permission-api
 - baseURL: https://api-service.certifyos.com
   baseurl_source: declared
   description: APIs for managing plan entities
   name: Certifyos Plan API
+  phrasing_intents:
+  - id: getPlans
+    intent: List a tenant's plans
+    question: What plans does my tenant have?
+  - id: createPlan
+    intent: Create a plan for a tenant
+    question: How do I create a new subscription plan for a tenant?
+  - id: updatePlan
+    intent: Replace an existing plan
+    question: How do I fully replace an existing plan record by its ID?
+  phrasing_ops: 3
   slug: certifyos-plan-api
 - baseURL: https://api-service.certifyos.com
   baseurl_source: declared
@@ -196,166 +672,601 @@ apis:
   baseurl_source: declared
   description: Endpoints for managing roles.
   name: Certifyos Role API
+  phrasing_intents:
+  - id: getAllRoles
+    intent: List all roles in a tenant
+    question: What roles exist in my tenant?
+  - id: createRole
+    intent: Create a role
+    question: How do I define a new role for a tenant?
+  - id: updateRole
+    intent: Replace a role's name and description
+    question: How do I rename a role or change its description?
+  - id: getRoleById
+    intent: Get a role by ID
+    question: What name and description does a particular role have?
+  - id: deleteRole
+    intent: Delete a role
+    question: How do I permanently remove a role?
+  - id: getRolePermissions
+    intent: List the permissions assigned to a role
+    question: Which permissions does a given role currently grant?
+  - id: addRolePermissions
+    intent: Add permissions to a role
+    question: How do I give a role more permissions without removing the ones it already has?
+  - id: bulkUpdateRolePermissions
+    intent: Add and remove role permissions in one call
+    question: Can I add some permissions to a role and remove others in a single request?
+  phrasing_ops: 8
   slug: certifyos-role-api
 - baseURL: https://api-service.certifyos.com
   baseurl_source: declared
   description: APIs for managing roster file uploads and processing
   name: Certifyos Roster API
+  phrasing_intents:
+  - id: getAllRosters
+    intent: List roster import jobs
+    question: Which roster import jobs have been submitted for my tenant?
+  - id: createRoster
+    intent: Submit a roster file for import
+    question: How do I start a new roster import with a CSV file?
+  - id: republishRosterEvent
+    intent: Re-trigger validation or ingestion for a roster job
+    question: How do I get a stalled roster moving again after its processing event was lost?
+  - id: getRosterById
+    intent: Get a roster job and its file download link
+    question: Where can I download the file that was uploaded for a roster?
+  - id: getRosterAttempts
+    intent: List a roster's upload attempts
+    question: How many times has a roster been uploaded and corrected?
+  - id: getRosterEffectiveSchema
+    intent: Get the validation schema for a roster
+    question: What fields and constraints does a roster need to pass validation?
+  - id: downloadRosterRecordsCsv
+    intent: Download failed roster records as CSV
+    question: How do I get a CSV of the records that failed a roster import?
+  - id: approveRejectRosterImport
+    intent: Approve or reject a roster import
+    question: How do I approve a roster so its rows get ingested?
+  phrasing_ops: 9
   slug: certifyos-roster-api
 - baseURL: https://api-service.certifyos.com
   baseurl_source: declared
   description: APIs for roster upload file column mappings
   name: Certifyos Roster upload API
+  phrasing_intents:
+  - id: getSystemFieldsGroupingMetadata
+    intent: Get system field grouping rules for roster upload
+    question: How do I know whether a roster column needs an entity group or separator?
+  - id: getMappingsForTheUploadInAGivenTemplate
+    intent: Match roster file headers to a template
+    question: Which columns in my roster file map to known fields?
+  - id: createTemplateFromMappings
+    intent: Save roster column mappings as a template
+    question: How do I save the column mappings I confirmed for a roster upload?
+  phrasing_ops: 3
   slug: certifyos-roster-upload-api
 - baseURL: https://api-service.certifyos.com
   baseurl_source: declared
   description: APIs for managing individual roster record entries
   name: Certifyos Roster Record API
+  phrasing_intents:
+  - id: getAllRosterRecords
+    intent: List roster records with bounded pagination
+    question: How do I page through roster records with an upper bound on the range?
+  - id: findManyRosterRecord
+    intent: List roster records forward-only
+    question: How do I walk forward through roster records without an upper bound?
+  - id: getRosterRows
+    intent: Stream a roster's data rows
+    question: How do I stream through all rows of a large roster without knowing the total?
+  - id: saveRosterRowsDraft
+    intent: Save corrections to failed roster rows
+    question: How do I save edits to roster rows that failed validation?
+  - id: getRosterRowsPaged
+    intent: List roster rows with totals
+    question: How do I get the total number of roster rows for a page selector?
+  - id: revalidateRosterDraftRows
+    intent: Re-run validation on a roster
+    question: How do I re-run validation on a roster after I saved corrections?
+  - id: triggerSmartFix
+    intent: Get AI suggestions for failed roster rows
+    question: Can AI suggest fixes for roster rows that failed validation?
+  phrasing_ops: 7
   slug: certifyos-rosterrecord-api
 - baseURL: https://api-service.certifyos.com
   baseurl_source: declared
   description: The Send Grid Webhook Resource API from Certifyos — 2 operation(s) for send grid webhook resource.
   name: Certifyos Send Grid Webhook Resource API
+  phrasing_intents:
+  - id: handleSendGridEmailStatus
+    intent: Record SendGrid email delivery events
+    question: How do I track which outreach emails were delivered, bounced or opened?
+  - id: parseSendgridIncomingEmail
+    intent: Record inbound replies to outreach emails
+    question: How do I capture replies practitioners send to outreach emails?
+  phrasing_ops: 2
   slug: certifyos-send-grid-webhook-resource-api
 - baseURL: https://api-service.certifyos.com
   baseurl_source: declared
   description: Endpoints for managing medical specialties.
   name: Certifyos Specialty API
+  phrasing_intents:
+  - id: getSpecialties
+    intent: List the tenant's medical specialties
+    question: Which medical specialties are available to my tenant?
+  - id: createSpecialty
+    intent: Add a medical specialty to the tenant
+    question: How do I add a new specialty to my tenant's catalog?
+  - id: createNuccSpecialty
+    intent: Add a NUCC taxonomy specialty
+    question: How do I add a NUCC taxonomy specialty to my tenant?
+  - id: getNuccSpecialtyByTaxonomyCode
+    intent: Look up a NUCC specialty by code
+    question: Which NUCC specialty record matches a given taxonomy code?
+  - id: updateSpecialty
+    intent: Replace a specialty record
+    question: How do I fully replace an existing specialty record?
+  - id: getSpecialty
+    intent: Fetch a specialty by ID
+    question: How do I read one specialty record when I have its ID?
+  - id: deleteSpecialty
+    intent: Delete a specialty permanently
+    question: How do I permanently remove a specialty from the tenant?
+  phrasing_ops: 7
   slug: certifyos-specialty-api
 - baseURL: https://api-service.certifyos.com
   baseurl_source: declared
   description: Cloud storage operations and file access management
   name: Certifyos Storage API
+  phrasing_intents:
+  - id: downloadFileFromGCS
+    intent: Stream a file from Google Cloud Storage
+    question: How do I stream a file from GCS directly into my app?
+  - id: generatePresignedUrl
+    intent: Get a time-limited URL to read a GCS file
+    question: How do I share a GCS file with someone who can't authenticate against my API?
+  phrasing_ops: 2
   slug: certifyos-storage-api
 - baseURL: https://api-service.certifyos.com
   baseurl_source: declared
   description: APIs for managing roster templates and configurations
   name: Certifyos Template API
+  phrasing_intents:
+  - id: processTemplate
+    intent: Start a two-step roster template upload
+    question: How do I upload a roster file and get field mapping suggestions before approving?
+  - id: getTemplates
+    intent: List roster templates
+    question: Which roster templates does my tenant have?
+  - id: listRosterTemplateCreators
+    intent: List roster template creators for the filter
+    question: Who has created roster templates in my tenant?
+  - id: getTemplateFields
+    intent: List mappable fields for a roster type
+    question: Which system fields can I map to when building a roster template?
+  - id: createTemplateFromScratch
+    intent: Create a roster template from scratch
+    question: How do I build a roster template column by column without uploading a file?
+  - id: getScratchRequiredFieldPolicy
+    intent: Get required fields for a scratch template
+    question: Which fields are mandatory when building a roster template from scratch?
+  - id: suggestColumnMappings
+    intent: Suggest column-to-field mappings for a file
+    question: Can I get ranked field suggestions for each column of a roster file before creating a template?
+  - id: processSingleStepTemplate
+    intent: Upload and approve a roster template in one call
+    question: Is there a way to upload a roster file and have it fully approved without any review step?
+  phrasing_ops: 16
   slug: certifyos-template-api
 - baseURL: https://api-service.certifyos.com
   baseurl_source: declared
   description: Endpoints for managing tenant configurations.
   name: Certifyos Tenant Configuration API
+  phrasing_intents:
+  - id: getAllTenantConfigurations
+    intent: List all tenant configuration entries
+    question: What configuration entries are stored for my tenant?
+  - id: updateTenantConfigurationByType
+    intent: Set a tenant's time zone configuration
+    question: How do I set the time zone for my tenant in Certify?
+  - id: getTenantConfigurationByTypeId
+    intent: Get a tenant's configuration for one type
+    question: What timezone is set for my tenant?
+  phrasing_ops: 3
   slug: certifyos-tenant-configuration-api
 - baseURL: https://api-service.certifyos.com
   baseurl_source: declared
   description: Endpoints for managing tenant-specific specialties.
   name: Certifyos Tenant Specialty API
+  phrasing_intents:
+  - id: getTenantSpecialties
+    intent: List specialties configured for the tenant
+    question: Which specialties has my tenant configured?
+  - id: createTenantSpecialty
+    intent: Add a global specialty to the tenant
+    question: How do I add a specialty to my tenant's credentialing workflows?
+  - id: getTenantSpecialtiesByClassification
+    intent: List tenant specialties in a classification category
+    question: Which specialties in a given classification category does my tenant have?
+  - id: updateTenantSpecialty
+    intent: Replace a tenant specialty's data
+    question: How do I change the display name of a specialty my tenant already uses?
+  - id: getTenantSpecialty
+    intent: Fetch one tenant specialty
+    question: What display name and description does a specific tenant specialty have?
+  - id: deleteTenantSpecialty
+    intent: Remove a specialty from the tenant
+    question: How do I remove a specialty from my tenant's configuration?
+  phrasing_ops: 6
   slug: certifyos-tenant-specialty-api
 - baseURL: https://api-service.certifyos.com
   baseurl_source: declared
   description: Endpoints for managing UDF schemas.
   name: Certifyos UDF Schema API
+  phrasing_intents:
+  - id: udfSchemaFindLatestByEntityType
+    intent: Get the UDF schema for an entity type
+    question: What custom fields can I attach to practitioners?
+  phrasing_ops: 1
   slug: certifyos-udf-schema-api
 - baseURL: https://api-service.certifyos.com
   baseurl_source: declared
   description: Endpoints for managing users.
   name: Certifyos User API
+  phrasing_intents:
+  - id: getAllUsers
+    intent: List all users in the tenant
+    question: Who are all the users in my tenant?
+  - id: createUser
+    intent: Create a user in Auth0 and DAL
+    question: How do I create a new user in both Auth0 and DAL?
+  - id: getAnalysts
+    intent: List analyst users
+    question: Which users are analysts in my tenant?
+  - id: getFacilityAnalysts
+    intent: List facility analyst users
+    question: Who are the facility analysts in my tenant?
+  - id: inviteUser
+    intent: Invite a user to the organization
+    question: How do I invite a new person to join my organization?
+  - id: getCurrentUser
+    intent: Get my own user profile
+    question: What are my own user profile details?
+  - id: getCurrentUserPermissions
+    intent: Get my own permissions
+    question: What permissions do I have as the current user?
+  - id: replaceUser
+    intent: Replace a user's details
+    question: How do I fully replace a user's name details?
+  phrasing_ops: 16
   slug: certifyos-user-api
 - baseURL: https://api-service.certifyos.com
   baseurl_source: declared
   description: APIs for managing webhook entities
   name: Certifyos Webhook API
+  phrasing_intents:
+  - id: webhookFindMany
+    intent: List webhooks
+    question: Which webhooks are configured for my tenant?
+  - id: createWebhook
+    intent: Subscribe a URL to events
+    question: How do I get webhook events sent to my own URL?
+  - id: triggerWebhookEvent
+    intent: Publish an event to webhooks
+    question: How do I publish a test event to every webhook that subscribes to it?
+  - id: replayPractitionerTerminatedWebhooks
+    intent: Replay terminated practitioner webhooks
+    question: Can I resend the terminated practitioner webhook for practitioners who left?
+  - id: triggerManualWebhookEvent
+    intent: Publish a test event with schema validation
+    question: Can I test a webhook subscription with a lightweight event?
+  - id: webhookDelete
+    intent: Delete a webhook
+    question: How do I remove a webhook subscription?
+  phrasing_ops: 6
   slug: certifyos-webhook-api
 - baseURL: https://api-service.certifyos.com
   baseurl_source: declared
   description: APIs for managing webhooks
   name: Certifyos Webhooks API
+  phrasing_intents:
+  - id: webhookDeliveryCallback
+    intent: Deliver a webhook to a partner URL
+    question: How does the credentialing platform deliver a webhook event to my partner URL?
+  - id: drainWebhookDlq
+    intent: Redeliver failed webhook events
+    question: How do I re-deliver webhooks that failed to reach my partner?
+  phrasing_ops: 2
   slug: certifyos-webhooks-api
 - baseURL: https://api-service.certifyos.com
   baseurl_source: declared
   description: Pass-through proxy to the agentOS application-release agent
   name: Certifyos Agent Runs API
+  phrasing_intents:
+  - id: agentRunsStartRun
+    intent: Start an agent run for a practitioner
+    question: How do I kick off an application release for a practitioner?
+  - id: agentRunsGetRun
+    intent: Get an agent run record
+    question: What is the current state of an agent run?
+  - id: agentRunsSubmitAnswers
+    intent: Submit answers to open questions on a run
+    question: How do I answer the open questions on an agent run?
+  - id: agentRunsGetRunEvents
+    intent: Get an agent run's activity log
+    question: What has happened in an agent run so far?
+  - id: agentRunsGetRunProposals
+    intent: List an agent run's proposals
+    question: Which proposals has an agent run made?
+  - id: agentRunsApproveAllProposals
+    intent: Approve every pending proposal on a run
+    question: How do I accept all pending proposals on an agent run at once?
+  - id: agentRunsDenyAllProposals
+    intent: Deny every pending proposal on a run
+    question: How do I reject all pending proposals on an agent run?
+  - id: agentRunsApproveProposal
+    intent: Approve one proposal on a run
+    question: How do I approve a single proposal on an agent run?
+  phrasing_ops: 13
   slug: certifyos-agentruns-api
 - baseURL: https://api-service.certifyos.com
   baseurl_source: declared
   description: Anchor Groups behind the Anchor Date Operations screen (read-only).
   name: Certifyos Anchor Group API
+  phrasing_intents:
+  - id: anchorOperationsListGroups
+    intent: List anchor groups
+    question: Which anchor groups are available to me?
+  phrasing_ops: 1
   slug: certifyos-anchorgroup-api
 - baseURL: https://api-service.certifyos.com
   baseurl_source: declared
   description: An anchor group's shared-credentialing outreach settings
   name: Certifyos Anchor Group Outreach Settings API
+  phrasing_intents:
+  - id: anchorGroupOutreachSettingsSave
+    intent: Save an anchor group's outreach settings
+    question: How do I change the email recipients for an anchor group's credentialing outreach?
+  - id: anchorGroupOutreachSettingsGet
+    intent: Read an anchor group's outreach settings
+    question: What email recipients and Smart Outreach settings does an anchor group use for credentialing?
+  phrasing_ops: 2
   slug: certifyos-anchorgroupoutreachsettings-api
 - baseURL: https://api-service.certifyos.com
   baseurl_source: declared
   description: The Anchor Date Operations inventory (internal, read-only).
   name: Certifyos Anchor Group Practitioner API
+  phrasing_intents:
+  - id: anchorOperationsListPractitioners
+    intent: List practitioners in an anchor group
+    question: Which practitioners are in my anchor group?
+  - id: anchorOperationsSummary
+    intent: Get anchor group practitioner summary cards
+    question: How many practitioners are in my anchor group?
+  - id: anchorOperationsPractitionerDetail
+    intent: Get one practitioner's anchor state
+    question: What anchor dates and status does a practitioner have?
+  phrasing_ops: 3
   slug: certifyos-anchorgrouppractitioner-api
 - baseURL: https://api-service.certifyos.com
   baseurl_source: declared
   description: Tenants enrolled in an Anchor Group (read-only).
   name: Certifyos Anchor Group Tenant API
+  phrasing_intents:
+  - id: anchorOperationsListGroupTenants
+    intent: List tenants enrolled in an anchor group
+    question: Which tenants are enrolled in an anchor group?
+  phrasing_ops: 1
   slug: certifyos-anchorgrouptenant-api
 - baseURL: https://api-service.certifyos.com
   baseurl_source: declared
   description: Anchor Date Operations override writes and history (internal).
   name: Certifyos Anchor Override API
+  phrasing_intents:
+  - id: anchorOverrideHistory
+    intent: List a practitioner's anchor override history
+    question: What did a practitioner's anchor state change to in recent history?
+  - id: anchorOverrideRemove
+    intent: Remove a practitioner's anchor override
+    question: How do I stop a practitioner's anchor override and go back to automatic?
+  - id: anchorOverrideApply
+    intent: Set a practitioner's anchor override state
+    question: How do I manually set a practitioner's anchor date?
+  - id: anchorOverrideResolveReview
+    intent: Acknowledge a raised anchor review
+    question: How do I acknowledge a review without changing the anchor state?
+  phrasing_ops: 4
   slug: certifyos-anchoroverride-api
 - baseURL: https://api-service.certifyos.com
   baseurl_source: declared
   description: Manual Anchor Date recomputation after a group configuration change.
   name: Certifyos Anchor Recomputation API
+  phrasing_intents:
+  - id: anchorGroupRecomputationResume
+    intent: Resume a stalled anchor date recomputation
+    question: How do I get a recomputation that broke partway through to continue?
+  - id: anchorGroupRecompute
+    intent: Recompute anchor dates for all practitioners
+    question: How do I set new anchor dates for every practitioner in a group?
+  phrasing_ops: 2
   slug: certifyos-anchorrecomputation-api
 - baseURL: https://api-service.certifyos.com
   baseurl_source: declared
   description: Anchor recomputation batch transport (worker only).
   name: Certifyos Anchor Recomputation Worker API
+  phrasing_intents:
+  - id: anchorRecomputationRunBatch
+    intent: Run one anchor recomputation batch
+    question: How does the anchor recomputation worker claim and process the next batch of members?
+  phrasing_ops: 1
   slug: certifyos-anchorrecomputationworker-api
 - baseURL: https://api-service.certifyos.com
   baseurl_source: declared
   description: Adds / Terms / Changes counts from PDM
   name: Certifyos ATC API
+  phrasing_intents:
+  - id: getAtcCounts
+    intent: Count added, changed or terminated providers
+    question: How many practitioners were added or terminated in my tenant this month?
+  phrasing_ops: 1
   slug: certifyos-atc-api
 - baseURL: https://api-service.certifyos.com
   baseurl_source: declared
   description: Read the CAQH credentialing profile CertifyOS holds for providers in your tenant
   name: Certifyos CAQH Credentialing Snapshots API
+  phrasing_intents:
+  - id: getCaqhCredentialingSnapshot
+    intent: Get a provider's CAQH credentialing profile
+    question: How do I pull a provider's credentialing profile from CAQH?
+  phrasing_ops: 1
   slug: certifyos-caqh-credentialing-snapshots-api
 - baseURL: https://api-service.certifyos.com
   baseurl_source: declared
   description: Document Service worker transport (CP-37676).
   name: Certifyos Document Worker API
+  phrasing_intents:
+  - id: documentWorkerOvGeneratedPush
+    intent: Handle an OV generated push
+    question: What happens when the MDM sends an OV generated event to the document worker?
+  - id: documentWorkerRenderTask
+    intent: Run a queued document render task
+    question: How does the Cloud Tasks queue trigger a document render in the Certify document worker?
+  phrasing_ops: 2
   slug: certifyos-documentworker-api
 - baseURL: https://api-service.certifyos.com
   baseurl_source: declared
   description: Background bulk flag status moves
   name: Certifyos Flag Bulk Job API
+  phrasing_intents:
+  - id: listFlagBulkJobs
+    intent: List bulk flag jobs
+    question: Which bulk flag jobs has my tenant run?
+  - id: createFlagBulkJob
+    intent: Move matching flags in bulk
+    question: Can I move a bunch of flags to another status in the background?
+  - id: getActiveFlagBulkJob
+    intent: Get the running bulk flag job
+    question: Is there a bulk flag move running right now?
+  - id: getFlagBulkJob
+    intent: Get a bulk flag job
+    question: What are the skipped flags in a finished bulk job?
+  phrasing_ops: 4
   slug: certifyos-flag-bulk-job-api
 - baseURL: https://api-service.certifyos.com
   baseurl_source: declared
   description: The Provider Outreach Portal Resource API from Certifyos — 2 operation(s) for provider outreach portal resource.
   name: Certifyos Provider Outreach Portal Resource API
+  phrasing_intents:
+  - id: submitProviderOutreachPortalResponses
+    intent: Submit answers to provider outreach
+    question: How do I respond to a provider outreach token with answers and documents?
+  - id: getProviderOutreachPortalDetails
+    intent: Get provider outreach reasons and steps
+    question: What reasons and resolution steps does a provider outreach ask for?
+  phrasing_ops: 2
   slug: certifyos-provider-outreach-portal-resource-api
 - baseURL: https://api-service.certifyos.com
   baseurl_source: declared
   description: A practitioner's shared credentialing status.
   name: Certifyos Shared Credentialing Practitioner Status API
+  phrasing_intents:
+  - id: sharedCredentialingPractitionerStatusGet
+    intent: Get a practitioner's credentialing status
+    question: Is this practitioner's credentialing status eligible on each plan?
+  phrasing_ops: 1
   slug: certifyos-sharedcredentialingpractitionerstatus-api
 - baseURL: https://api-service.certifyos.com
   baseurl_source: declared
   description: The NSCP shared credentialing workflow's sections, aggregated across member tenants (internal).
   name: Certifyos Shared Credentialing Sections API
+  phrasing_intents:
+  - id: readSharedCredentialingNotes
+    intent: Read the notes section of a shared credentialing workflow
+    question: What notes have been written in the shared credentialing workflow for my anchor group?
+  - id: addSharedCredentialingNote
+    intent: Add a note to a shared credentialing workflow
+    question: How do I add a note to the shared credentialing workflow for certain tenants?
+  - id: editSharedCredentialingNote
+    intent: Edit a note in a shared credentialing workflow
+    question: How do I change the text of a note in a shared credentialing workflow?
+  - id: deleteSharedCredentialingNote
+    intent: Delete a note from unlocked copies in a workflow
+    question: How do I delete a note from a shared credentialing workflow?
+  - id: setSharedCredentialingNoteCoverage
+    intent: Set which tenants hold a note
+    question: How do I share a note with specific tenants in a credentialing workflow?
+  - id: readSharedCredentialingSections
+    intent: Read every section of a shared credentialing workflow
+    question: What sections does a shared credentialing workflow have?
+  - id: uploadSharedCredentialingSupportingDocument
+    intent: Upload a supporting document to a workflow
+    question: How do I upload a supporting document to a shared credentialing workflow?
+  - id: addSharedCredentialingSectionRecord
+    intent: Add a record to a section of a workflow
+    question: How do I add a record to a section of a shared credentialing workflow?
+  phrasing_ops: 13
   slug: certifyos-sharedcredentialingsections-api
 - baseURL: https://api-service.certifyos.com
   baseurl_source: declared
   description: The NSCP Shared Credentialing Groups listing and rollup repair (internal).
   name: Certifyos Shared Credentialing Workflow API
+  phrasing_intents:
+  - id: listSharedCredentialingWorkflows
+    intent: List credentialing groups in an anchor group
+    question: Which credentialing groups are due in my anchor group?
+  - id: bulkAssignSharedWorkflows
+    intent: Assign credentialing groups to an analyst
+    question: How do I assign several credentialing groups to one analyst at once?
+  - id: bulkWithdrawSharedWorkflows
+    intent: Withdraw credentialing groups
+    question: How do I withdraw several credentialing groups at once?
+  - id: readSharedCredentialingRun
+    intent: Get one credentialing group's status
+    question: What is the credentialing status of one group?
+  - id: assignSharedCredentialingWorkflow
+    intent: Assign or unassign one credentialing group
+    question: How do I assign a single credentialing group to an analyst?
+  - id: recomputeSharedWorkflowDisplayGroupKeys
+    intent: Recompute display group keys for a credentialing run
+    question: How do I fix display group keys on a credentialing run?
+  - id: editSharedCredentialingIdentity
+    intent: Edit one identity field for member tenants
+    question: How do I set a common field on several tenant identities at once?
+  - id: setSharedCredentialingIdentityField
+    intent: Set an identity field across credentialing members
+    question: How do I set an identity field on every credentialing member of a run?
+  phrasing_ops: 24
   slug: certifyos-sharedcredentialingworkflow-api
 - baseURL: https://api-service.certifyos.com
   baseurl_source: declared
   description: Change a shared workflow's member statuses (internal).
   name: Certifyos Shared Member Status Change API
+  phrasing_intents:
+  - id: sharedWorkflowChangeMemberStatuses
+    intent: Move members of a shared credentialing workflow
+    question: How do I advance several members of a shared credentialing workflow to the same status?
+  phrasing_ops: 1
   slug: certifyos-sharedmemberstatuschange-api
 - baseURL: https://api-service.certifyos.com
   baseurl_source: declared
   description: The NSCP shared outreach composer's recipient list, across member tenants (internal).
   name: Certifyos Shared Outreach Recipients API
+  phrasing_intents:
+  - id: readSharedOutreachRecipients
+    intent: List practitioner emails for a shared outreach
+    question: Which practitioner email addresses are on a shared credentialing workflow?
+  phrasing_ops: 1
   slug: certifyos-sharedoutreachrecipients-api
 - baseURL: https://api-service.certifyos.com
   baseurl_source: declared
   description: A shared credentialing workflow's status history (read-only).
   name: Certifyos Shared Timeline Event API
+  phrasing_intents:
+  - id: sharedWorkflowListTimelineEvents
+    intent: List a shared credentialing workflow's timeline
+    question: What status changes has a shared credentialing workflow gone through?
+  phrasing_ops: 1
   slug: certifyos-sharedtimelineevent-api
 artifact_total: 331
 asyncapis:
@@ -1335,7 +2246,7 @@ plans:
 - name: Certifyos Plans Pricing
   plan_count: 0
   slug: certifyos-plans-pricing
-random_paper: 22
+random_paper: 4
 rate_limits:
 - limit_count: 0
   name: Certifyos Rate Limits
@@ -1355,7 +2266,7 @@ rules:
   slug: certifyos-rules
 score:
   band: strong
-  composite: 65.5
+  composite: 62.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1370,9 +2281,9 @@ score:
       mean: 7.06
       score: 61.1
       weight: 0.1
-    base: 58.41
+    base: 55.55
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.51
+    uncapped: 62.65
   coverage:
     artifact_dirs: 39
     catalog_earned: 62.8
@@ -1380,12 +2291,12 @@ score:
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.8
   facets:
     access_clarity: 38.3
     contract_governance: 35.6
-    contract_quality: 77.3
-    developer_ergonomics: 66.1
+    contract_quality: 80.1
+    developer_ergonomics: 48.3
     discoverability: 86.7
     operational_transparency: 40.5
   jurisdiction:
@@ -1402,8 +2313,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 50.4
-      total: 121
+      marker_coverage: 100.0
+      total: 61
     mcp: first-party
     skills: derived
   regulatory:
@@ -1412,8 +2323,8 @@ score:
     regime: Health
     regime_id: health
     score: 23.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

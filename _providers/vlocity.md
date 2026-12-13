@@ -53,7 +53,7 @@ name: Vlocity
 nav: Providers
 network: true
 overview: Vlocity is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cloud, CRM, Industry Cloud, and Low-Code.
-random_paper: 24
+random_paper: 22
 security:
 - kind: domain-security
   name: Vlocity Domain Security

@@ -17,10 +17,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -31,10 +32,11 @@ agent_readiness:
     idempotency: false
     markdown_negotiation: true
     mcp_server: documented
-    mcp_tool_quality: full
+    mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 57.1
-  scored_at: '2026-11-28'
+  score: 56.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -52,7 +54,7 @@ agentic_access:
   operation_count: 60
   slug: companyenrich-agentic-access
   summary_line: 60 operations · 10 acting
-api_count: 2
+api_count: 3
 apis:
 - baseURL: https://api.companyenrich.com
   baseurl_source: declared
@@ -126,6 +128,16 @@ apis:
   slug: companyenrich-user-api
 artifact_total: 31
 common:
+- group: other
+  href: https://artifacts.apis.io/companyenrich/capabilities/companyenrich-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/companyenrich-capability-edges.yml
+- group: build
+  href: https://artifacts.apis.io/companyenrich/mcp/companyenrich-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/companyenrich-tool-crosswalk.yml
 - group: agent
   href: https://artifacts.apis.io/companyenrich/agentic-access/companyenrich-agentic-access.yml
   title: ''
@@ -300,18 +312,6 @@ common:
   title: ''
   type: AgentSkill
   url: https://github.com/CompanyEnrich/skill
-- group: agent
-  title: ''
-  type: MCPServerEndpoint
-  url: https://mcp.companyenrich.com/mcp
-- group: docs
-  title: ''
-  type: MCPDocumentation
-  url: https://docs.companyenrich.com/docs/mcp-server
-- group: agent
-  title: ''
-  type: LLMsTxtSource
-  url: https://docs.companyenrich.com/llms.txt
 - group: docs
   title: ''
   type: APIReference
@@ -336,16 +336,24 @@ common:
   title: ''
   type: DataLicense
   url: data-license/companyenrich-data-license.yml
-coverage:
-  checked: '2026-10-05'
-  detail: Docs are served via ReadMe platform rendering HTML, no machine‑readable OpenAPI spec found.
-  evidence:
-  - status: 200
-    url: https://docs.companyenrich.com/reference
-  reason: js-rendered-docs
-  state: unreadable
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/companyenrich/skill
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://companyenrich.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.companyenrich.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.companyenrich.com/.well-known/skills/index.json
 created: '2026-10-05'
-description: CompanyEnrich provides real-time B2B data APIs that enrich company and people information for AI agents and platforms. Its services include company enrichment, company search, people search, CRM enrichment, similar companies discovery, reverse email lookup, funding data, ad intelligence, job listings, and headcount insights. The APIs return verified firmographics, technology stacks, funding rounds, and contact details, enabling developers to build intelligent business intelligence and automation solutions.
+description: CompanyEnrich provides real-time B2B company and people data APIs for AI agents, GTM teams and platforms. Its v2 REST API at api.companyenrich.com covers company enrichment by domain or properties, company search with filters, semantic and lookalike search, people search and enrichment, reverse email lookup, work email finding, workforce and headcount data, bulk and batch jobs, and reference lookups for industries, geography, keywords, technologies and positions. The website also markets Jobs and Ad Intelligence APIs. Access is credit-based (Starter, Pro and Scale plans with a free trial), and a hosted MCP server at mcp.companyenrich.com plus a local npm MCP package expose the data to AI agents.
 finops:
 - has_sources: true
   method: derived
@@ -381,20 +389,20 @@ jsonld:
   slug: companyenrich-context
 layout: provider
 mcp_servers:
-- description: Remote MCP server at docs.companyenrich.com.
+- description: Remote MCP server at mcp.companyenrich.com requiring OAuth; 12 tools listed.
   name: CompanyEnrich MCP Server
-  slug: companyenrich-mcp-yml
-modified: '2026-10-05'
+  slug: companyenrich-mcp-server
+modified: '2026-12-02'
 name: CompanyEnrich
 nav: Providers
 network: true
-overview: 'CompanyEnrich publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Batches API, Company / Bulk Enrichment API, Company / Enrichment API, and 11 more. Tagged areas include Company, B2B, Data, Data Enrichment, and Artificial Intelligence.
+overview: 'CompanyEnrich publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Batches API, Company / Bulk Enrichment API, Company / Enrichment API, and 11 more. Tagged areas include Company, B2B, Data, Data Enrichment, and Artificial Intelligence.
 
 
   The CompanyEnrich catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  CompanyEnrich''s developer surface includes authentication, support, pricing, changelog, engineering blog, getting-started guide, documentation, and 39 more developer resources.'
+  CompanyEnrich''s developer surface includes authentication, support, pricing, changelog, engineering blog, getting-started guide, documentation, and 42 more developer resources.'
 plans:
 - name: CompanyEnrich Plans Pricing
   plan_count: 3
@@ -402,27 +410,27 @@ plans:
 - name: CompanyEnrich Price Estimates
   plan_count: 0
   slug: companyenrich-price-estimates
-random_paper: 14
+random_paper: 20
 rate_limits:
-- limit_count: 1
+- limit_count: 2
   name: CompanyEnrich Rate Limits
   slug: companyenrich-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 102
+  effective_rule_count: 105
   extends:
   - spectral:oas
   name: CompanyEnrich API Rules
-  rule_count: 61
+  rule_count: 64
   severity_counts:
-    error: 50
+    error: 55
     hint: 0
-    info: 4
+    info: 2
     warn: 7
   slug: companyenrich-rules
 score:
   band: exemplar
-  composite: 68.9
+  composite: 67.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -437,25 +445,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 67.8
+    base: 65.9
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.92
+    uncapped: 67.02
   coverage:
-    artifact_dirs: 32
-    catalog_earned: 85.8
+    artifact_dirs: 33
+    catalog_earned: 88.8
     catalog_earned_first_party: 20.0
-    catalog_gap: 29.3
+    catalog_gap: 26.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.4
   facets:
-    access_clarity: 93.6
+    access_clarity: 83.0
     contract_governance: 22.0
     contract_quality: 70.6
-    developer_ergonomics: 61.2
-    discoverability: 85.0
+    developer_ergonomics: 59.8
+    discoverability: 90.0
     operational_transparency: 61.9
-  previous_composite: 68.9
+  previous_composite: 69.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -464,7 +472,7 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 14
-    mcp: derived
+    mcp: first-party
     skills: unknown
   regulatory:
     applies: true
@@ -472,8 +480,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

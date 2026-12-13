@@ -4,9 +4,9 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium (free trial) · Self-serve signup
+  label: Paid (free trial) · Self-serve signup
   onboarding: self-serve
-  pricing: freemium
+  pricing: paid
   public: false
   source:
   - plans
@@ -21,10 +21,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -39,6 +40,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -47,8 +49,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 61.1
-  scored_at: '2026-11-28'
+  score: 61.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 113
   human_in_the_loop: 0
@@ -785,6 +787,22 @@ common:
   title: ''
   type: AIPreferences
   url: ai-preferences/explorium-ai-preferences.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/explorium-ai/vibeprospecting-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/explorium-ai/vibeprospecting-connector-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.explorium.ai/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://explorium.ai/.well-known/agent-skills/index.json
 created: '2026-07-11'
 description: Explorium is the B2B data layer for AI agents and go-to-market systems. Its AgentSource platform is one external-data and enrichment API plus a hosted MCP server, resolving, fetching, enriching and monitoring a company dataset and a people dataset aggregated from 100+ external sources. The REST API at https://api.explorium.ai publishes an anonymous OpenAPI 3.1 description covering 127 operations across two parallel surfaces - v1 (stable) and v2 (beta) - spanning entity matching, filtered fetch with cursor pagination, market-sizing statistics, autocomplete, seventeen company enrichment families and three people enrichment families (single, bulk to 50, and asynchronous to 10,000), AI-powered research, eighteen business and prospect event types delivered over HMAC-signed webhooks, and a shared prepaid credit pool that meters every call. Authentication is an api_key header on REST and OAuth 2.0 on MCP. Explorium is unusually agent-forward at the discovery layer, serving an RFC 9727
   api-catalog, a conformant A2A agent card, an MCP server card, an ARD capability catalog, an agent-skills index and llms.txt from its own domain.
@@ -812,7 +830,7 @@ overview: 'Explorium publishes 1 API contract, indexed on the [APIs.io](https://
   The Explorium catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Explorium''s developer surface includes engineering blog, authentication, documentation, changelog, sandbox, API reference, getting-started guide, and 44 more developer resources.'
+  Explorium''s developer surface includes engineering blog, authentication, documentation, changelog, sandbox, API reference, getting-started guide, and 48 more developer resources.'
 plans:
 - name: Explorium Plans Pricing
   plan_count: 6
@@ -820,7 +838,7 @@ plans:
 - name: Explorium Price Estimates
   plan_count: 0
   slug: explorium-price-estimates
-random_paper: 9
+random_paper: 17
 rate_limits:
 - limit_count: 6
   name: Explorium Rate Limits
@@ -840,7 +858,7 @@ rules:
   slug: explorium-rules
 score:
   band: strong
-  composite: 66.3
+  composite: 65.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -855,22 +873,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 65.72
+    base: 65.05
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.27
+    uncapped: 65.6
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 42
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.4
   facets:
-    access_clarity: 93.6
+    access_clarity: 85.1
     contract_governance: 31.8
-    contract_quality: 57.1
-    developer_ergonomics: 71.4
+    contract_quality: 62.5
+    developer_ergonomics: 69.8
     discoverability: 75.0
     operational_transparency: 54.8
   needs_work:
@@ -879,15 +897,15 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 66.3
+  previous_composite: 67.0
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 44
+      marker_coverage: 100.0
+      total: 23
     mcp: first-party
     skills: first-party
   regulatory:
@@ -902,8 +920,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

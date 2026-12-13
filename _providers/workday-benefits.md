@@ -20,10 +20,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.5
-  scored_at: '2026-11-28'
+  score: 32.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -61,31 +63,73 @@ apis:
   baseurl_source: declared
   description: Manage employee benefit enrollments and elections
   name: Workday Benefits Benefit Enrollments API
+  phrasing_intents:
+  - id: listBenefitEnrollments
+    intent: List employee benefit enrollments
+    question: Which employees have enrolled in a given health plan?
+  - id: createBenefitEnrollment
+    intent: Enroll an employee in a benefit plan
+    question: How do I enroll an employee in a health plan?
+  - id: getBenefitEnrollment
+    intent: Get one benefit enrollment
+    question: What coverage level did an employee pick on a specific enrollment?
+  phrasing_ops: 3
   slug: workday-benefits-benefit-enrollments-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/service
   baseurl_source: declared
   description: Manage benefit qualifying events and open enrollment
   name: Workday Benefits Benefit Events API
+  phrasing_intents:
+  - id: listBenefitEvents
+    intent: List benefit life events and open enrollment windows
+    question: What life events qualify employees for benefits changes?
+  phrasing_ops: 1
   slug: workday-benefits-benefit-events-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/service
   baseurl_source: declared
   description: Manage benefit plan definitions and configurations
   name: Workday Benefits Benefit Plans API
+  phrasing_intents:
+  - id: listBenefitPlans
+    intent: List benefit plans
+    question: What health, dental and vision plans are available to employees?
+  - id: getBenefitPlan
+    intent: Get a benefit plan
+    question: What coverage options and costs does a specific plan offer?
+  phrasing_ops: 2
   slug: workday-benefits-benefit-plans-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/service
   baseurl_source: declared
   description: Manage employee dependents and beneficiaries
   name: Workday Benefits Dependents API
+  phrasing_intents:
+  - id: listDependents
+    intent: List an employee's dependents
+    question: Who is on an employee's health insurance as a dependent?
+  - id: createDependent
+    intent: Add a dependent or beneficiary
+    question: How do I add a child or spouse as a dependent?
+  phrasing_ops: 2
   slug: workday-benefits-dependents-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/service
   baseurl_source: declared
   description: Manage individual employee benefit summaries and balances
   name: Workday Benefits Employee Benefits API
+  phrasing_intents:
+  - id: getEmployeeBenefits
+    intent: Get an employee's active benefit enrollments
+    question: Which health insurance and retirement plans is a given employee enrolled in?
+  phrasing_ops: 1
   slug: workday-benefits-employee-benefits-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/service
   baseurl_source: declared
   description: Manage time off and leave benefit plans
   name: Workday Benefits Time Off Plans API
+  phrasing_intents:
+  - id: listTimeOffPlans
+    intent: List time off and leave plans
+    question: What leave plans are available for employees to take time off?
+  phrasing_ops: 1
   slug: workday-benefits-time-off-plans-api
 - description: 'The Benefits Administration Web Service contains operations that expose Workday Human Capital Management Business Services benefits-related data: 47 SOAP operations covering benefit plans, elections, '
   name: Workday Benefits Administration Web Service (SOAP)
@@ -94,36 +138,86 @@ apis:
   baseurl_source: declared
   description: Changes for v2024.24
   name: Workday Benefits 06/15/2024 API
+  phrasing_intents:
+  - id: post202424Programs
+    intent: Create a benefit program in Workday
+    question: How do I add a partner benefit program card to the worker home screen in Workday?
+  phrasing_ops: 1
   slug: workday-benefits-06-15-2024-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/service
   baseurl_source: declared
   description: Changes for v2026.24
   name: Workday Benefits 06/15/2026 API
+  phrasing_intents:
+  - id: get202624EmployeeEnrollmentEvent
+    intent: Get the latest benefit enrollment event
+    question: What is the latest benefit enrollment event for the processing worker?
+  - id: get202624EmployeeEnrollmentEventByID
+    intent: Get a benefit enrollment event
+    question: How do I look up one enrollment event by ID?
+  - id: post202624Programs
+    intent: Create a benefit program
+    question: How do I create a new benefit program?
+  phrasing_ops: 3
   slug: workday-benefits-06-15-2026-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/service
   baseurl_source: declared
   description: Changes for v2026.26
   name: Workday Benefits 06/30/2026 API
+  phrasing_intents:
+  - id: get202626EmployeeEnrollmentEvent
+    intent: Get the latest benefit enrollment event
+    question: What is the latest benefit enrollment event the processing worker has seen?
+  - id: get202626EmployeeEnrollmentEventByID
+    intent: Get a benefit enrollment event by ID
+    question: How do I fetch one enrollment event by its ID?
+  - id: post202626Programs
+    intent: Create a benefit program
+    question: How do I create a new benefit program with a partner?
+  phrasing_ops: 3
   slug: workday-benefits-06-30-2026-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/service
   baseurl_source: declared
   description: Changes for v2026.33
   name: Workday Benefits 08/17/2026 API
+  phrasing_intents:
+  - id: get202633EmployeeEnrollmentEventByID
+    intent: Get an employee benefit enrollment event
+    question: What does a worker's active benefit enrollment event contain?
+  phrasing_ops: 1
   slug: workday-benefits-08-17-2026-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/service
   baseurl_source: declared
   description: Changes for v2023.36
   name: Workday Benefits 09/09/2023 API
+  phrasing_intents:
+  - id: post202336Programs
+    intent: Import a benefit program card
+    question: How do I post a benefits announcement card for workers?
+  phrasing_ops: 1
   slug: workday-benefits-09-09-2023-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/service
   baseurl_source: declared
   description: Processing Worker's Latest Employee Enrollment Event
   name: Workday Benefits Employee Enrollment Event API
+  phrasing_intents:
+  - id: getEmployeeEnrollmentEvent
+    intent: Get the latest benefit enrollment event
+    question: What benefits are open for enrollment right now?
+  - id: getEmployeeEnrollmentEventByID
+    intent: Get a benefit enrollment event by ID
+    question: How do I look up a specific enrollment event by its Workday ID?
+  phrasing_ops: 2
   slug: workday-benefits-employeeenrollmentevent-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/service
   baseurl_source: declared
   description: Provides the ability to import benefits program cards into Workday.
   name: Workday Benefits Programs API
+  phrasing_intents:
+  - id: postPrograms
+    intent: Create a benefit program card
+    question: How do I post a wellness event as a program card on the worker home screen?
+  phrasing_ops: 1
   slug: workday-benefits-programs-api
 artifact_total: 64
 collections:
@@ -511,7 +605,7 @@ plans:
 - name: Workday Benefits Plans Pricing
   plan_count: 0
   slug: workday-benefits-plans-pricing
-random_paper: 24
+random_paper: 10
 rate_limits:
 - limit_count: 0
   name: Workday Benefits Rate Limits
@@ -546,8 +640,8 @@ scopes:
   slug: workday-benefits-scopes
   summary_line: 1 scope · implicit/clientCredentials
 score:
-  band: developing
-  composite: 52.7
+  band: strong
+  composite: 55.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -562,9 +656,9 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 48.4
+    base: 50.94
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.75
+    uncapped: 55.29
   coverage:
     artifact_dirs: 41
     catalog_earned: 69.0
@@ -572,12 +666,12 @@ score:
     catalog_gap: 46.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.6
   facets:
     access_clarity: 38.3
     contract_governance: 31.8
     contract_quality: 46.3
-    developer_ergonomics: 54.2
+    developer_ergonomics: 66.9
     discoverability: 89.3
     operational_transparency: 42.9
   previous_composite: 52.7
@@ -597,8 +691,8 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -20,10 +20,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: three_quarters
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.4
-  scored_at: '2026-11-28'
+  score: 46.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 39
   human_in_the_loop: 0
@@ -791,6 +793,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/google-workspace-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/googleworkspace/cli
 created: '2024-01-01'
 description: A collection of productivity and collaboration tools from Google including Gmail, Drive, Calendar, Meet, and more.
 examples:
@@ -1066,7 +1072,7 @@ overview: 'Google Workspace publishes 12 API contracts, indexed on the [APIs.io]
   The Google Workspace catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Google Workspace''s developer surface includes CLI, documentation, authentication, developer console, support, pricing, engineering blog, and 63 more developer resources.'
+  Google Workspace''s developer surface includes CLI, documentation, authentication, developer console, support, pricing, engineering blog, and 64 more developer resources.'
 plans:
 - name: Google Workspace Plans Pricing
   plan_count: 4
@@ -1074,7 +1080,7 @@ plans:
 - name: Google Workspace Price Estimates
   plan_count: 0
   slug: google-workspace-price-estimates
-random_paper: 19
+random_paper: 5
 rate_limits:
 - limit_count: 4
   name: Google Workspace Rate Limits
@@ -1122,7 +1128,7 @@ scopes:
   summary_line: 6 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 73.8
+  composite: 74.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1137,9 +1143,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 70.77
+    base: 71.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 73.83
+    uncapped: 74.57
   coverage:
     artifact_dirs: 52
     catalog_earned: 85.0
@@ -1147,12 +1153,12 @@ score:
     catalog_gap: 30.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.8
   facets:
     access_clarity: 83.0
     contract_governance: 31.8
-    contract_quality: 79.3
-    developer_ergonomics: 69.6
+    contract_quality: 81.7
+    developer_ergonomics: 70.3
     discoverability: 73.3
     operational_transparency: 71.4
   needs_work:
@@ -1168,8 +1174,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 63.2
-      total: 19
+      marker_coverage: 100.0
+      total: 12
     mcp: first-party
     skills: derived
   regulatory:
@@ -1178,8 +1184,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

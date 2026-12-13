@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.8
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 30
   human_in_the_loop: 22
@@ -505,7 +507,7 @@ plans:
 - name: Bamboo Plans Pricing
   plan_count: 3
   slug: bamboo-plans-pricing
-random_paper: 15
+random_paper: 1
 rate_limits:
 - limit_count: 0
   name: Bamboo Rate Limits
@@ -539,9 +541,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 27.75
+    base: 27.73
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 24.79
+    uncapped: 24.77
   coverage:
     artifact_dirs: 18
     catalog_earned: 46.3
@@ -554,7 +556,7 @@ score:
     access_clarity: 14.9
     contract_governance: 9.8
     contract_quality: 57.7
-    developer_ergonomics: 2.4
+    developer_ergonomics: 2.3
     discoverability: 71.4
     operational_transparency: 11.9
   jurisdiction:
@@ -578,8 +580,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 5.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

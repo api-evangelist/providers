@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.6
-  scored_at: '2026-11-28'
+  score: 25.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -75,7 +77,10 @@ apis:
   description: Insurance risk scores and rating factors
   name: Verisk Risk Scoring API
   slug: verisk-risk-scoring-api
-artifact_total: 82
+- description: Programmatic interface to Touchstone Re, Verisk's (formerly AIR Worldwide) reinsurance catastrophe modeling and portfolio management platform, letting reinsurers integrate core Touchstone Re functions
+  name: Verisk Touchstone Re API
+  slug: verisk-touchstone-re-api
+artifact_total: 83
 collections:
 - collection_type: postman
   name: Verisk Insurance Analytics Catastrophe API
@@ -436,7 +441,7 @@ modified: '2026-10-06'
 name: Verisk
 nav: Providers
 network: true
-overview: 'Verisk publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Catastrophe API, Claims API, Property API, and 2 more. Tagged areas include Insurance, Analytics, Risk Management, Property Data, and Catastrophe Modeling.
+overview: 'Verisk publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Catastrophe API, Claims API, Property API, and 3 more. Tagged areas include Insurance, Analytics, Risk Management, Property Data, and Catastrophe Modeling.
 
 
   The Verisk catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
@@ -447,7 +452,7 @@ plans:
 - name: Verisk Plans Pricing
   plan_count: 1
   slug: verisk-plans-pricing
-random_paper: 10
+random_paper: 16
 rate_limits:
 - limit_count: 1
   name: Verisk Rate Limits
@@ -490,14 +495,14 @@ rules:
   slug: verisk-spectral-rules
 score:
   band: developing
-  composite: 43.5
+  composite: 45.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.05
+      contribution: -0.51
       facet: regulatory
       mean: 16.6
-      score: 9.6
+      score: 13.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -505,9 +510,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 45.25
+    base: 46.68
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.49
+    uncapped: 45.47
   coverage:
     artifact_dirs: 31
     catalog_earned: 65.0
@@ -515,12 +520,12 @@ score:
     catalog_gap: 50.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.0
   facets:
-    access_clarity: 12.8
+    access_clarity: 21.3
     contract_governance: 31.8
     contract_quality: 74.5
-    developer_ergonomics: 55.4
+    developer_ergonomics: 54.1
     discoverability: 60.7
     operational_transparency: 23.8
   previous_composite: 43.5
@@ -539,9 +544,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 9.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 13.2
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

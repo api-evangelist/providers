@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 35.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 166
   human_in_the_loop: 4
@@ -1073,7 +1075,7 @@ plans:
 - name: Bitbucket Price Estimates
   plan_count: 0
   slug: bitbucket-price-estimates
-random_paper: 21
+random_paper: 5
 rate_limits:
 - limit_count: 5
   name: Bitbucket Rate Limits
@@ -1121,14 +1123,14 @@ scopes:
   summary_line: 26 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 72.6
+  composite: 72.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.2
+      contribution: 4.5
       facet: regulatory
       mean: 15.1
-      score: 43.1
+      score: 45.1
       weight: 0.15
     - against: peer mean
       contribution: 9.29
@@ -1136,9 +1138,9 @@ score:
       mean: 7.06
       score: 100.0
       weight: 0.1
-    base: 59.07
+    base: 59.13
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 72.57
+    uncapped: 72.93
   coverage:
     artifact_dirs: 34
     catalog_earned: 81.0
@@ -1146,12 +1148,12 @@ score:
     catalog_gap: 34.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.0
   facets:
-    access_clarity: 87.2
+    access_clarity: 91.5
     contract_governance: 27.3
     contract_quality: 74.5
-    developer_ergonomics: 42.4
+    developer_ergonomics: 38.4
     discoverability: 66.1
     operational_transparency: 35.7
   jurisdiction:
@@ -1159,7 +1161,7 @@ score:
     countries:
     - australia
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 72.6
+  previous_composite: 71.9
   provenance:
     agentic_access: derived
     contracts:
@@ -1172,9 +1174,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 43.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 45.1
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

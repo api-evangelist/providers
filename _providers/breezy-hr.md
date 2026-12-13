@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: platform
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,7 +34,8 @@ agent_readiness:
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: distinct
+    operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,15 +44,10 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.4
-  scored_at: '2026-11-28'
-api_count: 3
+  score: 22.6
+  scored_at: '2026-12-12'
+api_count: 2
 apis:
-- baseURL: https://api.breezy.hr
-  baseurl_source: spec
-  description: Breezy HR provides a hiring software API documented at the Guides page.
-  name: Breezy HR API
-  slug: breezy-hr-api
 - baseURL: https://api.breezy.hr
   baseurl_source: declared
   description: The Breezy HR API API from Breezy HR — 1 operation(s) for breezy hr api.
@@ -61,7 +58,7 @@ apis:
   description: The Sign In API from Breezy HR — 1 operation(s) for sign in.
   name: Breezy HR Sign In API
   slug: breezy-hr-sign-in-api
-artifact_total: 12
+artifact_total: 11
 asyncapis:
 - description: ''
   name: Breezy Hr Webhooks
@@ -225,7 +222,7 @@ modified: '2026-10-14'
 name: Breezy HR
 nav: Providers
 network: true
-overview: 'Breezy HR is listed with 3 APIs on the [APIs.io](https://apis.io/) network, including Breezy HR API, Sign In API, and 1 more. Tagged areas include Hiring, Applicant Tracking, Recruiting, Software-as-a-Service, and Human Resources.
+overview: 'Breezy HR is listed with 2 APIs on the [APIs.io](https://apis.io/) network: Breezy HR API and Sign In API. Tagged areas include Hiring, Applicant Tracking, Recruiting, Software-as-a-Service, and Human Resources.
 
 
   The Breezy HR catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
@@ -239,7 +236,7 @@ plans:
 - name: Breezy HR Price Estimates
   plan_count: 0
   slug: breezy-hr-price-estimates
-random_paper: 10
+random_paper: 24
 rate_limits:
 - limit_count: 1
   name: Breezy HR Rate Limits
@@ -259,7 +256,7 @@ rules:
   slug: breezy-hr-rules
 score:
   band: developing
-  composite: 51.0
+  composite: 50.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -274,23 +271,23 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 50.15
+    base: 49.44
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.04
+    uncapped: 50.33
   coverage:
     artifact_dirs: 29
-    catalog_earned: 62.5
+    catalog_earned: 64.5
     catalog_earned_first_party: 20.0
-    catalog_gap: 52.5
+    catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.7
   facets:
     access_clarity: 91.5
     contract_governance: 31.8
-    contract_quality: 20.9
-    developer_ergonomics: 40.5
-    discoverability: 82.1
+    contract_quality: 21.1
+    developer_ergonomics: 34.9
+    discoverability: 85.7
     operational_transparency: 50.0
   previous_composite: 51.0
   provenance:
@@ -311,8 +308,8 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 29.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

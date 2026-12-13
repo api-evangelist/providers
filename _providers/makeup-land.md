@@ -30,7 +30,7 @@ agent_readiness:
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: verified
+    event_surface_described: true
     idempotency: verified
     markdown_negotiation: na
     mcp_server: documented
@@ -43,11 +43,10 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 44.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 api_count: 1
 apis:
 - description: Remote Model Context Protocol server at https://makeup.land/api/mcp — Streamable HTTP, stateless, protocol revision 2025-06-18. initialize and tools/list answer anonymously; 8 read-only tools (list_pr
@@ -306,7 +305,7 @@ modified: '2026-09-19'
 name: makeup.land
 nav: Providers
 network: true
-overview: 'makeup.land publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Brands API, Cart API, Customers API, and 8 more. Tagged areas include Cosmetics, Beauty, Retail, E-Commerce, and Shopping.
+overview: 'makeup.land publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Brands API, Cart API, Customers API, and 8 more. Tagged areas include Cosmetics, Beauty, Retail, E-Commerce, and Shopping.
 
 
   The makeup.land catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
@@ -342,7 +341,7 @@ scopes:
   summary_line: 5 scopes
 score:
   band: strong
-  composite: 59.4
+  composite: 58.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -357,11 +356,11 @@ score:
       mean: 7.06
       score: 72.2
       weight: 0.1
-    base: 51.43
+    base: 50.93
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.45
+    uncapped: 58.95
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 33
     catalog_earned: 61.5
     catalog_earned_first_party: 20.0
     catalog_gap: 53.5
@@ -371,7 +370,7 @@ score:
   facets:
     access_clarity: 42.6
     contract_governance: 31.8
-    contract_quality: 61.3
+    contract_quality: 59.3
     developer_ergonomics: 42.3
     discoverability: 85.0
     operational_transparency: 52.4
@@ -383,7 +382,7 @@ score:
     regions:
     - mena
     - middle-east
-  previous_composite: 59.4
+  previous_composite: 58.9
   provenance:
     conformance: first-party
     contracts:
@@ -399,8 +398,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 29.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: true

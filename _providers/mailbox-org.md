@@ -29,18 +29,17 @@ agent_readiness:
     mcp_server: false
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.8
-  scored_at: '2026-11-28'
+  score: 27.2
+  scored_at: '2026-11-21'
 api_count: 2
 apis:
 - description: Mailbox provides an email and collaboration API documented at the welcome page.
@@ -174,7 +173,7 @@ overview: 'mailbox.org is listed with 2 APIs on the [APIs.io](https://apis.io/) 
 
 
   mailbox.org''s developer surface includes documentation, support, engineering blog, and 16 more developer resources.'
-random_paper: 3
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -190,7 +189,7 @@ rules:
   slug: mailbox-org-rules
 score:
   band: emerging
-  composite: 25.4
+  composite: 24.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -199,9 +198,9 @@ score:
       mean: 15.1
       score: 22.5
       weight: 0.15
-    base: 24.25
+    base: 23.7
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.36
+    uncapped: 24.81
   coverage:
     artifact_dirs: 20
     catalog_earned: 51.8
@@ -213,7 +212,7 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 22.4
+    contract_quality: 20.2
     developer_ergonomics: 26.2
     discoverability: 76.8
     operational_transparency: 23.8
@@ -223,7 +222,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 25.4
+  previous_composite: 24.8
   provenance:
     conformance: derived
     contracts:
@@ -238,8 +237,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: false

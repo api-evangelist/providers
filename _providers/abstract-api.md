@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 36.8
-  scored_at: '2026-11-28'
+  score: 34.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -60,62 +62,161 @@ apis:
   baseurl_source: declared
   description: VAT number validation and rate lookup
   name: Abstract API VAT Validation API
+  phrasing_intents:
+  - id: validateVATNumber
+    intent: Validate a VAT number and company
+    question: Is this VAT number valid and which company does it belong to?
+  - id: getVATRates
+    intent: Look up a country's VAT rates
+    question: What VAT rates apply in a given country?
+  - id: calculateVAT
+    intent: Calculate VAT-inclusive or VAT-exclusive price
+    question: How much is a given amount including VAT in a country?
+  phrasing_ops: 3
   slug: abstract-api-vat-validation-api
 - baseURL: https://avatars.abstractapi.com/v1/
   baseurl_source: declared
   description: The Abstract Avatars API API from Abstract API — 1 operation(s) for abstract avatars api.
   name: Abstract API Abstract Avatars API
+  phrasing_intents:
+  - id: getAvatar
+    intent: Generate an avatar image from a name
+    question: How do I get a square avatar image with someone's initials?
+  - id: postAvatar
+    intent: Generate an avatar image from a name (POST)
+    question: Can I send the name in a POST body instead of the query string?
+  phrasing_ops: 2
   slug: abstract-api-abstract-avatars-api-api
 - baseURL: https://vat.abstractapi.com/v1
   baseurl_source: contract
   description: The Calculate API from Abstract API — 1 operation(s) for calculate.
   name: Abstract API Calculate API
+  phrasing_intents:
+  - id: getCalculateVat
+    intent: Calculate VAT for an amount (GET)
+    question: How much VAT applies to a price in a given country?
+  - id: postCalculateVat
+    intent: Calculate VAT for an amount (POST)
+    question: Can I send VAT calculation parameters in a JSON body?
+  phrasing_ops: 2
   slug: abstract-api-calculate-api
 - baseURL: https://vat.abstractapi.com/v1
   baseurl_source: contract
   conformant_ops: 1
   description: The Categories API from Abstract API — 1 operation(s) for categories.
   name: Abstract API Categories API
+  phrasing_intents:
+  - id: getVatCategories
+    intent: List VAT rates and categories for a country
+    question: What VAT rates apply in a given country?
+  - id: postVatCategories
+    intent: List VAT rates and categories for a country (POST)
+    question: Can I POST the country code to get VAT categories?
+  phrasing_ops: 2
   slug: abstract-api-categories-api
 - baseURL: https://exchange-rates.abstractapi.com/v1
   baseurl_source: contract
   description: The Convert API from Abstract API — 1 operation(s) for convert.
   name: Abstract API Convert API
+  phrasing_intents:
+  - id: getConvertExchangeRate
+    intent: Convert an amount between currencies
+    question: How many US dollars is 100 euros worth today?
+  - id: postConvertExchangeRate
+    intent: Convert an amount between currencies (POST)
+    question: Can I send a currency conversion request in a JSON body?
+  phrasing_ops: 2
   slug: abstract-api-convert-api
 - baseURL: https://timezone.abstractapi.com/v1
   baseurl_source: contract
   description: The Convert Time API from Abstract API — 1 operation(s) for convert time.
   name: Abstract API Convert Time API
+  phrasing_intents:
+  - id: getConvertTime
+    intent: Convert a time between two locations (GET)
+    question: What time is it in Paris right now compared with New York?
+  - id: postConvertTime
+    intent: Convert a time between two locations (POST)
+    question: Can I post a time conversion request instead of using query parameters?
+  phrasing_ops: 2
   slug: abstract-api-convert-time-api
 - baseURL: https://timezone.abstractapi.com/v1
   baseurl_source: contract
   description: The Current Time API from Abstract API — 1 operation(s) for current time.
   name: Abstract API Current Time API
+  phrasing_intents:
+  - id: getCurrentTime
+    intent: Get the current time and timezone for a location
+    question: What time is it right now in a city or country?
+  - id: postCurrentTime
+    intent: Get the current time and timezone for a location (POST)
+    question: Can I send a location in a JSON body to get its current time?
+  phrasing_ops: 2
   slug: abstract-api-current-time-api
 - baseURL: https://exchange-rates.abstractapi.com/v1
   baseurl_source: contract
   description: The Historical API from Abstract API — 1 operation(s) for historical.
   name: Abstract API Historical API
+  phrasing_intents:
+  - id: getHistoricalExchangeRates
+    intent: Get historical exchange rates for a base currency
+    question: What were the exchange rates for USD on a past date?
+  - id: postHistoricalExchangeRates
+    intent: Get historical exchange rates via POST
+    question: Can I send a historical rate request in a JSON body?
+  phrasing_ops: 2
   slug: abstract-api-historical-api
 - baseURL: https://exchange-rates.abstractapi.com/v1
   baseurl_source: contract
   description: The Live API from Abstract API — 1 operation(s) for live.
   name: Abstract API Live API
+  phrasing_intents:
+  - id: getLiveExchangeRates
+    intent: Get live exchange rates for a base currency
+    question: What is the latest exchange rate from USD to EUR?
+  - id: postLiveExchangeRates
+    intent: Post a base currency for live exchange rates
+    question: Can I send a base currency in a JSON body to get live rates?
+  phrasing_ops: 2
   slug: abstract-api-live-api
 - baseURL: https://images.abstractapi.com/v1
   baseurl_source: contract
   description: The Upload API from Abstract API — 1 operation(s) for upload.
   name: Abstract API Upload API
+  phrasing_intents:
+  - id: getImageUploadOptions
+    intent: Get image upload processing options
+    question: What compression and quality options does the image upload endpoint accept?
+  - id: postImageUpload
+    intent: Compress, convert and resize an uploaded image
+    question: How do I compress and resize an image in one upload request?
+  phrasing_ops: 2
   slug: abstract-api-upload-api
 - baseURL: https://images.abstractapi.com/v1
   baseurl_source: contract
   description: The Url API from Abstract API — 1 operation(s) for url.
   name: Abstract API URL API
+  phrasing_intents:
+  - id: getImageFromUrl
+    intent: Compress and convert an image from a URL
+    question: How do I compress an image hosted on a public URL?
+  - id: postImageFromUrl
+    intent: Resize, compress and convert an image from a URL
+    question: How do I resize an image from a URL in one request?
+  phrasing_ops: 2
   slug: abstract-api-url-api
 - baseURL: https://vat.abstractapi.com/v1
   baseurl_source: contract
   description: The Validate API from Abstract API — 1 operation(s) for validate.
   name: Abstract API Validate API
+  phrasing_intents:
+  - id: getValidateVat
+    intent: Validate a VAT number
+    question: Is this VAT number valid?
+  - id: postValidateVat
+    intent: Validate a VAT number (POST)
+    question: Can I send a VAT number to validate in a POST body?
+  phrasing_ops: 2
   slug: abstract-api-validate-api
 arazzos:
 - description: Enrich a company by domain, screenshot its site, and generate a name avatar.
@@ -1119,7 +1220,7 @@ plans:
 - name: Abstract API Price Estimates
   plan_count: 0
   slug: abstract-api-price-estimates
-random_paper: 15
+random_paper: 7
 rate_limits:
 - limit_count: 5
   name: Abstract API Rate Limits
@@ -1150,7 +1251,7 @@ rules:
   slug: abstract-api-spectral-rules
 score:
   band: strong
-  composite: 62.6
+  composite: 62.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1165,9 +1266,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 62.01
+    base: 61.67
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.56
+    uncapped: 62.22
   coverage:
     artifact_dirs: 43
     catalog_earned: 96.0
@@ -1175,12 +1276,12 @@ score:
     catalog_gap: 19.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.4
   facets:
     access_clarity: 78.7
     contract_governance: 45.5
     contract_quality: 52.1
-    developer_ergonomics: 72.6
+    developer_ergonomics: 70.9
     discoverability: 80.0
     operational_transparency: 40.5
   needs_work:
@@ -1206,8 +1307,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

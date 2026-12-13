@@ -12,6 +12,6 @@ layout: provider
 name: dendra
 nav: Providers
 network: true
-random_paper: 24
+random_paper: 6
 slug: dendra
 ---

@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.0
-  scored_at: '2026-11-28'
+  score: 34.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 92
   human_in_the_loop: 4
@@ -59,21 +61,107 @@ apis:
   baseurl_source: declared
   description: The Amazon Storage Gateway REST API API from Amazon Storage Gateway — 1 operation(s) for amazon storage gateway rest api.
   name: Amazon Storage Gateway Amazon Storage Gateway REST API
+  phrasing_intents:
+  - id: ActivateGateway
+    intent: Activate a storage gateway
+    question: How do I activate a gateway I deployed on my host?
+  - id: ListVolumes
+    intent: List iSCSI volumes of a gateway
+    question: Which iSCSI volumes does my gateway have?
+  - id: CreateNFSFileShare
+    intent: Create an NFS file share on an S3 File Gateway
+    question: How do I create an NFS file share on an S3 File Gateway?
+  - id: ListGateways
+    intent: List gateways in an account
+    question: What gateways does my account own in this region?
+  - id: DescribeGatewayInformation
+    intent: Get a gateway's metadata
+    question: What is the status, timezone and software version of my gateway?
+  phrasing_ops: 5
   slug: amazon-storage-gateway-amazon-storage-gateway-rest-api-api
 - baseURL: https://storagegateway.amazonaws.com
   baseurl_source: declared
   description: The AWS Storage Gateway API from Amazon Storage Gateway — 90 operation(s) for aws storage gateway.
   name: Amazon Storage Gateway AWS Storage Gateway API
+  phrasing_intents:
+  - id: ActivateGateway
+    intent: Activate a storage gateway
+    question: How do I activate a gateway I deployed on my host?
+  - id: AssignTapePool
+    intent: Archive a tape to a tape pool
+    question: How do I archive a virtual tape to a tape pool for long-term storage?
+  - id: JoinDomain
+    intent: Join a file gateway to an Active Directory domain
+    question: How do I add a file gateway to my Active Directory domain?
+  - id: NotifyWhenUploaded
+    intent: Notify me when file share uploads complete
+    question: How do I get an EventBridge notification when all files on a file share have been uploaded?
+  - id: RefreshCache
+    intent: Refresh a file share's cached inventory
+    question: How do I refresh the cached object inventory of a file share?
+  - id: RetrieveTapeArchive
+    intent: Retrieve an archived tape to a gateway
+    question: How do I retrieve a virtual tape from the virtual tape shelf to a gateway?
+  - id: RetrieveTapeRecoveryPoint
+    intent: Retrieve a virtual tape's recovery point
+    question: How do I recover a virtual tape to a gateway from its recovery point?
+  - id: ShutdownGateway
+    intent: Shut down a gateway
+    question: How do I shut down a tape or volume gateway?
+  phrasing_ops: 90
   slug: amazon-storage-gateway-aws-storage-gateway-api
 - baseURL: https://storagegateway.amazonaws.com
   baseurl_source: declared
   description: The Storage Gateway Cache Report API from Amazon Storage Gateway — 5 operation(s) for storage gateway cache report.
   name: Amazon Storage Gateway Storage Gateway Cache Report API
+  phrasing_intents:
+  - id: CancelCacheReport
+    intent: Cancel a cache report in progress
+    question: How do I stop a cache report that's still generating?
+  - id: DeleteCacheReport
+    intent: Delete a completed cache report
+    question: How do I remove a cache report from Storage Gateway?
+  - id: DescribeCacheReport
+    intent: Describe a cache report
+    question: What is the status and progress of a cache report?
+  - id: ListCacheReports
+    intent: List cache reports
+    question: Which cache reports exist for my file shares?
+  - id: StartCacheReport
+    intent: Start a cache report for a file share
+    question: How do I generate a report of files cached by my S3 File Gateway?
+  phrasing_ops: 5
   slug: amazon-storage-gateway-cache-report-api
 - baseURL: https://storagegateway.amazonaws.com
   baseurl_source: declared
   description: The Storage Gateway Operations API from Amazon Storage Gateway — 1 operation(s) for storage gateway operations.
   name: Amazon Storage Gateway Storage Gateway Operations API
+  phrasing_intents:
+  - id: ActivateGateway
+    intent: Activate a Storage Gateway
+    question: How do I activate a gateway I deployed on my host?
+  - id: AssignTapePool
+    intent: Archive a tape to a pool
+    question: How do I archive a tape to a tape pool so it goes into S3?
+  - id: EvictFilesFailingUpload
+    intent: Clean the cache of files failing upload
+    question: How do I clear cached file entries that are failing to upload to S3?
+  - id: JoinDomain
+    intent: Add a file gateway to an Active Directory domain
+    question: How do I add my SMB file gateway to a domain?
+  - id: NotifyWhenUploaded
+    intent: Notify when file share uploads finish
+    question: How do I get notified through EventBridge when all files on a file share have been uploaded?
+  - id: RefreshCache
+    intent: Refresh a file share's cached object inventory
+    question: How do I refresh the cached inventory of objects on a file share?
+  - id: RetrieveTapeArchive
+    intent: Retrieve an archived tape to a gateway
+    question: How do I retrieve an archived virtual tape from the virtual tape shelf to a gateway?
+  - id: RetrieveTapeRecoveryPoint
+    intent: Retrieve a tape recovery point
+    question: How do I recover a virtual tape to a gateway from a recovery point?
+  phrasing_ops: 9
   slug: amazon-storage-gateway-operations-api
 artifact_total: 882
 collections:
@@ -2951,7 +3039,7 @@ plans:
 - name: Amazon Storage Gateway Plans Pricing
   plan_count: 2
   slug: amazon-storage-gateway-plans-pricing
-random_paper: 11
+random_paper: 7
 rate_limits:
 - limit_count: 5
   name: Amazon Storage Gateway Rate Limits
@@ -2994,7 +3082,7 @@ rules:
   slug: amazon-storage-gateway-spectral-rules
 score:
   band: exemplar
-  composite: 72.4
+  composite: 73.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -3009,22 +3097,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 70.12
+    base: 70.81
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 72.44
+    uncapped: 73.13
   coverage:
-    artifact_dirs: 45
+    artifact_dirs: 46
     catalog_earned: 83.0
     catalog_earned_first_party: 8.0
     catalog_gap: 32.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.7
   facets:
     access_clarity: 89.4
     contract_governance: 31.8
-    contract_quality: 80.6
-    developer_ergonomics: 72.6
+    contract_quality: 82.8
+    developer_ergonomics: 73.3
     discoverability: 91.1
     operational_transparency: 35.7
   jurisdiction:
@@ -3039,8 +3127,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 66.7
-      total: 6
+      marker_coverage: 100.0
+      total: 4
     mcp: derived
   regulatory:
     applies: true
@@ -3048,8 +3136,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

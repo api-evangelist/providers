@@ -21,6 +21,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -44,7 +46,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -231,7 +233,7 @@ apis:
     question: What does the USPHL influenza report say about the 2019 and 2020 outbreaks?
   phrasing_ops: 3
   slug: disease-sh-influenza-cdc-api
-artifact_total: 83
+artifact_total: 116
 collections:
 - collection_type: open
   name: 'disease.sh Docs - An open API for disease-related statistics COVID-19: Apple API'
@@ -261,6 +263,51 @@ collections:
   name: 'disease.sh Docs - An open API for disease-related statistics COVID-19: Apple Influenza: CDC API'
   slug: open-disease-sh-influenza-cdc-api
 common:
+- group: design
+  href: https://artifacts.apis.io/disease-sh/rules/disease-sh-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/disease-sh-rules.yml
+- group: design
+  href: https://artifacts.apis.io/disease-sh/rules/disease-sh-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/disease-sh-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/disease-sh/json-ld/disease-sh-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/disease-sh-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/disease-sh/vocabulary/disease-sh-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/disease-sh-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/disease-sh/data-model/disease-sh-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/disease-sh-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/disease-sh/conformance/disease-sh-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/disease-sh-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/disease-sh/overlays/disease-sh-covid-19-apple-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/disease-sh-covid-19-apple-api-phrasing-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/disease-sh/hosts/disease-sh-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/disease-sh-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/disease-sh/vendors/disease-sh-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/disease-sh-vendors.yml
 - group: other
   href: https://artifacts.apis.io/disease-sh/capabilities/disease-sh-capability-edges.yml
   title: ''
@@ -271,11 +318,6 @@ common:
   title: ''
   type: Plans
   url: plans/plans.yml
-- group: operate
-  href: https://artifacts.apis.io/disease-sh/rate-limits/rate-limits.yml
-  title: ''
-  type: RateLimits
-  url: rate-limits/rate-limits.yml
 - group: commercial
   href: https://artifacts.apis.io/disease-sh/finops/finops.yml
   title: ''
@@ -303,14 +345,6 @@ common:
   title: ''
   type: Documentation
   url: https://disease.sh/docs/
-- group: docs
-  title: ''
-  type: OpenAPI
-  url: https://raw.githubusercontent.com/disease-sh/API/master/public/apidocs/swagger_v3.json
-- group: commercial
-  title: ''
-  type: TermsOfService
-  url: https://disease.sh/tos
 created: '2026-06-13'
 description: disease.sh is an open API providing reliable global disease statistics, including COVID-19 worldwide and country-level data, US state breakdowns, historical case counts, vaccine and therapeutic coverage, influenza outbreak data from the CDC, and mobility metrics from Apple and government sources. The API is completely free to use, requires no authentication, and supports CORS for browser-based integrations.
 examples:
@@ -444,6 +478,99 @@ json_schemas:
 - name: covidStates
   property_count: 0
   slug: covidStates
+- name: covidAll
+  property_count: 20
+  slug: disease-sh-covid-all
+- name: covidAppleCountries
+  property_count: 0
+  slug: disease-sh-covid-apple-countries
+- name: covidAppleData
+  property_count: 3
+  slug: disease-sh-covid-apple-data
+- name: covidAppleSubregions
+  property_count: 2
+  slug: disease-sh-covid-apple-subregions
+- name: covidContinent
+  property_count: 20
+  slug: disease-sh-covid-continent
+- name: covidContinents
+  property_count: 0
+  slug: disease-sh-covid-continents
+- name: covidCountries
+  property_count: 0
+  slug: disease-sh-covid-countries
+- name: covidCountry
+  property_count: 23
+  slug: disease-sh-covid-country
+- name: covidGov
+  property_count: 0
+  slug: disease-sh-covid-gov
+- name: covidHistoricalAll
+  property_count: 3
+  slug: disease-sh-covid-historical-all
+- name: covidHistoricalCountry
+  property_count: 3
+  slug: disease-sh-covid-historical-country
+- name: covidHistoricalProvince
+  property_count: 3
+  slug: disease-sh-covid-historical-province
+- name: covidHistorical
+  property_count: 0
+  slug: disease-sh-covid-historical
+- name: covidHistoricalUSCounty
+  property_count: 0
+  slug: disease-sh-covid-historical-uscounty
+- name: covidJHUCountries
+  property_count: 6
+  slug: disease-sh-covid-jhucountries
+- name: covidNYTCounty
+  property_count: 0
+  slug: disease-sh-covid-nytcounty
+- name: covidNYTState
+  property_count: 0
+  slug: disease-sh-covid-nytstate
+- name: covidNYTUSA
+  property_count: 0
+  slug: disease-sh-covid-nytusa
+- name: covidState
+  property_count: 12
+  slug: disease-sh-covid-state
+- name: influenzaILINet
+  property_count: 3
+  slug: disease-sh-influenza-ilinet
+- name: influenzaUSCL
+  property_count: 3
+  slug: disease-sh-influenza-uscl
+- name: influenzaUSPHL
+  property_count: 3
+  slug: disease-sh-influenza-usphl
+- name: therapeutics
+  property_count: 4
+  slug: disease-sh-therapeutics
+- name: vaccineCountriesCoverage
+  property_count: 0
+  slug: disease-sh-vaccine-countries-coverage
+- name: vaccineCountryCoverage
+  property_count: 2
+  slug: disease-sh-vaccine-country-coverage
+- name: vaccineCoverage
+  property_count: 0
+  slug: disease-sh-vaccine-coverage
+- name: vaccineStateCoverage
+  property_count: 2
+  slug: disease-sh-vaccine-state-coverage
+- name: vaccineStatesCoverage
+  property_count: 0
+  slug: disease-sh-vaccine-states-coverage
+- name: vaccines
+  property_count: 4
+  slug: disease-sh-vaccines
+- name: variantsCountriesECDC
+  property_count: 0
+  slug: disease-sh-variants-countries-ecdc
+- name: variantsECDC
+  property_count: 0
+  slug: disease-sh-variants-ecdc
 - name: fullVaccineTimeline
   property_count: 0
   slug: fullVaccineTimeline
@@ -504,6 +631,10 @@ jsonld:
   name: context Context
   property_count: 18
   slug: context
+- class_count: 25
+  name: Disease Sh Context
+  property_count: 64
+  slug: disease-sh-context
 layout: provider
 modified: '2026-06-13'
 name: disease.sh
@@ -512,15 +643,15 @@ network: true
 overview: 'disease.sh publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including COVID-19: Apple API, COVID-19: Government API, COVID-19: JHUCSSE API, and 6 more. Tagged areas include COVID-19, Disease, Health, Epidemiology, and Influenza.
 
 
-  The disease.sh catalog on APIs.io includes 2 JSON-LD contexts and 1 Spectral governance ruleset.
+  The disease.sh catalog on APIs.io includes 3 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  disease.sh''s developer surface includes GitHub presence, documentation, and 9 more developer resources.'
+  disease.sh''s developer surface includes GitHub presence, documentation, and 15 more developer resources.'
 plans:
 - name: Plans
   plan_count: 1
   slug: plans
-random_paper: 10
+random_paper: 18
 rate_limits:
 - limit_count: 0
   name: Rate Limits
@@ -537,9 +668,21 @@ rules:
     info: 2
     warn: 3
   slug: disease-sh-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 83
+  extends:
+  - spectral:oas
+  name: disease.sh API Rules
+  rule_count: 42
+  severity_counts:
+    error: 36
+    hint: 0
+    info: 1
+    warn: 5
+  slug: disease-sh-rules
 score:
-  band: emerging
-  composite: 22.6
+  band: thin
+  composite: 26.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -548,40 +691,42 @@ score:
       mean: 12.1
       score: 3.9
       weight: 0.15
-    base: 23.82
+    base: 27.47
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 22.59
+    uncapped: 26.24
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 50.3
+    artifact_dirs: 28
+    catalog_earned: 64.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 64.8
+    catalog_gap: 50.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.6
   facets:
     access_clarity: 4.3
-    contract_governance: 9.8
-    contract_quality: 50.6
-    developer_ergonomics: 9.5
+    contract_governance: 22.0
+    contract_quality: 59.5
+    developer_ergonomics: 9.3
     discoverability: 66.1
     operational_transparency: 4.8
   previous_composite: 22.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 100.0
       total: 9
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
     score: 3.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
@@ -603,5 +748,6 @@ tags:
 - Vaccines
 - Open Data
 - Public Health
+- Public APIs
 website: https://disease.sh/
 ---

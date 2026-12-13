@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.7
-  scored_at: '2026-11-28'
+  score: 25.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -62,64 +64,198 @@ apis:
   baseurl_source: declared
   description: The Branches API from Codecov — 2 operation(s) for branches.
   name: Codecov Branches API
+  phrasing_intents:
+  - id: repos_branches_list
+    intent: List a repository's branches
+    question: Which branches exist in my repository?
+  - id: repos_branches_retrieve
+    intent: Get a branch's details
+    question: What commit is the head of a specific branch?
+  phrasing_ops: 2
   slug: codecov-branches-api
 - baseURL: https://api.codecov.io/api/v2/
   baseurl_source: declared
   description: The Commits API from Codecov — 3 operation(s) for commits.
   name: Codecov Commits API
+  phrasing_intents:
+  - id: repos_commits_list
+    intent: List a repository's commits
+    question: How do I see every commit pushed to a repo?
+  - id: repos_commits_retrieve
+    intent: Get a single commit
+    question: What are the details of one commit by its SHA?
+  - id: repos_commits_uploads_list
+    intent: List uploads for a commit
+    question: Which coverage uploads were sent for a particular commit?
+  phrasing_ops: 3
   slug: codecov-commits-api
 - baseURL: https://api.codecov.io/api/v2/
   baseurl_source: declared
   description: The Comparison API from Codecov — 6 operation(s) for comparison.
   name: Codecov Comparison API
+  phrasing_intents:
+  - id: repos_compare_retrieve
+    intent: Compare two commits or a pull request
+    question: How do I compare two commits in a pull request?
+  - id: repos_compare_components_retrieve
+    intent: Compare coverage components
+    question: How do I compare coverage components between two commits?
+  - id: repos_compare_file_retrieve
+    intent: Compare a single file
+    question: How do I compare one file between two commits?
+  - id: repos_compare_flags_retrieve
+    intent: Compare coverage flags
+    question: How do I compare coverage flags between two commits?
+  - id: repos_compare_impacted_files_retrieve
+    intent: List files affected by a change
+    question: Which files were touched by a pull request?
+  - id: repos_compare_segments_retrieve
+    intent: Compare only changed segments of a file
+    question: Can I see only the changed lines of a file, not the whole file?
+  phrasing_ops: 6
   slug: codecov-comparison-api
 - baseURL: https://api.codecov.io/api/v2/
   baseurl_source: declared
   description: The Components API from Codecov — 1 operation(s) for components.
   name: Codecov Components API
+  phrasing_intents:
+  - id: repos_components_list
+    intent: List coverage components for a repo
+    question: What coverage components exist for a repository?
+  phrasing_ops: 1
   slug: codecov-components-api
 - baseURL: https://api.codecov.io/api/v2/
   baseurl_source: declared
   description: The Coverage API from Codecov — 5 operation(s) for coverage.
   name: Codecov Coverage API
+  phrasing_intents:
+  - id: repos_coverage_list
+    intent: Get a coverage trend over time
+    question: How has my coverage trended over the last month?
+  - id: repos_file_report_retrieve
+    intent: Get coverage for one file
+    question: How much of a single file is covered by my tests?
+  - id: repos_report_retrieve
+    intent: Get line-by-line coverage for a commit
+    question: How do I see which lines hit, missed or partially hit in my code?
+  - id: repos_report_tree_retrieve
+    intent: Get a hierarchical coverage report
+    question: Can I see coverage totals rolled up by folder?
+  - id: repos_totals_retrieve
+    intent: Get coverage totals for a commit
+    question: What is my overall coverage percentage for a commit?
+  phrasing_ops: 5
   slug: codecov-coverage-api
 - baseURL: https://api.codecov.io/api/v2/
   baseurl_source: declared
   description: The Evaluations API from Codecov — 2 operation(s) for evaluations.
   name: Codecov Evaluations API
+  phrasing_intents:
+  - id: repos_evals_compare_retrieve
+    intent: Compare test evaluations between commits
+    question: How do I compare test coverage evaluations between two commits?
+  - id: repos_evals_summary_retrieve
+    intent: Summarize test evaluations for a commit
+    question: What does the evaluation summary look like for a specific commit?
+  phrasing_ops: 2
   slug: codecov-evaluations-api
 - baseURL: https://api.codecov.io/api/v2/
   baseurl_source: declared
   description: The Flags API from Codecov — 2 operation(s) for flags.
   name: Codecov Flags API
+  phrasing_intents:
+  - id: repos_flags_list
+    intent: List flags on a repository
+    question: What flags are set up on my repository?
+  - id: repos_flags_coverage_list
+    intent: Get a flag's coverage trend
+    question: How has a flag's coverage changed over time?
+  phrasing_ops: 2
   slug: codecov-flags-api
 - baseURL: https://api.codecov.io/api/v2/
   baseurl_source: declared
   description: The Pulls API from Codecov — 2 operation(s) for pulls.
   name: Codecov Pulls API
+  phrasing_intents:
+  - id: repos_pulls_list
+    intent: List a repository's pull requests
+    question: What pull requests have been opened against a repository?
+  - id: repos_pulls_retrieve
+    intent: Get a pull request
+    question: How do I see the details of one pull request?
+  phrasing_ops: 2
   slug: codecov-pulls-api
 - baseURL: https://api.codecov.io/api/v2/
   baseurl_source: declared
   description: The Repos API from Codecov — 3 operation(s) for repos.
   name: Codecov Repos API
+  phrasing_intents:
+  - id: repos_list
+    intent: List a user's repositories
+    question: Which repositories does a user have on a Git service?
+  - id: repos_retrieve
+    intent: Get a repository's details
+    question: What are the details of one repository?
+  - id: repos_config_retrieve
+    intent: Get a repository's configuration
+    question: What configuration does a repository use?
+  phrasing_ops: 3
   slug: codecov-repos-api
 - baseURL: https://api.codecov.io/api/v2/
   baseurl_source: declared
   description: The Test Analytics API from Codecov — 1 operation(s) for test analytics.
   name: Codecov Test Analytics API
+  phrasing_intents:
+  - id: repos_test_analytics_list
+    intent: List a repository's test analytics
+    question: Which tests in my repository take the longest to run?
+  phrasing_ops: 1
   slug: codecov-test-analytics-api
 - baseURL: https://api.codecov.io/api/v2/
   baseurl_source: declared
   description: The Test Results API from Codecov — 2 operation(s) for test results.
   name: Codecov Test Results API
+  phrasing_intents:
+  - id: repos_test_results_list
+    intent: List a repository's test results
+    question: Which tests failed in a commit on my repo?
+  - id: repos_test_results_retrieve
+    intent: Get one test result
+    question: What happened in a specific test run?
+  phrasing_ops: 2
   slug: codecov-test-results-api
 - baseURL: https://api.codecov.io/api/v2/
   baseurl_source: declared
   description: The Users API from Codecov — 5 operation(s) for users.
   name: Codecov Users API
+  phrasing_intents:
+  - id: root_list
+    intent: List owners on a Git service
+    question: Which owners on GitHub or GitLab does my user have access to?
+  - id: root_retrieve
+    intent: Get an owner on a Git service
+    question: What details are stored for one owner on a Git service?
+  - id: user_sessions_list
+    intent: List login sessions for an owner
+    question: Who has logged in to my organization and when?
+  - id: users_list
+    intent: List users in an owner's organization
+    question: Which users are in my organization?
+  - id: users_retrieve
+    intent: Get a user in an owner's organization
+    question: What are the details of one user in my organization?
+  - id: users_partial_update
+    intent: Activate or deactivate an organization user
+    question: Can I deactivate a user who left the organization?
+  phrasing_ops: 6
   slug: codecov-users-api
 artifact_total: 52
 common:
+- group: other
+  href: https://artifacts.apis.io/codecov/capabilities/codecov-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/codecov-capability-edges.yml
 - group: auth
   href: https://artifacts.apis.io/codecov/well-known/codecov-status-security.txt
   title: ''
@@ -442,7 +578,7 @@ overview: 'Codecov publishes 1 API contract, indexed on the [APIs.io](https://ap
   The Codecov catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Codecov''s developer surface includes CLI, changelog, authentication, documentation, API reference, getting-started guide, engineering blog, and 35 more developer resources.'
+  Codecov''s developer surface includes CLI, changelog, authentication, documentation, API reference, getting-started guide, engineering blog, and 36 more developer resources.'
 plans:
 - name: Codecov Plans Pricing
   plan_count: 4
@@ -463,7 +599,7 @@ rules:
   slug: codecov-rules
 score:
   band: strong
-  composite: 62.7
+  composite: 60.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -478,25 +614,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 60.99
+    base: 59.03
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.73
+    uncapped: 60.77
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 34
     catalog_earned: 72.8
     catalog_earned_first_party: 12.0
     catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: -1.9
   facets:
     access_clarity: 76.6
     contract_governance: 22.0
     contract_quality: 71.5
-    developer_ergonomics: 67.9
+    developer_ergonomics: 58.1
     discoverability: 78.6
     operational_transparency: 28.6
-  previous_composite: 61.5
+  previous_composite: 62.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -512,8 +648,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 31.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

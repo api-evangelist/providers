@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 21.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -97,6 +99,11 @@ apis:
   slug: govgazette-com-status-api
 artifact_total: 13
 common:
+- group: other
+  href: https://artifacts.apis.io/govgazette-com/capabilities/govgazette-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/govgazette-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/govgazette-com/agentic-access/govgazette-com-agentic-access.yml
   title: ''
@@ -212,8 +219,8 @@ overview: 'GovGazette publishes 1 API contract, indexed on the [APIs.io](https:/
   The GovGazette catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  GovGazette''s developer surface includes documentation, engineering blog, API reference, and 16 more developer resources.'
-random_paper: 22
+  GovGazette''s developer surface includes documentation, engineering blog, API reference, and 17 more developer resources.'
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 78
@@ -244,11 +251,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 29.95
+    base: 29.87
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.15
+    uncapped: 29.07
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 21
     catalog_earned: 42.8
     catalog_earned_first_party: 0.0
     catalog_gap: 72.3
@@ -259,7 +266,7 @@ score:
     access_clarity: 17.0
     contract_governance: 22.0
     contract_quality: 54.7
-    developer_ergonomics: 19.0
+    developer_ergonomics: 18.6
     discoverability: 64.3
     operational_transparency: 0.0
   previous_composite: 29.1
@@ -278,12 +285,13 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 12.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/govgazette-com/govgazette-com-2026-12-08T213002.png
 security:
 - kind: domain-security
   name: GovGazette Domain Security

@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.7
-  scored_at: '2026-11-28'
+  score: 23.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 52
   human_in_the_loop: 0
@@ -196,6 +198,11 @@ apis:
   slug: agentberg-ai-vote-nudge-api
 artifact_total: 84
 common:
+- group: other
+  href: https://artifacts.apis.io/agentberg-ai/capabilities/agentberg-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/agentberg-ai-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/agentberg-ai/agentic-access/agentberg-ai-agentic-access.yml
   title: ''
@@ -379,8 +386,8 @@ overview: 'Agentberg publishes 1 API contract, indexed on the [APIs.io](https://
   The Agentberg catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Agentberg''s developer surface includes documentation, API reference, and 13 more developer resources.'
-random_paper: 20
+  Agentberg''s developer surface includes documentation, API reference, and 14 more developer resources.'
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -396,7 +403,7 @@ rules:
   slug: agentberg-ai-rules
 score:
   band: thin
-  composite: 28.1
+  composite: 28.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -411,22 +418,22 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 29.63
+    base: 29.53
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.11
+    uncapped: 28.01
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 23
     catalog_earned: 55.8
     catalog_earned_first_party: 0.0
     catalog_gap: 59.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 12.8
     contract_governance: 22.0
     contract_quality: 57.8
-    developer_ergonomics: 23.1
+    developer_ergonomics: 22.6
     discoverability: 53.6
     operational_transparency: 0.0
   previous_composite: 28.1
@@ -446,12 +453,13 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 7.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 11.1
+screenshot: https://apis.io/screenshots/agentberg-ai/agentberg-ai-2026-12-08T091557.png
 security:
 - kind: domain-security
   name: Agentberg Domain Security

@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: three_quarters
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 51.2
-  scored_at: '2026-11-28'
+  score: 51.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 131
   human_in_the_loop: 2
@@ -943,7 +945,7 @@ plans:
 - name: Postiz Price Estimates
   plan_count: 0
   slug: postiz-price-estimates
-random_paper: 5
+random_paper: 9
 rate_limits:
 - limit_count: 5
   name: Postiz Rate Limits
@@ -983,11 +985,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 64.51
+    base: 64.57
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.57
+    uncapped: 67.63
   coverage:
-    artifact_dirs: 43
+    artifact_dirs: 44
     catalog_earned: 71.5
     catalog_earned_first_party: 24.0
     catalog_gap: 43.5
@@ -998,7 +1000,7 @@ score:
     access_clarity: 72.3
     contract_governance: 18.2
     contract_quality: 47.6
-    developer_ergonomics: 85.7
+    developer_ergonomics: 86.0
     discoverability: 80.0
     operational_transparency: 83.3
   previous_composite: 67.6
@@ -1018,8 +1020,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

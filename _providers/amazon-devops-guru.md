@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.6
-  scored_at: '2026-11-28'
+  score: 32.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -59,71 +61,192 @@ apis:
   baseurl_source: declared
   description: The Accounts API from Amazon DevOps Guru — 3 operation(s) for accounts.
   name: Amazon DevOps Guru Accounts API
+  phrasing_intents:
+  - id: DescribeAccountHealth
+    intent: Get account-wide insight health
+    question: How many open reactive and proactive insights does my account have?
+  - id: DescribeAccountOverview
+    intent: Get insight health for a time range
+    question: How many reactive and proactive insights were open during a given period?
+  - id: DescribeResourceCollectionHealth
+    intent: Get health of a resource collection
+    question: How many open insights does a CloudFormation stack collection have?
+  phrasing_ops: 3
   slug: amazon-devops-guru-accounts-api
 - baseURL: https://devops-guru.amazonaws.com
   baseurl_source: declared
   description: The Anomalies API from Amazon DevOps Guru — 2 operation(s) for anomalies.
   name: Amazon DevOps Guru Anomalies API
+  phrasing_intents:
+  - id: DescribeAnomaly
+    intent: Get details of one anomaly
+    question: What is the status and timeline of a specific anomaly?
+  - id: ListAnomaliesForInsight
+    intent: List anomalies belonging to an insight
+    question: Which anomalies make up a particular insight?
+  phrasing_ops: 2
   slug: amazon-devops-guru-anomalies-api
 - baseURL: https://devops-guru.amazonaws.com
   baseurl_source: declared
   description: The Channels API from Amazon DevOps Guru — 2 operation(s) for channels.
   name: Amazon DevOps Guru Channels API
+  phrasing_intents:
+  - id: AddNotificationChannel
+    intent: Add a notification channel
+    question: How do I get DevOps Guru to send me alerts about insights?
+  - id: ListNotificationChannels
+    intent: List notification channels
+    question: Which notification channels are configured for DevOps Guru?
+  - id: RemoveNotificationChannel
+    intent: Remove a notification channel
+    question: How do I stop DevOps Guru from sending insights to a notification channel?
+  phrasing_ops: 3
   slug: amazon-devops-guru-channels-api
 - baseURL: https://devops-guru.amazonaws.com
   baseurl_source: declared
   description: The Cost Estimation API from Amazon DevOps Guru — 1 operation(s) for cost estimation.
   name: Amazon DevOps Guru Cost Estimation API
+  phrasing_intents:
+  - id: GetCostEstimation
+    intent: Estimate DevOps Guru monthly cost
+    question: How much would DevOps Guru cost me to analyze my AWS resources each month?
+  - id: StartCostEstimation
+    intent: Start a DevOps Guru cost estimate
+    question: How do I kick off a monthly cost estimate for DevOps Guru?
+  phrasing_ops: 2
   slug: amazon-devops-guru-cost-estimation-api
 - baseURL: https://devops-guru.amazonaws.com
   baseurl_source: declared
   description: The Event Sources API from Amazon DevOps Guru — 1 operation(s) for event sources.
   name: Amazon DevOps Guru Event Sources API
+  phrasing_intents:
+  - id: DescribeEventSourcesConfig
+    intent: Describe event source integration status
+    question: Is CodeGuru Profiler integrated with DevOps Guru?
+  - id: UpdateEventSourcesConfig
+    intent: Enable or disable an event source integration
+    question: How do I turn on CodeGuru Profiler integration with DevOps Guru?
+  phrasing_ops: 2
   slug: amazon-devops-guru-event-sources-api
 - baseURL: https://devops-guru.amazonaws.com
   baseurl_source: declared
   description: The Events API from Amazon DevOps Guru — 1 operation(s) for events.
   name: Amazon DevOps Guru Events API
+  phrasing_intents:
+  - id: ListEvents
+    intent: List events from DevOps Guru
+    question: What events has DevOps Guru detected across my resources?
+  phrasing_ops: 1
   slug: amazon-devops-guru-events-api
 - baseURL: https://devops-guru.amazonaws.com
   baseurl_source: declared
   description: The Feedback API from Amazon DevOps Guru — 1 operation(s) for feedback.
   name: Amazon DevOps Guru Feedback API
+  phrasing_intents:
+  - id: DescribeFeedback
+    intent: Get my most recent insight feedback
+    question: What feedback did I submit most recently?
+  - id: PutFeedback
+    intent: Submit feedback on an insight
+    question: What's the way to tell DevOps Guru whether an insight was helpful?
+  phrasing_ops: 2
   slug: amazon-devops-guru-feedback-api
 - baseURL: https://devops-guru.amazonaws.com
   baseurl_source: declared
   description: The Insights API from Amazon DevOps Guru — 3 operation(s) for insights.
   name: Amazon DevOps Guru Insights API
+  phrasing_intents:
+  - id: DeleteInsight
+    intent: Delete an insight and its data
+    question: Can I delete an insight along with its anomalies and recommendations?
+  - id: DescribeInsight
+    intent: Get an insight's details
+    question: What anomalies and recommendations are attached to a specific insight?
+  - id: ListInsights
+    intent: List insights in my account
+    question: What insights are open or closed in my DevOps Guru account?
+  - id: SearchInsights
+    intent: Search insights by severity and type
+    question: Can I find only high-severity insights?
+  phrasing_ops: 4
   slug: amazon-devops-guru-insights-api
 - baseURL: https://devops-guru.amazonaws.com
   baseurl_source: declared
   description: The List Log Anomalies API from Amazon DevOps Guru — 1 operation(s) for list log anomalies.
   name: Amazon DevOps Guru List Log Anomalies API
+  phrasing_intents:
+  - id: ListAnomalousLogGroups
+    intent: List log groups with anomalies
+    question: Which log groups contain anomalies detected by DevOps Guru?
+  phrasing_ops: 1
   slug: amazon-devops-guru-list-log-anomalies-api
 - baseURL: https://devops-guru.amazonaws.com
   baseurl_source: declared
   description: The Organization API from Amazon DevOps Guru — 5 operation(s) for organization.
   name: Amazon DevOps Guru Organization API
+  phrasing_intents:
+  - id: DescribeOrganizationHealth
+    intent: Get organization-wide DevOps Guru health
+    question: How many active and predictive insights does my organization have right now?
+  - id: DescribeOrganizationOverview
+    intent: Summarize organization insight history over a period
+    question: How has my organization's DevOps Guru insight history looked over the last month?
+  - id: DescribeOrganizationResourceCollectionHealth
+    intent: Get health of resource collections across the organization
+    question: How healthy are the resources in my organization's resource collections?
+  - id: ListOrganizationInsights
+    intent: List insights in the organization
+    question: Which insights are open across my organization?
+  - id: SearchOrganizationInsights
+    intent: Search organization insights by time and type
+    question: Can I find reactive insights that started within a time range?
+  phrasing_ops: 5
   slug: amazon-devops-guru-organization-api
 - baseURL: https://devops-guru.amazonaws.com
   baseurl_source: declared
   description: The Recommendations API from Amazon DevOps Guru — 1 operation(s) for recommendations.
   name: Amazon DevOps Guru Recommendations API
+  phrasing_intents:
+  - id: ListRecommendations
+    intent: List recommendations for an insight
+    question: What recommendations does DevOps Guru have for a particular insight?
+  phrasing_ops: 1
   slug: amazon-devops-guru-recommendations-api
 - baseURL: https://devops-guru.amazonaws.com
   baseurl_source: declared
   description: The Resource Collections API from Amazon DevOps Guru — 2 operation(s) for resource collections.
   name: Amazon DevOps Guru Resource Collections API
+  phrasing_intents:
+  - id: GetResourceCollection
+    intent: List resources in a resource collection
+    question: Which CloudFormation stacks are in my DevOps Guru resource collection?
+  - id: UpdateResourceCollection
+    intent: Update the resource collection DevOps Guru analyzes
+    question: How do I add CloudFormation stacks to the resource collection DevOps Guru analyzes?
+  phrasing_ops: 2
   slug: amazon-devops-guru-resource-collections-api
 - baseURL: https://devops-guru.amazonaws.com
   baseurl_source: declared
   description: The Service Integrations API from Amazon DevOps Guru — 1 operation(s) for service integrations.
   name: Amazon DevOps Guru Service Integrations API
+  phrasing_intents:
+  - id: DescribeServiceIntegration
+    intent: Get DevOps Guru service integration status
+    question: Is Systems Manager integrated with DevOps Guru?
+  - id: UpdateServiceIntegration
+    intent: Enable or disable Systems Manager integration
+    question: How do I create OpsItems in Systems Manager for DevOps Guru insights?
+  phrasing_ops: 2
   slug: amazon-devops-guru-service-integrations-api
 - baseURL: https://devops-guru.amazonaws.com
   baseurl_source: declared
   description: The Monitored Resources API from Amazon DevOps Guru — 1 operation(s) for monitored resources.
   name: Amazon DevOps Guru Monitored Resources API
+  phrasing_intents:
+  - id: ListMonitoredResources
+    intent: List log groups monitored by DevOps Guru
+    question: Which log groups are being monitored and tagged by DevOps Guru?
+  phrasing_ops: 1
   slug: amazon-devops-guru-monitored-resources-api
 artifact_total: 172
 collections:
@@ -867,7 +990,7 @@ rules:
   slug: amazon-devops-guru-spectral-rules
 score:
   band: exemplar
-  composite: 75.2
+  composite: 77.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -882,22 +1005,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 73.24
+    base: 75.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 75.18
+    uncapped: 77.82
   coverage:
-    artifact_dirs: 45
+    artifact_dirs: 46
     catalog_earned: 87.0
     catalog_earned_first_party: 12.0
     catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.6
   facets:
     access_clarity: 97.9
     contract_governance: 31.8
-    contract_quality: 84.7
-    developer_ergonomics: 60.7
+    contract_quality: 85.2
+    developer_ergonomics: 73.3
     discoverability: 91.1
     operational_transparency: 57.1
   jurisdiction:
@@ -912,8 +1035,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 93.3
-      total: 15
+      marker_coverage: 100.0
+      total: 14
     mcp: derived
   regulatory:
     applies: true
@@ -921,8 +1044,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

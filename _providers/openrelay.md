@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.6
-  scored_at: '2026-11-28'
+  score: 39.7
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'OpenAI-compatible chat completions API (POST /v1/chat/completions) and, for supporting models, an Anthropic-compatible Messages API (POST /v1/messages). Drop-in: point the official OpenAI SDKs at the '
@@ -52,92 +54,428 @@ apis:
   baseurl_source: declared
   description: 'The signed-in user: profile, memberships, and first-time onboarding.'
   name: OpenRelay Account API
+  phrasing_intents:
+  - id: getMe
+    intent: Get my user profile and org memberships
+    question: Which organizations do I belong to, and what is my profile?
+  - id: listMyInvites
+    intent: List pending organization invites
+    question: Do I have any pending invites to organizations?
+  - id: acceptOrgInvite
+    intent: Accept an organization invite
+    question: How do I accept an invite to an organization?
+  - id: declineOrgInvite
+    intent: Decline an organization invite
+    question: Can I decline an organization invite without joining?
+  - id: updateProfile
+    intent: Update my user profile
+    question: Can I change my full name or avatar?
+  - id: bootstrap
+    intent: Create my profile and first organization
+    question: How do I onboard as a new user with a first organization?
+  - id: whoami
+    intent: Who am I and which org am I acting in?
+    question: Which principal am I calling as, and which org does my request act in?
+  phrasing_ops: 7
   slug: openrelay-account-api
 - baseURL: https://api.openrelay.inc
   baseurl_source: declared
   description: Programmatic access keys (vl_…) used to authenticate with this API.
   name: OpenRelay API Keys API
+  phrasing_intents:
+  - id: listOrgApiKeys
+    intent: List an organization's API keys
+    question: Which API keys exist for my organization?
+  - id: createOrgApiKey
+    intent: Create an API key for an organization
+    question: How do I generate a new API key for my organization?
+  - id: revokeOrgApiKey
+    intent: Revoke an organization API key
+    question: How do I revoke an API key my organization issued?
+  phrasing_ops: 3
   slug: openrelay-api-keys-api
 - baseURL: https://api.openrelay.inc
   baseurl_source: declared
   description: 'Batch inference jobs: submit a JSONL file of requests, poll status, and download results at a discounted rate. Served by the inference endpoint (inference.openrelay.inc). Batch access is enabled per o'
   name: OpenRelay Batches API
+  phrasing_intents:
+  - id: listBatches
+    intent: List batch inference jobs
+    question: Which batch inference jobs have I submitted?
+  - id: createBatch
+    intent: Submit a batch inference job
+    question: How do I send a large number of requests to an endpoint in one batch?
+  - id: getBatch
+    intent: Get a batch inference job
+    question: What is the status of a batch I submitted?
+  - id: cancelBatch
+    intent: Cancel a running batch
+    question: Can I stop a batch that is still running?
+  phrasing_ops: 4
   slug: openrelay-batches-api
 - baseURL: https://api.openrelay.inc
   baseurl_source: declared
   description: Prepaid balance, saved cards, deposits, and auto-recharge.
   name: OpenRelay Billing API
+  phrasing_intents:
+  - id: getAutoRecharge
+    intent: Read the auto-recharge policy
+    question: What auto-recharge amount and threshold does my org have?
+  - id: updateAutoRecharge
+    intent: Set the auto-recharge policy
+    question: How do I top up my balance automatically when it drops below a threshold?
+  - id: getBalance
+    intent: Check the org balance and recent transactions
+    question: How much money is left in my org's prepaid balance?
+  - id: createBillingDeposit
+    intent: Charge the saved card to top up balance
+    question: How do I add money to my org's prepaid balance?
+  - id: listBillingPaymentMethods
+    intent: List saved cards
+    question: Which cards are saved on my org's account?
+  - id: deleteBillingPaymentMethod
+    intent: Remove a saved card
+    question: How do I remove a card from my org's saved payment methods?
+  - id: createBillingSetupIntent
+    intent: Start saving a card
+    question: How do I add a new card to my org's account?
+  phrasing_ops: 7
   slug: openrelay-billing-api
 - baseURL: https://api.openrelay.inc
   baseurl_source: declared
   description: 'Public catalog: GPU models, availability, pricing, templates, and locations.'
   name: OpenRelay Catalog API
+  phrasing_intents:
+  - id: getGpuAvailability
+    intent: Check live GPU availability per model
+    question: Which GPU models are available right now for deploying VMs?
+  - id: listGpuModels
+    intent: Browse the GPU model catalog
+    question: What GPU models can I deploy VMs on?
+  - id: listLocations
+    intent: List regions and locations
+    question: In which regions can I deploy GPU VMs?
+  - id: listModels
+    intent: Browse the model catalog
+    question: Which OpenAI-compatible models are in the catalog?
+  - id: getPricing
+    intent: Get GPU and CPU pricing
+    question: How much does GPU VM deployment cost?
+  - id: listVmTemplates
+    intent: Browse the VM template catalog
+    question: What VM templates are available for GPU deployments?
+  phrasing_ops: 6
   slug: openrelay-catalog-api
 - baseURL: https://api.openrelay.inc
   baseurl_source: declared
   description: Autoscaling inference clusters that serve a container image behind an endpoint.
   name: OpenRelay Clusters API
+  phrasing_intents:
+  - id: getCluster
+    intent: Get a cluster's status and endpoints
+    question: Is my cluster up and what endpoints does it expose?
+  - id: getClusterDetail
+    intent: Get a cluster with its replicas and GPU model
+    question: Which GPU model and how many replicas does my cluster have?
+  - id: restartCluster
+    intent: Restart a cluster
+    question: How do I restart a cluster that stopped responding?
+  - id: scaleCluster
+    intent: Scale a cluster's replica count
+    question: Can I add more replicas to a cluster?
+  - id: stopCluster
+    intent: Stop a cluster
+    question: Can I stop a cluster temporarily without deleting it?
+  - id: terminateCluster
+    intent: Terminate a cluster
+    question: How do I permanently delete a cluster?
+  - id: listOrgClusters
+    intent: List an organization's clusters
+    question: Which clusters does my organization have?
+  - id: createCluster
+    intent: Create a cluster
+    question: How do I create a GPU cluster with a container image?
+  phrasing_ops: 8
   slug: openrelay-clusters-api
 - baseURL: https://api.openrelay.inc
   baseurl_source: declared
   description: Input and result files for the Batch API (JSONL, up to 200 MB and 50,000 records). Served by the inference endpoint (inference.openrelay.inc).
   name: OpenRelay Files API
+  phrasing_intents:
+  - id: uploadFile
+    intent: Upload a JSONL file for batch input
+    question: How do I send a JSONL file of requests for the batch API?
+  - id: presignFileUpload
+    intent: Get a signed URL to upload a JSONL file
+    question: Can a browser upload a JSONL file directly to storage without going through the API?
+  - id: getFile
+    intent: Get a file's metadata
+    question: What is the status of a file I uploaded?
+  - id: completeFileUpload
+    intent: Register a presigned upload
+    question: How do I finish a file upload after the PUT to the signed URL succeeds?
+  - id: getFileContent
+    intent: Download a file's raw JSONL content
+    question: Where do I get the raw JSONL lines of a batch result file?
+  phrasing_ops: 5
   slug: openrelay-files-api
 - baseURL: https://api.openrelay.inc
   baseurl_source: declared
   conformant_ops: 1
   description: Machine-to-machine endpoints used by platform infrastructure. Not part of the public API.
   name: OpenRelay Internal API
+  phrasing_intents:
+  - id: getHealth
+    intent: Check the control plane liveness
+    question: Is the OpenRelay control plane up?
+  - id: enrollNode
+    intent: Enroll a node with a provisioning token
+    question: How do I register a new GPU node using a provisioning token?
+  phrasing_ops: 2
   slug: openrelay-internal-api
 - baseURL: https://api.openrelay.inc
   baseurl_source: declared
   description: Organizations and their members. Most resources are scoped to an org.
   name: OpenRelay Organizations API
+  phrasing_intents:
+  - id: createOrg
+    intent: Create an organization
+    question: How do I create a new organization and become its owner?
+  - id: getOrg
+    intent: Get an organization
+    question: What are the details of one organization?
+  - id: updateOrg
+    intent: Update an organization
+    question: Can I change an organization's name or billing email?
+  - id: listOrgInvites
+    intent: List pending invites to an organization
+    question: Who is still waiting to join my organization?
+  - id: revokeOrgInvite
+    intent: Revoke a pending invite to an organization
+    question: Can I cancel an invite I sent to someone?
+  - id: listOrgMembers
+    intent: List members of an organization
+    question: Who are the members of my organization?
+  - id: addOrgMember
+    intent: Invite a member to an organization
+    question: How do I invite someone to my organization?
+  - id: removeOrgMember
+    intent: Remove a member from an organization
+    question: Can I remove someone from my organization?
+  phrasing_ops: 9
   slug: openrelay-organizations-api
 - baseURL: https://api.openrelay.inc
   baseurl_source: declared
   description: 'For GPU providers: applications, nodes, provisioning tokens, and earnings.'
   name: OpenRelay Provider API
+  phrasing_intents:
+  - id: applyForProvider
+    intent: Apply to become a provider
+    question: How do I apply to become a GPU provider on OpenRelay?
+  - id: getProviderEarnings
+    intent: Get provider earnings
+    question: How much has my organization earned as a provider?
+  - id: listProviderNodes
+    intent: List provider nodes
+    question: Which GPU nodes does my provider organization run?
+  - id: updateProviderNode
+    intent: Set a provider node's lifecycle status
+    question: How do I drain a provider node so no new placements go to it?
+  - id: getProviderStats
+    intent: Get provider node and token stats
+    question: What are my provider's node and token usage stats?
+  - id: getProviderStatus
+    intent: Check provider application status
+    question: Is my organization a provider yet?
+  - id: listProvisioningTokens
+    intent: List provisioning tokens
+    question: Which provisioning tokens exist for my provider organization?
+  - id: generateProvisioningToken
+    intent: Generate a provisioning token
+    question: How do I generate a one-time token for enrolling nodes?
+  phrasing_ops: 10
   slug: openrelay-provider-api
 - baseURL: https://api.openrelay.inc
   baseurl_source: declared
   description: Private container-registry credentials for pulling images.
   name: OpenRelay Registry Credentials API
+  phrasing_intents:
+  - id: listOrgRegistryCredentials
+    intent: List an organization's registry credentials
+    question: Which container registry credentials are stored for my organization?
+  - id: createOrgRegistryCredential
+    intent: Add a container registry credential
+    question: How do I add a Docker registry login so I can pull images?
+  - id: deleteOrgRegistryCredential
+    intent: Delete a registry credential
+    question: How do I remove a registry credential from my organization?
+  phrasing_ops: 3
   slug: openrelay-registry-credentials-api
 - baseURL: https://api.openrelay.inc
   baseurl_source: declared
   description: Managed GitHub Actions runner pools.
   name: OpenRelay Runners API
+  phrasing_intents:
+  - id: listRunnerPools
+    intent: List runner pools with usage
+    question: Which runner pools exist in my OpenRelay organization?
+  - id: createRunnerPool
+    intent: Create a runner pool
+    question: How do I create a runner pool for my GitHub organization?
+  - id: getRunnerConnectUrl
+    intent: Get the GitHub connect URL for runner pools
+    question: How do I connect my GitHub organization to runner pools?
+  - id: listRunnerInstallations
+    intent: List GitHub installations a user can connect
+    question: Which GitHub organizations can I connect to runner pools?
+  - id: deleteRunnerPool
+    intent: Delete or drain a runner pool
+    question: How do I delete a runner pool?
+  - id: getRunnerPool
+    intent: Get a runner pool with usage
+    question: How much usage does a specific runner pool have?
+  - id: listRunnerJobs
+    intent: List jobs in a runner pool
+    question: What jobs have run on a runner pool?
+  - id: getRunnerJobMetrics
+    intent: Get runner pool job metrics and cost
+    question: How have runner jobs performed over the last 30 days?
+  phrasing_ops: 9
   slug: openrelay-runners-api
 - baseURL: https://api.openrelay.inc
   baseurl_source: declared
   description: Point-in-time VM snapshots and forking new VMs from them.
   name: OpenRelay Snapshots API
+  phrasing_intents:
+  - id: listOrgSnapshots
+    intent: List an organization's VM snapshots
+    question: Which VM snapshots exist in my organization?
+  - id: forkVm
+    intent: Fork a VM from a snapshot
+    question: How do I spin up a new VM from an existing snapshot?
+  - id: deleteSnapshot
+    intent: Delete a snapshot
+    question: How do I delete a VM snapshot I no longer need?
+  - id: createVmSnapshot
+    intent: Create a snapshot of a VM
+    question: How do I take a snapshot of a running VM?
+  phrasing_ops: 4
   slug: openrelay-snapshots-api
 - baseURL: https://api.openrelay.inc
   baseurl_source: declared
   description: Org-level SSH public keys that can be attached to VMs.
   name: OpenRelay SSH Keys API
+  phrasing_intents:
+  - id: listOrgSshKeys
+    intent: List an organization's SSH public keys
+    question: Which SSH public keys are registered for my organization?
+  - id: createOrgSshKey
+    intent: Add an SSH public key to an organization
+    question: How do I add a new SSH public key so I can deploy to my organization?
+  - id: deleteOrgSshKey
+    intent: Delete an SSH public key from an organization
+    question: How do I remove an SSH public key from my organization?
+  phrasing_ops: 3
   slug: openrelay-ssh-keys-api
 - baseURL: https://api.openrelay.inc
   baseurl_source: declared
   description: Move resources between organizations you belong to.
   name: OpenRelay Transfers API
+  phrasing_intents:
+  - id: initiateTransfer
+    intent: Transfer a resource to another org
+    question: How do I move a GPU VM or cluster to another organization?
+  - id: listIncomingTransfers
+    intent: List pending incoming transfers
+    question: Which resource transfers are waiting for me to accept?
+  - id: listOutgoingTransfers
+    intent: List outgoing transfers
+    question: What transfers have I sent out?
+  - id: getTransferPendingCount
+    intent: Count pending incoming transfers
+    question: How many incoming transfers are still pending?
+  - id: listTransferTargetOrgs
+    intent: List orgs I can transfer to
+    question: Which organizations can I transfer resources to?
+  - id: acceptTransfer
+    intent: Accept an incoming transfer
+    question: How do I accept a resource transfer I received?
+  - id: cancelTransfer
+    intent: Cancel an outgoing transfer
+    question: Can I cancel a transfer I sent out?
+  - id: rejectTransfer
+    intent: Reject an incoming transfer
+    question: How do I turn down a resource transfer I received?
+  phrasing_ops: 8
   slug: openrelay-transfers-api
 - baseURL: https://api.openrelay.inc
   baseurl_source: declared
   description: Current-period usage and cost breakdowns.
   name: OpenRelay Usage API
+  phrasing_intents:
+  - id: getCurrentUsage
+    intent: Get current-month GPU usage
+    question: How much has my organization used this month?
+  phrasing_ops: 1
   slug: openrelay-usage-api
 - baseURL: https://api.openrelay.inc
   baseurl_source: declared
   description: Subscribe to platform events with signed HTTP callbacks.
   name: OpenRelay Webhooks API
+  phrasing_intents:
+  - id: listOrgWebhooks
+    intent: List an organization's webhooks
+    question: Which webhooks are configured for my organization?
+  - id: createOrgWebhook
+    intent: Create a webhook for an organization
+    question: How do I send OpenRelay events to my own endpoint?
+  - id: deleteOrgWebhook
+    intent: Delete an organization webhook
+    question: How do I stop a webhook from receiving events?
+  - id: updateOrgWebhook
+    intent: Update an organization webhook
+    question: Can I change the URL or events of an existing webhook?
+  - id: listOrgWebhookDeliveries
+    intent: List recent delivery attempts for a webhook
+    question: Did my webhook receive the events I sent?
+  - id: regenerateOrgWebhookSecret
+    intent: Regenerate a webhook's signing secret
+    question: How do I rotate the signing secret of a webhook?
+  - id: toggleOrgWebhook
+    intent: Enable or disable a webhook
+    question: Can I temporarily pause a webhook without deleting it?
+  phrasing_ops: 7
   slug: openrelay-webhooks-api
 - baseURL: https://inference.openrelay.inc/v1
   baseurl_source: declared
   description: 'GPU virtual machines: lifecycle, disks, SSH access, and console links.'
   name: OpenRelay V Ms API
+  phrasing_intents:
+  - id: listOrgVms
+    intent: List an organization's VMs
+    question: Which GPU VMs are running in my organization?
+  - id: createVm
+    intent: Create a GPU VM
+    question: How do I spin up a GPU VM for inference?
+  - id: getVm
+    intent: Get a VM
+    question: What is the status of a particular VM?
+  - id: getVmBurn
+    intent: Read a VM's live burn rate
+    question: How much is a running VM costing me right now?
+  - id: getVmDetail
+    intent: Get a VM's GPU and pricing info
+    question: Which GPU model and price does a VM use?
+  - id: rebootVm
+    intent: Reboot a VM (beta)
+    question: Can I reboot a VM from the control plane?
+  - id: resizeVmDisk
+    intent: Resize a stopped VM's disk
+    question: How do I resize a VM's disk after stopping it?
+  - id: restartVm
+    intent: Restart a VM
+    question: How do I restart a VM without terminating it?
+  phrasing_ops: 14
   slug: openrelay-vms-api
 artifact_total: 49
 asyncapis:
@@ -412,7 +750,7 @@ plans:
 - name: OpenRelay Plans Pricing
   plan_count: 4
   slug: openrelay-plans-pricing
-random_paper: 13
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 101
@@ -428,7 +766,7 @@ rules:
   slug: openrelay-rules
 score:
   band: strong
-  composite: 61.6
+  composite: 59.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -443,9 +781,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 59.62
+    base: 57.98
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.55
+    uncapped: 59.91
   coverage:
     artifact_dirs: 38
     catalog_earned: 56.5
@@ -453,14 +791,14 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.7
   facets:
     access_clarity: 87.2
     contract_governance: 18.2
     contract_quality: 57.6
-    developer_ergonomics: 56.5
+    developer_ergonomics: 57.6
     discoverability: 71.7
-    operational_transparency: 54.8
+    operational_transparency: 40.5
   previous_composite: 61.6
   provenance:
     conformance: derived
@@ -483,8 +821,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

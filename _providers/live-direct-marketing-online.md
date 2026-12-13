@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: true
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: documented
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 53.1
-  scored_at: '2026-11-28'
+  score: 51.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 823
   human_in_the_loop: 73
@@ -3340,7 +3342,7 @@ apis:
     question: How do I start a new LinkedIn outreach campaign?
   phrasing_ops: 13
   slug: live-direct-marketing-online-linked-in-api
-artifact_total: 165
+artifact_total: 164
 asyncapis:
 - description: ''
   name: Live Direct Marketing Online Webhooks
@@ -3570,6 +3572,14 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/live-direct-marketing-online-eligibility.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/live-direct-marketing/ldm-openclaw-inbox-mcp-skill
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/live-direct-marketing/ldm-openclaw-skill
 created: '2026-09-19'
 description: 'Live Direct Marketing (LDM) is a B2B outreach and CRM platform built to be operated by AI agents: the same Bearer-authenticated HTTPS surface serves the web UI, MCP clients and A2A peers. The LDM v3 API publishes an OpenAPI 3.0 contract with 1,304 operations across 119 tags (companies, contacts, leads, pipelines, campaigns, creatives, mailboxes, deliverability probes, suppression and stop-lists, webhooks, billing, DSAR) and a remote Streamable-HTTP MCP server with an anonymous bootstrap (ldm_terms / ldm_register) that mints a scoped ldm_* key without a human. A second product, Inbox Check, is a free inbox-placement test with its own 196-operation OpenAPI, a remote MCP server and an A2A agent card at check.live-direct-marketing.online. Billing is per confirmed inbox delivery ($0.015 managed / $0.005 BYOC), read from a public pricing endpoint. The operator is a Russian entity (OOO LDM, Yaroslavl); legal documents are drafts pending lawyer review.'
 finops:
@@ -3599,12 +3609,12 @@ overview: 'Live Direct Marketing publishes 2 API contracts, indexed on the [APIs
   The Live Direct Marketing catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Live Direct Marketing''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 41 more developer resources.'
+  Live Direct Marketing''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 43 more developer resources.'
 plans:
 - name: Live Direct Marketing Plans Pricing
   plan_count: 2
   slug: live-direct-marketing-online-plans-pricing
-random_paper: 1
+random_paper: 9
 rate_limits:
 - limit_count: 8
   name: Live Direct Marketing Rate Limits
@@ -3622,14 +3632,9 @@ rules:
     info: 1
     warn: 10
   slug: live-direct-marketing-online-rules
-scopes:
-- name: Live Direct Marketing Scopes
-  scope_count: 0
-  slug: live-direct-marketing-online-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: exemplar
-  composite: 68.7
+  composite: 68.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -3644,9 +3649,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 62.89
+    base: 62.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.75
+    uncapped: 68.37
   coverage:
     artifact_dirs: 40
     catalog_earned: 64.5
@@ -3654,12 +3659,12 @@ score:
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 70.2
     contract_governance: 31.8
     contract_quality: 49.8
-    developer_ergonomics: 78.6
+    developer_ergonomics: 76.7
     discoverability: 85.0
     operational_transparency: 64.3
   jurisdiction:
@@ -3684,8 +3689,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 44.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

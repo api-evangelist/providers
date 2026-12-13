@@ -7,27 +7,27 @@ access_model:
   label: Free · Open access
   onboarding: open
   pricing: free
-  public: false
+  public: true
   source:
   - plans
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
-  band: agent-aware
-  band_gated_from: agent-ready
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
@@ -36,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.6
-  scored_at: '2026-11-28'
+  score: 33.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -61,7 +62,7 @@ apis:
   description: Query and retrieve metadata for Project Gutenberg ebooks.
   name: Gutendex Books API
   slug: gutendex-books-api
-artifact_total: 44
+artifact_total: 45
 collections:
 - collection_type: open
   name: Gutendex API
@@ -70,6 +71,66 @@ collections:
   name: Gutendex Books API
   slug: open-gutendex-books-api
 common:
+- group: other
+  href: https://artifacts.apis.io/gutendex/overlays/gutendex-books-api-openapi-overlay.yml
+  title: ''
+  type: Overlay
+  url: overlays/gutendex-books-api-openapi-overlay.yml
+- group: agent
+  href: https://artifacts.apis.io/gutendex/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/gutendex/rules/gutendex-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/gutendex-rules.yml
+- group: design
+  href: https://artifacts.apis.io/gutendex/rules/gutendex-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/gutendex-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/gutendex/data-model/gutendex-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/gutendex-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/gutendex/errors/gutendex-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/gutendex-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/gutendex/conformance/gutendex-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/gutendex-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/gutendex/hosts/gutendex-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/gutendex-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/gutendex/integrations/gutendex-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/gutendex-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/gutendex/vendors/gutendex-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/gutendex-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/gutendex/packages/gutendex-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/gutendex-packages.yml
+- group: build
+  href: https://artifacts.apis.io/gutendex/packages/gutendex-packages.yml
+  title: ''
+  type: Packages
+  url: packages/gutendex-packages.yml
 - group: other
   href: https://artifacts.apis.io/gutendex/capabilities/gutendex-capability-edges.yml
   title: ''
@@ -96,10 +157,6 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://gutendex.com
-- group: docs
-  title: ''
-  type: Documentation
   url: https://gutendex.com
 - group: docs
   href: https://artifacts.apis.io/gutendex/openapi/_original/gutendex-api-openapi.yml
@@ -265,12 +322,12 @@ overview: 'Gutendex publishes 1 API contract indexed on the [APIs.io](https://ap
   The Gutendex catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Gutendex''s developer surface includes documentation, pricing, authentication, getting-started guide, tooling, and 17 more developer resources.'
+  Gutendex''s developer surface includes pricing, authentication, getting-started guide, tooling, and 29 more developer resources.'
 plans:
 - name: Gutendex Plans Pricing
   plan_count: 2
   slug: gutendex-plans-pricing
-random_paper: 10
+random_paper: 0
 rate_limits:
 - limit_count: 3
   name: Gutendex Rate Limits
@@ -300,7 +357,7 @@ rules:
   slug: gutendex-rules
 score:
   band: thin
-  composite: 35.9
+  composite: 33.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -309,40 +366,51 @@ score:
       mean: 18.4
       score: 10.8
       weight: 0.15
-    base: 37.0
+    - against: base
+      contribution: -3.82
+      facet: open_source
+      score: 0.0
+      weight: 0.1
+    base: 38.18
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.86
+    uncapped: 33.22
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 29
     catalog_earned: 64.8
     catalog_earned_first_party: 0.0
     catalog_gap: 50.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.7
   facets:
     access_clarity: 12.8
-    contract_governance: 23.5
+    contract_governance: 28.0
     contract_quality: 70.8
-    developer_ergonomics: 33.3
+    developer_ergonomics: 36.5
     discoverability: 57.1
     operational_transparency: 11.9
+  open_source:
+    applies: true
+    score: 0.0
   previous_composite: 35.9
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 1
+    mcp: unknown
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
     score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
@@ -354,6 +422,10 @@ security:
   name: Gutendex Domain Security
   slug: gutendex-domain-security
   summary_line: TLSv1.3
+skill_count: 1
+skills:
+- name: gutendex-books
+  slug: gutendex-books
 slug: gutendex
 tags:
 - Books

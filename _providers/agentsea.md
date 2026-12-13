@@ -12,13 +12,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.9
-  scored_at: '2026-11-28'
+  score: 8.7
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: HTTP surface exposed by the AgentSea NestJS module (@lov3kaizen/agentsea-nestjs) when enableRestApi/enableWebSocket are set. Documented operations are GET /agents, GET /agents/:name, POST /agents/:nam
@@ -184,7 +186,7 @@ plans:
 - name: AgentSea Plans Pricing
   plan_count: 0
   slug: agentsea-plans-pricing
-random_paper: 8
+random_paper: 0
 rate_limits:
 - limit_count: 0
   name: AgentSea Rate Limits
@@ -200,9 +202,14 @@ score:
       mean: 15.1
       score: 10.0
       weight: 0.15
-    base: 26.34
+    - against: base
+      contribution: -0.15
+      facet: open_source
+      score: 25.0
+      weight: 0.1
+    base: 26.5
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.58
+    uncapped: 25.59
   coverage:
     artifact_dirs: 20
     catalog_earned: 37.0
@@ -215,9 +222,12 @@ score:
     access_clarity: 6.4
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 69.0
+    developer_ergonomics: 69.8
     discoverability: 66.1
     operational_transparency: 19.0
+  open_source:
+    applies: true
+    score: 25.0
   previous_composite: 25.6
   provenance:
     conformance: first-party
@@ -228,8 +238,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

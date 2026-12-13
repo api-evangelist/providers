@@ -21,10 +21,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -39,6 +40,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -48,7 +50,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 46.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 6
 apis:
 - description: Enables incorporation partners and law firms to programmatically onboard new companies onto the Carta platform, streamlining the company formation and cap table initialisation workflow.
@@ -73,6 +75,11 @@ apis:
   slug: carta-api
 artifact_total: 23
 common:
+- group: other
+  href: https://artifacts.apis.io/carta/capabilities/carta-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/carta-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/carta/skills/_index.yml
   title: ''
@@ -290,6 +297,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/carta-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/carta/plugins
 created: '2026-06-13'
 description: Carta is an equity management platform offering a REST API for cap table management, 409A valuations, fund administration, employee equity plans, and investor portfolio management. Carta's Developer Platform exposes four API suites — Launch, Investor, Issuer, and Portfolio — authenticated via OAuth 2.0 (Authorization Code and Client Credentials flows). Partner access is invite-only and requires SOC 2 Type 2 certification; Carta customers may request access to their own data on demand. A mock API environment at mock-api.carta.com is provided for sandbox development.
 finops:
@@ -340,12 +351,12 @@ overview: 'Carta is listed with 6 APIs on the [APIs.io](https://apis.io/) networ
   The Carta catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Carta''s developer surface includes sandbox, authentication, API reference, getting-started guide, support, documentation, engineering blog, and 40 more developer resources.'
+  Carta''s developer surface includes sandbox, authentication, API reference, getting-started guide, support, documentation, engineering blog, and 42 more developer resources.'
 plans:
 - name: Carta Plans Pricing
   plan_count: 3
   slug: carta-plans-pricing
-random_paper: 3
+random_paper: 19
 rate_limits:
 - limit_count: 2
   name: Carta Rate Limits
@@ -365,31 +376,31 @@ rules:
   slug: carta-rules
 score:
   band: developing
-  composite: 53.3
+  composite: 51.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.14
+      contribution: 1.41
       facet: regulatory
       mean: 15.1
-      score: 29.4
+      score: 24.5
       weight: 0.15
-    base: 51.16
+    base: 49.62
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.3
+    uncapped: 51.03
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 37
     catalog_earned: 73.8
     catalog_earned_first_party: 8.0
     catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.3
   facets:
-    access_clarity: 74.5
+    access_clarity: 68.1
     contract_governance: 22.0
     contract_quality: 27.2
-    developer_ergonomics: 56.5
+    developer_ergonomics: 55.2
     discoverability: 93.3
     operational_transparency: 47.6
   previous_composite: 53.3
@@ -407,9 +418,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 24.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

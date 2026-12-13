@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 20.4
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: The GraphQL contract served by INK Games' Strapi headless CMS, which supplies the content rendered on www.inkgames.com. Schema introspection is enabled and unauthenticated, so the complete type system
@@ -192,14 +194,14 @@ plans:
 - name: INK Games Plans Pricing
   plan_count: 0
   slug: ink-games-plans-pricing
-random_paper: 8
+random_paper: 24
 rate_limits:
 - limit_count: 0
   name: INK Games Rate Limits
   slug: ink-games-rate-limits
 score:
   band: emerging
-  composite: 23.3
+  composite: 23.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -208,9 +210,9 @@ score:
       mean: 19.5
       score: 9.8
       weight: 0.15
-    base: 24.72
+    base: 24.66
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 23.27
+    uncapped: 23.21
   coverage:
     artifact_dirs: 22
     catalog_earned: 37.0
@@ -218,12 +220,12 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 20.2
     contract_governance: 4.5
     contract_quality: 40.2
-    developer_ergonomics: 14.3
+    developer_ergonomics: 14.0
     discoverability: 66.1
     operational_transparency: 4.8
   previous_composite: 23.3
@@ -236,8 +238,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 9.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

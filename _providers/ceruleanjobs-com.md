@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -63,6 +65,11 @@ apis:
   slug: ceruleanjobs-com-search-api
 artifact_total: 8
 common:
+- group: other
+  href: https://artifacts.apis.io/ceruleanjobs-com/capabilities/ceruleanjobs-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/ceruleanjobs-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/ceruleanjobs-com/agentic-access/ceruleanjobs-com-agentic-access.yml
   title: ''
@@ -156,7 +163,7 @@ overview: 'ceruleanjobs-com publishes 1 API contract, indexed on the [APIs.io](h
 
 
   The ceruleanjobs-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.'
-random_paper: 3
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 101
@@ -191,7 +198,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 24.25
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 21
     catalog_earned: 56.2
     catalog_earned_first_party: 0.0
     catalog_gap: 58.9
@@ -227,12 +234,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 4.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/ceruleanjobs-com/ceruleanjobs-com-2026-12-08T195743.png
 security:
 - kind: domain-security
   name: ceruleanjobs-com Domain Security

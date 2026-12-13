@@ -165,7 +165,7 @@ plans:
 - name: FMlane Plans Pricing
   plan_count: 2
   slug: fmlane-com-plans-pricing
-random_paper: 3
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 92
@@ -179,6 +179,7 @@ rules:
     info: 1
     warn: 1
   slug: fmlane-com-rules
+screenshot: https://apis.io/screenshots/fmlane-com/fmlane-com-2026-12-08T210259.png
 security:
 - kind: authentication
   name: FMlane Authentication

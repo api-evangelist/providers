@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -87,6 +89,11 @@ apis:
   slug: socialperks-app-submissions-api
 artifact_total: 17
 common:
+- group: other
+  href: https://artifacts.apis.io/socialperks-app/capabilities/socialperks-app-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/socialperks-app-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/socialperks-app/agentic-access/socialperks-app-agentic-access.yml
   title: ''
@@ -250,12 +257,12 @@ overview: 'Social Perks publishes 1 API contract, indexed on the [APIs.io](https
   The Social Perks catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Social Perks'' developer surface includes changelog, documentation, API reference, authentication, pricing, engineering blog, support, and 21 more developer resources.'
+  Social Perks'' developer surface includes changelog, documentation, API reference, authentication, pricing, engineering blog, support, and 22 more developer resources.'
 plans:
 - name: Social Perks Plans Pricing
   plan_count: 4
   slug: socialperks-app-plans-pricing
-random_paper: 16
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -271,7 +278,7 @@ rules:
   slug: socialperks-app-rules
 score:
   band: developing
-  composite: 53.4
+  composite: 53.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -286,29 +293,38 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 51.79
+    base: 51.63
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.37
+    uncapped: 53.21
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 24
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: -0.2
   facets:
     access_clarity: 51.1
     contract_governance: 35.6
     contract_quality: 66.8
-    developer_ergonomics: 35.7
+    developer_ergonomics: 34.9
     discoverability: 85.0
     operational_transparency: 38.1
+  jurisdiction:
+    basis: provider tags (build_countries.py / build_regions.py)
+    countries:
+    - united-states
+    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+    regions:
+    - north-america
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 53.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -330,8 +346,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

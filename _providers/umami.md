@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.6
-  scored_at: '2026-11-28'
+  score: 37.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 66
   human_in_the_loop: 3
@@ -422,7 +424,49 @@ apis:
     question: How do I finish signing in with my authenticator code?
   phrasing_ops: 6
   slug: umami-two-factor-authentication-api
-artifact_total: 132
+- baseURL: https://api.umami.is
+  baseurl_source: declared
+  description: Custom event tracking
+  name: Umami Events API
+  phrasing_intents:
+  - id: getEventSeries
+    intent: Get custom event counts over time
+    question: How many custom events did my site get each day last month?
+  phrasing_ops: 1
+  slug: umami-events-api
+- baseURL: https://api.umami.is
+  baseurl_source: declared
+  description: Visitor session data
+  name: Umami Sessions API
+  phrasing_intents:
+  - id: listSessions
+    intent: List sessions for a website
+    question: How many sessions did my website have last month?
+  - id: getSessionStats
+    intent: Get session statistics for a website
+    question: What are the total sessions and bounce rate for my site?
+  phrasing_ops: 2
+  slug: umami-sessions-api
+- baseURL: https://api.umami.is
+  baseurl_source: declared
+  description: Analytics metrics, pageviews, and statistics
+  name: Umami Website Statistics API
+  phrasing_intents:
+  - id: getWebsiteStats
+    intent: Summarize a website's stats over a time range
+    question: How many sessions and pageviews did my website get last month?
+  - id: getWebsitePageviews
+    intent: Get pageviews over time
+    question: How did my pageviews trend over time?
+  - id: getWebsiteMetrics
+    intent: Get a metric broken down by dimension
+    question: What are my top pages or countries by pageviews?
+  - id: getActiveVisitors
+    intent: Count active visitors right now
+    question: How many visitors are on my site right now?
+  phrasing_ops: 4
+  slug: umami-website-statistics-api
+artifact_total: 135
 collections:
 - collection_type: postman
   name: Umami Analytics Authentication API
@@ -1021,7 +1065,7 @@ modified: '2026-08-13'
 name: Umami
 nav: Providers
 network: true
-overview: 'Umami publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Authentication API, Teams API, Users API, and 14 more. Tagged areas include Cookieless Tracking, Open Source, Privacy, Web Analytics, and Website Analytics.
+overview: 'Umami publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Authentication API, Teams API, Users API, and 17 more. Tagged areas include Cookieless Tracking, Open Source, Privacy, Web Analytics, and Website Analytics.
 
 
   The Umami catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
@@ -1035,7 +1079,7 @@ plans:
 - name: Umami Price Estimates
   plan_count: 0
   slug: umami-price-estimates
-random_paper: 17
+random_paper: 5
 rate_limits:
 - limit_count: 1
   name: Umami Rate Limits
@@ -1078,7 +1122,7 @@ rules:
   slug: umami-spectral-rules
 score:
   band: exemplar
-  composite: 75.2
+  composite: 75.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1093,9 +1137,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 72.93
+    base: 73.1
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 75.25
+    uncapped: 75.42
   coverage:
     artifact_dirs: 47
     catalog_earned: 83.0
@@ -1103,12 +1147,12 @@ score:
     catalog_gap: 32.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 95.7
     contract_governance: 45.5
-    contract_quality: 67.9
-    developer_ergonomics: 74.4
+    contract_quality: 68.1
+    developer_ergonomics: 75.0
     discoverability: 75.0
     operational_transparency: 69.0
   previous_composite: 75.2
@@ -1128,8 +1172,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

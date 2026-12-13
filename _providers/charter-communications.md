@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 16.8
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -232,7 +234,7 @@ press:
 - date: ''
   title: 'AI Inside: Artificial Intelligence for Network and Customer ...'
   url: https://techexpo.scte.org/session/ai-inside-artificial-intelligence-for-network-and-customer-experience-innovation/
-random_paper: 15
+random_paper: 7
 rate_limits:
 - limit_count: 2
   name: Charter Communications Rate Limits
@@ -266,9 +268,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 25.29
+    base: 25.27
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 22.64
+    uncapped: 22.62
   coverage:
     artifact_dirs: 18
     catalog_earned: 49.3
@@ -281,7 +283,7 @@ score:
     access_clarity: 12.8
     contract_governance: 9.8
     contract_quality: 52.7
-    developer_ergonomics: 4.8
+    developer_ergonomics: 4.7
     discoverability: 67.9
     operational_transparency: 4.8
   needs_work:
@@ -304,8 +306,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 7.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

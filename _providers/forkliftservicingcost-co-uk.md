@@ -138,7 +138,7 @@ overview: 'Forklift Servicing Cost is listed with 1 API on the [APIs.io](https:/
 
 
   Forklift Servicing Cost''s developer surface includes authentication, documentation, and 18 more developer resources.'
-random_paper: 18
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 91
@@ -152,6 +152,7 @@ rules:
     info: 1
     warn: 1
   slug: forkliftservicingcost-co-uk-rules
+screenshot: https://apis.io/screenshots/forkliftservicingcost-co-uk/forkliftservicingcost-co-uk-2026-12-08T210446.png
 security:
 - kind: authentication
   name: Forklift Servicing Cost Authentication

@@ -15,10 +15,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 54.0
-  scored_at: '2026-11-28'
+  score: 53.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -56,31 +58,70 @@ apis:
   baseurl_source: declared
   description: The Authn API from Bluecore — 1 operation(s) for authn.
   name: Bluecore Authn API
+  phrasing_intents:
+  - id: Authn_GetAccessToken
+    intent: Get an access token for the API
+    question: How do I get an access token for the Bluecore API?
+  phrasing_ops: 1
   slug: bluecore-authn-api
 - baseURL: https://a.bluecore.com/api
   baseurl_source: declared
   description: The CampaignsAPIPublic API from Bluecore — 1 operation(s) for campaignsapipublic.
   name: Bluecore CampaignsAPIPublic API
+  phrasing_intents:
+  - id: CampaignsAPIPublic_CreateDirectSendCampaign
+    intent: Create a direct send campaign
+    question: How do I create a direct send campaign for a namespace?
+  phrasing_ops: 1
   slug: bluecore-campaignsapipublic-api
 - baseURL: https://a.bluecore.com/api
   baseurl_source: declared
   description: The Direct send API from Bluecore — 1 operation(s) for direct send.
   name: Bluecore Direct send API
+  phrasing_intents:
+  - id: DirectSend_Send
+    intent: Send direct messages to shoppers
+    question: How do I send a direct message to a shopper?
+  phrasing_ops: 1
   slug: bluecore-direct-send-api
 - baseURL: https://a.bluecore.com/api
   baseurl_source: declared
   description: The Eligibility API from Bluecore — 2 operation(s) for eligibility.
   name: Bluecore Eligibility API
+  phrasing_intents:
+  - id: Eligibility_Get
+    intent: Check a customer's eligibility status
+    question: Is a particular shopper eligible to receive marketing messages?
+  - id: Eligibility_Update
+    intent: Update a shopper's eligibility status
+    question: How do I mark a shopper as unsubscribed?
+  phrasing_ops: 2
   slug: bluecore-eligibility-api
 - baseURL: https://a.bluecore.com/api
   baseurl_source: declared
   description: The Profile API from Bluecore — 1 operation(s) for profile.
   name: Bluecore Profile API
+  phrasing_intents:
+  - id: Profile_Get
+    intent: Look up a shopper's profile
+    question: How do I find a shopper's profile by email?
+  - id: Profile_CreateOrUpdate
+    intent: Create or update a shopper profile
+    question: How do I create a shopper profile with attributes?
+  phrasing_ops: 2
   slug: bluecore-profile-api
 - baseURL: https://a.bluecore.com/api
   baseurl_source: declared
   description: The Transactional API from Bluecore — 1 operation(s) for transactional.
   name: Bluecore Transactional API
+  phrasing_intents:
+  - id: Transactional_Get
+    intent: Check a transactional message's status
+    question: Has the transactional message I sent gone through?
+  - id: Transactional_Send
+    intent: Send a transactional message
+    question: How do I send a transactional message to a customer?
+  phrasing_ops: 2
   slug: bluecore-transactional-api
 - description: Bluecore's event-ingestion API - POST shopper behaviour and identity events (viewed_product, search, add_to_cart, remove_from_cart, wishlist, purchase, customer_patch, identify, optin, unsubscribe, pl
   name: Bluecore Events API
@@ -89,11 +130,21 @@ apis:
   baseurl_source: contract
   description: The GET STATUS API from Bluecore — 1 operation(s) for get status.
   name: Bluecore GET STATUS API
+  phrasing_intents:
+  - id: getStatusV1ByNamespaceByConversationId
+    intent: Check an email delivery attempt
+    question: Did the email I sent to a customer actually get delivered?
+  phrasing_ops: 1
   slug: bluecore-get-status-api
 - baseURL: https://api.bluecore.com/email
   baseurl_source: contract
   description: The SEND EMAIL API from Bluecore — 1 operation(s) for send email.
   name: Bluecore SEND EMAIL API
+  phrasing_intents:
+  - id: postSendV1ByNamespace
+    intent: Send a transactional or real-time welcome email
+    question: How do I send a one-off transactional email to a customer?
+  phrasing_ops: 1
   slug: bluecore-send-email-api
 arazzos:
 - description: Authenticate, upsert a Customer Profile, opt them into marketing, send a transactional message with an idempotency key, and read its delivery status.
@@ -160,6 +211,7 @@ common:
   type: Vendors
   url: vendors/bluecore-vendors.yml
 - group: company
+  href: https://www.bluecore.com/press/insider-one-acquires-bluecore/
   title: ''
   type: Newsroom
   url: https://www.bluecore.com/press/insider-one-acquires-bluecore/?utm_source=medium&utm_medium=website&utm_campaign=bluecore-acquisition&utm_content=bluecore-sharing&utm_term=website-announcement
@@ -464,7 +516,7 @@ plans:
 - name: Bluecore Plans Pricing
   plan_count: 0
   slug: bluecore-plans-pricing
-random_paper: 17
+random_paper: 9
 rate_limits:
 - limit_count: 2
   name: Bluecore Rate Limits
@@ -489,7 +541,7 @@ scopes:
   summary_line: 7 scopes
 score:
   band: strong
-  composite: 62.9
+  composite: 64.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -504,9 +556,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 57.83
+    base: 59.42
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.91
+    uncapped: 64.5
   coverage:
     artifact_dirs: 46
     catalog_earned: 70.8
@@ -514,14 +566,14 @@ score:
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.6
   facets:
     access_clarity: 55.3
     contract_governance: 22.0
     contract_quality: 70.9
-    developer_ergonomics: 58.9
+    developer_ergonomics: 57.6
     discoverability: 75.0
-    operational_transparency: 54.8
+    operational_transparency: 69.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
@@ -545,8 +597,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 44.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

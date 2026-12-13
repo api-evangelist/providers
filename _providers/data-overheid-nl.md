@@ -14,10 +14,11 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-28'
+  score: 2.5
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: CKAN Action API for data.overheid.nl, a consistent JSON-over-HTTP interface over a catalog of 20,386 datasets. Standard actions include package_search, package_show, package_list, organization_list, g
@@ -107,6 +109,34 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/developer-overheid-nl/skills-developer-overheid-nl
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/developer-overheid-nl/skills-standaarden
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/developer-overheid-nl/repo-docs-generator
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/developer-overheid-nl/skills-geo
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/developer-overheid-nl/skills-internet
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/developer-overheid-nl/skills-monitoring-triage
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/developer-overheid-nl/skills-sbom
 created: '2026-06-04'
 description: data.overheid.nl is a national government open-data portal for Netherlands running CKAN. It exposes the CKAN catalog API, a standardized machine-readable interface over approximately 20,386 datasets, supporting programmatic dataset search, metadata retrieval, and resource access. Because it runs CKAN, it shares a consistent API surface with every other CKAN portal, making it uniformly harvestable and integrable.
 finops:
@@ -126,19 +156,19 @@ network: true
 overview: 'data.overheid.nl is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Open Data, CKAN, Data Catalog, DCAT, and Government Data.
 
 
-  data.overheid.nl''s developer surface includes support, documentation, and 11 more developer resources.'
+  data.overheid.nl''s developer surface includes support, documentation, and 18 more developer resources.'
 plans:
 - name: data.overheid.nl Plans Pricing
   plan_count: 1
   slug: data-overheid-nl-plans-pricing
-random_paper: 12
+random_paper: 4
 rate_limits:
 - limit_count: 1
   name: data.overheid.nl Rate Limits
   slug: data-overheid-nl-rate-limits
 score:
   band: emerging
-  composite: 18.9
+  composite: 20.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -147,9 +177,9 @@ score:
       mean: 13.3
       score: 15.7
       weight: 0.15
-    base: 18.52
+    base: 19.66
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 18.88
+    uncapped: 20.02
   coverage:
     artifact_dirs: 8
     catalog_earned: 41.0
@@ -157,12 +187,12 @@ score:
     catalog_gap: 74.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 23.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 23.8
+    developer_ergonomics: 29.5
     discoverability: 66.1
     operational_transparency: 19.0
   jurisdiction:
@@ -181,8 +211,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 15.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

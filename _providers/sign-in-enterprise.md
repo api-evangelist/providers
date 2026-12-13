@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.0
-  scored_at: '2026-11-28'
+  score: 44.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 0
@@ -56,71 +58,231 @@ apis:
   baseurl_source: declared
   description: All endpoints related to Batch-type actions.
   name: Sign In Enterprise Batches API
+  phrasing_intents:
+  - id: getBatch
+    intent: Get a batch job
+    question: How do I see the status of a batch job?
+  - id: batchDeleteInvites
+    intent: Delete multiple invites in a batch
+    question: Can I delete several invites at once?
+  phrasing_ops: 2
   slug: sign-in-enterprise-batches-api
 - baseURL: https://us.tractionguest.com/api/v3
   baseurl_source: declared
   description: All endpoints related to Capacity management.
   name: Sign In Enterprise Capacities API
+  phrasing_intents:
+  - id: getCapacityForecast
+    intent: Get a location's future capacity forecast
+    question: How many people can a location hold over the next few hours?
+  - id: getCapacity
+    intent: Get a location's current capacity
+    question: What is the current capacity of a location?
+  phrasing_ops: 2
   slug: sign-in-enterprise-capacities-api
 - baseURL: https://us.tractionguest.com/api/v3
   baseurl_source: declared
   description: All endpoints related to Group Visits (Appointments).
   name: Sign In Enterprise GroupVisits API
+  phrasing_intents:
+  - id: getGroupVisits
+    intent: List group visits
+    question: Which group visits have been scheduled?
+  - id: createGroupVisit
+    intent: Create a group visit
+    question: How do I schedule a group visit?
+  - id: getGroupVisit
+    intent: Get a group visit
+    question: What are the details of one group visit?
+  - id: updateGroupVisit
+    intent: Update a group visit
+    question: How do I reschedule a group visit?
+  - id: deleteGroupVisit
+    intent: Delete a group visit
+    question: How do I cancel a group visit?
+  phrasing_ops: 5
   slug: sign-in-enterprise-groupvisits-api
 - baseURL: https://us.tractionguest.com/api/v3
   baseurl_source: declared
   description: All endpoints relating to the Host model
   name: Sign In Enterprise Hosts API
+  phrasing_intents:
+  - id: getHosts
+    intent: List hosts
+    question: Who are all the hosts in my account?
+  - id: createHost
+    intent: Create a host
+    question: How do I add a new host to my account?
+  - id: createHosts
+    intent: Create many hosts in a batch
+    question: Can I add several hosts at once?
+  phrasing_ops: 3
   slug: sign-in-enterprise-hosts-api
 - baseURL: https://us.tractionguest.com/api/v3
   baseurl_source: declared
   description: All endpoints relating to the Invite model
   name: Sign In Enterprise Invites API
+  phrasing_intents:
+  - id: createLocationInvite
+    intent: Invite someone to a location
+    question: How do I send a visitor invite to a specific location?
+  - id: getInvites
+    intent: List visitor invites
+    question: Which visitor invites have been sent?
+  - id: batchDeleteInvites
+    intent: Delete several invites at once
+    question: Can I delete multiple visitor invites in one request?
+  - id: createRegistrationInvite
+    intent: Invite someone from a registration
+    question: How do I turn a registration into an invite?
+  - id: getInvite
+    intent: Get one invite
+    question: What are the details of a specific visitor invite?
+  - id: updateInvite
+    intent: Update an invite
+    question: How do I change an existing visitor invite?
+  - id: deleteInvite
+    intent: Delete an invite
+    question: How do I delete a single visitor invite?
+  phrasing_ops: 7
   slug: sign-in-enterprise-invites-api
 - baseURL: https://us.tractionguest.com/api/v3
   baseurl_source: declared
   description: All endpoints relating to the Location model, aka. DeviceConfigurations
   name: Sign In Enterprise Locations API
+  phrasing_intents:
+  - id: getLocations
+    intent: List all locations
+    question: Which locations are set up in Sign In Enterprise?
+  - id: getLocation
+    intent: Get a location's details
+    question: What are the details of one location?
+  phrasing_ops: 2
   slug: sign-in-enterprise-locations-api
 - baseURL: https://us.tractionguest.com/api/v3
   baseurl_source: declared
   description: All endpoints relating to the Packages model
   name: Sign In Enterprise Packages API
+  phrasing_intents:
+  - id: getPackages
+    intent: List packages
+    question: Which packages have been delivered to a location?
+  - id: createPackage
+    intent: Extract a package from an image
+    question: How do I create a package by uploading a photo of the recipient and carrier?
+  - id: getPackage
+    intent: Get a package
+    question: What carrier and recipient is a package addressed to?
+  - id: updatePackage
+    intent: Update a package
+    question: Can I mark a package as picked up?
+  - id: deletePackage
+    intent: Delete a package
+    question: Can I delete a package that was delivered by mistake?
+  phrasing_ops: 5
   slug: sign-in-enterprise-packages-api
 - baseURL: https://us.tractionguest.com/api/v3
   baseurl_source: declared
   description: All endpoint related to the parking feature, including the ParkingLot and ParkingStallRange models
   name: Sign In Enterprise Parking API
+  phrasing_intents:
+  - id: getParkingLots
+    intent: List parking lots
+    question: Which parking lots are available for guests to park in?
+  - id: getParkingStalls
+    intent: List stalls in a parking lot
+    question: What parking stalls are in a particular lot?
+  - id: getParkingLotAvailableStalls
+    intent: Find open stalls in a lot
+    question: Which stalls are free in a parking lot during a time window?
+  phrasing_ops: 3
   slug: sign-in-enterprise-parking-api
 - baseURL: https://us.tractionguest.com/api/v3
   baseurl_source: declared
   description: All endpoints related to Registrations.
   name: Sign In Enterprise Registrations API
+  phrasing_intents:
+  - id: getRegistration
+    intent: Get a registration
+    question: What details are stored on one guest registration?
+  - id: getRegistrations
+    intent: List guest registrations
+    question: Which guests have registered at a location?
+  phrasing_ops: 2
   slug: sign-in-enterprise-registrations-api
 - baseURL: https://us.tractionguest.com/api/v3
   baseurl_source: declared
   description: All endpoints related to the User model
   name: Sign In Enterprise Users API
+  phrasing_intents:
+  - id: getCurrentUser
+    intent: Get the current user's profile
+    question: How do I see the profile of the user I'm signed in as?
+  phrasing_ops: 1
   slug: sign-in-enterprise-users-api
 - baseURL: https://us.tractionguest.com/api/v3
   baseurl_source: declared
   description: All endpoint related to the Watchlist model
   name: Sign In Enterprise Watchlists API
+  phrasing_intents:
+  - id: getWatchlist
+    intent: Get a watchlist
+    question: What are the details of one watchlist?
+  - id: updateWatchlist
+    intent: Update a watchlist
+    question: How do I change the name or notes on a watchlist?
+  - id: deleteWatchlist
+    intent: Delete a watchlist
+    question: How do I remove a watchlist?
+  - id: getWatchlists
+    intent: List watchlists
+    question: Which people are on my watchlists?
+  - id: createWatchlist
+    intent: Create a watchlist
+    question: How do I add a new watchlist?
+  phrasing_ops: 5
   slug: sign-in-enterprise-watchlists-api
 - baseURL: https://us.tractionguest.com/api/v3
   baseurl_source: declared
   description: All endpoints related to the AuditLog model.
   name: Sign In Enterprise Audit Logs API
+  phrasing_intents:
+  - id: getAuditLogs
+    intent: List audit log entries
+    question: Who changed a user's profile and when?
+  - id: getAuditLog
+    intent: Get one audit log entry
+    question: What exactly happened in a single audit log entry?
+  phrasing_ops: 2
   slug: sign-in-enterprise-audit-logs-api
 - baseURL: https://us.tractionguest.com/api/v3
   baseurl_source: declared
   description: All endpoints relating to operations for the EmailTemplate model
   name: Sign In Enterprise Email Templates API
+  phrasing_intents:
+  - id: getEmailTemplates
+    intent: List email templates
+    question: What email templates are available for sign-in emails?
+  phrasing_ops: 1
   slug: sign-in-enterprise-email-templates-api
 - baseURL: https://us.tractionguest.com/api/v3
   baseurl_source: declared
   description: All endpoints related to models that track signing in and out of a location. E.g., Signin, Signout, SigninAcknowledgment models
   name: Sign In Enterprise Sign Ins API
+  phrasing_intents:
+  - id: getSignin
+    intent: Get a visitor check-in
+    question: How do I look up one check-in record by its ID?
+  - id: updateSignin
+    intent: Acknowledge or sign out a check-in
+    question: How do I acknowledge a guest's check-in?
+  - id: getSignins
+    intent: List check-ins
+    question: Which guests checked in at a location between two dates?
+  - id: createSignin
+    intent: Check in a visitor
+    question: How do I check a guest into the system?
+  phrasing_ops: 4
   slug: sign-in-enterprise-sign-ins-api
 artifact_total: 40
 asyncapis:
@@ -388,7 +550,7 @@ rules:
   name: Sign In Enterprise — guest api rules
   rule_count: 3
   severity_counts:
-    error: 3
+    error: 4
     hint: 0
     info: 0
     warn: 0
@@ -400,7 +562,7 @@ scopes:
   summary_line: 48 scopes · authorizationCode
 score:
   band: strong
-  composite: 58.4
+  composite: 55.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -415,9 +577,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 56.42
+    base: 53.73
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.45
+    uncapped: 55.75
   coverage:
     artifact_dirs: 35
     catalog_earned: 52.0
@@ -425,12 +587,12 @@ score:
     catalog_gap: 63.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.6
   facets:
     access_clarity: 63.8
     contract_governance: 63.6
-    contract_quality: 65.3
-    developer_ergonomics: 54.2
+    contract_quality: 68.6
+    developer_ergonomics: 36.6
     discoverability: 73.2
     operational_transparency: 11.9
   previous_composite: 58.4
@@ -438,7 +600,7 @@ score:
     agentic_access: derived
     conformance: first-party
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 100.0
       total: 14
@@ -456,8 +618,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 33.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

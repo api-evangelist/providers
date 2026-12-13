@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 19.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -73,6 +75,52 @@ collections:
   name: National Science Foundation Awards API
   slug: open-national-science-foundation
 common:
+- group: design
+  href: https://artifacts.apis.io/national-science-foundation/rules/national-science-foundation-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/national-science-foundation-rules.yml
+- group: design
+  href: https://artifacts.apis.io/national-science-foundation/vocabulary/national-science-foundation-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/national-science-foundation-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/national-science-foundation/conformance/national-science-foundation-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/national-science-foundation-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/national-science-foundation/hosts/national-science-foundation-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/national-science-foundation-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/national-science-foundation/integrations/national-science-foundation-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/national-science-foundation-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/national-science-foundation/vendors/national-science-foundation-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/national-science-foundation-vendors.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://www.nsf.gov/about/meetings/help
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.nsf.gov/policies/privacy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.nsf.gov/news
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.nsf.gov/about/leadership
 - group: commercial
   href: https://artifacts.apis.io/national-science-foundation/plans/national-science-foundation-plans-pricing.yml
   title: ''
@@ -115,6 +163,14 @@ common:
   title: ''
   type: Website
   url: https://www.nsf.gov/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://www.nsf.gov/digital/developer
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://www.nsf.gov/funding/getting-started
 - group: start
   title: ''
   type: Portal
@@ -123,8 +179,16 @@ common:
   title: ''
   type: Blog
   url: https://www.nsf.gov/rss/rss_www_news.xml
+coverage:
+  checked: '2026-12-11'
+  detail: NSF developer site provides API documentation but no machine‑readable OpenAPI, GraphQL, AsyncAPI, gRPC or WSDL contracts were found.
+  evidence:
+  - status: 200
+    url: https://www.nsf.gov/digital/developer
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2024-12-03'
-description: The National Science Foundation (NSF) is an independent federal agency that supports fundamental research and education in all the non-medical fields of science and engineering. NSF provides grants and funding to researchers and institutions to drive innovation, discovery, and progress.
+description: The National Science Foundation (NSF) is an independent federal agency that supports fundamental research and education across a broad spectrum of non‑medical scientific and engineering disciplines. It funds groundbreaking research, advances knowledge, and fosters innovation through competitive grants, fellowships, and collaborative programs. NSF’s mission includes promoting STEM education, supporting infrastructure, and enabling discoveries that benefit society and the global scientific community.
 finops:
 - has_sources: false
   method: generated
@@ -139,18 +203,18 @@ modified: '2026-05-19'
 name: National Science Foundation
 nav: Providers
 network: true
-overview: 'National Science Foundation publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Awards API and Awards.{format} API. Tagged areas include Federal Government, Research, and Science.
+overview: 'National Science Foundation publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Awards API and Awards.{format} API. Tagged areas include Federal Government, Research, Science, Education, and Grants.
 
 
   The National Science Foundation catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  National Science Foundation''s developer surface includes developer portal, engineering blog, and 9 more developer resources.'
+  National Science Foundation''s developer surface includes support, documentation, getting-started guide, developer portal, engineering blog, and 18 more developer resources.'
 plans:
 - name: National Science Foundation Plans Pricing
   plan_count: 3
   slug: national-science-foundation-plans-pricing
-random_paper: 23
+random_paper: 9
 rate_limits:
 - limit_count: 5
   name: National Science Foundation Rate Limits
@@ -169,33 +233,33 @@ rules:
     warn: 1
   slug: national-science-foundation-rules
 score:
-  band: emerging
-  composite: 25.2
+  band: thin
+  composite: 32.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.0
+      contribution: -1.44
       facet: regulatory
-      mean: 13.3
-      score: 0.0
+      mean: 18.4
+      score: 8.8
       weight: 0.15
-    base: 27.21
+    base: 34.29
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.22
+    uncapped: 32.85
   coverage:
-    artifact_dirs: 16
-    catalog_earned: 42.5
+    artifact_dirs: 24
+    catalog_earned: 48.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 72.5
+    catalog_gap: 66.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 7.7
   facets:
-    access_clarity: 6.4
-    contract_governance: 13.6
+    access_clarity: 14.9
+    contract_governance: 22.0
     contract_quality: 45.3
-    developer_ergonomics: 28.6
-    discoverability: 57.1
+    developer_ergonomics: 44.2
+    discoverability: 69.6
     operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -205,20 +269,22 @@ score:
   previous_composite: 25.2
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 2
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
-    regime: Government & Public Sector
-    regime_id: government
-    score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    regime: Education & Research
+    regime_id: education
+    score: 8.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -234,5 +300,8 @@ tags:
 - Federal Government
 - Research
 - Science
+- Education
+- Grants
+- Innovation
 website: https://www.nsf.gov/
 ---

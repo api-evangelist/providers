@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: flavored
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: documented
     rate_limit_signal: false
@@ -43,14 +45,14 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 11.0
-  scored_at: '2026-11-28'
+  score: 12.9
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: API for connecting agents, retrieving banner cards, and managing media placements as described in the Docs.
   name: A2A Retailmedia API
   slug: a2a-retailmedia-api
-artifact_total: 5
+artifact_total: 4
 common:
 - group: agent
   href: https://artifacts.apis.io/a2a-retailmedia-ai/llms/a2a-retailmedia-ai-llms.txt
@@ -111,6 +113,10 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://gsc-em.com/privacy
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://a2a-retailmedia.ai/.well-known/agent-skills/index.json
 coverage:
   checked: '2026-10-31'
   detail: Documentation is available but no OpenAPI/GraphQL/AsyncAPI spec was found.
@@ -134,40 +140,35 @@ network: true
 overview: 'A2A Retailmedia is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Retail, Media, AI Agents, and Grocery.
 
 
-  A2A Retailmedia''s developer surface includes documentation, getting-started guide, support, and 10 more developer resources.'
-random_paper: 25
-scopes:
-- name: A2A Retailmedia Scopes
-  scope_count: 0
-  slug: a2a-retailmedia-ai-scopes
-  summary_line: OAuth 2.0 · no documented scopes
+  A2A Retailmedia''s developer surface includes documentation, getting-started guide, support, and 11 more developer resources.'
+random_paper: 9
 score:
   band: emerging
-  composite: 16.2
+  composite: 11.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.38
+      contribution: -2.26
       facet: regulatory
       mean: 15.1
-      score: 17.6
+      score: 0.0
       weight: 0.15
-    base: 15.83
+    base: 13.57
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 16.21
+    uncapped: 11.31
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -4.9
   facets:
-    access_clarity: 17.0
+    access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 23.8
+    developer_ergonomics: 29.5
     discoverability: 76.7
     operational_transparency: 0.0
   needs_work:
@@ -185,14 +186,15 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 0.0
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/a2a-retailmedia-ai/a2a-retailmedia-ai-2026-12-08T090745.png
 security:
 - kind: authentication
   name: A2A Retailmedia Authentication

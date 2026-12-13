@@ -15,20 +15,21 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: verified
     markdown_negotiation: true
     mcp_server: false
@@ -36,16 +37,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 35.0
-  scored_at: '2026-11-28'
+  score: 42.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -75,7 +77,11 @@ apis:
   description: Utility endpoints for connectivity testing.
   name: Runa Utilities API
   slug: runa-utilities-api
-artifact_total: 27
+artifact_total: 38
+asyncapis:
+- description: ''
+  name: Runa Webhooks
+  slug: runa-webhooks
 collections:
 - collection_type: postman
   name: Runa Payouts Balance API
@@ -105,6 +111,124 @@ collections:
   name: Runa Payouts Balance Utilities API
   slug: open-runa-utilities-api
 common:
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://runa.io/terms-of-use
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://runa.io/privacy
+- group: design
+  href: https://artifacts.apis.io/runa/rules/runa-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/runa-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/runa/rules/runa-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/runa-rules.yml
+- group: design
+  href: https://artifacts.apis.io/runa/rules/runa-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/runa-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/runa/json-ld/runa-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/runa-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/runa/vocabulary/runa-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/runa-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/runa/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/runa/asyncapi/runa-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/runa-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/runa/data-model/runa-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/runa-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/runa/changelog/runa-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/runa-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/runa/conventions/runa-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/runa-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/runa/conventions/runa-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/runa-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://trust.runa.io/
+- group: design
+  href: https://artifacts.apis.io/runa/errors/runa-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/runa-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/runa/conformance/runa-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/runa-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/runa/llms/runa-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/runa-llms.txt
+- group: other
+  href: https://artifacts.apis.io/runa/a2a/runa-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/runa-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/runa/well-known/runa-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/runa-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/runa/hosts/runa-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/runa-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/runa/vendors/runa-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/runa-vendors.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.runa.io/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://runa.io/press
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://developer.runa.io/changelog/api
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://developer.runa.io/welcome
 - group: commercial
   href: https://artifacts.apis.io/runa/plans/runa-plans-pricing.yml
   title: ''
@@ -168,14 +292,14 @@ common:
   title: ''
   type: Sandbox
   url: https://developer.runa.io/docs/playground
-- group: commercial
+- group: docs
   title: ''
-  type: TermsOfService
-  url: https://runa.io/legal/
-- group: commercial
+  type: Documentation
+  url: https://developer.runa.io/
+- group: start
   title: ''
-  type: PrivacyPolicy
-  url: https://runa.io/privacy-policy/
+  type: GettingStarted
+  url: https://developer.runa.io/docs/getting-started
 - group: company
   title: ''
   type: Blog
@@ -203,9 +327,33 @@ finops:
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/runa.png
 json_schemas:
+- name: Balance
+  property_count: 2
+  slug: runa-balance
+- name: Category
+  property_count: 2
+  slug: runa-category
+- name: Country
+  property_count: 2
+  slug: runa-country
+- name: CreateOrderRequest
+  property_count: 2
+  slug: runa-create-order-request
+- name: EstimateOrderRequest
+  property_count: 2
+  slug: runa-estimate-order-request
+- name: OrderEstimate
+  property_count: 4
+  slug: runa-order-estimate
 - name: Runa Order
   property_count: 6
   slug: runa-order
+- name: Pagination
+  property_count: 4
+  slug: runa-pagination
+- name: Product
+  property_count: 8
+  slug: runa-product
 json_structures:
 - name: Runa Structure
   property_count: 0
@@ -223,15 +371,15 @@ network: true
 overview: 'Runa publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Balance API, Orders API, Products API, and 1 more. Tagged areas include Gift Cards, Rewards, Payments, Incentives, and Payouts.
 
 
-  The Runa catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Runa catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Runa''s developer surface includes authentication, developer portal, signup flow, sandbox, engineering blog, and 13 more developer resources.'
+  Runa''s developer surface includes changelog, API reference, authentication, developer portal, signup flow, sandbox, documentation, and 36 more developer resources.'
 plans:
 - name: Runa Plans Pricing
   plan_count: 3
   slug: runa-plans-pricing
-random_paper: 22
+random_paper: 18
 rate_limits:
 - limit_count: 5
   name: Runa Rate Limits
@@ -249,6 +397,18 @@ rules:
     warn: 4
   slug: runa-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 109
+  extends:
+  - spectral:oas
+  name: Runa API Rules
+  rule_count: 68
+  severity_counts:
+    error: 66
+    hint: 0
+    info: 1
+    warn: 1
+  slug: runa-rules
+- authorship: generated
   effective_rule_count: 59
   extends:
   - spectral:oas
@@ -261,8 +421,8 @@ rules:
     warn: 15
   slug: runa-spectral-rules
 score:
-  band: thin
-  composite: 38.6
+  band: developing
+  composite: 52.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -277,41 +437,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 40.05
+    base: 54.13
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.56
+    uncapped: 52.64
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 58.5
+    artifact_dirs: 35
+    catalog_earned: 72.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 56.5
+    catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 14.0
   facets:
-    access_clarity: 23.4
-    contract_governance: 13.6
-    contract_quality: 68.6
-    developer_ergonomics: 41.7
-    discoverability: 73.2
-    operational_transparency: 7.1
+    access_clarity: 29.8
+    contract_governance: 31.8
+    contract_quality: 76.3
+    developer_ergonomics: 61.0
+    discoverability: 75.0
+    operational_transparency: 42.9
   previous_composite: 38.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 4
+    mcp: unknown
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
     score: 14.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -329,6 +492,10 @@ security:
   name: Runa Trust Center
   slug: runa-trust-center
   summary_line: ISO 27001, PCI DSS, GDPR
+skill_count: 1
+skills:
+- name: runa-create-order
+  slug: runa-create-order
 slug: runa
 tags:
 - Gift Cards

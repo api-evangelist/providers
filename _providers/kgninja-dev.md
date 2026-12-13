@@ -20,10 +20,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 53.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -250,6 +252,18 @@ common:
   title: ''
   type: Overlay
   url: overlays/kgninja-dev-openapi-overlay.yaml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/kg-ninja/yokatta_SKILL.md
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/kg-ninja/AgentOS-KGNINJA
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://agent-economy.kgninja.dev/.well-known/agent-skills/index.json
 created: '2026-09-19'
 description: KG-NINJA is the operator identity (GitHub user KG-NINJA, Osaka; Cloudflare Wallet handle @kgninja) behind Agent Verification Utility at agent-economy.kgninja.dev, a Cloudflare Workers service (v0.4.3) that runs bounded deterministic checks (SHA-256 equality, JSON Pointer existence/equality/type) over caller-supplied inline JSON and returns an Ed25519-signed execution record, sold to agents per call for 10000 atomic USDC ($0.01) on Base through x402 v2 with no account, API key or OAuth. One origin exposes the product three ways — a 44-operation OpenAPI 3.1.0 contract at /openapi.json, a remote Streamable HTTP MCP server at /mcp answering an anonymous tools/list (five tools, one paid), and an A2A 1.0 agent card at /.well-known/agent-card.json with JSON-RPC at /a2a — plus an RFC 9727 API catalog, an MCP Registry server.json, a provider-published Agent Skill, a JWKS, an x402 manifest, llms.txt and Content-Signal. The apex kgninja.dev has no A record; the subdomain is its only web
   presence.
@@ -269,7 +283,7 @@ overview: 'KG-NINJA publishes 1 API contract, indexed on the [APIs.io](https://a
   The KG-NINJA catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  KG-NINJA''s developer surface includes authentication, documentation, getting-started guide, API reference, FAQ, pricing, sandbox, and 24 more developer resources.'
+  KG-NINJA''s developer surface includes authentication, documentation, getting-started guide, API reference, FAQ, pricing, sandbox, and 27 more developer resources.'
 plans:
 - name: KG-NINJA Plans Pricing
   plan_count: 1
@@ -294,7 +308,7 @@ rules:
   slug: kgninja-dev-rules
 score:
   band: developing
-  composite: 41.0
+  composite: 40.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -309,9 +323,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 42.33
+    base: 42.07
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.97
+    uncapped: 40.71
   coverage:
     artifact_dirs: 28
     catalog_earned: 49.5
@@ -319,12 +333,12 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 25.5
     contract_governance: 31.8
     contract_quality: 53.3
-    developer_ergonomics: 54.8
+    developer_ergonomics: 53.5
     discoverability: 85.0
     operational_transparency: 4.8
   jurisdiction:
@@ -351,8 +365,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

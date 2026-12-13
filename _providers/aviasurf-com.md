@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.3
-  scored_at: '2026-11-28'
+  score: 29.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -65,8 +67,13 @@ apis:
   description: The Prices API from Aviasurf — 7 operation(s) for prices.
   name: Aviasurf Prices API
   slug: aviasurf-com-prices-api
-artifact_total: 13
+artifact_total: 12
 common:
+- group: other
+  href: https://artifacts.apis.io/aviasurf-com/capabilities/aviasurf-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/aviasurf-com-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/aviasurf-com/data-model/aviasurf-com-data-model.yml
   title: ''
@@ -192,8 +199,8 @@ overview: 'Aviasurf publishes 1 API contract, indexed on the [APIs.io](https://a
   The Aviasurf catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Aviasurf''s developer surface includes CLI, support, and 18 more developer resources.'
-random_paper: 7
+  Aviasurf''s developer surface includes CLI, support, and 19 more developer resources.'
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 75
@@ -207,38 +214,33 @@ rules:
     info: 1
     warn: 1
   slug: aviasurf-com-rules
-scopes:
-- name: Aviasurf Scopes
-  scope_count: 0
-  slug: aviasurf-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 33.5
+  composite: 32.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.11
+      contribution: -0.36
       facet: regulatory
       mean: 15.1
-      score: 22.5
+      score: 12.7
       weight: 0.15
-    base: 32.42
+    base: 32.8
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.53
+    uncapped: 32.44
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 33
     catalog_earned: 51.8
     catalog_earned_first_party: 0.0
     catalog_gap: 63.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.1
   facets:
     access_clarity: 29.8
     contract_governance: 22.0
     contract_quality: 51.7
-    developer_ergonomics: 18.3
+    developer_ergonomics: 20.2
     discoverability: 66.1
     operational_transparency: 4.8
   needs_work:
@@ -263,14 +265,15 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 12.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
     reason: read_only
+screenshot: https://apis.io/screenshots/aviasurf-com/aviasurf-com-2026-12-08T193500.png
 security:
 - kind: authentication
   name: Aviasurf Authentication

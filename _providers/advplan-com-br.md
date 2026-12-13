@@ -18,10 +18,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.0
-  scored_at: '2026-11-28'
+  score: 40.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 0
@@ -80,8 +82,13 @@ apis:
   description: Prazos processuais. Criar prazo pela API NÃO dispensa a aprovação humana no painel.
   name: AdvPlan Prazos API
   slug: advplan-com-br-prazos-api
-artifact_total: 12
+artifact_total: 11
 common:
+- group: other
+  href: https://artifacts.apis.io/advplan-com-br/capabilities/advplan-com-br-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/advplan-com-br-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/advplan-com-br/agentic-access/advplan-com-br-agentic-access.yml
   title: ''
@@ -192,8 +199,8 @@ overview: 'AdvPlan publishes 1 API contract, indexed on the [APIs.io](https://ap
   The AdvPlan catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  AdvPlan''s developer surface includes documentation, API reference, getting-started guide, support, pricing, signup flow, and 13 more developer resources.'
-random_paper: 11
+  AdvPlan''s developer surface includes documentation, API reference, getting-started guide, support, pricing, signup flow, and 14 more developer resources.'
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -207,21 +214,16 @@ rules:
     info: 1
     warn: 1
   slug: advplan-com-br-rules
-scopes:
-- name: AdvPlan Scopes
-  scope_count: 0
-  slug: advplan-com-br-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 37.4
+  composite: 35.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.6
+      contribution: -0.76
       facet: regulatory
       mean: 15.1
-      score: 19.1
+      score: 10.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -229,22 +231,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 37.46
+    base: 37.23
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.36
+    uncapped: 35.75
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 25
     catalog_earned: 42.8
     catalog_earned_first_party: 0.0
     catalog_gap: 72.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.6
   facets:
     access_clarity: 19.1
     contract_governance: 22.0
     contract_quality: 55.3
-    developer_ergonomics: 49.3
+    developer_ergonomics: 48.1
     discoverability: 73.2
     operational_transparency: 0.0
   jurisdiction:
@@ -276,13 +278,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 10.0
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/advplan-com-br/advplan-com-br-2026-12-08T091314.png
 security:
 - kind: authentication
   name: AdvPlan Authentication

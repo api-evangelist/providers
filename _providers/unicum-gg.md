@@ -1,25 +1,27 @@
 ---
 access_model:
   confidence: low
-  label: Unknown
+  label: Free
   onboarding: unknown
-  pricing: unknown
+  pricing: free
   public: false
   source:
+  - plans
   - security
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: signal
     delegated_identity: false
-    dns_aid_index: na
+    dns_aid_index: true
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
@@ -31,16 +33,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
-    rate_limit_signal: false
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 28.2
-  scored_at: '2026-11-28'
+  score: 31.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -52,61 +55,86 @@ api_count: 2
 apis:
 - baseURL: https://unicum.gg/api
   baseurl_source: declared
-  description: The MCP API from unicum.gg — 1 operation(s) for mcp.
+  description: 'The unicum.gg MCP API: remote Model Context Protocol server exposing the read API as tools, served free and without an API key from https://unicum.gg/api and documented in the provider''s published Ope'
   name: unicum.gg MCP API
   slug: unicum-gg-mcp-api
 - baseURL: https://unicum.gg/api
   baseurl_source: declared
-  description: The OG Images API from unicum.gg — 10 operation(s) for og images.
+  description: 'The unicum.gg OG Images API: PNG social cards for players, clans, tanks, maps, battles and tournaments, served free and without an API key from https://unicum.gg/api and documented in the provider''s p'
   name: unicum.gg OG Images API
   slug: unicum-gg-og-images-api
 - baseURL: https://unicum.gg/api
   baseurl_source: declared
-  description: The Server API from unicum.gg — 4 operation(s) for server.
+  description: 'The unicum.gg Server API: per-region server statistics, server comparison and battle-mode economy, served free and without an API key from https://unicum.gg/api and documented in the provider''s publis'
   name: unicum.gg Server API
   slug: unicum-gg-server-api
 - baseURL: https://unicum.gg/api
   baseurl_source: declared
-  description: The Streamers API from unicum.gg — 3 operation(s) for streamers.
+  description: 'The unicum.gg Streamers API: tracked World of Tanks players live on Twitch, as JSON or server-sent events, served free and without an API key from https://unicum.gg/api and documented in the provider'''
   name: unicum.gg Streamers API
   slug: unicum-gg-streamers-api
 - baseURL: https://unicum.gg/api
   baseurl_source: declared
-  description: The System API from unicum.gg — 10 operation(s) for system.
+  description: 'The unicum.gg System API: health, coverage, exchange rates, rating colour scales, roster resolution and site usage, served free and without an API key from https://unicum.gg/api and documented in the '
   name: unicum.gg System API
   slug: unicum-gg-system-api
 - baseURL: https://unicum.gg/api
   baseurl_source: declared
-  description: The Tanks API from unicum.gg — 30 operation(s) for tanks.
+  description: 'The unicum.gg Tanks API: vehicle catalogue, performance, economics, marks, loadouts and community ratings, served free and without an API key from https://unicum.gg/api and documented in the provider'''
   name: unicum.gg Tanks API
   slug: unicum-gg-tanks-api
 - baseURL: https://unicum.gg/api
   baseurl_source: declared
-  description: The Tournaments API from unicum.gg — 5 operation(s) for tournaments.
+  description: 'The unicum.gg Tournaments API: Wargaming tournaments, teams and per-player tournament history, served free and without an API key from https://unicum.gg/api and documented in the provider''s published '
   name: unicum.gg Tournaments API
   slug: unicum-gg-tournaments-api
 - baseURL: https://unicum.gg/api
   baseurl_source: declared
-  description: The Clans API from unicum.gg — 19 operation(s) for clans.
+  description: 'The unicum.gg Clans API: clan search, profiles, members, ratings, Clan Wars, Stronghold and leaderboards, served free and without an API key from https://unicum.gg/api and documented in the provider''s'
   name: unicum.gg Clans API
   slug: unicum-gg-clans-api
 - baseURL: https://unicum.gg/api
   baseurl_source: declared
-  description: The Glossary API from unicum.gg — 4 operation(s) for glossary.
+  description: 'The unicum.gg Glossary API: definitions of every term the site uses, searchable, served free and without an API key from https://unicum.gg/api and documented in the provider''s published OpenAPI.'
   name: unicum.gg Glossary API
   slug: unicum-gg-glossary-api
 - baseURL: https://unicum.gg/api
   baseurl_source: declared
-  description: The Maps API from unicum.gg — 15 operation(s) for maps.
+  description: 'The unicum.gg Maps API: battle-map catalogue, statistics, spawn positions and community ratings, served free and without an API key from https://unicum.gg/api and documented in the provider''s publishe'
   name: unicum.gg Maps API
   slug: unicum-gg-maps-api
 - baseURL: https://unicum.gg/api
   baseurl_source: declared
-  description: The Players API from unicum.gg — 28 operation(s) for players.
+  description: 'The unicum.gg Players API: player search, profiles, per-tank records, sessions, battles, replays and leaderboards, served free and without an API key from https://unicum.gg/api and documented in the p'
   name: unicum.gg Players API
   slug: unicum-gg-players-api
-artifact_total: 26
+- baseURL: https://unicum.gg/api
+  baseurl_source: declared
+  description: 'The unicum.gg Calendar API: the official World of Tanks event calendar per region, served free and without an API key from https://unicum.gg/api and documented in the provider''s published OpenAPI.'
+  name: unicum.gg Calendar API
+  slug: unicum-gg-calendar-api
+artifact_total: 46
 common:
+- group: other
+  href: https://artifacts.apis.io/unicum-gg/capabilities/unicum-gg-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/unicum-gg-capability-edges.yml
+- group: design
+  href: https://artifacts.apis.io/unicum-gg/conventions/unicum-gg-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/unicum-gg-conventions.yml
+- group: commercial
+  href: https://artifacts.apis.io/unicum-gg/plans/unicum-gg-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/unicum-gg-plans-pricing.yml
+- group: build
+  href: https://artifacts.apis.io/unicum-gg/integrations/unicum-gg-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/unicum-gg-integration-edges.yml
 - group: agent
   href: https://artifacts.apis.io/unicum-gg/agentic-access/unicum-gg-agentic-access.yml
   title: ''
@@ -186,18 +214,26 @@ common:
   url: https://unicum.gg/docs
 - group: operate
   title: ''
-  type: Support
-  url: https://unicum.gg/support
-- group: operate
-  title: ''
   type: StatusPage
   url: https://status.unicum.gg/
 - group: docs
   title: ''
-  type: Documentation
+  type: APIReference
   url: https://unicum.gg/docs
+- group: docs
+  title: ''
+  type: OpenAPI
+  url: https://unicum.gg/api/openapi.json
+- group: other
+  title: ''
+  type: Sitemap
+  url: https://unicum.gg/sitemap.md
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://unicum.gg/.well-known/agent-skills/index.json
 created: '2026-10-24'
-description: unicum.gg provides free World of Tanks player, clan, and tank statistics across EU, NA, and Asia. It offers detailed WN8, WNX, winrate, tank progression, and historical rankings, enabling gamers to track performance and compare with others. The service aggregates data from Wargaming APIs and presents it via a public API for developers and enthusiasts.
+description: 'unicum.gg is a free World of Tanks statistics service covering every player, clan and tank on the EU, NA and Asia servers: WN8, WNX and win rate, tank progression, clan rankings, Clan Wars and Stronghold, battle replays, maps, tournaments and live streamers, with history snapshotted continuously from the official Wargaming API. It publishes an open REST API at unicum.gg/api described by its own OpenAPI document, Markdown twins of every page, an llms.txt index and a remote MCP server, none of which needs an account or API key.'
 image: https://unicum.gg/api/og
 json_schemas:
 - name: BattleDetailResponse
@@ -206,9 +242,60 @@ json_schemas:
 - name: BattleReplayResponse
   property_count: 10
   slug: unicum-gg-battle-replay-response
+- name: CalendarResponse
+  property_count: 3
+  slug: unicum-gg-calendar-response
+- name: ClanManeuversResponse
+  property_count: 11
+  slug: unicum-gg-clan-maneuvers-response
+- name: ClanOverviewResponse
+  property_count: 11
+  slug: unicum-gg-clan-overview-response
+- name: ClanStatWindow
+  property_count: 5
+  slug: unicum-gg-clan-stat-window
+- name: ClanStrongholdResponse
+  property_count: 3
+  slug: unicum-gg-clan-stronghold-response
+- name: ClansCompare
+  property_count: 5
+  slug: unicum-gg-clans-compare
 - name: Coverage
   property_count: 15
   slug: unicum-gg-coverage
+- name: GlossaryAnchorsResponse
+  property_count: 3
+  slug: unicum-gg-glossary-anchors-response
+- name: GlossaryListResponse
+  property_count: 1
+  slug: unicum-gg-glossary-list-response
+- name: GlossarySearchResponse
+  property_count: 1
+  slug: unicum-gg-glossary-search-response
+- name: GlossaryTermResponse
+  property_count: 8
+  slug: unicum-gg-glossary-term-response
+- name: ManeuversBoardResponse
+  property_count: 6
+  slug: unicum-gg-maneuvers-board-response
+- name: MapDetailResponse
+  property_count: 22
+  slug: unicum-gg-map-detail-response
+- name: MapHistoryResponse
+  property_count: 13
+  slug: unicum-gg-map-history-response
+- name: MapRateBody
+  property_count: 8
+  slug: unicum-gg-map-rate-body
+- name: MapRatingMeResponse
+  property_count: 8
+  slug: unicum-gg-map-rating-me-response
+- name: MapRatingsResponse
+  property_count: 17
+  slug: unicum-gg-map-ratings-response
+- name: MapStatisticsResponse
+  property_count: 14
+  slug: unicum-gg-map-statistics-response
 - name: PlayerDetailResponse
   property_count: 25
   slug: unicum-gg-player-detail-response
@@ -225,21 +312,29 @@ jsonld:
   slug: unicum-gg-context
 layout: provider
 mcp_servers:
-- description: Remote MCP server at unicum.gg.
-  name: unicum.gg MCP Server
-  slug: unicum-gg-mcp-yml
-modified: '2026-10-24'
+- description: Remote MCP server at unicum.gg over streamable HTTP; 136 tools listed.
+  name: unicum.gg MCP server
+  slug: unicum-gg-mcp-server
+modified: '2026-12-03'
 name: unicum.gg
 nav: Providers
 network: true
-overview: 'unicum.gg publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including MCP API, OG Images API, Server API, and 8 more. Tagged areas include Gaming, Stats, World of Tanks, and Leaderboards.
+overview: 'unicum.gg publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including MCP API, OG Images API, Server API, and 9 more. Tagged areas include Gaming, Stats, World of Tanks, Leaderboards, and MCP.
 
 
   The unicum.gg catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  unicum.gg''s developer surface includes support, documentation, and 17 more developer resources.'
-random_paper: 24
+  unicum.gg''s developer surface includes support, documentation, API reference, and 22 more developer resources.'
+plans:
+- name: unicum.gg Plans Pricing
+  plan_count: 1
+  slug: unicum-gg-plans-pricing
+random_paper: 12
+rate_limits:
+- limit_count: 0
+  name: unicum.gg Rate Limits
+  slug: unicum-gg-rate-limits
 rules:
 - authorship: generated
   effective_rule_count: 88
@@ -255,7 +350,7 @@ rules:
   slug: unicum-gg-rules
 score:
   band: thin
-  composite: 28.3
+  composite: 36.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -265,39 +360,39 @@ score:
       score: 4.9
       weight: 0.15
     - against: peer mean
-      contribution: -0.71
+      contribution: 3.18
       facet: upsert
       mean: 7.06
-      score: 0.0
+      score: 38.9
       weight: 0.1
-    base: 30.49
+    base: 34.45
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.25
+    uncapped: 36.11
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 57.8
-    catalog_earned_first_party: 0.0
-    catalog_gap: 57.3
+    artifact_dirs: 24
+    catalog_earned: 70.8
+    catalog_earned_first_party: 8.0
+    catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.8
   facets:
-    access_clarity: 0.0
+    access_clarity: 17.0
     contract_governance: 22.0
-    contract_quality: 60.4
-    developer_ergonomics: 16.1
-    discoverability: 76.7
-    operational_transparency: 14.3
-  previous_composite: 28.3
+    contract_quality: 57.8
+    developer_ergonomics: 22.7
+    discoverability: 85.0
+    operational_transparency: 7.1
+  previous_composite: 33.3
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 100.0
+      callable: 0.0
       derived: 0
       marker_coverage: 0.0
-      total: 11
-    mcp: unknown
+      total: 12
+    mcp: first-party
     skills: derived
   regulatory:
     applies: true
@@ -305,12 +400,12 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 4.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
-    score: 0.0
+    score: 38.9
 screenshot: https://apis.io/screenshots/unicum-gg/unicum-gg-2026-11-03T145507.png
 security:
 - kind: domain-security
@@ -333,5 +428,6 @@ tags:
 - Stats
 - World of Tanks
 - Leaderboards
+- MCP
 website: https://unicum.gg
 ---

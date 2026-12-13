@@ -16,16 +16,17 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: derived
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 52.5
-  scored_at: '2026-11-28'
+  score: 53.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -51,7 +53,7 @@ agentic_access:
   operation_count: 27
   slug: replicate-agentic-access
   summary_line: 27 operations · 12 acting
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://api.replicate.com/v1
   baseurl_source: spec
@@ -211,6 +213,26 @@ apis:
     question: Which training runs have I created?
   phrasing_ops: 1
   slug: replicate-trainings-api
+- baseURL: https://api.replicate.com/v1
+  baseurl_source: declared
+  description: The Account API from Replicate, for account.
+  name: Replicate Account API
+  slug: replicate-account-api
+- baseURL: https://api.replicate.com/v1
+  baseurl_source: declared
+  description: The Files API from Replicate, for files.
+  name: Replicate Files API
+  slug: replicate-files-api
+- baseURL: https://api.replicate.com/v1
+  baseurl_source: declared
+  description: The Search API from Replicate, for search.
+  name: Replicate Search API
+  slug: replicate-search-api
+- baseURL: https://api.replicate.com/v1
+  baseurl_source: declared
+  description: The Webhooks API from Replicate, for webhooks.
+  name: Replicate Webhooks API
+  slug: replicate-webhooks-api
 arazzos:
 - description: Read a curated collection, confirm a chosen model, run its latest version, and poll the prediction.
   name: Replicate Pick a Model from a Collection and Predict
@@ -242,11 +264,14 @@ arazzos:
 - description: Retrieve the default webhook signing secret, then create a prediction that posts to a webhook.
   name: Replicate Fetch Webhook Secret and Run a Webhook Prediction
   slug: replicate-webhook-secured-predict-workflow
-artifact_total: 84
+artifact_total: 89
 asyncapis:
 - description: 'AsyncAPI definition for Replicate''s event-driven surfaces: - Server-Sent Events (SSE) stream returned for predictions where the model supports streaming output. The stream URL is published by the Pred'
   name: Replicate Streaming and Webhooks API
   slug: replicate-asyncapi
+- description: ''
+  name: Replicate Webhooks
+  slug: replicate-webhooks
 collections:
 - collection_type: postman
   name: Replicate
@@ -303,6 +328,98 @@ collections:
   name: Replicate
   slug: open-replicate
 common:
+- group: design
+  href: https://artifacts.apis.io/replicate/rules/replicate-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/replicate-rules.yml
+- group: design
+  href: https://artifacts.apis.io/replicate/rules/replicate-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/replicate-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/replicate/rules/replicate-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/replicate-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/replicate/json-ld/replicate-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/replicate-context.jsonld
+- group: agent
+  href: https://artifacts.apis.io/replicate/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/replicate/asyncapi/replicate-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/replicate-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/replicate/data-model/replicate-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/replicate-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/replicate/errors/replicate-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/replicate-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/replicate/conformance/replicate-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/replicate-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/replicate/overlays/replicate-accounts-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/replicate-accounts-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/replicate/llms/replicate-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/replicate-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/replicate/well-known/replicate-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/replicate-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/replicate/hosts/replicate-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/replicate-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/replicate/integrations/replicate-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/replicate-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/replicate/vendors/replicate-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/replicate-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/replicate/packages/replicate-packages.yml
+  title: ''
+  type: Packages
+  url: packages/replicate-packages.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://replicate.com/support
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://replicate.com/prasad111-maker/news
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://replicate.com/docs/topics/webhooks/setup-webhook
 - group: operate
   href: https://artifacts.apis.io/replicate/rate-limits/replicate-rate-limits.yml
   title: ''
@@ -452,14 +569,6 @@ common:
   title: ''
   type: Node.js SDK
   url: https://github.com/replicate/replicate-javascript
-- group: build
-  title: ''
-  type: Go SDK
-  url: https://github.com/replicate/replicate-go
-- group: build
-  title: ''
-  type: Swift SDK
-  url: https://github.com/replicate/replicate-swift
 - group: other
   title: ''
   type: Cog
@@ -505,6 +614,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/replicate-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://replicate.com/.well-known/agent-skills/index.json
 created: '2024-11-13'
 description: Replicate lets you run machine learning models in the cloud with a simple API. Thousands of open-source models are available, and you can run your own custom models at scale. Run image generation, language models, audio synthesis, video generation, and more with a few lines of code. Replicate makes AI accessible to every software engineer.
 examples:
@@ -580,18 +693,18 @@ modified: '2026-05-29'
 name: Replicate
 nav: Providers
 network: true
-overview: 'Replicate publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Accounts API, Cancel API, Collections API, and 8 more. Tagged areas include Artificial Intelligence, Machine Learning, Image Generation, Language Models, and Model Deployment.
+overview: 'Replicate publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Accounts API, Cancel API, Collections API, and 12 more. Tagged areas include Artificial Intelligence, Machine Learning, Image Generation, Language Models, and Model Deployment.
 
 
-  The Replicate catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
+  The Replicate catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Replicate''s developer surface includes authentication, documentation, pricing, engineering blog, changelog, signup flow, and 39 more developer resources.'
+  Replicate''s developer surface includes support, getting-started guide, authentication, documentation, pricing, engineering blog, changelog, and 56 more developer resources.'
 plans:
 - name: Replicate Plans Pricing
   plan_count: 23
   slug: replicate-plans-pricing
-random_paper: 17
+random_paper: 1
 rate_limits:
 - limit_count: 4
   name: Replicate Rate Limits
@@ -634,7 +747,7 @@ rules:
   slug: replicate-rules
 score:
   band: strong
-  composite: 59.5
+  composite: 63.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -649,41 +762,43 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 60.28
+    base: 64.6
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.48
+    uncapped: 63.81
   coverage:
-    artifact_dirs: 38
-    catalog_earned: 67.0
+    artifact_dirs: 46
+    catalog_earned: 76.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 48.0
+    catalog_gap: 39.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 4.3
   facets:
     access_clarity: 83.0
-    contract_governance: 27.3
-    contract_quality: 69.7
-    developer_ergonomics: 55.2
-    discoverability: 66.7
+    contract_governance: 31.8
+    contract_quality: 75.8
+    developer_ergonomics: 65.7
+    discoverability: 68.3
     operational_transparency: 40.5
   previous_composite: 59.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 11
+      total: 15
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.3
-  scored_at: '2026-11-28'
+  score: 23.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 0
@@ -90,7 +92,7 @@ apis:
   description: This set of endpoints allows the user to interact with the 3D processing engine.
   name: CloudRF 3 D API
   slug: cloudrf-3-d-api
-artifact_total: 23
+artifact_total: 41
 collections:
 - collection_type: open
   name: CloudRF 3D API
@@ -117,6 +119,89 @@ collections:
   name: CloudRF API
   slug: open-cloudrf
 common:
+- group: agent
+  href: https://artifacts.apis.io/cloudrf/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://cloudrf.com/llms.txt
+- group: design
+  href: https://artifacts.apis.io/cloudrf/vocabulary/cloudrf-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/cloudrf-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/cloudrf/data-model/cloudrf-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/cloudrf-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/cloudrf/changelog/cloudrf-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/cloudrf-changelog.yml
+- group: operate
+  href: https://artifacts.apis.io/cloudrf/lifecycle/cloudrf-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/cloudrf-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/cloudrf/lifecycle/cloudrf-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/cloudrf-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/cloudrf/conformance/cloudrf-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/cloudrf-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/cloudrf/llms/cloudrf-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/cloudrf-llms.txt
+- group: other
+  href: https://artifacts.apis.io/cloudrf/hosts/cloudrf-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/cloudrf-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/cloudrf/integrations/cloudrf-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/cloudrf-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/cloudrf/vendors/cloudrf-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/cloudrf-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://cloudrf.com/terms-and-conditions/
+- group: auth
+  title: ''
+  type: Security
+  url: https://cloudrf.com/security
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://cloudrf.com/plans/
+- group: start
+  title: ''
+  type: Login
+  url: https://cloudrf.com/login/
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/Cloud-RF
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://api.cloudrf.com</span
 - group: commercial
   href: https://artifacts.apis.io/cloudrf/plans/cloudrf-plans-pricing.yml
   title: ''
@@ -168,10 +253,6 @@ common:
   title: ''
   type: Documentation
   url: https://cloudrf.com/documentation/developer/
-- group: docs
-  title: ''
-  type: APIReference
-  url: https://cloudrf.com/documentation/developer/swagger-ui/
 - group: build
   title: ''
   type: CodeExamples
@@ -181,10 +262,10 @@ common:
   type: PrivacyPolicy
   url: https://cloudrf.com/privacy
 - group: docs
-  href: https://artifacts.apis.io/cloudrf/openapi/_original/cloudrf-openapi.yml
+  href: https://artifacts.apis.io/cloudrf/openapi/cloudrf-openapi.json
   title: ''
   type: OpenAPI
-  url: openapi/_original/cloudrf-openapi.yml
+  url: openapi/cloudrf-openapi.json
 - group: design
   href: https://artifacts.apis.io/cloudrf/json-ld/cloudrf-context.jsonld
   title: ''
@@ -199,6 +280,10 @@ common:
   title: ''
   type: Blog
   url: https://cloudrf.com/feed/
+- group: operate
+  title: ''
+  type: Support
+  url: https://cloudrf.com/support/
 - group: other
   href: https://artifacts.apis.io/cloudrf/privacy/cloudrf-privacy-policy.yml
   title: ''
@@ -215,6 +300,52 @@ finops:
   slug: cloudrf-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/cloudrf.png
+json_schemas:
+- name: 3dFwdPosition
+  property_count: 3
+  slug: cloudrf-3d-fwd-position
+- name: 3dPosition
+  property_count: 3
+  slug: cloudrf-3d-position
+- name: 3d
+  property_count: 2
+  slug: cloudrf-3d
+- name: 3dUpPosition
+  property_count: 3
+  slug: cloudrf-3d-up-position
+- name: Antenna
+  property_count: 9
+  slug: cloudrf-antenna
+- name: Bounds
+  property_count: 4
+  slug: cloudrf-bounds
+- name: Environment
+  property_count: 5
+  slug: cloudrf-environment
+- name: Feature
+  property_count: 2
+  slug: cloudrf-feature
+- name: HfAntenna
+  property_count: 9
+  slug: cloudrf-hf-antenna
+- name: HfAreaOutput
+  property_count: 6
+  slug: cloudrf-hf-area-output
+- name: HfTransmitter
+  property_count: 6
+  slug: cloudrf-hf-transmitter
+- name: Model
+  property_count: 5
+  slug: cloudrf-model
+- name: Output
+  property_count: 8
+  slug: cloudrf-output
+- name: Receiver
+  property_count: 5
+  slug: cloudrf-receiver
+- name: Transmitter
+  property_count: 6
+  slug: cloudrf-transmitter
 jsonld:
 - class_count: 0
   name: Cloudrf Context
@@ -231,7 +362,7 @@ overview: 'CloudRF publishes 1 API contract, indexed on the [APIs.io](https://ap
   The CloudRF catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  CloudRF''s developer surface includes authentication, documentation, API reference, code examples, engineering blog, and 14 more developer resources.'
+  CloudRF''s developer surface includes API reference, changelog, pricing, authentication, documentation, code examples, engineering blog, and 30 more developer resources.'
 plans:
 - name: CloudRF Plans Pricing
   plan_count: 3
@@ -255,15 +386,15 @@ rules:
     warn: 6
   slug: cloudrf-rules
 score:
-  band: thin
-  composite: 29.2
+  band: developing
+  composite: 52.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.68
+      contribution: 0.69
       facet: regulatory
       mean: 20.4
-      score: 9.2
+      score: 25.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -271,47 +402,54 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 31.59
+    base: 52.32
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.2
+    uncapped: 52.31
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 46.8
+    artifact_dirs: 33
+    catalog_earned: 57.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 68.3
+    catalog_gap: 58.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 22.4
   facets:
-    access_clarity: 10.6
-    contract_governance: 11.4
-    contract_quality: 61.1
-    developer_ergonomics: 23.8
+    access_clarity: 46.8
+    contract_governance: 33.3
+    contract_quality: 73.8
+    developer_ergonomics: 39.0
     discoverability: 71.4
-    operational_transparency: 7.1
+    operational_transparency: 42.9
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 29.2
+  previous_composite: 29.9
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 15
+      marker_coverage: 100.0
+      total: 7
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 9.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 25.0
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -325,6 +463,14 @@ security:
   name: CloudRF Domain Security
   slug: cloudrf-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 3
+skills:
+- name: cloudrf-download-template
+  slug: cloudrf-download-template
+- name: cloudrf-manage-clutter
+  slug: cloudrf-manage-clutter
+- name: cloudrf-satellite-coverage
+  slug: cloudrf-satellite-coverage
 slug: cloudrf
 tags:
 - Coverage Modeling

@@ -20,10 +20,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: three_quarters
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 66.4
-  scored_at: '2026-11-28'
+  score: 67.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 415
   human_in_the_loop: 3
@@ -55,7 +57,7 @@ agentic_access:
   operation_count: 814
   slug: jira-agentic-access
   summary_line: 814 operations · 415 acting · 3 human-in-the-loop
-api_count: 4
+api_count: 5
 apis:
 - description: Version 2 of the Jira Cloud platform REST API, offering the same operations as v3 but without Atlassian Document Format support.
   name: Jira Cloud Platform REST API v2
@@ -69,99 +71,6 @@ apis:
 - description: REST API for Atlassian Customer Service Management providing access to customers, organizations, products, and entitlements data.
   name: Jira Customer Service Management REST API
   slug: jira-customer-service-management-rest-api
-- baseURL: https://your-domain.atlassian.net/rest/api/3
-  baseurl_source: declared
-  description: Manage comments on issues.
-  name: Jira Issue Comments API
-  phrasing_intents:
-  - id: getComments
-    intent: List an issue's comments via the unversioned path
-    question: Is there a legacy unversioned path for reading an issue's comments?
-  - id: addComment
-    intent: Comment on an issue via the unversioned path
-    question: Can I post an ADF comment through the older unversioned issue comment path?
-  - id: getCommentsByIds
-    intent: Fetch several comments by their IDs
-    question: Can I fetch a batch of comments across issues when I already know their IDs?
-  - id: getRestApi3IssueByIssueIdOrKeyComment
-    intent: List the comments on an issue
-    question: How do I read all the comments on an issue?
-  - id: postRestApi3IssueByIssueIdOrKeyComment
-    intent: Add a comment to an issue
-    question: How do I post a comment on an issue?
-  - id: deleteComment
-    intent: Delete a comment from an issue
-    question: How do I delete a comment on an issue?
-  - id: getComment
-    intent: Get a single comment on an issue
-    question: How do I retrieve one specific comment on an issue?
-  - id: updateComment
-    intent: Edit an existing comment
-    question: Can I edit a comment I already posted on an issue?
-  phrasing_ops: 8
-  slug: jira-issue-comments-api
-- baseURL: https://your-domain.atlassian.net/rest/api/3
-  baseurl_source: declared
-  description: Retrieve issue priority levels.
-  name: Jira Issue Priorities API
-  phrasing_intents:
-  - id: getPriorities
-    intent: List priorities via the root /priority path
-    question: Is there a short root-level /priority endpoint that returns all issue priorities?
-  - id: getRestApi3Priority
-    intent: List all priorities (deprecated v3 endpoint)
-    question: How did the older, now-deprecated REST v3 call return every issue priority?
-  - id: createPriority
-    intent: Create an issue priority
-    question: How do I add a new priority level like Urgent to Jira?
-  - id: setDefaultPriority
-    intent: Set the default issue priority
-    question: How do I change which priority new issues get by default?
-  - id: movePriorities
-    intent: Reorder issue priorities
-    question: How do I change the order priorities appear in?
-  - id: searchPriorities
-    intent: Search priorities by name, project or ID
-    question: Which priorities are available in a specific project?
-  - id: deletePriority
-    intent: Delete an issue priority
-    question: How do I remove a priority we no longer use?
-  - id: getPriority
-    intent: Get one issue priority
-    question: What are the name, color and description of a specific priority?
-  phrasing_ops: 9
-  slug: jira-issue-priorities-api
-- baseURL: https://your-domain.atlassian.net/rest/api/3
-  baseurl_source: declared
-  description: Search for issues using JQL (Jira Query Language).
-  name: Jira Issue Search API
-  phrasing_intents:
-  - id: searchForIssuesUsingJql
-    intent: Search issues with JQL via /search GET
-    question: Can I run a JQL search as a GET on the unversioned /search path?
-  - id: searchForIssuesUsingJqlPost
-    intent: Search issues with JQL via /search POST
-    question: What if my JQL is too long for a query string on the unversioned /search path?
-  - id: getIssuePickerResource
-    intent: Suggest issues for autocomplete
-    question: How can I build issue autocomplete as a user types a word?
-  - id: matchIssues
-    intent: Check which issues match JQL queries
-    question: Can I test whether specific issues would be returned by a JQL query?
-  - id: getRestApi3Search
-    intent: Search issues with the retiring JQL GET
-    question: Is the old /rest/api/3/search GET endpoint still usable while it's being removed?
-  - id: postRestApi3Search
-    intent: Search issues with the retiring JQL POST
-    question: Does the legacy v3 search POST endpoint still take startAt offsets?
-  - id: countIssues
-    intent: Estimate how many issues match JQL
-    question: Roughly how many issues match a bounded JQL query?
-  - id: searchAndReconsileIssuesUsingJql
-    intent: Search issues with enhanced JQL GET
-    question: Which search endpoint uses nextPageToken paging and can include archived projects?
-  phrasing_ops: 9
-  slug: jira-issue-search-api
 - baseURL: https://your-domain.atlassian.net/rest/api/3
   baseurl_source: declared
   description: Retrieve issue statuses.
@@ -185,164 +94,9 @@ apis:
     question: How do I move an issue to In Progress or Done through its workflow?
   phrasing_ops: 2
   slug: jira-issue-transitions-api
-- baseURL: https://your-domain.atlassian.net/rest/api/3
-  baseurl_source: declared
-  description: Retrieve and manage issue types for projects.
-  name: Jira Issue Types API
-  phrasing_intents:
-  - id: getIssueAllTypes
-    intent: List issue types via the legacy unversioned path
-    question: Is there an older unversioned endpoint that lists the issue types visible to me?
-  - id: getRestApi3Issuetype
-    intent: List all issue types via REST API v3
-    question: Which issue types exist across the Jira site in the v3 API?
-  - id: createIssueType
-    intent: Create an issue type
-    question: How do I add a new issue type to Jira?
-  - id: getIssueTypesForProject
-    intent: List issue types for a project
-    question: Which issue types can be used in a particular project?
-  - id: deleteIssueType
-    intent: Delete an issue type
-    question: How do I delete an issue type that's still used by issues?
-  - id: getIssueType
-    intent: Get one issue type
-    question: What are the details of a specific issue type by ID?
-  - id: updateIssueType
-    intent: Update an issue type
-    question: How do I rename an issue type or change its avatar?
-  - id: getAlternativeIssueTypes
-    intent: List replacement issue types for an issue type
-    question: Which issue types could replace one I plan to delete?
-  phrasing_ops: 9
-  slug: jira-issue-types-api
-- baseURL: https://your-domain.atlassian.net/rest/api/3
-  baseurl_source: declared
-  description: Create, read, update, delete, and transition Jira issues.
-  name: Jira Issues API
-  phrasing_intents:
-  - id: createIssue
-    intent: Create an issue via the legacy /issue endpoint
-    question: Is there an older unversioned /issue endpoint for creating an issue or sub-task?
-  - id: getIssue
-    intent: Get an issue via the legacy /issue endpoint
-    question: Can I still fetch an issue from the older unversioned /issue path by key?
-  - id: editIssue
-    intent: Edit an issue via the legacy /issue endpoint
-    question: Can the older unversioned edit-issue call apply a transition during the edit?
-  - id: deleteIssue
-    intent: Delete an issue via the legacy /issue endpoint
-    question: Can I delete an issue using the older unversioned /issue path?
-  - id: getBulkChangelogs
-    intent: Bulk fetch changelogs across many issues
-    question: How do I pull the change history for a batch of issues in one request?
-  - id: getEvents
-    intent: List all issue events
-    question: What issue event types exist in my Jira instance?
-  - id: postRestApi3Issue
-    intent: Create an issue or subtask
-    question: How do I open a new issue in a project with a summary and issue type?
-  - id: archiveIssuesAsync
-    intent: Archive issues matching a JQL query
-    question: How do I archive every issue that matches a JQL search?
-  phrasing_ops: 28
-  slug: jira-issues-api
-- baseURL: https://your-domain.atlassian.net/rest/api/3
-  baseurl_source: declared
-  description: Manage Jira projects including metadata, roles, and components.
-  name: Jira Projects API
-  phrasing_intents:
-  - id: getAllProjects
-    intent: List all visible projects via the unversioned path
-    question: Is there an older unversioned /project endpoint that returns every project at once?
-  - id: searchProjects
-    intent: Page through projects via the unversioned search path
-    question: Does the unversioned /project/search path let me filter projects by type or category?
-  - id: getProject
-    intent: Get a project's details via the unversioned path
-    question: Can I fetch a project's issue types and components from the legacy unversioned project path?
-  - id: getAllStatuses
-    intent: List a project's statuses via the unversioned path
-    question: Does the legacy unversioned statuses path group a project's statuses by issue type?
-  - id: getRestApi3Project
-    intent: List every project I can see in one response
-    question: How do I get every Jira project visible to me in a single unpaginated call?
-  - id: createProject
-    intent: Create a new project from a template
-    question: How do I create a new Jira project with a key and a name?
-  - id: getRecent
-    intent: List projects I viewed recently
-    question: Which projects have I looked at recently?
-  - id: getRestApi3ProjectSearch
-    intent: Search and page through projects
-    question: How do I search for projects by name or key with pagination?
-  phrasing_ops: 17
-  slug: jira-projects-api
 - description: Atlassian's official hosted Model Context Protocol server. An OAuth 2.1 protected endpoint that exposes Jira, Jira Service Management, Confluence, Bitbucket, Compass and Loom to MCP-capable AI clients
   name: Atlassian Remote MCP Server
   slug: atlassian-jira-remote-mcp-server
-- baseURL: https://your-domain.atlassian.net/rest/api/3
-  baseurl_source: declared
-  description: Manage comments on issues.
-  name: Atlassian Jira Issue Comments API
-  phrasing_intents:
-  - id: getComments
-    intent: List an issue's comments via the unversioned path
-    question: Is there a legacy unversioned path for reading an issue's comments?
-  - id: addComment
-    intent: Comment on an issue via the unversioned path
-    question: Can I post an ADF comment through the older unversioned issue comment path?
-  - id: getCommentsByIds
-    intent: Fetch several comments by their IDs
-    question: Can I fetch a batch of comments across issues when I already know their IDs?
-  - id: getRestApi3IssueByIssueIdOrKeyComment
-    intent: List the comments on an issue
-    question: How do I read all the comments on an issue?
-  - id: postRestApi3IssueByIssueIdOrKeyComment
-    intent: Add a comment to an issue
-    question: How do I post a comment on an issue?
-  - id: deleteComment
-    intent: Delete a comment from an issue
-    question: How do I delete a comment on an issue?
-  - id: getComment
-    intent: Get a single comment on an issue
-    question: How do I retrieve one specific comment on an issue?
-  - id: updateComment
-    intent: Edit an existing comment
-    question: Can I edit a comment I already posted on an issue?
-  phrasing_ops: 8
-  slug: atlassian-jira-issue-comments-api
-- baseURL: https://your-domain.atlassian.net/rest/api/3
-  baseurl_source: declared
-  description: Search issues using JQL.
-  name: Atlassian Jira Issue Search API
-  phrasing_intents:
-  - id: searchForIssuesUsingJql
-    intent: Search issues with JQL via /search GET
-    question: Can I run a JQL search as a GET on the unversioned /search path?
-  - id: searchForIssuesUsingJqlPost
-    intent: Search issues with JQL via /search POST
-    question: What if my JQL is too long for a query string on the unversioned /search path?
-  - id: getIssuePickerResource
-    intent: Suggest issues for autocomplete
-    question: How can I build issue autocomplete as a user types a word?
-  - id: matchIssues
-    intent: Check which issues match JQL queries
-    question: Can I test whether specific issues would be returned by a JQL query?
-  - id: getRestApi3Search
-    intent: Search issues with the retiring JQL GET
-    question: Is the old /rest/api/3/search GET endpoint still usable while it's being removed?
-  - id: postRestApi3Search
-    intent: Search issues with the retiring JQL POST
-    question: Does the legacy v3 search POST endpoint still take startAt offsets?
-  - id: countIssues
-    intent: Estimate how many issues match JQL
-    question: Roughly how many issues match a bounded JQL query?
-  - id: searchAndReconsileIssuesUsingJql
-    intent: Search issues with enhanced JQL GET
-    question: Which search endpoint uses nextPageToken paging and can include archived projects?
-  phrasing_ops: 9
-  slug: atlassian-jira-issue-search-api
 - baseURL: https://your-domain.atlassian.net/rest/api/3
   baseurl_source: declared
   description: List and perform workflow transitions.
@@ -387,68 +141,6 @@ apis:
     question: Which worklogs have been deleted since my last sync?
   phrasing_ops: 10
   slug: atlassian-jira-issue-worklogs-api
-- baseURL: https://your-domain.atlassian.net/rest/api/3
-  baseurl_source: declared
-  description: Create, read, update and delete Jira issues.
-  name: Atlassian Jira Issues API
-  phrasing_intents:
-  - id: createIssue
-    intent: Create an issue via the legacy /issue endpoint
-    question: Is there an older unversioned /issue endpoint for creating an issue or sub-task?
-  - id: getIssue
-    intent: Get an issue via the legacy /issue endpoint
-    question: Can I still fetch an issue from the older unversioned /issue path by key?
-  - id: editIssue
-    intent: Edit an issue via the legacy /issue endpoint
-    question: Can the older unversioned edit-issue call apply a transition during the edit?
-  - id: deleteIssue
-    intent: Delete an issue via the legacy /issue endpoint
-    question: Can I delete an issue using the older unversioned /issue path?
-  - id: getBulkChangelogs
-    intent: Bulk fetch changelogs across many issues
-    question: How do I pull the change history for a batch of issues in one request?
-  - id: getEvents
-    intent: List all issue events
-    question: What issue event types exist in my Jira instance?
-  - id: postRestApi3Issue
-    intent: Create an issue or subtask
-    question: How do I open a new issue in a project with a summary and issue type?
-  - id: archiveIssuesAsync
-    intent: Archive issues matching a JQL query
-    question: How do I archive every issue that matches a JQL search?
-  phrasing_ops: 28
-  slug: atlassian-jira-issues-api
-- baseURL: https://your-domain.atlassian.net/rest/api/3
-  baseurl_source: declared
-  description: Manage Jira projects.
-  name: Atlassian Jira Projects API
-  phrasing_intents:
-  - id: getAllProjects
-    intent: List all visible projects via the unversioned path
-    question: Is there an older unversioned /project endpoint that returns every project at once?
-  - id: searchProjects
-    intent: Page through projects via the unversioned search path
-    question: Does the unversioned /project/search path let me filter projects by type or category?
-  - id: getProject
-    intent: Get a project's details via the unversioned path
-    question: Can I fetch a project's issue types and components from the legacy unversioned project path?
-  - id: getAllStatuses
-    intent: List a project's statuses via the unversioned path
-    question: Does the legacy unversioned statuses path group a project's statuses by issue type?
-  - id: getRestApi3Project
-    intent: List every project I can see in one response
-    question: How do I get every Jira project visible to me in a single unpaginated call?
-  - id: createProject
-    intent: Create a new project from a template
-    question: How do I create a new Jira project with a key and a name?
-  - id: getRecent
-    intent: List projects I viewed recently
-    question: Which projects have I looked at recently?
-  - id: getRestApi3ProjectSearch
-    intent: Search and page through projects
-    question: How do I search for projects by name or key with pagination?
-  phrasing_ops: 17
-  slug: atlassian-jira-projects-api
 - baseURL: https://your-domain.atlassian.net/rest/api/3
   baseurl_source: declared
   description: Read user information.
@@ -2338,25 +2030,6 @@ apis:
   slug: jira-request-api
 - baseURL: https://your-domain.atlassian.net/rest/api/2
   baseurl_source: declared
-  description: The Rest API from Jira — 4 operation(s) for rest.
-  name: Jira Rest API
-  phrasing_intents:
-  - id: getWorklogsByIssueIdAndWorklogId
-    intent: Bulk fetch worklogs by issue and worklog ID
-    question: Can an internal service fetch many worklogs at once from issue and worklog ID pairs?
-  - id: createCustomer
-    intent: Create a service desk customer account (internal)
-    question: Is there an internal endpoint that creates a customer account without a user context token?
-  - id: viewArticle
-    intent: View a knowledge base article
-    question: How do I open a single knowledge base article by its page ID?
-  - id: addCustomers
-    intent: Add customers to a service desk (internal)
-    question: Is there an internal route to add customers to a service desk without a user context?
-  phrasing_ops: 4
-  slug: jira-rest-api
-- baseURL: https://your-domain.atlassian.net/rest/api/2
-  baseurl_source: declared
   description: This resource represents screen schemes in classic projects. Use it to get, create, update, and delete screen schemes.
   name: Jira Screen schemes API
   phrasing_intents:
@@ -2895,9 +2568,174 @@ apis:
     question: Can I fetch the full definitions of several workflows at once by their IDs?
   phrasing_ops: 16
   slug: jira-workflows-api
-- baseURL: https://your-domain.atlassian.net/rest/api/2
+- baseURL: https://your-domain.atlassian.net
   baseurl_source: declared
-  description: The Knowledge Base API from Jira — 1 operation(s) for knowledge base.
+  description: Use the APIs to invoke agents in bulk for multiple issues, and to list the agent sessions on issues. Bulk invocation responses report session-start outcomes; the agent's work continues asynchronously.
+  name: Jira Agents API
+  slug: jira-agents-api
+- baseURL: https://your-domain.atlassian.net
+  baseurl_source: declared
+  description: This resource represents policies. Use it to get, create, update, and delete policies, to apply them to and remove them from projects, and to inspect the policies and rules that apply to a project.
+  name: Jira Policies API
+  slug: jira-policies-api
+- baseURL: https://your-domain.atlassian.net
+  baseurl_source: declared
+  description: Manage comments on issues.
+  name: Jira Issue Comments API
+  phrasing_intents:
+  - id: getComments
+    intent: List an issue's comments via the unversioned path
+    question: Is there a legacy unversioned path for reading an issue's comments?
+  - id: addComment
+    intent: Comment on an issue via the unversioned path
+    question: Can I post an ADF comment through the older unversioned issue comment path?
+  - id: getCommentsByIds
+    intent: Fetch several comments by their IDs
+    question: Can I fetch a batch of comments across issues when I already know their IDs?
+  - id: getRestApi3IssueByIssueIdOrKeyComment
+    intent: List the comments on an issue
+    question: How do I read all the comments on an issue?
+  - id: postRestApi3IssueByIssueIdOrKeyComment
+    intent: Add a comment to an issue
+    question: How do I post a comment on an issue?
+  - id: deleteComment
+    intent: Delete a comment from an issue
+    question: How do I delete a comment on an issue?
+  - id: getComment
+    intent: Get a single comment on an issue
+    question: How do I retrieve one specific comment on an issue?
+  - id: updateComment
+    intent: Edit an existing comment
+    question: Can I edit a comment I already posted on an issue?
+  phrasing_ops: 8
+  slug: jira-issue-comments-api
+- baseURL: https://your-domain.atlassian.net
+  baseurl_source: declared
+  description: Retrieve issue priority levels.
+  name: Jira Issue Priorities API
+  phrasing_intents:
+  - id: getPriorities
+    intent: List priorities via the root /priority path
+    question: Is there a short root-level /priority endpoint that returns all issue priorities?
+  - id: getRestApi3Priority
+    intent: List all priorities (deprecated v3 endpoint)
+    question: How did the older, now-deprecated REST v3 call return every issue priority?
+  - id: createPriority
+    intent: Create an issue priority
+    question: How do I add a new priority level like Urgent to Jira?
+  - id: setDefaultPriority
+    intent: Set the default issue priority
+    question: How do I change which priority new issues get by default?
+  - id: movePriorities
+    intent: Reorder issue priorities
+    question: How do I change the order priorities appear in?
+  - id: searchPriorities
+    intent: Search priorities by name, project or ID
+    question: Which priorities are available in a specific project?
+  - id: deletePriority
+    intent: Delete an issue priority
+    question: How do I remove a priority we no longer use?
+  - id: getPriority
+    intent: Get one issue priority
+    question: What are the name, color and description of a specific priority?
+  phrasing_ops: 9
+  slug: jira-issue-priorities-api
+- baseURL: https://your-domain.atlassian.net
+  baseurl_source: declared
+  description: Search for issues using JQL (Jira Query Language).
+  name: Jira Issue Search API
+  phrasing_intents:
+  - id: searchForIssuesUsingJql
+    intent: Search issues with JQL via /search GET
+    question: Can I run a JQL search as a GET on the unversioned /search path?
+  - id: searchForIssuesUsingJqlPost
+    intent: Search issues with JQL via /search POST
+    question: What if my JQL is too long for a query string on the unversioned /search path?
+  - id: getIssuePickerResource
+    intent: Suggest issues for autocomplete
+    question: How can I build issue autocomplete as a user types a word?
+  - id: matchIssues
+    intent: Check which issues match JQL queries
+    question: Can I test whether specific issues would be returned by a JQL query?
+  - id: getRestApi3Search
+    intent: Search issues with the retiring JQL GET
+    question: Is the old /rest/api/3/search GET endpoint still usable while it's being removed?
+  - id: postRestApi3Search
+    intent: Search issues with the retiring JQL POST
+    question: Does the legacy v3 search POST endpoint still take startAt offsets?
+  - id: countIssues
+    intent: Estimate how many issues match JQL
+    question: Roughly how many issues match a bounded JQL query?
+  - id: searchAndReconsileIssuesUsingJql
+    intent: Search issues with enhanced JQL GET
+    question: Which search endpoint uses nextPageToken paging and can include archived projects?
+  phrasing_ops: 9
+  slug: jira-issue-search-api
+- baseURL: https://your-domain.atlassian.net
+  baseurl_source: declared
+  description: Retrieve and manage issue types for projects.
+  name: Jira Issue Types API
+  phrasing_intents:
+  - id: getIssueAllTypes
+    intent: List issue types via the legacy unversioned path
+    question: Is there an older unversioned endpoint that lists the issue types visible to me?
+  - id: getRestApi3Issuetype
+    intent: List all issue types via REST API v3
+    question: Which issue types exist across the Jira site in the v3 API?
+  - id: createIssueType
+    intent: Create an issue type
+    question: How do I add a new issue type to Jira?
+  - id: getIssueTypesForProject
+    intent: List issue types for a project
+    question: Which issue types can be used in a particular project?
+  - id: deleteIssueType
+    intent: Delete an issue type
+    question: How do I delete an issue type that's still used by issues?
+  - id: getIssueType
+    intent: Get one issue type
+    question: What are the details of a specific issue type by ID?
+  - id: updateIssueType
+    intent: Update an issue type
+    question: How do I rename an issue type or change its avatar?
+  - id: getAlternativeIssueTypes
+    intent: List replacement issue types for an issue type
+    question: Which issue types could replace one I plan to delete?
+  phrasing_ops: 9
+  slug: jira-issue-types-api
+- baseURL: https://your-domain.atlassian.net
+  baseurl_source: declared
+  description: Create, read, update, delete, and transition Jira issues.
+  name: Jira Issues API
+  phrasing_intents:
+  - id: createIssue
+    intent: Create an issue via the legacy /issue endpoint
+    question: Is there an older unversioned /issue endpoint for creating an issue or sub-task?
+  - id: getIssue
+    intent: Get an issue via the legacy /issue endpoint
+    question: Can I still fetch an issue from the older unversioned /issue path by key?
+  - id: editIssue
+    intent: Edit an issue via the legacy /issue endpoint
+    question: Can the older unversioned edit-issue call apply a transition during the edit?
+  - id: deleteIssue
+    intent: Delete an issue via the legacy /issue endpoint
+    question: Can I delete an issue using the older unversioned /issue path?
+  - id: getBulkChangelogs
+    intent: Bulk fetch changelogs across many issues
+    question: How do I pull the change history for a batch of issues in one request?
+  - id: getEvents
+    intent: List all issue events
+    question: What issue event types exist in my Jira instance?
+  - id: postRestApi3Issue
+    intent: Create an issue or subtask
+    question: How do I open a new issue in a project with a summary and issue type?
+  - id: archiveIssuesAsync
+    intent: Archive issues matching a JQL query
+    question: How do I archive every issue that matches a JQL search?
+  phrasing_ops: 28
+  slug: jira-issues-api
+- baseURL: https://your-domain.atlassian.net
+  baseurl_source: declared
+  description: The Knowledge Base API from Jira, for knowledge base.
   name: Jira Knowledge Base API
   phrasing_intents:
   - id: getArticles
@@ -2905,9 +2743,40 @@ apis:
     question: How do I search help articles across all my service desks?
   phrasing_ops: 1
   slug: jira-knowledge-base-api
-- baseURL: https://your-domain.atlassian.net/rest/api/2
+- baseURL: https://your-domain.atlassian.net
   baseurl_source: declared
-  description: The Request Type API from Jira — 1 operation(s) for request type.
+  description: Manage Jira projects including metadata, roles, and components.
+  name: Jira Projects API
+  phrasing_intents:
+  - id: getAllProjects
+    intent: List all visible projects via the unversioned path
+    question: Is there an older unversioned /project endpoint that returns every project at once?
+  - id: searchProjects
+    intent: Page through projects via the unversioned search path
+    question: Does the unversioned /project/search path let me filter projects by type or category?
+  - id: getProject
+    intent: Get a project's details via the unversioned path
+    question: Can I fetch a project's issue types and components from the legacy unversioned project path?
+  - id: getAllStatuses
+    intent: List a project's statuses via the unversioned path
+    question: Does the legacy unversioned statuses path group a project's statuses by issue type?
+  - id: getRestApi3Project
+    intent: List every project I can see in one response
+    question: How do I get every Jira project visible to me in a single unpaginated call?
+  - id: createProject
+    intent: Create a new project from a template
+    question: How do I create a new Jira project with a key and a name?
+  - id: getRecent
+    intent: List projects I viewed recently
+    question: Which projects have I looked at recently?
+  - id: getRestApi3ProjectSearch
+    intent: Search and page through projects
+    question: How do I search for projects by name or key with pagination?
+  phrasing_ops: 17
+  slug: jira-projects-api
+- baseURL: https://your-domain.atlassian.net
+  baseurl_source: declared
+  description: The Request Type API from Jira, for request type.
   name: Jira Request Type API
   phrasing_intents:
   - id: getAllRequestTypes
@@ -2915,6 +2784,25 @@ apis:
     question: What kinds of requests can customers raise across my service desks?
   phrasing_ops: 1
   slug: jira-request-type-api
+- baseURL: https://your-domain.atlassian.net
+  baseurl_source: declared
+  description: The Rest API from Jira, for rest.
+  name: Jira Rest API
+  phrasing_intents:
+  - id: createCustomer
+    intent: Create a service desk customer account (internal)
+    question: Is there an internal endpoint that creates a customer account without a user context token?
+  - id: viewArticle
+    intent: View a knowledge base article
+    question: How do I open a single knowledge base article by its page ID?
+  - id: addCustomers
+    intent: Add customers to a service desk (internal)
+    question: Is there an internal route to add customers to a service desk without a user context?
+  - id: getWorklogsByIssueIdAndWorklogId
+    intent: Bulk fetch worklogs by issue and worklog ID
+    question: Can an internal service fetch many worklogs at once from issue and worklog ID pairs?
+  phrasing_ops: 4
+  slug: jira-rest-api
 arazzos:
 - description: Read an issue, page through its comment thread oldest-first, then add a reply.
   name: Jira Read an Issue Comment Thread and Reply
@@ -2946,7 +2834,7 @@ arazzos:
 - description: Read an issue, discover its legal transitions, apply one, and verify the new status.
   name: Jira Transition an Issue to a New Status
   slug: jira-transition-issue-workflow
-artifact_total: 338
+artifact_total: 691
 asyncapis:
 - description: Jira Cloud webhooks deliver HTTP POST payloads to a configured URL whenever specified events occur in your Jira instance. Webhooks can be registered via the Jira REST API or through the Jira administr
   name: Jira Cloud Webhooks
@@ -3010,6 +2898,74 @@ collections:
   name: Atlassian Jira Cloud Platform REST API v3
   slug: open-jira
 common:
+- group: operate
+  href: https://artifacts.apis.io/jira/rate-limits/jira-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/jira-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/jira/rules/jira-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/jira-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/jira/rules/jira-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/jira-rules.yml
+- group: design
+  href: https://artifacts.apis.io/jira/rules/jira-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/jira-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/jira/rules/jira-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/jira-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/jira/json-ld/jira-cloud-platform-rest-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/jira-cloud-platform-rest-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/jira/vocabulary/jira-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/jira-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/jira/asyncapi/jira-webhooks-asyncapi.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/jira-webhooks-asyncapi.yml
+- group: other
+  href: https://artifacts.apis.io/jira/hosts/jira-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/jira-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/jira/integrations/jira-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/jira-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/jira/vendors/jira-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/jira-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/jira/packages/jira-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/jira-packages.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.atlassian.com/company/news/press-kit
+- group: other
+  title: ''
+  type: Leadership
+  url: https://events.atlassian.com/team/home
 - group: other
   href: https://artifacts.apis.io/jira/capabilities/jira-capability-edges.yml
   title: ''
@@ -3292,10 +3248,6 @@ common:
   title: ''
   type: GettingStarted
   url: https://developer.atlassian.com/cloud/jira/platform/getting-started/
-- group: build
-  title: ''
-  type: SDKs
-  url: https://developer.atlassian.com/cloud/jira/platform/libraries/
 - group: auth
   title: OAuth 2.0
   type: Authentication
@@ -3382,7 +3334,7 @@ common:
   type: DataLicense
   url: data-license/jira-data-license.yml
 created: '2024'
-description: APIs for Atlassian Jira project management and issue tracking platform.
+description: Jira is a project‑management platform that enables teams to plan work, track progress, and collaborate across functions such as engineering, marketing, design, and IT. It provides flexible workflows, AI‑enhanced tools like Rovo agents, and integrates with other Atlassian products to support agile, program, and service‑management use cases for enterprises and other organizations.
 examples:
 - key_count: 3
   name: Jira Cloud Platform Rest Atlassian Document Format Example
@@ -3554,6 +3506,111 @@ integrations:
 - description: Receive Jira notifications and manage issues directly from Microsoft Teams conversations.
   name: Microsoft Teams
 json_schemas:
+- name: ActorInputBean
+  property_count: 3
+  slug: jira-actor-input-bean
+- name: ActorsMap
+  property_count: 3
+  slug: jira-actors-map
+- name: AddAtlassianTeamRequest
+  property_count: 5
+  slug: jira-add-atlassian-team-request
+- name: AddFieldBean
+  property_count: 1
+  slug: jira-add-field-bean
+- name: AddGroupBean
+  property_count: 1
+  slug: jira-add-group-bean
+- name: AddNotificationsDetails
+  property_count: 1
+  slug: jira-add-notifications-details
+- name: AnnouncementBannerConfiguration
+  property_count: 5
+  slug: jira-announcement-banner-configuration
+- name: AnnouncementBannerConfigurationUpdate
+  property_count: 4
+  slug: jira-announcement-banner-configuration-update
+- name: ApplicationProperty
+  property_count: 8
+  slug: jira-application-property
+- name: ApplicationRole
+  property_count: 14
+  slug: jira-application-role
+- name: ApprovalDTO
+  property_count: 8
+  slug: jira-approval-dto
+- name: AssociateSecuritySchemeWithProjectDetails
+  property_count: 3
+  slug: jira-associate-security-scheme-with-project-details
+- name: AttachmentArchiveImpl
+  property_count: 2
+  slug: jira-attachment-archive-impl
+- name: AttachmentArchiveMetadataReadable
+  property_count: 5
+  slug: jira-attachment-archive-metadata-readable
+- name: AttachmentMetadata
+  property_count: 10
+  slug: jira-attachment-metadata
+- name: Attachment
+  property_count: 9
+  slug: jira-attachment
+- name: AttachmentSettings
+  property_count: 2
+  slug: jira-attachment-settings
+- name: AuditRecords
+  property_count: 4
+  slug: jira-audit-records
+- name: Avatar
+  property_count: 7
+  slug: jira-avatar
+- name: Avatars
+  property_count: 2
+  slug: jira-avatars
+- name: BulkCustomFieldOptionCreateRequest
+  property_count: 1
+  slug: jira-bulk-custom-field-option-create-request
+- name: BulkCustomFieldOptionUpdateRequest
+  property_count: 1
+  slug: jira-bulk-custom-field-option-update-request
+- name: BulkEditShareableEntityRequest
+  property_count: 5
+  slug: jira-bulk-edit-shareable-entity-request
+- name: BulkFetchIssueRequestBean
+  property_count: 5
+  slug: jira-bulk-fetch-issue-request-bean
+- name: BulkIssueIsWatching
+  property_count: 1
+  slug: jira-bulk-issue-is-watching
+- name: BulkIssuePropertyUpdateRequest
+  property_count: 3
+  slug: jira-bulk-issue-property-update-request
+- name: BulkOperationProgress
+  property_count: 11
+  slug: jira-bulk-operation-progress
+- name: BulkPermissionGrants
+  property_count: 2
+  slug: jira-bulk-permission-grants
+- name: BulkPermissionsRequestBean
+  property_count: 3
+  slug: jira-bulk-permissions-request-bean
+- name: BulkRedactionRequest
+  property_count: 1
+  slug: jira-bulk-redaction-request
+- name: BulkTransitionGetAvailableTransitions
+  property_count: 3
+  slug: jira-bulk-transition-get-available-transitions
+- name: BulkWorklogKeyRequestBean
+  property_count: 1
+  slug: jira-bulk-worklog-key-request-bean
+- name: BulkWorklogKeyResponseBean
+  property_count: 1
+  slug: jira-bulk-worklog-key-response-bean
+- name: ChangeFilterOwner
+  property_count: 1
+  slug: jira-change-filter-owner
+- name: ChangedWorklogs
+  property_count: 6
+  slug: jira-changed-worklogs
 - name: AtlassianDocumentFormat
   property_count: 3
   slug: jira-cloud-platform-rest-atlassian-document-format
@@ -3686,12 +3743,954 @@ json_schemas:
 - name: Worklog
   property_count: 7
   slug: jira-cloud-platform-rest-worklog
+- name: ColumnItem
+  property_count: 2
+  slug: jira-column-item
+- name: ColumnRequestBody
+  property_count: 1
+  slug: jira-column-request-body
+- name: Comment_2
+  property_count: 12
+  slug: jira-comment-2
+- name: CommentDTO
+  property_count: 9
+  slug: jira-comment-dto
+- name: Comment
+  property_count: 10
+  slug: jira-comment
+- name: ComponentIssuesCount
+  property_count: 2
+  slug: jira-component-issues-count
+- name: Configuration
+  property_count: 8
+  slug: jira-configuration
+- name: ConfigurationsListParameters
+  property_count: 1
+  slug: jira-configurations-list-parameters
+- name: ConnectCustomFieldValues
+  property_count: 1
+  slug: jira-connect-custom-field-values
+- name: ConnectModules
+  property_count: 1
+  slug: jira-connect-modules
+- name: ContainerForProjectFeatures
+  property_count: 1
+  slug: jira-container-for-project-features
+- name: ContainerForRegisteredWebhooks
+  property_count: 1
+  slug: jira-container-for-registered-webhooks
+- name: ContainerForWebhookIDs
+  property_count: 1
+  slug: jira-container-for-webhook-ids
+- name: ContainerOfWorkflowSchemeAssociations
+  property_count: 1
+  slug: jira-container-of-workflow-scheme-associations
+- name: ConvertedJQLQueries
+  property_count: 2
+  slug: jira-converted-jqlqueries
+- name: CreateNotificationSchemeDetails
+  property_count: 3
+  slug: jira-create-notification-scheme-details
+- name: CreatePlanOnlyTeamRequest
+  property_count: 6
+  slug: jira-create-plan-only-team-request
+- name: CreatePlanRequest
+  property_count: 8
+  slug: jira-create-plan-request
+- name: CreatePriorityDetails
+  property_count: 5
+  slug: jira-create-priority-details
+- name: CreatePrioritySchemeDetails
+  property_count: 6
+  slug: jira-create-priority-scheme-details
+- name: CreateProjectDetails
+  property_count: 19
+  slug: jira-create-project-details
+- name: CreateUiModificationDetails
+  property_count: 4
+  slug: jira-create-ui-modification-details
+- name: CreateUpdateRoleRequestBean
+  property_count: 2
+  slug: jira-create-update-role-request-bean
+- name: CustomFieldConfigurations
+  property_count: 1
+  slug: jira-custom-field-configurations
+- name: CustomFieldCreatedContextOptionsList
+  property_count: 1
+  slug: jira-custom-field-created-context-options-list
+- name: CustomFieldDefinitionJsonBean
+  property_count: 4
+  slug: jira-custom-field-definition-json-bean
+- name: CustomFieldOption
+  property_count: 2
+  slug: jira-custom-field-option
+- name: CustomFieldValueUpdateDetails
+  property_count: 1
+  slug: jira-custom-field-value-update-details
+- name: CustomerCreateDTO
+  property_count: 3
+  slug: jira-customer-create-dto
+- name: CustomerRequestDTO
+  property_count: 19
+  slug: jira-customer-request-dto
+- name: DashboardGadget
+  property_count: 6
+  slug: jira-dashboard-gadget
+- name: DashboardGadgetSettings
+  property_count: 6
+  slug: jira-dashboard-gadget-settings
+- name: Dashboard
+  property_count: 14
+  slug: jira-dashboard
+- name: DataClassificationLevelsBean
+  property_count: 1
+  slug: jira-data-classification-levels-bean
+- name: DefaultShareScope
+  property_count: 1
+  slug: jira-default-share-scope
+- name: DefaultWorkflow
+  property_count: 2
+  slug: jira-default-workflow
+- name: DeleteAndReplaceVersionBean
+  property_count: 3
+  slug: jira-delete-and-replace-version-bean
+- name: DuplicatePlanRequest
+  property_count: 1
+  slug: jira-duplicate-plan-request
+- name: EditTemplateRequest
+  property_count: 4
+  slug: jira-edit-template-request
+- name: EntityAssociation
+  property_count: 2
+  slug: jira-entity-association
+- name: EntityPropertyDetails
+  property_count: 3
+  slug: jira-entity-property-details
+- name: EntityProperty
+  property_count: 2
+  slug: jira-entity-property
+- name: ErrorCollection
+  property_count: 3
+  slug: jira-error-collection
+- name: FailedWebhooks
+  property_count: 3
+  slug: jira-failed-webhooks
+- name: FieldAssociationsRequest
+  property_count: 2
+  slug: jira-field-associations-request
+- name: FieldConfiguration
+  property_count: 4
+  slug: jira-field-configuration
+- name: FieldDetails
+  property_count: 10
+  slug: jira-field-details
+- name: Filter
+  property_count: 15
+  slug: jira-filter
+- name: ForgePanelProjectPinAsyncResponse
+  property_count: 1
+  slug: jira-forge-panel-project-pin-async-response
+- name: ForgePanelProjectPinRequest
+  property_count: 2
+  slug: jira-forge-panel-project-pin-request
+- name: FoundGroups
+  property_count: 3
+  slug: jira-found-groups
+- name: FoundUsersAndGroups
+  property_count: 2
+  slug: jira-found-users-and-groups
+- name: FoundUsers
+  property_count: 3
+  slug: jira-found-users
+- name: GetAtlassianTeamResponse
+  property_count: 5
+  slug: jira-get-atlassian-team-response
+- name: GetPlanOnlyTeamResponse
+  property_count: 7
+  slug: jira-get-plan-only-team-response
+- name: GetPlanResponse
+  property_count: 11
+  slug: jira-get-plan-response
+- name: GroupName
+  property_count: 3
+  slug: jira-group-name
+- name: Group
+  property_count: 5
+  slug: jira-group
+- name: IdBean
+  property_count: 1
+  slug: jira-id-bean
+- name: IssueBean_2
+  property_count: 15
+  slug: jira-issue-bean-2
+- name: IssueBean
+  property_count: 10
+  slug: jira-issue-bean
+- name: IssueBulkDeletePayload
+  property_count: 2
+  slug: jira-issue-bulk-delete-payload
+- name: IssueBulkEditPayload
+  property_count: 4
+  slug: jira-issue-bulk-edit-payload
+- name: IssueBulkMovePayload
+  property_count: 2
+  slug: jira-issue-bulk-move-payload
+- name: IssueBulkTransitionPayload
+  property_count: 2
+  slug: jira-issue-bulk-transition-payload
+- name: IssueCommentListRequestBean
+  property_count: 1
+  slug: jira-issue-comment-list-request-bean
+- name: IssueCountBean
+  property_count: 1
+  slug: jira-issue-count-bean
+- name: IssueEntityProperties
+  property_count: 2
+  slug: jira-issue-entity-properties
+- name: IssueFieldOptionCreateBean
+  property_count: 3
+  slug: jira-issue-field-option-create-bean
+- name: IssueFieldOption
+  property_count: 4
+  slug: jira-issue-field-option
+- name: IssueFilterForBulkPropertyDelete
+  property_count: 2
+  slug: jira-issue-filter-for-bulk-property-delete
+- name: IssueIdOrKeysAssociation
+  property_count: 2
+  slug: jira-issue-id-or-keys-association
+- name: IssueLimitReportResponseBean
+  property_count: 4
+  slug: jira-issue-limit-report-response-bean
+- name: IssueLink
+  property_count: 5
+  slug: jira-issue-link
+- name: IssueLinkType
+  property_count: 5
+  slug: jira-issue-link-type
+- name: IssueLinkTypes
+  property_count: 1
+  slug: jira-issue-link-types
+- name: IssueList
+  property_count: 1
+  slug: jira-issue-list
 - name: Jira Issue
   property_count: 10
   slug: jira-issue
+- name: IssueTransitionRequest
+  property_count: 4
+  slug: jira-issue-transition-request
+- name: IssueTypeCreateBean
+  property_count: 4
+  slug: jira-issue-type-create-bean
+- name: IssueTypeDetails_2
+  property_count: 10
+  slug: jira-issue-type-details-2
+- name: IssueTypeDetails
+  property_count: 9
+  slug: jira-issue-type-details
+- name: IssueTypeSchemeDetails
+  property_count: 4
+  slug: jira-issue-type-scheme-details
+- name: IssueTypeSchemeUpdateDetails
+  property_count: 3
+  slug: jira-issue-type-scheme-update-details
+- name: IssueTypeScreenSchemeDetails
+  property_count: 3
+  slug: jira-issue-type-screen-scheme-details
+- name: IssueTypeScreenSchemeMappingDetails
+  property_count: 1
+  slug: jira-issue-type-screen-scheme-mapping-details
+- name: IssueTypeUpdateBean
+  property_count: 3
+  slug: jira-issue-type-update-bean
+- name: IssueTypeWithStatus
+  property_count: 5
+  slug: jira-issue-type-with-status
+- name: IssueTypeWorkflowMapping
+  property_count: 3
+  slug: jira-issue-type-workflow-mapping
+- name: IssueTypesWorkflowMapping
+  property_count: 4
+  slug: jira-issue-types-workflow-mapping
+- name: IssueUpdateDetails
+  property_count: 5
+  slug: jira-issue-update-details
+- name: JExpEvaluateJiraExpressionResultBean
+  property_count: 2
+  slug: jira-jexp-evaluate-jira-expression-result-bean
+- name: JiraExpressionEvalRequestBean
+  property_count: 2
+  slug: jira-jira-expression-eval-request-bean
+- name: JiraExpressionEvaluateRequestBean
+  property_count: 2
+  slug: jira-jira-expression-evaluate-request-bean
+- name: JiraExpressionForAnalysis
+  property_count: 2
+  slug: jira-jira-expression-for-analysis
+- name: JiraExpressionResult
+  property_count: 2
+  slug: jira-jira-expression-result
+- name: JiraExpressionsAnalysis
+  property_count: 1
+  slug: jira-jira-expressions-analysis
+- name: JiraStatus
+  property_count: 5
+  slug: jira-jira-status
+- name: JqlFunctionPrecomputationGetByIdRequest
+  property_count: 1
+  slug: jira-jql-function-precomputation-get-by-id-request
+- name: JqlFunctionPrecomputationGetByIdResponse
+  property_count: 2
+  slug: jira-jql-function-precomputation-get-by-id-response
+- name: JqlFunctionPrecomputationUpdateRequestBean
+  property_count: 1
+  slug: jira-jql-function-precomputation-update-request-bean
+- name: JqlFunctionPrecomputationUpdateResponse
+  property_count: 1
+  slug: jira-jql-function-precomputation-update-response
+- name: JqlQueriesToParse
+  property_count: 1
+  slug: jira-jql-queries-to-parse
+- name: JqlQueriesToSanitize
+  property_count: 1
+  slug: jira-jql-queries-to-sanitize
+- name: JQLReferenceData
+  property_count: 3
+  slug: jira-jqlreference-data
+- name: LicenseMetric
+  property_count: 2
+  slug: jira-license-metric
+- name: License
+  property_count: 1
+  slug: jira-license
+- name: LinkIssueRequestJsonBean
+  property_count: 4
+  slug: jira-link-issue-request-json-bean
+- name: Locale
+  property_count: 1
+  slug: jira-locale
+- name: MoveFieldBean
+  property_count: 2
+  slug: jira-move-field-bean
+- name: MultiIssueEntityProperties
+  property_count: 1
+  slug: jira-multi-issue-entity-properties
+- name: MultipartFile
+  property_count: 8
+  slug: jira-multipart-file
+- name: MultipleCustomFieldValuesUpdateDetails
+  property_count: 1
+  slug: jira-multiple-custom-field-values-update-details
+- name: NewUserDetails
+  property_count: 8
+  slug: jira-new-user-details
+- name: NotificationScheme
+  property_count: 8
+  slug: jira-notification-scheme
+- name: OperationMessage
+  property_count: 2
+  slug: jira-operation-message
+- name: OrderOfCustomFieldOptions
+  property_count: 3
+  slug: jira-order-of-custom-field-options
+- name: OrderOfIssueTypes
+  property_count: 3
+  slug: jira-order-of-issue-types
+- name: OrganizationDTO
+  property_count: 6
+  slug: jira-organization-dto
+- name: OrganizationServiceDeskUpdateDTO
+  property_count: 2
+  slug: jira-organization-service-desk-update-dto
+- name: PageBeanBulkContextualConfiguration
+  property_count: 7
+  slug: jira-page-bean-bulk-contextual-configuration
+- name: PageBeanComment
+  property_count: 7
+  slug: jira-page-bean-comment
+- name: PageBeanComponentWithIssueCount
+  property_count: 7
+  slug: jira-page-bean-component-with-issue-count
+- name: PageBeanContextDefaultValues
+  property_count: 7
+  slug: jira-page-bean-context-default-values
+- name: PageBeanContextForProjectAndIssueType
+  property_count: 7
+  slug: jira-page-bean-context-for-project-and-issue-type
+- name: PageBeanContext
+  property_count: 7
+  slug: jira-page-bean-context
+- name: PageBeanContextualConfiguration
+  property_count: 7
+  slug: jira-page-bean-contextual-configuration
+- name: PageBeanCustomFieldContextDefaultValue
+  property_count: 7
+  slug: jira-page-bean-custom-field-context-default-value
+- name: PageBeanCustomFieldContextOption
+  property_count: 7
+  slug: jira-page-bean-custom-field-context-option
+- name: PageBeanCustomFieldContextProjectMapping
+  property_count: 7
+  slug: jira-page-bean-custom-field-context-project-mapping
+- name: PageBeanCustomFieldContext
+  property_count: 7
+  slug: jira-page-bean-custom-field-context
+- name: PageBeanDashboard
+  property_count: 7
+  slug: jira-page-bean-dashboard
+- name: PageBeanFieldConfigurationDetails
+  property_count: 7
+  slug: jira-page-bean-field-configuration-details
+- name: PageBeanFieldConfigurationIssueTypeItem
+  property_count: 7
+  slug: jira-page-bean-field-configuration-issue-type-item
+- name: PageBeanFieldConfigurationItem
+  property_count: 7
+  slug: jira-page-bean-field-configuration-item
+- name: PageBeanFieldConfigurationSchemeProjects
+  property_count: 7
+  slug: jira-page-bean-field-configuration-scheme-projects
+- name: PageBeanFieldConfigurationScheme
+  property_count: 7
+  slug: jira-page-bean-field-configuration-scheme
+- name: PageBeanFieldProjectAssociation
+  property_count: 7
+  slug: jira-page-bean-field-project-association
+- name: PageBeanFilterDetails
+  property_count: 7
+  slug: jira-page-bean-filter-details
+- name: PageBeanGroupDetails
+  property_count: 7
+  slug: jira-page-bean-group-details
+- name: PageBeanIssueFieldOption
+  property_count: 7
+  slug: jira-page-bean-issue-field-option
+- name: PageBeanIssueSecurityLevelMember
+  property_count: 7
+  slug: jira-page-bean-issue-security-level-member
+- name: PageBeanIssueSecuritySchemeToProjectMapping
+  property_count: 7
+  slug: jira-page-bean-issue-security-scheme-to-project-mapping
+- name: PageBeanIssueTypeSchemeMapping
+  property_count: 7
+  slug: jira-page-bean-issue-type-scheme-mapping
+- name: PageBeanIssueTypeSchemeProjects
+  property_count: 7
+  slug: jira-page-bean-issue-type-scheme-projects
+- name: PageBeanIssueTypeScheme
+  property_count: 7
+  slug: jira-page-bean-issue-type-scheme
+- name: PageBeanIssueTypeScreenSchemeItem
+  property_count: 7
+  slug: jira-page-bean-issue-type-screen-scheme-item
+- name: PageBeanIssueTypeScreenScheme
+  property_count: 7
+  slug: jira-page-bean-issue-type-screen-scheme
+- name: PageBeanIssueTypeScreenSchemesProjects
+  property_count: 7
+  slug: jira-page-bean-issue-type-screen-schemes-projects
+- name: PageBeanIssueTypeToContextMapping
+  property_count: 7
+  slug: jira-page-bean-issue-type-to-context-mapping
+- name: PageBeanNotificationSchemeAndProjectMappingJsonBean
+  property_count: 7
+  slug: jira-page-bean-notification-scheme-and-project-mapping-json-bean
+- name: PageBeanNotificationScheme
+  property_count: 7
+  slug: jira-page-bean-notification-scheme
+- name: PageBeanPriority
+  property_count: 7
+  slug: jira-page-bean-priority
+- name: PageBeanPrioritySchemeWithPaginatedPrioritiesAndProjects
+  property_count: 7
+  slug: jira-page-bean-priority-scheme-with-paginated-priorities-and-projects
+- name: PageBeanPriorityWithSequence
+  property_count: 7
+  slug: jira-page-bean-priority-with-sequence
+- name: PageBeanProject_2
+  property_count: 7
+  slug: jira-page-bean-project-2
+- name: PageBeanProjectDetails
+  property_count: 7
+  slug: jira-page-bean-project-details
+- name: PageBeanProject
+  property_count: 7
+  slug: jira-page-bean-project
+- name: PageBeanResolutionJsonBean
+  property_count: 7
+  slug: jira-page-bean-resolution-json-bean
+- name: PageBeanScreen
+  property_count: 7
+  slug: jira-page-bean-screen
+- name: PageBeanScreenScheme
+  property_count: 7
+  slug: jira-page-bean-screen-scheme
+- name: PageBeanScreenWithTab
+  property_count: 7
+  slug: jira-page-bean-screen-with-tab
+- name: PageBeanSecurityLevelMember
+  property_count: 7
+  slug: jira-page-bean-security-level-member
+- name: PageBeanSecurityLevel
+  property_count: 7
+  slug: jira-page-bean-security-level
+- name: PageBeanSecuritySchemeWithProjects
+  property_count: 7
+  slug: jira-page-bean-security-scheme-with-projects
+- name: PageBeanString
+  property_count: 7
+  slug: jira-page-bean-string
+- name: PageBeanUiModificationDetails
+  property_count: 7
+  slug: jira-page-bean-ui-modification-details
+- name: PageBeanUserDetails
+  property_count: 7
+  slug: jira-page-bean-user-details
+- name: PageBeanUserKey
+  property_count: 7
+  slug: jira-page-bean-user-key
+- name: PageBeanUser
+  property_count: 7
+  slug: jira-page-bean-user
+- name: PageBeanVersion
+  property_count: 7
+  slug: jira-page-bean-version
+- name: PageBeanWebhook
+  property_count: 7
+  slug: jira-page-bean-webhook
+- name: PageBeanWorkflow
+  property_count: 7
+  slug: jira-page-bean-workflow
+- name: PageBeanWorkflowTransitionRules
+  property_count: 7
+  slug: jira-page-bean-workflow-transition-rules
+- name: PageBean2ComponentJsonBean
+  property_count: 7
+  slug: jira-page-bean2-component-json-bean
+- name: PageBean2FieldAssociationSchemeFieldSearchResult
+  property_count: 7
+  slug: jira-page-bean2-field-association-scheme-field-search-result
+- name: PageBean2FieldAssociationSchemeProjectSearchResult
+  property_count: 7
+  slug: jira-page-bean2-field-association-scheme-project-search-result
+- name: PageBean2GetFieldAssociationSchemeResponse
+  property_count: 7
+  slug: jira-page-bean2-get-field-association-scheme-response
+- name: PageBean2GetProjectsWithFieldSchemesResponse
+  property_count: 7
+  slug: jira-page-bean2-get-projects-with-field-schemes-response
+- name: PageBean2JqlFunctionPrecomputationBean
+  property_count: 7
+  slug: jira-page-bean2-jql-function-precomputation-bean
+- name: PageBean2ProjectFieldBean
+  property_count: 7
+  slug: jira-page-bean2-project-field-bean
+- name: PageOfComments_2
+  property_count: 4
+  slug: jira-page-of-comments-2
+- name: PageOfComments
+  property_count: 4
+  slug: jira-page-of-comments
+- name: PageOfDashboards
+  property_count: 6
+  slug: jira-page-of-dashboards
+- name: PageOfStatuses
+  property_count: 7
+  slug: jira-page-of-statuses
+- name: PageOfWorklogs
+  property_count: 4
+  slug: jira-page-of-worklogs
+- name: PageWithCursorGetPlanResponseForPage
+  property_count: 6
+  slug: jira-page-with-cursor-get-plan-response-for-page
+- name: PageWithCursorGetTeamResponseForPage
+  property_count: 6
+  slug: jira-page-with-cursor-get-team-response-for-page
+- name: PagedDTOArticleDTO
+  property_count: 7
+  slug: jira-paged-dtoarticle-dto
+- name: PagedDTOAssetsWorkspaceDTO
+  property_count: 7
+  slug: jira-paged-dtoassets-workspace-dto
+- name: PagedDTOCustomerRequestStatusDTO
+  property_count: 7
+  slug: jira-paged-dtocustomer-request-status-dto
+- name: PagedDTOInsightWorkspaceDTO
+  property_count: 7
+  slug: jira-paged-dtoinsight-workspace-dto
+- name: PagedDTOIssueBean
+  property_count: 7
+  slug: jira-paged-dtoissue-bean
+- name: PagedDTOOrganizationDTO
+  property_count: 7
+  slug: jira-paged-dtoorganization-dto
+- name: PagedDTORequestTypeDTO
+  property_count: 7
+  slug: jira-paged-dtorequest-type-dto
+- name: PagedDTORequestTypeGroupDTO
+  property_count: 7
+  slug: jira-paged-dtorequest-type-group-dto
+- name: PagedDTOServiceDeskDTO
+  property_count: 7
+  slug: jira-paged-dtoservice-desk-dto
+- name: PagedDTOUserDTO
+  property_count: 7
+  slug: jira-paged-dtouser-dto
+- name: ParsedJqlQueries
+  property_count: 1
+  slug: jira-parsed-jql-queries
+- name: PermissionGrant
+  property_count: 4
+  slug: jira-permission-grant
+- name: PermissionGrants
+  property_count: 2
+  slug: jira-permission-grants
+- name: PermissionScheme
+  property_count: 7
+  slug: jira-permission-scheme
+- name: PermissionsKeysBean
+  property_count: 1
+  slug: jira-permissions-keys-bean
+- name: Permissions
+  property_count: 1
+  slug: jira-permissions
+- name: PermittedProjects
+  property_count: 1
+  slug: jira-permitted-projects
+- name: Priority_2
+  property_count: 9
+  slug: jira-priority-2
+- name: Priority
+  property_count: 6
+  slug: jira-priority
+- name: Project_2
+  property_count: 34
+  slug: jira-project-2
+- name: ProjectAvatars
+  property_count: 2
+  slug: jira-project-avatars
+- name: ProjectCategory
+  property_count: 4
+  slug: jira-project-category
+- name: ProjectComponent
+  property_count: 16
+  slug: jira-project-component
+- name: ProjectCustomTemplateCreateRequestDTO
+  property_count: 2
+  slug: jira-project-custom-template-create-request-dto
+- name: ProjectDataPolicies
+  property_count: 1
+  slug: jira-project-data-policies
+- name: ProjectEmailAddress
+  property_count: 2
+  slug: jira-project-email-address
+- name: ProjectFeatureState
+  property_count: 1
+  slug: jira-project-feature-state
+- name: ProjectIssueSecurityLevels
+  property_count: 1
+  slug: jira-project-issue-security-levels
+- name: ProjectRoleActorsUpdateBean
+  property_count: 2
+  slug: jira-project-role-actors-update-bean
+- name: ProjectRoleDetails
+  property_count: 10
+  slug: jira-project-role-details
+- name: ProjectRole
+  property_count: 11
+  slug: jira-project-role
 - name: Jira Project
   property_count: 22
   slug: jira-project
+- name: ProjectTemplateModel
+  property_count: 9
+  slug: jira-project-template-model
+- name: ProjectType
+  property_count: 5
+  slug: jira-project-type
+- name: PropertyKeys
+  property_count: 1
+  slug: jira-property-keys
+- name: PublishDraftWorkflowScheme
+  property_count: 1
+  slug: jira-publish-draft-workflow-scheme
+- name: RedactionJobStatusResponse
+  property_count: 2
+  slug: jira-redaction-job-status-response
+- name: RemoteIssueLinkIdentifies
+  property_count: 2
+  slug: jira-remote-issue-link-identifies
+- name: RemoteIssueLinkRequest
+  property_count: 4
+  slug: jira-remote-issue-link-request
+- name: RemoteIssueLink
+  property_count: 6
+  slug: jira-remote-issue-link
+- name: ReorderIssuePriorities
+  property_count: 3
+  slug: jira-reorder-issue-priorities
+- name: ReorderIssueResolutionsRequest
+  property_count: 3
+  slug: jira-reorder-issue-resolutions-request
+- name: RequestCreateDTO
+  property_count: 8
+  slug: jira-request-create-dto
+- name: RequestTypeDTO
+  property_count: 15
+  slug: jira-request-type-dto
+- name: RequestValidationResultDTO
+  property_count: 6
+  slug: jira-request-validation-result-dto
+- name: SaveTemplateRequest
+  property_count: 3
+  slug: jira-save-template-request
+- name: SaveTemplateResponse
+  property_count: 1
+  slug: jira-save-template-response
+- name: ScreenDetails
+  property_count: 2
+  slug: jira-screen-details
+- name: Screen
+  property_count: 4
+  slug: jira-screen
+- name: ScreenSchemeDetails
+  property_count: 3
+  slug: jira-screen-scheme-details
+- name: ScreenSchemeId
+  property_count: 1
+  slug: jira-screen-scheme-id
+- name: ScreenableField
+  property_count: 2
+  slug: jira-screenable-field
+- name: ScreenableTab
+  property_count: 2
+  slug: jira-screenable-tab
+- name: SearchAndReconcileRequestBean
+  property_count: 9
+  slug: jira-search-and-reconcile-request-bean
+- name: SearchAndReconcileResults
+  property_count: 6
+  slug: jira-search-and-reconcile-results
+- name: SearchAutoCompleteFilter
+  property_count: 2
+  slug: jira-search-auto-complete-filter
+- name: SearchRequestBean
+  property_count: 8
+  slug: jira-search-request-bean
+- name: SearchRequest
+  property_count: 8
+  slug: jira-search-request
+- name: SearchResults_2
+  property_count: 8
+  slug: jira-search-results-2
+- name: SearchResults
+  property_count: 8
+  slug: jira-search-results
+- name: SecurityLevel
+  property_count: 6
+  slug: jira-security-level
+- name: SecurityScheme
+  property_count: 6
+  slug: jira-security-scheme
+- name: ServerInformation
+  property_count: 14
+  slug: jira-server-information
+- name: ServiceDeskCustomerDTO
+  property_count: 2
+  slug: jira-service-desk-customer-dto
+- name: ServiceIdOrKeysAssociation
+  property_count: 2
+  slug: jira-service-id-or-keys-association
+- name: ServiceRegistry
+  property_count: 6
+  slug: jira-service-registry
+- name: SharePermissionInputBean
+  property_count: 7
+  slug: jira-share-permission-input-bean
+- name: SharePermission
+  property_count: 6
+  slug: jira-share-permission
+- name: SimpleApplicationPropertyBean
+  property_count: 2
+  slug: jira-simple-application-property-bean
+- name: SoftwareInfoDTO
+  property_count: 6
+  slug: jira-software-info-dto
+- name: SoftwareIssueResults
+  property_count: 7
+  slug: jira-software-issue-results
+- name: StatusCategory
+  property_count: 5
+  slug: jira-status-category
+- name: StatusCreateRequest
+  property_count: 2
+  slug: jira-status-create-request
+- name: StatusDetails
+  property_count: 7
+  slug: jira-status-details
+- name: StatusProjectIssueTypeUsageDTO
+  property_count: 3
+  slug: jira-status-project-issue-type-usage-dto
+- name: StatusProjectUsageDTO
+  property_count: 2
+  slug: jira-status-project-usage-dto
+- name: StatusUpdateRequest
+  property_count: 1
+  slug: jira-status-update-request
+- name: StreamingResponseBody
+  property_count: 0
+  slug: jira-streaming-response-body
+- name: SuggestedMappingsRequestBean
+  property_count: 5
+  slug: jira-suggested-mappings-request-bean
+- name: SystemAvatars
+  property_count: 1
+  slug: jira-system-avatars
+- name: TaskProgressBeanObject
+  property_count: 13
+  slug: jira-task-progress-bean-object
+- name: TaskProgress
+  property_count: 13
+  slug: jira-task-progress
+- name: TimeTrackingConfiguration
+  property_count: 4
+  slug: jira-time-tracking-configuration
+- name: TimeTrackingProvider
+  property_count: 3
+  slug: jira-time-tracking-provider
+- name: Transitions
+  property_count: 2
+  slug: jira-transitions
+- name: UiModificationIdentifiers
+  property_count: 2
+  slug: jira-ui-modification-identifiers
+- name: UnrestrictedUserEmail
+  property_count: 2
+  slug: jira-unrestricted-user-email
+- name: UpdateCustomFieldDetails
+  property_count: 3
+  slug: jira-update-custom-field-details
+- name: UpdateDefaultProjectClassificationBean
+  property_count: 1
+  slug: jira-update-default-project-classification-bean
+- name: UpdateFieldAssociationsRequestItem
+  property_count: 2
+  slug: jira-update-field-associations-request-item
+- name: UpdateFieldSchemeParametersRequest
+  property_count: 3
+  slug: jira-update-field-scheme-parameters-request
+- name: UpdateNotificationSchemeDetails
+  property_count: 2
+  slug: jira-update-notification-scheme-details
+- name: UpdatePriorityDetails
+  property_count: 5
+  slug: jira-update-priority-details
+- name: UpdatePrioritySchemeRequestBean
+  property_count: 6
+  slug: jira-update-priority-scheme-request-bean
+- name: UpdateProjectDetails
+  property_count: 13
+  slug: jira-update-project-details
+- name: UpdateScreenDetails
+  property_count: 2
+  slug: jira-update-screen-details
+- name: UpdateScreenSchemeDetails
+  property_count: 3
+  slug: jira-update-screen-scheme-details
+- name: UpdateUiModificationDetails
+  property_count: 4
+  slug: jira-update-ui-modification-details
+- name: UpdateUserToGroupBean
+  property_count: 2
+  slug: jira-update-user-to-group-bean
+- name: UpdatedProjectCategory
+  property_count: 4
+  slug: jira-updated-project-category
+- name: UserDTO
+  property_count: 8
+  slug: jira-user-dto
+- name: User
+  property_count: 16
+  slug: jira-user
+- name: UsersOrganizationUpdateDTO
+  property_count: 3
+  slug: jira-users-organization-update-dto
+- name: VersionIssueCounts
+  property_count: 5
+  slug: jira-version-issue-counts
+- name: VersionRelatedWork
+  property_count: 5
+  slug: jira-version-related-work
+- name: Version
+  property_count: 19
+  slug: jira-version
+- name: VersionUnresolvedIssuesCount
+  property_count: 3
+  slug: jira-version-unresolved-issues-count
+- name: Votes
+  property_count: 4
+  slug: jira-votes
+- name: Watchers
+  property_count: 4
+  slug: jira-watchers
+- name: WebhookRegistrationDetails
+  property_count: 2
+  slug: jira-webhook-registration-details
+- name: WebhooksExpirationDate
+  property_count: 1
+  slug: jira-webhooks-expiration-date
+- name: WorkflowCapabilities
+  property_count: 6
+  slug: jira-workflow-capabilities
+- name: WorkflowPreviewRequest
+  property_count: 4
+  slug: jira-workflow-preview-request
+- name: WorkflowReadRequest
+  property_count: 3
+  slug: jira-workflow-read-request
+- name: WorkflowRulesSearchDetails
+  property_count: 3
+  slug: jira-workflow-rules-search-details
+- name: WorkflowRulesSearch
+  property_count: 3
+  slug: jira-workflow-rules-search
+- name: WorkflowSchemeProjectAssociation
+  property_count: 2
+  slug: jira-workflow-scheme-project-association
+- name: WorkflowScheme
+  property_count: 13
+  slug: jira-workflow-scheme
+- name: WorkflowSchemeUpdateRequest
+  property_count: 8
+  slug: jira-workflow-scheme-update-request
+- name: WorkflowSearchResponse
+  property_count: 8
+  slug: jira-workflow-search-response
+- name: WorkflowTransitionRulesUpdateErrors
+  property_count: 1
+  slug: jira-workflow-transition-rules-update-errors
+- name: WorkflowTransitionRulesUpdate
+  property_count: 1
+  slug: jira-workflow-transition-rules-update
+- name: WorkflowUpdateResponse
+  property_count: 3
+  slug: jira-workflow-update-response
+- name: WorkflowsWithTransitionRulesDetails
+  property_count: 1
+  slug: jira-workflows-with-transition-rules-details
+- name: WorklogIdsRequestBean
+  property_count: 1
+  slug: jira-worklog-ids-request-bean
+- name: Worklog
+  property_count: 13
+  slug: jira-worklog
+- name: WorklogsMoveRequestBean
+  property_count: 2
+  slug: jira-worklogs-move-request-bean
+- name: WorkspaceDataPolicy
+  property_count: 1
+  slug: jira-workspace-data-policy
 json_structures:
 - name: Jira Cloud Platform Rest Atlassian Document Format Structure
   property_count: 3
@@ -3843,13 +4842,13 @@ modified: '2026-06-20'
 name: Jira
 nav: Providers
 network: true
-overview: 'Jira publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 132 APIs, including Issue Comments API, Issue Priorities API, Issue Search API, and 129 more. Tagged areas include Agile, Issue Tracking, ITSM, Project Management, and Service Management.
+overview: 'Jira publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 130 APIs, including Issue Statuses API, Issue Transitions API, Atlassian Jira Issue Transitions API, and 127 more. Tagged areas include Agile, Issue Tracking, ITSM, Project Management, and Service Management.
 
 
-  The Jira catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 2 JSON-LD contexts, and 3 Spectral governance rulesets.
+  The Jira catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 2 JSON-LD contexts, and 4 Spectral governance rulesets.
 
 
-  Jira''s developer surface includes documentation, pricing, sandbox, API reference, signup flow, changelog, CLI, and 73 more developer resources.'
+  Jira''s developer surface includes documentation, pricing, sandbox, API reference, signup flow, changelog, CLI, and 86 more developer resources.'
 plans:
 - name: Jira Plans Pricing
   plan_count: 4
@@ -3857,7 +4856,7 @@ plans:
 - name: Jira Price Estimates
   plan_count: 0
   slug: jira-price-estimates
-random_paper: 6
+random_paper: 2
 rate_limits:
 - limit_count: 4
   name: Jira Rate Limits
@@ -3887,6 +4886,18 @@ rules:
     warn: 4
   slug: jira-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 119
+  extends:
+  - spectral:oas
+  name: Jira API Rules
+  rule_count: 78
+  severity_counts:
+    error: 46
+    hint: 0
+    info: 5
+    warn: 27
+  slug: jira-rules
+- authorship: generated
   effective_rule_count: 58
   extends:
   - spectral:oas
@@ -3905,14 +4916,14 @@ scopes:
   summary_line: 5 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 82.2
+  composite: 90.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.2
+      contribution: 4.5
       facet: regulatory
       mean: 15.1
-      score: 43.1
+      score: 45.1
       weight: 0.15
     - against: peer mean
       contribution: 5.4
@@ -3920,23 +4931,23 @@ score:
       mean: 7.06
       score: 61.1
       weight: 0.1
-    base: 72.62
+    base: 80.81
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 82.22
+    uncapped: 90.72
   coverage:
-    artifact_dirs: 49
-    catalog_earned: 65.5
+    artifact_dirs: 52
+    catalog_earned: 84.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 49.5
+    catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 8.5
   facets:
-    access_clarity: 93.6
-    contract_governance: 18.2
-    contract_quality: 74.6
-    developer_ergonomics: 81.5
-    discoverability: 71.7
+    access_clarity: 97.9
+    contract_governance: 45.5
+    contract_quality: 82.2
+    developer_ergonomics: 86.5
+    discoverability: 83.3
     operational_transparency: 73.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -3946,23 +4957,23 @@ score:
   previous_composite: 82.2
   provenance:
     agentic_access: derived
-    conformance: derived
+    conformance: first-party
     contracts:
-      callable: 6.6
+      callable: 6.5
       derived: 0
-      marker_coverage: 75.4
-      total: 122
+      marker_coverage: 71.0
+      total: 124
     mcp: first-party
-    skills: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 43.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 45.1
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 61.1
@@ -3984,6 +4995,18 @@ security:
   name: Jira Trust Center
   slug: jira-trust-center
   summary_line: FedRAMP
+skill_count: 5
+skills:
+- name: jira-issue-lifecycle
+  slug: jira-issue-lifecycle
+- name: jira-issue-type-setup
+  slug: jira-issue-type-setup
+- name: jira-project-create-and-retrieve
+  slug: jira-project-create-and-retrieve
+- name: jira-users-create-and-retrieve
+  slug: jira-users-create-and-retrieve
+- name: jira-webhooks-register-and-refresh
+  slug: jira-webhooks-register-and-refresh
 slug: jira
 tags:
 - Agile

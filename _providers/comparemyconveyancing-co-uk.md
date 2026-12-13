@@ -37,6 +37,11 @@ apis:
   slug: comparemyconveyancing-co-uk-mcp-api
 artifact_total: 13
 common:
+- group: other
+  href: https://artifacts.apis.io/comparemyconveyancing-co-uk/capabilities/comparemyconveyancing-co-uk-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/comparemyconveyancing-co-uk-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/comparemyconveyancing-co-uk/agentic-access/comparemyconveyancing-co-uk-agentic-access.yml
   title: ''
@@ -204,12 +209,12 @@ overview: 'Compare My Conveyancing publishes 1 API contract, indexed on the [API
   The Compare My Conveyancing catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Compare My Conveyancing''s developer surface includes authentication, support, and 29 more developer resources.'
+  Compare My Conveyancing''s developer surface includes authentication, support, and 30 more developer resources.'
 plans:
 - name: Compare My Conveyancing Plans Pricing
   plan_count: 0
   slug: comparemyconveyancing-co-uk-plans-pricing
-random_paper: 25
+random_paper: 9
 rate_limits:
 - limit_count: 0
   name: Compare My Conveyancing Rate Limits

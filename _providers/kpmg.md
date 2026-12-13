@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 0
@@ -245,7 +247,7 @@ plans:
 - name: KPMG Plans Pricing
   plan_count: 3
   slug: kpmg-plans-pricing
-random_paper: 15
+random_paper: 11
 rate_limits:
 - limit_count: 2
   name: KPMG Rate Limits
@@ -294,26 +296,26 @@ score:
   facets:
     access_clarity: 17.0
     contract_governance: 13.6
-    contract_quality: 53.5
-    developer_ergonomics: 26.2
+    contract_quality: 54.0
+    developer_ergonomics: 25.6
     discoverability: 73.2
     operational_transparency: 19.0
   previous_composite: 32.0
   provenance:
     agentic_access: derived
     contracts:
-      callable: 42.9
+      callable: 0.0
       derived: 0
-      marker_coverage: 57.1
-      total: 7
+      marker_coverage: 100.0
+      total: 4
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

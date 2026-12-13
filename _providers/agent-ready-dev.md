@@ -21,10 +21,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: self
     auth_clarity: served
+    cli: full
     consent_identity: deployed
     delegated_identity: false
     dns_aid_index: true
@@ -39,6 +40,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -47,8 +49,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 73.4
-  scored_at: '2026-11-28'
+  score: 74.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -110,7 +112,20 @@ apis:
     question: How do I pay for a scan with x402?
   phrasing_ops: 5
   slug: agent-ready-dev-scans-api
-artifact_total: 20
+- baseURL: https://agent-ready.dev/api/v1/mcp
+  baseurl_source: declared
+  description: The X402 API from Agent Ready, for x402.
+  name: Agent Ready X402 API
+  phrasing_intents:
+  - id: getApiX402Scan
+    intent: Check the MPP payment challenge for a scan
+    question: How do I pay for a paid Agent Ready scan?
+  - id: postApiX402Scan
+    intent: Run a paid Agent Ready website scan
+    question: How do I pay to run a paid Agent Ready website scan?
+  phrasing_ops: 2
+  slug: agent-ready-dev-x402-api
+artifact_total: 21
 common:
 - group: other
   href: https://artifacts.apis.io/agent-ready-dev/capabilities/agent-ready-dev-capability-edges.yml
@@ -346,6 +361,10 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/agent-ready-dev-eligibility.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://agent-ready.dev/.well-known/agent-skills/index.json
 created: '2026-09-19'
 description: Agent Ready (agent-ready.dev) is an independent AI agent-readability scanner built and maintained by Mark Lavercombe. It scores any public website against the Vercel Agent Readability Spec, the llmstxt.org specification and the agent-protocol manifests (MCP server cards, A2A agent cards, agents.json, agent-permissions.json, UCP, ACP, x402, MPP, AP2, NLWeb, RFC 9727 API catalog, Web Bot Auth, Agent Skills Discovery) — 72 checks plus a separate 23-check WCAG 2.2 accessibility sub-score — and returns a 0-100 score with per-check remediation. The same scanner is exposed as an OpenAPI 3.1 REST API at https://agent-ready.dev/api/v1 (Pro API keys, Idempotency-Key on writes, RFC 8594 Sunset policy), a hosted Streamable HTTP MCP server at /api/v1/mcp plus a no-auth MCP Apps endpoint, an A2A 1.0 agent card, a stdio MCP package and CLI on npm, JavaScript and Python client SDKs, a GitHub Action, and pay-per-scan x402/MPP micropayments in USDC on Base. Free ($0) and Pro ($19/month) plans.
 finops:
@@ -369,13 +388,13 @@ modified: '2026-09-19'
 name: Agent Ready
 nav: Providers
 network: true
-overview: 'Agent Ready publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including MCP API, NL Web API, Scans API, and 2 more. Tagged areas include Agents, Agent Readiness, Website Scanning, Developer Tools, and MCP.
+overview: 'Agent Ready publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including MCP API, NL Web API, Scans API, and 3 more. Tagged areas include Agents, Agent Readiness, Website Scanning, Developer Tools, and MCP.
 
 
   The Agent Ready catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Agent Ready''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, support, CLI, and 43 more developer resources.'
+  Agent Ready''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, support, CLI, and 44 more developer resources.'
 plans:
 - name: Agent Ready Plans Pricing
   plan_count: 4
@@ -408,7 +427,7 @@ scopes:
   summary_line: 4 scopes
 score:
   band: exemplar
-  composite: 70.6
+  composite: 70.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -423,9 +442,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 68.14
+    base: 67.7
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 70.62
+    uncapped: 70.17
   coverage:
     artifact_dirs: 43
     catalog_earned: 59.5
@@ -433,14 +452,14 @@ score:
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.8
   facets:
     access_clarity: 78.7
     contract_governance: 31.8
-    contract_quality: 65.7
-    developer_ergonomics: 83.3
+    contract_quality: 67.3
+    developer_ergonomics: 83.7
     discoverability: 90.0
-    operational_transparency: 50.0
+    operational_transparency: 42.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -448,14 +467,14 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 70.6
+  previous_composite: 71.0
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 75.0
       derived: 0
-      marker_coverage: 75.0
+      marker_coverage: 100.0
       total: 4
     mcp: first-party
     skills: first-party
@@ -469,8 +488,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 36.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

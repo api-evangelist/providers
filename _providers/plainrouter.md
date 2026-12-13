@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: deployed
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 68.0
-  scored_at: '2026-11-28'
+  score: 68.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 1
@@ -59,71 +61,234 @@ apis:
   baseurl_source: declared
   description: The ActionDryRunApi API from Plainrouter — 1 operation(s) for actiondryrunapi.
   name: Plainrouter Action Dry Run API
+  phrasing_intents:
+  - id: actions.api.dry-run
+    intent: Preview policy decisions and execution diffs
+    question: Can I preview what a policy would decide on an account without saving a proposal?
+  phrasing_ops: 1
   slug: plainrouter-actiondryrunapi-api
 - baseURL: https://plainrouter.com/api/v1
   baseurl_source: declared
   description: The ActionProposalApi API from Plainrouter — 1 operation(s) for actionproposalapi.
   name: Plainrouter Action Proposal API
+  phrasing_intents:
+  - id: actions.api.propose
+    intent: Propose a governed action for an account
+    question: How do I submit a proposal of actions for an account through the agent?
+  phrasing_ops: 1
   slug: plainrouter-actionproposalapi-api
 - baseURL: https://plainrouter.com/api/v1
   baseurl_source: declared
   description: The ActionReadApi API from Plainrouter — 5 operation(s) for actionreadapi.
   name: Plainrouter Action Read API
+  phrasing_intents:
+  - id: actions.api.index
+    intent: List actions in a workspace
+    question: Which actions are available to my workspace key?
+  - id: actions.api.policy
+    intent: Get the action policy for a workspace
+    question: What does the action policy for my workspace allow?
+  - id: actions.api.decision-receipt
+    intent: Get a decision receipt for an action
+    question: Where can I see the decision receipt for an action?
+  - id: actions.api.show
+    intent: Get an action's details
+    question: What are the details of a specific action?
+  - id: actions.api.batch
+    intent: Read an action batch
+    question: Is an action batch persisted for this workspace?
+  phrasing_ops: 5
   slug: plainrouter-actionreadapi-api
 - baseURL: https://plainrouter.com/api/v1
   baseurl_source: declared
   description: The ActionRuleApi API from Plainrouter — 2 operation(s) for actionruleapi.
   name: Plainrouter Action Rule API
+  phrasing_intents:
+  - id: actions.rules.index
+    intent: List action rules in a workspace
+    question: Which action rules exist in my workspace?
+  - id: actions.rules.store
+    intent: Create an action rule
+    question: How do I create an action rule for a platform ad account?
+  - id: actions.rules.show
+    intent: Get an action rule
+    question: What does a specific action rule contain, including its revisions?
+  - id: actions.rules.update
+    intent: Update an action rule
+    question: How do I enable an existing action rule?
+  phrasing_ops: 4
   slug: plainrouter-actionruleapi-api
 - baseURL: https://plainrouter.com/api/v1
   baseurl_source: declared
   description: The AdTestApi API from Plainrouter — 2 operation(s) for adtestapi.
   name: Plainrouter Ad Test API
+  phrasing_intents:
+  - id: actions.tests.api.index
+    intent: List ad tests in a workspace
+    question: Which ad tests are running in my workspace?
+  - id: actions.tests.api.store
+    intent: Create an ad judging test
+    question: How do I start a judging test with ads from an ad set?
+  - id: actions.tests.api.show
+    intent: Read an ad test and its verdict
+    question: What was the verdict of a specific ad test?
+  phrasing_ops: 3
   slug: plainrouter-adtestapi-api
 - baseURL: https://plainrouter.com/api/v1
   baseurl_source: declared
   description: The AgentContext API from Plainrouter — 1 operation(s) for agentcontext.
   name: Plainrouter Agent Context API
+  phrasing_intents:
+  - id: agent.context
+    intent: Get the agent's context
+    question: Which account and workspace is my agent context bound to?
+  phrasing_ops: 1
   slug: plainrouter-agentcontext-api
 - baseURL: https://plainrouter.com/api/v1
   baseurl_source: declared
   description: The CookieDeclaration API from Plainrouter — 1 operation(s) for cookiedeclaration.
   name: Plainrouter Cookie Declaration API
+  phrasing_intents:
+  - id: getCookieDeclaration
+    intent: Read a workspace's cookie declaration
+    question: What does the latest cookie scan say about my workspace?
+  phrasing_ops: 1
   slug: plainrouter-cookiedeclaration-api
 - baseURL: https://plainrouter.com/api/v1
   baseurl_source: declared
   description: The Creative API from Plainrouter — 4 operation(s) for creative.
   name: Plainrouter Creative API
+  phrasing_intents:
+  - id: storeCreative
+    intent: Upload a creative file
+    question: How do I upload an image or video creative to a workspace?
+  - id: launch.creatives.index
+    intent: List creatives in a workspace
+    question: Which creatives are in my Launch workspace?
+  - id: storeCreativeFromUrl
+    intent: Store a creative from a URL
+    question: Can I store a creative by pointing at a URL?
+  - id: launch.creatives.status
+    intent: Change a creative's status
+    question: How do I approve or reject a creative in a workspace?
+  - id: launch.creatives.show
+    intent: Read a creative
+    question: What are the details of one creative in my workspace?
+  phrasing_ops: 5
   slug: plainrouter-creative-api
 - baseURL: https://plainrouter.com/api/v1
   baseurl_source: declared
   description: The DeploymentPlan API from Plainrouter — 5 operation(s) for deploymentplan.
   name: Plainrouter Deployment Plan API
+  phrasing_intents:
+  - id: launch.plans.copy
+    intent: Copy a failed deployment plan to a new draft
+    question: How do I reuse the content of a failed Meta campaign plan as a fresh draft?
+  - id: launch.plans.execute
+    intent: Execute a deployment plan
+    question: How do I create a Launch intent from a reviewed Meta campaign plan?
+  - id: launch.plans.index
+    intent: List deployment plans
+    question: Which Meta campaign plans are available for my ad account?
+  - id: launch.plans.store
+    intent: Create or edit a deployment plan
+    question: How do I create a Meta campaign plan for an ad account?
+  - id: launch.plans.show
+    intent: Read a deployment plan
+    question: What does a specific Meta campaign plan contain?
+  - id: launch.plans.update
+    intent: Update a deployment plan
+    question: Can I change the landing page on a Meta campaign plan?
+  - id: launch.plans.validate
+    intent: Validate a deployment plan
+    question: Can I check a Meta campaign plan for provider writes without saving it?
+  phrasing_ops: 7
   slug: plainrouter-deploymentplan-api
 - baseURL: https://plainrouter.com/api/v1
   baseurl_source: declared
   description: The DraftBatchFileImport API from Plainrouter — 1 operation(s) for draftbatchfileimport.
   name: Plainrouter Draft Batch File Import API
+  phrasing_intents:
+  - id: launcher.file-import
+    intent: Import a CSV into a Launcher draft batch
+    question: How do I import a spreadsheet of draft ads into Launcher?
+  phrasing_ops: 1
   slug: plainrouter-draftbatchfileimport-api
 - baseURL: https://plainrouter.com/api/v1
   baseurl_source: declared
   description: The Event API from Plainrouter — 3 operation(s) for event.
   name: Plainrouter Event API
+  phrasing_intents:
+  - id: createEvent
+    intent: Submit a server-side conversion event
+    question: How do I send a conversion event from my server?
+  - id: verifySignalIngestion
+    intent: Verify server-side Signal ingestion
+    question: How can I confirm my workspace is receiving server-side signals?
+  - id: getEvent
+    intent: Get a conversion event and delivery trace
+    question: Did my conversion event reach its destinations?
+  phrasing_ops: 3
   slug: plainrouter-event-api
 - baseURL: https://plainrouter.com/api/v1
   baseurl_source: declared
   description: The LaunchPolicy API from Plainrouter — 2 operation(s) for launchpolicy.
   name: Plainrouter Launch Policy API
+  phrasing_intents:
+  - id: launch.policies.store
+    intent: Create a launch policy
+    question: How do I create a launch policy for a plan?
+  - id: launch.policies.index
+    intent: List launch policies
+    question: Which launch policies are configured in my workspace?
+  - id: launch.policies.retire
+    intent: Retire a launch policy
+    question: How do I retire a launch policy?
+  phrasing_ops: 3
   slug: plainrouter-launchpolicy-api
 - baseURL: https://plainrouter.com/api/v1
   baseurl_source: declared
   description: The MetaInventoryExposure API from Plainrouter — 2 operation(s) for metainventoryexposure.
   name: Plainrouter Meta Inventory Exposure API
+  phrasing_intents:
+  - id: get_inventory_metrics
+    intent: Compare Meta metrics with counted arrivals
+    question: How do I compare Meta ad metrics with the arrivals counted in my plan?
+  - id: get_account_inventory
+    intent: Read account inventory
+    question: What Meta objects are in my account inventory?
+  phrasing_ops: 2
   slug: plainrouter-metainventoryexposure-api
 - baseURL: https://plainrouter.com/api/v1
   baseurl_source: declared
   description: The Operations API from Plainrouter — 8 operation(s) for operations.
   name: Plainrouter Operations API
+  phrasing_intents:
+  - id: listEvents
+    intent: List recent customer-readable events
+    question: What events has my workspace received recently?
+  - id: listEventsByCursor
+    intent: List events with cursor pagination
+    question: Can I page through events using a cursor?
+  - id: setDestinationTestMode
+    intent: Turn test mode on or off for a destination
+    question: How do I enable test events for a destination?
+  - id: sendTestPurchase
+    intent: Send a test purchase to a destination
+    question: How do I send a synthetic purchase to a destination for testing?
+  - id: replayDeliveries
+    intent: Replay failed deliveries
+    question: How do I retry deliveries that failed?
+  - id: getReconciliationReport
+    intent: Get a delivery reconciliation report for a date
+    question: Did the platform record the same number of deliveries as I sent?
+  - id: getEmqReport
+    intent: Get Event Match Quality history
+    question: How has event match quality changed over time?
+  - id: deleteUserData
+    intent: Delete user data by identifier
+    question: How do I delete a user's data from my workspace?
+  phrasing_ops: 8
   slug: plainrouter-operations-api
 - baseURL: https://plainrouter.com/api/v1
   baseurl_source: declared
@@ -136,6 +301,11 @@ asyncapis:
   name: Plainrouter Webhooks
   slug: plainrouter-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/plainrouter/capabilities/plainrouter-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/plainrouter-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/plainrouter/agentic-access/plainrouter-agentic-access.yml
   title: ''
@@ -329,6 +499,14 @@ common:
   title: ''
   type: AIPreferences
   url: ai-preferences/plainrouter-ai-preferences.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/plainrouter/paid-media-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://plainrouter.com/.well-known/agent-skills/index.json
 created: '2026-10-18'
 description: Plainrouter is a paid ads platform for developers and agents, enabling tracking of first‑party conversions, surfacing campaign evidence, and shipping governed ad changes. It offers API, SDKs, CLI, and MCP server integrations to connect Meta conversion tracking and approved creative work, providing self‑serve production access with a free tier and detailed pricing options.
 finops:
@@ -430,12 +608,12 @@ overview: 'Plainrouter publishes 2 API contracts, indexed on the [APIs.io](https
   The Plainrouter catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Plainrouter''s developer surface includes changelog, authentication, API reference, documentation, pricing, and 36 more developer resources.'
+  Plainrouter''s developer surface includes changelog, authentication, API reference, documentation, pricing, and 39 more developer resources.'
 plans:
 - name: Plainrouter Plans Pricing
   plan_count: 9
   slug: plainrouter-plans-pricing
-random_paper: 9
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 56
@@ -456,7 +634,7 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: strong
-  composite: 64.4
+  composite: 64.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -471,25 +649,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 61.3
+    base: 61.08
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.36
+    uncapped: 64.14
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 42
     catalog_earned: 72.8
     catalog_earned_first_party: 12.0
     catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: -0.3
   facets:
     access_clarity: 80.9
     contract_governance: 35.6
     contract_quality: 72.8
-    developer_ergonomics: 47.0
+    developer_ergonomics: 45.9
     discoverability: 76.7
     operational_transparency: 42.9
-  previous_composite: 63.1
+  previous_composite: 64.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -510,8 +688,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

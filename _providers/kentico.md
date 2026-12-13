@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: true
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.8
-  scored_at: '2026-11-28'
+  score: 35.5
+  scored_at: '2026-12-12'
 api_count: 5
 apis:
 - description: Auto-generated GraphQL API endpoint for each headless channel in Xperience by Kentico. Supports querying content items with filtering, sorting, pagination, linked items, language variants, taxonomy ta
@@ -305,6 +307,22 @@ common:
   title: ''
   type: DataLicense
   url: data-license/kentico-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/kentico/xperience-by-kentico-kenticopilot
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/kentico/xperience-by-kentico-component-registry
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/kentico/xperience-by-kentico-virtual-inbox
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/kentico/xperience-by-kentico-labs-e2e-testing
 created: '2026-06-13'
 description: Kentico is an enterprise .NET CMS and digital experience platform offering REST and GraphQL APIs for managing web content, e-commerce, digital marketing, and personalization. Xperience by Kentico provides headless channel GraphQL endpoints auto-generated per channel, a content item .NET API, file storage APIs supporting Azure Blob and Amazon S3, and a management REST service for CRUD operations on CMS objects. The platform supports ASP.NET Core with channel-based licensing covering website, email, and headless channels.
 finops:
@@ -332,7 +350,7 @@ network: true
 overview: 'Kentico is listed with 5 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include CMS, Content Management, Digital Experience Platform, GraphQL, and REST.
 
 
-  Kentico''s developer surface includes documentation, engineering blog, pricing, CLI, authentication, changelog, sandbox, and 46 more developer resources.'
+  Kentico''s developer surface includes documentation, engineering blog, pricing, CLI, authentication, changelog, sandbox, and 50 more developer resources.'
 plans:
 - name: Kentico Plans Pricing
   plan_count: 0
@@ -344,7 +362,7 @@ rate_limits:
   slug: kentico-rate-limits
 score:
   band: strong
-  composite: 57.4
+  composite: 57.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -353,22 +371,22 @@ score:
       mean: 15.1
       score: 35.3
       weight: 0.15
-    base: 54.37
+    base: 54.47
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.4
+    uncapped: 57.5
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 38
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 51.1
     contract_governance: 18.2
     contract_quality: 33.3
-    developer_ergonomics: 82.1
+    developer_ergonomics: 82.6
     discoverability: 91.7
     operational_transparency: 61.9
   previous_composite: 57.4
@@ -382,8 +400,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

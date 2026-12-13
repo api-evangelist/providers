@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 33.5
-  scored_at: '2026-11-28'
+  score: 33.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -57,36 +59,131 @@ apis:
   baseurl_source: contract
   description: The Breach API from SpyCloud — 23 operation(s) for breach.
   name: SpyCloud Breach API
+  phrasing_intents:
+  - id: cap-get-records-by-email-address
+    intent: Find data breaches involving an email
+    question: Has my customer's email been exposed in a data breach?
+  - id: cap-get-records-by-ip-address
+    intent: Find data breaches involving an IP address
+    question: Has a particular IP address been found in a data breach?
+  - id: get-records-by-usernames
+    intent: Check if a username was in a data breach
+    question: Has my user's login name been found in any data breaches?
+  - id: cap-list-all-breach-metadata
+    intent: List all data breach metadata
+    question: What data breaches are in the breach catalog?
+  - id: get-metadata-for-a-breach
+    intent: Get metadata for one data breach
+    question: What is the name and description of a specific data breach?
+  - id: cap-get-records-by-phone-number
+    intent: Find data breaches involving a phone number
+    question: Has a phone number been leaked in a data breach?
+  - id: dp-get-records-by-domain
+    intent: Find data breaches involving a domain
+    question: Has a domain been found in a data breach?
+  - id: dp-get-records-by-health-insurance-id
+    intent: Check a health insurance ID against breach data
+    question: Has a patient's health insurance ID been leaked in a breach?
+  phrasing_ops: 23
   slug: spycloud-breach-api
 - baseURL: https://api.spycloud.io/sp-v2
   baseurl_source: contract
   description: The Check API from SpyCloud — 2 operation(s) for check.
   name: SpyCloud Check API
+  phrasing_intents:
+  - id: cap-zero-knowledge
+    intent: Check a hash prefix for compromised credentials
+    question: Can I check a hash prefix against breached credentials?
+  - id: nist-check-password-hash
+    intent: Check whether a password hash prefix is in credential theft
+    question: Is a given hash prefix found in stolen credential databases?
+  phrasing_ops: 2
   slug: spycloud-check-api
 - baseURL: https://api.spycloud.io/enterprise-v2
   baseurl_source: declared
   description: The Compass API from SpyCloud — 5 operation(s) for compass.
   name: SpyCloud Compass API
+  phrasing_intents:
+  - id: eap-list-all-compass-devices
+    intent: List devices with Compass breach records
+    question: Which devices have Compass breach records?
+  - id: eap-get-records-for-a-device
+    intent: Get Compass records for one infected machine
+    question: What records exist for a specific infected machine?
+  - id: eap-list-all-applications
+    intent: List applications with Compass breach records
+    question: Which applications have Compass breach records?
+  - id: eap-get-records-for-an-application
+    intent: Get Compass records for one application
+    question: What records exist for a specific application?
+  - id: eap-get-all-records
+    intent: Get all Compass breach records
+    question: Can I get every Compass breach record at once?
+  phrasing_ops: 5
   slug: spycloud-compass-api
 - baseURL: https://api.spycloud.io/fd-v1
   baseurl_source: contract
   description: The Data API from SpyCloud — 2 operation(s) for data.
   name: SpyCloud Data API
+  phrasing_intents:
+  - id: fd-get-credit-cards-by-bin
+    intent: Look up credit cards by BIN
+    question: Which credit cards start with a given BIN?
+  - id: list-credit-cards
+    intent: List credit card BINs
+    question: What credit card BINs have been added recently?
+  phrasing_ops: 2
   slug: spycloud-data-api
 - baseURL: https://api.spycloud.io/idl-v2
   baseurl_source: contract
   description: The Query API from SpyCloud — 3 operation(s) for query.
   name: SpyCloud Query API
+  phrasing_intents:
+  - id: idl-get-records-by-email
+    intent: Look up records by email
+    question: Can I find the records tied to a person's email address?
+  - id: idl-get-records-by-phone-number
+    intent: Query records linked to a phone number
+    question: Can I look up profile records tied to a phone number?
+  - id: idl-get-records-by-username
+    intent: Look up records linked to a username
+    question: Can I find the breach records tied to a particular username?
+  phrasing_ops: 3
   slug: spycloud-query-api
 - baseURL: https://api.spycloud.io/prospecting-v2
   baseurl_source: contract
   description: The Stats API from SpyCloud — 2 operation(s) for stats.
   name: SpyCloud Stats API
+  phrasing_intents:
+  - id: get-stats-for-a-domain
+    intent: Get prospecting stats for a domain
+    question: What has been happening with a domain's prospecting activity?
+  - id: prospecting-get-stats-for-an-email
+    intent: Look up prospecting stats for an email address
+    question: What prospecting stats does SpyCloud have for a specific email address?
+  phrasing_ops: 2
   slug: spycloud-stats-api
 - baseURL: https://api.spycloud.io/enterprise-v2
   baseurl_source: declared
   description: The Watchlist API from SpyCloud — 5 operation(s) for watchlist.
   name: SpyCloud Watchlist API
+  phrasing_intents:
+  - id: eap-list-all-identifiers
+    intent: List watchlist identifiers
+    question: Which emails and domains are on my watchlist?
+  - id: eap-get-an-identifier
+    intent: Get a watchlist identifier
+    question: What is the watchlist status of a given email or domain?
+  - id: eap-create-an-identifier
+    intent: Add an identifier to a watchlist
+    question: How do I add an email address to a watchlist?
+  - id: eap-delete-an-identifier
+    intent: Remove an identifier from the watchlist
+    question: How do I remove a watchlist entry?
+  - id: eap-verify-an-identifier
+    intent: Verify a watchlist domain
+    question: How do I verify a domain on the watchlist?
+  phrasing_ops: 5
   slug: spycloud-watchlist-api
 artifact_total: 32
 collections:
@@ -342,7 +439,7 @@ plans:
 - name: SpyCloud Plans Pricing
   plan_count: 3
   slug: spycloud-plans-pricing
-random_paper: 25
+random_paper: 15
 rate_limits:
 - limit_count: 0
   name: SpyCloud Rate Limits
@@ -362,7 +459,7 @@ rules:
   slug: spycloud-rules
 score:
   band: strong
-  composite: 57.5
+  composite: 57.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -377,9 +474,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 55.19
+    base: 54.97
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.52
+    uncapped: 57.3
   coverage:
     artifact_dirs: 38
     catalog_earned: 56.5
@@ -387,12 +484,12 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 87.2
     contract_governance: 18.2
     contract_quality: 54.0
-    developer_ergonomics: 49.4
+    developer_ergonomics: 48.3
     discoverability: 78.6
     operational_transparency: 33.3
   needs_work:
@@ -418,8 +515,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

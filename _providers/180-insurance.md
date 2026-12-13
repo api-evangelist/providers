@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.8
-  scored_at: '2026-11-28'
+  score: 43.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
@@ -279,7 +281,7 @@ overview: '180 Insurance publishes 1 API contract, indexed on the [APIs.io](http
 
 
   180 Insurance''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, authentication, and 29 more developer resources.'
-random_paper: 22
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -315,9 +317,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 46.23
+    base: 46.19
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.83
+    uncapped: 47.79
   coverage:
     artifact_dirs: 32
     catalog_earned: 42.8
@@ -330,7 +332,7 @@ score:
     access_clarity: 29.8
     contract_governance: 35.6
     contract_quality: 57.7
-    developer_ergonomics: 58.9
+    developer_ergonomics: 58.7
     discoverability: 73.2
     operational_transparency: 19.0
   jurisdiction:
@@ -361,8 +363,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 32.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

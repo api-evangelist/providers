@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Wriety's "Agentic APIs" are marketed as 100+ AI capabilities that OEM manufacturers embed into interactive flat panel displays - freehand and math recognition in 194 languages, doodle/object interpret
@@ -131,7 +133,7 @@ plans:
 - name: Practically Plans Pricing
   plan_count: 3
   slug: 3rdflix-plans-pricing
-random_paper: 24
+random_paper: 0
 rate_limits:
 - limit_count: 0
   name: Practically Rate Limits
@@ -147,9 +149,9 @@ score:
       mean: 18.4
       score: 3.6
       weight: 0.15
-    base: 14.91
+    base: 14.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 12.69
+    uncapped: 12.67
   coverage:
     artifact_dirs: 9
     catalog_earned: 44.0
@@ -162,7 +164,7 @@ score:
     access_clarity: 43.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
+    developer_ergonomics: 2.3
     discoverability: 57.1
     operational_transparency: 0.0
   jurisdiction:
@@ -180,8 +182,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 3.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

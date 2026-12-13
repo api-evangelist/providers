@@ -17,10 +17,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.1
-  scored_at: '2026-11-28'
+  score: 44.9
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: REST API for accessing menus, orders, customers, and other resources.
@@ -179,6 +181,14 @@ common:
   title: ''
   type: GettingStarted
   url: https://olaclick.com/ponto-de-venda/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://olaclick.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.olaclick.com/.well-known/agent-skills/index.json
 coverage:
   checked: '2026-10-29'
   detail: Documentation provides a Base URL but no machine‑readable OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL spec.
@@ -229,8 +239,8 @@ overview: 'OlaClick is listed with 2 APIs on the [APIs.io](https://apis.io/) net
   The OlaClick catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  OlaClick''s developer surface includes changelog, authentication, documentation, engineering blog, pricing, support, getting-started guide, and 19 more developer resources.'
-random_paper: 2
+  OlaClick''s developer surface includes changelog, authentication, documentation, engineering blog, pricing, support, getting-started guide, and 21 more developer resources.'
+random_paper: 22
 rate_limits:
 - limit_count: 1
   name: OlaClick Rate Limits
@@ -255,7 +265,7 @@ scopes:
   summary_line: 23 scopes
 score:
   band: thin
-  composite: 34.2
+  composite: 33.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -264,9 +274,9 @@ score:
       mean: 15.1
       score: 19.1
       weight: 0.15
-    base: 33.56
+    base: 32.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.16
+    uncapped: 33.48
   coverage:
     artifact_dirs: 28
     catalog_earned: 70.8
@@ -274,12 +284,12 @@ score:
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.7
   facets:
-    access_clarity: 8.5
+    access_clarity: 0.0
     contract_governance: 22.0
     contract_quality: 28.9
-    developer_ergonomics: 50.0
+    developer_ergonomics: 55.1
     discoverability: 76.7
     operational_transparency: 33.3
   needs_work:
@@ -303,8 +313,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

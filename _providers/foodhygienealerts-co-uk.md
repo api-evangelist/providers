@@ -137,7 +137,7 @@ overview: 'Food Hygiene Alerts publishes 1 API contract, indexed on the [APIs.io
 
 
   Food Hygiene Alerts'' developer surface includes authentication and 17 more developer resources.'
-random_paper: 4
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 90
@@ -151,6 +151,7 @@ rules:
     info: 5
     warn: 1
   slug: foodhygienealerts-co-uk-rules
+screenshot: https://apis.io/screenshots/foodhygienealerts-co-uk/foodhygienealerts-co-uk-2026-12-08T210349.png
 security:
 - kind: authentication
   name: Food Hygiene Alerts Authentication

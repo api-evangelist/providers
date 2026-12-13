@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -196,7 +198,7 @@ overview: 'CalvingWatch publishes 1 API contract indexed on the [APIs.io](https:
 
 
   CalvingWatch''s developer surface includes support and 22 more developer resources.'
-random_paper: 1
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 91
@@ -221,11 +223,11 @@ score:
       mean: 15.1
       score: 22.7
       weight: 0.15
-    base: 38.59
+    base: 38.57
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.73
+    uncapped: 39.71
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 56.8
     catalog_earned_first_party: 0.0
     catalog_gap: 43.3
@@ -236,7 +238,7 @@ score:
     access_clarity: 60.9
     contract_governance: 22.0
     contract_quality: 57.0
-    developer_ergonomics: 4.8
+    developer_ergonomics: 4.7
     discoverability: 73.2
     operational_transparency: 9.5
   jurisdiction:
@@ -263,13 +265,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
     reason: read_only
+screenshot: https://apis.io/screenshots/calvingwatch-com/calvingwatch-com-2026-12-08T195239.png
 security:
 - kind: domain-security
   name: CalvingWatch Domain Security

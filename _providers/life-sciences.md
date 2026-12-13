@@ -6,6 +6,8 @@ access_model:
   pricing: unknown
   public: false
   source:
+  - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
@@ -16,13 +18,14 @@ agent_readiness:
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
@@ -31,16 +34,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: false
+    rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.0
-  scored_at: '2026-11-28'
+  score: 26.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -125,7 +129,7 @@ apis:
   description: The Version API from Life Sciences — 1 operation(s) for version.
   name: Life Sciences Version API
   slug: life-sciences-version-api
-artifact_total: 36
+artifact_total: 39
 collections:
 - collection_type: open
   name: ClinicalTrials.gov API v2 Stats API
@@ -140,6 +144,70 @@ collections:
   name: ClinicalTrials.gov API v2
   slug: open-life-sciences
 common:
+- group: operate
+  href: https://artifacts.apis.io/life-sciences/rate-limits/life-sciences-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/life-sciences-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/life-sciences/rules/life-sciences-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/life-sciences-rules.yml
+- group: design
+  href: https://artifacts.apis.io/life-sciences/rules/life-sciences-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/life-sciences-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/life-sciences/json-ld/life-sciences-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/life-sciences-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/life-sciences/vocabulary/life-sciences-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/life-sciences-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/life-sciences/data-model/life-sciences-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/life-sciences-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/life-sciences/changelog/life-sciences-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/life-sciences-changelog.yml
+- group: auth
+  href: https://artifacts.apis.io/life-sciences/authentication/life-sciences-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/life-sciences-authentication.yml
+- group: design
+  href: https://artifacts.apis.io/life-sciences/errors/life-sciences-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/life-sciences-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/life-sciences/conformance/life-sciences-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/life-sciences-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/life-sciences/hosts/life-sciences-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/life-sciences-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/life-sciences/vendors/life-sciences-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/life-sciences-vendors.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developers.tetrascience.com/docs/integration-quickstart-guides
 - group: other
   href: https://artifacts.apis.io/life-sciences/capabilities/life-sciences-capability-edges.yml
   title: ''
@@ -171,6 +239,14 @@ common:
   title: ''
   type: DomainSecurity
   url: security/life-sciences-domain-security.yml
+coverage:
+  checked: '2026-12-09'
+  detail: Provider documentation pages exist but no OpenAPI/GraphQL/AsyncAPI contracts were found despite probing standard locations.
+  evidence:
+  - status: 404
+    url: https://api.fda.gov/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2025-01-01'
 description: 'Industry-vertical index for the life sciences, biotechnology, and pharmaceutical landscape. Catalogs the major public and commercial APIs spanning clinical trial registries, drug and regulatory data, genomic reference data, electronic health record exchange, laboratory informatics systems, and bioinformatics pipeline platforms. The catalog is anchored by shared schemas for the three core records that recur across this domain: the clinical trial, the drug, and the gene.'
 examples:
@@ -207,8 +283,15 @@ network: true
 overview: 'Life Sciences publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Stats API, Studies API, Version API, and 19 more. Tagged areas include Life Sciences, Biotechnology, Pharma, Healthcare, and Clinical Trials.
 
 
-  The Life Sciences catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.'
-random_paper: 6
+  The Life Sciences catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+
+
+  Life Sciences'' developer surface includes changelog, authentication, getting-started guide, and 17 more developer resources.'
+random_paper: 18
+rate_limits:
+- limit_count: 3
+  name: Life Sciences Rate Limits
+  slug: life-sciences-rate-limits
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -221,58 +304,76 @@ rules:
     info: 2
     warn: 3
   slug: life-sciences-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 90
+  extends:
+  - spectral:oas
+  name: Life Sciences API Rules
+  rule_count: 49
+  severity_counts:
+    error: 47
+    hint: 0
+    info: 1
+    warn: 1
+  slug: life-sciences-rules
 score:
-  band: thin
-  composite: 27.6
+  band: developing
+  composite: 41.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.53
+      contribution: 0.18
       facet: regulatory
       mean: 12.1
-      score: 8.6
+      score: 13.3
       weight: 0.15
-    base: 28.15
+    base: 40.97
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.62
+    uncapped: 41.15
   coverage:
-    artifact_dirs: 13
-    catalog_earned: 56.7
-    catalog_earned_first_party: 0.0
-    catalog_gap: 43.4
-    catalog_max: 100.0
+    artifact_dirs: 24
+    catalog_earned: 74.4
+    catalog_earned_first_party: 12.0
+    catalog_gap: 40.6
+    catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 13.5
   facets:
     access_clarity: 0.0
-    contract_governance: 9.8
+    contract_governance: 31.8
     contract_quality: 66.4
-    developer_ergonomics: 9.5
+    developer_ergonomics: 32.6
     discoverability: 66.1
-    operational_transparency: 14.3
+    operational_transparency: 57.1
   previous_composite: 27.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 3
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 8.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 13.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
     reason: read_only
 screenshot: https://apis.io/screenshots/life-sciences/life-sciences-2026-06-20T184511.png
 security:
+- kind: authentication
+  name: Life Sciences Authentication
+  slug: life-sciences-authentication
+  summary_line: 2 schemes
 - kind: domain-security
   name: Life Sciences Domain Security
   slug: life-sciences-domain-security

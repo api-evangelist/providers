@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 5
 apis:
 - description: Open Finance Brasil endpoints registered by Nubank in the Central Bank directory. Provides consent-driven access to account, credit-card, loan, and payment-initiation data for authorised TPPs under th
@@ -61,6 +63,68 @@ apis:
   slug: nupay-webhook
 artifact_total: 10
 common:
+- group: auth
+  href: https://artifacts.apis.io/nubank/well-known/nubank-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/nubank-security.txt
+- group: auth
+  href: https://artifacts.apis.io/nubank/security/nubank-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/nubank-vulnerability-disclosure.yml
+- group: agent
+  href: https://artifacts.apis.io/nubank/llms/nubank-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/nubank-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/nubank/well-known/nubank-docs-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/nubank-docs-security.txt
+- group: auth
+  href: https://artifacts.apis.io/nubank/well-known/nubank-authentication-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/nubank-authentication-security.txt
+- group: auth
+  href: https://artifacts.apis.io/nubank/well-known/nubank-api-spinpay-com-br-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/nubank-api-spinpay-com-br-security.txt
+- group: agent
+  href: https://artifacts.apis.io/nubank/well-known/nubank-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/nubank-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/nubank/hosts/nubank-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/nubank-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/nubank/integrations/nubank-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/nubank-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/nubank/vendors/nubank-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/nubank-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://nubank.com.br/transparencia/termos-de-uso
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://nubank.com.br/transparencia/politicas-de-privacidade-e-seguranca/politica-de-privacidade
+- group: company
+  title: ''
+  type: Blog
+  url: https://blog.nubank.com.br/
 - group: commercial
   href: https://artifacts.apis.io/nubank/plans/nubank-plans-pricing.yml
   title: ''
@@ -118,6 +182,14 @@ common:
   title: ''
   type: NuPay Documentation
   url: https://docs.nupaybusiness.com.br/
+coverage:
+  checked: '2026-12-10'
+  detail: Public API specifications are not accessible; attempts to retrieve OpenAPI at https://api.nubank.com.br/openapi.json failed with no response, indicating authentication gating.
+  evidence:
+  - status: 0
+    url: https://api.nubank.com.br/openapi.json
+  reason: auth-required
+  state: gated
 created: '2026-05-23'
 description: Nu Holdings (Nubank) is Latin America's largest digital bank, with tens of millions of customers across Brazil, Mexico, and Colombia. Its core product surface - credit card, account, lending, investments, and insurance - is consumer-facing through the Nu mobile app, and Nubank does not publish a general-purpose public developer portal. Nubank participates in Brazil's Open Finance (Open Banking Brasil) regime, which standardises consent-driven access to account, transaction, and payment-initiation APIs for authorised third parties; Nubank's Open Finance endpoints are registered with the Brazilian Central Bank's directory. For merchant acceptance, Nubank operates NuPay for Business, a REST API for checkout payments, refunds, OAuth2/CIBA-based authorization, beneficiary management, and webhook event notifications, hosted at api.spinpay.com.br.
 finops:
@@ -137,44 +209,44 @@ network: true
 overview: 'Nu (Nubank) is listed with 5 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Neobank, Banking, Credit Cards, Open Finance, and Payments.
 
 
-  Nu (Nubank)''s developer surface includes GitHub presence and 12 more developer resources.'
+  Nu (Nubank)''s developer surface includes engineering blog, GitHub presence, and 24 more developer resources.'
 plans:
 - name: Nu (Nubank) Plans Pricing
   plan_count: 1
   slug: nubank-plans-pricing
-random_paper: 15
+random_paper: 23
 rate_limits:
 - limit_count: 2
   name: Nu (Nubank) Rate Limits
   slug: nubank-rate-limits
 score:
-  band: minimal
-  composite: 10.2
+  band: emerging
+  composite: 17.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.65
+      contribution: -0.7
       facet: regulatory
       mean: 20.4
-      score: 9.4
+      score: 15.7
       weight: 0.15
-    base: 11.84
+    base: 17.98
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 10.19
+    uncapped: 17.28
   coverage:
-    artifact_dirs: 9
-    catalog_earned: 41.0
+    artifact_dirs: 16
+    catalog_earned: 44.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 74.0
+    catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 7.1
   facets:
-    access_clarity: 4.3
+    access_clarity: 21.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 9.5
-    discoverability: 66.1
+    developer_ergonomics: 11.6
+    discoverability: 89.3
     operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -186,16 +258,17 @@ score:
     regions:
     - latin-america
   previous_composite: 10.2
-  provenance: null
+  provenance:
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 9.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 15.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

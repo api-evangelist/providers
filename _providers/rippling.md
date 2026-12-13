@@ -12,18 +12,20 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: half
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: verified
     idempotency: false
@@ -33,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.5
-  scored_at: '2026-11-28'
+  score: 40.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -143,11 +146,14 @@ apis:
     question: Where do employees work?
   phrasing_ops: 29
   slug: rippling-platform-api
-artifact_total: 40
+artifact_total: 43
 asyncapis:
 - description: 'Rippling Partner Applications listed in the Rippling App Shop can register a webhook URL to receive event-triggered notifications when relevant changes occur in a customer''s Rippling tenant. Rippling '
   name: Rippling Partner Webhooks
   slug: rippling-webhooks-asyncapi
+- description: ''
+  name: Rippling Webhooks
+  slug: rippling-webhooks
 collections:
 - collection_type: open
   name: Rippling API (Base API) Platform API
@@ -156,6 +162,121 @@ collections:
   name: Rippling Platform API (Base API)
   slug: open-rippling
 common:
+- group: operate
+  title: ''
+  type: Support
+  url: https://help.rippling.com
+- group: design
+  href: https://artifacts.apis.io/rippling/rules/rippling-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/rippling-rules.yml
+- group: design
+  href: https://artifacts.apis.io/rippling/rules/rippling-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/rippling-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/rippling/vocabulary/rippling-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/rippling-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/rippling/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/rippling/asyncapi/rippling-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/rippling-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/rippling/asyncapi/rippling-webhooks-asyncapi.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/rippling-webhooks-asyncapi.yml
+- group: build
+  href: https://artifacts.apis.io/rippling/cli/rippling-cli.yml
+  title: ''
+  type: CLI
+  url: cli/rippling-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/rippling/changelog/rippling-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/rippling-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/rippling/conventions/rippling-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/rippling-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/rippling/errors/rippling-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/rippling-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/rippling/conformance/rippling-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/rippling-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/rippling/overlays/rippling-platform-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/rippling-platform-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/rippling/llms/rippling-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/rippling-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/rippling/well-known/rippling-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/rippling-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/rippling/hosts/rippling-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/rippling-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/rippling/integrations/rippling-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/rippling-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/rippling/vendors/rippling-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/rippling-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/rippling/packages/rippling-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/rippling-packages.yml
+- group: build
+  href: https://artifacts.apis.io/rippling/packages/rippling-packages.yml
+  title: ''
+  type: Packages
+  url: packages/rippling-packages.yml
+- group: auth
+  title: ''
+  type: TrustCenter
+  url: https://trust.rippling.com/
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.rippling.com/security
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.rippling.com/press
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.rippling.com/documentation/rest-api/essentials/quickstart
 - group: other
   href: https://artifacts.apis.io/rippling/capabilities/rippling-capability-edges.yml
   title: ''
@@ -188,10 +309,6 @@ common:
   title: ''
   type: Documentation
   url: https://developer.rippling.com/
-- group: docs
-  title: ''
-  type: APIReference
-  url: https://developer.rippling.com/docs/rippling-api
 - group: commercial
   title: ''
   type: Pricing
@@ -208,10 +325,6 @@ common:
   title: ''
   type: Blog
   url: https://www.rippling.com/blog
-- group: operate
-  title: ''
-  type: Support
-  url: https://support.rippling.com/
 - group: build
   title: ''
   type: GitHubOrganization
@@ -220,10 +333,6 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.rippling.com/privacy
-- group: commercial
-  title: ''
-  type: TermsOfService
-  url: https://www.rippling.com/terms
 - group: commercial
   href: https://artifacts.apis.io/rippling/plans/rippling-plans-pricing.yml
   title: ''
@@ -252,8 +361,16 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/rippling-privacy-policy.yml
+coverage:
+  checked: '2026-12-11'
+  detail: Rippling developer docs are rendered via Docusaurus JavaScript and no OpenAPI spec is publicly available.
+  evidence:
+  - status: 200
+    url: https://developer.rippling.com/documentation/rest-api
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-05-08'
-description: Rippling is a unified workforce platform spanning HR, IT, and Finance with programmable APIs for employees, payroll, devices, apps, time tracking, benefits, expenses, and SCIM identity provisioning.
+description: Rippling offers a unified platform that combines HR, payroll, IT, and finance tools to manage a company’s global workforce. It enables businesses to onboard, pay, and administer employees and contractors, while providing identity and access management, device management, and compliance automation. The system integrates data across roles, locations, and reporting lines to support reporting, analytics, and AI‑driven automation.
 features:
 - Unified HR, IT, and Finance platform with composable products
 - Per-employee-per-month pricing across all modules (custom-quoted)
@@ -281,15 +398,15 @@ network: true
 overview: 'Rippling publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Webhooks API, Platform API, and 19 more. Tagged areas include Human Resources, HCM, Payroll, IT, and Identity.
 
 
-  The Rippling catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Rippling catalog on APIs.io includes 2 event-driven AsyncAPI specifications and 2 Spectral governance rulesets.
 
 
-  Rippling''s developer surface includes authentication, documentation, API reference, pricing, engineering blog, support, and 16 more developer resources.'
+  Rippling''s developer surface includes support, CLI, changelog, getting-started guide, authentication, documentation, pricing, and 36 more developer resources.'
 plans:
 - name: Rippling Plans Pricing
   plan_count: 8
   slug: rippling-plans-pricing
-random_paper: 11
+random_paper: 1
 rate_limits:
 - limit_count: 4
   name: Rippling Rate Limits
@@ -307,16 +424,28 @@ rules:
     info: 0
     warn: 7
   slug: rippling-asyncapi-spectral-rules
+- authorship: generated
+  effective_rule_count: 95
+  extends:
+  - spectral:oas
+  name: Rippling API Rules
+  rule_count: 54
+  severity_counts:
+    error: 51
+    hint: 0
+    info: 2
+    warn: 1
+  slug: rippling-rules
 score:
-  band: thin
-  composite: 33.2
+  band: developing
+  composite: 50.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.94
+      contribution: 1.01
       facet: regulatory
       mean: 18.8
-      score: 5.9
+      score: 25.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -324,41 +453,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 35.86
+    base: 50.09
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.22
+    uncapped: 50.39
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 31.8
+    artifact_dirs: 34
+    catalog_earned: 38.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 83.3
+    catalog_gap: 76.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 17.2
   facets:
-    access_clarity: 29.8
-    contract_governance: 11.4
+    access_clarity: 44.7
+    contract_governance: 22.0
     contract_quality: 59.2
-    developer_ergonomics: 23.8
-    discoverability: 46.4
-    operational_transparency: 33.3
+    developer_ergonomics: 52.9
+    discoverability: 57.1
+    operational_transparency: 57.1
   previous_composite: 33.2
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 1
+    mcp: unknown
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 5.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 25.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -372,6 +504,10 @@ security:
   name: Rippling Domain Security
   slug: rippling-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+skill_count: 1
+skills:
+- name: rippling-list-employees-and-leave-balance
+  slug: rippling-list-employees-and-leave-balance
 slug: rippling
 tags:
 - Human Resources

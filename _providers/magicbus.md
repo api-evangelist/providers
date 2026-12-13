@@ -38,11 +38,10 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 api_count: 0
 artifact_total: 0
 common:
@@ -94,7 +93,7 @@ overview: 'MagicBus is profiled on the [APIs.io](https://apis.io/) network. Tagg
 
 
   MagicBus'' developer surface includes support and 7 more developer resources.'
-random_paper: 11
+random_paper: 3
 score:
   band: minimal
   composite: 10.6
@@ -131,15 +130,14 @@ score:
     - owner: catalog
       reason: never_enriched
   previous_composite: 10.6
-  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 7.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: false

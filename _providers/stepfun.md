@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: true
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.9
-  scored_at: '2026-11-28'
+  score: 34.0
+  scored_at: '2026-12-12'
 api_count: 12
 apis:
 - description: OpenAI-compatible chat completions for the Step model family (e.g. step-3.7-flash, step-3.5-flash, stepaudio-2.5-chat), with multimodal image/video/audio message parts, tool calling, JSON mode, stream
@@ -237,6 +239,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/stepfun-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/stepfun-ai/StepAudio-Skills
 created: '2026-07-17'
 description: StepFun (阶跃星辰) is a Shanghai-based AI foundation-model company whose open platform serves the Step model family — multimodal reasoning (step-3.7-flash), fast language reasoning (step-3.5-flash), vision, image generation and editing (step-2x-large, step-image-edit-2), and a deep audio stack spanning TTS, voice cloning, ASR, and end-to-end realtime voice (StepAudio 2.5) — via an OpenAI-compatible REST API at api.stepfun.com, an Anthropic-compatible Messages API, WebSocket realtime channels, and a hosted StepSearch MCP server for agent clients.
 finops:
@@ -263,19 +269,19 @@ overview: 'StepFun is listed with 12 APIs on the [APIs.io](https://apis.io/) net
   The StepFun catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  StepFun''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 25 more developer resources.'
+  StepFun''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 26 more developer resources.'
 plans:
 - name: StepFun Plans Pricing
   plan_count: 29
   slug: stepfun-plans-pricing
-random_paper: 19
+random_paper: 17
 rate_limits:
 - limit_count: 18
   name: StepFun Rate Limits
   slug: stepfun-rate-limits
 score:
   band: strong
-  composite: 54.7
+  composite: 55.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -284,22 +290,22 @@ score:
       mean: 17.9
       score: 17.3
       weight: 0.15
-    base: 54.81
+    base: 55.77
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.72
+    uncapped: 55.68
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 28
     catalog_earned: 67.0
     catalog_earned_first_party: 24.0
     catalog_gap: 48.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.0
   facets:
     access_clarity: 83.0
     contract_governance: 18.2
     contract_quality: 39.6
-    developer_ergonomics: 64.3
+    developer_ergonomics: 69.1
     discoverability: 80.0
     operational_transparency: 40.5
   jurisdiction:
@@ -319,8 +325,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

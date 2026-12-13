@@ -38,11 +38,10 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 agentic_access:
 - acting_count: 60
   human_in_the_loop: 0
@@ -325,14 +324,14 @@ modified: '2026-10-20'
 name: Maesn
 nav: Providers
 network: true
-overview: 'Maesn publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Accounting API, Auth API, Tenants API, and 2 more. Tagged areas include ERP, Accounting, Integration, and Software-as-a-Service.
+overview: 'Maesn publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounting API, Auth API, Tenants API, and 2 more. Tagged areas include ERP, Accounting, Integration, and Software-as-a-Service.
 
 
   The Maesn catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   Maesn''s developer surface includes getting-started guide, documentation, changelog, authentication, API reference, pricing, engineering blog, and 31 more developer resources.'
-random_paper: 12
+random_paper: 0
 rate_limits:
 - limit_count: 9
   name: Maesn Rate Limits
@@ -352,7 +351,7 @@ rules:
   slug: maesn-rules
 score:
   band: developing
-  composite: 54.1
+  composite: 52.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -367,11 +366,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 52.69
+    base: 51.34
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.13
+    uncapped: 52.78
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 34
     catalog_earned: 69.8
     catalog_earned_first_party: 12.0
     catalog_gap: 45.3
@@ -381,11 +380,11 @@ score:
   facets:
     access_clarity: 55.3
     contract_governance: 22.0
-    contract_quality: 59.1
+    contract_quality: 53.7
     developer_ergonomics: 51.8
     discoverability: 64.3
     operational_transparency: 57.1
-  previous_composite: 54.1
+  previous_composite: 52.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -402,8 +401,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: true

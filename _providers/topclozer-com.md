@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 16.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: API documentation for TopClozer's MCP and HTTP endpoints, describing capabilities and transports.
@@ -213,7 +215,7 @@ plans:
 - name: TopClozer Plans Pricing
   plan_count: 4
   slug: topclozer-com-plans-pricing
-random_paper: 6
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -229,7 +231,7 @@ rules:
   slug: topclozer-com-rules
 score:
   band: developing
-  composite: 42.5
+  composite: 42.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -238,21 +240,22 @@ score:
       mean: 15.1
       score: 27.3
       weight: 0.15
-    base: 40.68
+    base: 40.58
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.51
+    uncapped: 42.41
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 69.8
     catalog_earned_first_party: 12.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: -0.1
   facets:
     access_clarity: 74.5
     contract_governance: 35.6
     contract_quality: 28.9
-    developer_ergonomics: 23.8
+    developer_ergonomics: 23.3
     discoverability: 64.3
     operational_transparency: 23.8
   needs_work:
@@ -261,6 +264,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 42.5
   provenance:
     conformance: first-party
     contracts:
@@ -281,8 +285,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

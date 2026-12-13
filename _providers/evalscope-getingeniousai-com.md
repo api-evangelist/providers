@@ -12,13 +12,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,17 +33,18 @@ agent_readiness:
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: na
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
-    spec_presence: false
+    spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.9
-  scored_at: '2026-11-28'
+  score: 19.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -50,22 +52,25 @@ agentic_access:
   operation_count: 5
   slug: evalscope-getingeniousai-com-agentic-access
   summary_line: 5 operations · 1 acting
-api_count: 4
+api_count: 1
 apis:
-- description: Eval-to-production boundary exposure scanning API. Provides health check, scan execution, and usage metrics.
+- baseURL: https://evalscope.getingeniousai.com
+  baseurl_source: declared
+  description: 'EvalEgress (EvalScope) eval-to-production boundary exposure scanning API from Ingenious AI: a health check, a metered scan endpoint that scores eval-agent reachability (secret-like patterns, permissiv'
   name: EvalScope API
   slug: evalscope-api
-- description: Automated decision-making notice kit API. Metered, API-key-authenticated surface.
-  name: ADMT API
-  slug: admt-api
-- description: Classify a user-agent string against AgentBlock's versioned, dated known-AI-agent database.
-  name: AgentBlock API
-  slug: agentblock-api
-- description: Key-authenticated API for managing agent gates.
-  name: AgentGate API
-  slug: agentgate-api
-artifact_total: 9
+artifact_total: 6
 common:
+- group: auth
+  href: https://artifacts.apis.io/evalscope-getingeniousai-com/well-known/evalscope-getingeniousai-com-breachhunter-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/evalscope-getingeniousai-com-breachhunter-security.txt
+- group: auth
+  href: https://artifacts.apis.io/evalscope-getingeniousai-com/well-known/evalscope-getingeniousai-com-authgateway-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/evalscope-getingeniousai-com-authgateway-security.txt
 - group: agent
   href: https://artifacts.apis.io/evalscope-getingeniousai-com/agentic-access/evalscope-getingeniousai-com-agentic-access.yml
   title: ''
@@ -101,16 +106,6 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/evalscope-getingeniousai-com-llms.txt
-- group: auth
-  href: https://artifacts.apis.io/evalscope-getingeniousai-com/well-known/evalscope-getingeniousai-com-breachhunter-security.txt
-  title: ''
-  type: SecurityTxt
-  url: well-known/evalscope-getingeniousai-com-breachhunter-security.txt
-- group: auth
-  href: https://artifacts.apis.io/evalscope-getingeniousai-com/well-known/evalscope-getingeniousai-com-authgateway-security.txt
-  title: ''
-  type: SecurityTxt
-  url: well-known/evalscope-getingeniousai-com-authgateway-security.txt
 - group: agent
   href: https://artifacts.apis.io/evalscope-getingeniousai-com/well-known/evalscope-getingeniousai-com-well-known.yml
   title: ''
@@ -142,7 +137,7 @@ common:
 - group: docs
   title: ''
   type: Documentation
-  url: https://evalscope.getingeniousai.com/openapi.json
+  url: https://evalscope.getingeniousai.com/docs
 - group: start
   title: ''
   type: DeveloperPortal
@@ -159,26 +154,30 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://evalscope.getingeniousai.com/privacy
+- group: start
+  title: ''
+  type: SignUp
+  url: https://evalscope.getingeniousai.com/signup
 created: '2026-11-17'
 description: EvalEgress (Ingenious AI) provides a real‑time boundary‑scanner that measures data egress during AI agent evaluations. It helps organizations identify and control unintended data leaks by scanning repository files, configuration texts, and other inputs without making network calls or accessing live systems. The service stores minimal metadata, redacts secret‑like values, and offers a free tier for quick assessments, with paid plans for deeper analysis and compliance reporting.
 image: https://evalscope.getingeniousai.com/static/og-image.png
 layout: provider
-modified: '2026-11-17'
+modified: '2026-12-04'
 name: EvalEgress (Ingenious AI)
 nav: Providers
 network: true
-overview: 'EvalEgress (Ingenious AI) is listed with 4 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Security, Data Protection, and Monitoring.
+overview: 'EvalEgress (Ingenious AI) publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: EvalScope API. Tagged areas include Company, Artificial Intelligence, Security, Data Protection, and Monitoring.
 
 
   The EvalEgress (Ingenious AI) catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  EvalEgress (Ingenious AI)''s developer surface includes authentication, documentation, pricing, and 17 more developer resources.'
+  EvalEgress (Ingenious AI)''s developer surface includes authentication, documentation, pricing, signup flow, and 17 more developer resources.'
 plans:
 - name: EvalEgress (Ingenious AI) Plans Pricing
   plan_count: 3
   slug: evalscope-getingeniousai-com-plans-pricing
-random_paper: 10
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 79
@@ -193,8 +192,8 @@ rules:
     warn: 1
   slug: evalscope-getingeniousai-com-rules
 score:
-  band: thin
-  composite: 32.0
+  band: developing
+  composite: 42.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -203,23 +202,29 @@ score:
       mean: 15.1
       score: 22.7
       weight: 0.15
-    base: 30.89
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.03
+    uncapped: 42.65
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 56.5
+    artifact_dirs: 18
+    catalog_earned: 53.5
     catalog_earned_first_party: 12.0
-    catalog_gap: 58.5
+    catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.9
   facets:
     access_clarity: 61.7
     contract_governance: 18.2
-    contract_quality: 0.0
-    developer_ergonomics: 31.0
-    discoverability: 89.3
+    contract_quality: 48.1
+    developer_ergonomics: 30.2
+    discoverability: 83.9
     operational_transparency: 9.5
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -227,10 +232,15 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 32.0
+  previous_composite: 43.5
   provenance:
     agentic_access: derived
     conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 0
+      marker_coverage: 100.0
+      total: 1
     mcp: derived
   regulatory:
     applies: true
@@ -238,13 +248,12 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
   name: EvalEgress (Ingenious AI) Authentication

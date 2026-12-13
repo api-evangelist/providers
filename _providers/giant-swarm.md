@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 10.0
-  scored_at: '2026-11-28'
+  score: 15.1
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: 'Giant Swarm''s platform API is a Kubernetes API that operates on each customer management cluster, offering custom resources (Cluster API clusters, App Platform apps, catalogs, policies) to create and '
@@ -54,7 +56,7 @@ apis:
 - description: The Giant Swarm Observability Platform API imports and exports metrics, logs and traces through upstream-compatible endpoints (Prometheus remote write and query API, Loki push and query API, Tempo/OTL
   name: Giant Swarm Observability Platform API
   slug: observability-platform-api
-artifact_total: 9
+artifact_total: 8
 common:
 - group: commercial
   href: https://artifacts.apis.io/giant-swarm/plans/giant-swarm-plans-pricing.yml
@@ -207,6 +209,34 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/giant-swarm-privacy-policy.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/giantswarm/agent-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/giantswarm/agent-platform-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/giantswarm/agent-skills-proposal
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/giantswarm/kubectl-gs
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/giantswarm/agentlab
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/giantswarm/agent-platform
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/giantswarm/spec-driven-development
 created: '2026-10-18'
 description: Giant Swarm offers a curated, managed platform engineering stack built on Kubernetes, providing battle-tested components for fleet management, observability, security, networking, connectivity, a developer portal, AI/agent platforms and application management across hybrid and multi-cloud environments. Its documentation covers getting started guides, tutorials, an API and CLI reference, support and training, and changes and releases.
 image: https://www.giantswarm.io/hubfs/raw_assets/public/loom-2026/images/og/giant-swarm-default-og.jpg
@@ -222,35 +252,30 @@ network: true
 overview: 'Giant Swarm is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Kubernetes, Platform Engineering, Cloud-Native, and Observability.
 
 
-  Giant Swarm''s developer surface includes CLI, changelog, authentication, documentation, API reference, getting-started guide, support, and 26 more developer resources.'
+  Giant Swarm''s developer surface includes CLI, changelog, authentication, documentation, API reference, getting-started guide, support, and 33 more developer resources.'
 plans:
 - name: Giant Swarm Plans Pricing
   plan_count: 1
   slug: giant-swarm-plans-pricing
-random_paper: 12
+random_paper: 10
 rate_limits:
 - limit_count: 0
   name: Giant Swarm Rate Limits
   slug: giant-swarm-rate-limits
-scopes:
-- name: Giant Swarm Scopes
-  scope_count: 0
-  slug: giant-swarm-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 37.2
+  composite: 37.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.18
+      contribution: 1.71
       facet: regulatory
       mean: 15.1
-      score: 36.3
+      score: 26.5
       weight: 0.15
-    base: 33.97
+    base: 35.37
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.15
+    uncapped: 37.08
   coverage:
     artifact_dirs: 25
     catalog_earned: 45.0
@@ -258,12 +283,12 @@ score:
     catalog_gap: 70.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 29.8
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 71.4
+    developer_ergonomics: 78.4
     discoverability: 78.3
     operational_transparency: 28.6
   needs_work:
@@ -281,9 +306,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 26.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

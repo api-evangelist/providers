@@ -22,10 +22,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: three_quarters
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -40,6 +41,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -48,8 +50,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 64.1
-  scored_at: '2026-11-28'
+  score: 64.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 206
   human_in_the_loop: 3
@@ -1739,6 +1741,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/losant-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/losant/losant-mcp-server
 created: '2026-05-25'
 description: Losant is an Enterprise IoT Platform that lets product teams build connected experiences, manage fleets of devices, orchestrate edge and embedded compute, and visualize and act on IoT data. The platform exposes a comprehensive REST API (the Platform API) covering applications, devices, data tables, time-series data, events, workflows (visual workflow engine), edge and embedded deployments, end-user experiences, notebooks, files, integrations, webhooks, dashboards, organizations, audit logs, and self-hosted enterprise instance administration. Devices may also connect via MQTT. Customers include industrial, smart-building, agriculture, and connected-product companies; Losant emphasizes white-labeled end-user experiences ("Experiences") and edge compute on Linux gateways plus microcontrollers via the Embedded Edge Agent (EEA). Losant also ships a hosted, OAuth 2.0-protected Model Context Protocol (MCP) server at https://mcp.losant.com/mcp so AI assistants can query and write application
   configuration and telemetry. Losant was acquired by SUSE, which is folding the platform into an open process automation offering for Industrial IoT.
@@ -1846,12 +1852,12 @@ overview: 'Losant publishes 1 API contract, indexed on the [APIs.io](https://api
   The Losant catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Losant''s developer surface includes authentication, developer portal, documentation, getting-started guide, CLI, engineering blog, pricing, and 79 more developer resources.'
+  Losant''s developer surface includes authentication, developer portal, documentation, getting-started guide, CLI, engineering blog, pricing, and 80 more developer resources.'
 plans:
 - name: Losant Plans Pricing
   plan_count: 4
   slug: losant-plans-pricing
-random_paper: 7
+random_paper: 13
 rate_limits:
 - limit_count: 17
   name: Losant Rate Limits
@@ -1902,9 +1908,9 @@ score:
       mean: 7.06
       score: 61.1
       weight: 0.1
-    base: 66.18
+    base: 66.2
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 76.08
+    uncapped: 76.1
   coverage:
     artifact_dirs: 48
     catalog_earned: 68.0
@@ -1917,7 +1923,7 @@ score:
     access_clarity: 85.1
     contract_governance: 45.5
     contract_quality: 31.7
-    developer_ergonomics: 94.2
+    developer_ergonomics: 94.3
     discoverability: 51.7
     operational_transparency: 90.5
   previous_composite: 76.1
@@ -1927,8 +1933,8 @@ score:
     contracts:
       callable: 100.0
       derived: 53
-      marker_coverage: 77.9
-      total: 68
+      marker_coverage: 100.0
+      total: 53
     mcp: first-party
     skills: derived
   regulatory:
@@ -1937,8 +1943,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

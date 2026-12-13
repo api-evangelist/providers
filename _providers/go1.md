@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: quarter
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.2
-  scored_at: '2026-11-28'
+  score: 36.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -60,21 +62,89 @@ apis:
   baseurl_source: declared
   description: The Enrollments API from Go1 — 3 operation(s) for enrollments.
   name: Go1 Enrollments API
+  phrasing_intents:
+  - id: enrolmentLoadController_getSlimEnrollment
+    intent: Get one enrollment
+    question: What is the status and result of a specific enrollment?
+  - id: enrolmentLoadController_patchSlimEnrollment
+    intent: Update an enrollment
+    question: How do I mark an enrollment as completed with a score?
+  - id: enrolmentDeleteController_delete
+    intent: Delete an enrollment
+    question: How do I remove an enrollment for a learner?
+  - id: enrolmentSearchController_get
+    intent: List enrollments
+    question: Which learners have been assigned a course with a due date?
+  - id: enrolmentCreateController_postV3
+    intent: Enroll a learner in a learning object
+    question: How do I assign a course to a learner with a due date?
+  - id: download_enrollment_controller
+    intent: Download a learner's completion certificate
+    question: How do I get a PDF certificate for a learner who completed a course?
+  phrasing_ops: 6
   slug: go1-enrollments-api
 - baseURL: https://gateway.go1.com
   baseurl_source: declared
   description: The Learning objects API from Go1 — 5 operation(s) for learning objects.
   name: Go1 Learning objects API
+  phrasing_intents:
+  - id: getRetiringContentAlternatives
+    intent: List learning objects that replace a retiring one
+    question: What should I recommend to learners when a course is retiring?
+  - id: learning-objects-v3-get
+    intent: Get a learning object's details
+    question: How do I look up a learning object by its legacy lo_id?
+  - id: learning-objects-v3-delete
+    intent: Delete a learning object
+    question: Can I delete a learning object I uploaded?
+  - id: learning-objects-v3-search
+    intent: Search learning objects
+    question: How do I find courses on a given topic in a specific language?
+  - id: learning-objects-v3-create
+    intent: Create a learning object
+    question: How do I add a new course to the library?
+  - id: learning-objects-v3-update
+    intent: Update a learning object
+    question: How do I change the lifecycle of an existing learning object?
+  - id: learning-objects-download-scorm-package
+    intent: Download a learning object as a SCORM package
+    question: How do I download a SCORM package of a learning object?
+  phrasing_ops: 7
   slug: go1-learning-objects-api
 - baseURL: https://gateway.go1.com
   baseurl_source: declared
   description: The Portals API from Go1 — 2 operation(s) for portals.
   name: Go1 Portals API
+  phrasing_intents:
+  - id: createPortal
+    intent: Create a customer portal
+    question: How do I create a new customer portal with its own admin user?
+  - id: getPortals
+    intent: List customer portals
+    question: Which customer portals exist in my account?
+  - id: getPortal
+    intent: Retrieve a portal
+    question: What are the details of one customer portal?
+  - id: patchPortal
+    intent: Update a portal
+    question: How do I change a portal's logo or company size?
+  phrasing_ops: 4
   slug: go1-portals-api
 - baseURL: https://gateway.go1.com
   baseurl_source: declared
   description: The Webhooks API from Go1 — 2 operation(s) for webhooks.
   name: Go1 Webhooks API
+  phrasing_intents:
+  - id: WebhookController_getPortalWebhookConfiguration
+    intent: List webhooks
+    question: Which webhooks are configured for my portal?
+  - id: WebhookController_createPortalWebhookConfiguration
+    intent: Create a webhook
+    question: How do I get portal events pushed to my own endpoint?
+  - id: WebhookController_updatePortalWebhookConfiguration
+    intent: Update a webhook
+    question: How do I pause a webhook without deleting it?
+  phrasing_ops: 3
   slug: go1-webhooks-api
 arazzos:
 - description: Search the Go1 learning library, enroll a learner, and confirm the enrollment.
@@ -331,7 +401,7 @@ plans:
 - name: Go1 Plans Pricing
   plan_count: 3
   slug: go1-plans-pricing
-random_paper: 3
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -352,7 +422,7 @@ scopes:
   summary_line: 8 scopes · clientCredentials/authorizationCode
 score:
   band: strong
-  composite: 64.9
+  composite: 65.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -367,9 +437,9 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 60.59
+    base: 60.71
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.9
+    uncapped: 65.02
   coverage:
     artifact_dirs: 43
     catalog_earned: 53.5
@@ -377,12 +447,12 @@ score:
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 87.2
     contract_governance: 18.2
     contract_quality: 62.4
-    developer_ergonomics: 73.2
+    developer_ergonomics: 73.8
     discoverability: 73.2
     operational_transparency: 26.2
   previous_composite: 64.9
@@ -402,8 +472,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 33.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

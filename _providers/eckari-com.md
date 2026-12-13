@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 43.9
-  scored_at: '2026-11-28'
+  score: 45.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -83,6 +85,11 @@ apis:
   slug: eckari-com-weather-api
 artifact_total: 28
 common:
+- group: other
+  href: https://artifacts.apis.io/eckari-com/capabilities/eckari-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/eckari-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/eckari-com/agentic-access/eckari-com-agentic-access.yml
   title: ''
@@ -254,8 +261,8 @@ overview: 'Eckari publishes 1 API contract, indexed on the [APIs.io](https://api
   The Eckari catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Eckari''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, and 17 more developer resources.'
-random_paper: 25
+  Eckari''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, and 18 more developer resources.'
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 103
@@ -271,7 +278,7 @@ rules:
   slug: eckari-com-rules
 score:
   band: developing
-  composite: 43.1
+  composite: 42.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -280,22 +287,22 @@ score:
       mean: 15.1
       score: 10.8
       weight: 0.15
-    base: 43.78
+    base: 43.5
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.13
+    uncapped: 42.85
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 24
     catalog_earned: 60.8
     catalog_earned_first_party: 0.0
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 8.5
     contract_governance: 22.0
     contract_quality: 76.1
-    developer_ergonomics: 61.2
+    developer_ergonomics: 59.8
     discoverability: 81.7
     operational_transparency: 0.0
   needs_work:
@@ -321,8 +328,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

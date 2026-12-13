@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.9
-  scored_at: '2026-11-28'
+  score: 45.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -57,27 +59,88 @@ apis:
   baseurl_source: declared
   description: The Analytics API from TrueProxies — 1 operation(s) for analytics.
   name: TrueProxies Analytics API
+  phrasing_intents:
+  - id: get_v1_analytics
+    intent: Get analytics across my services
+    question: How much of my proxy service usage have I racked up?
+  phrasing_ops: 1
   slug: trueproxies-analytics-api
 - baseURL: https://api.trueproxies.com
   baseurl_source: declared
   conformant_ops: 0
   description: The Catalog API from TrueProxies — 2 operation(s) for catalog.
   name: TrueProxies Catalog API
+  phrasing_intents:
+  - id: get_v1_catalog
+    intent: Browse public proxy offers and locations
+    question: What proxy offers and locations are available right now?
+  - id: get_v1_catalog_priced
+    intent: Browse my current proxy prices
+    question: What prices do I currently pay for proxy offers?
+  phrasing_ops: 2
   slug: trueproxies-catalog-api
 - baseURL: https://api.trueproxies.com
   baseurl_source: declared
   description: The Invoices API from TrueProxies — 4 operation(s) for invoices.
   name: TrueProxies Invoices API
+  phrasing_intents:
+  - id: get_v1_invoices
+    intent: List invoices
+    question: Which invoices have I been charged for?
+  - id: post_v1_invoices
+    intent: Buy a proxy service offer
+    question: How do I buy a proxy service offer?
+  - id: get_v1_invoices_id
+    intent: Get an invoice
+    question: Has my invoice been paid?
+  - id: post_v1_invoices_id_pay
+    intent: Pay an invoice
+    question: How do I pay an invoice?
+  - id: get_v1_invoices_id_pdf
+    intent: Download an invoice PDF
+    question: Can I download an invoice as a PDF?
+  phrasing_ops: 5
   slug: trueproxies-invoices-api
 - baseURL: https://api.trueproxies.com
   baseurl_source: declared
   description: The Me API from TrueProxies — 1 operation(s) for me.
   name: TrueProxies Me API
+  phrasing_intents:
+  - id: get_v1_me
+    intent: Get my account details
+    question: Which account does my API key belong to?
+  phrasing_ops: 1
   slug: trueproxies-me-api
 - baseURL: https://api.trueproxies.com
   baseurl_source: declared
   description: The Services API from TrueProxies — 11 operation(s) for services.
   name: TrueProxies Services API
+  phrasing_intents:
+  - id: get_v1_services
+    intent: List my proxy services
+    question: Which proxy services do I have?
+  - id: get_v1_services_id
+    intent: Get a proxy service's details
+    question: What are the connection hosts, ports and expiry of one service?
+  - id: get_v1_services_id_analytics
+    intent: Get a service's usage analytics
+    question: How much traffic and how many errors did one service have in the last 24 hours?
+  - id: post_v1_services_id_check
+    intent: Check a service end to end
+    question: Is my proxy service working from our side, or is the target rejecting me?
+  - id: post_v1_services_id_endpoints
+    intent: Generate connection strings for a service
+    question: How do I get the connection strings to point my client at a service?
+  - id: get_v1_services_id_live_metrics
+    intent: Get live traffic metrics for a service
+    question: What is the current traffic rate and daily bytes for a service?
+  - id: post_v1_services_id_rotate_password
+    intent: Rotate a service's proxy password
+    question: How do I rotate the password on a proxy service?
+  - id: get_v1_services_id_secret
+    intent: Get a service's proxy username and password
+    question: Where do I find the current proxy username and password for a service?
+  phrasing_ops: 12
   slug: trueproxies-services-api
 artifact_total: 26
 common:
@@ -344,7 +407,7 @@ plans:
 - name: TrueProxies Plans Pricing
   plan_count: 4
   slug: trueproxies-plans-pricing
-random_paper: 4
+random_paper: 22
 rate_limits:
 - limit_count: 2
   name: TrueProxies Rate Limits
@@ -364,7 +427,7 @@ rules:
   slug: trueproxies-rules
 score:
   band: strong
-  composite: 59.3
+  composite: 56.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -379,9 +442,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 57.7
+    base: 54.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.29
+    uncapped: 56.35
   coverage:
     artifact_dirs: 36
     catalog_earned: 83.8
@@ -389,14 +452,14 @@ score:
     catalog_gap: 31.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -3.0
   facets:
-    access_clarity: 78.7
+    access_clarity: 68.1
     contract_governance: 22.0
     contract_quality: 75.9
-    developer_ergonomics: 42.3
+    developer_ergonomics: 41.3
     discoverability: 81.7
-    operational_transparency: 28.6
+    operational_transparency: 23.8
   previous_composite: 59.3
   provenance:
     agentic_access: derived
@@ -414,8 +477,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

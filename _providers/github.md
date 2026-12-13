@@ -21,10 +21,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: full
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -39,6 +40,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -47,8 +49,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 62.9
-  scored_at: '2026-11-28'
+  score: 64.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 830
   human_in_the_loop: 28
@@ -176,6 +178,32 @@ apis:
   baseurl_source: declared
   description: The GitHub Projects API enables developers to programmatically create and manage GitHub Projects, which are flexible tools for planning and tracking work using customizable boards, tables, and roadmap
   name: GitHub Projects API
+  phrasing_intents:
+  - id: listOrganizationProjects
+    intent: List an organization's project boards
+    question: Which classic project boards does an organization have?
+  - id: getProjectCard
+    intent: Get a project card
+    question: What's on a specific project card, and which column is it in?
+  - id: updateAnExistingProjectCard
+    intent: Edit or archive a project card
+    question: How do I archive a project card without deleting it?
+  - id: deleteProjectCard
+    intent: Delete a project card
+    question: Can I permanently remove a card from a project board instead of archiving it?
+  - id: moveProjectCard
+    intent: Move a card within or between project columns
+    question: How do I move a project card to the top or bottom of a column?
+  - id: getProjectColumn
+    intent: Get a project column
+    question: What are the details of a specific column on a project board?
+  - id: updateAnExistingProjectColumn
+    intent: Rename a project column
+    question: How do I rename a column on a project board?
+  - id: deleteProjectColumn
+    intent: Delete a project column
+    question: Can I delete a whole column from a project board?
+  phrasing_ops: 23
   slug: github-projects-api
 - baseURL: https://api.github.com/
   baseurl_source: declared
@@ -1046,31 +1074,31 @@ apis:
   description: Interact with GitHub Teams.
   name: GitHub Teams API
   phrasing_intents:
-  - id: teams/list
-    intent: List the teams in an organization
-    question: What teams exist in my organization?
-  - id: teams/create
-    intent: Create a team in an organization
-    question: How do I create a new team in my GitHub organization?
-  - id: teams/get-by-name
-    intent: Get a team by its slug
-    question: How can I look up a team's details from its slug?
-  - id: teams/update-in-org
-    intent: Update a team's settings
-    question: Can I rename an existing team or change its description?
-  - id: teams/delete-in-org
-    intent: Delete a team from an organization
-    question: What happens to child teams when I delete a parent team in my org?
-  - id: teams/list-members-in-org
-    intent: List the members of a team
-    question: Who is on a particular team in my org?
-  - id: teams/get-membership-for-user-in-org
-    intent: Check a user's membership in a team
-    question: Is a specific person a member or maintainer of my team?
-  - id: teams/add-or-update-membership-for-user-in-org
-    intent: Add a user to a team or change their role
-    question: How do I add someone in my org to a team?
-  phrasing_ops: 30
+  - id: listTeamProjects
+    intent: List a team's projects
+    question: Which organization projects does a team have access to?
+  - id: checkTeamPermissionsForProject
+    intent: Check a team's permission on a project
+    question: Does my team have read, write or admin access to a given project?
+  - id: addOrUpdateTeamProjectPermissions
+    intent: Grant a team access to a project
+    question: How do I give a team access to an organization project?
+  - id: removeProjectFromTeam
+    intent: Remove a project from a team
+    question: How can I take a project away from a team?
+  - id: listTeamProjectsLegacy
+    intent: List team projects by team ID (legacy)
+    question: Can I list a team's projects with only its numeric team ID?
+  - id: checkTeamPermissionsForProjectLegacy
+    intent: Check team project access by team ID (legacy)
+    question: Can I check a team's project permission via the numeric team ID route?
+  - id: addOrUpdateTeamProjectPermissionsLegacy
+    intent: Grant a team project access by team ID (legacy)
+    question: Can I add a project to a team through the numeric team ID route?
+  - id: removeProjectFromTeamLegacy
+    intent: Remove a project from a team by ID (legacy)
+    question: Can I remove a project from a team via the numeric team ID route?
+  phrasing_ops: 38
   slug: github-teams-api
 - baseURL: https://api.github.com
   baseurl_source: declared
@@ -1259,16 +1287,6 @@ apis:
   slug: github-agent-merge-api
 - baseURL: https://api.github.com/
   baseurl_source: declared
-  description: The Add API from GitHub, for add.
-  name: GitHub Add API
-  slug: github-add-api
-- baseURL: https://api.github.com/
-  baseurl_source: declared
-  description: The All API from GitHub, for all.
-  name: GitHub All API
-  slug: github-all-api
-- baseURL: https://api.github.com/
-  baseurl_source: declared
   description: The Applications API from GitHub, for applications.
   name: GitHub Applications API
   slug: github-applications-api
@@ -1282,11 +1300,6 @@ apis:
   description: The Authorization API from GitHub, for authorization.
   name: GitHub Authorization API
   slug: github-authorization-api
-- baseURL: https://api.github.com/
-  baseurl_source: declared
-  description: The Authorized API from GitHub, for authorized.
-  name: GitHub Authorized API
-  slug: github-authorized-api
 - baseURL: https://api.github.com/
   baseurl_source: declared
   description: The Card API from GitHub, for card.
@@ -1317,16 +1330,6 @@ apis:
   description: The Configuration API from GitHub, for configuration.
   name: GitHub Configuration API
   slug: github-configuration-api
-- baseURL: https://api.github.com/
-  baseurl_source: declared
-  description: The Create API from GitHub, for create.
-  name: GitHub Create API
-  slug: github-create-api
-- baseURL: https://api.github.com/
-  baseurl_source: declared
-  description: The Delete API from GitHub, for delete.
-  name: GitHub Delete API
-  slug: github-delete-api
 - baseURL: https://api.github.com/
   baseurl_source: declared
   description: The Disables API from GitHub, for disables.
@@ -1370,19 +1373,9 @@ apis:
   slug: github-enterprise-api
 - baseURL: https://api.github.com/
   baseurl_source: declared
-  description: The Existing API from GitHub, for existing.
-  name: GitHub Existing API
-  slug: github-existing-api
-- baseURL: https://api.github.com/
-  baseurl_source: declared
   description: The Fingerprint API from GitHub, for fingerprint.
   name: GitHub Fingerprint API
   slug: github-fingerprint-api
-- baseURL: https://api.github.com/
-  baseurl_source: declared
-  description: The Get API from GitHub, for get.
-  name: GitHub Get API
-  slug: github-get-api
 - baseURL: https://api.github.com/
   baseurl_source: declared
   description: The Groups API from GitHub, for groups.
@@ -1415,11 +1408,6 @@ apis:
   slug: github-legacy-api
 - baseURL: https://api.github.com/
   baseurl_source: declared
-  description: The Lists API from GitHub, for lists.
-  name: GitHub Lists API
-  slug: github-lists-api
-- baseURL: https://api.github.com/
-  baseurl_source: declared
   description: The Move API from GitHub, for move.
   name: GitHub Move API
   slug: github-move-api
@@ -1433,7 +1421,7 @@ apis:
   description: The Nodes API from GitHub, for nodes.
   name: GitHub Nodes API
   slug: github-nodes-api
-- baseURL: https://api.github.com/
+- baseURL: https://github.com
   baseurl_source: declared
   description: The OAuth API from GitHub, for oauth.
   name: GitHub OAuth API
@@ -1491,11 +1479,6 @@ apis:
   slug: github-provisioning-api
 - baseURL: https://api.github.com/
   baseurl_source: declared
-  description: The Remove API from GitHub, for remove.
-  name: GitHub Remove API
-  slug: github-remove-api
-- baseURL: https://api.github.com/
-  baseurl_source: declared
   description: The Replicas API from GitHub, for replicas.
   name: GitHub Replicas API
   slug: github-replicas-api
@@ -1514,11 +1497,6 @@ apis:
   description: The SCIM API from GitHub, for scim.
   name: GitHub SCIM API
   slug: github-scim-api
-- baseURL: https://api.github.com/
-  baseurl_source: declared
-  description: The Sets API from GitHub, for sets.
-  name: GitHub Sets API
-  slug: github-sets-api
 - baseURL: https://api.github.com/
   baseurl_source: declared
   description: The Settings API from GitHub, for settings.
@@ -1556,14 +1534,64 @@ apis:
   slug: github-tokens-api
 - baseURL: https://api.github.com/
   baseurl_source: declared
-  description: The Update API from GitHub, for update.
-  name: GitHub Update API
-  slug: github-update-api
-- baseURL: https://api.github.com/
-  baseurl_source: declared
   description: The Versions API from GitHub, for versions.
   name: GitHub Versions API
   slug: github-versions-api
+- baseURL: https://api.github.com/
+  baseurl_source: declared
+  description: The Add API from GitHub, for add.
+  name: GitHub Add API
+  slug: github-add-api
+- baseURL: https://api.github.com/
+  baseurl_source: declared
+  description: The All API from GitHub, for all.
+  name: GitHub All API
+  slug: github-all-api
+- baseURL: https://api.github.com/
+  baseurl_source: declared
+  description: The Authorized API from GitHub, for authorized.
+  name: GitHub Authorized API
+  slug: github-authorized-api
+- baseURL: https://api.github.com/
+  baseurl_source: declared
+  description: The Create API from GitHub, for create.
+  name: GitHub Create API
+  slug: github-create-api
+- baseURL: https://api.github.com/
+  baseurl_source: declared
+  description: The Delete API from GitHub, for delete.
+  name: GitHub Delete API
+  slug: github-delete-api
+- baseURL: https://api.github.com/
+  baseurl_source: declared
+  description: The Existing API from GitHub, for existing.
+  name: GitHub Existing API
+  slug: github-existing-api
+- baseURL: https://api.github.com/
+  baseurl_source: declared
+  description: The Get API from GitHub, for get.
+  name: GitHub Get API
+  slug: github-get-api
+- baseURL: https://api.github.com/
+  baseurl_source: declared
+  description: The Lists API from GitHub, for lists.
+  name: GitHub Lists API
+  slug: github-lists-api
+- baseURL: https://api.github.com/
+  baseurl_source: declared
+  description: The Remove API from GitHub, for remove.
+  name: GitHub Remove API
+  slug: github-remove-api
+- baseURL: https://api.github.com/
+  baseurl_source: declared
+  description: The Sets API from GitHub, for sets.
+  name: GitHub Sets API
+  slug: github-sets-api
+- baseURL: https://api.github.com/
+  baseurl_source: declared
+  description: The Update API from GitHub, for update.
+  name: GitHub Update API
+  slug: github-update-api
 arazzos:
 - description: Branch off the default branch and commit a new file to that branch.
   name: GitHub Commit a File to a New Branch
@@ -6066,7 +6094,7 @@ plans:
 - name: GitHub Price Estimates
   plan_count: 0
   slug: github-price-estimates
-random_paper: 19
+random_paper: 27
 rate_limits:
 - limit_count: 18
   name: GitHub Rate Limits
@@ -6125,7 +6153,7 @@ scopes:
   summary_line: 35 scopes
 score:
   band: exemplar
-  composite: 84.8
+  composite: 85.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -6140,9 +6168,9 @@ score:
       mean: 7.06
       score: 61.1
       weight: 0.1
-    base: 75.62
+    base: 76.01
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 84.79
+    uncapped: 85.18
   coverage:
     artifact_dirs: 55
     catalog_earned: 91.0
@@ -6150,12 +6178,12 @@ score:
     catalog_gap: 24.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 83.0
     contract_governance: 31.8
-    contract_quality: 83.1
-    developer_ergonomics: 74.4
+    contract_quality: 84.2
+    developer_ergonomics: 75.0
     discoverability: 71.7
     operational_transparency: 95.2
   jurisdiction:
@@ -6169,7 +6197,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 84.8
+  previous_composite: 85.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -6177,7 +6205,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 315
+      total: 102
     mcp: first-party
     skills: derived
   regulatory:
@@ -6186,8 +6214,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

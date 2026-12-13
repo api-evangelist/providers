@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 10.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: API for King digital entertainment services
@@ -154,7 +156,7 @@ overview: 'King is listed with 1 API on the [APIs.io](https://apis.io/) network.
 
 
   King''s developer surface includes getting-started guide and 18 more developer resources.'
-random_paper: 9
+random_paper: 5
 score:
   band: emerging
   composite: 18.4
@@ -166,9 +168,9 @@ score:
       mean: 15.1
       score: 13.7
       weight: 0.15
-    base: 18.65
+    base: 18.57
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 18.44
+    uncapped: 18.36
   coverage:
     artifact_dirs: 12
     catalog_earned: 30.0
@@ -181,7 +183,7 @@ score:
     access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 19.0
+    developer_ergonomics: 18.6
     discoverability: 57.1
     operational_transparency: 4.8
   previous_composite: 18.4
@@ -192,8 +194,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 13.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

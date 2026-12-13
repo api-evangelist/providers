@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.2
-  scored_at: '2026-11-28'
+  score: 25.4
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: REST API (v1) for programmatic access to Wunderite risk data and related resources — risk profiles, buildings, vehicles, drivers, contacts, premises, equipment, homes, legal entities, liabilities, sub
@@ -209,6 +211,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/wunderite-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/wunderite/claude-plugin
 created: '2026-07-17'
 description: Wunderite is an insurance application automation platform for agencies and brokers that finds, autofills, and digitally signs insurance forms — ACORDs and supplementals — up to 12x faster than manual workflows. The platform pairs a powerful autofill engine with live customer collaboration, spreadsheet-like schedule editors, third-party data enrichment, and built-in e-signature (ESIGN/UETA). The Wunderite REST API (v1) exposes risk profiles and risk data — buildings, vehicles, drivers, contacts, premises, equipment, workers' comp, subjects of insurance and more — with bearer-token auth, cursor pagination, field inclusion, and HMAC-signed webhooks, plus direct integrations with Vertafore AMS360, ImageRight, and Zapier. Wunderite is SOC 2 Type II audited and a Techstars portfolio company.
 image: https://wunderite.com/wp-content/uploads/2021/12/wunderite-logo-white-bg-3x2-1.png
@@ -223,22 +229,22 @@ overview: 'Wunderite is listed with 1 API on the [APIs.io](https://apis.io/) net
   The Wunderite catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Wunderite''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, authentication, and 27 more developer resources.'
-random_paper: 21
+  Wunderite''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, authentication, and 28 more developer resources.'
+random_paper: 3
 score:
   band: developing
-  composite: 46.4
+  composite: 52.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.39
+      contribution: 2.25
       facet: regulatory
       mean: 16.6
-      score: 25.9
+      score: 31.6
       weight: 0.15
-    base: 45.03
+    base: 50.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.43
+    uncapped: 52.39
   coverage:
     artifact_dirs: 25
     catalog_earned: 37.0
@@ -246,14 +252,14 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 6.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 66.0
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 46.4
+    developer_ergonomics: 52.8
     discoverability: 73.2
-    operational_transparency: 50.0
+    operational_transparency: 54.8
   previous_composite: 46.4
   provenance:
     conformance: first-party
@@ -262,10 +268,10 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 25.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 31.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

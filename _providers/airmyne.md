@@ -1,0 +1,140 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    cli: na
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 0.0
+  scored_at: '2026-12-12'
+api_count: 0
+artifact_total: 1
+common:
+- group: other
+  href: https://artifacts.apis.io/airmyne/hosts/airmyne-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/airmyne-hosts.yml
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/AirMyne
+- group: auth
+  href: https://artifacts.apis.io/airmyne/security/airmyne-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/airmyne-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: http://www.airmyne.com
+coverage:
+  detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
+  evidence:
+  - status: null
+    url: http://www.airmyne.com
+  reason: no-developer-program
+  state: none
+created: '2026-12-07'
+description: AirMyne is a team of engineers, scientists, and problem-solvers dedicated to mitigating the reach of climate change. Through innovative technologies and data-driven solutions, AirMyne aims to reduce greenhouse gas emissions, improve air quality, and support sustainable practices across industries. Their mission focuses on creating scalable, impactful tools that empower organizations to monitor, analyze, and act on environmental data, fostering a healthier planet for future generations.
+image: https://airmyne.com/wp-content/uploads/2026/05/Screenshot-2026-05-12-at-4.27.37-PM.png
+layout: provider
+modified: '2026-12-07'
+name: AirMyne
+nav: Providers
+network: true
+overview: AirMyne is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Climate, Environment, Data, and Sustainability.
+random_paper: 1
+score:
+  band: minimal
+  composite: 3.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 5.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 3.18
+  coverage:
+    artifact_dirs: 8
+    catalog_earned: 27.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 88.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 0.0
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 0.0
+    discoverability: 48.2
+    operational_transparency: 4.8
+  provenance:
+    mcp: unknown
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 0.0
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+screenshot: https://apis.io/screenshots/airmyne/airmyne-2026-12-08T092403.png
+security:
+- kind: domain-security
+  name: AirMyne Domain Security
+  slug: airmyne-domain-security
+  summary_line: TLSv1.3 · DMARC
+slug: airmyne
+tags:
+- Company
+- Climate
+- Environment
+- Data
+- Sustainability
+website: http://www.airmyne.com
+---

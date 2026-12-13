@@ -20,10 +20,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -46,31 +48,87 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.8
-  scored_at: '2026-11-28'
+  score: 44.3
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://network.roserocket.com/api/v2/platformModel
   baseurl_source: declared
   description: The Boards API from Rose Rocket — 1 operation(s) for boards.
   name: Rose Rocket Boards API
+  phrasing_intents:
+  - id: getBoardsNav
+    intent: List boards
+    question: Which boards exist in my Rose Rocket account?
+  phrasing_ops: 1
   slug: rose-rocket-boards-api
 - baseURL: https://network.roserocket.com/api/v2/platformModel
   baseurl_source: declared
   description: The Events API from Rose Rocket — 1 operation(s) for events.
   name: Rose Rocket Events API
+  phrasing_intents:
+  - id: getEvents
+    intent: List events for a record
+    question: What happened on a record in a board, in order?
+  - id: postEvents
+    intent: Record an event on a record
+    question: How do I log an event on a record in a board?
+  phrasing_ops: 2
   slug: rose-rocket-events-api
 - baseURL: https://network.roserocket.com/api/v2/platformModel
   baseurl_source: declared
   description: The Object Records API from Rose Rocket — 6 operation(s) for object records.
   name: Rose Rocket Object Records API
+  phrasing_intents:
+  - id: getObjectsByRecordId
+    intent: Get an object record by ID
+    question: How do I fetch a single object record when I know its record ID?
+  - id: putObjectsByRecordId
+    intent: Update an object record
+    question: How do I change the values of an existing object record?
+  - id: deleteObjectsByRecordId
+    intent: Delete an object record
+    question: How do I delete an object record by its ID?
+  - id: patchObjects
+    intent: Upsert an object record by external ID
+    question: How do I create or update an object record using its external ID?
+  - id: postObjects
+    intent: Create an object record
+    question: How do I create a new object record of a given type?
+  - id: patchObjectsByObjectKeyByExternalIdExternal
+    intent: Upsert an object record by type and external ID
+    question: How do I create or update an object record using both its type and external ID?
+  - id: deleteObjectsByObjectKeyByExternalIdExternal
+    intent: Delete a record by external ID
+    question: How do I delete a record when I know its external ID?
+  - id: getObjectsByObjectKeyByExternalIdExternal
+    intent: Get an object record by external ID
+    question: How do I look up an object record when I only have its external ID?
+  phrasing_ops: 11
   slug: rose-rocket-object-records-api
 - baseURL: https://network.roserocket.com/api/v2/platformModel
   baseurl_source: declared
   description: The User Groups API from Rose Rocket — 3 operation(s) for user groups.
   name: Rose Rocket User Groups API
+  phrasing_intents:
+  - id: listUserGroups
+    intent: List user groups
+    question: Which user groups exist in my org?
+  - id: createUserGroup
+    intent: Create a user group
+    question: How do I create a user group for a team?
+  - id: listUserGroupMembers
+    intent: List members of a user group
+    question: Who belongs to a particular user group?
+  - id: addUserGroupMembers
+    intent: Add or remove users from a group
+    question: How do I add a user to a user group?
+  - id: postUserGroupsSearch
+    intent: Search user groups
+    question: Can I find user groups by name?
+  phrasing_ops: 5
   slug: rose-rocket-user-groups-api
-artifact_total: 18
+artifact_total: 17
 asyncapis:
 - description: ''
   name: Rose Rocket Webhooks
@@ -308,7 +366,7 @@ plans:
 - name: Rose Rocket Price Estimates
   plan_count: 0
   slug: rose-rocket-price-estimates
-random_paper: 16
+random_paper: 14
 rate_limits:
 - limit_count: 0
   name: Rose Rocket Rate Limits
@@ -326,14 +384,9 @@ rules:
     info: 1
     warn: 2
   slug: rose-rocket-rules
-scopes:
-- name: Rose Rocket Scopes
-  scope_count: 0
-  slug: rose-rocket-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: exemplar
-  composite: 69.6
+  composite: 69.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -348,9 +401,9 @@ score:
       mean: 7.06
       score: 50.0
       weight: 0.1
-    base: 60.76
+    base: 60.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.55
+    uncapped: 69.67
   coverage:
     artifact_dirs: 39
     catalog_earned: 52.5
@@ -358,12 +411,12 @@ score:
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 80.9
     contract_governance: 31.8
     contract_quality: 49.2
-    developer_ergonomics: 73.2
+    developer_ergonomics: 73.8
     discoverability: 73.2
     operational_transparency: 50.0
   jurisdiction:
@@ -389,8 +442,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

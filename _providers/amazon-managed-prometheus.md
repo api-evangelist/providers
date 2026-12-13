@@ -23,6 +23,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.5
-  scored_at: '2026-11-28'
+  score: 37.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 28
   human_in_the_loop: 0
@@ -60,41 +62,171 @@ apis:
   baseurl_source: declared
   description: The Tags API from Amazon Managed Service for Prometheus — 2 operation(s) for tags.
   name: Amazon Managed Service for Prometheus Tags API
+  phrasing_intents:
+  - id: ListTagsForResource
+    intent: List tags on a Prometheus resource
+    question: Which tags are attached to my Prometheus workspace?
+  - id: TagResource
+    intent: Tag a Prometheus resource
+    question: How do I add tags to a Prometheus workspace?
+  - id: UntagResource
+    intent: Remove tags from a Prometheus resource
+    question: How do I remove a tag from a Prometheus workspace?
+  phrasing_ops: 3
   slug: amazon-managed-prometheus-tags-api
 - baseURL: https://aps.{region}.amazonaws.com
   baseurl_source: declared
   description: The Workspaces API from Amazon Managed Service for Prometheus — 7 operation(s) for workspaces.
   name: Amazon Managed Service for Prometheus Workspaces API
+  phrasing_intents:
+  - id: CreateWorkspace
+    intent: Create a Prometheus workspace
+    question: How do I create a new workspace for Prometheus metrics?
+  - id: ListWorkspaces
+    intent: List Prometheus workspaces
+    question: Which Amazon Managed Service for Prometheus workspaces exist in my account?
+  - id: DescribeWorkspace
+    intent: Describe a Prometheus workspace
+    question: What are the details of one Prometheus workspace?
+  - id: DeleteWorkspace
+    intent: Delete a Prometheus workspace
+    question: How do I delete a Prometheus workspace?
+  - id: UpdateWorkspaceAlias
+    intent: Rename a Prometheus workspace
+    question: Can I change the alias of an existing Prometheus workspace?
+  - id: CreateAlertManagerDefinition
+    intent: Create a workspace's Alert Manager config
+    question: How do I set up Alert Manager rules for a workspace that has none?
+  - id: DescribeAlertManagerDefinition
+    intent: Get a workspace's Alert Manager config
+    question: What Alert Manager configuration does my Prometheus workspace use?
+  - id: PutAlertManagerDefinition
+    intent: Replace a workspace's Alert Manager config
+    question: How do I update the Alert Manager configuration of an existing workspace?
+  phrasing_ops: 18
   slug: amazon-managed-prometheus-workspaces-api
 - baseURL: https://aps.{region}.amazonaws.com
   baseurl_source: declared
   description: The Managed Prometheus Anomalydetectors API from Amazon Managed Service for Prometheus — 2 operation(s) for managed prometheus anomalydetectors.
   name: Amazon Managed Service for Prometheus Managed Prometheus Anomalydetectors API
+  phrasing_intents:
+  - id: CreateAnomalyDetector
+    intent: Create an anomaly detector
+    question: How do I set up anomaly detection for my metrics?
+  - id: ListAnomalyDetectors
+    intent: List anomaly detectors in a workspace
+    question: Which anomaly detectors are set up in my workspace?
+  - id: PutAnomalyDetector
+    intent: Create or update an anomaly detector
+    question: Does updating an anomaly detector retrain it from scratch?
+  - id: DescribeAnomalyDetector
+    intent: Describe an anomaly detector
+    question: What is the status and configuration of an anomaly detector?
+  - id: DeleteAnomalyDetector
+    intent: Delete an anomaly detector
+    question: How do I remove an anomaly detector I no longer need?
+  phrasing_ops: 5
   slug: amazon-managed-prometheus-anomalydetectors-api
 - baseURL: https://aps.{region}.amazonaws.com
   baseurl_source: declared
   description: The Managed Prometheus Logging API from Amazon Managed Service for Prometheus — 1 operation(s) for managed prometheus logging.
   name: Amazon Managed Service for Prometheus Managed Prometheus Logging API
+  phrasing_intents:
+  - id: CreateLoggingConfiguration
+    intent: Enable rules and alerting logging for a workspace
+    question: How do I start logging my workspace's rules and alerting events?
+  - id: DescribeLoggingConfiguration
+    intent: Get a workspace's rules and alerting log configuration
+    question: Which CloudWatch log group is my workspace's rules and alerting logs going to?
+  - id: UpdateLoggingConfiguration
+    intent: Change a workspace's rules and alerting log configuration
+    question: How do I point my workspace's alerting logs at a different log group?
+  - id: DeleteLoggingConfiguration
+    intent: Disable rules and alerting logging for a workspace
+    question: How do I stop my workspace from logging rules and alerting events?
+  - id: CreateQueryLoggingConfiguration
+    intent: Enable query logging for a workspace
+    question: How do I start logging queries that exceed a certain QSP threshold?
+  - id: DescribeQueryLoggingConfiguration
+    intent: Get a workspace's query logging configuration
+    question: Which CloudWatch log group is my workspace's query logging going to?
+  - id: UpdateQueryLoggingConfiguration
+    intent: Change a workspace's query logging configuration
+    question: How do I change where my workspace's query logs are sent?
+  - id: DeleteQueryLoggingConfiguration
+    intent: Disable query logging for a workspace
+    question: How do I stop my workspace from logging queries?
+  phrasing_ops: 8
   slug: amazon-managed-prometheus-logging-api
 - baseURL: https://aps.{region}.amazonaws.com
   baseurl_source: declared
   description: The Managed Prometheus Logging Configuration API from Amazon Managed Service for Prometheus — 1 operation(s) for managed prometheus logging configuration.
   name: Amazon Managed Service for Prometheus Managed Prometheus Logging Configuration API
+  phrasing_intents:
+  - id: UpdateScraperLoggingConfiguration
+    intent: Change a Prometheus scraper's logging config
+    question: How do I send my Prometheus scraper's logs to a different CloudWatch log group?
+  - id: DescribeScraperLoggingConfiguration
+    intent: Get a Prometheus scraper's logging config
+    question: Which CloudWatch log group is my Prometheus scraper sending logs to?
+  - id: DeleteScraperLoggingConfiguration
+    intent: Remove a Prometheus scraper's logging config
+    question: How do I stop a Prometheus scraper from sending logs anywhere?
+  phrasing_ops: 3
   slug: amazon-managed-prometheus-logging-configuration-api
 - baseURL: https://aps.{region}.amazonaws.com
   baseurl_source: declared
   description: The Managed Prometheus Operations API from Amazon Managed Service for Prometheus — 2 operation(s) for managed prometheus operations.
   name: Amazon Managed Service for Prometheus Managed Prometheus Operations API
+  phrasing_intents:
+  - id: GetDefaultScraperConfiguration
+    intent: Get the default Prometheus scraper config
+    question: What default Prometheus scraper settings does Amazon Managed Prometheus use?
+  - id: DescribeWorkspaceConfiguration
+    intent: Describe a Prometheus workspace's configuration
+    question: What label set limits and retention period does my Prometheus workspace have?
+  - id: UpdateWorkspaceConfiguration
+    intent: Update a Prometheus workspace's limits and retention
+    question: How do I change how many days Prometheus metrics are retained?
+  phrasing_ops: 3
   slug: amazon-managed-prometheus-operations-api
 - baseURL: https://aps.{region}.amazonaws.com
   baseurl_source: declared
   description: The Managed Prometheus Policy API from Amazon Managed Service for Prometheus — 1 operation(s) for managed prometheus policy.
   name: Amazon Managed Service for Prometheus Managed Prometheus Policy API
+  phrasing_intents:
+  - id: PutResourcePolicy
+    intent: Set a workspace's resource-based policy
+    question: How do I share a Prometheus workspace with another AWS account?
+  - id: DescribeResourcePolicy
+    intent: Get a workspace's resource-based policy
+    question: What permissions are granted to other accounts on my Prometheus workspace?
+  - id: DeleteResourcePolicy
+    intent: Remove a workspace's resource-based policy
+    question: How do I revoke all external access to a Prometheus workspace?
+  phrasing_ops: 3
   slug: amazon-managed-prometheus-policy-api
 - baseURL: https://aps.{region}.amazonaws.com
   baseurl_source: declared
   description: The Managed Prometheus Scrapers API from Amazon Managed Service for Prometheus — 2 operation(s) for managed prometheus scrapers.
   name: Amazon Managed Service for Prometheus Managed Prometheus Scrapers API
+  phrasing_intents:
+  - id: CreateScraper
+    intent: Create a scraper to collect Prometheus metrics
+    question: How do I collect metrics from an EKS cluster into a workspace?
+  - id: ListScrapers
+    intent: List scrapers in my account
+    question: Which scrapers are collecting metrics in my account?
+  - id: DescribeScraper
+    intent: Describe a scraper
+    question: What source and destination does a scraper use?
+  - id: UpdateScraper
+    intent: Update a scraper's configuration
+    question: Can I change the scrape frequency of an existing scraper?
+  - id: DeleteScraper
+    intent: Delete a scraper
+    question: How do I stop a scraper from collecting metrics?
+  phrasing_ops: 5
   slug: amazon-managed-prometheus-scrapers-api
 artifact_total: 307
 collections:
@@ -1256,7 +1388,7 @@ rules:
   slug: amazon-managed-prometheus-spectral-rules
 score:
   band: exemplar
-  composite: 76.6
+  composite: 79.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1271,22 +1403,22 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 73.17
+    base: 75.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 76.61
+    uncapped: 79.33
   coverage:
-    artifact_dirs: 42
+    artifact_dirs: 43
     catalog_earned: 96.0
     catalog_earned_first_party: 24.0
     catalog_gap: 19.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.7
   facets:
     access_clarity: 89.4
     contract_governance: 31.8
-    contract_quality: 84.9
-    developer_ergonomics: 60.7
+    contract_quality: 85.7
+    developer_ergonomics: 73.3
     discoverability: 88.3
     operational_transparency: 71.4
   previous_composite: 76.6
@@ -1296,8 +1428,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 88.9
-      total: 9
+      marker_coverage: 100.0
+      total: 8
     mcp: first-party
   regulatory:
     applies: true
@@ -1305,8 +1437,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

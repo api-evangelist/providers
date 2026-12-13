@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   label: Freemium
   onboarding: unknown
   pricing: freemium
@@ -8,50 +8,104 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
-    agentic_access: false
+    agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
+    auth_clarity: open
+    cli: na
+    consent_identity: deployed
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
-    markdown_negotiation: na
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_server: documented
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: false
-    operation_distinctiveness: false
+    openapi_examples: verified
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: false
+    rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 14.8
-  scored_at: '2026-11-28'
+  score: 46.8
+  scored_at: '2026-12-12'
+agentic_access:
+- acting_count: 1
+  human_in_the_loop: 0
+  name: EchelonGraph Agentic Access
+  operation_count: 48
+  slug: echelongraph-io-agentic-access
+  summary_line: 48 operations · 1 acting
 api_count: 1
 apis:
-- baseURL: https://app.echelongraph.io
+- baseURL: https://app.echelongraph.io/api/v1/public
   baseurl_source: declared
-  description: 'EchelonGraph API as documented publicly: 23 operations. Contract generated from the documentation by API Evangelist (2026-11-06); not the provider''s own document.'
-  name: EchelonGraph API
+  description: EchelonGraph's public CVE API is free and keyless. It returns CVE records with NVD, CISA KEV and EPSS data and the advisories of national security authorities, each credited to its source. It also mat
+  name: EchelonGraph public CVE API
   slug: echelongraph-io-api
-artifact_total: 15
+- description: EchelonGraph's MCP server, echelongraph-mcp, gives AI agents the same keyless CVE, KEV, EPSS, CWE, vendor-advisory and exposure data as the public CVE API. It is hosted at mcp.echelongraph.io and also
+  name: EchelonGraph MCP server
+  slug: echelongraph-io-mcp
+artifact_total: 25
 common:
+- group: operate
+  href: https://artifacts.apis.io/echelongraph-io/rate-limits/echelongraph-io-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/echelongraph-io-rate-limits.yml
+- group: build
+  href: https://artifacts.apis.io/echelongraph-io/mcp/echelongraph-io-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/echelongraph-io-tool-crosswalk.yml
+- group: agent
+  href: https://artifacts.apis.io/echelongraph-io/agentic-access/echelongraph-io-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/echelongraph-io-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/echelongraph-io/finops/echelongraph-io-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/echelongraph-io-finops.yml
+- group: design
+  href: https://artifacts.apis.io/echelongraph-io/errors/echelongraph-io-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/echelongraph-io-problem-types.yml
+- group: auth
+  href: https://artifacts.apis.io/echelongraph-io/well-known/echelongraph-io-mta-sts-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/echelongraph-io-mta-sts-security.txt
+- group: build
+  href: https://artifacts.apis.io/echelongraph-io/integrations/echelongraph-io-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/echelongraph-io-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/echelongraph-io/capabilities/echelongraph-io-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/echelongraph-io-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/echelongraph-io/plans/echelongraph-io-plans-pricing.yml
   title: ''
@@ -200,16 +254,12 @@ common:
   title: ''
   type: Blog
   url: https://echelongraph.io/blog
-coverage:
-  checked: '2026-11-06'
-  detail: API reference page provides documentation but no machine‑readable OpenAPI/AsyncAPI/GraphQL spec.
-  evidence:
-  - status: 200
-    url: https://echelongraph.io/docs/api-reference
-  reason: no-machine-readable-spec
-  state: unreadable
+- group: other
+  title: ''
+  type: APICatalog
+  url: https://echelongraph.io/.well-known/api-catalog
 created: '2026-11-06'
-description: EchelonGraph provides a live AI compliance and cloud security intelligence platform that maps attack surfaces across AWS, GCP, and Azure. It aggregates CVE, KEV, and leaked credential data, offering real‑time scoring, automated remediation, and compliance reporting for enterprises. The service includes eBPF runtime monitoring, AI‑driven threat analytics, and a unified graph view to help security teams understand and mitigate risks across cloud and AI workloads.
+description: EchelonGraph's public CVE API is free and keyless. It returns CVE records with NVD, CISA KEV and EPSS data and the advisories of national security authorities, each credited to its source. EchelonGraph, a cloud security and compliance company, publishes it alongside a hosted MCP server, echelongraph-mcp, that exposes the same data to AI agents.
 finops:
 - has_sources: true
   method: derived
@@ -220,6 +270,9 @@ finops:
   template: true
 image: https://echelongraph.io/og-image.png
 json_schemas:
+- name: CVE
+  property_count: 94
+  slug: echelongraph-io-cve
 - name: GetApiV1PublicCvesIdRelatedResponse
   property_count: 4
   slug: echelongraph-io-get-api-v1-public-cves-id-related-response
@@ -229,6 +282,21 @@ json_schemas:
 - name: GetApiV1PublicVendorAdvisoriesVendorAdvisoryidResponse
   property_count: 7
   slug: echelongraph-io-get-api-v1-public-vendor-advisories-vendor-advisoryid-response
+- name: GetCveEnrichmentResponse
+  property_count: 23
+  slug: echelongraph-io-get-cve-enrichment-response
+- name: GetCveRemediationResponse
+  property_count: 16
+  slug: echelongraph-io-get-cve-remediation-response
+- name: GetVendorAdvisoryResponse
+  property_count: 33
+  slug: echelongraph-io-get-vendor-advisory-response
+- name: MatchCvesBatchResponse
+  property_count: 5
+  slug: echelongraph-io-match-cves-batch-response
+- name: MatchCvesResponse
+  property_count: 26
+  slug: echelongraph-io-match-cves-response
 - name: PostApiV1PublicCvesMatchBatchResponse
   property_count: 7
   slug: echelongraph-io-post-api-v1-public-cves-match-batch-response
@@ -239,43 +307,51 @@ json_schemas:
   property_count: 5
   slug: echelongraph-io-post-skserver-providers-request
 jsonld:
-- class_count: 15
+- class_count: 47
   name: Echelongraph Io Context
-  property_count: 31
+  property_count: 356
   slug: echelongraph-io-context
 layout: provider
-modified: '2026-11-06'
+mcp_servers:
+- description: Remote MCP server at mcp.echelongraph.io; 16 tools listed.
+  name: EchelonGraph MCP server (echelongraph-mcp)
+  slug: echelongraph-mcp-server-echelongraph-mcp
+modified: '2026-12-07'
 name: EchelonGraph
 nav: Providers
 network: true
-overview: 'EchelonGraph is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Cloud, Security, and Compliance.
+overview: 'EchelonGraph publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including public CVE API, and 1 more. Tagged areas include Company, Artificial Intelligence, Cloud, Security, and Compliance.
 
 
   The EchelonGraph catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  EchelonGraph''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, engineering blog, and 26 more developer resources.'
+  EchelonGraph''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, engineering blog, and 35 more developer resources.'
 plans:
 - name: EchelonGraph Plans Pricing
   plan_count: 2
   slug: echelongraph-io-plans-pricing
-random_paper: 17
+random_paper: 13
+rate_limits:
+- limit_count: 2
+  name: EchelonGraph Rate Limits
+  slug: echelongraph-io-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 87
+  effective_rule_count: 104
   extends:
   - spectral:oas
   name: EchelonGraph API Rules
-  rule_count: 46
+  rule_count: 63
   severity_counts:
-    error: 38
+    error: 55
     hint: 0
-    info: 4
-    warn: 4
+    info: 2
+    warn: 6
   slug: echelongraph-io-rules
 score:
   band: developing
-  composite: 45.8
+  composite: 54.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -284,24 +360,30 @@ score:
       mean: 15.1
       score: 32.7
       weight: 0.15
-    base: 43.19
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.06
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.83
+    uncapped: 53.99
   coverage:
-    artifact_dirs: 27
-    catalog_earned: 70.8
-    catalog_earned_first_party: 8.0
-    catalog_gap: 44.3
+    artifact_dirs: 31
+    catalog_earned: 78.8
+    catalog_earned_first_party: 16.0
+    catalog_gap: 36.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 8.2
   facets:
     access_clarity: 46.8
     contract_governance: 22.0
-    contract_quality: 28.9
-    developer_ergonomics: 50.0
-    discoverability: 83.9
-    operational_transparency: 42.9
+    contract_quality: 55.0
+    developer_ergonomics: 48.8
+    discoverability: 85.0
+    operational_transparency: 61.9
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
@@ -310,26 +392,26 @@ score:
       reason: not_a_repo
   previous_composite: 45.8
   provenance:
+    agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 1
       marker_coverage: 100.0
-      total: 1
-    mcp: derived
+      total: 2
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
   name: EchelonGraph Authentication
@@ -346,7 +428,7 @@ security:
 - kind: trust-center
   name: EchelonGraph Trust Center
   slug: echelongraph-io-trust-center
-  summary_line: SOC 2, ISO 27001, PCI DSS, HIPAA, GDPR
+  summary_line: ISO 27001, GDPR
 slug: echelongraph-io
 tags:
 - Company

@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.5
-  scored_at: '2026-11-28'
+  score: 40.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 104
   human_in_the_loop: 1
@@ -168,6 +170,11 @@ apis:
   slug: gatana-ai-users-api
 artifact_total: 34
 common:
+- group: other
+  href: https://artifacts.apis.io/gatana-ai/capabilities/gatana-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/gatana-ai-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/gatana-ai/agentic-access/gatana-ai-agentic-access.yml
   title: ''
@@ -319,6 +326,14 @@ common:
   title: ''
   type: Website
   url: https://www.gatana.ai/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/gatana-ai/gatana
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/gatana-ai/gatana-plugins
 created: '2026-11-09'
 description: Gatana is a platform with built-in support for MCP, skills, artifacts, SSO, and more. It provides a unified place for teams to manage tools, credentials, and identity for every AI agent, enabling rapid development and deployment of AI‑powered applications. The service emphasizes security, scalability, and ease of integration, offering extensive documentation and developer resources to accelerate AI adoption across organizations.
 image: https://www.gatana.ai/_astro/og-image.CTGBdOxs_Z1a0pdx.png
@@ -338,12 +353,12 @@ overview: 'Gatana publishes 1 API contract, indexed on the [APIs.io](https://api
   The Gatana catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Gatana''s developer surface includes CLI, authentication, support, pricing, engineering blog, getting-started guide, documentation, and 26 more developer resources.'
+  Gatana''s developer surface includes CLI, authentication, support, pricing, engineering blog, getting-started guide, documentation, and 29 more developer resources.'
 plans:
 - name: Gatana Plans Pricing
   plan_count: 3
   slug: gatana-ai-plans-pricing
-random_paper: 9
+random_paper: 27
 rules:
 - authorship: generated
   effective_rule_count: 91
@@ -364,7 +379,7 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: strong
-  composite: 58.8
+  composite: 58.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -379,22 +394,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 55.52
+    base: 54.74
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.82
+    uncapped: 58.04
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 24
     catalog_earned: 55.8
     catalog_earned_first_party: 12.0
     catalog_gap: 59.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.8
   facets:
     access_clarity: 63.8
     contract_governance: 22.0
     contract_quality: 66.3
-    developer_ergonomics: 66.1
+    developer_ergonomics: 62.2
     discoverability: 66.1
     operational_transparency: 28.6
   previous_composite: 58.8
@@ -414,12 +429,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 41.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/gatana-ai/gatana-ai-2026-12-08T211435.png
 security:
 - kind: authentication
   name: Gatana Authentication

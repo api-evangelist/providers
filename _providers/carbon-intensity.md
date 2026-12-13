@@ -21,6 +21,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -44,7 +46,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -234,7 +236,7 @@ plans:
 - name: Carbon Intensity API Plans
   plan_count: 1
   slug: carbon-intensity-plans
-random_paper: 9
+random_paper: 21
 rate_limits:
 - limit_count: 3
   name: Carbon Intensity API Rate Limits
@@ -262,9 +264,9 @@ score:
       mean: 13.2
       score: 7.4
       weight: 0.15
-    base: 33.86
+    base: 33.82
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.99
+    uncapped: 32.95
   coverage:
     artifact_dirs: 20
     catalog_earned: 66.8
@@ -277,7 +279,7 @@ score:
     access_clarity: 21.3
     contract_governance: 23.5
     contract_quality: 66.9
-    developer_ergonomics: 9.5
+    developer_ergonomics: 9.3
     discoverability: 66.1
     operational_transparency: 11.9
   jurisdiction:
@@ -299,8 +301,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 7.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

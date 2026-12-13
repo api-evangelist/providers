@@ -21,10 +21,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: deployed
     delegated_identity: false
     dns_aid_index: na
@@ -39,6 +40,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -47,8 +49,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.0
-  scored_at: '2026-11-28'
+  score: 39.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -62,39 +64,115 @@ apis:
   baseurl_source: declared
   description: The AI agents API from layercall-com — 3 operation(s) for ai agents.
   name: layercall-com AI agents API
+  phrasing_intents:
+  - id: postV1VerifyAgent
+    intent: Verify an agent's HTTP signature
+    question: How do I prove an agent actually sent a request, not a spoofed User-Agent?
+  - id: postV1AgentAuthorize
+    intent: Decide whether to allow an agent request
+    question: How do I apply my agent policy to a verified signature?
+  - id: getV1AgentPolicy
+    intent: Read the agent policy
+    question: What rules decide whether an agent is allowed?
+  - id: putV1AgentPolicy
+    intent: Replace the agent policy
+    question: How do I change which agents are allowed?
+  phrasing_ops: 4
   slug: layercall-com-ai-agents-api
 - baseURL: https://www.layercall.com
   baseurl_source: declared
   description: The Batch API from layercall-com — 1 operation(s) for batch.
   name: layercall-com Batch API
+  phrasing_intents:
+  - id: postV1Batch
+    intent: Score up to 500 values in one batch
+    question: How do I score a batch of emails, IPs and phone numbers in one request?
+  phrasing_ops: 1
   slug: layercall-com-batch-api
 - baseURL: https://www.layercall.com
   baseurl_source: declared
   description: Fingerprint reputation and bot detection.
   name: layercall-com Device API
+  phrasing_intents:
+  - id: scoreDevice
+    intent: Score a browser fingerprint for bot risk
+    question: Is this browser fingerprint a bot?
+  phrasing_ops: 1
   slug: layercall-com-device-api
 - baseURL: https://www.layercall.com
   baseurl_source: declared
   description: The Reputation API from layercall-com — 2 operation(s) for reputation.
   name: layercall-com Reputation API
+  phrasing_intents:
+  - id: postV1Report
+    intent: Report a confirmed fraud value
+    question: How do I feed a confirmed fraud value into the reputation network?
+  - id: postV1Outcome
+    intent: Label a past score as fraud or legitimate
+    question: How do I close the feedback loop by labelling a past score?
+  phrasing_ops: 2
   slug: layercall-com-reputation-api
 - baseURL: https://www.layercall.com
   baseurl_source: declared
   description: The Rules API from layercall-com — 3 operation(s) for rules.
   name: layercall-com Rules API
+  phrasing_intents:
+  - id: getV1Rules
+    intent: List my allow/block rules
+    question: Which IP ranges and emails am I currently allowing or blocking?
+  - id: postV1Rules
+    intent: Create an allow or block rule
+    question: How do I block a suspicious IP address from my signups?
+  - id: deleteV1Rules
+    intent: Delete all my rules
+    question: How do I clear every allow and block rule at once?
+  - id: deleteV1RulesById
+    intent: Delete one allow/block rule
+    question: How do I remove a single IP block rule?
+  - id: postV1RulesImport
+    intent: Bulk import allow/block rules
+    question: Can I bulk import thousands of IP and email rules at once?
+  phrasing_ops: 5
   slug: layercall-com-rules-api
 - baseURL: https://www.layercall.com
   baseurl_source: declared
   description: Risk scores for a single signal type.
   name: layercall-com Scoring API
+  phrasing_intents:
+  - id: scoreIp
+    intent: Score an IP address for fraud risk
+    question: Is this IP address a VPN, proxy or Tor exit node?
+  - id: verifyEmail
+    intent: Verify and score an email address
+    question: Does this email address have a valid MX record and deliverable mailbox?
+  - id: lookupPhone
+    intent: Validate and score a phone number
+    question: What line type and carrier is a phone number?
+  - id: scoreDomain
+    intent: Score a domain for fraud risk
+    question: Is this domain a disposable or risky-TLD domain?
+  phrasing_ops: 4
   slug: layercall-com-scoring-api
 - baseURL: https://www.layercall.com
   baseurl_source: declared
   description: One call across every signal on a signup.
   name: layercall-com Unified API
+  phrasing_intents:
+  - id: scoreUser
+    intent: Score a whole signup in one call
+    question: How do I score a new user's IP, email and phone number in one request?
+  - id: scoreUserGet
+    intent: Score a signup from query parameters
+    question: Can I score a signup by passing the IP, email and phone as query parameters?
+  phrasing_ops: 2
   slug: layercall-com-unified-api
-artifact_total: 31
+artifact_total: 30
 common:
+- group: other
+  href: https://artifacts.apis.io/layercall-com/capabilities/layercall-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/layercall-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/layercall-com/agentic-access/layercall-com-agentic-access.yml
   title: ''
@@ -303,12 +381,12 @@ overview: 'layercall-com publishes 1 API contract, indexed on the [APIs.io](http
   The layercall-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  layercall-com''s developer surface includes signup flow, sandbox, authentication, documentation, engineering blog, pricing, and 28 more developer resources.'
+  layercall-com''s developer surface includes signup flow, sandbox, authentication, documentation, engineering blog, pricing, and 29 more developer resources.'
 plans:
 - name: layercall-com Plans Pricing
   plan_count: 4
   slug: layercall-com-plans-pricing
-random_paper: 17
+random_paper: 1
 rate_limits:
 - limit_count: 1
   name: layercall-com Rate Limits
@@ -326,21 +404,16 @@ rules:
     info: 1
     warn: 1
   slug: layercall-com-rules
-scopes:
-- name: layercall-com Scopes
-  scope_count: 0
-  slug: layercall-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 59.6
+  composite: 60.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.77
+      contribution: 2.3
       facet: regulatory
       mean: 15.1
-      score: 40.2
+      score: 30.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -348,22 +421,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 56.55
+    base: 59.0
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.61
+    uncapped: 60.59
   coverage:
-    artifact_dirs: 44
+    artifact_dirs: 45
     catalog_earned: 80.8
     catalog_earned_first_party: 20.0
     catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 1.0
   facets:
     access_clarity: 80.9
     contract_governance: 22.0
-    contract_quality: 64.5
-    developer_ergonomics: 31.0
+    contract_quality: 67.5
+    developer_ergonomics: 39.5
     discoverability: 76.7
     operational_transparency: 59.5
   needs_work:
@@ -372,12 +445,12 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 58.3
+  previous_composite: 59.6
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 7
@@ -388,9 +461,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 30.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

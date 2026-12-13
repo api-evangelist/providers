@@ -23,6 +23,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 34.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 70
   human_in_the_loop: 1
@@ -340,7 +342,7 @@ plans:
 - name: Cisco Control Hub Plans Pricing
   plan_count: 3
   slug: cisco-control-hub-plans-pricing
-random_paper: 17
+random_paper: 27
 rate_limits:
 - limit_count: 2
   name: Cisco Control Hub Rate Limits
@@ -365,7 +367,7 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: strong
-  composite: 55.4
+  composite: 54.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -380,9 +382,9 @@ score:
       mean: 7.06
       score: 61.1
       weight: 0.1
-    base: 48.62
+    base: 47.45
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.44
+    uncapped: 54.26
   coverage:
     artifact_dirs: 31
     catalog_earned: 67.8
@@ -390,15 +392,15 @@ score:
     catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 18.2
+  delta: -1.1
   facets:
     access_clarity: 25.5
     contract_governance: 22.0
     contract_quality: 67.0
-    developer_ergonomics: 50.0
+    developer_ergonomics: 48.8
     discoverability: 73.2
-    operational_transparency: 52.4
-  previous_composite: 37.2
+    operational_transparency: 45.2
+  previous_composite: 55.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -414,9 +416,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: rising
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: true
     score: 61.1

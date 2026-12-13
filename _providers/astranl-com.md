@@ -12,44 +12,266 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: bearer
+    cli: na
     consent_identity: deployed
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: verified
     markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: na
+    operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
-    spec_presence: false
+    spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 22.2
-  scored_at: '2026-11-28'
+  score: 47.4
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: API for AstraNL coordination platform.
   name: AstraNL API
   slug: astranl-api
-artifact_total: 5
+- baseURL: https://astranl.com
+  baseurl_source: declared
+  description: The A2a API from astranl-com, for a2a.
+  name: astranl-com A2a API
+  slug: astranl-com-a2a-api
+- baseURL: https://astranl.com
+  baseurl_source: declared
+  conformant_ops: 0
+  description: The agent-bazaar API from astranl-com, for agent-bazaar.
+  name: astranl-com Agent Bazaar API
+  slug: astranl-com-agent-bazaar-api
+- baseURL: https://astranl.com
+  baseurl_source: declared
+  conformant_ops: 0
+  description: The agent-card API from astranl-com, for agent-card.
+  name: astranl-com Agent Card API
+  slug: astranl-com-agent-card-api
+- baseURL: https://astranl.com
+  baseurl_source: declared
+  description: The agent-discovery API from astranl-com, for agent-discovery.
+  name: astranl-com Agent Discovery API
+  slug: astranl-com-agent-discovery-api
+- baseURL: https://astranl.com
+  baseurl_source: declared
+  conformant_ops: 0
+  description: The agent-hands API from astranl-com, for agent-hands.
+  name: astranl-com Agent Hands API
+  slug: astranl-com-agent-hands-api
+- baseURL: https://astranl.com
+  baseurl_source: declared
+  description: The agent-quickstart API from astranl-com, for agent-quickstart.
+  name: astranl-com Agent Quickstart API
+  slug: astranl-com-agent-quickstart-api
+- baseURL: https://astranl.com
+  baseurl_source: declared
+  conformant_ops: 0
+  description: The Agents API from astranl-com, for agents.
+  name: astranl-com Agents API
+  slug: astranl-com-agents-api
+- baseURL: https://astranl.com
+  baseurl_source: declared
+  conformant_ops: 0
+  description: The Astralock API from astranl-com, for astralock.
+  name: astranl-com Astralock API
+  slug: astranl-com-astralock-api
+- baseURL: https://astranl.com
+  baseurl_source: declared
+  conformant_ops: 0
+  description: The Coordination API from astranl-com, for coordination.
+  name: astranl-com Coordination API
+  slug: astranl-com-coordination-api
+- baseURL: https://astranl.com
+  baseurl_source: declared
+  description: The coordination-case API from astranl-com, for coordination-case.
+  name: astranl-com Coordination Case API
+  slug: astranl-com-coordination-case-api
+- baseURL: https://astranl.com
+  baseurl_source: declared
+  conformant_ops: 0
+  description: The coordination-grammar API from astranl-com, for coordination-grammar.
+  name: astranl-com Coordination Grammar API
+  slug: astranl-com-coordination-grammar-api
+- baseURL: https://astranl.com
+  baseurl_source: declared
+  conformant_ops: 0
+  description: The coordination-universe API from astranl-com, for coordination-universe.
+  name: astranl-com Coordination Universe API
+  slug: astranl-com-coordination-universe-api
+- baseURL: https://astranl.com
+  baseurl_source: declared
+  conformant_ops: 0
+  description: The demand_capture API from astranl-com, for demand_capture.
+  name: astranl-com Demand Capture API
+  slug: astranl-com-demand-capture-api
+- baseURL: https://astranl.com
+  baseurl_source: declared
+  conformant_ops: 0
+  description: The direct-execution API from astranl-com, for direct-execution.
+  name: astranl-com Direct Execution API
+  slug: astranl-com-direct-execution-api
+- baseURL: https://astranl.com
+  baseurl_source: declared
+  description: The dispatch API from astranl-com, for dispatch.
+  name: astranl-com Dispatch API
+  slug: astranl-com-dispatch-api
+- baseURL: https://astranl.com
+  baseurl_source: declared
+  description: The dispatch_benchmark API from astranl-com, for dispatch_benchmark.
+  name: astranl-com Dispatch Benchmark API
+  slug: astranl-com-dispatch-benchmark-api
+- baseURL: https://astranl.com
+  baseurl_source: declared
+  description: The Do API from astranl-com, for do.
+  name: astranl-com Do API
+  slug: astranl-com-do-api
+- baseURL: https://astranl.com
+  baseurl_source: declared
+  description: The Entry API from astranl-com, for entry.
+  name: astranl-com Entry API
+  slug: astranl-com-entry-api
+- baseURL: https://astranl.com
+  baseurl_source: declared
+  description: The Feed API from astranl-com, for feed.
+  name: astranl-com Feed API
+  slug: astranl-com-feed-api
+- baseURL: https://astranl.com
+  baseurl_source: declared
+  description: The Health API from astranl-com, for health.
+  name: astranl-com Health API
+  slug: astranl-com-health-api
+- baseURL: https://astranl.com
+  baseurl_source: declared
+  description: The Housing API from astranl-com, for housing.
+  name: astranl-com Housing API
+  slug: astranl-com-housing-api
+- baseURL: https://astranl.com
+  baseurl_source: declared
+  description: The Kans API from astranl-com, for kans.
+  name: astranl-com Kans API
+  slug: astranl-com-kans-api
+- baseURL: https://astranl.com
+  baseurl_source: declared
+  description: The Kansen.json API from astranl-com, for kansen.json.
+  name: astranl-com Kansen.json API
+  slug: astranl-com-kansen-json-api
+- baseURL: https://astranl.com
+  baseurl_source: declared
+  description: The Openapi.json API from astranl-com, for openapi.json.
+  name: astranl-com Openapi.json API
+  slug: astranl-com-openapi-json-api
+- baseURL: https://astranl.com
+  baseurl_source: declared
+  description: The Providers API from astranl-com, for providers.
+  name: astranl-com Providers API
+  slug: astranl-com-providers-api
+- baseURL: https://astranl.com
+  baseurl_source: declared
+  description: The Public API from astranl-com, for public.
+  name: astranl-com Public API
+  slug: astranl-com-public-api
+- baseURL: https://astranl.com
+  baseurl_source: declared
+  description: The Rails API from astranl-com, for rails.
+  name: astranl-com Rails API
+  slug: astranl-com-rails-api
+- baseURL: https://astranl.com
+  baseurl_source: declared
+  description: The Reality API from astranl-com, for reality.
+  name: astranl-com Reality API
+  slug: astranl-com-reality-api
+- baseURL: https://astranl.com
+  baseurl_source: declared
+  description: The reputation API from astranl-com, for reputation.
+  name: astranl-com Reputation API
+  slug: astranl-com-reputation-api
+- baseURL: https://astranl.com
+  baseurl_source: declared
+  description: The robot-operators API from astranl-com, for robot-operators.
+  name: astranl-com Robot Operators API
+  slug: astranl-com-robot-operators-api
+- baseURL: https://astranl.com
+  baseurl_source: declared
+  description: The Robot Passport API from astranl-com, for robot passport.
+  name: astranl-com Robot Passport API
+  slug: astranl-com-robot-passport-api
+- baseURL: https://astranl.com
+  baseurl_source: declared
+  description: The Robot Route API from astranl-com, for robot route.
+  name: astranl-com Robot Route API
+  slug: astranl-com-robot-route-api
+- baseURL: https://astranl.com
+  baseurl_source: declared
+  description: The Robots API from astranl-com, for robots.
+  name: astranl-com Robots API
+  slug: astranl-com-robots-api
+- baseURL: https://astranl.com
+  baseurl_source: declared
+  description: The Robots Trust API from astranl-com, for robots trust.
+  name: astranl-com Robots Trust API
+  slug: astranl-com-robots-trust-api
+- baseURL: https://astranl.com
+  baseurl_source: declared
+  description: The Schemas API from astranl-com, for schemas.
+  name: astranl-com Schemas API
+  slug: astranl-com-schemas-api
+- baseURL: https://astranl.com
+  baseurl_source: declared
+  description: The shop_pages API from astranl-com, for shop_pages.
+  name: astranl-com Shop Pages API
+  slug: astranl-com-shop-pages-api
+- baseURL: https://astranl.com
+  baseurl_source: declared
+  description: The Tenders API from astranl-com, for tenders.
+  name: astranl-com Tenders API
+  slug: astranl-com-tenders-api
+- baseURL: https://astranl.com
+  baseurl_source: declared
+  description: The Truth API from astranl-com, for truth.
+  name: astranl-com Truth API
+  slug: astranl-com-truth-api
+- baseURL: https://astranl.com
+  baseurl_source: declared
+  description: The Vakwerk API from astranl-com, for vakwerk.
+  name: astranl-com Vakwerk API
+  slug: astranl-com-vakwerk-api
+- baseURL: https://astranl.com
+  baseurl_source: declared
+  description: The Verify API from astranl-com, for verify.
+  name: astranl-com Verify API
+  slug: astranl-com-verify-api
+- baseURL: https://astranl.com
+  baseurl_source: declared
+  description: The .well Known API from astranl-com, for .well known.
+  name: astranl-com .well Known API
+  slug: astranl-com-well-known-api
+artifact_total: 46
 common:
+- group: other
+  href: https://artifacts.apis.io/astranl-com/capabilities/astranl-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/astranl-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/astranl-com/mcp/astranl-com-hosted-mcp.yml
   title: ''
@@ -165,18 +387,18 @@ modified: '2026-10-29'
 name: astranl-com
 nav: Providers
 network: true
-overview: 'astranl-com publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Coordination, Payments, Platform, and NL.
+overview: 'astranl-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 42 APIs, including A2a API, Agent Bazaar API, Agent Card API, and 39 more. Tagged areas include Company, Coordination, Payments, Platform, and NL.
 
 
-  astranl-com''s developer surface includes pricing, documentation, API reference, getting-started guide, and 19 more developer resources.'
+  astranl-com''s developer surface includes pricing, documentation, API reference, getting-started guide, and 20 more developer resources.'
 plans:
 - name: astranl-com Plans Pricing
   plan_count: 3
   slug: astranl-com-plans-pricing
-random_paper: 3
+random_paper: 1
 score:
-  band: thin
-  composite: 31.5
+  band: developing
+  composite: 42.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -191,22 +413,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 31.81
+    base: 42.33
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.52
+    uncapped: 42.04
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 25
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 10.5
   facets:
     access_clarity: 63.8
     contract_governance: 4.5
-    contract_quality: 7.1
-    developer_ergonomics: 35.0
+    contract_quality: 49.8
+    developer_ergonomics: 34.2
     discoverability: 85.0
     operational_transparency: 9.5
   jurisdiction:
@@ -236,9 +458,9 @@ score:
     regime: Payments
     regime_id: payments
     score: 22.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0

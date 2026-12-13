@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,7 +45,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.4
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Meeting, calendar, settings, and webhook APIs for Vexa AI.
@@ -240,6 +242,14 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/vexa-ai-eligibility.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/vexa-ai/vexa
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/vexa-ai/grok-plugin
 coverage:
   checked: '2026-10-31'
   detail: Docs provide API details but no OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contract.
@@ -290,8 +300,8 @@ overview: 'vexa-ai is listed with 2 APIs on the [APIs.io](https://apis.io/) netw
   The vexa-ai catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  vexa-ai''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 33 more developer resources.'
-random_paper: 7
+  vexa-ai''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 35 more developer resources.'
+random_paper: 11
 rate_limits:
 - limit_count: 2
   name: vexa-ai Rate Limits
@@ -316,7 +326,7 @@ scopes:
   summary_line: 3 scopes
 score:
   band: developing
-  composite: 51.7
+  composite: 51.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -325,9 +335,9 @@ score:
       mean: 15.1
       score: 37.3
       weight: 0.15
-    base: 48.32
+    base: 48.02
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.65
+    uncapped: 51.35
   coverage:
     artifact_dirs: 31
     catalog_earned: 70.0
@@ -335,12 +345,12 @@ score:
     catalog_gap: 45.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 42.6
     contract_governance: 19.7
     contract_quality: 26.5
-    developer_ergonomics: 63.6
+    developer_ergonomics: 62.1
     discoverability: 85.0
     operational_transparency: 73.8
   needs_work:
@@ -365,8 +375,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 37.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 38.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 160
   human_in_the_loop: 2
@@ -59,451 +61,1693 @@ apis:
   baseurl_source: declared
   description: The Accept Certificate Transfer API from Amazon IoT Core — 1 operation(s) for accept certificate transfer.
   name: Amazon IoT Core Accept Certificate Transfer API
+  phrasing_intents:
+  - id: AcceptCertificateTransfer
+    intent: Accept a pending certificate transfer
+    question: How do I accept a certificate transfer that is still pending?
+  phrasing_ops: 1
   slug: amazon-iot-core-accept-certificate-transfer-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Active Violations API from Amazon IoT Core — 1 operation(s) for active violations.
   name: Amazon IoT Core Active Violations API
+  phrasing_intents:
+  - id: ListActiveViolations
+    intent: List active IoT security profile violations
+    question: Which devices are currently violating their security profile?
+  phrasing_ops: 1
   slug: amazon-iot-core-active-violations-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Attached Policies API from Amazon IoT Core — 1 operation(s) for attached policies.
   name: Amazon IoT Core Attached Policies API
+  phrasing_intents:
+  - id: ListAttachedPolicies
+    intent: List policies attached to a thing group
+    question: Which AWS IoT Core policies are attached to a thing group?
+  phrasing_ops: 1
   slug: amazon-iot-core-attached-policies-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Audit API from Amazon IoT Core — 19 operation(s) for audit.
   name: Amazon IoT Core Audit API
+  phrasing_intents:
+  - id: CreateAuditSuppression
+    intent: Suppress an audit finding
+    question: How do I suppress a Device Defender audit finding for a specific resource?
+  - id: CreateScheduledAudit
+    intent: Schedule a recurring audit
+    question: How do I schedule a Device Defender audit to run every week?
+  - id: DeleteScheduledAudit
+    intent: Delete a scheduled audit
+    question: How do I stop a scheduled audit from running?
+  - id: DescribeScheduledAudit
+    intent: Get a scheduled audit
+    question: What checks and frequency does a scheduled audit run?
+  - id: UpdateScheduledAudit
+    intent: Change a scheduled audit
+    question: How do I change which checks a scheduled audit runs?
+  - id: DeleteAccountAuditConfiguration
+    intent: Reset account audit settings
+    question: How do I reset all Device Defender audit checks to their defaults?
+  - id: DescribeAccountAuditConfiguration
+    intent: Get account audit settings
+    question: Which Device Defender audit checks are enabled for my account?
+  - id: UpdateAccountAuditConfiguration
+    intent: Change account audit settings
+    question: How do I change which audit checks are enabled for my account?
+  phrasing_ops: 25
   slug: amazon-iot-core-audit-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Authorizer API from Amazon IoT Core — 2 operation(s) for authorizer.
   name: Amazon IoT Core Authorizer API
+  phrasing_intents:
+  - id: CreateAuthorizer
+    intent: Create a custom authorizer for IoT
+    question: How do I register a Lambda function as an authorizer for my IoT devices?
+  - id: DeleteAuthorizer
+    intent: Delete an IoT custom authorizer
+    question: How do I remove an IoT authorizer I no longer use?
+  - id: DescribeAuthorizer
+    intent: Get an IoT custom authorizer
+    question: How do I check the Lambda function and signing keys of a custom authorizer?
+  - id: UpdateAuthorizer
+    intent: Update an IoT custom authorizer
+    question: How do I change the Lambda function behind an existing IoT authorizer?
+  - id: ListAuthorizers
+    intent: List IoT custom authorizers
+    question: Which custom authorizers are registered in my IoT account?
+  - id: TestInvokeAuthorizer
+    intent: Test a custom authorizer
+    question: How do I debug a custom authorizer by simulating a device connection?
+  phrasing_ops: 6
   slug: amazon-iot-core-authorizer-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Authorizers API from Amazon IoT Core — 1 operation(s) for authorizers.
   name: Amazon IoT Core Authorizers API
+  phrasing_intents:
+  - id: ListAuthorizers
+    intent: List custom authorizers
+    question: Which custom authorizers are registered in my account?
+  phrasing_ops: 1
   slug: amazon-iot-core-authorizers-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Behavior Model Training API from Amazon IoT Core — 1 operation(s) for behavior model training.
   name: Amazon IoT Core Behavior Model Training API
+  phrasing_intents:
+  - id: GetBehaviorModelTrainingSummaries
+    intent: Get ML detect model training status
+    question: Has the ML detect model finished training for my security profile?
+  phrasing_ops: 1
   slug: amazon-iot-core-behavior-model-training-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Billing Groups API from Amazon IoT Core — 5 operation(s) for billing groups.
   name: Amazon IoT Core Billing Groups API
+  phrasing_intents:
+  - id: AddThingToBillingGroup
+    intent: Add a thing to a billing group
+    question: How do I put a device into a billing group?
+  - id: CreateBillingGroup
+    intent: Create a billing group
+    question: How do I create a billing group for my IoT devices?
+  - id: DeleteBillingGroup
+    intent: Delete a billing group
+    question: How do I delete a billing group?
+  - id: DescribeBillingGroup
+    intent: Describe a billing group
+    question: What properties does a billing group have?
+  - id: UpdateBillingGroup
+    intent: Update a billing group
+    question: Can I change the properties of an existing billing group?
+  - id: ListBillingGroups
+    intent: List billing groups
+    question: Which billing groups have I created?
+  - id: RemoveThingFromBillingGroup
+    intent: Remove a thing from a billing group
+    question: How do I take a device out of a billing group?
+  - id: ListThingsInBillingGroup
+    intent: List the things in a billing group
+    question: Which devices are in a particular billing group?
+  phrasing_ops: 8
   slug: amazon-iot-core-billing-groups-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Cacertificate API from Amazon IoT Core — 2 operation(s) for cacertificate.
   name: Amazon IoT Core Cacertificate API
+  phrasing_intents:
+  - id: DeleteCACertificate
+    intent: Delete a registered CA certificate
+    question: How do I remove a CA certificate from IoT Core?
+  - id: DescribeCACertificate
+    intent: Get a registered CA certificate
+    question: What status is a registered CA certificate in?
+  - id: UpdateCACertificate
+    intent: Update a registered CA certificate
+    question: How do I change the status of a CA certificate I already registered?
+  - id: RegisterCACertificate
+    intent: Register a CA certificate
+    question: How do I register a certificate authority certificate with IoT Core?
+  phrasing_ops: 4
   slug: amazon-iot-core-cacertificate-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Cacertificates API from Amazon IoT Core — 1 operation(s) for cacertificates.
   name: Amazon IoT Core Cacertificates API
+  phrasing_intents:
+  - id: DeleteCACertificate
+    intent: Delete a registered CA certificate
+    question: How do I remove a CA certificate from IoT Core?
+  - id: DescribeCACertificate
+    intent: Get a registered CA certificate
+    question: What status and settings does a CA certificate have registered in IoT Core?
+  - id: UpdateCACertificate
+    intent: Update a registered CA certificate
+    question: How do I change the status of a CA certificate I already registered?
+  - id: ListCACertificates
+    intent: List registered CA certificates
+    question: Which CA certificates are registered in my IoT Core account?
+  - id: RegisterCACertificate
+    intent: Register a CA certificate
+    question: How do I register a certificate authority certificate with IoT Core?
+  phrasing_ops: 5
   slug: amazon-iot-core-cacertificates-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Cancel Certificate Transfer API from Amazon IoT Core — 1 operation(s) for cancel certificate transfer.
   name: Amazon IoT Core Cancel Certificate Transfer API
+  phrasing_intents:
+  - id: CancelCertificateTransfer
+    intent: Cancel a pending certificate transfer
+    question: How do I stop a certificate transfer that hasn't been accepted yet?
+  phrasing_ops: 1
   slug: amazon-iot-core-cancel-certificate-transfer-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Certificate API from Amazon IoT Core — 2 operation(s) for certificate.
   name: Amazon IoT Core Certificate API
+  phrasing_intents:
+  - id: RegisterCertificate
+    intent: Register a certificate signed by a CA
+    question: How do I register a device certificate that was signed by a certificate authority?
+  - id: RegisterCertificateWithoutCA
+    intent: Register a self-signed certificate
+    question: How do I register a certificate that has no certificate authority?
+  phrasing_ops: 2
   slug: amazon-iot-core-certificate-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Certificates API from Amazon IoT Core — 3 operation(s) for certificates.
   name: Amazon IoT Core Certificates API
+  phrasing_intents:
+  - id: CreateCertificateFromCsr
+    intent: Create a certificate from a CSR
+    question: How do I create an X.509 certificate from a certificate signing request?
+  - id: ListCertificates
+    intent: List X.509 certificates
+    question: Which X.509 certificates are registered in my account?
+  - id: DeleteCertificate
+    intent: Delete a certificate
+    question: Why can't I delete a certificate that is still active?
+  - id: DescribeCertificate
+    intent: Get a certificate's details
+    question: What status and expiry does a given certificate have?
+  - id: UpdateCertificate
+    intent: Change a certificate's status
+    question: How do I revoke a certificate so devices stop connecting?
+  - id: RegisterCertificate
+    intent: Register a certificate with a signing CA
+    question: How do I register a device certificate when my CA signed it?
+  - id: RegisterCertificateWithoutCA
+    intent: Register a self-signed certificate
+    question: How do I register a certificate that has no certificate authority?
+  - id: AssociateWirelessGatewayWithCertificate
+    intent: Attach a certificate to a gateway
+    question: How do I attach a certificate to a wireless gateway?
+  phrasing_ops: 10
   slug: amazon-iot-core-certificates-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Certificates By Ca API from Amazon IoT Core — 1 operation(s) for certificates by ca.
   name: Amazon IoT Core Certificates By Ca API
+  phrasing_intents:
+  - id: ListCertificatesByCA
+    intent: List device certificates signed by a CA
+    question: Which device certificates were signed by a given CA certificate?
+  phrasing_ops: 1
   slug: amazon-iot-core-certificates-by-ca-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Certificates Out Going API from Amazon IoT Core — 1 operation(s) for certificates out going.
   name: Amazon IoT Core Certificates Out Going API
+  phrasing_intents:
+  - id: ListOutgoingCertificates
+    intent: List certificates awaiting transfer acceptance
+    question: Which certificates have been transferred but not yet accepted?
+  phrasing_ops: 1
   slug: amazon-iot-core-certificates-out-going-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Confirmdestination API from Amazon IoT Core — 1 operation(s) for confirmdestination.
   name: Amazon IoT Core Confirmdestination API
+  phrasing_intents:
+  - id: ConfirmTopicRuleDestination
+    intent: Confirm a topic rule destination
+    question: How do I confirm a topic rule destination after receiving its confirmation message?
+  phrasing_ops: 1
   slug: amazon-iot-core-confirmdestination-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Custom Metric API from Amazon IoT Core — 1 operation(s) for custom metric.
   name: Amazon IoT Core Custom Metric API
+  phrasing_intents:
+  - id: CreateCustomMetric
+    intent: Create a Device Defender detect custom metric
+    question: How do I define a custom metric my devices can publish to Device Defender detect?
+  - id: DeleteCustomMetric
+    intent: Delete a Device Defender detect custom metric
+    question: How do I delete a custom metric I no longer use?
+  - id: DescribeCustomMetric
+    intent: Describe a Device Defender detect custom metric
+    question: What type and display name does a custom metric have?
+  - id: UpdateCustomMetric
+    intent: Rename a Device Defender detect custom metric
+    question: Can I change the display name of a custom metric?
+  - id: ListCustomMetrics
+    intent: List Device Defender detect custom metrics
+    question: Which custom metrics have I defined for Device Defender detect?
+  phrasing_ops: 5
   slug: amazon-iot-core-custom-metric-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Custom Metrics API from Amazon IoT Core — 1 operation(s) for custom metrics.
   name: Amazon IoT Core Custom Metrics API
+  phrasing_intents:
+  - id: ListCustomMetrics
+    intent: List custom metrics for Device Defender detect
+    question: Which custom metrics have I defined for IoT Device Defender detect?
+  phrasing_ops: 1
   slug: amazon-iot-core-custom-metrics-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Default Authorizer API from Amazon IoT Core — 1 operation(s) for default authorizer.
   name: Amazon IoT Core Default Authorizer API
+  phrasing_intents:
+  - id: ClearDefaultAuthorizer
+    intent: Clear the default authorizer
+    question: How do I stop using a default authorizer?
+  - id: DescribeDefaultAuthorizer
+    intent: Describe the default authorizer
+    question: Which authorizer is used by default for my IoT Core connections?
+  - id: SetDefaultAuthorizer
+    intent: Set the default authorizer
+    question: How do I choose which authorizer runs when a client connects without one?
+  phrasing_ops: 3
   slug: amazon-iot-core-default-authorizer-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Destinations API from Amazon IoT Core — 2 operation(s) for destinations.
   name: Amazon IoT Core Destinations API
+  phrasing_intents:
+  - id: CreateTopicRuleDestination
+    intent: Create a topic rule destination
+    question: How do I create a destination for IoT topic rules?
+  - id: ListTopicRuleDestinations
+    intent: List topic rule destinations
+    question: Which topic rule destinations exist in my IoT account?
+  - id: UpdateTopicRuleDestination
+    intent: Update a topic rule destination
+    question: Can I change the status of a topic rule destination?
+  - id: DeleteTopicRuleDestination
+    intent: Delete a topic rule destination by ARN
+    question: Is there a way to delete a topic rule destination I no longer need?
+  - id: GetTopicRuleDestination
+    intent: Get a topic rule destination by ARN
+    question: Where can I see the details of a topic rule destination by its ARN?
+  - id: DeleteDestination
+    intent: Delete a destination
+    question: How do I delete a destination?
+  - id: GetDestination
+    intent: Get a destination
+    question: What is configured on a destination?
+  - id: UpdateDestination
+    intent: Update a destination
+    question: Can I change the role ARN on a destination?
+  phrasing_ops: 8
   slug: amazon-iot-core-destinations-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Detect API from Amazon IoT Core — 4 operation(s) for detect.
   name: Amazon IoT Core Detect API
+  phrasing_intents:
+  - id: DescribeDetectMitigationActionsTask
+    intent: Get a detect mitigation task
+    question: What actions did a Device Defender ML Detect task take?
+  - id: StartDetectMitigationActionsTask
+    intent: Start a detect mitigation task
+    question: How do I automatically apply mitigation actions to devices with unexpected behavior?
+  - id: ListDetectMitigationActionsExecutions
+    intent: List detect mitigation executions
+    question: Which devices had a mitigation action applied?
+  - id: ListDetectMitigationActionsTasks
+    intent: List detect mitigation tasks
+    question: What detect mitigation tasks ran between two dates?
+  - id: CancelDetectMitigationActionsTask
+    intent: Cancel a detect mitigation task
+    question: How do I stop a detect mitigation task that is still running?
+  phrasing_ops: 5
   slug: amazon-iot-core-detect-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Dimensions API from Amazon IoT Core — 2 operation(s) for dimensions.
   name: Amazon IoT Core Dimensions API
+  phrasing_intents:
+  - id: CreateDimension
+    intent: Create a dimension for security profiles
+    question: How do I create a dimension that limits a security profile metric?
+  - id: DeleteDimension
+    intent: Delete a dimension
+    question: How do I remove a dimension I no longer use?
+  - id: DescribeDimension
+    intent: Get a security profile dimension
+    question: What values does a given dimension cover?
+  - id: UpdateDimension
+    intent: Update a dimension's values
+    question: Can I change the values of an existing dimension?
+  - id: ListDimensions
+    intent: List security profile dimensions
+    question: Which dimensions are defined in my account?
+  phrasing_ops: 5
   slug: amazon-iot-core-dimensions-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Dynamic Thing Groups API from Amazon IoT Core — 1 operation(s) for dynamic thing groups.
   name: Amazon IoT Core Dynamic Thing Groups API
+  phrasing_intents:
+  - id: CreateDynamicThingGroup
+    intent: Create a dynamic thing group
+    question: How do I group devices that match a search query?
+  - id: DeleteDynamicThingGroup
+    intent: Delete a dynamic thing group
+    question: How do I remove a dynamic thing group?
+  - id: UpdateDynamicThingGroup
+    intent: Update a dynamic thing group
+    question: Can I change the query of an existing dynamic thing group?
+  phrasing_ops: 3
   slug: amazon-iot-core-dynamic-thing-groups-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Effective Policies API from Amazon IoT Core — 1 operation(s) for effective policies.
   name: Amazon IoT Core Effective Policies API
+  phrasing_intents:
+  - id: GetEffectivePolicies
+    intent: See which policies apply to a device
+    question: Which IoT policies actually apply to a device when it connects?
+  phrasing_ops: 1
   slug: amazon-iot-core-effective-policies-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Endpoint API from Amazon IoT Core — 1 operation(s) for endpoint.
   name: Amazon IoT Core Endpoint API
+  phrasing_intents:
+  - id: DescribeEndpoint
+    intent: Get the IoT Core endpoint
+    question: What endpoint do I use to connect my devices to AWS IoT Core?
+  phrasing_ops: 1
   slug: amazon-iot-core-endpoint-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Event Configurations API from Amazon IoT Core — 1 operation(s) for event configurations.
   name: Amazon IoT Core Event Configurations API
+  phrasing_intents:
+  - id: DescribeEventConfigurations
+    intent: Describe event configurations
+    question: What event configurations are set up for my IoT Events?
+  - id: UpdateEventConfigurations
+    intent: Update event configurations
+    question: How do I change the global event configurations?
+  - id: GetResourceEventConfiguration
+    intent: Get a resource's event configuration
+    question: Is a specific resource opted in to event messaging?
+  - id: UpdateResourceEventConfiguration
+    intent: Update a resource's event configuration
+    question: How do I opt a single resource into event messaging?
+  phrasing_ops: 4
   slug: amazon-iot-core-event-configurations-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Fleet Metric API from Amazon IoT Core — 1 operation(s) for fleet metric.
   name: Amazon IoT Core Fleet Metric API
+  phrasing_intents:
+  - id: CreateFleetMetric
+    intent: Create a fleet metric
+    question: How do I create a fleet metric that aggregates a search query over a period?
+  - id: DeleteFleetMetric
+    intent: Delete a fleet metric
+    question: Can I delete a fleet metric I no longer need?
+  - id: DescribeFleetMetric
+    intent: Get a fleet metric definition
+    question: What aggregation field and period does a given fleet metric use?
+  - id: UpdateFleetMetric
+    intent: Update a fleet metric
+    question: Can I change the aggregation field of an existing fleet metric?
+  - id: ListFleetMetrics
+    intent: List fleet metrics
+    question: Which fleet metrics have I defined?
+  phrasing_ops: 5
   slug: amazon-iot-core-fleet-metric-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Fleet Metrics API from Amazon IoT Core — 1 operation(s) for fleet metrics.
   name: Amazon IoT Core Fleet Metrics API
+  phrasing_intents:
+  - id: ListFleetMetrics
+    intent: List fleet metrics
+    question: What fleet metrics are available for my IoT devices?
+  phrasing_ops: 1
   slug: amazon-iot-core-fleet-metrics-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Indexing API from Amazon IoT Core — 1 operation(s) for indexing.
   name: Amazon IoT Core Indexing API
+  phrasing_intents:
+  - id: GetIndexingConfiguration
+    intent: Get the thing indexing configuration
+    question: What thing indexing configuration is my IoT Core account using?
+  - id: UpdateIndexingConfiguration
+    intent: Update the thing indexing configuration
+    question: How do I change which thing types are indexed?
+  phrasing_ops: 2
   slug: amazon-iot-core-indexing-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Indices API from Amazon IoT Core — 7 operation(s) for indices.
   name: Amazon IoT Core Indices API
+  phrasing_intents:
+  - id: DescribeIndex
+    intent: Describe an IoT search index
+    question: What is the schema of a search index in AWS IoT Core?
+  - id: GetBucketsAggregation
+    intent: Bucket IoT index data into ranges
+    question: How do I group IoT index values into percentile buckets?
+  - id: GetCardinality
+    intent: Count unique values in an IoT index
+    question: How many unique values match a query in an IoT index?
+  - id: GetPercentiles
+    intent: Get percentile groupings for IoT index values
+    question: What value separates the lowest 25% of IoT index values from the rest?
+  - id: GetStatistics
+    intent: Get count, average and sum for IoT index values
+    question: What is the average value of a field across all indexed IoT things?
+  - id: ListIndices
+    intent: List IoT search indices
+    question: Which search indices exist in my IoT Core account?
+  - id: SearchIndex
+    intent: Search IoT Core device data
+    question: Which IoT devices match a search query?
+  phrasing_ops: 7
   slug: amazon-iot-core-indices-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Job Templates API from Amazon IoT Core — 2 operation(s) for job templates.
   name: Amazon IoT Core Job Templates API
+  phrasing_intents:
+  - id: CreateJobTemplate
+    intent: Create a job template
+    question: How do I create a template for over-the-air firmware updates?
+  - id: DeleteJobTemplate
+    intent: Delete a job template
+    question: How do I remove a job template I no longer use?
+  - id: DescribeJobTemplate
+    intent: Get a job template
+    question: What does a particular job template contain?
+  - id: ListJobTemplates
+    intent: List job templates
+    question: Which job templates exist in my account?
+  phrasing_ops: 4
   slug: amazon-iot-core-job-templates-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Jobs API from Amazon IoT Core — 6 operation(s) for jobs.
   name: Amazon IoT Core Jobs API
+  phrasing_intents:
+  - id: CreateJob
+    intent: Create an IoT job
+    question: How do I send a firmware update to a group of devices?
+  - id: DeleteJob
+    intent: Delete an IoT job
+    question: How do I delete a job and its executions?
+  - id: DescribeJob
+    intent: Describe an IoT job
+    question: What is the status of a job I created for my devices?
+  - id: UpdateJob
+    intent: Update an IoT job
+    question: Can I change the description or rollout settings of an existing job?
+  - id: DescribeJobExecution
+    intent: Describe a job execution on a device
+    question: What is the status of a job execution on a specific device?
+  - id: UpdateJobExecution
+    intent: Update a job execution on a device
+    question: How do I mark a job execution on a device as failed?
+  - id: ListJobExecutionsForThing
+    intent: List job executions for a device
+    question: Which jobs are running on a particular device?
+  - id: ListJobs
+    intent: List IoT jobs
+    question: What jobs are currently running across my fleet?
+  phrasing_ops: 13
   slug: amazon-iot-core-jobs-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Keys And Certificate API from Amazon IoT Core — 1 operation(s) for keys and certificate.
   name: Amazon IoT Core Keys And Certificate API
+  phrasing_intents:
+  - id: CreateKeysAndCertificate
+    intent: Create a certificate and key pair
+    question: How do I get a certificate and private key for a device to connect to IoT Core?
+  phrasing_ops: 1
   slug: amazon-iot-core-keys-and-certificate-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Managed Job Templates API from Amazon IoT Core — 2 operation(s) for managed job templates.
   name: Amazon IoT Core Managed Job Templates API
+  phrasing_intents:
+  - id: DescribeManagedJobTemplate
+    intent: Get a managed job template
+    question: What does a managed job template contain?
+  - id: ListManagedJobTemplates
+    intent: List managed job templates
+    question: Which managed job templates exist?
+  phrasing_ops: 2
   slug: amazon-iot-core-managed-job-templates-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Mitigationactions API from Amazon IoT Core — 2 operation(s) for mitigationactions.
   name: Amazon IoT Core Mitigationactions API
+  phrasing_intents:
+  - id: CreateMitigationAction
+    intent: Define a mitigation action
+    question: How do I define a new IoT security mitigation action?
+  - id: DeleteMitigationAction
+    intent: Delete a mitigation action
+    question: How do I remove a mitigation action I no longer use?
+  - id: DescribeMitigationAction
+    intent: Get a defined mitigation action
+    question: What does a specific IoT security mitigation action do?
+  - id: UpdateMitigationAction
+    intent: Update a mitigation action
+    question: Can I change the role a mitigation action uses?
+  - id: ListMitigationActions
+    intent: List mitigation actions
+    question: Which mitigation actions are defined in my account?
+  phrasing_ops: 5
   slug: amazon-iot-core-mitigationactions-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Policies API from Amazon IoT Core — 4 operation(s) for policies.
   name: Amazon IoT Core Policies API
+  phrasing_intents:
+  - id: CreatePolicy
+    intent: Create an IoT policy
+    question: How do I create a new IoT policy with a JSON document?
+  - id: DeletePolicy
+    intent: Delete an IoT policy
+    question: How do I delete an IoT policy?
+  - id: GetPolicy
+    intent: Get an IoT policy and its default version
+    question: What does a given IoT policy allow, and which version is its default?
+  - id: ListPolicies
+    intent: List IoT policies
+    question: Which IoT policies exist in my account?
+  - id: CreatePolicyVersion
+    intent: Create a new version of an IoT policy
+    question: How do I add a new version to an existing IoT policy?
+  - id: ListPolicyVersions
+    intent: List versions of an IoT policy
+    question: What versions exist for a given IoT policy?
+  - id: DeletePolicyVersion
+    intent: Delete a non-default IoT policy version
+    question: How do I delete an old version of an IoT policy?
+  - id: GetPolicyVersion
+    intent: Get one version of an IoT policy
+    question: What does a specific version of an IoT policy look like?
+  phrasing_ops: 9
   slug: amazon-iot-core-policies-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Policy Targets API from Amazon IoT Core — 1 operation(s) for policy targets.
   name: Amazon IoT Core Policy Targets API
+  phrasing_intents:
+  - id: ListTargetsForPolicy
+    intent: List the things a policy applies to
+    question: Which things is a given IoT policy attached to?
+  phrasing_ops: 1
   slug: amazon-iot-core-policy-targets-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Principal Policies API from Amazon IoT Core — 1 operation(s) for principal policies.
   name: Amazon IoT Core Principal Policies API
+  phrasing_intents:
+  - id: AttachPrincipalPolicy
+    intent: Attach a policy to a principal (deprecated)
+    question: How do I attach a policy to a certificate using the deprecated principal-policies endpoint?
+  - id: DetachPrincipalPolicy
+    intent: Detach a policy from a principal (deprecated)
+    question: How do I detach a policy from a certificate with the deprecated principal-policies endpoint?
+  - id: ListPrincipalPolicies
+    intent: List policies on a principal (deprecated)
+    question: Which policies are attached to a certificate using the deprecated principal-policies endpoint?
+  phrasing_ops: 3
   slug: amazon-iot-core-principal-policies-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Principals API from Amazon IoT Core — 1 operation(s) for principals.
   name: Amazon IoT Core Principals API
+  phrasing_intents:
+  - id: AttachThingPrincipal
+    intent: Attach a principal to a thing
+    question: How do I attach a certificate to a thing?
+  - id: DetachThingPrincipal
+    intent: Detach a principal from a thing
+    question: How do I detach a certificate from a thing?
+  - id: ListThingPrincipals
+    intent: List principals attached to a thing
+    question: Which X.509 certificates or Cognito identities are attached to a thing?
+  - id: ListPrincipalThings
+    intent: List things a principal is attached to
+    question: Which things is a given certificate attached to?
+  - id: ListPrincipalThingsV2
+    intent: List things associated with a principal
+    question: Which IoT things is a given X.509 certificate or Cognito ID attached to?
+  phrasing_ops: 5
   slug: amazon-iot-core-principals-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Provisioning Templates API from Amazon IoT Core — 5 operation(s) for provisioning templates.
   name: Amazon IoT Core Provisioning Templates API
+  phrasing_intents:
+  - id: CreateProvisioningTemplate
+    intent: Create a fleet provisioning template
+    question: How do I create a template that provisions new IoT devices?
+  - id: ListProvisioningTemplates
+    intent: List fleet provisioning templates
+    question: Which fleet provisioning templates exist in my AWS account?
+  - id: DeleteProvisioningTemplate
+    intent: Delete a fleet provisioning template
+    question: How do I delete a provisioning template I no longer need?
+  - id: DescribeProvisioningTemplate
+    intent: Get a fleet provisioning template
+    question: What role and body does a provisioning template use?
+  - id: UpdateProvisioningTemplate
+    intent: Update a fleet provisioning template
+    question: Can I change the role or description of an existing provisioning template?
+  - id: CreateProvisioningTemplateVersion
+    intent: Add a version to a provisioning template
+    question: How do I add a new version to an existing fleet provisioning template?
+  - id: ListProvisioningTemplateVersions
+    intent: List versions of a provisioning template
+    question: What versions exist for a fleet provisioning template?
+  - id: DeleteProvisioningTemplateVersion
+    intent: Delete a provisioning template version
+    question: How do I remove an old version from a fleet provisioning template?
+  phrasing_ops: 10
   slug: amazon-iot-core-provisioning-templates-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Registrationcode API from Amazon IoT Core — 1 operation(s) for registrationcode.
   name: Amazon IoT Core Registrationcode API
+  phrasing_intents:
+  - id: DeleteRegistrationCode
+    intent: Delete a CA certificate registration code
+    question: How do I delete a CA certificate registration code I no longer need?
+  - id: GetRegistrationCode
+    intent: Get a CA certificate registration code
+    question: How do I get a registration code to register a CA certificate with IoT?
+  phrasing_ops: 2
   slug: amazon-iot-core-registrationcode-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Reject Certificate Transfer API from Amazon IoT Core — 1 operation(s) for reject certificate transfer.
   name: Amazon IoT Core Reject Certificate Transfer API
+  phrasing_intents:
+  - id: RejectCertificateTransfer
+    intent: Reject a pending certificate transfer
+    question: Can I reject a certificate transfer I was offered?
+  phrasing_ops: 1
   slug: amazon-iot-core-reject-certificate-transfer-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Role Aliases API from Amazon IoT Core — 2 operation(s) for role aliases.
   name: Amazon IoT Core Role Aliases API
+  phrasing_intents:
+  - id: CreateRoleAlias
+    intent: Create an IoT role alias
+    question: How do I let devices authenticate with a temporary role through an alias?
+  - id: DeleteRoleAlias
+    intent: Delete an IoT role alias
+    question: How do I remove a role alias I no longer use?
+  - id: DescribeRoleAlias
+    intent: Describe an IoT role alias
+    question: Which IAM role does a given role alias point to?
+  - id: UpdateRoleAlias
+    intent: Update an IoT role alias
+    question: Can I change the IAM role a role alias points to?
+  - id: ListRoleAliases
+    intent: List IoT role aliases
+    question: Which role aliases exist in my account?
+  phrasing_ops: 5
   slug: amazon-iot-core-role-aliases-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Rules API from Amazon IoT Core — 4 operation(s) for rules.
   name: Amazon IoT Core Rules API
+  phrasing_intents:
+  - id: CreateTopicRule
+    intent: Create an IoT topic rule
+    question: How do I route messages from a topic to an action with SQL?
+  - id: DeleteTopicRule
+    intent: Delete an IoT topic rule
+    question: Can I remove a topic rule I no longer need?
+  - id: GetTopicRule
+    intent: Get an IoT topic rule
+    question: What SQL does a specific IoT topic rule use?
+  - id: ReplaceTopicRule
+    intent: Replace an IoT topic rule
+    question: How do I change the SQL or actions of an existing rule?
+  - id: ListTopicRules
+    intent: List IoT topic rules
+    question: Which IoT rules are currently disabled?
+  - id: DisableTopicRule
+    intent: Disable an IoT topic rule
+    question: How do I stop a topic rule from running without deleting it?
+  - id: EnableTopicRule
+    intent: Enable an IoT topic rule
+    question: How do I turn a disabled topic rule back on?
+  phrasing_ops: 7
   slug: amazon-iot-core-rules-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Security Profile Behaviors API from Amazon IoT Core — 1 operation(s) for security profile behaviors.
   name: Amazon IoT Core Security Profile Behaviors API
+  phrasing_intents:
+  - id: ValidateSecurityProfileBehaviors
+    intent: Validate a security profile's behaviors
+    question: Can I check a security profile's behaviors for validity before saving it?
+  phrasing_ops: 1
   slug: amazon-iot-core-security-profile-behaviors-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Security Profiles API from Amazon IoT Core — 4 operation(s) for security profiles.
   name: Amazon IoT Core Security Profiles API
+  phrasing_intents:
+  - id: CreateSecurityProfile
+    intent: Create a Device Defender security profile
+    question: How do I create a security profile that alerts when a device violates a behavior?
+  - id: DeleteSecurityProfile
+    intent: Delete a Device Defender security profile
+    question: How do I delete a security profile I no longer use?
+  - id: DescribeSecurityProfile
+    intent: Get a Device Defender security profile
+    question: What behaviors and alert targets does a Device Defender security profile define?
+  - id: UpdateSecurityProfile
+    intent: Update a Device Defender security profile
+    question: How do I change the behaviors or alert targets on an existing security profile?
+  - id: ListSecurityProfiles
+    intent: List Device Defender security profiles
+    question: Which Device Defender security profiles have I created?
+  - id: AttachSecurityProfile
+    intent: Attach a security profile to a thing group
+    question: How do I attach a security profile to a thing group?
+  - id: DetachSecurityProfile
+    intent: Detach a security profile from a thing group
+    question: How do I detach a security profile from a thing group?
+  - id: ListTargetsForSecurityProfile
+    intent: List thing groups a security profile is attached to
+    question: Which thing groups is a given security profile attached to?
+  phrasing_ops: 8
   slug: amazon-iot-core-security-profiles-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: Operations for managing device shadows
   name: Amazon IoT Core Shadows API
+  phrasing_intents:
+  - id: DeleteThingShadow
+    intent: Delete a thing's shadow
+    question: How do I remove the shadow from a thing?
+  - id: GetThingShadow
+    intent: Get a thing's shadow
+    question: What does the current shadow of my IoT thing look like?
+  - id: UpdateThingShadow
+    intent: Update a thing's shadow
+    question: How do I send a new reported state to my IoT thing?
+  phrasing_ops: 3
   slug: amazon-iot-core-shadows-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Streams API from Amazon IoT Core — 2 operation(s) for streams.
   name: Amazon IoT Core Streams API
+  phrasing_intents:
+  - id: CreateStream
+    intent: Create a stream for delivering large files over MQTT
+    question: How do I stream large files from S3 to my devices over MQTT?
+  - id: DeleteStream
+    intent: Delete a file delivery stream
+    question: How do I delete a stream I no longer need?
+  - id: DescribeStream
+    intent: Get details of a file delivery stream
+    question: How do I see the files and role an IoT stream is using?
+  - id: UpdateStream
+    intent: Update a file delivery stream
+    question: Can I change the description or role of an existing stream?
+  - id: ListStreams
+    intent: List file delivery streams
+    question: Which streams exist in my account?
+  phrasing_ops: 5
   slug: amazon-iot-core-streams-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Tags API from Amazon IoT Core — 1 operation(s) for tags.
   name: Amazon IoT Core Tags API
+  phrasing_intents:
+  - id: ListTagsForResource
+    intent: List tags on an IoT Core resource
+    question: What tags are attached to an IoT Core thing or policy?
+  - id: TagResource
+    intent: Tag an IoT Core resource
+    question: How do I add tags to an IoT Core thing or policy?
+  - id: UntagResource
+    intent: Remove tags from an IoT Core resource
+    question: How do I remove tags from an IoT Core thing or policy?
+  - id: ListTagsForResource
+    intent: List tags on an IoT Device Advisor resource
+    question: What tags are on an IoT Device Advisor suite definition or run?
+  - id: TagResource
+    intent: Tag an IoT Device Advisor resource
+    question: How do I tag an IoT Device Advisor suite definition or run?
+  - id: UntagResource
+    intent: Remove tags from an IoT Device Advisor resource
+    question: How do I remove tags from an IoT Device Advisor suite definition or run?
+  - id: ListTagsForResource
+    intent: List tags on a resource via the IoT Core JSON target
+    question: Can I list tags on an IoT Core resource using the X-Amz-Target header?
+  phrasing_ops: 7
   slug: amazon-iot-core-tags-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Target Policies API from Amazon IoT Core — 1 operation(s) for target policies.
   name: Amazon IoT Core Target Policies API
+  phrasing_intents:
+  - id: AttachPolicy
+    intent: Attach a policy to a target
+    question: How do I attach a policy to a certificate or thing group?
+  - id: DetachPolicy
+    intent: Detach a policy from a target
+    question: How do I detach a policy from a certificate?
+  phrasing_ops: 2
   slug: amazon-iot-core-target-policies-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Test Authorization API from Amazon IoT Core — 1 operation(s) for test authorization.
   name: Amazon IoT Core Test Authorization API
+  phrasing_intents:
+  - id: TestAuthorization
+    intent: Test IoT authorization for a device
+    question: Is my device allowed to publish or subscribe on an MQTT topic over IoT Core?
+  phrasing_ops: 1
   slug: amazon-iot-core-test-authorization-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Thing Groups API from Amazon IoT Core — 6 operation(s) for thing groups.
   name: Amazon IoT Core Thing Groups API
+  phrasing_intents:
+  - id: AddThingToThingGroup
+    intent: Add a thing to a thing group
+    question: How do I put a device into a thing group?
+  - id: CreateThingGroup
+    intent: Create a thing group
+    question: How do I create a thing group?
+  - id: DeleteThingGroup
+    intent: Delete a thing group
+    question: How do I delete a thing group?
+  - id: DescribeThingGroup
+    intent: Describe a thing group
+    question: What does a thing group contain?
+  - id: UpdateThingGroup
+    intent: Update a thing group's properties
+    question: How do I change the properties of an existing thing group?
+  - id: ListThingGroups
+    intent: List thing groups
+    question: Which thing groups exist in my account?
+  - id: ListThingGroupsForThing
+    intent: List thing groups a thing belongs to
+    question: Which thing groups is a particular thing in?
+  - id: RemoveThingFromThingGroup
+    intent: Remove a thing from a thing group
+    question: How do I take a device out of a thing group?
+  phrasing_ops: 10
   slug: amazon-iot-core-thing-groups-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Thing Registration Tasks API from Amazon IoT Core — 4 operation(s) for thing registration tasks.
   name: Amazon IoT Core Thing Registration Tasks API
+  phrasing_intents:
+  - id: DescribeThingRegistrationTask
+    intent: Get a bulk thing provisioning task
+    question: How do I check the status of a bulk thing provisioning task?
+  - id: ListThingRegistrationTasks
+    intent: List bulk thing provisioning tasks
+    question: Which bulk device provisioning tasks have I started?
+  - id: StartThingRegistrationTask
+    intent: Start a bulk thing provisioning task
+    question: How do I provision many devices at once from an input file?
+  - id: StopThingRegistrationTask
+    intent: Cancel a bulk thing provisioning task
+    question: Can I stop a bulk device provisioning task that is still running?
+  - id: ListThingRegistrationTaskReports
+    intent: Get reports from a provisioning task
+    question: Where can I see the success and failure reports for a bulk registration task?
+  phrasing_ops: 5
   slug: amazon-iot-core-thing-registration-tasks-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Thing Types API from Amazon IoT Core — 3 operation(s) for thing types.
   name: Amazon IoT Core Thing Types API
+  phrasing_intents:
+  - id: CreateThingType
+    intent: Create a thing type
+    question: How do I define a new thing type for my IoT devices?
+  - id: DeleteThingType
+    intent: Delete a thing type
+    question: Can I delete a thing type that still has things using it?
+  - id: DescribeThingType
+    intent: Get a thing type's definition
+    question: What properties does a thing type have?
+  - id: UpdateThingType
+    intent: Update a thing type's properties
+    question: Can I change the properties of an existing thing type?
+  - id: ListThingTypes
+    intent: List thing types
+    question: Which thing types exist in my account?
+  - id: DeprecateThingType
+    intent: Deprecate a thing type
+    question: How do I stop new things from being created with a thing type?
+  phrasing_ops: 6
   slug: amazon-iot-core-thing-types-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Things API from Amazon IoT Core — 9 operation(s) for things.
   name: Amazon IoT Core Things API
+  phrasing_intents:
+  - id: CreateThing
+    intent: Create a thing in the registry
+    question: How do I register a new device as a thing in IoT Core?
+  - id: DeleteThing
+    intent: Delete a thing
+    question: How do I remove a thing from the registry?
+  - id: DescribeThing
+    intent: Get information about a thing
+    question: What attributes and type does a particular thing have?
+  - id: UpdateThing
+    intent: Update a thing's attributes or type
+    question: Can I change a thing's type or attributes after it's created?
+  - id: ListJobExecutionsForJob
+    intent: List job executions for a job
+    question: Which devices have run a particular job?
+  - id: ListThings
+    intent: List things in the registry
+    question: Which things are registered in my IoT Core registry?
+  - id: RegisterThing
+    intent: Provision a thing from a template
+    question: How do I provision a new device into the registry using a provisioning template?
+  - id: ListThingsInBillingGroup
+    intent: List things in a billing group
+    question: Which things belong to a given billing group?
+  phrasing_ops: 21
   slug: amazon-iot-core-things-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Transfer Certificate API from Amazon IoT Core — 1 operation(s) for transfer certificate.
   name: Amazon IoT Core Transfer Certificate API
+  phrasing_intents:
+  - id: TransferCertificate
+    intent: Transfer a certificate to another AWS account
+    question: How do I transfer an IoT certificate to another AWS account?
+  phrasing_ops: 1
   slug: amazon-iot-core-transfer-certificate-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Untag API from Amazon IoT Core — 1 operation(s) for untag.
   name: Amazon IoT Core Untag API
+  phrasing_intents:
+  - id: UntagResource
+    intent: Remove tags from an IoT resource
+    question: How do I remove metadata tags from an IoT Core thing or policy?
+  phrasing_ops: 1
   slug: amazon-iot-core-untag-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Violations API from Amazon IoT Core — 1 operation(s) for violations.
   name: Amazon IoT Core Violations API
+  phrasing_intents:
+  - id: PutVerificationStateOnViolation
+    intent: Verify a security violation
+    question: How do I mark a detected security violation as verified?
+  phrasing_ops: 1
   slug: amazon-iot-core-violations-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Metric Values API from Amazon IoT Core — 1 operation(s) for metric values.
   name: Amazon IoT Core Metric Values API
+  phrasing_intents:
+  - id: ListMetricValues
+    intent: List metric values for a thing
+    question: How do I see the values a thing reported for a security profile metric?
+  phrasing_ops: 1
   slug: amazon-iot-core-metric-values-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Policy Principals API from Amazon IoT Core — 1 operation(s) for policy principals.
   name: Amazon IoT Core Policy Principals API
+  phrasing_intents:
+  - id: ListPolicyPrincipals
+    intent: List principals attached to a policy
+    question: Which principals are attached to a given policy?
+  phrasing_ops: 1
   slug: amazon-iot-core-policy-principals-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Security Profiles For Target API from Amazon IoT Core — 1 operation(s) for security profiles for target.
   name: Amazon IoT Core Security Profiles For Target API
+  phrasing_intents:
+  - id: ListSecurityProfilesForTarget
+    intent: List security profiles attached to a thing group
+    question: Which Device Defender security profiles are attached to a thing group?
+  phrasing_ops: 1
   slug: amazon-iot-core-security-profiles-for-target-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Violation Events API from Amazon IoT Core — 1 operation(s) for violation events.
   name: Amazon IoT Core Violation Events API
+  phrasing_intents:
+  - id: ListViolationEvents
+    intent: List IoT security profile violations
+    question: Which devices violated their security profiles last week?
+  phrasing_ops: 1
   slug: amazon-iot-core-violation-events-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Iot Core Certificate Providers API from Amazon IoT Core — 2 operation(s) for iot core certificate providers.
   name: Amazon IoT Core Iot Core Certificate Providers API
+  phrasing_intents:
+  - id: CreateCertificateProvider
+    intent: Create a certificate provider
+    question: How do I customize certificate signing for fleet provisioning with a Lambda function?
+  - id: DeleteCertificateProvider
+    intent: Delete a certificate provider
+    question: What happens to fleet provisioning if I delete a certificate provider?
+  - id: DescribeCertificateProvider
+    intent: Describe an IoT certificate provider
+    question: Which Lambda function is a certificate provider using to sign certificates?
+  - id: UpdateCertificateProvider
+    intent: Update a certificate provider
+    question: Can I change the Lambda function a certificate provider uses?
+  - id: ListCertificateProviders
+    intent: List certificate providers
+    question: Which certificate providers exist in my account?
+  phrasing_ops: 5
   slug: amazon-iot-core-certificate-providers-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Iot Core Command Executions API from Amazon IoT Core — 2 operation(s) for iot core command executions.
   name: Amazon IoT Core Iot Core Command Executions API
+  phrasing_intents:
+  - id: DeleteCommandExecution
+    intent: Delete a finished command execution
+    question: Can I remove a command execution from my account once it's done?
+  - id: GetCommandExecution
+    intent: Get one command execution on a device
+    question: How do I see the result of a command I sent to a device?
+  - id: ListCommandExecutions
+    intent: List command executions on a device
+    question: Which commands have been sent to a device and what state are they in?
+  phrasing_ops: 3
   slug: amazon-iot-core-command-executions-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Iot Core Commands API from Amazon IoT Core — 2 operation(s) for iot core commands.
   name: Amazon IoT Core Iot Core Commands API
+  phrasing_intents:
+  - id: CreateCommand
+    intent: Create a reusable command for devices
+    question: How do I create a command that can be sent to many devices at once?
+  - id: DeleteCommand
+    intent: Delete a command
+    question: How do I delete a command I no longer send to devices?
+  - id: GetCommand
+    intent: Get an IoT command
+    question: How do I see the details of a command I sent to devices?
+  - id: UpdateCommand
+    intent: Update a command or deprecate it
+    question: How do I rename a command or mark it as deprecated?
+  - id: ListCommands
+    intent: List IoT commands
+    question: Which commands have I created for my devices?
+  phrasing_ops: 5
   slug: amazon-iot-core-commands-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Iot Core Operations API from Amazon IoT Core — 13 operation(s) for iot core operations.
   name: Amazon IoT Core Iot Core Operations API
+  phrasing_intents:
+  - id: DeleteV2LoggingLevel
+    intent: Remove a logging level for a resource
+    question: How do I stop logging for a specific thing group?
+  - id: ListV2LoggingLevels
+    intent: List IoT Core logging levels
+    question: What logging level is set for my IoT Core thing groups?
+  - id: SetV2LoggingLevel
+    intent: Set a logging level for a resource
+    question: How do I turn on debug logging for my IoT Core thing groups?
+  - id: GetV2LoggingOptions
+    intent: Get IoT Core logging options
+    question: Which event types does IoT Core's event-based logging support?
+  - id: SetV2LoggingOptions
+    intent: Set IoT Core logging options
+    question: How do I change the default log level for my IoT Core account?
+  - id: CloseTunnel
+    intent: Close an IoT Secure Tunnel
+    question: How do I close a secure tunnel and stop data transmission?
+  - id: OpenTunnel
+    intent: Open an IoT Secure Tunnel
+    question: How do I create a new secure tunnel for my device?
+  - id: AssociateSbomWithPackageVersion
+    intent: Attach an SBOM to a package version
+    question: How do I attach a software bill of materials to a package version?
+  phrasing_ops: 52
   slug: amazon-iot-core-operations-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Iot Core Packages API from Amazon IoT Core — 2 operation(s) for iot core packages.
   name: Amazon IoT Core Iot Core Packages API
+  phrasing_intents:
+  - id: CreatePackage
+    intent: Create an IoT software package
+    question: How do I create a new software package for my IoT fleet?
+  - id: DeletePackage
+    intent: Delete a package version
+    question: How do I remove a version from a software package?
+  - id: GetPackage
+    intent: Get an IoT software package
+    question: What does a specific IoT software package contain?
+  - id: UpdatePackage
+    intent: Update a software package
+    question: How do I change the default version of an IoT software package?
+  - id: ListPackages
+    intent: List IoT software packages
+    question: Which software packages exist in my account?
+  phrasing_ops: 5
   slug: amazon-iot-core-packages-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Iot Core Versions API from Amazon IoT Core — 2 operation(s) for iot core versions.
   name: Amazon IoT Core Iot Core Versions API
+  phrasing_intents:
+  - id: CreatePackageVersion
+    intent: Create a version of a software package
+    question: How do I add a new version to an IoT software package?
+  - id: DeletePackageVersion
+    intent: Delete a software package version
+    question: How do I remove an old version from a software package?
+  - id: GetPackageVersion
+    intent: Get a software package version
+    question: What does a specific version of a software package contain?
+  - id: UpdatePackageVersion
+    intent: Update a software package version
+    question: Can I change the description or attributes of a package version?
+  - id: CreatePolicyVersion
+    intent: Create a version of an IoT policy
+    question: How do I add a new version to an existing IoT policy?
+  - id: ListPolicyVersions
+    intent: List versions of an IoT policy
+    question: Which versions exist for a given IoT policy?
+  - id: CreateProvisioningTemplateVersion
+    intent: Create a version of a provisioning template
+    question: How do I add a new version to a fleet provisioning template?
+  - id: ListProvisioningTemplateVersions
+    intent: List versions of a provisioning template
+    question: What versions of a fleet provisioning template exist?
+  phrasing_ops: 14
   slug: amazon-iot-core-versions-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Iot Core Data API from Amazon IoT Core — 2 operation(s) for iot core data.
   name: Amazon IoT Core Iot Core Data API
+  phrasing_intents:
+  - id: DeleteQueuedMessages
+    intent: Clear downlink messages from a device
+    question: How do I clear the downlink queue for a device?
+  - id: ListQueuedMessages
+    intent: List downlink messages queued for a device
+    question: What messages are waiting to be sent to my LoRaWAN device?
+  - id: SendDataToWirelessDevice
+    intent: Send data to a wireless device
+    question: How do I send an application data frame to a LoRaWAN device?
+  - id: SendDataToMulticastGroup
+    intent: Send data to a multicast group
+    question: How do I send a message to every device in a multicast group?
+  phrasing_ops: 4
   slug: amazon-iot-core-data-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Iot Core Device Profiles API from Amazon IoT Core — 2 operation(s) for iot core device profiles.
   name: Amazon IoT Core Iot Core Device Profiles API
+  phrasing_intents:
+  - id: CreateDeviceProfile
+    intent: Create a device profile
+    question: How do I create a device profile for a LoRaWAN device?
+  - id: ListDeviceProfiles
+    intent: List device profiles
+    question: Which device profiles are registered to my account?
+  - id: DeleteDeviceProfile
+    intent: Delete a device profile
+    question: How do I delete a device profile?
+  - id: GetDeviceProfile
+    intent: Get a device profile
+    question: What settings does a particular device profile have?
+  phrasing_ops: 4
   slug: amazon-iot-core-device-profiles-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Iot Core Fuota Tasks API from Amazon IoT Core — 2 operation(s) for iot core fuota tasks.
   name: Amazon IoT Core Iot Core Fuota Tasks API
+  phrasing_intents:
+  - id: CreateFuotaTask
+    intent: Create a FUOTA task
+    question: How do I push a new firmware image over the air to my devices?
+  - id: ListFuotaTasks
+    intent: List over-the-air firmware update tasks
+    question: Which FUOTA tasks are registered to my account?
+  - id: DeleteFuotaTask
+    intent: Delete a FUOTA task
+    question: Can I delete a FUOTA task I no longer need?
+  - id: GetFuotaTask
+    intent: Get a FUOTA task
+    question: What firmware image and role does a particular FUOTA task use?
+  - id: StartFuotaTask
+    intent: Start a FUOTA task
+    question: How do I kick off an over-the-air firmware update task?
+  - id: UpdateFuotaTask
+    intent: Update a FUOTA task
+    question: Can I change the firmware image on a FUOTA task after creating it?
+  phrasing_ops: 6
   slug: amazon-iot-core-fuota-tasks-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Iot Core Log Levels API from Amazon IoT Core — 2 operation(s) for iot core log levels.
   name: Amazon IoT Core Iot Core Log Levels API
+  phrasing_intents:
+  - id: GetLogLevelsByResourceTypes
+    intent: Get default and per-resource log levels
+    question: What log level is set for wireless devices across my account?
+  - id: ResetAllResourceLogLevels
+    intent: Reset all resource log level overrides
+    question: How do I clear every log level override I set?
+  - id: UpdateLogLevelsByResourceTypes
+    intent: Set default and per-resource log levels
+    question: How do I raise the log level for all wireless devices?
+  - id: GetResourceLogLevel
+    intent: Get a resource's log level override
+    question: What log level override is set for a specific wireless device?
+  - id: PutResourceLogLevel
+    intent: Set a resource's log level override
+    question: How do I turn up logging for one wireless gateway?
+  - id: ResetResourceLogLevel
+    intent: Remove a resource's log level override
+    question: How do I remove the log level override on one device?
+  phrasing_ops: 6
   slug: amazon-iot-core-log-levels-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Iot Core Multicast Groups API from Amazon IoT Core — 4 operation(s) for iot core multicast groups.
   name: Amazon IoT Core Iot Core Multicast Groups API
+  phrasing_intents:
+  - id: AssociateMulticastGroupWithFuotaTask
+    intent: Associate a multicast group with a FUOTA task
+    question: How do I send a multicast session to a FUOTA task?
+  - id: CreateMulticastGroup
+    intent: Create a multicast group
+    question: How do I create a multicast group for a multicast session?
+  - id: ListMulticastGroups
+    intent: List multicast groups
+    question: Which multicast groups exist in my account?
+  - id: DeleteMulticastGroup
+    intent: Delete a multicast group
+    question: Can I delete a multicast group that is still in use by a FUOTA task?
+  - id: GetMulticastGroup
+    intent: Get a multicast group
+    question: What LoRaWAN settings does a multicast group have?
+  - id: UpdateMulticastGroup
+    intent: Update a multicast group
+    question: Can I change the description of an existing multicast group?
+  - id: DisassociateMulticastGroupFromFuotaTask
+    intent: Disassociate a multicast group from a FUOTA task
+    question: How do I stop a multicast session from a FUOTA task?
+  - id: ListMulticastGroupsByFuotaTask
+    intent: List multicast groups attached to a FUOTA task
+    question: Which multicast groups are attached to a FUOTA task?
+  phrasing_ops: 8
   slug: amazon-iot-core-multicast-groups-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Iot Core Network Analyzer Configurations API from Amazon IoT Core — 2 operation(s) for iot core network analyzer configurations.
   name: Amazon IoT Core Iot Core Network Analyzer Configurations API
+  phrasing_intents:
+  - id: CreateNetworkAnalyzerConfiguration
+    intent: Create a network analyzer configuration
+    question: How do I start tracing network traffic for my wireless devices?
+  - id: ListNetworkAnalyzerConfigurations
+    intent: List network analyzer configurations
+    question: Which network analyzer configurations exist for my LoRaWAN network?
+  - id: DeleteNetworkAnalyzerConfiguration
+    intent: Delete a network analyzer configuration
+    question: How do I stop tracing for a network analyzer configuration?
+  - id: GetNetworkAnalyzerConfiguration
+    intent: Get a network analyzer configuration
+    question: What trace content does a specific network analyzer configuration use?
+  - id: UpdateNetworkAnalyzerConfiguration
+    intent: Update a network analyzer configuration
+    question: How do I add wireless devices to an existing network analyzer configuration?
+  phrasing_ops: 5
   slug: amazon-iot-core-network-analyzer-configurations-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Iot Core Partner Accounts API from Amazon IoT Core — 2 operation(s) for iot core partner accounts.
   name: Amazon IoT Core Iot Core Partner Accounts API
+  phrasing_intents:
+  - id: AssociateAwsAccountWithPartnerAccount
+    intent: Link a partner account to my AWS account
+    question: How do I associate a partner account with my AWS account?
+  - id: ListPartnerAccounts
+    intent: List partner accounts
+    question: Which partner accounts are linked to my AWS account?
+  - id: DisassociateAwsAccountFromPartnerAccount
+    intent: Unlink a partner account
+    question: How do I unlink a partner account from my AWS account?
+  - id: GetPartnerAccount
+    intent: Get a partner account
+    question: What is configured on a partner account?
+  - id: UpdatePartnerAccount
+    intent: Update a partner account
+    question: How do I change the settings of a partner account?
+  phrasing_ops: 5
   slug: amazon-iot-core-partner-accounts-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Iot Core Position Configurations API from Amazon IoT Core — 2 operation(s) for iot core position configurations.
   name: Amazon IoT Core Iot Core Position Configurations API
+  phrasing_intents:
+  - id: GetPositionConfiguration
+    intent: Get a device's position configuration
+    question: How do I get the position configuration for a device?
+  - id: PutPositionConfiguration
+    intent: Set a device's position configuration
+    question: How do I set a device's position configuration?
+  - id: ListPositionConfigurations
+    intent: List position configurations
+    question: Which positioning solvers are configured for my devices?
+  phrasing_ops: 3
   slug: amazon-iot-core-position-configurations-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Iot Core Service Profiles API from Amazon IoT Core — 2 operation(s) for iot core service profiles.
   name: Amazon IoT Core Iot Core Service Profiles API
+  phrasing_intents:
+  - id: CreateServiceProfile
+    intent: Create a service profile
+    question: How do I create a service profile for my LoRaWAN devices?
+  - id: ListServiceProfiles
+    intent: List service profiles
+    question: Which service profiles are registered to my AWS account?
+  - id: DeleteServiceProfile
+    intent: Delete a service profile
+    question: How do I delete a service profile I no longer use?
+  - id: GetServiceProfile
+    intent: Get a service profile
+    question: What LoRaWAN settings does a service profile use?
+  phrasing_ops: 4
   slug: amazon-iot-core-service-profiles-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Iot Core Session API from Amazon IoT Core — 1 operation(s) for iot core session.
   name: Amazon IoT Core Iot Core Session API
+  phrasing_intents:
+  - id: CancelMulticastGroupSession
+    intent: Cancel a multicast group session
+    question: How do I cancel a multicast session that is still running?
+  - id: GetMulticastGroupSession
+    intent: Get a multicast group's session
+    question: What is the current session state of a multicast group?
+  - id: StartMulticastGroupSession
+    intent: Start a multicast group session
+    question: How do I start a multicast session for a multicast group?
+  phrasing_ops: 3
   slug: amazon-iot-core-session-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Iot Core Suitedefinitions API from Amazon IoT Core — 2 operation(s) for iot core suitedefinitions.
   name: Amazon IoT Core Iot Core Suitedefinitions API
+  phrasing_intents:
+  - id: CreateSuiteDefinition
+    intent: Create a Device Advisor test suite
+    question: How do I create a new Device Advisor test suite?
+  - id: ListSuiteDefinitions
+    intent: List Device Advisor test suites
+    question: Which Device Advisor test suites have I created?
+  - id: DeleteSuiteDefinition
+    intent: Delete a Device Advisor test suite
+    question: How do I delete a Device Advisor test suite?
+  - id: GetSuiteDefinition
+    intent: Get a Device Advisor test suite
+    question: What configuration does a specific Device Advisor test suite have?
+  - id: UpdateSuiteDefinition
+    intent: Update a Device Advisor test suite
+    question: How do I change the configuration of an existing Device Advisor test suite?
+  phrasing_ops: 5
   slug: amazon-iot-core-suitedefinitions-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Iot Core Suiteruns API from Amazon IoT Core — 3 operation(s) for iot core suiteruns.
   name: Amazon IoT Core Iot Core Suiteruns API
+  phrasing_intents:
+  - id: GetSuiteRun
+    intent: Get a Device Advisor suite run
+    question: How do I check the result of a Device Advisor test suite run?
+  - id: ListSuiteRuns
+    intent: List Device Advisor suite runs
+    question: Which Device Advisor test runs have been run on a suite definition?
+  - id: StartSuiteRun
+    intent: Start a Device Advisor suite run
+    question: How do I kick off a Device Advisor test suite run?
+  phrasing_ops: 3
   slug: amazon-iot-core-suiteruns-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Iot Core Tasks API from Amazon IoT Core — 1 operation(s) for iot core tasks.
   name: Amazon IoT Core Iot Core Tasks API
+  phrasing_intents:
+  - id: CreateWirelessGatewayTask
+    intent: Schedule a task on a wireless gateway
+    question: How do I schedule a firmware update task on a wireless gateway?
+  - id: DeleteWirelessGatewayTask
+    intent: Delete a wireless gateway task
+    question: Can I remove a scheduled task from a wireless gateway?
+  - id: GetWirelessGatewayTask
+    intent: Get a wireless gateway task
+    question: What is the status of a scheduled task on my wireless gateway?
+  phrasing_ops: 3
   slug: amazon-iot-core-tasks-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Iot Core Wireless Device Import Task API from Amazon IoT Core — 2 operation(s) for iot core wireless device import task.
   name: Amazon IoT Core Iot Core Wireless Device Import Task API
+  phrasing_intents:
+  - id: DeleteWirelessDeviceImportTask
+    intent: Delete a Sidewalk device import task
+    question: Can I delete an import task I no longer need?
+  - id: GetWirelessDeviceImportTask
+    intent: Get a Sidewalk device import task
+    question: How do I check the status of a Sidewalk device import task?
+  - id: UpdateWirelessDeviceImportTask
+    intent: Add devices to an import task
+    question: How do I add more devices to an import task I already started?
+  - id: ListDevicesForWirelessDeviceImportTask
+    intent: List devices in an import task
+    question: Which devices in an import task are still pending onboarding?
+  - id: StartWirelessDeviceImportTask
+    intent: Start a Sidewalk device import task
+    question: How do I onboard Sidewalk devices in bulk from a CSV file?
+  - id: ListWirelessDeviceImportTasks
+    intent: List Sidewalk device import tasks
+    question: What import tasks have I started for Sidewalk devices?
+  phrasing_ops: 6
   slug: amazon-iot-core-wireless-device-import-task-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Iot Core Wireless Devices API from Amazon IoT Core — 5 operation(s) for iot core wireless devices.
   name: Amazon IoT Core Iot Core Wireless Devices API
+  phrasing_intents:
+  - id: AssociateWirelessDeviceWithFuotaTask
+    intent: Add a device to a FUOTA task
+    question: How do I push a firmware update to a device over a FUOTA task?
+  - id: AssociateWirelessDeviceWithMulticastGroup
+    intent: Add a device to a multicast group
+    question: How do I send a multicast message to a group of devices?
+  - id: CreateWirelessDevice
+    intent: Provision a new wireless device
+    question: How do I provision a new LoRaWAN device for over-the-air updates?
+  - id: ListWirelessDevices
+    intent: List registered wireless devices
+    question: Which wireless devices are registered to my account?
+  - id: DeleteWirelessDevice
+    intent: Delete a wireless device
+    question: How do I remove a wireless device I no longer use?
+  - id: UpdateWirelessDevice
+    intent: Update a wireless device
+    question: How do I rename a device or change its description?
+  - id: DisassociateWirelessDeviceFromFuotaTask
+    intent: Remove a device from a FUOTA task
+    question: How do I stop a device from receiving a FUOTA update?
+  - id: DisassociateWirelessDeviceFromMulticastGroup
+    intent: Remove a device from a multicast group
+    question: How do I stop a device from receiving multicast messages?
+  phrasing_ops: 9
   slug: amazon-iot-core-wireless-devices-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Iot Core Wireless Gateway Task Definitions API from Amazon IoT Core — 2 operation(s) for iot core wireless gateway task definitions.
   name: Amazon IoT Core Iot Core Wireless Gateway Task Definitions API
+  phrasing_intents:
+  - id: CreateWirelessGatewayTaskDefinition
+    intent: Create a wireless gateway task definition
+    question: How do I define a new task for my wireless gateways?
+  - id: ListWirelessGatewayTaskDefinitions
+    intent: List wireless gateway task definitions
+    question: Which task definitions are registered for my wireless gateways?
+  - id: DeleteWirelessGatewayTaskDefinition
+    intent: Delete a wireless gateway task definition
+    question: Can I delete a wireless gateway task definition I no longer use?
+  - id: GetWirelessGatewayTaskDefinition
+    intent: Get a wireless gateway task definition
+    question: What type and settings does a specific gateway task definition have?
+  phrasing_ops: 4
   slug: amazon-iot-core-wireless-gateway-task-definitions-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Iot Core Wireless Gateways API from Amazon IoT Core — 3 operation(s) for iot core wireless gateways.
   name: Amazon IoT Core Iot Core Wireless Gateways API
+  phrasing_intents:
+  - id: CreateWirelessGateway
+    intent: Provision a wireless gateway
+    question: How do I register a new LoRaWAN gateway?
+  - id: ListWirelessGateways
+    intent: List wireless gateways
+    question: Which LoRaWAN gateways are registered to my account?
+  - id: DeleteWirelessGateway
+    intent: Delete a wireless gateway
+    question: How do I remove a wireless gateway I no longer use?
+  - id: UpdateWirelessGateway
+    intent: Update a wireless gateway
+    question: How do I change the join EUI filters on an existing gateway?
+  - id: GetWirelessGateway
+    intent: Get a wireless gateway
+    question: What are the details of one of my wireless gateways?
+  phrasing_ops: 5
   slug: amazon-iot-core-wireless-gateways-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Domain Configurations API from Amazon IoT Core — 2 operation(s) for domain configurations.
   name: Amazon IoT Core Domain Configurations API
+  phrasing_intents:
+  - id: CreateDomainConfiguration
+    intent: Create a domain configuration
+    question: How do I create a new domain configuration for my IoT domain?
+  - id: DeleteDomainConfiguration
+    intent: Delete a domain configuration
+    question: How do I remove a domain configuration I no longer use?
+  - id: DescribeDomainConfiguration
+    intent: Get a domain configuration
+    question: What authentication type and TLS settings does a domain configuration use?
+  - id: UpdateDomainConfiguration
+    intent: Update a domain configuration
+    question: How do I change the authorizer or TLS settings on an IoT domain configuration?
+  - id: ListDomainConfigurations
+    intent: List domain configurations
+    question: Which domain configurations exist in my region?
+  phrasing_ops: 5
   slug: amazon-iot-core-domain-configurations-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The Logging Options API from Amazon IoT Core — 1 operation(s) for logging options.
   name: Amazon IoT Core Logging Options API
+  phrasing_intents:
+  - id: GetLoggingOptions
+    intent: Get the current IoT logging options
+    question: What logging options are currently set for my IoT Core account?
+  - id: SetLoggingOptions
+    intent: Set IoT logging options
+    question: How do I turn on logging for my IoT Core account?
+  phrasing_ops: 2
   slug: amazon-iot-core-logging-options-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The OTA Updates API from Amazon IoT Core — 2 operation(s) for ota updates.
   name: Amazon IoT Core OTA Updates API
+  phrasing_intents:
+  - id: CreateOTAUpdate
+    intent: Create an OTA update
+    question: How do I push a firmware update over the air to a group of devices?
+  - id: DeleteOTAUpdate
+    intent: Delete an OTA update
+    question: How do I remove an OTA update I no longer need?
+  - id: GetOTAUpdate
+    intent: Get an OTA update
+    question: What status is a particular OTA update in?
+  - id: ListOTAUpdates
+    intent: List OTA updates
+    question: Which over-the-air updates have I created?
+  phrasing_ops: 4
   slug: amazon-iot-core-ota-updates-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The V2 Logging Level API from Amazon IoT Core — 2 operation(s) for v2 logging level.
   name: Amazon IoT Core V2 Logging Level API
+  phrasing_intents:
+  - id: DeleteV2LoggingLevel
+    intent: Delete an IoT Core logging level
+    question: How do I reset the logging level for a thing group?
+  - id: ListV2LoggingLevels
+    intent: List IoT Core logging levels
+    question: How do I see the current logging levels for IoT Core things?
+  - id: SetV2LoggingLevel
+    intent: Set IoT Core logging level
+    question: How do I turn up logging for a thing group?
+  phrasing_ops: 3
   slug: amazon-iot-core-v2-logging-level-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
   description: The V2 Logging Options API from Amazon IoT Core — 1 operation(s) for v2 logging options.
   name: Amazon IoT Core V2 Logging Options API
+  phrasing_intents:
+  - id: GetV2LoggingOptions
+    intent: Get the IoT Core V2 logging options
+    question: What logging options are configured for my IoT Core account?
+  - id: SetV2LoggingOptions
+    intent: Set the IoT Core V2 logging options
+    question: How do I turn off all IoT Core logging?
+  phrasing_ops: 2
   slug: amazon-iot-core-v2-logging-options-api
 artifact_total: 1097
 asyncapis:
@@ -3739,7 +4983,7 @@ plans:
 - name: Amazon IoT Core Price Estimates
   plan_count: 0
   slug: amazon-iot-core-price-estimates
-random_paper: 11
+random_paper: 9
 rate_limits:
 - limit_count: 5
   name: Amazon IoT Core Rate Limits
@@ -3782,7 +5026,7 @@ rules:
   slug: amazon-iot-core-spectral-rules
 score:
   band: exemplar
-  composite: 73.0
+  composite: 72.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -3797,22 +5041,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 70.63
+    base: 70.36
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 72.96
+    uncapped: 72.68
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 41
     catalog_earned: 87.0
     catalog_earned_first_party: 12.0
     catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 89.4
     contract_governance: 31.8
-    contract_quality: 84.6
-    developer_ergonomics: 65.5
+    contract_quality: 84.7
+    developer_ergonomics: 64.0
     discoverability: 91.1
     operational_transparency: 42.9
   jurisdiction:
@@ -3827,8 +5071,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 97.8
-      total: 92
+      marker_coverage: 100.0
+      total: 90
     mcp: derived
   regulatory:
     applies: true
@@ -3836,8 +5080,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -1,30 +1,35 @@
 ---
 access_model:
-  confidence: low
-  label: Freemium (free trial)
-  onboarding: unknown
-  pricing: freemium
+  confidence: medium
+  gated: none
+  gated_source:
+  - onboarding
+  label: Paid (free trial) · Self-serve signup
+  onboarding: self-serve
+  pricing: paid
   public: false
   source:
   - plans
+  - authentication
   - security
   trial: true
-  try_now: false
+  try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
-    agentic_access: false
+    agent_skills: documented
+    agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: documented
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
     mcp_server: false
@@ -32,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -40,8 +46,15 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.4
-  scored_at: '2026-11-28'
+  score: 32.5
+  scored_at: '2026-12-12'
+agentic_access:
+- acting_count: 12
+  human_in_the_loop: 0
+  name: Housecall Pro Agentic Access
+  operation_count: 28
+  slug: housecall-pro-agentic-access
+  summary_line: 28 operations · 12 acting
 api_count: 1
 apis:
 - baseURL: https://api.housecallpro.com
@@ -99,7 +112,11 @@ apis:
   description: The Webhooks API from Housecall Pro — 2 operation(s) for webhooks.
   name: Housecall Pro Webhooks API
   slug: housecall-pro-webhooks-api
-artifact_total: 51
+artifact_total: 57
+asyncapis:
+- description: ''
+  name: Housecall Pro Webhooks
+  slug: housecall-pro-webhooks
 collections:
 - collection_type: open
   name: Housecall Pro Public Companies API
@@ -135,6 +152,102 @@ collections:
   name: Housecall Pro Public Webhooks API
   slug: open-housecall-pro-webhooks-api
 common:
+- group: start
+  title: ''
+  type: SignUp
+  url: https://pro.housecallpro.com/app/signup
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.housecallpro.com/privacy/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.housecallpro.com/about/press/
+- group: agent
+  href: https://artifacts.apis.io/housecall-pro/agentic-access/housecall-pro-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/housecall-pro-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/housecall-pro/rules/housecall-pro-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/housecall-pro-rules.yml
+- group: design
+  href: https://artifacts.apis.io/housecall-pro/rules/housecall-pro-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/housecall-pro-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/housecall-pro/vocabulary/housecall-pro-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/housecall-pro-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/housecall-pro/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/housecall-pro/asyncapi/housecall-pro-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/housecall-pro-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/housecall-pro/data-model/housecall-pro-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/housecall-pro-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/housecall-pro/changelog/housecall-pro-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/housecall-pro-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/housecall-pro/conformance/housecall-pro-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/housecall-pro-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/housecall-pro/llms/housecall-pro-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/housecall-pro-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/housecall-pro/well-known/housecall-pro-help-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/housecall-pro-help-security.txt
+- group: agent
+  href: https://artifacts.apis.io/housecall-pro/well-known/housecall-pro-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/housecall-pro-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/housecall-pro/hosts/housecall-pro-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/housecall-pro-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/housecall-pro/integrations/housecall-pro-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/housecall-pro-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/housecall-pro/vendors/housecall-pro-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/housecall-pro-vendors.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.housecallpro.com/
+- group: auth
+  href: https://artifacts.apis.io/housecall-pro/authentication/housecall-pro-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/housecall-pro-authentication.yml
 - group: company
   title: ''
   type: Website
@@ -189,18 +302,10 @@ common:
   title: ''
   type: Signup
   url: https://www.housecallpro.com/free-trial/
-- group: start
-  title: ''
-  type: Login
-  url: https://pro.housecallpro.com/pro/login
 - group: company
   title: ''
   type: Blog
   url: https://www.housecallpro.com/resources/
-- group: operate
-  title: ''
-  type: PressReleases
-  url: https://www.housecallpro.com/news/
 - group: company
   title: ''
   type: AboutUs
@@ -217,10 +322,6 @@ common:
   title: ''
   type: TermsOfService
   url: https://www.housecallpro.com/terms-of-service/
-- group: commercial
-  title: ''
-  type: PrivacyPolicy
-  url: https://www.housecallpro.com/privacy-policy/
 - group: operate
   title: ''
   type: ContactUs
@@ -249,14 +350,6 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/c/HousecallPro
-- group: other
-  title: ''
-  type: AppStoreiOS
-  url: https://apps.apple.com/us/app/housecall-pro/id814134276
-- group: other
-  title: ''
-  type: AppStoreAndroid
-  url: https://play.google.com/store/apps/details?id=com.housecallpro.app
 - group: operate
   title: ''
   type: Forums
@@ -350,10 +443,10 @@ network: true
 overview: 'Housecall Pro publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Companies API, Customers API, Employees API, and 8 more. Tagged areas include Home Services, Field Service Management, Scheduling, Dispatching, and Invoicing.
 
 
-  The Housecall Pro catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Housecall Pro catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Housecall Pro''s developer surface includes developer portal, documentation, getting-started guide, authentication, changelog, pricing, signup flow, and 31 more developer resources.'
+  Housecall Pro''s developer surface includes signup flow, changelog, authentication, developer portal, documentation, getting-started guide, pricing, and 46 more developer resources.'
 plans:
 - name: Housecall Pro Plans Pricing
   plan_count: 4
@@ -361,7 +454,7 @@ plans:
 - name: Housecall Pro Price Estimates
   plan_count: 0
   slug: housecall-pro-price-estimates
-random_paper: 16
+random_paper: 26
 rate_limits:
 - limit_count: 0
   name: Housecall Pro Rate Limits
@@ -378,16 +471,28 @@ rules:
     info: 1
     warn: 4
   slug: housecall-pro-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 99
+  extends:
+  - spectral:oas
+  name: Housecall Pro API Rules
+  rule_count: 58
+  severity_counts:
+    error: 55
+    hint: 0
+    info: 1
+    warn: 2
+  slug: housecall-pro-rules
 score:
-  band: developing
-  composite: 49.6
+  band: strong
+  composite: 61.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.91
+      contribution: 0.96
       facet: regulatory
       mean: 19.5
-      score: 13.4
+      score: 25.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -395,24 +500,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 51.24
+    base: 61.52
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.62
+    uncapped: 61.78
   coverage:
-    artifact_dirs: 25
-    catalog_earned: 72.3
+    artifact_dirs: 40
+    catalog_earned: 74.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 42.8
+    catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 12.2
   facets:
     access_clarity: 70.2
-    contract_governance: 9.8
-    contract_quality: 61.3
-    developer_ergonomics: 51.2
-    discoverability: 76.8
-    operational_transparency: 21.4
+    contract_governance: 35.6
+    contract_quality: 69.3
+    developer_ergonomics: 56.3
+    discoverability: 87.5
+    operational_transparency: 45.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -422,29 +527,43 @@ score:
     - north-america
   previous_composite: 49.6
   provenance:
+    agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 11
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 13.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 25.9
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/housecall-pro/housecall-pro-2026-06-20T182849.png
 security:
+- kind: authentication
+  name: Housecall Pro Authentication
+  slug: housecall-pro-authentication
+  summary_line: apiKey/http · 2 schemes
 - kind: domain-security
   name: Housecall Pro Domain Security
   slug: housecall-pro-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 2
+skills:
+- name: housecall-pro-estimates-create-and-retrieve
+  slug: housecall-pro-estimates-create-and-retrieve
+- name: list-companies
+  slug: housecall-pro-list-companies
 slug: housecall-pro
 tags:
 - Home Services

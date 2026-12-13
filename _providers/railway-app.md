@@ -1,47 +1,61 @@
 ---
 access_model:
-  confidence: low
-  label: Freemium
-  onboarding: unknown
+  confidence: medium
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
   pricing: freemium
   public: false
   source:
   - plans
+  - authentication
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
-    agentic_access: false
-    agentic_commerce: false
-    auth_clarity: false
+    agent_skills: verified
+    agentic_access: derived
+    agentic_commerce: platform
+    auth_clarity: served
+    cli: half
     consent_identity: signal
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: false
+    dynamic_client_registration: true
+    error_semantics: derived
     event_surface_described: verified
     idempotency: false
-    markdown_negotiation: na
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
-    well_known_catalog: false
+    unattended_agent_grants: served
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 15.4
-  scored_at: '2026-11-28'
+  score: 47.5
+  scored_at: '2026-12-12'
+agentic_access:
+- acting_count: 1
+  human_in_the_loop: 0
+  name: Railway Agentic Access
+  operation_count: 1
+  slug: railway-app-agentic-access
+  summary_line: 1 operation · 1 acting
 api_count: 13
 apis:
 - description: GraphQL operations for creating, reading, updating, and deleting Railway projects - the top-level container for services and environments. Queries include project and projects; mutations include proje
@@ -85,16 +99,134 @@ apis:
   description: GraphQL log surface for builds, deployments, environments, and HTTP traffic. Available both as point-in-time queries (buildLogs, deploymentLogs, environmentLogs, httpLogs) and as real-time GraphQL sub
   name: Railway Logs API
   slug: railway-app-logs-api
-artifact_total: 22
+artifact_total: 26
 asyncapis:
 - description: AsyncAPI 2.6 description of Railway's **real-time log streaming** surface. Unlike many providers in this catalog, Railway **does** publish a documented public WebSocket transport. Railway's GraphQL Pu
   name: Railway GraphQL Subscriptions (WebSocket)
   slug: railway-app-asyncapi
+- description: ''
+  name: Railway App Webhooks
+  slug: railway-app-webhooks
 collections:
 - collection_type: open
   name: Railway GraphQL Public API
   slug: open-railway-app
 common:
+- group: agent
+  href: https://artifacts.apis.io/railway-app/agentic-access/railway-app-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/railway-app-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/railway-app/rules/railway-app-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/railway-app-rules.yml
+- group: design
+  href: https://artifacts.apis.io/railway-app/rules/railway-app-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/railway-app-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/railway-app/asyncapi/railway-app-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/railway-app-webhooks.yml
+- group: build
+  href: https://artifacts.apis.io/railway-app/cli/railway-app-cli.yml
+  title: ''
+  type: CLI
+  url: cli/railway-app-cli.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://trust.railway.com/
+- group: auth
+  href: https://artifacts.apis.io/railway-app/authentication/railway-app-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/railway-app-authentication.yml
+- group: design
+  href: https://artifacts.apis.io/railway-app/errors/railway-app-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/railway-app-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/railway-app/conformance/railway-app-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/railway-app-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/railway-app/llms/railway-app-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/railway-app-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/railway-app/well-known/railway-app-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/railway-app-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/railway-app/hosts/railway-app-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/railway-app-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/railway-app/integrations/railway-app-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/railway-app-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/railway-app/vendors/railway-app-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/railway-app-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/railway-app/packages/railway-app-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/railway-app-packages.yml
+- group: build
+  href: https://artifacts.apis.io/railway-app/packages/railway-app-packages.yml
+  title: ''
+  type: Packages
+  url: packages/railway-app-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://railway.com/legal/terms
+- group: operate
+  title: ''
+  type: Support
+  url: https://blog.railway.com/support
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.railway.com
+- group: operate
+  title: ''
+  type: Roadmap
+  url: https://station.railway.com/roadmap
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://railway.com/legal/privacy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://railway.com/pricing
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://railway.com/changelog
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.railway.com/reference/accounts
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.railway.com/quick-start
 - group: auth
   href: https://artifacts.apis.io/railway-app/security/railway-app-trust-center.yml
   title: ''
@@ -140,6 +272,10 @@ common:
   title: ''
   type: Blog
   url: https://blog.railway.com/rss.xml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/railwayapp/railway-skills
 created: '2026-07-02'
 description: Railway is a cloud application deployment platform (PaaS) that builds, deploys, and scales services, databases, and cron jobs from a Git repository or Docker image. Its programmatic surface is a GraphQL-first Public API served at https://backboard.railway.com/graphql/v2 - the same API that powers the Railway dashboard. There is no REST API; all queries and mutations are issued as GraphQL POST requests, and real-time build, deployment, and environment log streams are delivered as GraphQL subscriptions over a WebSocket endpoint at wss://backboard.railway.com/graphql/v2.
 finops:
@@ -163,15 +299,15 @@ network: true
 overview: 'Railway is listed with 13 APIs on the [APIs.io](https://apis.io/) network, including Logs API, and 12 more. Tagged areas include Deployment, Platform-as-a-Service, Cloud, Infrastructure, and GraphQL.
 
 
-  The Railway catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Railway catalog on APIs.io includes 2 event-driven AsyncAPI specifications and 2 Spectral governance rulesets.
 
 
-  Railway''s developer surface includes documentation, engineering blog, and 8 more developer resources.'
+  Railway''s developer surface includes CLI, authentication, support, pricing, changelog, API reference, getting-started guide, and 29 more developer resources.'
 plans:
 - name: Railway Plans Pricing
   plan_count: 5
   slug: railway-app-plans-pricing
-random_paper: 9
+random_paper: 7
 rate_limits:
 - limit_count: 6
   name: Railway Rate Limits
@@ -189,52 +325,71 @@ rules:
     info: 0
     warn: 6
   slug: railway-app-asyncapi-spectral-rules
+- authorship: generated
+  effective_rule_count: 82
+  extends:
+  - spectral:oas
+  name: Railway API Rules
+  rule_count: 41
+  severity_counts:
+    error: 39
+    hint: 0
+    info: 1
+    warn: 1
+  slug: railway-app-rules
 score:
-  band: thin
-  composite: 28.0
+  band: strong
+  composite: 54.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.53
+      contribution: 1.26
       facet: regulatory
       mean: 15.1
-      score: 4.9
+      score: 23.5
       weight: 0.15
-    base: 29.53
+    base: 53.09
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.0
+    uncapped: 54.35
   coverage:
-    artifact_dirs: 13
-    catalog_earned: 49.8
+    artifact_dirs: 26
+    catalog_earned: 50.5
     catalog_earned_first_party: 0.0
-    catalog_gap: 65.3
+    catalog_gap: 64.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 26.3
   facets:
-    access_clarity: 12.8
-    contract_governance: 11.4
+    access_clarity: 44.7
+    contract_governance: 18.2
     contract_quality: 49.6
-    developer_ergonomics: 19.0
-    discoverability: 78.6
-    operational_transparency: 11.9
+    developer_ergonomics: 69.1
+    discoverability: 89.3
+    operational_transparency: 52.4
   previous_composite: 28.0
-  provenance: null
+  provenance:
+    agentic_access: derived
+    conformance: derived
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 4.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 23.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 screenshot: https://apis.io/screenshots/railway-app/railway-app-2026-08-17T081443.png
 security:
+- kind: authentication
+  name: Railway Authentication
+  slug: railway-app-authentication
+  summary_line: 1 scheme
 - kind: domain-security
   name: Railway Domain Security
   slug: railway-app-domain-security

@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,16 +34,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-28'
+  score: 25.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -59,21 +61,56 @@ apis:
   baseurl_source: spec
   description: The Alerts API from socure — 2 operation(s) for alerts.
   name: socure Alerts API
+  phrasing_intents:
+  - id: listMonitoringAlerts
+    intent: List watchlist monitoring alerts
+    question: Which profiles triggered a watchlist match alert?
+  - id: updateMonitoringAlert
+    intent: Update a monitoring alert disposition
+    question: How do I mark a watchlist match alert as reviewed?
+  phrasing_ops: 2
   slug: socure-alerts-api
 - baseURL: https://api.socure.com
   baseurl_source: spec
   description: The Monitoring API from socure — 2 operation(s) for monitoring.
   name: socure Monitoring API
+  phrasing_intents:
+  - id: enrollMonitoringProfile
+    intent: Enroll an identity for watchlist monitoring
+    question: How do I keep a customer's identity under continuous watchlist monitoring?
+  - id: getMonitoringProfile
+    intent: Get a watchlist monitoring profile
+    question: What is the current status of a profile I enrolled for monitoring?
+  - id: removeMonitoringProfile
+    intent: Stop monitoring a profile
+    question: How do I stop monitoring an identity I enrolled?
+  phrasing_ops: 3
   slug: socure-monitoring-api
 - baseURL: https://api.socure.com
   baseurl_source: spec
   description: DocV session orchestration
   name: socure Transactions API
+  phrasing_intents:
+  - id: createDocvTransaction
+    intent: Start a document verification transaction
+    question: How do I start a government ID verification session with a selfie?
+  - id: verifyDocvDocument
+    intent: Finalize a document verification transaction
+    question: How do I trigger the document and selfie verification once the user uploads them?
+  - id: getDocvTransaction
+    intent: Get a document verification transaction
+    question: Has the document verification finished for a transaction?
+  phrasing_ops: 3
   slug: socure-transactions-api
 - baseURL: https://api.socure.com
   baseurl_source: spec
   description: Document and selfie upload management
   name: socure Uploads API
+  phrasing_intents:
+  - id: uploadDocvDocument
+    intent: Upload a document image for a DocV transaction
+    question: How do I upload a driver's license front for a DocV transaction?
+  phrasing_ops: 1
   slug: socure-uploads-api
 arazzos:
 - description: Validate a funding bank account, then run a decision evaluation on the account owner when the account is open.
@@ -103,7 +140,7 @@ arazzos:
 - description: List open watchlist monitoring alerts for a profile and move a selected alert through its disposition.
   name: Socure Watchlist Alert Triage
   slug: socure-watchlist-alert-triage-workflow
-artifact_total: 68
+artifact_total: 69
 asyncapis:
 - description: Webhook event stream emitted by the Socure Predictive DocV service to notify the integrator of session lifecycle events. The customer registers a webhook URL when creating a DocV transaction; Socure P
   name: Socure DocV Webhooks
@@ -158,6 +195,82 @@ collections:
   name: Socure Global Watchlist Monitoring API
   slug: open-socure-watchlist-monitoring-api
 common:
+- group: design
+  href: https://artifacts.apis.io/socure/rules/socure-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/socure-rules.yml
+- group: design
+  href: https://artifacts.apis.io/socure/rules/socure-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/socure-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/socure/rules/socure-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/socure-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/socure/data-model/socure-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/socure-data-model.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://trust.socure.com/
+- group: design
+  href: https://artifacts.apis.io/socure/conformance/socure-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/socure-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/socure/overlays/socure-alerts-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/socure-alerts-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/socure/llms/socure-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/socure-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/socure/well-known/socure-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/socure-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/socure/hosts/socure-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/socure-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/socure/integrations/socure-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/socure-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/socure/vendors/socure-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/socure-vendors.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.socure.com/security
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://help.socure.com/riskos/page/release-notes
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://help.socure.com/riskos/reference
+- group: auth
+  href: https://artifacts.apis.io/socure/security/socure-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/socure-trust-center.yml
 - group: other
   href: https://artifacts.apis.io/socure/capabilities/socure-capability-edges.yml
   title: ''
@@ -469,7 +582,7 @@ overview: 'Socure publishes 3 API contracts, indexed on the [APIs.io](https://ap
   The Socure catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Socure''s developer surface includes authentication, developer portal, documentation, getting-started guide, pricing, engineering blog, tooling, and 49 more developer resources.'
+  Socure''s developer surface includes changelog, API reference, authentication, developer portal, documentation, getting-started guide, pricing, and 65 more developer resources.'
 plans:
 - name: Socure Plans Pricing
   plan_count: 6
@@ -477,7 +590,7 @@ plans:
 - name: Socure Price Estimates
   plan_count: 0
   slug: socure-price-estimates
-random_paper: 7
+random_paper: 13
 rate_limits:
 - limit_count: 4
   name: Socure Rate Limits
@@ -520,7 +633,7 @@ rules:
   slug: socure-rules
 score:
   band: strong
-  composite: 60.4
+  composite: 65.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -535,24 +648,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 58.05
+    base: 62.8
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.38
+    uncapped: 65.12
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 39
     catalog_earned: 79.0
     catalog_earned_first_party: 12.0
     catalog_gap: 36.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 4.7
   facets:
-    access_clarity: 63.8
-    contract_governance: 27.3
+    access_clarity: 70.2
+    contract_governance: 31.8
     contract_quality: 63.6
-    developer_ergonomics: 67.9
+    developer_ergonomics: 73.3
     discoverability: 69.6
-    operational_transparency: 42.9
+    operational_transparency: 57.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -563,19 +676,21 @@ score:
   previous_composite: 60.4
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 6
+      total: 4
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -594,6 +709,10 @@ security:
   name: Socure Vulnerability Disclosure
   slug: socure-vulnerability-disclosure
   summary_line: security.txt · contact published
+- kind: trust-center
+  name: Socure Trust Center
+  slug: socure-trust-center
+  summary_line: SOC 2, ISO 27001, ISO 27017, ISO 27018, FedRAMP
 slug: socure
 tags:
 - Orchestration

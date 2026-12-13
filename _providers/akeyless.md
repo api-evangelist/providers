@@ -1,31 +1,36 @@
 ---
 access_model:
-  confidence: low
-  label: Freemium
-  onboarding: unknown
+  confidence: medium
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
   pricing: freemium
   public: false
   source:
   - plans
+  - authentication
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-ready
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: false
-    event_surface_described: false
+    error_semantics: derived
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
     mcp_server: false
@@ -33,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
@@ -41,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.0
-  scored_at: '2026-11-28'
+  score: 46.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 233
   human_in_the_loop: 4
@@ -1332,12 +1338,137 @@ apis:
   description: The Verify Pki Cert With Classic Key API from Akeyless — 1 operation(s) for verify pki cert with classic key.
   name: Akeyless Verify Pki Cert With Classic Key API
   slug: akeyless-verify-pki-cert-with-classic-key-api
-artifact_total: 272
+artifact_total: 276
+asyncapis:
+- description: ''
+  name: Akeyless Webhooks
+  slug: akeyless-webhooks
 collections:
 - collection_type: open
   name: Akeyless v2 API
   slug: open-akeyless-v2-api
 common:
+- group: design
+  href: https://artifacts.apis.io/akeyless/rules/akeyless-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/akeyless-rules.yml
+- group: design
+  href: https://artifacts.apis.io/akeyless/rules/akeyless-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/akeyless-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/akeyless/json-ld/akeyless-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/akeyless-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/akeyless/vocabulary/akeyless-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/akeyless-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/akeyless/asyncapi/akeyless-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/akeyless-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/akeyless/data-model/akeyless-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/akeyless-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/akeyless/cli/akeyless-cli.yml
+  title: ''
+  type: CLI
+  url: cli/akeyless-cli.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://www.akeyless.io/trust-center/
+- group: auth
+  href: https://artifacts.apis.io/akeyless/authentication/akeyless-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/akeyless-authentication.yml
+- group: design
+  href: https://artifacts.apis.io/akeyless/errors/akeyless-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/akeyless-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/akeyless/conformance/akeyless-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/akeyless-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/akeyless/llms/akeyless-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/akeyless-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/akeyless/well-known/akeyless-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/akeyless-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/akeyless/hosts/akeyless-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/akeyless-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/akeyless/integrations/akeyless-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/akeyless-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/akeyless/vendors/akeyless-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/akeyless-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/akeyless/packages/akeyless-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/akeyless-packages.yml
+- group: build
+  href: https://artifacts.apis.io/akeyless/packages/akeyless-packages.yml
+  title: ''
+  type: Packages
+  url: packages/akeyless-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.akeyless.io/terms-of-service/
+- group: operate
+  title: ''
+  type: Support
+  url: https://www.akeyless.io/contact-support/
+- group: start
+  title: ''
+  type: SignUp
+  url: https://www.akeyless.io/register/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.akeyless.io/privacy-policy/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.akeyless.io/news/
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://developer.akeyless.io/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.akeyless.io/reference
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.akeyless.io/docs/getting-started-quickstarts
 - group: other
   href: https://artifacts.apis.io/akeyless/capabilities/akeyless-capability-edges.yml
   title: ''
@@ -1457,17 +1588,17 @@ network: true
 overview: 'Akeyless publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 256 APIs, including Assoc Role Am API, Assoc Target Item API, Auth API, and 253 more. Tagged areas include Secrets Management, Zero Trust, Cloud Security, Identity Security, and Machine Identity.
 
 
-  The Akeyless catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Akeyless catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Akeyless'' developer surface includes documentation, engineering blog, pricing, and 13 more developer resources.'
+  Akeyless'' developer surface includes CLI, authentication, support, signup flow, API reference, getting-started guide, documentation, and 35 more developer resources.'
 plans:
 - name: Akeyless Plans Pricing
   plan_count: 2
   slug: akeyless-plans-pricing
-random_paper: 7
+random_paper: 25
 rate_limits:
-- limit_count: 4
+- limit_count: 6
   name: Akeyless Rate Limits
   slug: akeyless-rate-limits
 rules:
@@ -1482,16 +1613,28 @@ rules:
     info: 2
     warn: 3
   slug: akeyless-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 85
+  extends:
+  - spectral:oas
+  name: Akeyless API Rules
+  rule_count: 44
+  severity_counts:
+    error: 33
+    hint: 0
+    info: 1
+    warn: 10
+  slug: akeyless-rules
 score:
-  band: thin
-  composite: 34.5
+  band: strong
+  composite: 58.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.79
+      contribution: 1.26
       facet: regulatory
       mean: 15.1
-      score: 9.8
+      score: 23.5
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -1499,46 +1642,52 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 34.9
+    base: 56.43
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.51
+    uncapped: 58.09
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 69.8
+    artifact_dirs: 35
+    catalog_earned: 71.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 45.3
+    catalog_gap: 44.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 23.6
   facets:
-    access_clarity: 23.4
-    contract_governance: 23.5
-    contract_quality: 61.0
-    developer_ergonomics: 7.1
-    discoverability: 73.2
-    operational_transparency: 26.2
+    access_clarity: 57.4
+    contract_governance: 31.8
+    contract_quality: 63.3
+    developer_ergonomics: 67.4
+    discoverability: 75.0
+    operational_transparency: 33.3
   previous_composite: 34.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 256
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 23.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 11.1
 screenshot: https://apis.io/screenshots/akeyless/akeyless-2026-06-20T171453.png
 security:
+- kind: authentication
+  name: Akeyless Authentication
+  slug: akeyless-authentication
+  summary_line: 1 scheme
 - kind: domain-security
   name: Akeyless Domain Security
   slug: akeyless-domain-security
@@ -1546,7 +1695,11 @@ security:
 - kind: trust-center
   name: Akeyless Trust Center
   slug: akeyless-trust-center
-  summary_line: SOC 2, ISO 27001, FIPS 140
+  summary_line: FedRAMP, FIPS 140
+skill_count: 1
+skills:
+- name: read-the-docs
+  slug: akeyless-read-the-docs
 slug: akeyless
 tags:
 - Secrets Management

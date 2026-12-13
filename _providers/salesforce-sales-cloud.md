@@ -17,10 +17,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: quarter
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.0
-  scored_at: '2026-11-28'
+  score: 41.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 36
   human_in_the_loop: 0
@@ -1615,7 +1617,7 @@ plans:
 - name: Salesforce Sales Cloud Plans Pricing
   plan_count: 0
   slug: salesforce-sales-cloud-plans-pricing
-random_paper: 14
+random_paper: 12
 rate_limits:
 - limit_count: 4
   name: Salesforce Sales Cloud Rate Limits
@@ -1665,9 +1667,9 @@ score:
       mean: 7.06
       score: 61.1
       weight: 0.1
-    base: 59.85
+    base: 59.93
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.25
+    uncapped: 67.33
   coverage:
     artifact_dirs: 46
     catalog_earned: 65.5
@@ -1675,12 +1677,12 @@ score:
     catalog_gap: 49.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.7
+  delta: 0.0
   facets:
     access_clarity: 31.9
     contract_governance: 18.2
     contract_quality: 78.2
-    developer_ergonomics: 85.1
+    developer_ergonomics: 85.5
     discoverability: 66.7
     operational_transparency: 61.9
   jurisdiction:
@@ -1688,7 +1690,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 61.6
+  previous_composite: 67.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1696,7 +1698,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 48
+      total: 42
     mcp: first-party
     skills: derived
   regulatory:
@@ -1705,9 +1707,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: rising
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: true
     score: 61.1

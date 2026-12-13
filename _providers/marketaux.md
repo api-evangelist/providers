@@ -35,18 +35,17 @@ agent_readiness:
     mcp_server: false
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: verified
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.7
-  scored_at: '2026-11-28'
+  score: 33.0
+  scored_at: '2026-11-21'
 api_count: 1
 apis:
 - baseURL: https://api.marketaux.com/v1
@@ -239,7 +238,7 @@ modified: '2026-07-22'
 name: MarketAux
 nav: Providers
 network: true
-overview: 'MarketAux publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Entities API, News API, and Sources API. Tagged areas include News, Financial News, Stock Market, Sentiment Analysis, and Market Data.
+overview: 'MarketAux publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Entities API, News API, and Sources API. Tagged areas include News, Financial News, Stock Market, Sentiment Analysis, and Market Data.
 
 
   The MarketAux catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -253,7 +252,7 @@ plans:
 - name: MarketAux Price Estimates
   plan_count: 0
   slug: marketaux-price-estimates
-random_paper: 16
+random_paper: 26
 rate_limits:
 - limit_count: 6
   name: MarketAux Rate Limits
@@ -282,11 +281,11 @@ score:
       mean: 20.6
       score: 23.1
       weight: 0.15
-    base: 43.41
+    base: 43.47
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.79
+    uncapped: 43.85
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 29
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
@@ -296,9 +295,9 @@ score:
   facets:
     access_clarity: 83.0
     contract_governance: 18.2
-    contract_quality: 19.6
+    contract_quality: 17.0
     developer_ergonomics: 47.0
-    discoverability: 66.1
+    discoverability: 73.2
     operational_transparency: 28.6
   previous_composite: 43.8
   provenance:
@@ -316,8 +315,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 23.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: false

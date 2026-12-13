@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: conformant
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: deployed
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: documented
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 17.8
-  scored_at: '2026-11-28'
+  score: 19.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -134,6 +136,14 @@ common:
   title: ''
   type: GettingStarted
   url: https://groundtruths.xyz/linecheck
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://groundtruths.xyz/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://groundtruths.xyz/.well-known/skills/index.json
 created: '2026-11-10'
 description: GroundTruths provides a prediction‑market platform that records betting activity on various outcomes. The live board (LINE CHECK) shows who is buying tonight’s lines, with counts and sample sizes. The service offers transparent market data, wallet records, and analytics for participants to track and analyze betting trends across diverse markets.
 image: https://groundtruths.xyz/gtruth/coin.png
@@ -148,8 +158,8 @@ overview: 'GroundTruths is listed with 1 API on the [APIs.io](https://apis.io/) 
   The GroundTruths catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  GroundTruths'' developer surface includes authentication, getting-started guide, and 14 more developer resources.'
-random_paper: 3
+  GroundTruths'' developer surface includes authentication, getting-started guide, and 16 more developer resources.'
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 70
@@ -174,11 +184,11 @@ score:
       mean: 15.1
       score: 22.5
       weight: 0.15
-    base: 16.57
+    base: 16.55
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 17.68
+    uncapped: 17.66
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 16
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -189,7 +199,7 @@ score:
     access_clarity: 0.0
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 23.8
+    developer_ergonomics: 23.7
     discoverability: 83.9
     operational_transparency: 9.5
   needs_work:
@@ -209,13 +219,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/groundtruths-xyz/groundtruths-xyz-2026-12-08T213417.png
 security:
 - kind: authentication
   name: GroundTruths Authentication

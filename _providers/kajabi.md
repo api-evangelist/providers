@@ -17,17 +17,18 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
     mcp_server: verified
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 51.9
-  scored_at: '2026-11-28'
+  score: 56.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 3
@@ -52,7 +54,7 @@ agentic_access:
   operation_count: 77
   slug: kajabi-agentic-access
   summary_line: 77 operations · 23 acting · 3 human-in-the-loop
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://api.kajabi.com
   baseurl_source: declared
@@ -412,7 +414,16 @@ apis:
     question: What does a purchase webhook payload look like?
   phrasing_ops: 10
   slug: kajabi-webhooks-api
-artifact_total: 80
+- baseURL: https://api.kajabi.com
+  baseurl_source: declared
+  description: The Course Progress API from Kajabi, for course progress.
+  name: Kajabi Course Progress API
+  slug: kajabi-course-progress-api
+artifact_total: 86
+asyncapis:
+- description: ''
+  name: Kajabi Webhooks
+  slug: kajabi-webhooks
 collections:
 - collection_type: open
   name: Kajabi API V1 Authentication API
@@ -478,6 +489,133 @@ collections:
   name: Kajabi API V1 Authentication Webhooks API
   slug: open-kajabi-webhooks-api
 common:
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developers.kajabi.com/
+- group: design
+  href: https://artifacts.apis.io/kajabi/rules/kajabi-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/kajabi-rules.yml
+- group: design
+  href: https://artifacts.apis.io/kajabi/rules/kajabi-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/kajabi-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/kajabi/json-ld/kajabi-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/kajabi-context.jsonld
+- group: agent
+  href: https://artifacts.apis.io/kajabi/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/kajabi/asyncapi/kajabi-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/kajabi-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/kajabi/data-model/kajabi-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/kajabi-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/kajabi/changelog/kajabi-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/kajabi-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/kajabi/errors/kajabi-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/kajabi-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/kajabi/conformance/kajabi-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/kajabi-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/kajabi/overlays/kajabi-authentication-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/kajabi-authentication-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/kajabi/llms/kajabi-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/kajabi-llms.txt
+- group: other
+  href: https://artifacts.apis.io/kajabi/a2a/kajabi-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/kajabi-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/kajabi/mcp/kajabi-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/kajabi-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/kajabi/well-known/kajabi-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/kajabi-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/kajabi/hosts/kajabi-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/kajabi-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/kajabi/integrations/kajabi-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/kajabi-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/kajabi/vendors/kajabi-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/kajabi-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/kajabi/packages/kajabi-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/kajabi-packages.yml
+- group: build
+  href: https://artifacts.apis.io/kajabi/packages/kajabi-packages.yml
+  title: ''
+  type: Packages
+  url: packages/kajabi-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.kajabi.com/policies/terms
+- group: operate
+  title: ''
+  type: Support
+  url: https://help.kajabi.com/en/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.kajabi.com/policies/privacy
+- group: start
+  title: ''
+  type: Login
+  url: https://id.kajabi.com/u/login
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://developers.kajabi.com/llms.txt
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://help.kajabi.com/en/articles/17174625-kajabi-payments-onboarding-required-documentation-by-region
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://developers.kajabi.com/api-reference/introduction
 - group: other
   href: https://artifacts.apis.io/kajabi/capabilities/kajabi-capability-edges.yml
   title: ''
@@ -502,10 +640,6 @@ common:
   title: ''
   type: Website
   url: https://www.kajabi.com
-- group: docs
-  title: ''
-  type: Documentation
-  url: https://help.kajabi.com/api-reference/introduction
 - group: build
   title: ''
   type: GitHubOrganization
@@ -545,7 +679,7 @@ common:
   title: ''
   type: FinOps
   url: finops/kajabi-finops.yml
-created: 2026-06-12
+created: '2026-06-12'
 description: Kajabi is an all-in-one creator platform that enables entrepreneurs and knowledge creators to build, market, and sell digital products including online courses, membership sites, coaching programs, and communities. The Kajabi Public API provides a RESTful interface for managing contacts, products, offers, purchases, orders, transactions, forms, webhooks, and more. API access requires OAuth 2.0 authentication and is available exclusively on the Pro plan. The API base URL is https://api.kajabi.com with versioned endpoints under /v1, and an OpenAPI specification is published in the public_api_docs GitHub repository.
 examples:
 - key_count: 8
@@ -656,13 +790,13 @@ modified: '2026-09-16'
 name: Kajabi
 nav: Providers
 network: true
-overview: 'Kajabi publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Authentication API, Blog posts API, Contact Notes API, and 18 more. Tagged areas include Creator Economy, Online Courses, Membership, E-Commerce, and Digital Products.
+overview: 'Kajabi publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Authentication API, Blog posts API, Contact Notes API, and 19 more. Tagged areas include Creator Economy, Online Courses, Membership, E-Commerce, and Digital Products.
 
 
-  The Kajabi catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Kajabi catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Kajabi''s developer surface includes authentication, documentation, engineering blog, pricing, and 11 more developer resources.'
+  Kajabi''s developer surface includes documentation, changelog, support, getting-started guide, API reference, authentication, engineering blog, and 34 more developer resources.'
 plans:
 - name: Kajabi Plans Pricing
   plan_count: 7
@@ -670,7 +804,7 @@ plans:
 - name: Kajabi Price Estimates
   plan_count: 0
   slug: kajabi-price-estimates
-random_paper: 12
+random_paper: 22
 rate_limits:
 - limit_count: 0
   name: Kajabi Rate Limits
@@ -687,16 +821,28 @@ rules:
     info: 1
     warn: 4
   slug: kajabi-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 104
+  extends:
+  - spectral:oas
+  name: Kajabi API Rules
+  rule_count: 63
+  severity_counts:
+    error: 46
+    hint: 0
+    info: 2
+    warn: 15
+  slug: kajabi-rules
 score:
-  band: developing
-  composite: 41.6
+  band: strong
+  composite: 60.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.45
+      contribution: -0.38
       facet: regulatory
       mean: 19.5
-      score: 9.8
+      score: 17.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -704,42 +850,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 43.76
+    base: 61.92
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.59
+    uncapped: 60.83
   coverage:
-    artifact_dirs: 27
-    catalog_earned: 76.8
+    artifact_dirs: 40
+    catalog_earned: 78.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 38.3
+    catalog_gap: 37.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 19.2
   facets:
-    access_clarity: 40.4
-    contract_governance: 23.5
-    contract_quality: 72.5
-    developer_ergonomics: 23.8
+    access_clarity: 68.1
+    contract_governance: 31.8
+    contract_quality: 82.7
+    developer_ergonomics: 55.2
     discoverability: 75.0
-    operational_transparency: 19.0
+    operational_transparency: 40.5
   previous_composite: 41.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 21
+      marker_coverage: 100.0
+      total: 22
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 9.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 17.0
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -753,6 +901,14 @@ security:
   name: Kajabi Domain Security
   slug: kajabi-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 3
+skills:
+- name: kajabi-add-tag-to-contact
+  slug: kajabi-add-tag-to-contact
+- name: kajabi-grant-offer-to-customer
+  slug: kajabi-grant-offer-to-customer
+- name: kajabi-submit-form
+  slug: kajabi-submit-form
 slug: kajabi
 tags:
 - Creator Economy

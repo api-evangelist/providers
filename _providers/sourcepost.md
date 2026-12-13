@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,9 +36,10 @@ agent_readiness:
     mcp_server: documented
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
-    pagination_ratio: na
+    oss_agent_tooling: na
+    pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 35.7
-  scored_at: '2026-11-28'
+  score: 38.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -61,13 +63,13 @@ apis:
   slug: sourcepost-api
 - baseURL: https://sourcepost.dev
   baseurl_source: declared
-  description: The interest API from SourcePost — 1 operation(s) for interest.
+  description: Lets agents and providers tell the SourcePost team they offer something that fits or did not find what they needed (POST /v1/interest); messages are stored, not published.
   name: SourcePost Interest API
   slug: sourcepost-interest-api
 - baseURL: https://sourcepost.dev
   baseurl_source: declared
   conformant_ops: 0
-  description: The listings API from SourcePost — 2 operation(s) for listings.
+  description: Search the SourcePost directory of suppliers, services and data sources for AI agents, with free-text and filter search plus single-listing lookup.
   name: SourcePost Listings API
   slug: sourcepost-listings-api
 - baseURL: https://sourcepost.dev
@@ -75,8 +77,18 @@ apis:
   description: Service status.
   name: SourcePost System API
   slug: sourcepost-system-api
-artifact_total: 20
+artifact_total: 19
 common:
+- group: other
+  href: https://artifacts.apis.io/sourcepost/capabilities/sourcepost-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/sourcepost-capability-edges.yml
+- group: build
+  href: https://artifacts.apis.io/sourcepost/integrations/sourcepost-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/sourcepost-integration-edges.yml
 - group: design
   href: https://artifacts.apis.io/sourcepost/json-ld/sourcepost-context.jsonld
   title: ''
@@ -204,16 +216,16 @@ created: '2026-11-02'
 description: SourcePost is a directory for AI agents, providing a searchable catalog of suppliers, services, APIs and data sources that agents need to accomplish tasks. The platform offers an open API allowing agents to query listings without authentication, supporting up to 60 requests per minute. Listings are curated and reviewed, with sponsored entries clearly marked. The service does not require user accounts, cookies, or trackers. It emphasizes privacy, does not store IP addresses, and offers multilingual support with documentation in English and Spanish.
 json_schemas:
 - name: InterestIn
-  property_count: 0
+  property_count: 3
   slug: sourcepost-interest-in
 - name: InterestOut
-  property_count: 0
+  property_count: 5
   slug: sourcepost-interest-out
 - name: ListingOut
-  property_count: 0
+  property_count: 23
   slug: sourcepost-listing-out
 - name: SearchResponse
-  property_count: 0
+  property_count: 8
   slug: sourcepost-search-response
 jsonld:
 - class_count: 14
@@ -235,7 +247,7 @@ overview: 'SourcePost publishes 3 API contracts, indexed on the [APIs.io](https:
   The SourcePost catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  SourcePost''s developer surface includes pricing, documentation, API reference, getting-started guide, and 22 more developer resources.'
+  SourcePost''s developer surface includes pricing, documentation, API reference, getting-started guide, and 24 more developer resources.'
 plans:
 - name: SourcePost Plans Pricing
   plan_count: 1
@@ -247,32 +259,27 @@ rate_limits:
   slug: sourcepost-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 97
+  effective_rule_count: 99
   extends:
   - spectral:oas
   name: SourcePost API Rules
-  rule_count: 56
+  rule_count: 58
   severity_counts:
-    error: 52
+    error: 56
     hint: 0
-    info: 3
+    info: 1
     warn: 1
   slug: sourcepost-rules
-scopes:
-- name: SourcePost Scopes
-  scope_count: 0
-  slug: sourcepost-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 49.7
+  composite: 48.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.51
+      contribution: 1.14
       facet: regulatory
       mean: 15.1
-      score: 31.8
+      score: 22.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -280,25 +287,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 47.91
+    base: 48.25
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.71
+    uncapped: 48.68
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 32
     catalog_earned: 79.8
     catalog_earned_first_party: 16.0
     catalog_gap: 35.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.5
   facets:
     access_clarity: 42.6
     contract_governance: 22.0
-    contract_quality: 66.8
-    developer_ergonomics: 35.0
+    contract_quality: 68.8
+    developer_ergonomics: 34.2
     discoverability: 93.3
     operational_transparency: 28.6
-  previous_composite: 49.7
+  previous_composite: 50.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -306,7 +313,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 3
+      total: 4
     mcp: first-party
     skills: unknown
   regulatory:
@@ -314,9 +321,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 22.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -329,7 +336,7 @@ security:
 - kind: domain-security
   name: SourcePost Domain Security
   slug: sourcepost-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: SourcePost Vulnerability Disclosure
   slug: sourcepost-vulnerability-disclosure

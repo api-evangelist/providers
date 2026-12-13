@@ -23,6 +23,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 49.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -83,6 +85,11 @@ apis:
   slug: postnext-io-posts-api
 artifact_total: 18
 common:
+- group: other
+  href: https://artifacts.apis.io/postnext-io/capabilities/postnext-io-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/postnext-io-capability-edges.yml
 - group: commercial
   title: ''
   type: TermsOfService
@@ -250,12 +257,12 @@ overview: 'PostNext publishes 1 API contract, indexed on the [APIs.io](https://a
   The PostNext catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  PostNext''s developer surface includes authentication, engineering blog, getting-started guide, API reference, documentation, pricing, signup flow, and 21 more developer resources.'
+  PostNext''s developer surface includes authentication, engineering blog, getting-started guide, API reference, documentation, pricing, signup flow, and 22 more developer resources.'
 plans:
 - name: PostNext Plans Pricing
   plan_count: 4
   slug: postnext-io-plans-pricing
-random_paper: 18
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -271,7 +278,7 @@ rules:
   slug: postnext-io-rules
 score:
   band: developing
-  composite: 54.1
+  composite: 53.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -286,21 +293,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 52.81
+    base: 52.57
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.07
+    uncapped: 53.83
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: -0.3
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
     contract_quality: 70.9
-    developer_ergonomics: 52.4
+    developer_ergonomics: 51.2
     discoverability: 83.9
     operational_transparency: 9.5
   needs_work:
@@ -309,6 +317,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 54.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -324,8 +333,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

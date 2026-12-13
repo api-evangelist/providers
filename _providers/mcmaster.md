@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: McMaster University Libraries' institutional repository of theses, dissertations and open-access research outputs. DSpace 8.2, self-hosted, holding 26,361 items with an earliest datestamp of 2014-06-1
@@ -82,7 +84,7 @@ apis:
   description: Cross-entity keyword search over people, groups, labels and publications.
   name: McMaster University Search API
   slug: mcmaster-search-api
-artifact_total: 20
+artifact_total: 19
 common:
 - group: other
   href: https://artifacts.apis.io/mcmaster/capabilities/mcmaster-capability-edges.yml
@@ -264,7 +266,7 @@ plans:
 - name: McMaster University Plans Pricing
   plan_count: 2
   slug: mcmaster-plans-pricing
-random_paper: 2
+random_paper: 20
 rate_limits:
 - limit_count: 1
   name: McMaster University Rate Limits
@@ -282,25 +284,20 @@ rules:
     info: 0
     warn: 2
   slug: mcmaster-experts-rules
-scopes:
-- name: McMaster University Scopes
-  scope_count: 0
-  slug: mcmaster-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 38.4
+  composite: 32.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.92
+      contribution: -1.14
       facet: regulatory
       mean: 18.4
-      score: 24.5
+      score: 10.8
       weight: 0.15
-    base: 37.53
+    base: 33.81
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.44
+    uncapped: 32.67
   coverage:
     artifact_dirs: 23
     catalog_earned: 53.5
@@ -308,12 +305,12 @@ score:
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -5.7
   facets:
-    access_clarity: 27.7
+    access_clarity: 19.1
     contract_governance: 15.2
     contract_quality: 70.0
-    developer_ergonomics: 28.6
+    developer_ergonomics: 18.6
     discoverability: 57.1
     operational_transparency: 9.5
   jurisdiction:
@@ -336,10 +333,10 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 24.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 10.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

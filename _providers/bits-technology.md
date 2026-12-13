@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,14 +44,9 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 19.7
-  scored_at: '2026-11-28'
-api_count: 3
+  scored_at: '2026-12-12'
+api_count: 2
 apis:
-- baseURL: https://api.bits.bi
-  baseurl_source: spec
-  description: API for Bits Technology compliance platform, documented at https://docs.bits.bi/api-reference
-  name: Bits Technology API
-  slug: bits-technology-api
 - baseURL: https://api.bits.bi
   baseurl_source: declared
   description: The Applications API from Bits Technology — 2 operation(s) for applications.
@@ -60,7 +57,7 @@ apis:
   description: The Oauth2 API from Bits Technology — 2 operation(s) for oauth2.
   name: Bits Technology Oauth2 API
   slug: bits-technology-oauth2-api
-artifact_total: 12
+artifact_total: 11
 common:
 - group: other
   href: https://artifacts.apis.io/bits-technology/vendors/bits-technology-vendors.yml
@@ -240,14 +237,14 @@ modified: '2026-10-15'
 name: Bits Technology
 nav: Providers
 network: true
-overview: 'Bits Technology is listed with 3 APIs on the [APIs.io](https://apis.io/) network, including Applications API, Oauth2 API, and 1 more. Tagged areas include Company, AML, Compliance, Fintech, and Europe.
+overview: 'Bits Technology is listed with 2 APIs on the [APIs.io](https://apis.io/) network: Applications API and Oauth2 API. Tagged areas include Company, AML, Compliance, Fintech, and Europe.
 
 
   The Bits Technology catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   Bits Technology''s developer surface includes changelog, sandbox, authentication, API reference, getting-started guide, documentation, engineering blog, and 24 more developer resources.'
-random_paper: 3
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -263,7 +260,7 @@ rules:
   slug: bits-technology-rules
 score:
   band: developing
-  composite: 41.0
+  composite: 41.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -278,23 +275,23 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 39.41
+    base: 39.56
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.0
+    uncapped: 41.15
   coverage:
     artifact_dirs: 24
-    catalog_earned: 54.8
+    catalog_earned: 56.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 60.3
+    catalog_gap: 58.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 21.3
     contract_governance: 35.6
-    contract_quality: 24.5
-    developer_ergonomics: 59.5
-    discoverability: 82.1
+    contract_quality: 24.8
+    developer_ergonomics: 58.1
+    discoverability: 85.7
     operational_transparency: 35.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -320,8 +317,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

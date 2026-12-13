@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -43,7 +45,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 54.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://api.tesser.xyz
@@ -323,6 +325,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/tesser-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/tesser-payments/skills
 created: '2026-07-17'
 description: Tesser is a New York-based stablecoin payments infrastructure company that lets licensed financial institutions, banks, fintechs, and payment service providers move money across borders instantly and compliantly on modern stablecoin rails. Its full-stack platform handles wallet provisioning, treasury management, compliance orchestration, and reconciliation, letting institutions integrate stablecoin payments in under a month. The Tesser API (OpenAPI 3.1, v1) exposes accounts, counterparties, tenants, payments, and treasury operations (deposits, withdrawals, rebalances) secured with Auth0 client-credentials JWTs, plus Ed25519-signed webhooks, first-party TypeScript and Kotlin signer SDKs, a published Model Context Protocol server, and an open-source agentic onboarding skill. Founded by Geetha Panchapakesan (ex-MoneyGram, Visa Direct, Circle); raised a $4.5M seed in October 2025 led by Castle Island Ventures with Anthemis, Strobe Ventures, and Digital Currency Group.
 image: https://raw.githubusercontent.com/tesser-payments/public/8ec11667adbdf3ba7ea626044483a24ba1a504f1/tesser-logo-Blue.svg
@@ -341,8 +347,8 @@ overview: 'Tesser publishes 1 API contract, indexed on the [APIs.io](https://api
   The Tesser catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Tesser''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, authentication, sandbox, and 27 more developer resources.'
-random_paper: 12
+  Tesser''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, authentication, sandbox, and 28 more developer resources.'
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -358,7 +364,7 @@ rules:
   slug: tesser-rules
 score:
   band: developing
-  composite: 48.6
+  composite: 48.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -373,9 +379,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 47.9
+    base: 47.56
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.6
+    uncapped: 48.26
   coverage:
     artifact_dirs: 34
     catalog_earned: 41.5
@@ -383,12 +389,12 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 55.3
-    developer_ergonomics: 73.8
+    developer_ergonomics: 72.1
     discoverability: 75.0
     operational_transparency: 11.9
   jurisdiction:
@@ -414,8 +420,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 15.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

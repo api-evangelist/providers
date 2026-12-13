@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 24.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: API for agents and scripts to create productions, generate media (image, video, voice, music), edit assets, and manage credits.
@@ -105,6 +107,7 @@ common:
   type: Support
   url: https://www.film.fun/help
 - group: start
+  href: https://splice.film.fun/signup?redirectTo=%2Fdashboard%2Ftemplates%2Fremix%2Fe27bbc52-f11b-4a79-9ec5-9248d0a6fb21%3Futm_source%3Dcommunity%26utm_medium%3Dwebsite%26utm_campaign%3Dtemplates%26utm_content%3Dcard
   title: ''
   type: SignUp
   url: https://splice.film.fun/signup?redirectTo=%2Fdashboard%2Ftemplates%2Fremix%2Fe27bbc52-f11b-4a79-9ec5-9248d0a6fb21%3Futm_source%3Dcommunity%26utm_medium%3Dwebsite%26utm_campaign%3Dtemplates%26utm_content%3Dcard&utm_source=community&utm_medium=website&utm_campaign=templates&utm_content=card
@@ -186,10 +189,10 @@ plans:
 - name: film-fun Plans Pricing
   plan_count: 4
   slug: film-fun-plans-pricing
-random_paper: 18
+random_paper: 14
 score:
   band: thin
-  composite: 36.7
+  composite: 37.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -198,9 +201,9 @@ score:
       mean: 15.1
       score: 22.7
       weight: 0.15
-    base: 35.6
+    base: 35.84
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.74
+    uncapped: 36.98
   coverage:
     artifact_dirs: 17
     catalog_earned: 49.0
@@ -208,12 +211,12 @@ score:
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
     access_clarity: 76.6
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 50.0
+    developer_ergonomics: 51.2
     discoverability: 85.0
     operational_transparency: 9.5
   needs_work:
@@ -232,8 +235,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

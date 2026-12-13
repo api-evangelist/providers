@@ -28,7 +28,7 @@ agent_readiness:
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: verified
+    event_surface_described: true
     idempotency: verified
     markdown_negotiation: na
     mcp_server: verified
@@ -41,11 +41,10 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 64.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -85,22 +84,7 @@ apis:
   description: The Website forms API from SMTP Senpai (MailSenpai) — 1 operation(s) for website forms.
   name: SMTP Senpai (MailSenpai) Website forms API
   slug: mailsenpai-website-forms-api
-- baseURL: https://app.mailsenpai.com/relay/v1
-  baseurl_source: declared
-  description: The Account API from SMTP Senpai (MailSenpai) — 1 operation(s) for account.
-  name: SMTP Senpai (MailSenpai) Account API
-  slug: mailsenpai-account-api
-- baseURL: https://app.mailsenpai.com/relay/v1
-  baseurl_source: declared
-  description: The Log API from SMTP Senpai (MailSenpai) — 2 operation(s) for log.
-  name: SMTP Senpai (MailSenpai) Log API
-  slug: mailsenpai-log-api
-- baseURL: https://app.mailsenpai.com/relay/v1
-  baseurl_source: declared
-  description: The SMTP Senpai API API from SMTP Senpai (MailSenpai), for smtp senpai api.
-  name: SMTP Senpai (MailSenpai) SMTP Senpai API
-  slug: mailsenpai-smtp-senpai-api-api
-artifact_total: 31
+artifact_total: 28
 asyncapis:
 - description: ''
   name: Mailsenpai Webhooks
@@ -307,10 +291,10 @@ finops:
 - has_sources: true
   method: derived
   name: SMTP Senpai (MailSenpai) Finops
-  primary_unit: ''
+  primary_unit: seat
   service_category: ''
   slug: mailsenpai-finops
-  template: true
+  template: false
 image: https://en.mailsenpai.com/wp-content/uploads/2026/10/mailsenpai-og-en.jpg
 json_schemas:
 - name: Conteggi
@@ -354,7 +338,7 @@ modified: '2026-10-12'
 name: SMTP Senpai (MailSenpai)
 nav: Providers
 network: true
-overview: 'SMTP Senpai (MailSenpai) publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Account API, Log API, Sending API, and 6 more. Tagged areas include Email Marketing, B2B Outreach, SMTP relay, Artificial Intelligence, and Newsletter platform.
+overview: 'SMTP Senpai (MailSenpai) publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Log API, Sending API, and 3 more. Tagged areas include Email Marketing, B2B outreach, SMTP relay, Artificial Intelligence, and Newsletter platform.
 
 
   The SMTP Senpai (MailSenpai) catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
@@ -368,23 +352,23 @@ plans:
 - name: SMTP Senpai (MailSenpai) Price Estimates
   plan_count: 0
   slug: mailsenpai-price-estimates
-random_paper: 19
+random_paper: 23
 rules:
 - authorship: generated
-  effective_rule_count: 101
+  effective_rule_count: 103
   extends:
   - spectral:oas
   name: SMTP Senpai (MailSenpai) API Rules
-  rule_count: 60
+  rule_count: 62
   severity_counts:
-    error: 51
+    error: 52
     hint: 0
-    info: 2
-    warn: 7
+    info: 4
+    warn: 6
   slug: mailsenpai-rules
 score:
   band: strong
-  composite: 58.7
+  composite: 58.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -399,30 +383,30 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 58.27
+    base: 58.43
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.71
+    uncapped: 58.87
   coverage:
-    artifact_dirs: 37
-    catalog_earned: 70.8
+    artifact_dirs: 33
+    catalog_earned: 73.8
     catalog_earned_first_party: 8.0
-    catalog_gap: 44.3
+    catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.3
+  delta: 0.0
   facets:
-    access_clarity: 63.8
+    access_clarity: 70.2
     contract_governance: 35.6
-    contract_quality: 74.4
+    contract_quality: 72.6
     developer_ergonomics: 56.5
-    discoverability: 91.7
+    discoverability: 85.0
     operational_transparency: 16.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - italy
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 60.0
+  previous_composite: 58.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -443,8 +427,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: true
@@ -470,7 +454,7 @@ skills:
 slug: mailsenpai
 tags:
 - Email Marketing
-- B2B Outreach
+- B2B outreach
 - SMTP relay
 - Artificial Intelligence
 - Newsletter platform

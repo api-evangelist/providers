@@ -1,0 +1,154 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    cli: na
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 0.0
+  scored_at: '2026-12-12'
+api_count: 0
+artifact_total: 1
+common:
+- group: other
+  href: https://artifacts.apis.io/lithiumdefrance/hosts/lithiumdefrance-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/lithiumdefrance-hosts.yml
+- group: auth
+  href: https://artifacts.apis.io/lithiumdefrance/security/lithiumdefrance-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/lithiumdefrance-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://lithiumdefrance.com
+- group: operate
+  title: ''
+  type: Contact
+  url: https://lithiumdefrance.com/contact/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://lithiumdefrance.com/politique-de-confidentialite/
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://lithiumdefrance.com/mentions-legales/
+coverage:
+  checked: '2026-12-06'
+  detail: Lithium de France provides geothermal energy services and does not expose a public API.
+  evidence:
+  - status: 200
+    url: https://lithiumdefrance.com
+  reason: not-a-software-company
+  state: none
+created: '2026-12-05'
+description: Lithium de France is a French mission-driven company founded in 2020, focused on accelerating the energy transition by providing geothermal heat to businesses, farmers, and local authorities, and producing lithium for electric vehicle batteries. As a member of Arverne and an independent operator, it develops geothermal projects in Alsace du Nord, conducting both terrestrial and aerial exploration campaigns, and promotes sustainable development through its values and community engagement.
+image: https://lithiumdefrance.com/wp-content/uploads/2025/10/hp_img_carronPlan-de-travail-1.png
+layout: provider
+modified: '2026-12-05'
+name: Lithium de France
+nav: Providers
+network: true
+overview: Lithium de France is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Geothermal, Lithium, Energy Transition, and France.
+random_paper: 20
+score:
+  band: minimal
+  composite: 7.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.99
+      facet: regulatory
+      mean: 13.2
+      score: 6.6
+      weight: 0.15
+    base: 8.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 7.23
+  coverage:
+    artifact_dirs: 7
+    catalog_earned: 27.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 88.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 17.0
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 0.0
+    discoverability: 48.2
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance: null
+  regulatory:
+    applies: true
+    matched_via: tags
+    regime: Energy & Utilities
+    regime_id: energy_utilities
+    score: 6.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+screenshot: https://apis.io/screenshots/lithiumdefrance/lithiumdefrance-2026-12-08T224936.png
+security:
+- kind: domain-security
+  name: Lithium de France Domain Security
+  slug: lithiumdefrance-domain-security
+  summary_line: TLSv1.2 · DNSSEC · DMARC
+slug: lithiumdefrance
+tags:
+- Company
+- Geothermal
+- Lithium
+- Energy Transition
+- France
+website: https://lithiumdefrance.com
+---

@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 22.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -197,7 +199,7 @@ overview: 'CanonicAI publishes 1 API contract, indexed on the [APIs.io](https://
 
 
   CanonicAI''s developer surface includes getting-started guide, API reference, documentation, support, and 15 more developer resources.'
-random_paper: 23
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 79
@@ -213,18 +215,18 @@ rules:
   slug: canonicai-com-rules
 score:
   band: thin
-  composite: 36.5
+  composite: 31.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.04
+      contribution: -1.31
       facet: regulatory
       mean: 15.1
-      score: 8.2
+      score: 6.4
       weight: 0.15
-    base: 37.54
+    base: 33.1
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.51
+    uncapped: 31.8
   coverage:
     artifact_dirs: 19
     catalog_earned: 62.8
@@ -232,12 +234,12 @@ score:
     catalog_gap: 37.3
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -4.7
   facets:
-    access_clarity: 26.1
+    access_clarity: 17.4
     contract_governance: 22.0
     contract_quality: 62.8
-    developer_ergonomics: 33.3
+    developer_ergonomics: 19.8
     discoverability: 73.2
     operational_transparency: 0.0
   previous_composite: 36.5
@@ -255,9 +257,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 8.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 6.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

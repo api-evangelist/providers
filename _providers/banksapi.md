@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -44,7 +46,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 20.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'fineconomy API as documented publicly: 29 operations. Contract generated from the documentation by API Evangelist (2026-10-20); not the provider''s own document.'
@@ -167,6 +169,10 @@ common:
   title: ''
   type: Attestations
   url: compliance/banksapi-compliance.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/banksapi/claude-plugin
 created: '2026-10-20'
 description: 'BANKSapi verbindet Ihre Anwendung per API mit über 3.000 Banken: Kontodaten, SEPA-Zahlungen, Pay by Bank und Datenanalysen – PSD2-Lizenz inklusive. Das Unternehmen bietet umfassende Banking‑APIs für Kontoinformationen, Zahlungsinitiierung, Datenanalyse und Frontend‑Integration, unterstützt von einer PSD2‑Lizenz und richtet sich an Entwickler, FinTech‑Startups und etablierte Banken, die digitale Services skalieren wollen.'
 image: https://banksapi.de/wp-content/themes/banksapi/img/social/og-default-de.jpg
@@ -205,8 +211,8 @@ overview: 'fineconomy is listed with 1 API on the [APIs.io](https://apis.io/) ne
   The fineconomy catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  fineconomy''s developer surface includes authentication, documentation, API reference, getting-started guide, support, and 20 more developer resources.'
-random_paper: 9
+  fineconomy''s developer surface includes authentication, documentation, API reference, getting-started guide, support, and 21 more developer resources.'
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 82
@@ -227,7 +233,7 @@ scopes:
   summary_line: 5 scopes · clientCredentials
 score:
   band: thin
-  composite: 37.0
+  composite: 36.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -236,9 +242,9 @@ score:
       mean: 20.4
       score: 30.7
       weight: 0.15
-    base: 35.46
+    base: 35.18
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.0
+    uncapped: 36.72
   coverage:
     artifact_dirs: 22
     catalog_earned: 52.8
@@ -246,12 +252,12 @@ score:
     catalog_gap: 62.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 17.0
     contract_governance: 22.0
     contract_quality: 27.4
-    developer_ergonomics: 61.2
+    developer_ergonomics: 59.8
     discoverability: 66.1
     operational_transparency: 28.6
   needs_work:
@@ -276,8 +282,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 30.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

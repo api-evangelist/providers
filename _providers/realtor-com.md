@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,10 +42,105 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
-api_count: 0
-artifact_total: 1
+  scored_at: '2026-12-12'
+api_count: 1
+apis:
+- description: MLS and listing data API provided by ListHub, a subsidiary of Move, Inc.
+  name: ListHub API
+  slug: listhub-api
+artifact_total: 2
 common:
+- group: other
+  href: https://artifacts.apis.io/realtor-com/hosts/realtor-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/realtor-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/realtor-com/vendors/realtor-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/realtor-com-vendors.yml
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developer.listhub.com/
+- group: auth
+  href: https://artifacts.apis.io/realtor-com/security/realtor-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/realtor-com-domain-security.yml
+- group: company
+  title: ''
+  type: Blog
+  url: https://www.realtor.com/news/feed/
+- group: company
+  title: ''
+  type: Website
+  url: https://www.realtor.com
+- group: company
+  title: ''
+  type: About
+  url: https://www.realtor.com/about/
+- group: other
+  title: ''
+  type: Parent
+  url: https://www.move.com
+- group: other
+  title: ''
+  type: ListHub
+  url: https://www.listhub.com
+- group: other
+  title: ''
+  type: Research
+  url: https://www.realtor.com/research/
+- group: other
+  title: ''
+  type: ResearchData
+  url: https://www.realtor.com/research/data/
+- group: other
+  title: ''
+  type: AgentProducts
+  url: https://marketing.realtor.com
+- group: other
+  title: ''
+  type: ConnectionsPlus
+  url: https://marketing.realtor.com/connections-plus
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.realtor.com/news/
+- group: company
+  title: ''
+  type: Careers
+  url: https://www.realtor.com/careers/
+- group: operate
+  title: ''
+  type: Contact
+  url: https://www.realtor.com/about/contact/
+- group: build
+  title: ''
+  type: GitHub
+  url: https://github.com/realtor
+- group: company
+  title: ''
+  type: Twitter
+  url: https://twitter.com/realtordotcom
+- group: company
+  title: ''
+  type: LinkedIn
+  url: https://www.linkedin.com/company/realtor-com
+- group: company
+  title: ''
+  type: Facebook
+  url: https://www.facebook.com/realtordotcom
+- group: learn
+  title: ''
+  type: YouTube
+  url: https://www.youtube.com/user/realtordotcom
+- group: company
+  title: ''
+  type: Website
+  url: https://realtor.com
 - group: auth
   href: https://artifacts.apis.io/realtor-com/security/realtor-com-domain-security.yml
   title: ''
@@ -130,14 +227,14 @@ modified: '2026-05-25'
 name: Realtor.com
 nav: Providers
 network: true
-overview: 'Realtor.com is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Real Estate, Property Listings, MLS, Housing, and Home Search.
+overview: 'Realtor.com is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Real Estate, Property Listings, MLS, Housing, and Home Search.
 
 
-  Realtor.com''s developer surface includes engineering blog, GitHub presence, YouTube channel, and 16 more developer resources.'
-random_paper: 7
+  Realtor.com''s developer surface includes documentation, engineering blog, GitHub presence, YouTube channel, and 37 more developer resources.'
+random_paper: 5
 score:
   band: minimal
-  composite: 3.0
+  composite: 6.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -146,23 +243,23 @@ score:
       mean: 20.6
       score: 0.0
       weight: 0.15
-    base: 6.1
+    base: 9.73
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 3.01
+    uncapped: 6.64
   coverage:
-    artifact_dirs: 6
-    catalog_earned: 27.0
+    artifact_dirs: 10
+    catalog_earned: 37.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 88.0
+    catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.6
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
-    discoverability: 50.0
+    developer_ergonomics: 11.6
+    discoverability: 67.9
     operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -179,8 +276,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

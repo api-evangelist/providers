@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 21.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -181,7 +183,7 @@ plans:
 - name: OpenCost Plans Pricing
   plan_count: 3
   slug: opencost-plans-pricing
-random_paper: 17
+random_paper: 7
 rate_limits:
 - limit_count: 5
   name: OpenCost Rate Limits
@@ -209,9 +211,9 @@ score:
       mean: 15.1
       score: 4.9
       weight: 0.15
-    base: 25.94
+    base: 25.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 24.41
+    uncapped: 24.35
   coverage:
     artifact_dirs: 17
     catalog_earned: 55.3
@@ -224,7 +226,7 @@ score:
     access_clarity: 6.4
     contract_governance: 9.8
     contract_quality: 55.4
-    developer_ergonomics: 11.9
+    developer_ergonomics: 11.6
     discoverability: 57.1
     operational_transparency: 11.9
   previous_composite: 24.4
@@ -241,8 +243,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 4.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

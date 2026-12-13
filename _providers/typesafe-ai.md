@@ -17,10 +17,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: true
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -44,7 +46,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 43.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: 'Hosted, anonymous, read-mostly MCP server over the published TypeSafe documentation corpus. Three tools: search_type_safe_ai (knowledge-base search), query_docs_filesystem_type_safe_ai (read-only rg/t'
@@ -303,6 +305,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/typesafe-ai-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/typesafe-ai/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/typesafe-ai/n8n-nodes-typesafe-ai
 created: '2026-09-19'
 description: 'TypeSafe AI is a San Francisco AI lab building System One models — a class of model trained to return typed, calibrated decisions for software instead of generated text. Its flagship and first System One model, Jev, is served by a single HTTP endpoint: POST /v1/systemone takes a `state` (a string, JSON object, or array) plus a map of typed questions and returns one structured answer per question. Three question primitives are published: Noul (a yes/no question answered with the probability the answer is yes), Choice (one option from a caller-defined set, returned with the full probability distribution) and Score (a rating against ordered rubric levels, returned as a probability-weighted value plus a legend). Choice and Score answers also carry a confidence value derived from the distribution, which is the mechanism TypeSafe intends callers to threshold on to decide when code may act autonomously and when it must escalate to a human. The model is trained with Reinforcement Learning
   for Calibrated Decisions (RLCD) rather than RLHF, is not fine-tuned or LoRA-adapted per customer, and is not trained on customer requests or responses. The company publishes an OpenAPI 3.1 contract on its API host, official Python and TypeScript SDKs, an installable Agent Skill for Claude Code and other coding agents, an A2A agent card, an anonymous documentation MCP server, an llms.txt index, a Better Stack status page and a Vanta trust center.'
@@ -330,7 +340,7 @@ overview: 'TypeSafe AI publishes 2 API contracts, indexed on the [APIs.io](https
   The TypeSafe AI catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  TypeSafe AI''s developer surface includes documentation, API reference, getting-started guide, signup flow, engineering blog, authentication, changelog, and 43 more developer resources.'
+  TypeSafe AI''s developer surface includes documentation, API reference, getting-started guide, signup flow, engineering blog, authentication, changelog, and 45 more developer resources.'
 plans:
 - name: TypeSafe AI Plans Pricing
   plan_count: 0
@@ -355,7 +365,7 @@ rules:
   slug: typesafe-ai-rules
 score:
   band: strong
-  composite: 62.0
+  composite: 62.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -370,9 +380,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 57.84
+    base: 58.46
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.96
+    uncapped: 62.58
   coverage:
     artifact_dirs: 42
     catalog_earned: 41.5
@@ -380,12 +390,12 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.6
   facets:
     access_clarity: 53.2
     contract_governance: 31.8
     contract_quality: 62.6
-    developer_ergonomics: 69.0
+    developer_ergonomics: 72.1
     discoverability: 86.7
     operational_transparency: 40.5
   previous_composite: 62.0
@@ -404,8 +414,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 47.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

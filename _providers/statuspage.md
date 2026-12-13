@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 19.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -91,7 +93,7 @@ apis:
     question: How do I remove a component from a status page?
   phrasing_ops: 29
   slug: statuspage-pages-api
-artifact_total: 13
+artifact_total: 14
 asyncapis:
 - description: AsyncAPI description of the webhook notifications that Atlassian Statuspage delivers to subscriber endpoints. Statuspage POSTs a JSON body to a customer-configured URL whenever a component changes sta
   name: Statuspage Webhook Notifications
@@ -104,6 +106,113 @@ collections:
   name: Statuspage REST API
   slug: open-statuspage
 common:
+- group: auth
+  href: https://artifacts.apis.io/statuspage/well-known/statuspage-status-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/statuspage-status-security.txt
+- group: auth
+  href: https://artifacts.apis.io/statuspage/well-known/statuspage-developer-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/statuspage-developer-security.txt
+- group: design
+  href: https://artifacts.apis.io/statuspage/rules/statuspage-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/statuspage-rules.yml
+- group: design
+  href: https://artifacts.apis.io/statuspage/rules/statuspage-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/statuspage-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/statuspage/vocabulary/statuspage-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/statuspage-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/statuspage/asyncapi/statuspage-webhooks-asyncapi.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/statuspage-webhooks-asyncapi.yml
+- group: docs
+  href: https://artifacts.apis.io/statuspage/asyncapi/statuspage-webhooks-asyncapi.yml
+  title: ''
+  type: AsyncAPI
+  url: asyncapi/statuspage-webhooks-asyncapi.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://www.atlassian.com/trust
+- group: design
+  href: https://artifacts.apis.io/statuspage/conformance/statuspage-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/statuspage-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/statuspage/overlays/statuspage-pages-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/statuspage-pages-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/statuspage/llms/statuspage-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/statuspage-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/statuspage/well-known/statuspage-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/statuspage-security.txt
+- group: agent
+  href: https://artifacts.apis.io/statuspage/well-known/statuspage-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/statuspage-well-known.yml
+- group: build
+  href: https://artifacts.apis.io/statuspage/integrations/statuspage-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/statuspage-integration-edges.yml
+- group: build
+  href: https://artifacts.apis.io/statuspage/packages/statuspage-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/statuspage-packages.yml
+- group: build
+  href: https://artifacts.apis.io/statuspage/packages/statuspage-packages.yml
+  title: ''
+  type: Packages
+  url: packages/statuspage-packages.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.developer.atlassian.com
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.atlassian.com/software/jira/security
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.atlassian.com/legal/privacy-policy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.atlassian.com/company/news/press-kit
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://developer.atlassian.com/changelog/
+- group: company
+  title: ''
+  type: Blog
+  url: https://www.atlassian.com/blog
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.atlassian.com/cloud/jira/platform/getting-started-with-connect/
 - group: other
   href: https://artifacts.apis.io/statuspage/vendor-facets/statuspage-vendor-facets.yml
   title: ''
@@ -140,10 +249,6 @@ common:
   url: https://github.com/StatusPage
 - group: company
   title: ''
-  type: LinkedIn
-  url: https://www.linkedin.com/company/statuspage
-- group: company
-  title: ''
   type: Website
   url: https://www.atlassian.com/software/statuspage
 - group: start
@@ -158,10 +263,6 @@ common:
   title: ''
   type: Pricing
   url: https://www.atlassian.com/software/statuspage/pricing
-- group: start
-  title: ''
-  type: Signup
-  url: https://www.atlassian.com/software/statuspage/try
 - group: start
   title: ''
   type: Login
@@ -185,11 +286,11 @@ network: true
 overview: 'Statuspage publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Webhook Notifications, Pages API, and 2 more. Tagged areas include Status Pages, Incident Communication, Incident Management, Uptime, and Reliability.
 
 
-  The Statuspage catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Statuspage catalog on APIs.io includes 1 event-driven AsyncAPI specification and 2 Spectral governance rulesets.
 
 
-  Statuspage''s developer surface includes authentication, documentation, pricing, signup flow, support, and 11 more developer resources.'
-random_paper: 23
+  Statuspage''s developer surface includes changelog, engineering blog, getting-started guide, authentication, documentation, pricing, support, and 30 more developer resources.'
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 33
@@ -203,16 +304,28 @@ rules:
     info: 0
     warn: 5
   slug: statuspage-asyncapi-spectral-rules
+- authorship: generated
+  effective_rule_count: 84
+  extends:
+  - spectral:oas
+  name: Statuspage API Rules
+  rule_count: 43
+  severity_counts:
+    error: 41
+    hint: 0
+    info: 1
+    warn: 1
+  slug: statuspage-rules
 score:
-  band: thin
-  composite: 36.4
+  band: developing
+  composite: 51.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.11
+      contribution: 2.44
       facet: regulatory
       mean: 15.1
-      score: 22.5
+      score: 31.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -220,41 +333,43 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 36.04
+    base: 50.16
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.44
+    uncapped: 51.9
   coverage:
-    artifact_dirs: 14
-    catalog_earned: 35.8
+    artifact_dirs: 22
+    catalog_earned: 37.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 79.3
+    catalog_gap: 77.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 15.5
   facets:
-    access_clarity: 25.5
-    contract_governance: 11.4
+    access_clarity: 40.4
+    contract_governance: 22.0
     contract_quality: 50.8
-    developer_ergonomics: 42.9
-    discoverability: 64.3
-    operational_transparency: 14.3
+    developer_ergonomics: 62.8
+    discoverability: 76.8
+    operational_transparency: 50.0
   previous_composite: 36.4
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 1
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 31.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0

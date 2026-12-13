@@ -20,6 +20,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -43,7 +45,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
@@ -282,7 +284,7 @@ plans:
 - name: Tango Card Plans Pricing
   plan_count: 1
   slug: tango-card-plans-pricing
-random_paper: 4
+random_paper: 12
 rate_limits:
 - limit_count: 2
   name: Tango Card Rate Limits
@@ -306,7 +308,7 @@ scopes:
   summary_line: 1 scope · clientCredentials
 score:
   band: thin
-  composite: 32.0
+  composite: 31.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -321,9 +323,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 32.78
+    base: 32.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.97
+    uncapped: 31.83
   coverage:
     artifact_dirs: 19
     catalog_earned: 55.3
@@ -331,12 +333,12 @@ score:
     catalog_gap: 59.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 4.3
     contract_governance: 9.8
     contract_quality: 59.4
-    developer_ergonomics: 27.4
+    developer_ergonomics: 26.7
     discoverability: 73.2
     operational_transparency: 23.8
   previous_composite: 32.0
@@ -353,8 +355,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 18.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

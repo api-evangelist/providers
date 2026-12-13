@@ -20,10 +20,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 35.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 3
 apis:
 - description: Bearer-authenticated REST/JSON API for listing brands and retrieving full brand detail including color palettes, website, social links, and metadata.
@@ -59,7 +61,7 @@ apis:
 - description: Hosted streamable-HTTP MCP server exposing read-only brand tools, account tools, resources, and prompts. Auth via OAuth 2.1 or Bearer secret key. Registry name io.motomarks/mcp.
   name: MCP Server
   slug: mcp-server
-artifact_total: 13
+artifact_total: 12
 common:
 - group: company
   title: ''
@@ -219,19 +221,14 @@ plans:
 - name: Motomarks Price Estimates
   plan_count: 0
   slug: motomarks-price-estimates
-random_paper: 1
+random_paper: 9
 rate_limits:
 - limit_count: 4
   name: Motomarks Rate Limits
   slug: motomarks-rate-limits
-scopes:
-- name: Motomarks Scopes
-  scope_count: 0
-  slug: motomarks-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 42.7
+  composite: 42.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -240,9 +237,9 @@ score:
       mean: 15.1
       score: 40.2
       weight: 0.15
-    base: 38.98
+    base: 38.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.75
+    uncapped: 42.53
   coverage:
     artifact_dirs: 28
     catalog_earned: 67.0
@@ -250,12 +247,12 @@ score:
     catalog_gap: 48.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 70.2
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 47.6
+    developer_ergonomics: 46.5
     discoverability: 80.0
     operational_transparency: 57.1
   previous_composite: 42.7
@@ -269,8 +266,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

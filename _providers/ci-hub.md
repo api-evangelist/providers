@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 52.5
-  scored_at: '2026-11-28'
+  score: 51.9
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: The other direction of the CI HUB platform. A DAM, MAM, PIM, CMS, stock or cloud-storage vendor writes an integration that translates its own proprietary API into CI HUB's handler format using defineI
@@ -59,17 +61,62 @@ apis:
   baseurl_source: declared
   description: The Assets API from CI HUB — 4 operation(s) for assets.
   name: CI HUB Assets API
+  phrasing_intents:
+  - id: searchAssetsSdk
+    intent: Search assets across the connected DAM
+    question: How do I find a logo in the connected DAM with a keyword?
+  - id: searchSimilarAssetsSdk
+    intent: Find assets similar to a reference image
+    question: Can I find images similar to a sample image I upload?
+  - id: getFolderSdk
+    intent: Browse a folder's contents
+    question: What assets and subfolders are inside a given folder?
+  - id: getAssetSdk
+    intent: Get an asset's metadata
+    question: How do I get the metadata and thumbnail URL for one asset?
+  - id: getAssetVersionsSdk
+    intent: List an asset's version history
+    question: What versions exist for a given asset?
+  phrasing_ops: 5
   slug: ci-hub-assets-api
 - baseURL: https://live.ci-hub.com/api/v1
   baseurl_source: declared
   conformant_ops: 1
   description: The Auth API from CI HUB — 6 operation(s) for auth.
   name: CI HUB Auth API
+  phrasing_intents:
+  - id: exchangeToken
+    intent: Exchange a partner JWT for CI HUB tokens
+    question: How do I get a CI HUB access token for the first time?
+  - id: checkTokenSdk
+    intent: Check an active session token
+    question: Is my current session still valid?
+  - id: refreshTokenSdk
+    intent: Renew a session
+    question: How do I keep a session alive after it expires?
+  - id: logoutSdk
+    intent: End a partner session
+    question: How do I end a partner session?
+  - id: getProvidersSdk
+    intent: List DAM providers available to the user
+    question: Which DAM providers can my user connect to?
+  - id: damLoginPoll
+    intent: Poll for a DAM login result
+    question: Did the end user finish signing in to the DAM?
+  - id: damLoginInitiate
+    intent: Start a DAM login
+    question: How do I start a login to a DAM?
+  phrasing_ops: 7
   slug: ci-hub-auth-api
 - baseURL: https://live.ci-hub.com/api/v1
   baseurl_source: declared
   description: The System API from CI HUB — 1 operation(s) for system.
   name: CI HUB System API
+  phrasing_intents:
+  - id: getProviderInfoSdk
+    intent: Get runtime details of the connected DAM provider
+    question: What search filters and provider settings does the connected DAM connection expose?
+  phrasing_ops: 1
   slug: ci-hub-system-api
 artifact_total: 17
 collections:
@@ -248,7 +295,7 @@ plans:
 - name: CI HUB Price Estimates
   plan_count: 0
   slug: ci-hub-price-estimates
-random_paper: 22
+random_paper: 8
 rate_limits:
 - limit_count: 2
   name: CI HUB Rate Limits
@@ -272,8 +319,8 @@ scopes:
   slug: ci-hub-scopes
   summary_line: 1 scope
 score:
-  band: strong
-  composite: 66.4
+  band: exemplar
+  composite: 66.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -288,9 +335,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 65.09
+    base: 65.17
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.38
+    uncapped: 66.46
   coverage:
     artifact_dirs: 37
     catalog_earned: 64.5
@@ -298,12 +345,12 @@ score:
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 78.7
     contract_governance: 31.8
     contract_quality: 68.0
-    developer_ergonomics: 80.4
+    developer_ergonomics: 80.8
     discoverability: 75.0
     operational_transparency: 38.1
   jurisdiction:
@@ -330,8 +377,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

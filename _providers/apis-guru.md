@@ -1,47 +1,53 @@
 ---
 access_model:
-  confidence: low
-  label: Freemium
-  onboarding: unknown
+  confidence: medium
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
   pricing: freemium
   public: false
   source:
   - plans
+  - authentication
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: negotiable
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: documented
     dns_aid_index: na
-    dry_run_mode: na
+    dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: false
-    idempotency: na
+    event_surface_described: documented
+    idempotency: false
     markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
-    reversibility_documented: na
+    reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.5
-  scored_at: '2026-11-28'
+  score: 29.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -49,7 +55,7 @@ agentic_access:
   operation_count: 7
   slug: apis-guru-agentic-access
   summary_line: 7 operations
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://api.apis.guru/v2
   baseurl_source: declared
@@ -57,12 +63,103 @@ apis:
   description: Actions relating to APIs in the collection
   name: APIs.guru APIs API
   slug: apis-guru-apis-api
-artifact_total: 41
+- baseURL: https://docs.googleapis.com/
+  baseurl_source: declared
+  description: The documents API from APIs.guru, for documents.
+  name: APIs.guru Documents API
+  slug: apis-guru-documents-api
+artifact_total: 49
 collections:
 - collection_type: open
   name: .guru APIs API
   slug: open-apis-guru-apis-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/apis-guru/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: auth
+  href: https://artifacts.apis.io/apis-guru/scopes/apis-guru-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/apis-guru-scopes.yml
+- group: auth
+  href: https://artifacts.apis.io/apis-guru/authentication/apis-guru-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/apis-guru-authentication.yml
+- group: design
+  href: https://artifacts.apis.io/apis-guru/rules/apis-guru-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/apis-guru-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/apis-guru/rules/apis-guru-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/apis-guru-rules.yml
+- group: design
+  href: https://artifacts.apis.io/apis-guru/rules/apis-guru-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/apis-guru-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/apis-guru/json-ld/apis-guru-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/apis-guru-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/apis-guru/vocabulary/apis-guru-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/apis-guru-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/apis-guru/data-model/apis-guru-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/apis-guru-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/apis-guru/conformance/apis-guru-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/apis-guru-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/apis-guru/well-known/apis-guru-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/apis-guru-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/apis-guru/hosts/apis-guru-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/apis-guru-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/apis-guru/integrations/apis-guru-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/apis-guru-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/apis-guru/vendors/apis-guru-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/apis-guru-vendors.yml
+- group: design
+  title: ''
+  type: Webhooks
+  url: https://apis.guru/apis/apideck.com/webhook
+- group: auth
+  title: ''
+  type: Security
+  url: https://apis.guru/apis/azure.com/security
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://apis.guru/apis/nexmo.com/pricing
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://apis.guru/apis/gov.bc.ca/news
 - group: commercial
   href: https://artifacts.apis.io/apis-guru/plans/apis-guru-plans-pricing.yml
   title: ''
@@ -156,18 +253,18 @@ common:
   title: ''
   type: X
   url: https://x.com/APIs_guru
-- group: design
-  title: ''
-  type: SpectralRules
-  url: https://raw.githubusercontent.com/api-evangelist/apis-guru/refs/heads/main/rules/apis-guru-spectral-rules.yml
-- group: design
-  title: ''
-  type: Vocabulary
-  url: https://raw.githubusercontent.com/api-evangelist/apis-guru/refs/heads/main/vocabulary/apis-guru-vocabulary.yaml
 - group: operate
   title: ''
   type: Support
   url: https://github.com/APIs-guru/openapi-directory/issues
+coverage:
+  checked: '2026-12-07'
+  detail: Provider documentation pages are rendered via JavaScript and no OpenAPI, GraphQL SDL, or other contract could be fetched.
+  evidence:
+  - status: 200
+    url: https://apis.guru/api-doc
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-03-25'
 description: APIs.guru is an open source, community-driven directory of public REST API definitions in OpenAPI 2.0/3.x format, described as the Wikipedia for Web APIs. The project searches for public API definitions, converts various formats to OpenAPI 3.0, corrects errors in approximately 80% of definitions, and enriches entries with logos, categories, and metadata. It catalogs over 2,500 API descriptions with 100,000+ endpoints, updating definitions weekly from original sources. The platform is licensed under CC0-1.0 for contributed definitions and welcomes community contributions through GitHub.
 examples:
@@ -230,6 +327,15 @@ json_schemas:
 - name: ApiVersion
   property_count: 8
   slug: apis-guru-api-version
+- name: BatchUpdateDocumentRequest
+  property_count: 2
+  slug: apis-guru-batch-update-document-request
+- name: BatchUpdateDocumentResponse
+  property_count: 3
+  slug: apis-guru-batch-update-document-response
+- name: Document
+  property_count: 16
+  slug: apis-guru-document
 - name: Metrics
   property_count: 14
   slug: apis-guru-metrics
@@ -256,18 +362,18 @@ modified: '2026-05-19'
 name: APIs.guru
 nav: Providers
 network: true
-overview: 'APIs.guru publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: APIs API. Tagged areas include API Catalog, API Directory, API Discovery, Community, and GraphQL.
+overview: 'APIs.guru publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: APIs API and Documents API. Tagged areas include API Catalog, API Directory, API Discovery, Community, and GraphQL.
 
 
-  The APIs.guru catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The APIs.guru catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  APIs.guru''s developer surface includes documentation, engineering blog, support, and 22 more developer resources.'
+  APIs.guru''s developer surface includes authentication, pricing, documentation, engineering blog, support, and 36 more developer resources.'
 plans:
 - name: APIs.guru Plans Pricing
   plan_count: 3
   slug: apis-guru-plans-pricing
-random_paper: 15
+random_paper: 1
 rate_limits:
 - limit_count: 5
   name: APIs.guru Rate Limits
@@ -285,6 +391,18 @@ rules:
     warn: 3
   slug: apis-guru-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 101
+  extends:
+  - spectral:oas
+  name: APIs.guru API Rules
+  rule_count: 60
+  severity_counts:
+    error: 55
+    hint: 0
+    info: 1
+    warn: 4
+  slug: apis-guru-rules
+- authorship: generated
   effective_rule_count: 75
   extends:
   - spectral:oas
@@ -296,62 +414,83 @@ rules:
     info: 5
     warn: 16
   slug: apis-guru-spectral-rules
+scopes:
+- name: APIs.guru Scopes
+  scope_count: 5
+  slug: apis-guru-scopes
+  summary_line: 5 scopes · implicit/authorizationCode
 score:
   band: thin
-  composite: 33.1
+  composite: 38.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.53
+      contribution: 1.71
       facet: regulatory
       mean: 15.1
-      score: 4.9
+      score: 26.5
       weight: 0.15
-    base: 34.59
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.68
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.06
+    uncapped: 38.69
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 72.0
+    artifact_dirs: 30
+    catalog_earned: 67.5
     catalog_earned_first_party: 0.0
-    catalog_gap: 43.0
+    catalog_gap: 47.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 5.6
   facets:
-    access_clarity: 6.4
-    contract_governance: 27.3
-    contract_quality: 70.4
-    developer_ergonomics: 21.4
-    discoverability: 66.1
-    operational_transparency: 11.9
+    access_clarity: 14.9
+    contract_governance: 18.2
+    contract_quality: 60.6
+    developer_ergonomics: 34.3
+    discoverability: 67.9
+    operational_transparency: 28.6
   previous_composite: 33.1
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 100.0
-      total: 1
+      marker_coverage: 50.0
+      total: 2
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 4.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 26.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
-    applies: false
-    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
-    reason: read_only
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/apis-guru/apis-guru-2026-06-20T172300.png
 security:
+- kind: authentication
+  name: APIs.guru Authentication
+  slug: apis-guru-authentication
+  summary_line: oauth2 · 2 schemes
 - kind: domain-security
   name: APIs.guru Domain Security
   slug: apis-guru-domain-security
   summary_line: TLSv1.3 · DMARC
+skill_count: 1
+skills:
+- name: apis-guru-docs-create-update-retrieve
+  slug: apis-guru-docs-create-update-retrieve
 slug: apis-guru
 tags:
 - API Catalog

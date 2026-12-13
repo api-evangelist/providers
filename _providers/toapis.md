@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,7 +45,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: OpenAI-compatible REST API covering chat/completions, image generation, video generation, and model listing (plus Anthropic Messages and OpenAI Responses formats). Key-authenticated via Bearer token.
@@ -172,6 +174,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/toapis-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/toapis/skills
 created: '2026-09-07'
 description: An OpenAI-compatible AI API gateway/aggregator fronting 50+ text, image, and video models (GPT, Claude, Gemini, DeepSeek, Qwen, Sora/Veo/Kling, etc.) behind a single integration, with model routing, provider failover, unified usage tracking, and consolidated billing.
 finops:
@@ -198,19 +204,19 @@ overview: 'ToAPIs is listed with 1 API on the [APIs.io](https://apis.io/) networ
   The ToAPIs catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  ToAPIs'' developer surface includes authentication, pricing, developer portal, support, and 21 more developer resources.'
+  ToAPIs'' developer surface includes authentication, pricing, developer portal, support, and 22 more developer resources.'
 plans:
 - name: ToAPIs Plans Pricing
   plan_count: 3
   slug: toapis-plans-pricing
-random_paper: 6
+random_paper: 12
 rate_limits:
 - limit_count: 6
   name: ToAPIs Rate Limits
   slug: toapis-rate-limits
 score:
   band: developing
-  composite: 51.4
+  composite: 51.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -219,9 +225,9 @@ score:
       mean: 17.9
       score: 18.6
       weight: 0.15
-    base: 51.34
+    base: 51.08
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.44
+    uncapped: 51.18
   coverage:
     artifact_dirs: 25
     catalog_earned: 61.0
@@ -229,12 +235,12 @@ score:
     catalog_gap: 54.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 80.9
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 54.8
+    developer_ergonomics: 53.5
     discoverability: 70.0
     operational_transparency: 40.5
   previous_composite: 51.4
@@ -248,8 +254,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

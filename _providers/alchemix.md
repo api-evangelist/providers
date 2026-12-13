@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 12.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 5
 apis:
 - description: The primary developer interface for Alchemix is its on-chain smart contracts deployed on Ethereum Mainnet, Optimism, and Arbitrum. Core contracts include the Alchemist (vault deposits, borrowing, repa
@@ -95,10 +97,10 @@ name: Alchemix
 nav: Providers
 network: true
 overview: Alchemix is listed with 5 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include DeFi, Self-Repaying Loans, Synthetic Assets, Yield, and Ethereum.
-random_paper: 11
+random_paper: 3
 score:
   band: emerging
-  composite: 18.7
+  composite: 16.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -107,9 +109,14 @@ score:
       mean: 15.1
       score: 0.0
       weight: 0.15
-    base: 20.99
+    - against: base
+      contribution: -2.1
+      facet: open_source
+      score: 0.0
+      weight: 0.1
+    base: 20.95
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 18.73
+    uncapped: 16.59
   coverage:
     artifact_dirs: 12
     catalog_earned: 40.0
@@ -117,14 +124,17 @@ score:
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.1
   facets:
     access_clarity: 6.4
     contract_governance: 0.0
     contract_quality: 40.2
-    developer_ergonomics: 9.5
+    developer_ergonomics: 9.3
     discoverability: 71.4
     operational_transparency: 4.8
+  open_source:
+    applies: true
+    score: 0.0
   previous_composite: 18.7
   provenance: null
   regulatory:
@@ -133,8 +143,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

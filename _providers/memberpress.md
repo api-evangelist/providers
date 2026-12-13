@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.4
-  scored_at: '2026-11-28'
+  score: 36.9
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: WordPress MCP server shipped by the MemberPress AI Foundation add-on. It exposes membership, subscription, transaction, coupon, access-rule and reporting tools — MemberPress states 41 tools on a stand
@@ -318,7 +320,7 @@ plans:
 - name: MemberPress Price Estimates
   plan_count: 0
   slug: memberpress-price-estimates
-random_paper: 19
+random_paper: 13
 rate_limits:
 - limit_count: 0
   name: MemberPress Rate Limits
@@ -338,7 +340,7 @@ rules:
   slug: memberpress-rules
 score:
   band: developing
-  composite: 48.3
+  composite: 48.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -353,9 +355,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 49.4
+    base: 49.06
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.31
+    uncapped: 47.97
   coverage:
     artifact_dirs: 37
     catalog_earned: 56.5
@@ -363,12 +365,12 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 80.9
     contract_governance: 18.2
     contract_quality: 25.5
-    developer_ergonomics: 70.4
+    developer_ergonomics: 68.7
     discoverability: 71.7
     operational_transparency: 26.2
   previous_composite: 48.3
@@ -387,8 +389,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 17.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

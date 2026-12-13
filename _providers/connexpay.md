@@ -17,10 +17,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.2
-  scored_at: '2026-11-28'
+  score: 38.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 64
   human_in_the_loop: 3
@@ -58,196 +60,517 @@ apis:
   baseurl_source: declared
   description: The Accounting API from ConnexPay — 2 operation(s) for accounting.
   name: ConnexPay Accounting API
+  phrasing_intents:
+  - id: GetDetail
+    intent: Get daily accounting detail for a release date
+    question: What transactions were released to my client on a given date?
+  - id: GetSummary
+    intent: Get the daily accounting summary
+    question: What is the daily summary of transactions released to my merchant?
+  phrasing_ops: 2
   slug: connexpay-accounting-api
 - baseURL: https://salesapi.connexpay.com
   baseurl_source: declared
   description: The Addendum API from ConnexPay — 3 operation(s) for addendum.
   name: ConnexPay Addendum API
+  phrasing_intents:
+  - id: virtual-card-addendum
+    intent: Add a note to a virtual card
+    question: Can I attach a note to a virtual card?
+  - id: addendum-remove
+    intent: Remove an addendum from an object
+    question: How do I delete an addendum from a virtual card?
+  - id: ach-purchase-addendum
+    intent: Add a note to an ACH purchase
+    question: Can I attach a note to an ACH purchase?
+  phrasing_ops: 3
   slug: connexpay-addendum-api
 - baseURL: https://salesapi.connexpay.com
   baseurl_source: declared
   description: The Authenticate API from ConnexPay — 1 operation(s) for authenticate.
   name: ConnexPay Authenticate API
+  phrasing_intents:
+  - id: reporting-token
+    intent: Get a token for the Reporting API
+    question: How do I get an authentication token for the Reporting API?
+  phrasing_ops: 1
   slug: connexpay-authenticate-api
 - baseURL: https://salesapi.connexpay.com
   baseurl_source: declared
   description: The Authonlys API from ConnexPay — 1 operation(s) for authonlys.
   name: ConnexPay Authonlys API
+  phrasing_intents:
+  - id: auth-only
+    intent: Authorize a card without settling
+    question: How do I authorize a card for a future capture?
+  phrasing_ops: 1
   slug: connexpay-authonlys-api
 - baseURL: https://salesapi.connexpay.com
   baseurl_source: declared
   description: The Cancel API from ConnexPay — 1 operation(s) for cancel.
   name: ConnexPay Cancel API
+  phrasing_intents:
+  - id: cancel
+    intent: Cancel a sale and terminate its virtual card
+    question: How do I cancel a sale and void its virtual card?
+  phrasing_ops: 1
   slug: connexpay-cancel-api
 - baseURL: https://salesapi.connexpay.com
   baseurl_source: declared
   description: The Captures API from ConnexPay — 1 operation(s) for captures.
   name: ConnexPay Captures API
+  phrasing_intents:
+  - id: capture
+    intent: Capture an authorized card payment
+    question: How do I settle an authorization so the card is charged?
+  phrasing_ops: 1
   slug: connexpay-captures-api
 - baseURL: https://salesapi.connexpay.com
   baseurl_source: declared
   description: The CardBooking API from ConnexPay — 1 operation(s) for cardbooking.
   name: ConnexPay Card Booking API
+  phrasing_intents:
+  - id: post_api-v1-cardbooking
+    intent: Book a hotel on a virtual card
+    question: Can I send a hotel booking to a virtual card after the card was issued?
+  phrasing_ops: 1
   slug: connexpay-cardbooking-api
 - baseURL: https://salesapi.connexpay.com
   baseurl_source: declared
   description: The Cards API from ConnexPay — 2 operation(s) for cards.
   name: ConnexPay Cards API
+  phrasing_intents:
+  - id: get-issuecard-detail
+    intent: Get a virtual card's details
+    question: What are the details of a virtual credit card?
+  - id: search-virtual-card-history
+    intent: Get a virtual card's transaction history
+    question: Which merchant charges and refunds went through a virtual card?
+  phrasing_ops: 2
   slug: connexpay-cards-api
 - baseURL: https://salesapi.connexpay.com
   baseurl_source: declared
   description: The Chargeback API from ConnexPay — 2 operation(s) for chargeback.
   name: ConnexPay Chargeback API
+  phrasing_intents:
+  - id: sales-chargebacks-1
+    intent: List chargebacks for the signed-in user by date
+    question: Which chargebacks have been filed on my account since a certain start date?
+  - id: create-chargeback
+    intent: File a chargeback on a transaction
+    question: How do I dispute a fraudulent transaction with a chargeback?
+  phrasing_ops: 2
   slug: connexpay-chargeback-api
 - baseURL: https://salesapi.connexpay.com
   baseurl_source: declared
   description: Operations for creating and managing checkout sessions. Checkout sessions are secure server-side objects that contain all payment details for a transaction. They serve as a bridge between your backend
   name: ConnexPay Checkout Sessions API
+  phrasing_intents:
+  - id: createCheckoutSession
+    intent: Create a payment checkout session
+    question: How do I start a secure checkout session for a sale?
+  phrasing_ops: 1
   slug: connexpay-checkout-sessions-api
 - baseURL: https://salesapi.connexpay.com
   baseurl_source: declared
   description: The Credit API from ConnexPay — 1 operation(s) for credit.
   name: ConnexPay Credit API
+  phrasing_intents:
+  - id: AvailableCreditReport
+    intent: Get the available credit report
+    question: What is the available credit for each merchant on a given day?
+  phrasing_ops: 1
   slug: connexpay-credit-api
 - baseURL: https://salesapi.connexpay.com
   baseurl_source: declared
   description: The ExtendedData API from ConnexPay — 1 operation(s) for extendeddata.
   name: ConnexPay Extended Data API
+  phrasing_intents:
+  - id: GetExtendedData
+    intent: Get enhanced travel transaction data
+    question: Can I pull airline and hotel details for travel transactions?
+  phrasing_ops: 1
   slug: connexpay-extendeddata-api
 - baseURL: https://salesapi.connexpay.com
   baseurl_source: declared
   description: The HostedPaymentPageRequests API from ConnexPay — 1 operation(s) for hostedpaymentpagerequests.
   name: ConnexPay Hosted Payment Page Requests API
+  phrasing_intents:
+  - id: hpp-token-request
+    intent: Request a hosted payment page link
+    question: How do I get a link to a hosted payment page for a sale?
+  phrasing_ops: 1
   slug: connexpay-hostedpaymentpagerequests-api
 - baseURL: https://salesapi.connexpay.com
   baseurl_source: declared
   description: The IssueACH API from ConnexPay — 2 operation(s) for issueach.
   name: ConnexPay Issue ACH API
+  phrasing_intents:
+  - id: issue-ach
+    intent: Issue an ACH credit payment tied to a sale
+    question: How do I pay a vendor by ACH credit from a sale?
+  - id: issue-ach-lite
+    intent: Issue an ACH credit without a sale
+    question: Can I send an ACH payment without referencing a sale?
+  phrasing_ops: 2
   slug: connexpay-issueach-api
 - baseURL: https://salesapi.connexpay.com
   baseurl_source: declared
   description: The IssueCard API from ConnexPay — 15 operation(s) for issuecard.
   name: ConnexPay Issue Card API
+  phrasing_intents:
+  - id: issuecard
+    intent: Issue a virtual card from a sale
+    question: How do I issue a virtual card tied to a credit or ACH sale?
+  - id: issuelite-1
+    intent: Issue a virtual card without a sale
+    question: Can I issue a virtual card without processing a sale first?
+  - id: issue-lodged-card
+    intent: Issue a lodged card with a limit window
+    question: How do I issue a lodged card that caps spending within a time window?
+  - id: updatecard
+    intent: Update an issued virtual card
+    question: Can I change a virtual card's amount limit after it's issued?
+  - id: update-lodged-card
+    intent: Update a lodged card
+    question: Can I adjust the amount limit on a lodged card?
+  - id: updatedelayedactivationvc
+    intent: Set or reload a delayed-activation VCC
+    question: Can I change the limit on a virtual card I requested with delayed activation?
+  - id: cancel-card
+    intent: Cancel a saleless card
+    question: How do I cancel a virtual card I issued without a sale?
+  - id: resendtransmission
+    intent: Resend payment details for a virtual card
+    question: Can I email a virtual card's details to my supplier again?
+  phrasing_ops: 15
   slug: connexpay-issuecard-api
 - baseURL: https://salesapi.connexpay.com
   baseurl_source: declared
   description: The IssueCard (COPY) API from ConnexPay — 1 operation(s) for issuecard (copy).
   name: ConnexPay IssueCard (COPY) API
+  phrasing_intents:
+  - id: issue-card-copy
+    intent: Issue a virtual card from a sale
+    question: How do I issue a virtual card tied to a credit or ACH sale?
+  phrasing_ops: 1
   slug: connexpay-issuecard-copy-api
 - baseURL: https://salesapi.connexpay.com
   baseurl_source: declared
   description: The MerchantFlexFunding API from ConnexPay — 1 operation(s) for merchantflexfunding.
   name: ConnexPay Merchant Flex Funding API
+  phrasing_intents:
+  - id: client-funds-transfer
+    intent: Move funds between merchant cash balances
+    question: How do I move money from one merchant cash balance to another?
+  phrasing_ops: 1
   slug: connexpay-merchantflexfunding-api
 - baseURL: https://salesapi.connexpay.com
   baseurl_source: declared
   description: The MerchantPayor API from ConnexPay — 2 operation(s) for merchantpayor.
   name: ConnexPay Merchant Payor API
+  phrasing_intents:
+  - id: MerchantPayor_CreatePayor
+    intent: Create a merchant payor
+    question: How do I set up a bank account as a payor for my merchant?
+  - id: MerchantPayor_GetPayor
+    intent: Get a merchant payor
+    question: What account details are on file for a merchant payor?
+  - id: MerchantPayor_UpdatePayor
+    intent: Update a merchant payor
+    question: Can I change the routing number on an existing payor?
+  - id: MerchantPayor_DeletePayor
+    intent: Delete a merchant payor
+    question: How do I remove a payor from my merchant?
+  phrasing_ops: 4
   slug: connexpay-merchantpayor-api
 - baseURL: https://salesapi.connexpay.com
   baseurl_source: declared
   description: The Merchants API from ConnexPay — 2 operation(s) for merchants.
   name: ConnexPay Merchants API
+  phrasing_intents:
+  - id: create-user-defined-parameter
+    intent: Create a user-defined parameter for payouts
+    question: How do I add a custom field to my payout transactions?
+  - id: update-user-defined-parameter
+    intent: Update a user-defined parameter
+    question: Can I rename a user-defined parameter I already created?
+  - id: delete-user-defined-parameter
+    intent: Delete a user-defined parameter
+    question: Can I delete a user-defined parameter that's already been used on a payout?
+  phrasing_ops: 3
   slug: connexpay-merchants-api
 - baseURL: https://salesapi.connexpay.com
   baseurl_source: declared
   description: The MerchantSelfServiceFunding API from ConnexPay — 1 operation(s) for merchantselfservicefunding.
   name: ConnexPay Merchant Self Service Funding API
+  phrasing_intents:
+  - id: merchantselfservicefunding
+    intent: Fund or withdraw the merchant cash balance
+    question: How do I move money from my merchant bank account into my cash balance?
+  phrasing_ops: 1
   slug: connexpay-merchantselfservicefunding-api
 - baseURL: https://salesapi.connexpay.com
   baseurl_source: declared
   description: The Merchantsupplier API from ConnexPay — 1 operation(s) for merchantsupplier.
   name: ConnexPay Merchantsupplier API
+  phrasing_intents:
+  - id: merchant-supplier-setting
+    intent: Tokenize a supplier's bank account
+    question: How do I tokenize a supplier's bank account for future ACH payments?
+  phrasing_ops: 1
   slug: connexpay-merchantsupplier-api
 - baseURL: https://salesapi.connexpay.com
   baseurl_source: declared
   description: Controller for handling Payment Instructions.
   name: ConnexPay Payment Instruction API
+  phrasing_intents:
+  - id: CreatePaymentInstruction
+    intent: Submit a payment instruction
+    question: How do I send a payment instruction for a client?
+  - id: GetFundingStatus
+    intent: Check a payment's funding status
+    question: Has the funding for a payment instruction been confirmed?
+  - id: GetPaymentStatus
+    intent: Check the status updates of a payment
+    question: Where can I see the latest status updates for a payment I submitted?
+  - id: VoidPaymentInstruction
+    intent: Void a payment instruction
+    question: How do I cancel a payment instruction?
+  phrasing_ops: 4
   slug: connexpay-paymentinstruction-api
 - baseURL: https://salesapi.connexpay.com
   baseurl_source: declared
   description: The PhysicalCard API from ConnexPay — 1 operation(s) for physicalcard.
   name: ConnexPay Physical Card API
+  phrasing_intents:
+  - id: post_apiv1IssueCardPhysicalCard-2
+    intent: Issue a physical card
+    question: How do I issue a physical card for a cardholder?
+  phrasing_ops: 1
   slug: connexpay-physicalcard-api
 - baseURL: https://salesapi.connexpay.com
   baseurl_source: declared
   description: The PurchaseEventHistory API from ConnexPay — 1 operation(s) for purchaseeventhistory.
   name: ConnexPay Purchase Event History API
+  phrasing_intents:
+  - id: purchase-event-history
+    intent: Replay purchase events
+    question: How do I replay purchase events I might have missed?
+  phrasing_ops: 1
   slug: connexpay-purchaseeventhistory-api
 - baseURL: https://salesapi.connexpay.com
   baseurl_source: declared
   description: The Returns API from ConnexPay — 2 operation(s) for returns.
   name: ConnexPay Returns API
+  phrasing_intents:
+  - id: return
+    intent: Return a sale amount
+    question: How do I return money from a sale?
+  - id: create-credit
+    intent: Credit a consumer without a sale
+    question: Can I give a customer a credit without an original sale?
+  phrasing_ops: 2
   slug: connexpay-returns-api
 - baseURL: https://salesapi.connexpay.com
   baseurl_source: declared
   description: The SaleEventHistory API from ConnexPay — 1 operation(s) for saleeventhistory.
   name: ConnexPay Sale Event History API
+  phrasing_intents:
+  - id: sales-event-history
+    intent: Get credit card and ACH sale events
+    question: How do I pull the sale events for a credit card or ACH transaction?
+  phrasing_ops: 1
   slug: connexpay-saleeventhistory-api
 - baseURL: https://salesapi.connexpay.com
   baseurl_source: declared
   description: The Sales Api API from ConnexPay — 1 operation(s) for sales api.
   name: ConnexPay Sales Api
+  phrasing_intents:
+  - id: search-purchases
+    intent: Search purchases
+    question: How do I find a purchase in the Purchases Portal?
+  phrasing_ops: 1
   slug: connexpay-sales-api-api
 - baseURL: https://salesapi.connexpay.com
   baseurl_source: declared
   description: The Sales API from ConnexPay — 6 operation(s) for sales.
   name: ConnexPay Sales API
+  phrasing_intents:
+  - id: update-delayed-sale
+    intent: Change a delayed sale's amount or activation date
+    question: Can I raise the amount of a delayed activation sale?
+  - id: activate-delayed-sale
+    intent: Activate a delayed sale now
+    question: Can I run a delayed activation sale immediately instead of waiting for its activation date?
+  - id: create-group-sale
+    intent: Create a sale group for batched sales
+    question: How do I start a batch of sales by creating a sale group?
+  - id: update-group-sale
+    intent: Close a sale group or rename it
+    question: Can I close a sale group once I'm done adding sales to it?
+  - id: get-group-sale
+    intent: Get a sale group's status and balance
+    question: What is the current status and balance of my sale group?
+  - id: getting-started-with-your-api
+    intent: Charge a card or ACH now or later
+    question: How do I charge a customer's credit card right away?
+  phrasing_ops: 6
   slug: connexpay-sales-api
 - baseURL: https://salesapi.connexpay.com
   baseurl_source: declared
   description: The Search API from ConnexPay — 7 operation(s) for search.
   name: ConnexPay Search API
+  phrasing_intents:
+  - id: search-issued-cards
+    intent: Search issued virtual cards
+    question: Which virtual cards has a merchant issued in a date range?
+  - id: search-settlements
+    intent: Search virtual card settlements
+    question: How do I see which virtual cards settled in a date range?
+  - id: available-funds
+    intent: Get available funds
+    question: How much money does my merchant account have available to spend?
+  - id: search-sales
+    intent: Search sales by card, amount or date
+    question: Which sales match a cardholder name, card last four or amount range?
+  - id: search-voids
+    intent: Search voided sales
+    question: Which sales were voided for a particular reason?
+  - id: search-returns
+    intent: Search sale returns
+    question: How do I find returns on sales within a certain amount range?
+  - id: search-verify
+    intent: Search card verification records
+    question: Which card verification checks were run for a given cardholder name?
+  phrasing_ops: 7
   slug: connexpay-search-api
 - baseURL: https://salesapi.connexpay.com
   baseurl_source: declared
   description: The StopPaymentService API from ConnexPay — 1 operation(s) for stoppaymentservice.
   name: ConnexPay Stop Payment Service API
+  phrasing_intents:
+  - id: StopPaymentService_AddCardToBlackList
+    intent: Add a card to the stop payment black list
+    question: How do I black list a card so it can't be charged?
+  - id: StopPaymentService_UpdateOrRemoveBlackList
+    intent: Update or remove a card from the stop payment black list
+    question: How do I remove a card from the stop payment black list?
+  phrasing_ops: 2
   slug: connexpay-stoppaymentservice-api
 - baseURL: https://salesapi.connexpay.com
   baseurl_source: declared
   description: The TerminateCard API from ConnexPay — 1 operation(s) for terminatecard.
   name: ConnexPay Terminate Card API
+  phrasing_intents:
+  - id: terminatecard
+    intent: Terminate a card
+    question: When will a terminated card stop being active?
+  phrasing_ops: 1
   slug: connexpay-terminatecard-api
 - baseURL: https://salesapi.connexpay.com
   baseurl_source: declared
   description: The Token API from ConnexPay — 1 operation(s) for token.
   name: ConnexPay Token API
+  phrasing_intents:
+  - id: issuing-token
+    intent: Get an authentication token
+    question: How do I get a token to call Connexpay?
+  phrasing_ops: 1
   slug: connexpay-token-api
 - baseURL: https://salesapi.connexpay.com
   baseurl_source: declared
   description: The UATP API from ConnexPay — 1 operation(s) for uatp.
   name: ConnexPay UATP API
+  phrasing_intents:
+  - id: UATPtransactions
+    intent: Report UATP transactions
+    question: Which UATP transactions settled between two dates?
+  phrasing_ops: 1
   slug: connexpay-uatp-api
 - baseURL: https://salesapi.connexpay.com
   baseurl_source: declared
   description: The Verify API from ConnexPay — 1 operation(s) for verify.
   name: ConnexPay Verify API
+  phrasing_intents:
+  - id: verify
+    intent: Verify a card or bank account
+    question: How do I verify a card with ConnexPay?
+  phrasing_ops: 1
   slug: connexpay-verify-api
 - baseURL: https://salesapi.connexpay.com
   baseurl_source: declared
   description: The Verify1 API from ConnexPay — 1 operation(s) for verify1.
   name: ConnexPay Verify1 API
+  phrasing_intents:
+  - id: post_apiv1verify1
+    intent: Verify a card or bank account
+    question: Can I verify a card with its device GUID?
+  phrasing_ops: 1
   slug: connexpay-verify1-api
 - baseURL: https://salesapi.connexpay.com
   baseurl_source: declared
   description: The Void API from ConnexPay — 1 operation(s) for void.
   name: ConnexPay Void API
+  phrasing_intents:
+  - id: void
+    intent: Void a sale or authorization
+    question: How do I void a sale that hasn't settled yet?
+  phrasing_ops: 1
   slug: connexpay-void-api
 - baseURL: https://salesapi.connexpay.com
   baseurl_source: declared
   description: The 3 DS API from ConnexPay — 2 operation(s) for 3 ds.
   name: ConnexPay 3 DS API
+  phrasing_intents:
+  - id: 3ds-authentication
+    intent: Authenticate a cardholder for 3D Secure
+    question: Can I authenticate a cardholder for 3D Secure without taking a sale?
+  - id: get-3ds-status-group
+    intent: Check the status of a 3D Secure authentication
+    question: How do I check where a 3D Secure authentication stands after it asked for a device fingerprint?
+  phrasing_ops: 2
   slug: connexpay-3-ds-api
 - baseURL: https://salesapi.connexpay.com
   baseurl_source: declared
   description: The 3D Secure API from ConnexPay — 1 operation(s) for 3d secure.
   name: ConnexPay 3D Secure API
+  phrasing_intents:
+  - id: 3ds2-sales
+    intent: Start 3D Secure 2.0 authentication
+    question: How do I authenticate a cardholder with 3D Secure 2.0?
+  phrasing_ops: 1
   slug: connexpay-3d-secure-api
 - baseURL: https://salesapi.connexpay.com
   baseurl_source: declared
   description: The push to card API from ConnexPay — 8 operation(s) for push to card.
   name: ConnexPay push to card API
+  phrasing_intents:
+  - id: PushToCard_GetPayee
+    intent: Look up a payee by email or GUID
+    question: How do I find a payee's details from their email address?
+  - id: PushToCard_CreatePayee
+    intent: Create a payee for card payouts
+    question: How do I add a new recipient to my card payout system?
+  - id: PushToCard_ManagePayee
+    intent: Enable or disable a payee
+    question: How do I stop a payee from receiving payouts?
+  - id: PushToCard_UpdatePayee
+    intent: Update a payee's details
+    question: How do I change a payee's phone number?
+  - id: PushToCard_CreatePayout
+    intent: Create a payout to a payee
+    question: How do I send money to a payee by card?
+  - id: PushToCard_CancelPayments
+    intent: Cancel payments within a payout
+    question: How do I stop payments that are still in progress within a payout?
+  - id: PushToCard_GetPayoutDetails
+    intent: Get a payout's details
+    question: What is the status of a payout I sent?
+  - id: PushToCard_GetAuthenticationTokenAsync
+    intent: Get a token to authenticate a payee
+    question: How do I get a token to authenticate a payee for the payment widget?
+  phrasing_ops: 9
   slug: connexpay-push-to-card-api
 artifact_total: 89
 asyncapis:
@@ -586,7 +909,7 @@ plans:
 - name: ConnexPay Plans Pricing
   plan_count: 2
   slug: connexpay-plans-pricing
-random_paper: 19
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 94
@@ -602,7 +925,7 @@ rules:
   slug: connexpay-rules
 score:
   band: strong
-  composite: 55.8
+  composite: 55.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -617,9 +940,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 54.9
+    base: 54.56
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.83
+    uncapped: 55.49
   coverage:
     artifact_dirs: 39
     catalog_earned: 52.5
@@ -627,12 +950,12 @@ score:
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 63.8
     contract_governance: 18.2
     contract_quality: 58.7
-    developer_ergonomics: 73.2
+    developer_ergonomics: 71.5
     discoverability: 78.6
     operational_transparency: 21.4
   previous_composite: 55.8
@@ -652,8 +975,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

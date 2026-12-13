@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,10 +43,20 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 3
 common:
+- group: other
+  href: https://artifacts.apis.io/ww-grainger/hosts/ww-grainger-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/ww-grainger-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/ww-grainger/vendors/ww-grainger-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/ww-grainger-vendors.yml
 - group: company
   title: ''
   type: Blog
@@ -67,21 +79,6 @@ common:
   title: ''
   type: Conformance
   url: conformance/ww-grainger-conformance.yml
-- group: agent
-  href: https://artifacts.apis.io/ww-grainger/llms/ww-grainger-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/ww-grainger-llms.txt
-- group: commercial
-  href: https://artifacts.apis.io/ww-grainger/plans/ww-grainger-plans-pricing.yml
-  title: ''
-  type: Plans
-  url: plans/ww-grainger-plans-pricing.yml
-- group: operate
-  href: https://artifacts.apis.io/ww-grainger/rate-limits/ww-grainger-rate-limits.yml
-  title: ''
-  type: RateLimits
-  url: rate-limits/ww-grainger-rate-limits.yml
 coverage:
   checked: '2026-08-28'
   detail: Grainger runs a live API gateway at api.grainger.com whose only routed documentation path, /swagger.json, answers anonymous callers with HTTP 503 "ACCESS DENIED - Log onto the Grainger Network ... through a secure VPN connection", and its eProcurement PunchOut and X12 4010 EDI credentials are issued only by a Grainger account representative over a stated 4-6 week onboarding, so no contract or reference exists outside an active customer agreement.
@@ -109,7 +106,7 @@ network: true
 overview: 'W. W. Grainger is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Fortune 500, Industrial Supply, MRO, Distribution, and B2B eCommerce.
 
 
-  W. W. Grainger''s developer surface includes engineering blog and 7 more developer resources.'
+  W. W. Grainger''s developer surface includes engineering blog and 6 more developer resources.'
 plans:
 - name: W. W. Grainger Plans Pricing
   plan_count: 0
@@ -130,7 +127,7 @@ press:
 - date: ''
   title: Grainger expands AI in sales, marketing, and KeepStock ...
   url: https://www.digitalcommerce360.com/2026/02/04/grainger-ai-sales-marketing-keepstock-tools/
-random_paper: 12
+random_paper: 10
 rate_limits:
 - limit_count: 0
   name: W. W. Grainger Rate Limits
@@ -146,11 +143,11 @@ score:
       mean: 15.1
       score: 4.9
       weight: 0.15
-    base: 8.83
+    base: 8.81
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 7.3
+    uncapped: 7.28
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 18
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -161,20 +158,21 @@ score:
     access_clarity: 0.0
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 2.4
+    developer_ergonomics: 2.3
     discoverability: 55.4
     operational_transparency: 4.8
   previous_composite: 7.3
   provenance:
     conformance: first-party
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 4.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

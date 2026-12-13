@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.8
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 59
   human_in_the_loop: 3
@@ -59,102 +61,478 @@ apis:
   baseurl_source: spec
   description: The Balance API from Paystack — 2 operation(s) for balance.
   name: Paystack Balance API
+  phrasing_intents:
+  - id: balance_fetch
+    intent: Check my account balance
+    question: How much money is in my Paystack account right now?
+  - id: balance_ledger
+    intent: View my balance ledger
+    question: Can I see a transaction history of my account balance?
+  phrasing_ops: 2
   slug: paystack-balance-api
 - baseURL: https://api.paystack.co
   baseurl_source: spec
   description: The Bulk Charge API from Paystack — 5 operation(s) for bulk charge.
   name: Paystack Bulk Charge API
+  phrasing_intents:
+  - id: bulkCharge_initiate
+    intent: Start a bulk charge
+    question: How do I charge many customers in one batch?
+  - id: bulkCharge_list
+    intent: List bulk charge batches
+    question: Which bulk charge batches have I created?
+  - id: bulkCharge_fetch
+    intent: Get a bulk charge batch
+    question: What is the status of a bulk charge batch?
+  - id: bulkCharge_charges
+    intent: List charges in a bulk batch
+    question: Which individual charges are in a bulk charge batch?
+  - id: bulkCharge_pause
+    intent: Pause a bulk charge batch
+    question: How do I stop a bulk charge batch temporarily?
+  - id: bulkCharge_resume
+    intent: Resume a paused bulk charge batch
+    question: How do I restart a bulk charge batch I paused?
+  phrasing_ops: 6
   slug: paystack-bulk-charge-api
 - baseURL: https://api.paystack.co
   baseurl_source: spec
   description: The Charge API from Paystack — 7 operation(s) for charge.
   name: Paystack Charge API
+  phrasing_intents:
+  - id: charge_create
+    intent: Charge a card or bank account
+    question: How do I charge a customer's card with an authorization code?
+  - id: charge_submitPin
+    intent: Submit a card PIN for a pending charge
+    question: How do I confirm a card PIN for a charge that asked for it?
+  - id: charge_submitOtp
+    intent: Submit an OTP for a pending charge
+    question: How do I confirm a one-time password for a pending charge?
+  - id: charge_submitPhone
+    intent: Submit a phone number for a pending charge
+    question: How do I confirm a mobile number for a pending charge?
+  - id: charge_submitBirthday
+    intent: Submit a birthday for a pending charge
+    question: How do I confirm a customer's birthday for a pending charge?
+  - id: charge_submitAddress
+    intent: Submit an address for a pending charge
+    question: How do I confirm a customer's address for a pending charge?
+  - id: charge_check
+    intent: Check a pending charge
+    question: Has a pending charge been completed?
+  phrasing_ops: 7
   slug: paystack-charge-api
 - baseURL: https://api.paystack.co
   baseurl_source: spec
   description: The Customer API from Paystack — 5 operation(s) for customer.
   name: Paystack Customer API
+  phrasing_intents:
+  - id: customer_create
+    intent: Create a customer
+    question: How do I add a new customer to my integration?
+  - id: customer_list
+    intent: List customers on my integration
+    question: Who are the customers on my Paystack integration?
+  - id: customer_fetch
+    intent: Get a customer
+    question: What details are stored for a particular customer?
+  - id: customer_update
+    intent: Update a customer
+    question: How do I update a customer's details?
+  - id: customer_riskAction
+    intent: Whitelist or blacklist a customer
+    question: How do I stop a customer from authorizing payments?
+  - id: customer_deactivateAuthorization
+    intent: Deactivate a customer's card
+    question: How do I stop a customer from paying with their card?
+  - id: customer_validatte
+    intent: Validate a customer's identity
+    question: How do I verify a customer's identity?
+  phrasing_ops: 7
   slug: paystack-customer-api
 - baseURL: https://api.paystack.co
   baseurl_source: spec
   description: The Dedicated Virtual Account API from Paystack — 4 operation(s) for dedicated virtual account.
   name: Paystack Dedicated Virtual Account API
+  phrasing_intents:
+  - id: dedicatedAccount_create
+    intent: Create a dedicated virtual account
+    question: How do I open a dedicated virtual account for a customer?
+  - id: dedicatedAccount_list
+    intent: List dedicated virtual accounts
+    question: Which dedicated virtual accounts exist for a customer?
+  - id: dedicatedAccount_fetch
+    intent: Get a dedicated virtual account
+    question: What bank and account number does a dedicated account have?
+  - id: dedicatedAccount_deactivate
+    intent: Close a dedicated virtual account
+    question: How do I close a dedicated account a customer no longer uses?
+  - id: dedicatedAccount_availableProviders
+    intent: List banks that accept dedicated accounts
+    question: Which Nigerian banks can accept payments into dedicated virtual accounts?
+  - id: dedicatedAccount_addSplit
+    intent: Split a dedicated account's transactions
+    question: How do I split a dedicated account's transactions with a subaccount?
+  phrasing_ops: 6
   slug: paystack-dedicated-virtual-account-api
 - baseURL: https://api.paystack.co
   baseurl_source: spec
   description: The Dispute API from Paystack — 7 operation(s) for dispute.
   name: Paystack Dispute API
+  phrasing_intents:
+  - id: dispute_list
+    intent: List chargeback disputes
+    question: Which of my customers' payments are in dispute?
+  - id: dispute_fetch
+    intent: Get a chargeback dispute
+    question: What are the details of a specific chargeback dispute?
+  - id: dispute_update
+    intent: Refund a disputed amount
+    question: How do I refund part of a disputed amount?
+  - id: dispute_uploadUrl
+    intent: Get a file upload URL for a dispute
+    question: Where do I upload evidence for a chargeback?
+  - id: dispute_download
+    intent: Export chargeback disputes
+    question: Can I export all my chargeback disputes as a file?
+  - id: dispute_transaction
+    intent: List disputes on a transaction
+    question: Which disputes exist for one transaction?
+  - id: dispute_resolve
+    intent: Resolve a chargeback dispute
+    question: How do I win a chargeback by submitting evidence?
+  - id: dispute_evidence
+    intent: Submit evidence for a chargeback
+    question: What proof do I need to fight a chargeback?
+  phrasing_ops: 8
   slug: paystack-dispute-api
 - baseURL: https://api.paystack.co
   baseurl_source: spec
   description: The Integration API from Paystack — 1 operation(s) for integration.
   name: Paystack Integration API
+  phrasing_intents:
+  - id: integration_fetchPaymentSessionTimeout
+    intent: Get the payment session timeout
+    question: How long does a payment session stay valid before it expires?
+  - id: integration_updatePaymentSessionTimeout
+    intent: Change the payment session timeout
+    question: How do I shorten the time a payment session stays open?
+  phrasing_ops: 2
   slug: paystack-integration-api
 - baseURL: https://api.paystack.co
   baseurl_source: spec
   description: The Page API from Paystack — 4 operation(s) for page.
   name: Paystack Page API
+  phrasing_intents:
+  - id: page_create
+    intent: Create a payment page
+    question: How do I create a page that collects a fixed amount?
+  - id: page_list
+    intent: List payment pages
+    question: Which payment pages have I created?
+  - id: page_fetch
+    intent: Get a payment page
+    question: What amount and status does a specific page have?
+  - id: page_update
+    intent: Update a payment page
+    question: Can I deactivate a page without deleting it?
+  - id: page_checkSlugAvailability
+    intent: Check a page slug is free
+    question: Is a particular URL slug still available for a new page?
+  - id: page_addProducts
+    intent: Add products to a payment page
+    question: How do I add products to a page so customers can pay for them?
+  phrasing_ops: 6
   slug: paystack-page-api
 - baseURL: https://api.paystack.co
   baseurl_source: spec
   description: The Payment Request API from Paystack — 7 operation(s) for payment request.
   name: Paystack Payment Request API
+  phrasing_intents:
+  - id: paymentRequest_create
+    intent: Create a payment request
+    question: How do I send a customer a payment request for a specific amount?
+  - id: paymentRequest_list
+    intent: List payment requests
+    question: Which payment requests have I sent to a customer?
+  - id: paymentRequest_fetch
+    intent: Get a payment request
+    question: What are the details of a payment request?
+  - id: paymentRequest_update
+    intent: Update a payment request
+    question: Can I change the amount or due date of an existing payment request?
+  - id: paymentRequest_verify
+    intent: Verify a payment request
+    question: How do I check whether a payment request is still valid?
+  - id: paymentRequest_notify
+    intent: Send a payment request notification
+    question: Can I resend the payment request email to a customer?
+  - id: paymentRequest_totals
+    intent: Get payment request totals
+    question: What are my total payment requests and amounts?
+  - id: paymentRequest_finalize
+    intent: Finalize a payment request
+    question: How do I mark a payment request as final?
+  phrasing_ops: 9
   slug: paystack-payment-request-api
 - baseURL: https://api.paystack.co
   baseurl_source: spec
   description: The Plan API from Paystack — 2 operation(s) for plan.
   name: Paystack Plan API
+  phrasing_intents:
+  - id: plan_create
+    intent: Create a subscription plan
+    question: How do I create a recurring subscription plan?
+  - id: plan_list
+    intent: List subscription plans
+    question: Which subscription plans are set up on my account?
+  - id: plan_fetch
+    intent: Get a subscription plan
+    question: What amount and interval does a particular plan have?
+  - id: plan_update
+    intent: Update a subscription plan
+    question: Can I change the amount of an existing plan?
+  phrasing_ops: 4
   slug: paystack-plan-api
 - baseURL: https://api.paystack.co
   baseurl_source: spec
   description: The Product API from Paystack — 2 operation(s) for product.
   name: Paystack Product API
+  phrasing_intents:
+  - id: product_create
+    intent: Create a product
+    question: How do I add a new product to my store?
+  - id: product_list
+    intent: List products
+    question: Which products have I created in Paystack?
+  - id: product_fetch
+    intent: Get a product
+    question: What price and description does a particular product have?
+  - id: product_update
+    intent: Update a product
+    question: Can I change the price of an existing product?
+  - id: product_delete
+    intent: Delete a product
+    question: How do I remove a product I no longer sell?
+  phrasing_ops: 5
   slug: paystack-product-api
 - baseURL: https://api.paystack.co
   baseurl_source: spec
   description: The Refund API from Paystack — 2 operation(s) for refund.
   name: Paystack Refund API
+  phrasing_intents:
+  - id: refund_create
+    intent: Refund a payment
+    question: How do I refund a customer's money back?
+  - id: refund_list
+    intent: List refunds
+    question: Which refunds have been issued on my account?
+  - id: refund_fetch
+    intent: Get a refund
+    question: What is the status of a refund I issued?
+  phrasing_ops: 3
   slug: paystack-refund-api
 - baseURL: https://api.paystack.co
   baseurl_source: spec
   description: The Settlement API from Paystack — 2 operation(s) for settlement.
   name: Paystack Settlement API
+  phrasing_intents:
+  - id: settlements_fetch
+    intent: List settlements
+    question: What settlements have been paid out to my bank?
+  - id: settlements_transaction
+    intent: List transactions in a settlement
+    question: Which transactions made up a particular settlement?
+  phrasing_ops: 2
   slug: paystack-settlement-api
 - baseURL: https://api.paystack.co
   baseurl_source: spec
   description: The Split API from Paystack — 4 operation(s) for split.
   name: Paystack Split API
+  phrasing_intents:
+  - id: split_create
+    intent: Create a transaction split
+    question: How do I split a payment between several subaccounts?
+  - id: split_list
+    intent: List transaction splits
+    question: Which transaction splits have I set up?
+  - id: split_fetch
+    intent: Get a transaction split
+    question: What subaccounts and shares does a split have?
+  - id: split_update
+    intent: Update a transaction split
+    question: Can I deactivate a split?
+  - id: split_addSubaccount
+    intent: Add a subaccount to a split
+    question: How do I add another subaccount to an existing split?
+  - id: split_removeSubaccount
+    intent: Remove a subaccount from a split
+    question: How do I take a subaccount out of a split?
+  phrasing_ops: 6
   slug: paystack-split-api
 - baseURL: https://api.paystack.co
   baseurl_source: spec
   description: The Subscription API from Paystack — 6 operation(s) for subscription.
   name: Paystack Subscription API
+  phrasing_intents:
+  - id: subscription_create
+    intent: Create a subscription
+    question: How do I sign a customer up for a plan on a recurring basis?
+  - id: subscription_list
+    intent: List subscriptions
+    question: Which subscriptions are on a particular plan?
+  - id: subscription_fetch
+    intent: Get a subscription
+    question: What is the status of a subscription?
+  - id: subscription_disable
+    intent: Disable a subscription
+    question: How do I pause a subscription?
+  - id: subscription_enable
+    intent: Enable a subscription
+    question: How do I reactivate a paused subscription?
+  - id: subscription_manageLink
+    intent: Generate a link to manage a subscription
+    question: Can I give a subscriber a link to change their subscription?
+  - id: subscription_manageEmail
+    intent: Email a link to manage a subscription
+    question: Can I email a subscriber a link to change their subscription?
+  phrasing_ops: 7
   slug: paystack-subscription-api
 - baseURL: https://api.paystack.co
   baseurl_source: spec
   description: The Transaction API from Paystack — 12 operation(s) for transaction.
   name: Paystack Transaction API
+  phrasing_intents:
+  - id: transaction_initialize
+    intent: Initialize a new payment transaction
+    question: How do I start a new payment transaction for a customer?
+  - id: transaction_verify
+    intent: Verify a transaction
+    question: Has a customer's transaction actually gone through?
+  - id: transaction_list
+    intent: List transactions
+    question: What transactions have been processed in my store?
+  - id: transaction_fetch
+    intent: Get a transaction
+    question: What are the details of a specific transaction?
+  - id: transaction_timeline
+    intent: Get the timeline of a transaction
+    question: What happened during the life of a transaction?
+  - id: transaction_totals
+    intent: Get transaction totals
+    question: What are my total transaction amounts?
+  - id: transaction_download
+    intent: Export transactions as a file
+    question: Can I download all my transactions as a file?
+  - id: transaction_chargeAuthorization
+    intent: Charge a saved card authorization
+    question: How do I charge a customer's saved card without collecting their card details again?
+  phrasing_ops: 12
   slug: paystack-transaction-api
 - baseURL: https://api.paystack.co
   baseurl_source: spec
   description: The Transfer API from Paystack — 10 operation(s) for transfer.
   name: Paystack Transfer API
+  phrasing_intents:
+  - id: transfer_initiate
+    intent: Transfer money to a recipient
+    question: How do I send money from my balance to a recipient?
+  - id: transfer_list
+    intent: List transfers
+    question: Which transfers have I made recently?
+  - id: transfer_finalize
+    intent: Finalize a pending transfer
+    question: How do I confirm a transfer after I've entered the OTP?
+  - id: transfer_bulk
+    intent: Send several transfers at once
+    question: Can I send money to many recipients in one request?
+  - id: transfer_fetch
+    intent: Get a transfer
+    question: What is the status of a specific transfer?
+  - id: transfer_verify
+    intent: Verify a transfer by reference
+    question: How do I check whether a transfer went through using its reference?
+  - id: transfer_download
+    intent: Export transfers
+    question: Can I export all my transfers as a file?
+  - id: transfer_resendOtp
+    intent: Resend the OTP for a transfer
+    question: How do I get the transfer OTP sent again?
+  phrasing_ops: 11
   slug: paystack-transfer-api
 - baseURL: https://api.paystack.co
   baseurl_source: spec
   description: The Transfer Recipient API from Paystack — 3 operation(s) for transfer recipient.
   name: Paystack Transfer Recipient API
+  phrasing_intents:
+  - id: transferrecipient_create
+    intent: Add a payout recipient
+    question: How do I add a bank account as a recipient for payouts?
+  - id: transferrecipient_list
+    intent: List recipients for payouts
+    question: Which bank accounts are set up as payout recipients?
+  - id: transferrecipient_bulk
+    intent: Add many payout recipients at once
+    question: Can I add several payout recipients in one request?
+  - id: transferrecipient_fetch
+    intent: Get a payout recipient
+    question: What bank account and name does a payout recipient have?
+  - id: putTransferrecipientByCode
+    intent: Update a payout recipient
+    question: How do I change the email on a payout recipient?
+  - id: deleteTransferrecipientByCode
+    intent: Remove a payout recipient
+    question: How do I stop paying out to a bank account?
+  phrasing_ops: 6
   slug: paystack-transfer-recipient-api
 - baseURL: https://api.paystack.co
   baseurl_source: spec
   conformant_ops: 0
   description: The Verification API from Paystack — 7 operation(s) for verification.
   name: Paystack Verification API
+  phrasing_intents:
+  - id: verification_bvnMatch
+    intent: Match a BVN to an account
+    question: Can I check whether a bank verification number belongs to a particular account number?
+  - id: verification_resolveBvn
+    intent: Resolve a BVN to a name
+    question: Can I get the name behind a bank verification number?
+  - id: verification_resolveAccountNumber
+    intent: Resolve an account number to a bank
+    question: Can I find the bank a customer's account number belongs to?
+  - id: verification_resolveCardBin
+    intent: Resolve a card BIN to a bank
+    question: Which bank issues a card starting with a given BIN?
+  - id: verification_listCountries
+    intent: List countries
+    question: Which countries does the verification service support?
+  - id: verification_fetchBanks
+    intent: List banks
+    question: Which banks can I list for a country?
+  - id: verification_avs
+    intent: List states for address verification
+    question: Which states can I use for address verification?
+  phrasing_ops: 7
   slug: paystack-verification-api
 - baseURL: https://api.paystack.co
-  baseurl_source: spec
-  description: The Sub Account API from Paystack — 2 operation(s) for sub account.
+  baseurl_source: declared
+  description: The Sub Account API from Paystack, for sub account.
   name: Paystack Sub Account API
+  phrasing_intents:
+  - id: subaccount_create
+    intent: Create a sub-account
+    question: How do I create a sub-account for a partner?
+  - id: subaccount_list
+    intent: List sub-accounts
+    question: Which sub-accounts have I created?
+  - id: subaccount_fetch
+    intent: Get a sub-account
+    question: What bank account and percentage charge does a sub-account have?
+  - id: subaccount_update
+    intent: Update a sub-account
+    question: Can I change the percentage charge on an existing sub-account?
+  phrasing_ops: 4
   slug: paystack-sub-account-api
 arazzos:
 - description: Create a new subaccount, add it to an existing transaction split, then fetch the split to confirm membership.
@@ -377,6 +755,60 @@ collections:
   name: Paystack Verification API
   slug: open-paystack-verification
 common:
+- group: design
+  href: https://artifacts.apis.io/paystack/rules/paystack-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/paystack-rules.yml
+- group: design
+  href: https://artifacts.apis.io/paystack/rules/paystack-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/paystack-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/paystack/rules/paystack-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/paystack-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/paystack/asyncapi/paystack-webhooks-asyncapi.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/paystack-webhooks-asyncapi.yml
+- group: design
+  href: https://artifacts.apis.io/paystack/data-model/paystack-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/paystack-data-model.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://paystack.com/security
+- group: design
+  href: https://artifacts.apis.io/paystack/errors/paystack-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/paystack-problem-types.yml
+- group: other
+  href: https://artifacts.apis.io/paystack/overlays/paystack-balance-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/paystack-balance-api-phrasing-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/paystack/hosts/paystack-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/paystack-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/paystack/integrations/paystack-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/paystack-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/paystack/vendors/paystack-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/paystack-vendors.yml
 - group: other
   href: https://artifacts.apis.io/paystack/capabilities/paystack-capability-edges.yml
   title: ''
@@ -903,12 +1335,12 @@ overview: 'Paystack publishes 14 API contracts, indexed on the [APIs.io](https:/
   The Paystack catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Paystack''s developer surface includes authentication, developer portal, documentation, API reference, getting-started guide, signup flow, changelog, and 77 more developer resources.'
+  Paystack''s developer surface includes authentication, developer portal, documentation, API reference, getting-started guide, signup flow, changelog, and 88 more developer resources.'
 plans:
 - name: Paystack Plans Pricing
   plan_count: 8
   slug: paystack-plans-pricing
-random_paper: 6
+random_paper: 24
 rate_limits:
 - limit_count: 6
   name: Paystack Rate Limits
@@ -951,7 +1383,7 @@ rules:
   slug: paystack-rules
 score:
   band: strong
-  composite: 59.4
+  composite: 61.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -966,24 +1398,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 59.25
+    base: 61.11
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.37
+    uncapped: 61.23
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 40
     catalog_earned: 70.0
     catalog_earned_first_party: 0.0
     catalog_gap: 45.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.8
   facets:
-    access_clarity: 68.1
+    access_clarity: 74.5
     contract_governance: 27.3
     contract_quality: 64.6
-    developer_ergonomics: 75.0
+    developer_ergonomics: 73.3
     discoverability: 62.5
-    operational_transparency: 38.1
+    operational_transparency: 45.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
@@ -997,14 +1429,15 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 20
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
     score: 25.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

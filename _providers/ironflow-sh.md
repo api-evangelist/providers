@@ -18,10 +18,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 40.3
-  scored_at: '2026-11-28'
+  score: 44.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -221,6 +223,18 @@ common:
   title: ''
   type: Website
   url: https://ironflow.sh/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/ironflowsh/hyperliquid-history-liquidations-skill
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.ironflow.sh/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.ironflow.sh/.well-known/skills/index.json
 created: '2026-11-12'
 description: Ironflow provides a sandboxed data API, streams, RPC and MCP for Hyperliquid trading data. Users can test trading ideas in a free sandbox without signup, access real-time trade, liquidation and order data, and upgrade to paid plans for higher limits and dedicated nodes. The platform offers REST, SQL, live streams, and RPC endpoints, with clear pricing, documentation, and open-source tools. Ironflow is not a broker and does not hold user funds.
 image: https://ironflow.sh/opengraph-image?e1710fbbf23d6f1b
@@ -235,12 +249,12 @@ overview: 'Ironflow publishes 1 API contract indexed on the [APIs.io](https://ap
   The Ironflow catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Ironflow''s developer surface includes sandbox, authentication, pricing, getting-started guide, documentation, API reference, and 27 more developer resources.'
+  Ironflow''s developer surface includes sandbox, authentication, pricing, getting-started guide, documentation, API reference, and 30 more developer resources.'
 plans:
 - name: Ironflow Plans Pricing
   plan_count: 5
   slug: ironflow-sh-plans-pricing
-random_paper: 0
+random_paper: 24
 rate_limits:
 - limit_count: 15
   name: Ironflow Rate Limits
@@ -260,7 +274,7 @@ rules:
   slug: ironflow-sh-rules
 score:
   band: strong
-  composite: 58.1
+  composite: 56.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -269,22 +283,22 @@ score:
       mean: 20.6
       score: 34.3
       weight: 0.15
-    base: 56.09
+    base: 54.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.14
+    uncapped: 56.94
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 24
     catalog_earned: 66.8
     catalog_earned_first_party: 24.0
     catalog_gap: 48.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.2
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
     contract_quality: 58.8
-    developer_ergonomics: 58.9
+    developer_ergonomics: 52.9
     discoverability: 83.9
     operational_transparency: 64.3
   previous_composite: 58.1
@@ -304,13 +318,14 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 34.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
     reason: read_only
+screenshot: https://apis.io/screenshots/ironflow-sh/ironflow-sh-2026-12-08T221313.png
 security:
 - kind: authentication
   name: Ironflow Authentication

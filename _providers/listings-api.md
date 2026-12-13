@@ -18,10 +18,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 66.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 37
   human_in_the_loop: 0
@@ -59,48 +61,231 @@ apis:
   baseurl_source: declared
   description: Per-publisher insights (Google / Facebook / Bing) and indexing rate.
   name: Listings API Analytics API
+  phrasing_intents:
+  - id: facebookInsights
+    intent: Get Facebook Page interaction metrics for a location
+    question: How many interactions did my location's Facebook Page get each day?
+  - id: googleInsights
+    intent: Get Google My Business v4 metrics for a location
+    question: Can I get daily Google My Business v4 insight metrics for one location?
+  - id: bingInsights
+    intent: Get Bing Places view metrics for a location
+    question: How many Bing Places profile views did my location get?
+  phrasing_ops: 3
   slug: listings-api-analytics-api
 - baseURL: https://listingsapi.com/api/v4
   baseurl_source: declared
   description: Bulk Google / Facebook / Yelp / TripAdvisor account connection flows.
   name: Listings API Connected Accounts API
+  phrasing_intents:
+  - id: connectedAccountsInfo
+    intent: List connected publisher accounts
+    question: Which Google and Facebook accounts are connected to my Listings API account?
+  - id: connectedAccountDetails
+    intent: Get details of one connected account
+    question: What are the details of a specific connected account?
+  - id: connectedAccountListings
+    intent: List listings accessible to a connected account
+    question: Which Google Business Profile or Facebook listings can a connected account see?
+  - id: connectionSuggestionsForAccount
+    intent: Get connection suggestions for a location
+    question: Which Google or Facebook listings could match my Listings API locations?
+  - id: getFoldersUnderGoogleAccount
+    intent: List Google Business Profile folders
+    question: What folders exist under a connected Google account?
+  - id: bulkConnectLinkForGoogle
+    intent: Get a Google OAuth link to connect an account
+    question: How do I connect a Google Business Profile account to my Listings API account?
+  - id: bulkConnectLinkForFacebook
+    intent: Get a Facebook OAuth link to connect an account
+    question: How do I connect a Facebook Pages account to my Listings API account?
+  - id: createConnectUrl
+    intent: Get a per-location OAuth link to connect
+    question: How do I connect a single location to Google or Facebook?
+  phrasing_ops: 17
   slug: listings-api-connected-accounts-api
 - baseURL: https://listingsapi.com/api/v4
   baseurl_source: declared
   description: Premium and additional directory listings, duplicates, and AI evaluation.
   name: Listings API Listings API
+  phrasing_intents:
+  - id: duplicateListingsForLocation
+    intent: List duplicate listings for one location
+    question: Which listings for a single location are duplicates on the same publisher?
+  - id: voiceAssistantsForLocation
+    intent: Check voice assistant sync status for a location
+    question: Is my location's listing synced to Google Assistant, Alexa and Siri?
+  - id: duplicateListingsRollup
+    intent: Roll up duplicate listings across the account
+    question: Which duplicate listings exist across all locations in my account?
+  - id: markAsDuplicate
+    intent: Mark detected listings as confirmed duplicates
+    question: How do I flag detected listings as confirmed duplicates so they are suppressed?
+  - id: markAsNotDuplicate
+    intent: Dismiss potential duplicates as false positives
+    question: How do I dismiss a potential duplicate as a false positive?
+  - id: listingsForLocationPremium
+    intent: Get sync status for a location's listings
+    question: Which publisher listings are synced for a location, and which are failing?
+  phrasing_ops: 6
   slug: listings-api-listings-api
 - baseURL: https://listingsapi.com/api/v4
   baseurl_source: declared
   description: Create, update, archive, and inspect business locations.
   name: Listings API Locations API
+  phrasing_intents:
+  - id: getLocationsByStoreCodes
+    intent: Look up locations by store code
+    question: How do I get the full details of locations when I know their store codes?
+  - id: allLocations
+    intent: List all locations in the account
+    question: Which locations belong to my account?
+  - id: createLocation
+    intent: Create a new business location
+    question: How do I add a new store location to my account?
+  - id: searchLocations
+    intent: Search locations by keyword
+    question: Can I find a location by name, address or store ID?
+  - id: getLocationsByIds
+    intent: Fetch locations by location ID
+    question: How do I get full details for several locations when I have their IDs?
+  - id: updateLocation
+    intent: Update an existing location
+    question: How do I change the phone number or address of a location I already have?
+  - id: archiveLocations
+    intent: Schedule locations for archival
+    question: How do I retire a location so it is archived at the end of the billing cycle?
+  - id: cancelLocationsArchive
+    intent: Cancel pending location archival
+    question: How do I undo the archival of locations that are still in scheduled status?
+  phrasing_ops: 13
   slug: listings-api-locations-api
 - baseURL: https://listingsapi.com/api/v4
   baseurl_source: declared
   description: Create and manage Google Business Profile posts — announcements, events, and offers — across locations.
   name: Listings API Posts API
+  phrasing_intents:
+  - id: socialPostView
+    intent: View a social post campaign
+    question: How do I see the content and engagement of one social post?
+  - id: deleteSocialPost
+    intent: Delete a social post
+    question: How do I permanently remove a social post from every site?
+  - id: createSocialPost
+    intent: Create and publish an announcement post
+    question: How do I announce a sale to Google and Facebook for one location?
+  - id: createBulkSocialPost
+    intent: Publish one post across many locations
+    question: How do I run the same announcement across all my locations in one request?
+  - id: socialPostViewBulk
+    intent: View a multi-location post campaign
+    question: How do I see a bulk post's status at each location?
+  - id: rollupSocialPostsByLocation
+    intent: List a location's social posts
+    question: What announcements, events and offers have been posted for one location?
+  - id: rollupSocialPostsBulk
+    intent: List bulk posts that include a location
+    question: Which multi-location posts include a particular location?
+  phrasing_ops: 7
   slug: listings-api-posts-api
 - baseURL: https://listingsapi.com/api/v4
   baseurl_source: declared
   description: Reviews and review-response endpoints, including analytics.
   name: Listings API Reviews API
+  phrasing_intents:
+  - id: interactions
+    intent: List a location's reviews and Q&A
+    question: What reviews and questions have customers left on my location?
+  - id: rollupInteractions
+    intent: List interactions across all locations
+    question: Can I see every review and question across all my locations in one list?
+  - id: newReviewPhrases
+    intent: Find the most-used review phrases
+    question: What words do customers use most in reviews of my locations?
+  - id: interactionDetails
+    intent: Get full details of specific interactions
+    question: Can I fetch the full text of a review or Q&A by its ID?
+  - id: interactionsSetting
+    intent: View a location's review-source settings
+    question: Which review sites is a location connected to?
+  - id: interactionsAnalyticsStats
+    intent: Get review KPIs for a location
+    question: What are the overall review volume and average rating for a location?
+  - id: interactionsChartData
+    intent: Chart a location's review volume and rating over time
+    question: How has review volume and average rating changed day by day for my location?
+  - id: interactionsSitesStats
+    intent: Break down a location's reviews by source
+    question: How do reviews and ratings compare across Google, Facebook and Yelp for a location?
+  phrasing_ops: 13
   slug: listings-api-reviews-api
 - baseURL: https://listingsapi.com/api/v4
   baseurl_source: declared
   description: Supporting reference data — countries, sub-categories, and publisher site categories — plus the publisher sites included in your plan.
   name: Listings API Supporting APIs API
+  phrasing_intents:
+  - id: supportedCountries
+    intent: List countries and address rules
+    question: Which countries does Listings API support for locations?
+  - id: subcategories
+    intent: List sub-categories for locations
+    question: What sub-categories can I use when creating a location?
+  - id: planSites
+    intent: List publisher sites in my plan
+    question: Which publisher directories are included in my account plan?
+  phrasing_ops: 3
   slug: listings-api-supporting-apis-api
 - baseURL: https://listingsapi.com
   baseurl_source: declared
   conformant_ops: 1
   description: 'A free 24-hour sandbox day pass, offered for limited periods. These calls need no API key: request the pass, then start it with the emailed 6-digit code, or poll until the owner presses Start in the e'
   name: Listings API Day pass API
+  phrasing_intents:
+  - id: dayPassInfo
+    intent: Check the day pass offer
+    question: Is the day pass still open?
+  - id: dayPassSignup
+    intent: Request a day pass
+    question: How do I get a free day pass to try the API?
+  - id: dayPassStart
+    intent: Start the day pass
+    question: How do I activate my day pass with the code?
+  - id: dayPassSignupStatus
+    intent: Poll whether the day pass owner started
+    question: Has the day pass owner started yet?
+  phrasing_ops: 4
   slug: listings-api-day-pass-api
 - baseURL: https://listingsapi.com
   baseurl_source: declared
   conformant_ops: 0
   description: Brand-level social publishing across Facebook, Instagram, X, LinkedIn and Pinterest — connect channels, schedule posts, and read engagement.
   name: Listings API Social API
+  phrasing_intents:
+  - id: listSocialProfiles
+    intent: List social brands on my account
+    question: Which social brands are connected to my account?
+  - id: createSocialProfile
+    intent: Create a social brand
+    question: How do I create a container for my social accounts?
+  - id: getSocialProfileDetails
+    intent: Get a social brand's details
+    question: What timezone and connected channels does a social brand have?
+  - id: connectSocialAccount
+    intent: Connect a social platform to a brand
+    question: How do I connect Facebook or Instagram to a social brand?
+  - id: listConnectedChannelWithSocialProfile
+    intent: List a brand's connected social accounts
+    question: Which social accounts are connected to my brand?
+  - id: getSocialMediaPostByList
+    intent: List a brand's social posts
+    question: What posts have I scheduled or published across social channels?
+  - id: getSocialMediaPost
+    intent: Get one social post
+    question: What content and schedule does a specific social post have?
+  - id: getBulkSocialPostJob
+    intent: Check a bulk social post job
+    question: Did my bulk social post job succeed?
+  phrasing_ops: 16
   slug: listings-api-social-api
 artifact_total: 60
 asyncapis:
@@ -295,6 +480,18 @@ common:
   title: ''
   type: DataLicense
   url: data-license/listings-api-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/listings-api/listingsapi-mcp
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://listingsapi.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.listingsapi.com/.well-known/agent-skills/index.json
 created: '2026-07-12'
 description: REST API and agent-native platform for managing business listings, citations, reviews, Google Business Profile posts, and local analytics across major publisher directories (Google, Facebook, Bing, Yelp, TripAdvisor). A facade over Synup's federated GraphQL backend, with first-party Python and Node SDKs, a hosted MCP server, and llms.txt.
 finops:
@@ -432,7 +629,7 @@ overview: 'Listings API publishes 1 API contract, indexed on the [APIs.io](https
   The Listings API catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Listings API''s developer surface includes sandbox, documentation, getting-started guide, API reference, authentication, pricing, support, and 33 more developer resources.'
+  Listings API''s developer surface includes sandbox, documentation, getting-started guide, API reference, authentication, pricing, support, and 36 more developer resources.'
 plans:
 - name: Listings API Plans Pricing
   plan_count: 8
@@ -440,7 +637,7 @@ plans:
 - name: Listings API Price Estimates
   plan_count: 0
   slug: listings-api-price-estimates
-random_paper: 14
+random_paper: 4
 rate_limits:
 - limit_count: 3
   name: Listings API Rate Limits
@@ -465,7 +662,7 @@ scopes:
   summary_line: 2 scopes
 score:
   band: exemplar
-  composite: 69.4
+  composite: 70.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -480,22 +677,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 66.31
+    base: 67.56
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.36
+    uncapped: 70.62
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 42
     catalog_earned: 89.8
     catalog_earned_first_party: 24.0
     catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
     access_clarity: 80.9
     contract_governance: 22.0
-    contract_quality: 77.9
-    developer_ergonomics: 66.7
+    contract_quality: 84.2
+    developer_ergonomics: 65.1
     discoverability: 81.7
     operational_transparency: 50.0
   needs_work:
@@ -504,15 +701,15 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 69.4
+  previous_composite: 70.2
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 17
+      marker_coverage: 100.0
+      total: 9
     mcp: first-party
     skills: first-party
   regulatory:
@@ -521,8 +718,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

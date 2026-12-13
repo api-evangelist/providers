@@ -23,6 +23,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: false
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.8
-  scored_at: '2026-11-28'
+  score: 33.0
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Public API for the Weflow platform, documented at the Swagger UI.
@@ -55,7 +57,7 @@ apis:
 - description: 'Weflow API as documented publicly: 12 operations. Contract generated from the documentation by API Evangelist (2026-10-29); not the provider''s own document.'
   name: Weflow API
   slug: weflow-api
-artifact_total: 9
+artifact_total: 8
 common:
 - group: operate
   href: https://artifacts.apis.io/weflow/rate-limits/weflow-rate-limits.yml
@@ -212,7 +214,7 @@ plans:
 - name: Weflow Plans Pricing
   plan_count: 10
   slug: weflow-plans-pricing
-random_paper: 10
+random_paper: 16
 rate_limits:
 - limit_count: 1
   name: Weflow Rate Limits
@@ -230,25 +232,20 @@ rules:
     info: 1
     warn: 0
   slug: weflow-rules
-scopes:
-- name: Weflow Scopes
-  scope_count: 0
-  slug: weflow-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 45.5
+  composite: 43.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.19
+      contribution: 1.83
       facet: regulatory
       mean: 15.1
-      score: 36.4
+      score: 27.3
       weight: 0.15
-    base: 42.32
+    base: 42.08
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.52
+    uncapped: 43.91
   coverage:
     artifact_dirs: 27
     catalog_earned: 57.0
@@ -256,12 +253,12 @@ score:
     catalog_gap: 58.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.6
   facets:
     access_clarity: 78.7
     contract_governance: 19.7
     contract_quality: 12.0
-    developer_ergonomics: 50.0
+    developer_ergonomics: 48.8
     discoverability: 75.0
     operational_transparency: 28.6
   needs_work:
@@ -284,9 +281,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 27.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

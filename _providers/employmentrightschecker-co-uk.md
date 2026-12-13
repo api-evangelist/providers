@@ -134,7 +134,7 @@ overview: 'Employment Rights Checker is listed with 1 API on the [APIs.io](https
 
 
   Employment Rights Checker''s developer surface includes authentication and 18 more developer resources.'
-random_paper: 14
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 91

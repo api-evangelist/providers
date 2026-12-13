@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.8
-  scored_at: '2026-11-28'
+  score: 40.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -60,76 +62,220 @@ apis:
   baseurl_source: declared
   description: The Actor API from Axuall — 1 operation(s) for actor.
   name: Axuall Actor API
+  phrasing_intents:
+  - id: get_current_actor_v2_current_actor_get
+    intent: Get the current actor
+    question: Who am I logged in as?
+  phrasing_ops: 1
   slug: axuall-actor-api
 - baseURL: https://api.axuall.net
   baseurl_source: declared
   description: The Address Deduplications API from Axuall — 2 operation(s) for address deduplications.
   name: Axuall Address Deduplications API
+  phrasing_intents:
+  - id: create_address_deduplication_v2_address_deduplications_post
+    intent: Rank candidate addresses against a target
+    question: How do I find the best match among several candidate addresses for a target?
+  - id: get_address_deduplication_v2_address_deduplications__task_id__get
+    intent: Get address deduplication results
+    question: Which of my candidate addresses best matches the target?
+  phrasing_ops: 2
   slug: axuall-address-deduplications-api
 - baseURL: https://api.axuall.net
   baseurl_source: declared
   description: The Agent API from Axuall — 6 operation(s) for agent.
   name: Axuall Agent API
+  phrasing_intents:
+  - id: agent_chat_v2_agent_chat_post
+    intent: Ask an agent a question
+    question: How do I send a message to an agent and get its reply?
+  - id: list_agent_suggest_prompts_v2_agent_suggest_prompts_get
+    intent: List suggested prompts for an agent
+    question: What starter prompts does an agent type suggest?
+  - id: list_agent_conversations_v2_agent_conversations_get
+    intent: List my agent conversations
+    question: Which agent conversations have I had?
+  - id: get_agent_task_status_v2_agent_task__task_id__get
+    intent: Check an agent task's status
+    question: Has my agent task finished yet?
+  - id: get_agent_conversation_messages_v2_agent_conversations__conversation_id__messages_get
+    intent: Read messages in an agent conversation
+    question: What did the agent say in a conversation?
+  - id: post_agent_message_feedback_v2_agent_conversations__conversation_id__messages__message_id__feedback_post
+    intent: Rate an agent's message
+    question: Can I tell an agent whether its answer was helpful?
+  phrasing_ops: 6
   slug: axuall-agent-api
 - baseURL: https://api.axuall.net
   baseurl_source: declared
   description: The Authentication API from Axuall — 2 operation(s) for authentication.
   name: Axuall Authentication API
+  phrasing_intents:
+  - id: authenticate_user_v2_auth_post
+    intent: Get an API token to call the Axuall API
+    question: How do I get a bearer token for the Axuall API?
+  - id: sso_initiation_v2_sso_get
+    intent: Get a link to start single sign-on
+    question: Where do I send a user to begin single sign-on?
+  phrasing_ops: 2
   slug: axuall-authentication-api
 - baseURL: https://api.axuall.net
   baseurl_source: declared
   description: The Case Log Artifact API from Axuall — 1 operation(s) for case log artifact.
   name: Axuall Case Log Artifact API
+  phrasing_intents:
+  - id: get_case_log_artifact_v2_case_logs__npi___type__get
+    intent: Download a clinician's case log artifact
+    question: Can I download the clinician case logs for the past two years as an XLSX file?
+  phrasing_ops: 1
   slug: axuall-case-log-artifact-api
 - baseURL: https://api.axuall.net
   baseurl_source: declared
   description: The Documents API from Axuall — 1 operation(s) for documents.
   name: Axuall Documents API
+  phrasing_intents:
+  - id: get_document_artifact_v2_documents__npi___type__get
+    intent: Stream a provider's generated document
+    question: Can I download a provider's case logs as a PDF?
+  phrasing_ops: 1
   slug: axuall-documents-api
 - baseURL: https://api.axuall.net
   baseurl_source: declared
   description: The Email API from Axuall — 2 operation(s) for email.
   name: Axuall Email API
+  phrasing_intents:
+  - id: email_inbound_v2_email_inbound_post
+    intent: Receive inbound outreach emails
+    question: How does Axuall confirm an SNS subscription for inbound outreach emails?
+  - id: verification_email_inbound_v2_verification_emails_inbound_post
+    intent: Receive inbound verification emails
+    question: How do I receive verification emails sent to my inbox?
+  phrasing_ops: 2
   slug: axuall-email-api
 - baseURL: https://api.axuall.net
   baseurl_source: declared
   description: The Facilities API from Axuall — 1 operation(s) for facilities.
   name: Axuall Facilities API
+  phrasing_intents:
+  - id: list_facilities_v2_facility_list_get
+    intent: List facilities a clinician can be privileged at
+    question: Which facilities can a clinician be privileged at?
+  phrasing_ops: 1
   slug: axuall-facilities-api
 - baseURL: https://api.axuall.net
   baseurl_source: declared
   description: The FSMB Artifact API from Axuall — 1 operation(s) for fsmb artifact.
   name: Axuall FSMB Artifact API
+  phrasing_intents:
+  - id: get_fsmb_artifact_v2_fsmb_artifact_get
+    intent: Download an FSMB data PDF for a provider
+    question: How do I get the FSMB data PDF for a provider?
+  phrasing_ops: 1
   slug: axuall-fsmb-artifact-api
 - baseURL: https://api.axuall.net
   baseurl_source: declared
   description: The Invite API from Axuall — 2 operation(s) for invite.
   name: Axuall Invite API
+  phrasing_intents:
+  - id: create_invite_v2_invite_post
+    intent: Create a clinician credentialing invite
+    question: How do I create an invite to collect a clinician's credentials?
+  - id: send_invite_v2_send_invite_post
+    intent: Send a credentialing invite email to a clinician
+    question: How do I email a clinician an invite to onboard and share their credentials?
+  phrasing_ops: 2
   slug: axuall-invite-api
 - baseURL: https://api.axuall.net
   baseurl_source: declared
   description: The Monitoring reports API from Axuall — 5 operation(s) for monitoring reports.
   name: Axuall Monitoring reports API
+  phrasing_intents:
+  - id: list_dimensions_v2_monitoring_dimensions_get
+    intent: List monitoring report dimensions
+    question: What dimensions can I use to filter clinician verification findings?
+  - id: get_credential_dimension_v2_monitoring_dimensions_credential_get
+    intent: Get credential dimension values
+    question: What credential categories and names does the credential dimension return?
+  - id: get_dimension_v2_monitoring_dimensions__dimension_name__get
+    intent: Get a monitoring dimension
+    question: What values does a specific monitoring dimension return?
+  - id: list_findings_v2_monitoring_findings_get
+    intent: List clinician verification findings
+    question: Which clinician verification findings have been reported recently?
+  - id: list_expirables_v2_monitoring_expirables_get
+    intent: List expiring clinician credentials
+    question: Which clinician credentials are expiring soon?
+  phrasing_ops: 5
   slug: axuall-monitoring-reports-api
 - baseURL: https://api.axuall.net
   baseurl_source: declared
   description: The Provider Preview API from Axuall — 2 operation(s) for provider preview.
   name: Axuall Provider Preview API
+  phrasing_intents:
+  - id: provider_preview_v2_provider_preview_get
+    intent: Look up a clinician by NPI
+    question: Is a given NPI licensed in a state and board certified?
+  - id: provider_prefill_v2_provider_prefill_get
+    intent: Prefill a clinician's profile
+    question: Can I prefill a provider's profile from their NPI or other ID?
+  phrasing_ops: 2
   slug: axuall-provider-preview-api
 - baseURL: https://api.axuall.net
   baseurl_source: declared
   description: The Providers API from Axuall — 13 operation(s) for providers.
   name: Axuall Providers API
+  phrasing_intents:
+  - id: provider_preview_v2_provider_preview_get
+    intent: Preview a clinician's credentials
+    question: Can I instantly pull a physician's NPI, state licenses and DEA number?
+  - id: provider_prefill_v2_provider_prefill_get
+    intent: Prefill a provider's profile from an ID
+    question: Can I prefill a provider's profile using their NCSBN or NPI?
+  - id: list_providers_v2_providers_get
+    intent: List providers
+    question: Which providers hold a given state license number?
+  - id: register_provider_v2_providers_post
+    intent: Register a new provider
+    question: How do I register a new clinician with Axuall?
+  - id: get_provider_v2_providers__provider_id__get
+    intent: Get a provider's identifying information
+    question: What identifying information is available for one provider?
+  - id: list_provider_files_v2_providers__provider_id__files_get
+    intent: List a provider's files
+    question: Which files are available for a provider to download?
+  - id: get_provider_verified_share_v2_providers__provider_id__verified_share_get
+    intent: Get a provider's verified credential data
+    question: Can I get the latest verified credential data a provider shared with my org?
+  - id: list_provider_credential_changes_v2_providers__provider_id__changes_get
+    intent: List credential changes for a provider
+    question: What credential changes were reported for a provider between two dates?
+  phrasing_ops: 15
   slug: axuall-providers-api
 - baseURL: https://api.axuall.net
   baseurl_source: declared
   description: The Recipes API from Axuall — 1 operation(s) for recipes.
   name: Axuall Recipes API
+  phrasing_intents:
+  - id: list_application_requirements_v2_app_req_list_get
+    intent: List invite recipe configurations
+    question: Which recipe configurations can I include in an invite?
+  phrasing_ops: 1
   slug: axuall-recipes-api
 - baseURL: https://api.axuall.net
   baseurl_source: declared
   description: The Tasks API from Axuall — 3 operation(s) for tasks.
   name: Axuall Tasks API
+  phrasing_intents:
+  - id: list_task_sets_v2_task_sets_get
+    intent: List task sets
+    question: What task sets are available for providers to pick from?
+  - id: List_Tasks_v2_tasks_get
+    intent: List tasks available to assign
+    question: Which tasks are open for providers to take on?
+  - id: list_assigned_tasks_v2_assigned_tasks_get
+    intent: List tasks assigned to a provider
+    question: Which tasks has a provider been assigned?
+  phrasing_ops: 3
   slug: axuall-tasks-api
 artifact_total: 48
 asyncapis:
@@ -405,7 +551,7 @@ plans:
 - name: Axuall Price Estimates
   plan_count: 0
   slug: axuall-price-estimates
-random_paper: 23
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 92
@@ -420,8 +566,8 @@ rules:
     warn: 12
   slug: axuall-rules
 score:
-  band: exemplar
-  composite: 66.6
+  band: strong
+  composite: 64.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -436,22 +582,22 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 63.0
+    base: 61.34
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.57
+    uncapped: 64.91
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 37
     catalog_earned: 75.8
     catalog_earned_first_party: 12.0
     catalog_gap: 39.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.7
   facets:
     access_clarity: 80.9
     contract_governance: 35.6
     contract_quality: 80.7
-    developer_ergonomics: 54.2
+    developer_ergonomics: 45.9
     discoverability: 75.0
     operational_transparency: 31.0
   previous_composite: 66.6
@@ -471,8 +617,8 @@ score:
     regime: Health
     regime_id: health
     score: 22.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

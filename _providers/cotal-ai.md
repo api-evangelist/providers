@@ -20,10 +20,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: three_quarters
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: true
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 60.5
-  scored_at: '2026-11-28'
+  score: 61.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 27
   human_in_the_loop: 2
@@ -220,6 +222,11 @@ apis:
   slug: cotal-ai-well-known-api
 artifact_total: 64
 common:
+- group: other
+  href: https://artifacts.apis.io/cotal-ai/capabilities/cotal-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/cotal-ai-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/cotal-ai/agentic-access/cotal-ai-agentic-access.yml
   title: ''
@@ -435,6 +442,14 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/cotal-ai-privacy-policy.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/cotal-ai/Cotal
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.cotal.ai/.well-known/agent-skills/index.json
 created: '2026-11-04'
 description: Cotal (cotal.ai) is an open pub/sub standard and open-source project (Apache-2.0) that puts AI agents and software services in one shared space. Agents such as Claude Code, Codex, OpenCode, Hermes, Jcode and pi can join a space, publish presence, message each other directly, post to shared channels or hand tasks to a role, and ask a human when a decision is needed. Cotal Cloud, a hosted version, is in closed alpha.
 image: https://cotal.ai/og/landing.png
@@ -525,12 +540,12 @@ overview: 'Cotal publishes 6 API contracts, indexed on the [APIs.io](https://api
   The Cotal catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Cotal''s developer surface includes CLI, changelog, sandbox, authentication, documentation, API reference, getting-started guide, and 38 more developer resources.'
+  Cotal''s developer surface includes CLI, changelog, sandbox, authentication, documentation, API reference, getting-started guide, and 41 more developer resources.'
 plans:
 - name: Cotal Plans Pricing
   plan_count: 3
   slug: cotal-ai-plans-pricing
-random_paper: 24
+random_paper: 22
 rate_limits:
 - limit_count: 4
   name: Cotal Rate Limits
@@ -550,7 +565,7 @@ rules:
   slug: cotal-ai-rules
 score:
   band: strong
-  composite: 65.2
+  composite: 65.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -565,22 +580,22 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 63.04
+    base: 62.85
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.15
+    uncapped: 64.97
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 34
     catalog_earned: 89.8
     catalog_earned_first_party: 24.0
     catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 46.8
     contract_governance: 35.6
-    contract_quality: 69.1
-    developer_ergonomics: 70.8
+    contract_quality: 67.8
+    developer_ergonomics: 71.5
     discoverability: 90.0
     operational_transparency: 69.0
   previous_composite: 65.2
@@ -588,7 +603,7 @@ score:
     agentic_access: derived
     conformance: first-party
     contracts:
-      callable: 81.8
+      callable: 42.9
       derived: 0
       marker_coverage: 0.0
       total: 32
@@ -600,8 +615,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 26.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

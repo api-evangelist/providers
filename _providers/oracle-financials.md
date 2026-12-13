@@ -18,16 +18,17 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: documented
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.7
-  scored_at: '2026-11-28'
+  score: 26.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 1
@@ -167,7 +169,7 @@ apis:
   description: View balance amounts for account combinations or accounts defined as part of an account group
   name: Oracle Financials Ledger Balances API
   slug: oracle-financials-ledger-balances-api
-artifact_total: 61
+artifact_total: 65
 collections:
 - collection_type: open
   name: Oracle Financials General Ledger Budgetary Control API
@@ -188,6 +190,71 @@ collections:
   name: Oracle Financials General Ledger Budgetary Control Ledger Balances API
   slug: open-oracle-financials-ledger-balances-api
 common:
+- group: operate
+  href: https://artifacts.apis.io/oracle-financials/rate-limits/oracle-financials-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/oracle-financials-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/oracle-financials/rules/oracle-financials-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/oracle-financials-rules.yml
+- group: design
+  href: https://artifacts.apis.io/oracle-financials/rules/oracle-financials-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/oracle-financials-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/oracle-financials/json-ld/oracle-financials-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/oracle-financials-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/oracle-financials/vocabulary/oracle-financials-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/oracle-financials-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/oracle-financials/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/oracle-financials/data-model/oracle-financials-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/oracle-financials-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/oracle-financials/conventions/oracle-financials-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/oracle-financials-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/oracle-financials/errors/oracle-financials-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/oracle-financials-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/oracle-financials/conformance/oracle-financials-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/oracle-financials-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/oracle-financials/hosts/oracle-financials-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/oracle-financials-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/oracle-financials/integrations/oracle-financials-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/oracle-financials-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/oracle-financials/vendors/oracle-financials-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/oracle-financials-vendors.yml
 - group: commercial
   href: https://artifacts.apis.io/oracle-financials/plans/oracle-financials-plans-pricing.yml
   title: ''
@@ -201,7 +268,7 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://oracle.com
+  url: https://www.oracle.com/erp/financial-management/
 - group: other
   href: https://artifacts.apis.io/oracle-financials/capabilities/oracle-financials-capability-edges.yml
   title: ''
@@ -259,8 +326,18 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/oracle-financials-privacy-policy.yml
+coverage:
+  checked: '2026-12-10'
+  detail: Docs page redirects to a lookup without exposing a spec, and no OpenAPI/GraphQL files are publicly available.
+  evidence:
+  - status: 302
+    url: https://docs.oracle.com/en/cloud/saas/financials/openapi.json
+  - status: 302
+    url: https://docs.oracle.com/en/cloud/saas/financials/openapi.yaml
+  reason: js-rendered-docs
+  state: unreadable
 created: '2024-01-15'
-description: Collection of Oracle Financials Cloud APIs for financial management, accounting, and reporting.
+description: Oracle Financials provides a comprehensive suite of cloud-based APIs that enable developers to integrate financial management, accounting, budgeting, procurement, and reporting capabilities into their applications. These APIs cover general ledger, accounts payable and receivable, expense management, intercompany transactions, and more, supporting automation, data extraction, and real-time financial insights across Oracle Fusion Cloud environments.
 finops:
 - has_sources: true
   method: generated
@@ -342,12 +419,12 @@ overview: 'Oracle Financials publishes 13 API contracts, indexed on the [APIs.io
   The Oracle Financials catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Oracle Financials'' developer surface includes authentication, getting-started guide, support, and 13 more developer resources.'
+  Oracle Financials'' developer surface includes authentication, getting-started guide, support, and 26 more developer resources.'
 plans:
 - name: Oracle Financials Plans Pricing
   plan_count: 2
   slug: oracle-financials-plans-pricing
-random_paper: 7
+random_paper: 15
 rate_limits:
 - limit_count: 3
   name: Oracle Financials Rate Limits
@@ -365,20 +442,20 @@ rules:
     warn: 4
   slug: oracle-financials-jsonschema-spectral-rules
 - authorship: generated
-  effective_rule_count: 106
+  effective_rule_count: 104
   extends:
   - spectral:oas
   name: Oracle Financials API Rules
-  rule_count: 65
+  rule_count: 63
   severity_counts:
-    error: 45
+    error: 60
     hint: 0
-    info: 4
-    warn: 16
+    info: 1
+    warn: 2
   slug: oracle-financials-rules
 score:
   band: developing
-  composite: 43.9
+  composite: 48.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -393,25 +470,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 44.09
+    base: 48.4
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.91
+    uncapped: 48.22
   coverage:
-    artifact_dirs: 32
-    catalog_earned: 45.5
+    artifact_dirs: 34
+    catalog_earned: 64.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 69.5
+    catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.2
+  delta: 4.3
   facets:
     access_clarity: 25.5
-    contract_governance: 18.2
-    contract_quality: 66.4
-    developer_ergonomics: 52.4
-    discoverability: 44.6
+    contract_governance: 31.8
+    contract_quality: 73.1
+    developer_ergonomics: 52.9
+    discoverability: 53.6
     operational_transparency: 40.5
-  previous_composite: 40.7
+  previous_composite: 43.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -421,14 +498,15 @@ score:
       marker_coverage: 0.0
       total: 14
     mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -442,7 +520,17 @@ security:
 - kind: domain-security
   name: Oracle Financials Domain Security
   slug: oracle-financials-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 4
+skills:
+- name: oracle-financials-budgetary-control-create-and-list
+  slug: oracle-financials-budgetary-control-create-and-list
+- name: oracle-financials-create-get-list-invoices
+  slug: oracle-financials-create-get-list-invoices
+- name: oracle-financials-create-journal-batch
+  slug: oracle-financials-create-journal-batch
+- name: oracle-financials-intercompany-create-and-list
+  slug: oracle-financials-intercompany-create-and-list
 slug: oracle-financials
 tags:
 - Accounting
@@ -453,5 +541,5 @@ tags:
 - Expense Management
 - Financial Management
 - General Ledger
-website: https://oracle.com
+website: https://www.oracle.com/erp/financial-management/
 ---

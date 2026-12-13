@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: false
+    cli: quarter
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.0
-  scored_at: '2026-11-28'
+  score: 24.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -255,10 +257,10 @@ apis:
 - baseURL: https://api.kamino.finance
   baseurl_source: declared
   conformant_ops: 0
-  description: The Airdrop API from Kamino — 4 operation(s) for airdrop.
+  description: The Airdrop API from Kamino, for airdrop.
   name: Kamino Airdrop API
   slug: kamino-airdrop-api
-artifact_total: 70
+artifact_total: 131
 collections:
 - collection_type: open
   name: Kamino Public Airdrop API
@@ -330,6 +332,45 @@ collections:
   name: Kamino Public Airdrop Yields API
   slug: open-kamino-yields-api
 common:
+- group: design
+  href: https://artifacts.apis.io/kamino/rules/kamino-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/kamino-rules.yml
+- group: design
+  href: https://artifacts.apis.io/kamino/json-ld/kamino-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/kamino-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/kamino/vocabulary/kamino-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/kamino-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/kamino/a2a/kamino-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/kamino-a2a.yml
+- group: other
+  href: https://artifacts.apis.io/kamino/hosts/kamino-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/kamino-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/kamino/integrations/kamino-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/kamino-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/kamino/vendors/kamino-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/kamino-vendors.yml
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://kamino.com/privacy
 - group: other
   href: https://artifacts.apis.io/kamino/capabilities/kamino-capability-edges.yml
   title: ''
@@ -426,11 +467,6 @@ common:
   type: Lifecycle
   url: lifecycle/kamino-lifecycle.yml
 - group: auth
-  href: https://artifacts.apis.io/kamino/authentication/kamino-authentication.yml
-  title: ''
-  type: Authentication
-  url: authentication/kamino-authentication.yml
-- group: auth
   href: https://artifacts.apis.io/kamino/security/kamino-vulnerability-disclosure.yml
   title: ''
   type: VulnerabilityDisclosure
@@ -493,6 +529,192 @@ common:
 created: '2026-07-17'
 description: Kamino Finance is a Solana DeFi protocol for lending and borrowing (Kamino Lend / klend), automated concentrated-liquidity and yield vaults (Kamino Earn / kvault), leveraged 'Multiply' strategies, limit orders, token swaps, and the Scope price-oracle aggregator. The Kamino Public API exposes language-agnostic HTTPS/JSON endpoints for reading real-time and historical protocol data, user positions, rewards, portfolio values, oracle prices and staking yields, plus a Transactions API that builds UNSIGNED Solana transactions for deposit, borrow, repay, withdraw and vault operations that clients sign with their own wallet. First-party TypeScript SDKs are published under the @kamino-finance npm org.
 image: https://raw.githubusercontent.com/api-evangelist/kamino/refs/heads/main/apis.yml
+json_schemas:
+- name: AddressBase58
+  property_count: 0
+  slug: kamino-address-base58
+- name: AirdropMetrics
+  property_count: 3
+  slug: kamino-airdrop-metrics
+- name: Apy
+  property_count: 0
+  slug: kamino-apy
+- name: BenchmarkRatesResponse
+  property_count: 0
+  slug: kamino-benchmark-rates-response
+- name: BorrowAndStakingApyResponse
+  property_count: 3
+  slug: kamino-borrow-and-staking-apy-response
+- name: BorrowOrderFillsResponse
+  property_count: 1
+  slug: kamino-borrow-order-fills-response
+- name: Decimal
+  property_count: 0
+  slug: kamino-decimal
+- name: Epoch
+  property_count: 5
+  slug: kamino-epoch
+- name: FarmManagementInstruction
+  property_count: 11
+  slug: kamino-farm-management-instruction
+- name: FarmTransaction
+  property_count: 5
+  slug: kamino-farm-transaction
+- name: FarmsInstruction
+  property_count: 7
+  slug: kamino-farms-instruction
+- name: FindLutsForAddresses
+  property_count: 3
+  slug: kamino-find-luts-for-addresses
+- name: FoundLuts
+  property_count: 1
+  slug: kamino-found-luts
+- name: InterestRateEarnedResponse
+  property_count: 2
+  slug: kamino-interest-rate-earned-response
+- name: InterestRatePaidResponse
+  property_count: 2
+  slug: kamino-interest-rate-paid-response
+- name: KlendBulkTxBody
+  property_count: 4
+  slug: kamino-klend-bulk-tx-body
+- name: KlendBulkTxBodyV3
+  property_count: 4
+  slug: kamino-klend-bulk-tx-body-v3
+- name: KlendBulkTxResponse
+  property_count: 2
+  slug: kamino-klend-bulk-tx-response
+- name: KlendBulkTxResponseV3
+  property_count: 3
+  slug: kamino-klend-bulk-tx-response-v3
+- name: KlendRewardHistory
+  property_count: 0
+  slug: kamino-klend-reward-history
+- name: KlendRewardMetrics
+  property_count: 0
+  slug: kamino-klend-reward-metrics
+- name: KlendTransactionsResponseV2
+  property_count: 1
+  slug: kamino-klend-transactions-response-v2
+- name: KlendUserRewardMetrics
+  property_count: 4
+  slug: kamino-klend-user-reward-metrics
+- name: KlendUserTransactionsResponseV3
+  property_count: 2
+  slug: kamino-klend-user-transactions-response-v3
+- name: KvaultBulkTransaction
+  property_count: 6
+  slug: kamino-kvault-bulk-transaction
+- name: KVaultInstruction
+  property_count: 12
+  slug: kamino-kvault-instruction
+- name: KvaultMetrics
+  property_count: 34
+  slug: kamino-kvault-metrics
+- name: KvaultMultiValue
+  property_count: 3
+  slug: kamino-kvault-multi-value
+- name: KvaultPnlTimeseriesValue
+  property_count: 11
+  slug: kamino-kvault-pnl-timeseries-value
+- name: KvaultRewardMetrics
+  property_count: 0
+  slug: kamino-kvault-reward-metrics
+- name: KvaultVaultTransactionsResponse
+  property_count: 2
+  slug: kamino-kvault-vault-transactions-response
+- name: LeverageMetricsResponse
+  property_count: 11
+  slug: kamino-leverage-metrics-response
+- name: LoanInfo
+  property_count: 8
+  slug: kamino-loan-info
+- name: ManagedLutByTypeResponse
+  property_count: 0
+  slug: kamino-managed-lut-by-type-response
+- name: ManagedLutResponse
+  property_count: 2
+  slug: kamino-managed-lut-response
+- name: MarketConfigResponseV2
+  property_count: 6
+  slug: kamino-market-config-response-v2
+- name: MarketMetricsResponse
+  property_count: 3
+  slug: kamino-market-metrics-response
+- name: NewVaultResponse
+  property_count: 4
+  slug: kamino-new-vault-response
+- name: ObligationMetricsHistoryResponse
+  property_count: 2
+  slug: kamino-obligation-metrics-history-response
+- name: ObligationsWithOpenBorrowOrdersResponse
+  property_count: 1
+  slug: kamino-obligations-with-open-borrow-orders-response
+- name: OracleMarketPrices
+  property_count: 7
+  slug: kamino-oracle-market-prices
+- name: OraclePrices
+  property_count: 0
+  slug: kamino-oracle-prices
+- name: PnlResponse
+  property_count: 3
+  slug: kamino-pnl-response
+- name: PortfolioResponse
+  property_count: 9
+  slug: kamino-portfolio-response
+- name: PortfolioRewardsResponse
+  property_count: 3
+  slug: kamino-portfolio-rewards-response
+- name: PrivateCreditHistoryResponse
+  property_count: 0
+  slug: kamino-private-credit-history-response
+- name: PrivateCreditMetricsResponse
+  property_count: 2
+  slug: kamino-private-credit-metrics-response
+- name: PtYieldsResponse
+  property_count: 0
+  slug: kamino-pt-yields-response
+- name: ReserveAccountDataResponse
+  property_count: 2
+  slug: kamino-reserve-account-data-response
+- name: ReserveMetricsResponse
+  property_count: 10
+  slug: kamino-reserve-metrics-response
+- name: SeasonFinalVestingPoolAllocation
+  property_count: 1
+  slug: kamino-season-final-vesting-pool-allocation
+- name: SeasonUserReward
+  property_count: 2
+  slug: kamino-season-user-reward
+- name: SlotDuration
+  property_count: 1
+  slug: kamino-slot-duration
+- name: StakingBoost
+  property_count: 3
+  slug: kamino-staking-boost
+- name: StakingYield
+  property_count: 2
+  slug: kamino-staking-yield
+- name: The_vault_state_object
+  property_count: 32
+  slug: kamino-the-vault-state-object
+- name: UserKvaultMetrics
+  property_count: 11
+  slug: kamino-user-kvault-metrics
+- name: UserKVaultTotal
+  property_count: 8
+  slug: kamino-user-kvault-total
+- name: VaultStateArray
+  property_count: 0
+  slug: kamino-vault-state-array
+- name: YieldHistoryResponse
+  property_count: 0
+  slug: kamino-yield-history-response
+jsonld:
+- class_count: 102
+  name: Kamino Context
+  property_count: 308
+  slug: kamino-context
 layout: provider
 modified: '2026-09-16'
 name: Kamino
@@ -501,34 +723,34 @@ network: true
 overview: 'Kamino publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 38 APIs, including Farms API, Earn Deposit API, Earn User API, and 35 more. Tagged areas include Company, Web3, DeFi, Solana, and Lending.
 
 
-  The Kamino catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Kamino catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Kamino''s developer surface includes documentation, API reference, getting-started guide, support, signup flow, authentication, sandbox, and 27 more developer resources.'
-random_paper: 15
+  Kamino''s developer surface includes documentation, API reference, getting-started guide, support, signup flow, sandbox, CLI, and 34 more developer resources.'
+random_paper: 23
 rules:
 - authorship: generated
-  effective_rule_count: 95
+  effective_rule_count: 93
   extends:
   - spectral:oas
   name: Kamino API Rules
-  rule_count: 54
+  rule_count: 52
   severity_counts:
-    error: 40
+    error: 36
     hint: 0
     info: 3
-    warn: 11
+    warn: 13
   slug: kamino-rules
 score:
   band: developing
-  composite: 44.2
+  composite: 51.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.86
+      contribution: 2.14
       facet: regulatory
       mean: 15.1
-      score: 27.5
+      score: 29.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -536,23 +758,23 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 43.01
+    base: 50.31
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.16
+    uncapped: 51.75
   coverage:
-    artifact_dirs: 33
-    catalog_earned: 44.5
+    artifact_dirs: 40
+    catalog_earned: 65.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 70.5
+    catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 7.3
   facets:
-    access_clarity: 14.9
-    contract_governance: 18.2
-    contract_quality: 50.1
-    developer_ergonomics: 78.0
-    discoverability: 78.6
+    access_clarity: 42.6
+    contract_governance: 22.0
+    contract_quality: 67.1
+    developer_ergonomics: 66.9
+    discoverability: 71.4
     operational_transparency: 14.3
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -560,15 +782,15 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 44.2
+  previous_composite: 44.5
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 55
+      marker_coverage: 39.5
+      total: 38
     mcp: derived
     skills: derived
   regulatory:
@@ -576,10 +798,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 29.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -592,7 +814,7 @@ security:
 - kind: domain-security
   name: Kamino Domain Security
   slug: kamino-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
   name: Kamino Vulnerability Disclosure
   slug: kamino-vulnerability-disclosure
@@ -603,11 +825,11 @@ security:
   summary_line: trust center published
 skill_count: 3
 skills:
-- name: Deposit into a Kamino Earn vault
+- name: deposit-into-a-kamino-earn-vault
   slug: kamino-earn-vault-deposit
-- name: Read a wallet's Kamino portfolio
+- name: read-a-wallet-s-kamino-portfolio
   slug: kamino-read-wallet-portfolio
-- name: Supply collateral and borrow on Kamino Lend
+- name: supply-collateral-and-borrow-on-kamino-lend
   slug: kamino-supply-and-borrow
 slug: kamino
 tags:

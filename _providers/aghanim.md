@@ -8,17 +8,17 @@ access_model:
   source:
   - authentication
   - security
-  - sandbox
   trial: false
   try_now: false
 agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.2
-  scored_at: '2026-11-28'
+  score: 38.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 110
   human_in_the_loop: 1
@@ -50,7 +51,7 @@ agentic_access:
   operation_count: 170
   slug: aghanim-agentic-access
   summary_line: 170 operations · 110 acting · 1 human-in-the-loop
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://api.aghanim.com/s2s
   baseurl_source: declared
@@ -187,7 +188,32 @@ apis:
   description: The Webhooks API from Aghanim — 4 operation(s) for webhooks.
   name: Aghanim Webhooks API
   slug: aghanim-webhooks-api
-artifact_total: 63
+- baseURL: https://api.aghanim.com/s2s
+  baseurl_source: declared
+  description: Collections that group news posts
+  name: Aghanim Article Collections API
+  slug: aghanim-article-collections-api
+- baseURL: https://api.aghanim.com/s2s
+  baseurl_source: declared
+  description: News posts of the game
+  name: Aghanim Articles API
+  slug: aghanim-articles-api
+- baseURL: https://api.aghanim.com/s2s
+  baseurl_source: declared
+  description: Disputes (chargebacks) against the game's payments and the evidence to answer them
+  name: Aghanim Disputes API
+  slug: aghanim-disputes-api
+- baseURL: https://api.aghanim.com/s2s
+  baseurl_source: declared
+  description: Fraud alerts that issuers report on payments
+  name: Aghanim Fraud Alerts API
+  slug: aghanim-fraud-alerts-api
+- baseURL: https://api.aghanim.com/s2s
+  baseurl_source: declared
+  description: Rules that build the store and decide who can open it
+  name: Aghanim Store Rules API
+  slug: aghanim-store-rules-api
+artifact_total: 181
 asyncapis:
 - description: ''
   name: Aghanim Webhooks
@@ -275,6 +301,45 @@ collections:
   name: Aghanim Server-to-Server Achievements Webhooks API
   slug: open-aghanim-webhooks-api
 common:
+- group: design
+  href: https://artifacts.apis.io/aghanim/rules/aghanim-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/aghanim-rules.yml
+- group: design
+  href: https://artifacts.apis.io/aghanim/json-ld/aghanim-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/aghanim-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/aghanim/vocabulary/aghanim-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/aghanim-vocabulary.yml
+- group: operate
+  href: https://artifacts.apis.io/aghanim/changelog/aghanim-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/aghanim-changelog.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://support.aghanim.com/bounty-program
+- group: other
+  href: https://artifacts.apis.io/aghanim/hosts/aghanim-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/aghanim-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/aghanim/vendors/aghanim-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/aghanim-vendors.yml
+- group: auth
+  href: https://artifacts.apis.io/aghanim/security/aghanim-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/aghanim-vulnerability-disclosure.yml
 - group: company
   title: ''
   type: Website
@@ -349,16 +414,6 @@ common:
   title: ''
   type: Lifecycle
   url: lifecycle/aghanim-lifecycle.yml
-- group: build
-  href: https://artifacts.apis.io/aghanim/packages/aghanim-packages.yml
-  title: ''
-  type: Packages
-  url: packages/aghanim-packages.yml
-- group: build
-  href: https://artifacts.apis.io/aghanim/packages/aghanim-packages.yml
-  title: ''
-  type: SDKs
-  url: packages/aghanim-packages.yml
 - group: agent
   href: https://artifacts.apis.io/aghanim/mcp/aghanim-mcp.yml
   title: ''
@@ -379,11 +434,6 @@ common:
   title: ''
   type: Conformance
   url: conformance/aghanim-conformance.yml
-- group: start
-  href: https://artifacts.apis.io/aghanim/sandbox/aghanim-sandbox.yml
-  title: ''
-  type: Sandbox
-  url: sandbox/aghanim-sandbox.yml
 - group: design
   href: https://artifacts.apis.io/aghanim/conventions/aghanim-conventions.yml
   title: ''
@@ -427,42 +477,381 @@ common:
 created: '2026-07-17'
 description: Aghanim is a direct-to-consumer (DTC) enablement platform for mobile games, founded in 2023 by former Xsolla executives. It lets studios launch web-based game hubs and web shops that sell virtual goods, currency packs, battle passes, and subscriptions outside the app stores, and acts as a Merchant of Record — handling worldwide payments, tax compliance, fraud, and chargebacks across 200+ territories. Its Server-to-Server API (170 operations) and webhook surface cover catalog/stores, items, orders, players, coupons, promotions, achievements, leaderboards, daily rewards, LiveOps campaigns, segmentation, creators, news, pages, and loyalty programs, with Unity and Android checkout SDKs for the prebuilt checkout page. Added to the API Evangelist network from the a16z portfolio and enriched from Aghanim's public developer surface.
 image: https://static-corp.aghanim.com/og_193da66018.png
+json_schemas:
+- name: AchievementBulkUpdate
+  property_count: 6
+  slug: aghanim-achievement-bulk-update
+- name: AchievementCreate
+  property_count: 5
+  slug: aghanim-achievement-create
+- name: AchievementRead
+  property_count: 6
+  slug: aghanim-achievement-read
+- name: AchievementUnlockRequest
+  property_count: 1
+  slug: aghanim-achievement-unlock-request
+- name: AchievementUpdate
+  property_count: 5
+  slug: aghanim-achievement-update
+- name: IssueLoyaltyPointsRequest
+  property_count: 2
+  slug: aghanim-aghanim-loyalty-schemas-issue-loyalty-points-request
+- name: IssueLoyaltyPointsRequest
+  property_count: 1
+  slug: aghanim-aghanim-s2s-player-schemas-issue-loyalty-points-request
+- name: SubscriptionRead
+  property_count: 10
+  slug: aghanim-aghanim-s2s-player-subscription-schemas-subscription-read
+- name: SubscriptionRead
+  property_count: 38
+  slug: aghanim-aghanim-subscription-item-schemas-subscription-read
+- name: AuthenticateRequest
+  property_count: 1
+  slug: aghanim-authenticate-request
+- name: BulkCampaignUpdate
+  property_count: 2
+  slug: aghanim-bulk-campaign-update
+- name: CampaignCreate
+  property_count: 14
+  slug: aghanim-campaign-create
+- name: Campaign
+  property_count: 19
+  slug: aghanim-campaign
+- name: CampaignUpdate
+  property_count: 14
+  slug: aghanim-campaign-update
+- name: CouponBulkUpdate
+  property_count: 2
+  slug: aghanim-coupon-bulk-update
+- name: CouponCreate
+  property_count: 26
+  slug: aghanim-coupon-create
+- name: CouponRead
+  property_count: 29
+  slug: aghanim-coupon-read
+- name: CouponUpdate
+  property_count: 24
+  slug: aghanim-coupon-update
+- name: CreatorCreate
+  property_count: 8
+  slug: aghanim-creator-create
+- name: CreatorRead
+  property_count: 17
+  slug: aghanim-creator-read
+- name: CreatorSocialAccountRead
+  property_count: 7
+  slug: aghanim-creator-social-account-read
+- name: CreatorUpdate
+  property_count: 9
+  slug: aghanim-creator-update
+- name: DailyRewardCreate
+  property_count: 14
+  slug: aghanim-daily-reward-create
+- name: DailyRewardRead
+  property_count: 16
+  slug: aghanim-daily-reward-read
+- name: DailyRewardUpdate
+  property_count: 13
+  slug: aghanim-daily-reward-update
+- name: EmailMarketingConsentGrant
+  property_count: 1
+  slug: aghanim-email-marketing-consent-grant
+- name: Event
+  property_count: 3
+  slug: aghanim-event
+- name: GDPRDataRemovalRequest
+  property_count: 3
+  slug: aghanim-gdprdata-removal-request
+- name: GraphRoot
+  property_count: 11
+  slug: aghanim-graph-root
+- name: InfinitePaginatedResponse[PriceTemplateShort]
+  property_count: 3
+  slug: aghanim-infinite-paginated-response-price-template-short
+- name: InfinitePaginatedResponse[TranslationGlossaryRead]
+  property_count: 3
+  slug: aghanim-infinite-paginated-response-translation-glossary-read
+- name: ItemBulkCreateOrUpdate
+  property_count: 36
+  slug: aghanim-item-bulk-create-or-update
+- name: ItemBulkUpdate
+  property_count: 40
+  slug: aghanim-item-bulk-update
+- name: ItemCategoryBulkDelete
+  property_count: 1
+  slug: aghanim-item-category-bulk-delete
+- name: ItemCategoryBulkUpdate
+  property_count: 18
+  slug: aghanim-item-category-bulk-update
+- name: ItemCategoryCreate
+  property_count: 17
+  slug: aghanim-item-category-create
+- name: ItemCategoryRead
+  property_count: 18
+  slug: aghanim-item-category-read
+- name: ItemCategoryUpdate
+  property_count: 17
+  slug: aghanim-item-category-update
+- name: ItemRead
+  property_count: 51
+  slug: aghanim-item-read
+- name: ItemUpdate
+  property_count: 39
+  slug: aghanim-item-update
+- name: LeaderboardCreate
+  property_count: 5
+  slug: aghanim-leaderboard-create
+- name: LeaderboardMemberRead
+  property_count: 8
+  slug: aghanim-leaderboard-member-read
+- name: LeaderboardMemberUpdate
+  property_count: 4
+  slug: aghanim-leaderboard-member-update
+- name: LeaderboardRead
+  property_count: 6
+  slug: aghanim-leaderboard-read
+- name: LeaderboardUpdate
+  property_count: 5
+  slug: aghanim-leaderboard-update
+- name: LinkPlayerRequest
+  property_count: 1
+  slug: aghanim-link-player-request
+- name: LocaleCreate
+  property_count: 2
+  slug: aghanim-locale-create
+- name: LocaleRead
+  property_count: 6
+  slug: aghanim-locale-read
+- name: LocaleUpdate
+  property_count: 0
+  slug: aghanim-locale-update
+- name: LoginRequest
+  property_count: 4
+  slug: aghanim-login-request
+- name: LoginResponse
+  property_count: 1
+  slug: aghanim-login-response
+- name: LootboxRead
+  property_count: 35
+  slug: aghanim-lootbox-read
+- name: LoyaltySettingsDashboardRead
+  property_count: 17
+  slug: aghanim-loyalty-settings-dashboard-read
+- name: LoyaltySettings
+  property_count: 16
+  slug: aghanim-loyalty-settings
+- name: LoyaltySettingsUpdate
+  property_count: 14
+  slug: aghanim-loyalty-settings-update
+- name: LoyaltyTierCreateUpdate
+  property_count: 5
+  slug: aghanim-loyalty-tier-create-update
+- name: LoyaltyTier
+  property_count: 5
+  slug: aghanim-loyalty-tier
+- name: NewsBulkDelete
+  property_count: 1
+  slug: aghanim-news-bulk-delete
+- name: NewsBulkUpdate
+  property_count: 16
+  slug: aghanim-news-bulk-update
+- name: NewsCreate
+  property_count: 17
+  slug: aghanim-news-create
+- name: NewsRead
+  property_count: 18
+  slug: aghanim-news-read
+- name: NewsUpdate
+  property_count: 15
+  slug: aghanim-news-update
+- name: OrderCreateResponse
+  property_count: 2
+  slug: aghanim-order-create-response
+- name: OrderCreate
+  property_count: 27
+  slug: aghanim-order-create
+- name: OrderRead
+  property_count: 23
+  slug: aghanim-order-read
+- name: OrderRefund
+  property_count: 1
+  slug: aghanim-order-refund
+- name: OrderUpdate
+  property_count: 1
+  slug: aghanim-order-update
+- name: PageBulkDelete
+  property_count: 1
+  slug: aghanim-page-bulk-delete
+- name: PageBulkUpdate
+  property_count: 26
+  slug: aghanim-page-bulk-update
+- name: PageCreate
+  property_count: 26
+  slug: aghanim-page-create
+- name: PageRead
+  property_count: 29
+  slug: aghanim-page-read
+- name: PageTranslate
+  property_count: 9
+  slug: aghanim-page-translate
+- name: PageUpdate
+  property_count: 25
+  slug: aghanim-page-update
+- name: PaginatedResponse[list[aghanim.creator.schemas.CreatorRead]]
+  property_count: 5
+  slug: aghanim-paginated-response-list-aghanim-creator-schemas-creator-read
+- name: PaymentRead
+  property_count: 40
+  slug: aghanim-payment-read
+- name: PlayerRead
+  property_count: 5
+  slug: aghanim-player-read
+- name: PricePointsResponse
+  property_count: 2
+  slug: aghanim-price-points-response
+- name: PriceTemplateCreate
+  property_count: 5
+  slug: aghanim-price-template-create
+- name: PriceTemplateRead
+  property_count: 9
+  slug: aghanim-price-template-read
+- name: PriceTemplateUpdate
+  property_count: 5
+  slug: aghanim-price-template-update
+- name: ReactivatedSubscription
+  property_count: 2
+  slug: aghanim-reactivated-subscription
+- name: SegmentCreate
+  property_count: 6
+  slug: aghanim-segment-create
+- name: SegmentGroupCreate
+  property_count: 4
+  slug: aghanim-segment-group-create
+- name: SegmentGroupRead
+  property_count: 5
+  slug: aghanim-segment-group-read
+- name: SegmentGroupReadStat
+  property_count: 6
+  slug: aghanim-segment-group-read-stat
+- name: SegmentRead
+  property_count: 8
+  slug: aghanim-segment-read
+- name: SegmentUpdate
+  property_count: 6
+  slug: aghanim-segment-update
+- name: StoreItemBulkUpdate
+  property_count: 41
+  slug: aghanim-store-item-bulk-update
+- name: StoreItemCreate
+  property_count: 44
+  slug: aghanim-store-item-create
+- name: StoreItemRead
+  property_count: 61
+  slug: aghanim-store-item-read
+- name: StoreItemUpdate
+  property_count: 40
+  slug: aghanim-store-item-update
+- name: StorePromotionBulkUpdate
+  property_count: 31
+  slug: aghanim-store-promotion-bulk-update
+- name: StorePromotionCreate
+  property_count: 30
+  slug: aghanim-store-promotion-create
+- name: StorePromotionRead
+  property_count: 36
+  slug: aghanim-store-promotion-read
+- name: StorePromotionUpdate
+  property_count: 30
+  slug: aghanim-store-promotion-update
+- name: TranslationGlossaryCreate
+  property_count: 3
+  slug: aghanim-translation-glossary-create
+- name: TranslationGlossaryRead
+  property_count: 4
+  slug: aghanim-translation-glossary-read
+- name: TranslationGlossaryUpdate
+  property_count: 2
+  slug: aghanim-translation-glossary-update
+- name: UserCouponRead
+  property_count: 31
+  slug: aghanim-user-coupon-read
+- name: UserRead
+  property_count: 4
+  slug: aghanim-user-read
+- name: UserStoreItem
+  property_count: 62
+  slug: aghanim-user-store-item
+- name: UserStorePromotionRead
+  property_count: 36
+  slug: aghanim-user-store-promotion-read
+- name: UserUpdate
+  property_count: 14
+  slug: aghanim-user-update
+- name: VideoCreate
+  property_count: 6
+  slug: aghanim-video-create
+- name: VideoRead
+  property_count: 7
+  slug: aghanim-video-read
+- name: VideoUpdate
+  property_count: 4
+  slug: aghanim-video-update
+- name: VirtualStoreItemUser
+  property_count: 63
+  slug: aghanim-virtual-store-item-user
+- name: WebhookCreate
+  property_count: 8
+  slug: aghanim-webhook-create
+- name: WebhookRedacted
+  property_count: 11
+  slug: aghanim-webhook-redacted
+- name: WebhookRevealed
+  property_count: 11
+  slug: aghanim-webhook-revealed
+- name: WebhookUpdate
+  property_count: 8
+  slug: aghanim-webhook-update
+jsonld:
+- class_count: 120
+  name: Aghanim Context
+  property_count: 239
+  slug: aghanim-context
 layout: provider
 modified: '2026-07-17'
 name: Aghanim
 nav: Providers
 network: true
-overview: 'Aghanim publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 27 APIs, including Achievements API, Coupons API, Creators API, and 24 more. Tagged areas include Company, Mobile Games, Game Publishing, Direct to Consumer, and Payments.
+overview: 'Aghanim publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 32 APIs, including Achievements API, Coupons API, Creators API, and 29 more. Tagged areas include Company, Mobile Games, Game Publishing, Direct to Consumer, and Payments.
 
 
-  The Aghanim catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Aghanim catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Aghanim''s developer surface includes authentication, documentation, API reference, getting-started guide, signup flow, support, engineering blog, and 25 more developer resources.'
-random_paper: 23
+  Aghanim''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, signup flow, support, and 30 more developer resources.'
+random_paper: 25
 rules:
 - authorship: generated
-  effective_rule_count: 102
+  effective_rule_count: 103
   extends:
   - spectral:oas
   name: Aghanim API Rules
-  rule_count: 61
+  rule_count: 62
   severity_counts:
-    error: 51
+    error: 49
     hint: 0
     info: 2
-    warn: 8
+    warn: 11
   slug: aghanim-rules
 score:
-  band: developing
-  composite: 51.2
+  band: strong
+  composite: 56.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.38
+      contribution: 1.23
       facet: regulatory
       mean: 19.5
-      score: 17.0
+      score: 27.7
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -470,24 +859,24 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 50.1
+    base: 53.42
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.24
+    uncapped: 56.16
   coverage:
-    artifact_dirs: 35
-    catalog_earned: 41.5
+    artifact_dirs: 42
+    catalog_earned: 62.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 73.5
+    catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 5.0
   facets:
     access_clarity: 29.8
-    contract_governance: 18.2
-    contract_quality: 70.1
-    developer_ergonomics: 73.2
+    contract_governance: 22.0
+    contract_quality: 81.6
+    developer_ergonomics: 57.6
     discoverability: 73.2
-    operational_transparency: 19.0
+    operational_transparency: 42.9
   previous_composite: 51.2
   provenance:
     agentic_access: derived
@@ -495,8 +884,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 100.0
-      total: 27
+      marker_coverage: 62.5
+      total: 32
     mcp: derived
     skills: derived
   regulatory:
@@ -508,10 +897,10 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 17.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 27.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 22.2
@@ -524,16 +913,20 @@ security:
 - kind: domain-security
   name: Aghanim Domain Security
   slug: aghanim-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+- kind: vulnerability-disclosure
+  name: Aghanim Vulnerability Disclosure
+  slug: aghanim-vulnerability-disclosure
+  summary_line: security.txt · contact published
 skill_count: 4
 skills:
-- name: Configure achievements and daily rewards
+- name: configure-achievements-and-daily-rewards
   slug: aghanim-achievements-and-daily-rewards
-- name: Run coupons and store promotions
+- name: run-coupons-and-store-promotions
   slug: aghanim-coupons-and-promotions
-- name: Fulfill purchases via webhooks
+- name: fulfill-purchases-via-webhooks
   slug: aghanim-fulfillment-webhooks
-- name: Build and manage a game store catalog
+- name: build-and-manage-a-game-store-catalog
   slug: aghanim-manage-store-catalog
 slug: aghanim
 tags:

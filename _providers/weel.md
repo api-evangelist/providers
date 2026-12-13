@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.6
-  scored_at: '2026-11-28'
+  score: 29.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 27
   human_in_the_loop: 0
@@ -56,76 +58,259 @@ apis:
   baseurl_source: declared
   description: This group of endpoints allows you to manage GL codes (accounting codes) for your business. GL codes are used to classify expenses for bookkeeping export. Businesses with a connected accounting integr
   name: Weel Accounting Codes API
+  phrasing_intents:
+  - id: listAccountingCodes
+    intent: List a business's GL codes
+    question: What general ledger codes are set up for my business?
+  - id: upsertAccountingCode
+    intent: Create or update a GL code
+    question: How do I add a new general ledger code to a business?
+  - id: deleteAccountingCode
+    intent: Delete a GL code
+    question: Can I remove a general ledger code from a business?
+  phrasing_ops: 3
   slug: weel-accounting-codes-api
 - baseURL: https://public.letsweel.com
   baseurl_source: declared
   description: This group of endpoints allows you to retrieve and manage budget member data, including listing budget members and fetching individual budget member details.
   name: Weel Budget Members API
+  phrasing_intents:
+  - id: listBudgetMembers
+    intent: List members of a budget
+    question: Who are the members of a budget?
+  - id: createBudgetMember
+    intent: Add a member to a budget
+    question: How do I add a user to a budget?
+  - id: getBudgetMember
+    intent: Get a budget member
+    question: What are the details of one budget member?
+  - id: updateBudgetMember
+    intent: Change a budget member's limit
+    question: Can I raise a member's spending limit?
+  - id: deleteBudgetMember
+    intent: Remove a budget member
+    question: How do I remove someone from a budget?
+  phrasing_ops: 5
   slug: weel-budget-members-api
 - baseURL: https://public.letsweel.com
   baseurl_source: declared
   description: This group of endpoints allows you to retrieve and manage budget owners. A budget owner is a user (or pending invite) who can approve spend, top up, and otherwise manage the budget. A budget must alwa
   name: Weel Budget Owners API
+  phrasing_intents:
+  - id: listBudgetOwners
+    intent: List owners of a budget
+    question: Who owns a given budget?
+  - id: createBudgetOwner
+    intent: Add a user or invite as budget owner
+    question: How do I make a user an owner of a budget?
+  - id: deleteBudgetOwner
+    intent: Remove an owner from a budget
+    question: How do I take away someone's ownership of a budget?
+  phrasing_ops: 3
   slug: weel-budget-owners-api
 - baseURL: https://public.letsweel.com
   baseurl_source: declared
   description: This group of endpoints allows you to retrieve and create budget topups. Topups are used to increase or decrease the available amount of a budget or budget member. Topups will be automatically approve
   name: Weel Budget Topups API
+  phrasing_intents:
+  - id: listBudgetTopups
+    intent: List topups on a budget
+    question: How much money has been added to a budget overall?
+  - id: createBudgetTopup
+    intent: Top up a budget's available amount
+    question: How do I add money to a budget?
+  - id: listBudgetMemberTopups
+    intent: List a budget member's topups
+    question: How much has a budget member been topped up on their budget?
+  - id: createBudgetMemberTopup
+    intent: Top up a budget member's available amount
+    question: How do I give a single budget member more money?
+  phrasing_ops: 4
   slug: weel-budget-topups-api
 - baseURL: https://public.letsweel.com
   baseurl_source: declared
   description: This group of endpoints allows you to retrieve and manage budget data, including listing budgets and fetching individual budget details. Budgets are organised in a hierarchy where a budget can have mu
   name: Weel Budgets API
+  phrasing_intents:
+  - id: listBudgets
+    intent: List a business's budgets
+    question: What budgets exist for my business?
+  - id: createBudget
+    intent: Create a budget
+    question: How do I create a budget with a reset amount and period?
+  - id: getBudget
+    intent: Get a budget
+    question: How do I see one budget's details?
+  - id: updateBudget
+    intent: Update a budget's top-level settings
+    question: Can I change a budget's reset period?
+  - id: deleteBudget
+    intent: Delete a budget
+    question: How do I delete a budget?
+  phrasing_ops: 5
   slug: weel-budgets-api
 - baseURL: https://public.letsweel.com
   baseurl_source: declared
   description: 'This group of endpoints allow you to manage expense categories for your business. Categories classify transactions. System-defined categories (`custom: false`) can only have their `enabled` state togg'
   name: Weel Categories API
+  phrasing_intents:
+  - id: listCategories
+    intent: List expense categories
+    question: What expense categories exist for my business?
+  - id: createCategory
+    intent: Create a custom expense category
+    question: How do I add a new custom category for my business?
+  - id: updateCategory
+    intent: Update a category
+    question: Can I rename a custom category?
+  - id: deleteCategory
+    intent: Delete a custom category
+    question: How do I remove a custom category?
+  phrasing_ops: 4
   slug: weel-categories-api
 - baseURL: https://public.letsweel.com
   baseurl_source: declared
   description: This group of endpoints allows you to link custom fields to budgets, controlling which budgets have a custom field assigned.
   name: Weel Custom Field Budgets API
+  phrasing_intents:
+  - id: listCustomFieldBudgets
+    intent: List budgets assigned to a custom field
+    question: Which budgets are linked to a custom field?
+  - id: linkCustomFieldBudget
+    intent: Assign a budget to a custom field
+    question: How do I attach a budget to a custom field?
+  - id: unlinkCustomFieldBudget
+    intent: Remove a budget from a custom field
+    question: How do I detach a budget from a custom field?
+  phrasing_ops: 3
   slug: weel-custom-field-budgets-api
 - baseURL: https://public.letsweel.com
   baseurl_source: declared
   description: This group of endpoints allows you to manage the list options for a `LIST` type custom field. Options created via the Public API can be disabled or deleted.
   name: Weel Custom Field Options API
+  phrasing_intents:
+  - id: listCustomFieldOptions
+    intent: List options of a custom field
+    question: What choices are available for a list-type custom field?
+  - id: createCustomFieldOption
+    intent: Add an option to a custom field
+    question: How do I add a new choice to a list custom field?
+  - id: updateCustomFieldOption
+    intent: Update a custom field option
+    question: Can I rename an existing choice on a non-integration custom field?
+  - id: deleteCustomFieldOption
+    intent: Delete a custom field option
+    question: Can I permanently remove an option from a custom field?
+  phrasing_ops: 4
   slug: weel-custom-field-options-api
 - baseURL: https://public.letsweel.com
   baseurl_source: declared
   description: 'This group of endpoints allows you to create and manage custom fields (dimensions/cost centres) for your business. Custom fields can be of type `LIST` (with predefined options) or `FREE_TEXT`. Custom '
   name: Weel Custom Fields API
+  phrasing_intents:
+  - id: listCustomFields
+    intent: List a business's custom fields
+    question: What custom fields have been added to our business?
+  - id: createCustomField
+    intent: Create a custom field
+    question: How do I add a custom field to track extra expense data?
+  - id: getCustomField
+    intent: Get a custom field
+    question: What type and settings does one custom field have?
+  - id: updateCustomField
+    intent: Update a custom field
+    question: Can I rename an existing custom field?
+  - id: deleteCustomField
+    intent: Delete a custom field
+    question: How do I remove a custom field we no longer use?
+  phrasing_ops: 5
   slug: weel-custom-fields-api
 - baseURL: https://public.letsweel.com
   baseurl_source: declared
   description: This group of endpoints allows you to create, list, and cancel pending user invitations. An invite exists until the recipient accepts it, at which point they appear as a user in the Users endpoints.
   name: Weel Invites API
+  phrasing_intents:
+  - id: listInvites
+    intent: List pending and accepted invites
+    question: Which team members have been invited to my business?
+  - id: createInvite
+    intent: Invite a new team member
+    question: How do I invite someone to join my business?
+  - id: cancelInvite
+    intent: Cancel a pending invite
+    question: Can I withdraw an invitation that hasn't been accepted yet?
+  phrasing_ops: 3
   slug: weel-invites-api
 - baseURL: https://public.letsweel.com
   baseurl_source: declared
   description: This group of endpoints allows you to retrieve the roles available within a business and the permissions assigned to each role.
   name: Weel Roles API
+  phrasing_intents:
+  - id: listRoles
+    intent: List roles assignable to business users
+    question: Which roles can I assign to users in my business?
+  phrasing_ops: 1
   slug: weel-roles-api
 - baseURL: https://public.letsweel.com
   baseurl_source: declared
   description: This group of endpoints allows you to retrieve a list of balances for the required period for a given business.
   name: Weel Statements API
+  phrasing_intents:
+  - id: listStatements
+    intent: Get a business's statement balances for a period
+    question: What were my balances for a given period?
+  - id: listBalances
+    intent: Get real-time account balances for a business
+    question: What is my current balance in each currency?
+  phrasing_ops: 2
   slug: weel-statements-api
 - baseURL: https://public.letsweel.com
   baseurl_source: declared
   description: This group of endpoints allows you to retrieve the tax rates configured for your business. Tax rates are read-only via the Public API. For businesses with a connected accounting integration (Xero, MYO
   name: Weel Tax Rates API
+  phrasing_intents:
+  - id: listTaxRates
+    intent: List a business's tax rates
+    question: What tax rates does my business have configured?
+  - id: getTaxRate
+    intent: Get one tax rate
+    question: What is the rate and name of a single tax rate?
+  phrasing_ops: 2
   slug: weel-tax-rates-api
 - baseURL: https://public.letsweel.com
   baseurl_source: declared
   description: This group of endpoints allows you to retrieve and manage transaction data, including listing transactions with various filters and fetching individual transaction details.
   name: Weel Transactions API
+  phrasing_intents:
+  - id: listTransactions
+    intent: List a business's transactions
+    question: Which transactions has my business made?
+  - id: getTransaction
+    intent: Get a transaction
+    question: What are the details of one transaction?
+  phrasing_ops: 2
   slug: weel-transactions-api
 - baseURL: https://public.letsweel.com
   baseurl_source: declared
   description: This group of endpoints allows you to retrieve and manage user data, including listing users and fetching individual user details.
   name: Weel Users API
+  phrasing_intents:
+  - id: listUsers
+    intent: List users in a business
+    question: Who are the employees set up in my Weel business?
+  - id: getUser
+    intent: Get one user
+    question: What role and payment types does a specific employee have?
+  - id: updateUser
+    intent: Change an employee's role, payment types or delegation
+    question: How do I change an employee's role or payment types?
+  - id: deleteUser
+    intent: Delete an active employee
+    question: How do I remove an employee who left?
+  - id: listBudgetMembersByUser
+    intent: List budget members for a user
+    question: Which budgets is a given employee a member of?
+  phrasing_ops: 5
   slug: weel-users-api
 artifact_total: 28
 collections:
@@ -301,7 +486,7 @@ plans:
 - name: Weel Price Estimates
   plan_count: 0
   slug: weel-price-estimates
-random_paper: 13
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 107
@@ -317,7 +502,7 @@ rules:
   slug: weel-rules
 score:
   band: strong
-  composite: 64.9
+  composite: 64.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -332,9 +517,9 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 60.35
+    base: 60.09
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.86
+    uncapped: 64.6
   coverage:
     artifact_dirs: 32
     catalog_earned: 56.5
@@ -342,12 +527,12 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 87.2
     contract_governance: 31.8
     contract_quality: 67.6
-    developer_ergonomics: 58.9
+    developer_ergonomics: 57.6
     discoverability: 73.2
     operational_transparency: 23.8
   jurisdiction:
@@ -374,8 +559,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 32.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.6
-  scored_at: '2026-11-28'
+  score: 33.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 28
   human_in_the_loop: 1
@@ -60,86 +62,267 @@ apis:
   baseurl_source: declared
   description: The Access Token API from Paymentsense — 1 operation(s) for access token.
   name: Paymentsense Access Token API
+  phrasing_intents:
+  - id: /v1/access-tokens
+    intent: Create a one-time access token for a payment
+    question: How do I get a one-time access token to take a card payment on my website?
+  phrasing_ops: 1
   slug: paymentsense-access-token-api
 - baseURL: https://your-host-here.connect.paymentsense.cloud
   baseurl_source: declared
   description: The Cross Reference Payment API from Paymentsense — 1 operation(s) for cross reference payment.
   name: Paymentsense Cross Reference Payment API
+  phrasing_intents:
+  - id: /v1/cross-reference-payments/access-token
+    intent: Charge a card using a previous transaction's cross reference
+    question: How do I take a repeat payment from a card without asking the customer to re-enter it?
+  phrasing_ops: 1
   slug: paymentsense-cross-reference-payment-api
 - baseURL: https://your-host-here.connect.paymentsense.cloud
   baseurl_source: declared
   description: The Hospitality Reports API from Paymentsense — 2 operation(s) for hospitality reports.
   name: Paymentsense Hospitality Reports API
+  phrasing_intents:
+  - id: PATReports
+    intent: List terminal transaction reports
+    question: What transaction reports have been generated in the last 3 days?
+  - id: PATReport
+    intent: Get a terminal transaction report
+    question: What does a specific terminal report contain?
+  phrasing_ops: 2
   slug: paymentsense-hospitality-reports-api
 - baseURL: https://your-host-here.connect.paymentsense.cloud
   baseurl_source: declared
   description: The Hospitality Tables API from Paymentsense — 6 operation(s) for hospitality tables.
   name: Paymentsense Hospitality Tables API
+  phrasing_intents:
+  - id: Tables
+    intent: List restaurant tables
+    question: Which tables are still locked in the restaurant?
+  - id: OpenTable
+    intent: Open a new table
+    question: How do I open a new table for a group of diners?
+  - id: Table
+    intent: Get a table's details
+    question: What are the current details of a specific table?
+  - id: DeleteTable
+    intent: Close and delete a table
+    question: How do I close a table that has been fully paid?
+  - id: TableAmount
+    intent: Update a table's amount
+    question: How do I change the total on a table?
+  - id: TableLock
+    intent: Lock or unlock a table
+    question: How do I lock a table so no one else can edit it?
+  - id: TableReceipt
+    intent: Update a table's receipt
+    question: How do I attach a receipt to a table?
+  - id: TableWaiterIds
+    intent: Update a table's waiter IDs
+    question: How do I assign waiters to a table?
+  phrasing_ops: 8
   slug: paymentsense-hospitality-tables-api
 - baseURL: https://your-host-here.connect.paymentsense.cloud
   baseurl_source: declared
   description: The PAC Reports API from Paymentsense — 2 operation(s) for pac reports.
   name: Paymentsense PAC Reports API
+  phrasing_intents:
+  - id: RetailReportRequest
+    intent: Start a report on a terminal
+    question: How do I start a report on a terminal by its TPI?
+  - id: RetailReportDetails
+    intent: Get a terminal report's data
+    question: How do I get the data for a report I requested on a terminal?
+  phrasing_ops: 2
   slug: paymentsense-pac-reports-api
 - baseURL: https://your-host-here.connect.paymentsense.cloud
   baseurl_source: declared
   description: The PAC Reports (Ingenico Only) API from Paymentsense — 2 operation(s) for pac reports (ingenico only).
   name: Paymentsense PAC Reports (Ingenico Only) API
+  phrasing_intents:
+  - id: PACReportRequest
+    intent: Start a report on a terminal
+    question: How do I request a PAC report for a terminal?
+  - id: PACReportDetails
+    intent: Get a terminal report
+    question: How do I fetch the data of a terminal report?
+  phrasing_ops: 2
   slug: paymentsense-pac-reports-ingenico-only-api
 - baseURL: https://your-host-here.connect.paymentsense.cloud
   baseurl_source: declared
   description: The PAC Terminals API from Paymentsense — 3 operation(s) for pac terminals.
   name: Paymentsense PAC Terminals API
+  phrasing_intents:
+  - id: RetailTerminals
+    intent: List connected card terminals
+    question: Which card terminals are currently connected to my account?
+  - id: RetailTerminalsByTPI
+    intent: Get a terminal by its TPI
+    question: How do I look up a terminal's details using its Terminal Public Identifier?
+  - id: PACTerminalsByTID
+    intent: Look up a PAC payment terminal
+    question: How can I see what PAC terminal another terminal id points to?
+  phrasing_ops: 3
   slug: paymentsense-pac-terminals-api
 - baseURL: https://your-host-here.connect.paymentsense.cloud
   baseurl_source: declared
   description: The PAC Transactions API from Paymentsense — 6 operation(s) for pac transactions.
   name: Paymentsense PAC Transactions API
+  phrasing_intents:
+  - id: TransactionOnTPI
+    intent: Start a transaction on a terminal by TPI
+    question: How do I start a payment transaction on a terminal using its TPI?
+  - id: GetTransactionWithRequestId
+    intent: Get a transaction by request id on a TPI terminal
+    question: What are the details of a transaction on a TPI terminal?
+  - id: CancelTransactionWithRequestId
+    intent: Cancel a transaction on a TPI terminal
+    question: How do I cancel a transaction on a terminal by its request id?
+  - id: VerifySignature
+    intent: Accept or decline a terminal signature
+    question: How do I confirm a cardholder's signature on a terminal transaction?
+  - id: TransactionOnTID
+    intent: Start a transaction on a PAC terminal
+    question: How do I start a card transaction on a payment terminal by its TID?
+  - id: getPacTerminalsByTidTransactionsByRequestId
+    intent: Get a PAC terminal transaction by request id
+    question: What is the outcome of a payment I started on a PAC terminal?
+  - id: deletePacTerminalsByTidTransactionsByRequestId
+    intent: Cancel a transaction on a PAC terminal
+    question: Can I stop a payment that is still waiting on a PAC terminal?
+  - id: putPacTerminalsByTidTransactionsByRequestIdSignature
+    intent: Accept or decline a signature on a transaction
+    question: How do I tell the terminal the customer's signature is accepted?
+  phrasing_ops: 8
   slug: paymentsense-pac-transactions-api
 - baseURL: https://your-host-here.connect.paymentsense.cloud
   baseurl_source: declared
   description: The PAT Reports API from Paymentsense — 2 operation(s) for pat reports.
   name: Paymentsense PAT Reports API
+  phrasing_intents:
+  - id: PATReports
+    intent: List terminal transaction reports from the last 3 days
+    question: What transaction reports have been generated on my terminal in the last 3 days?
+  - id: PATReport
+    intent: Get a single terminal transaction report
+    question: What does one specific PAT report contain?
+  phrasing_ops: 2
   slug: paymentsense-pat-reports-api
 - baseURL: https://your-host-here.connect.paymentsense.cloud
   baseurl_source: declared
   description: The PAT Tables API from Paymentsense — 6 operation(s) for pat tables.
   name: Paymentsense PAT Tables API
+  phrasing_intents:
+  - id: Tables
+    intent: List tables
+    question: Which tables are locked in the restaurant?
+  - id: OpenTable
+    intent: Open a table
+    question: How do I open a new table for a group?
+  - id: Table
+    intent: Get a table's details
+    question: What is the current amount on a table?
+  - id: DeleteTable
+    intent: Close and delete a table
+    question: How do I close a table that has been fully paid?
+  - id: TableAmount
+    intent: Update a table's amount
+    question: How do I change the total on a table?
+  - id: TableLock
+    intent: Lock or unlock a table
+    question: How do I lock a table so no one else can edit it?
+  - id: TableReceipt
+    intent: Replace a table's receipt
+    question: How do I upload a new receipt for a table?
+  - id: TableWaiterIds
+    intent: Update a table's waiter IDs
+    question: How do I assign different waiters to a table?
+  phrasing_ops: 8
   slug: paymentsense-pat-tables-api
 - baseURL: https://your-host-here.connect.paymentsense.cloud
   baseurl_source: declared
   description: The Payment Details API from Paymentsense — 1 operation(s) for payment details.
   name: Paymentsense Payment Details API
+  phrasing_intents:
+  - id: /v1/payments/
+    intent: Get payment details by access token
+    question: How do I look up the details of a payment using its access token?
+  phrasing_ops: 1
   slug: paymentsense-payment-details-api
 - baseURL: https://your-host-here.connect.paymentsense.cloud
   baseurl_source: declared
   description: The Payment Methods API from Paymentsense — 1 operation(s) for payment methods.
   name: Paymentsense Payment Methods API
+  phrasing_intents:
+  - id: getV1PaymentMethods
+    intent: List payment methods available to the merchant
+    question: Which card types and payment methods can my merchant account accept?
+  phrasing_ops: 1
   slug: paymentsense-payment-methods-api
 - baseURL: https://your-host-here.connect.paymentsense.cloud
   baseurl_source: declared
   description: The Resume Payment API from Paymentsense — 1 operation(s) for resume payment.
   name: Paymentsense Resume Payment API
+  phrasing_intents:
+  - id: /v1/payments/resume
+    intent: Resume a paused payment transaction
+    question: How do I resume a payment that was paused before it executed?
+  phrasing_ops: 1
   slug: paymentsense-resume-payment-api
 - baseURL: https://your-host-here.connect.paymentsense.cloud
   baseurl_source: declared
   description: The Retail Reports API from Paymentsense — 2 operation(s) for retail reports.
   name: Paymentsense Retail Reports API
+  phrasing_intents:
+  - id: RetailReportRequest
+    intent: Request a report from a terminal
+    question: How do I request a sales report from a terminal?
+  - id: RetailReportDetails
+    intent: Get a terminal report
+    question: Has my terminal report finished?
+  phrasing_ops: 2
   slug: paymentsense-retail-reports-api
 - baseURL: https://your-host-here.connect.paymentsense.cloud
   baseurl_source: declared
   description: The Retail Terminals API from Paymentsense — 2 operation(s) for retail terminals.
   name: Paymentsense Retail Terminals API
+  phrasing_intents:
+  - id: RetailTerminals
+    intent: List connected card terminals
+    question: Which card terminals are connected to my account?
+  - id: RetailTerminalsByTPI
+    intent: Get a connected terminal
+    question: What are the details of one specific terminal?
+  phrasing_ops: 2
   slug: paymentsense-retail-terminals-api
 - baseURL: https://your-host-here.connect.paymentsense.cloud
   baseurl_source: declared
   description: The Retail Transactions API from Paymentsense — 3 operation(s) for retail transactions.
   name: Paymentsense Retail Transactions API
+  phrasing_intents:
+  - id: TransactionOnTPI
+    intent: Start a transaction on a terminal
+    question: How do I start a sale on a retail terminal?
+  - id: TransactionsByRequestId
+    intent: Get a terminal transaction
+    question: What happened with a transaction on a terminal?
+  - id: deleteRetailTerminalsByTpiTransactionsByRequestId
+    intent: Cancel a terminal transaction
+    question: How do I cancel a transaction on a terminal?
+  - id: VerifySignature
+    intent: Accept or reject a terminal transaction signature
+    question: How do I accept or reject the signature on a terminal transaction?
+  phrasing_ops: 4
   slug: paymentsense-retail-transactions-api
 - baseURL: https://your-host-here.connect.paymentsense.cloud
   baseurl_source: declared
   description: The Revoke Access Token API from Paymentsense — 1 operation(s) for revoke access token.
   name: Paymentsense Revoke Access Token API
+  phrasing_intents:
+  - id: postV1AccessTokensByAccessTokenRevoke
+    intent: Revoke an access token
+    question: How do I invalidate an access token I issued to a client?
+  phrasing_ops: 1
   slug: paymentsense-revoke-access-token-api
 arazzos:
 - description: List a terminal, start a card transaction on it, and poll to the outcome.
@@ -384,7 +567,7 @@ plans:
 - name: Paymentsense Price Estimates
   plan_count: 0
   slug: paymentsense-price-estimates
-random_paper: 8
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 86
@@ -400,7 +583,7 @@ rules:
   slug: paymentsense-rules
 score:
   band: strong
-  composite: 64.8
+  composite: 64.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -415,9 +598,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 63.33
+    base: 63.01
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.78
+    uncapped: 64.46
   coverage:
     artifact_dirs: 39
     catalog_earned: 59.5
@@ -425,12 +608,12 @@ score:
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 87.2
     contract_governance: 31.8
     contract_quality: 62.9
-    developer_ergonomics: 66.1
+    developer_ergonomics: 64.5
     discoverability: 78.6
     operational_transparency: 40.5
   jurisdiction:
@@ -458,8 +641,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 33.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

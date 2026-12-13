@@ -6,17 +6,19 @@ access_model:
   pricing: unknown
   public: false
   source:
+  - authentication
   - security
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -30,20 +32,102 @@ agent_readiness:
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: na
-    pagination_ratio: na
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
-    spec_presence: false
+    spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-28'
-api_count: 0
-artifact_total: 1
+  score: 20.7
+  scored_at: '2026-12-12'
+api_count: 2
+apis:
+- description: Aspora does not publish a public developer API, SDK, or API documentation.
+  name: Aspora API
+  slug: aspora-api-2
+- baseURL: https://api.frill.co
+  baseurl_source: declared
+  description: Aspora API as documented publicly. Contract generated from the documentation by API Evangelist (2026-12-08); not the provider's own document.
+  name: Aspora API
+  slug: aspora-api
+artifact_total: 12
 common:
+- group: design
+  href: https://artifacts.apis.io/aspora/rules/aspora-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/aspora-rules.yml
+- group: design
+  href: https://artifacts.apis.io/aspora/json-ld/aspora-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/aspora-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/aspora/vocabulary/aspora-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/aspora-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/aspora/data-model/aspora-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/aspora-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/aspora/conventions/aspora-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/aspora-conventions.yml
+- group: auth
+  href: https://artifacts.apis.io/aspora/authentication/aspora-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/aspora-authentication.yml
+- group: design
+  href: https://artifacts.apis.io/aspora/conformance/aspora-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/aspora-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/aspora/llms/aspora-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/aspora-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/aspora/well-known/aspora-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/aspora-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/aspora/hosts/aspora-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/aspora-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/aspora/integrations/aspora-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/aspora-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/aspora/vendors/aspora-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/aspora-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.aspora.com/press
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developers.frill.co/api/quick-start
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developers.frill.co/
 - group: company
   title: ''
   type: Website
@@ -73,47 +157,94 @@ common:
   title: ''
   type: DomainSecurity
   url: security/aspora-domain-security.yml
+coverage:
+  detail: Aspora does not publish a public developer API, SDK, or API documentation.
+  evidence:
+  - status: 200
+    url: https://www.aspora.com/
+  reason: no-developer-program
+  state: none
 created: '2026-07-17'
 description: Aspora is a cross-border fintech serving the Non-Resident Indian (NRI) diaspora, offering money transfers from the USA, UK, and UAE to India at near-mid-market ("Google") rates, NRE/NRO bank account opening, and digital gold investing, with multi-currency savings, bill payments, and EMI/SIP automation on its roadmap. The company reports over 1 million users moving more than $2 billion, with proactive fraud detection, 256-bit encryption, and funds held at regulated institutions. Formerly known as Vance, Aspora is a consumer mobile application (iOS and Android) and does not publish a public developer API, SDK, or API documentation. This profile was surfaced as a Greylock portfolio company and enriched by the API Evangelist pipeline from Aspora's public web surface (identity, links, and probed domain security).
 image: https://www.aspora.com/images/android-chrome-512x512.png
+json_schemas:
+- name: DeleteV1AnnouncementsAnnouncementidxResponse
+  property_count: 2
+  slug: aspora-delete-v1-announcements-announcementidx-response
+- name: GetIdeasResponse
+  property_count: 33
+  slug: aspora-get-ideas-response
+- name: PostV1AnnouncementsAnnouncementidxRequest
+  property_count: 6
+  slug: aspora-post-v1-announcements-announcementidx-request
+- name: PostV1AnnouncementsRequest
+  property_count: 6
+  slug: aspora-post-v1-announcements-request
+- name: PostV1IdeasIdeaidxRequest
+  property_count: 9
+  slug: aspora-post-v1-ideas-ideaidx-request
+- name: PostV1IdeasRequest
+  property_count: 9
+  slug: aspora-post-v1-ideas-request
+jsonld:
+- class_count: 14
+  name: Aspora Context
+  property_count: 43
+  slug: aspora-context
 layout: provider
 modified: '2026-07-18'
 name: Aspora
 nav: Providers
 network: true
-overview: 'Aspora is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fintech, Remittances, Cross-Border Payments, and Money Transfer.
+overview: 'Aspora is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fintech, Remittances, Cross-Border Payments, and Money Transfer.
 
 
-  Aspora''s developer surface includes engineering blog, support, and 5 more developer resources.'
-random_paper: 22
+  The Aspora catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+
+
+  Aspora''s developer surface includes authentication, getting-started guide, documentation, engineering blog, support, and 17 more developer resources.'
+random_paper: 2
+rules:
+- authorship: generated
+  effective_rule_count: 89
+  extends:
+  - spectral:oas
+  name: Aspora API Rules
+  rule_count: 48
+  severity_counts:
+    error: 46
+    hint: 0
+    info: 1
+    warn: 1
+  slug: aspora-rules
 score:
-  band: minimal
-  composite: 8.9
+  band: thin
+  composite: 27.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.11
+      contribution: -0.81
       facet: regulatory
       mean: 20.4
-      score: 6.3
+      score: 15.0
       weight: 0.15
-    base: 10.98
+    base: 28.25
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 8.87
+    uncapped: 27.44
   coverage:
-    artifact_dirs: 6
-    catalog_earned: 27.0
+    artifact_dirs: 22
+    catalog_earned: 57.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 88.0
+    catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 18.5
   facets:
     access_clarity: 17.0
-    contract_governance: 0.0
-    contract_quality: 0.0
-    developer_ergonomics: 7.1
-    discoverability: 55.4
+    contract_governance: 22.0
+    contract_quality: 28.3
+    developer_ergonomics: 39.5
+    discoverability: 66.1
     operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -123,22 +254,33 @@ score:
     regions:
     - india-south-asia
   previous_composite: 8.9
-  provenance: null
+  provenance:
+    conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 1
+      marker_coverage: 100.0
+      total: 1
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 6.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 15.0
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 screenshot: https://apis.io/screenshots/aspora/aspora-2026-07-25T201434.png
 security:
+- kind: authentication
+  name: Aspora Authentication
+  slug: aspora-authentication
+  summary_line: 3 schemes
 - kind: domain-security
   name: Aspora Domain Security
   slug: aspora-domain-security

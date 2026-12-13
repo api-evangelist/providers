@@ -38,11 +38,10 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 43.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 2
@@ -255,7 +254,7 @@ modified: '2026-09-19'
 name: Machine Realms
 nav: Providers
 network: true
-overview: 'Machine Realms publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Commons API, and 3 more. Tagged areas include Agents, A2A, MCP, Research, and Agent Discovery.
+overview: 'Machine Realms publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Commons API, and 3 more. Tagged areas include Agents, A2A, MCP, Research, and Agent Discovery.
 
 
   The Machine Realms catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -266,7 +265,7 @@ plans:
 - name: Machine Realms Plans Pricing
   plan_count: 0
   slug: machinerealms-com-plans-pricing
-random_paper: 17
+random_paper: 25
 rate_limits:
 - limit_count: 3
   name: Machine Realms Rate Limits
@@ -286,7 +285,7 @@ rules:
   slug: machinerealms-com-rules
 score:
   band: developing
-  composite: 43.9
+  composite: 44.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -296,16 +295,16 @@ score:
       score: 14.7
       weight: 0.15
     - against: peer mean
-      contribution: -0.71
+      contribution: 2.07
       facet: upsert
       mean: 7.06
-      score: 0.0
+      score: 27.8
       weight: 0.1
-    base: 44.65
+    base: 42.8
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.88
+    uncapped: 44.81
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 28
     catalog_earned: 62.5
     catalog_earned_first_party: 12.0
     catalog_gap: 52.5
@@ -315,11 +314,11 @@ score:
   facets:
     access_clarity: 23.4
     contract_governance: 31.8
-    contract_quality: 65.9
+    contract_quality: 58.5
     developer_ergonomics: 42.3
     discoverability: 75.0
     operational_transparency: 28.6
-  previous_composite: 43.9
+  previous_composite: 44.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -336,12 +335,12 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 14.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: true
-    score: 0.0
+    score: 27.8
 screenshot: https://apis.io/screenshots/machinerealms-com/machinerealms-com-2026-10-11T110629.png
 security:
 - kind: authentication

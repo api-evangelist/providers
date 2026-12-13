@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.7
-  scored_at: '2026-11-28'
+  score: 47.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 25
   human_in_the_loop: 1
@@ -60,82 +62,274 @@ apis:
   baseurl_source: spec
   description: The Access API from Bright Data — 3 operation(s) for access.
   name: Bright Data Access API
+  phrasing_intents:
+  - id: addWhitelist
+    intent: Add an IP to a zone's whitelist
+    question: How do I allow a new IP address to access a zone?
+  - id: addBlacklist
+    intent: Add an IP to a zone's blacklist
+    question: How do I block an IP address from a zone?
+  - id: getDomainPermissions
+    intent: Get a zone's domain permissions
+    question: Which domains are allowed or blocked in a zone?
+  phrasing_ops: 3
   slug: bright-data-access-api
 - baseURL: https://api.brightdata.com
   baseurl_source: spec
   description: The Archive API from Bright Data — 4 operation(s) for archive.
   name: Bright Data Archive API
+  phrasing_intents:
+  - id: submitArchiveSearch
+    intent: Search the web archive
+    question: How do I search the web archive for a domain?
+  - id: getArchiveSearch
+    intent: Check a web archive search
+    question: Has my web archive search finished?
+  - id: listArchiveSearches
+    intent: List web archive searches
+    question: Which web archive searches have I run?
+  - id: deliverArchiveToCloud
+    intent: Deliver web archive results to cloud storage
+    question: How do I download the results of a web archive search to S3 or GCS?
+  phrasing_ops: 4
   slug: bright-data-archive-api
 - baseURL: https://api.brightdata.com
   baseurl_source: spec
   description: The Billing API from Bright Data — 2 operation(s) for billing.
   name: Bright Data Billing API
+  phrasing_intents:
+  - id: getCustomerBalance
+    intent: Check my account balance
+    question: How much money is left on my Bright Data account?
+  - id: getZoneBandwidth
+    intent: Check proxy zone bandwidth usage
+    question: How much bandwidth has a proxy zone used?
+  phrasing_ops: 2
   slug: bright-data-billing-api
 - baseURL: https://api.brightdata.com
   baseurl_source: spec
   description: The Datasets API from Bright Data — 2 operation(s) for datasets.
   name: Bright Data Datasets API
+  phrasing_intents:
+  - id: listMarketplaceDatasets
+    intent: List ready-to-use datasets
+    question: Which of the 350+ ready-to-use datasets can I access?
+  - id: getDatasetMetadata
+    intent: Get a dataset's metadata
+    question: What fields and record count does a dataset have?
+  phrasing_ops: 2
   slug: bright-data-datasets-api
-- baseURL: https://api.brightdata.com
-  baseurl_source: spec
-  description: The Delivery API from Bright Data — 2 operation(s) for delivery.
-  name: Bright Data Delivery API
-  slug: bright-data-delivery-api
 - baseURL: https://api.brightdata.com
   baseurl_source: spec
   description: The Lookup API from Bright Data — 6 operation(s) for lookup.
   name: Bright Data Lookup API
+  phrasing_intents:
+  - id: triggerDeepLookup
+    intent: Start a Deep Lookup
+    question: How do I find a company or professional across public sources with a natural-language prompt?
+  - id: previewDeepLookup
+    intent: Preview a Deep Lookup
+    question: How many rows would a Deep Lookup return before I pay for it?
+  - id: enhanceDeepLookupQuery
+    intent: Improve a Deep Lookup prompt
+    question: Can Bright Data rewrite my natural-language Deep Lookup prompt to be more effective?
+  - id: getDeepLookupStatus
+    intent: Check a Deep Lookup status
+    question: Is my Deep Lookup finished yet?
+  - id: downloadDeepLookup
+    intent: Download Deep Lookup results
+    question: How do I download the results of a Deep Lookup?
+  - id: enrichDeepLookup
+    intent: Enrich Deep Lookup columns
+    question: Can I add more data to the columns of a Deep Lookup result?
+  phrasing_ops: 6
   slug: bright-data-lookup-api
 - baseURL: http://localhost:22999
   baseurl_source: spec
   description: The Proxies API from Bright Data — 4 operation(s) for proxies.
   name: Bright Data Proxies API
+  phrasing_intents:
+  - id: listProxies
+    intent: List proxy ports
+    question: Which proxy ports are running on my Proxy Manager?
+  - id: createProxy
+    intent: Create a proxy port
+    question: How do I create a new proxy port in a specific zone?
+  - id: getProxy
+    intent: Get a proxy port
+    question: What zone and country is a given proxy port set to?
+  - id: updateProxy
+    intent: Update a proxy port
+    question: How do I change the zone or country of an existing proxy port?
+  - id: deleteProxy
+    intent: Delete a proxy port
+    question: How do I remove a proxy port I no longer need?
+  - id: banIp
+    intent: Ban an IP on a proxy port
+    question: How do I block a misbehaving IP from a proxy port?
+  - id: refreshIps
+    intent: Refresh proxy IPs
+    question: How do I refresh the IP pool for a zone?
+  phrasing_ops: 7
   slug: bright-data-proxies-api
 - baseURL: https://api.brightdata.com
   baseurl_source: spec
   description: Trigger and monitor asynchronous scraping jobs.
   name: Bright Data Scrape API
+  phrasing_intents:
+  - id: triggerScrape
+    intent: Start a Web Scraper job
+    question: How do I scrape a website with a Bright Data dataset?
+  - id: getScrapeProgress
+    intent: Check a scrape job's progress
+    question: Has my Web Scraper job finished?
+  - id: listDatasets
+    intent: List available Web Scraper datasets
+    question: Which dataset IDs can I scrape against?
+  phrasing_ops: 3
   slug: bright-data-scrape-api
 - baseURL: https://api.brightdata.com
   baseurl_source: spec
   description: Inspect active Scraping Browser sessions.
   name: Bright Data Sessions API
+  phrasing_intents:
+  - id: listBrowserSessions
+    intent: List browser sessions
+    question: Which browser sessions are running right now?
+  - id: getBrowserSession
+    intent: Get a browser session
+    question: What is the status of one browser session?
+  phrasing_ops: 2
   slug: bright-data-sessions-api
 - baseURL: https://api.brightdata.com
   baseurl_source: spec
   description: The Shield API from Bright Data — 4 operation(s) for shield.
   name: Bright Data Shield API
+  phrasing_intents:
+  - id: listShieldClasses
+    intent: List Shield classifications
+    question: Which classifications does Scraping Shield support?
+  - id: domainsByClass
+    intent: List domains in a Shield class
+    question: Which domains are in a particular Shield class?
+  - id: getShieldSamples
+    intent: Get sample classifications
+    question: Can I see example classifications for a Shield class?
+  - id: zonesByClass
+    intent: List zones cleared for a class
+    question: Which zones are cleared for a Shield class?
+  phrasing_ops: 4
   slug: bright-data-shield-api
-- baseURL: https://api.brightdata.com
-  baseurl_source: spec
-  description: The Snapshots API from Bright Data — 6 operation(s) for snapshots.
-  name: Bright Data Snapshots API
-  slug: bright-data-snapshots-api
 - baseURL: http://localhost:22999
   baseurl_source: spec
   description: The Tokens API from Bright Data — 1 operation(s) for tokens.
   name: Bright Data Tokens API
+  phrasing_intents:
+  - id: genToken
+    intent: Generate a Proxy Manager token
+    question: How do I get a token to control the Proxy Manager?
+  phrasing_ops: 1
   slug: bright-data-tokens-api
 - baseURL: https://api.brightdata.com
   baseurl_source: spec
   description: Submit and retrieve unlock requests.
   name: Bright Data Unlock API
+  phrasing_intents:
+  - id: unlockSync
+    intent: Unlock a URL in one request
+    question: How do I get the rendered page from a URL that blocks scrapers?
+  - id: unlockAsync
+    intent: Submit an asynchronous unlock request
+    question: Can I submit a long-running unlock and get the result later by polling?
+  - id: getUnlockResult
+    intent: Get an asynchronous unlock result
+    question: How do I fetch the result of an unlock I submitted earlier?
+  phrasing_ops: 3
   slug: bright-data-unlock-api
-- baseURL: https://api.brightdata.com
-  baseurl_source: spec
-  description: The Zones API from Bright Data — 3 operation(s) for zones.
-  name: Bright Data Zones API
-  slug: bright-data-zones-api
 - baseURL: https://api.brightdata.com
   baseurl_source: spec
   description: The IPs API from Bright Data — 2 operation(s) for ips.
   name: Bright Data I Ps API
+  phrasing_intents:
+  - id: listZoneIps
+    intent: List IP addresses in a zone
+    question: Which IP addresses are in my residential zone?
+  - id: addZoneIps
+    intent: Add IP addresses to a zone
+    question: How do I add new IP addresses to a zone?
+  - id: removeZoneIps
+    intent: Remove IP addresses from a zone
+    question: How do I take IP addresses out of a zone?
+  - id: refreshZoneIps
+    intent: Refresh a zone's IP addresses
+    question: How do I get new IP addresses for a zone?
+  phrasing_ops: 4
   slug: bright-data-ips-api
 - baseURL: wss://brd.superproxy.io:9222
   baseurl_source: declared
   description: 'Bright Data''s Scraping Browser / Browser API: a cloud headless-browser fleet that speaks the Chrome DevTools Protocol (CDP) over a secure WebSocket, described as AsyncAPI.'
   name: Bright Data Scraping Browser (Browser API) CDP WebSocket
   slug: bright-data-scraping-browser-cdp
+- baseURL: https://api.brightdata.com
+  baseurl_source: declared
+  description: The Delivery API from Bright Data — 2 operation(s) for delivery.
+  name: Bright Data Delivery API
+  phrasing_intents:
+  - id: deliverDatasetSnapshot
+    intent: Deliver a dataset snapshot to cloud storage
+    question: How do I deliver a dataset snapshot to cloud storage?
+  - id: deliverSnapshot
+    intent: Deliver a dataset snapshot to cloud storage (v3)
+    question: Can I deliver a v3 dataset snapshot to cloud storage?
+  phrasing_ops: 2
+  slug: bright-data-delivery-api
+- baseURL: https://api.brightdata.com
+  baseurl_source: declared
+  description: The Snapshots API from Bright Data — 6 operation(s) for snapshots.
+  name: Bright Data Snapshots API
+  phrasing_intents:
+  - id: getDatasetSnapshot
+    intent: Get a dataset snapshot
+    question: How do I fetch the data from a dataset snapshot?
+  - id: getSnapshotLog
+    intent: Get a dataset snapshot's log
+    question: What happened during a dataset snapshot run?
+  - id: listSnapshots
+    intent: List dataset snapshots
+    question: Which dataset snapshots have I run?
+  - id: cancelSnapshot
+    intent: Cancel a dataset snapshot
+    question: How do I stop a dataset snapshot that is still running?
+  - id: rerunSnapshot
+    intent: Rerun a dataset snapshot
+    question: Can I re-run a dataset snapshot that failed?
+  - id: downloadSnapshot
+    intent: Download a dataset snapshot
+    question: How do I download the results of a dataset snapshot?
+  phrasing_ops: 6
+  slug: bright-data-snapshots-api
+- baseURL: https://api.brightdata.com
+  baseurl_source: declared
+  description: The Zones API from Bright Data — 3 operation(s) for zones.
+  name: Bright Data Zones API
+  phrasing_intents:
+  - id: addZone
+    intent: Add a proxy zone
+    question: How do I add a new proxy zone?
+  - id: getZone
+    intent: Look up a proxy zone
+    question: Which proxy zone is a given zone code?
+  - id: deleteZone
+    intent: Delete a proxy zone
+    question: How do I remove a proxy zone?
+  - id: toggleZone
+    intent: Enable or disable a proxy zone
+    question: How do I turn a proxy zone on or off?
+  - id: listZones
+    intent: List proxy zones
+    question: Which proxy zones do I have access to?
+  phrasing_ops: 5
+  slug: bright-data-zones-api
 arazzos:
 - description: Inspect a marketplace dataset's metadata, read a snapshot, and deliver it to cloud.
   name: Bright Data Marketplace Dataset Snapshot and Deliver
@@ -176,7 +370,7 @@ arazzos:
 - description: Submit an asynchronous Web Unlocker request and poll for the unlocked response.
   name: Bright Data Submit Async Unlock and Retrieve Result
   slug: bright-data-web-unlocker-async-workflow
-artifact_total: 101
+artifact_total: 104
 asyncapis:
 - description: 'AsyncAPI 2.6 description of Bright Data''s **Scraping Browser / Browser API** WebSocket surface. Bright Data DOES publish a public WebSocket API. The Scraping Browser is a cloud headless-browser fleet '
   name: Bright Data Scraping Browser (Browser API) - CDP over WebSocket
@@ -291,6 +485,62 @@ collections:
   name: Bright Data API (Index)
   slug: open-bright-data
 common:
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://brightdata.com/privacy
+- group: agent
+  href: https://artifacts.apis.io/bright-data/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: operate
+  href: https://artifacts.apis.io/bright-data/changelog/bright-data-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/bright-data-changelog.yml
+- group: other
+  href: https://artifacts.apis.io/bright-data/overlays/bright-data-access-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/bright-data-access-api-phrasing-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/bright-data/a2a/bright-data-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/bright-data-a2a.yml
+- group: other
+  href: https://artifacts.apis.io/bright-data/hosts/bright-data-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/bright-data-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/bright-data/integrations/bright-data-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/bright-data-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/bright-data/vendors/bright-data-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/bright-data-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/bright-data/packages/bright-data-packages.yml
+  title: ''
+  type: Packages
+  url: packages/bright-data-packages.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://brightdata.com/products/serp-api/bing-search/news
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://docs.brightdata.com/release-notes
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.brightdata.com/api-reference/authentication
 - group: other
   href: https://artifacts.apis.io/bright-data/capabilities/bright-data-capability-edges.yml
   title: ''
@@ -476,18 +726,6 @@ common:
   title: ''
   type: StatusPage
   url: https://status.brightdata.com
-- group: commercial
-  title: ''
-  type: TermsOfService
-  url: https://brightdata.com/legal/tos
-- group: commercial
-  title: ''
-  type: PrivacyPolicy
-  url: https://brightdata.com/legal/privacy-policy
-- group: auth
-  title: ''
-  type: TrustCenter
-  url: https://brightdata.com/trust-center
 - group: operate
   title: ''
   type: Support
@@ -552,6 +790,32 @@ common:
   title: ''
   type: Forums
   url: https://discord.gg/brightdata
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/brightdata/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/brightdata/brightdata-antigravity-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/brightdata/opencode-brightdata
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://brightdata.com/.well-known/agent-skills/index.json
+coverage:
+  checked: '2026-12-07'
+  detail: All probed spec URLs (e.g., https://api.brightdata.com/openapi.json) returned 404 and the documentation pages contain no OpenAPI/AsyncAPI/GraphQL definitions.
+  evidence:
+  - status: 404
+    url: https://api.brightdata.com/openapi.json
+  - status: 200
+    url: https://docs.brightdata.com/api-reference/authentication
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-03-26'
 description: Bright Data is an Israeli web data platform and operator of the world's largest legitimate residential proxy network (400M+ IPs across 195 countries). The platform combines proxy infrastructure (residential, ISP, datacenter, mobile) with higher-level web-access APIs — Web Unlocker, SERP API, Web Scraper API, Scraping Browser, Deep Lookup, and Web Archive — plus a 350-dataset marketplace and an MCP server that exposes 60+ web-access tools to AI agents. Serves 20,000+ customers across eCommerce, finance, real estate, ad-tech, and AI/ML, and is a primary supplier of training and grounding data for foundation-model providers.
 features:
@@ -614,7 +878,7 @@ overview: 'Bright Data publishes 10 API contracts, indexed on the [APIs.io](http
   The Bright Data catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Bright Data''s developer surface includes authentication, developer portal, documentation, getting-started guide, signup flow, pricing, engineering blog, and 51 more developer resources.'
+  Bright Data''s developer surface includes changelog, API reference, authentication, developer portal, documentation, getting-started guide, signup flow, and 64 more developer resources.'
 plans:
 - name: Bright Data Plans Pricing
   plan_count: 13
@@ -652,8 +916,8 @@ rules:
     warn: 5
   slug: bright-data-rules
 score:
-  band: developing
-  composite: 50.6
+  band: strong
+  composite: 56.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -668,24 +932,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 52.0
+    base: 57.87
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.65
+    uncapped: 56.52
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 40
     catalog_earned: 79.0
     catalog_earned_first_party: 12.0
     catalog_gap: 36.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 5.9
   facets:
     access_clarity: 51.1
     contract_governance: 31.8
-    contract_quality: 68.5
-    developer_ergonomics: 56.0
-    discoverability: 71.7
-    operational_transparency: 19.0
+    contract_quality: 68.7
+    developer_ergonomics: 75.0
+    discoverability: 73.3
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -698,18 +962,19 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 6.3
-      total: 16
+      marker_coverage: 6.7
+      total: 15
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -723,6 +988,14 @@ security:
   name: Bright Data Domain Security
   slug: bright-data-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 3
+skills:
+- name: bright-data-deliver-snapshot
+  slug: bright-data-deliver-snapshot
+- name: bright-data-manage-zone-ips
+  slug: bright-data-manage-zone-ips
+- name: bright-data-scrape-job
+  slug: bright-data-scrape-job
 slug: bright-data
 tags:
 - Web Data

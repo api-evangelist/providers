@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 8.5
-  scored_at: '2026-11-28'
+  score: 9.3
+  scored_at: '2026-12-12'
 api_count: 4
 apis:
 - description: The Banuba Face AR SDK provides AR face effects, beauty filters, and face tracking for mobile (iOS/Android), web, and desktop applications. The SDK includes real-time face detection, 3D face tracking,
@@ -330,7 +332,7 @@ plans:
 - name: Banuba Plans Pricing
   plan_count: 6
   slug: banuba-plans-pricing
-random_paper: 19
+random_paper: 1
 rate_limits:
 - limit_count: 0
   name: Banuba Rate Limits
@@ -369,9 +371,9 @@ score:
       mean: 17.9
       score: 17.9
       weight: 0.15
-    base: 47.47
+    base: 47.53
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.47
+    uncapped: 47.53
   coverage:
     artifact_dirs: 34
     catalog_earned: 62.8
@@ -384,7 +386,7 @@ score:
     access_clarity: 74.5
     contract_governance: 23.5
     contract_quality: 12.7
-    developer_ergonomics: 85.7
+    developer_ergonomics: 86.0
     discoverability: 69.6
     operational_transparency: 19.0
   previous_composite: 47.5
@@ -396,8 +398,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 17.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

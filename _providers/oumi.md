@@ -11,13 +11,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.4
-  scored_at: '2026-11-28'
+  score: 8.9
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 3
 common:
@@ -147,6 +149,10 @@ common:
   title: ''
   type: WellKnown
   url: well-known/oumi-well-known.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/oumi-ai/weights-lab
 created: '2026-07-17'
 description: Oumi (Open Universal Machine Intelligence) is an open-source, Apache-2.0 platform for ML engineers and researchers to train, fine-tune, evaluate, and deploy foundation models (LLMs and VLMs) through a single unified interface. It ships as a Python library and a first-party command-line tool (train, evaluate, infer, launch, deploy, analyze, synth, tune) covering the full model development lifecycle — data synthesis, supervised fine-tuning, DPO/preference learning, evaluation judges, quantization, hyperparameter tuning, and inference across local, cloud, and HPC targets. A hosted managed platform (platform.oumi.ai) adds a Free/Pro/Enterprise product layer, and an oumi-mcp Model Context Protocol server exposes Oumi to MCP-capable assistants such as Claude and Cursor. Backed by Obvious Ventures.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/oumi.png
@@ -162,15 +168,15 @@ network: true
 overview: 'Oumi is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Economic Health, Artificial Intelligence, Machine Learning, and LLM.
 
 
-  Oumi''s developer surface includes engineering blog, developer portal, documentation, API reference, getting-started guide, support, pricing, and 16 more developer resources.'
+  Oumi''s developer surface includes engineering blog, developer portal, documentation, API reference, getting-started guide, support, pricing, and 17 more developer resources.'
 plans:
 - name: Oumi Plans Pricing
   plan_count: 20
   slug: oumi-plans-pricing
-random_paper: 0
+random_paper: 22
 score:
   band: thin
-  composite: 27.0
+  composite: 28.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -179,9 +185,9 @@ score:
       mean: 12.1
       score: 0.0
       weight: 0.15
-    base: 28.81
+    base: 30.25
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.0
+    uncapped: 28.44
   coverage:
     artifact_dirs: 14
     catalog_earned: 39.0
@@ -189,12 +195,12 @@ score:
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.4
   facets:
     access_clarity: 44.7
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 59.5
+    developer_ergonomics: 66.7
     discoverability: 55.0
     operational_transparency: 19.0
   previous_composite: 27.0
@@ -206,8 +212,8 @@ score:
     regime: Health
     regime_id: health
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

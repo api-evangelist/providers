@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 57.3
-  scored_at: '2026-11-28'
+  score: 57.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 97
   human_in_the_loop: 4
@@ -130,6 +132,11 @@ apis:
   slug: honen-com-workspace-assistant-api
 artifact_total: 24
 common:
+- group: other
+  href: https://artifacts.apis.io/honen-com/capabilities/honen-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/honen-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/honen-com/agentic-access/honen-com-agentic-access.yml
   title: ''
@@ -268,6 +275,10 @@ common:
   title: ''
   type: Website
   url: https://honen.com/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://honen.com/.well-known/agent-skills/index.json
 created: '2026-11-11'
 description: Honen provides a teaching and learning infrastructure that connects knowledge authoring, delivery, and measurement. It turns source material into learning content, offers AI‑generated courses, supports integration with existing LMSs via LTI, SCORM, or cmi5, and tracks learner progress with detailed reporting. The platform is free to start and aims at individuals, educators, teams, schools, and organizations seeking scalable education solutions.
 image: https://honen.com/og-home-v3.png
@@ -287,12 +298,12 @@ overview: 'Honen publishes 1 API contract, indexed on the [APIs.io](https://apis
   The Honen catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Honen''s developer surface includes changelog, authentication, support, signup flow, pricing, documentation, engineering blog, and 23 more developer resources.'
+  Honen''s developer surface includes changelog, authentication, support, signup flow, pricing, documentation, engineering blog, and 25 more developer resources.'
 plans:
 - name: Honen Plans Pricing
   plan_count: 2
   slug: honen-com-plans-pricing
-random_paper: 16
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -308,7 +319,7 @@ rules:
   slug: honen-com-rules
 score:
   band: developing
-  composite: 48.3
+  composite: 48.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -323,22 +334,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 48.52
+    base: 48.26
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.34
+    uncapped: 48.08
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 26
     catalog_earned: 50.8
     catalog_earned_first_party: 8.0
     catalog_gap: 64.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 53.2
     contract_governance: 22.0
     contract_quality: 55.7
-    developer_ergonomics: 58.9
+    developer_ergonomics: 57.6
     discoverability: 76.8
     operational_transparency: 14.3
   needs_work:
@@ -364,12 +375,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/honen-com/honen-com-2026-12-08T214933.png
 security:
 - kind: authentication
   name: Honen Authentication

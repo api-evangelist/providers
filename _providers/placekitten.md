@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -124,7 +126,7 @@ overview: 'PlaceKitten publishes 1 API contract indexed on the [APIs.io](https:/
 
 
   The PlaceKitten catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.'
-random_paper: 2
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -160,9 +162,9 @@ score:
       mean: 15.1
       score: 4.9
       weight: 0.15
-    base: 25.56
+    base: 25.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 24.03
+    uncapped: 24.01
   coverage:
     artifact_dirs: 13
     catalog_earned: 50.0
@@ -175,7 +177,7 @@ score:
     access_clarity: 0.0
     contract_governance: 27.3
     contract_quality: 66.0
-    developer_ergonomics: 4.8
+    developer_ergonomics: 4.7
     discoverability: 48.2
     operational_transparency: 0.0
   previous_composite: 24.0
@@ -192,8 +194,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 4.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -1,16 +1,20 @@
 ---
 access_model:
-  confidence: low
-  label: Unknown
-  onboarding: unknown
-  pricing: unknown
+  confidence: high
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
+  pricing: freemium
   public: false
   source:
+  - plans
   - authentication
   - security
   - sandbox
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-aware
   dimensions:
@@ -19,6 +23,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,18 +48,70 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 20.6
-  scored_at: '2026-11-28'
-api_count: 1
+  scored_at: '2026-12-12'
+api_count: 2
 apis:
 - description: inFakt's REST API (v3) for automating invoicing and accounting. Resources are addressed with a .json extension under /api/v3/ and authenticated with a per-account API key sent in the X-inFakt-ApiKey h
   name: inFakt API v3
   slug: infakt-api-v3
-artifact_total: 6
+- description: inFakt API as documented publicly. Contract generated from the documentation by API Evangelist (2026-12-10); not the provider's own document.
+  name: inFakt API
+  slug: infakt-api
+artifact_total: 9
 asyncapis:
 - description: ''
   name: Infakt Webhooks
   slug: infakt-webhooks
 common:
+- group: commercial
+  href: https://artifacts.apis.io/infakt/plans/infakt-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/infakt-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/infakt/rules/infakt-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/infakt-rules.yml
+- group: design
+  href: https://artifacts.apis.io/infakt/vocabulary/infakt-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/infakt-vocabulary.yml
+- group: operate
+  href: https://artifacts.apis.io/infakt/lifecycle/infakt-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/infakt-lifecycle.yml
+- group: other
+  href: https://artifacts.apis.io/infakt/hosts/infakt-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/infakt-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/infakt/integrations/infakt-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/infakt-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/infakt/vendors/infakt-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/infakt-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/infakt/packages/infakt-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/infakt-packages.yml
+- group: build
+  href: https://artifacts.apis.io/infakt/packages/infakt-packages.yml
+  title: ''
+  type: Packages
+  url: packages/infakt-packages.yml
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/infakt
 - group: company
   title: ''
   type: BlogRSS
@@ -188,16 +246,24 @@ common:
   title: ''
   type: Webhooks
   url: asyncapi/infakt-webhooks.yml
-- group: operate
-  href: https://artifacts.apis.io/infakt/changelog/infakt-changelog.yml
-  title: ''
-  type: ChangeLog
-  url: changelog/infakt-changelog.yml
 - group: other
   href: https://artifacts.apis.io/infakt/eligibility/infakt-eligibility.yml
   title: ''
   type: Eligibility
   url: eligibility/infakt-eligibility.yml
+coverage:
+  detail: the company serves an API surface but requires credentials before any description of it can be read
+  evidence:
+  - status: null
+    url: https://docs.infakt.pl/mcp
+  - status: 401
+    url: https://api.infakt.pl/mcp
+  - status: 401
+    url: https://pomoc.infakt.pl/mcp
+  - status: 200
+    url: https://www.infakt.pl
+  reason: partner-login
+  state: gated
 created: '2026-07-17'
 description: inFakt is a Polish fintech platform that combines invoicing software, online accounting, and dedicated bookkeeper services for sole proprietors (JDG), limited-liability companies (sp. z o.o.), foundations and other business types operating in Poland. Used by over 460,000 companies and headquartered in Kraków, inFakt offers a web app, iOS/Android mobile apps, deep KSeF (Poland's National e-Invoice System) integration, and a REST API (v3, JSON) for third-party integrations. The API exposes invoices, clients, products, costs, bank accounts, VAT exemptions, payment methods and business-activity data so e-commerce shops, CRMs and accounting tools can automate invoicing, cost booking and tax compliance. inFakt also publishes a hosted MCP server so AI agents can operate a company's accounting through Claude and other MCP clients.
 image: https://www.infakt.pl/images/logo-infakt.png
@@ -210,17 +276,34 @@ modified: '2026-10-06'
 name: inFakt
 nav: Providers
 network: true
-overview: 'inFakt is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Accounting, Invoicing, Fintech, and Bookkeeping.
+overview: 'inFakt is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Accounting, Invoicing, Fintech, and Bookkeeping.
 
 
-  The inFakt catalog on APIs.io includes 1 event-driven AsyncAPI specification.
+  The inFakt catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  inFakt''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 25 more developer resources.'
-random_paper: 13
+  inFakt''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 34 more developer resources.'
+plans:
+- name: inFakt Plans Pricing
+  plan_count: 4
+  slug: infakt-plans-pricing
+random_paper: 21
+rules:
+- authorship: generated
+  effective_rule_count: 75
+  extends:
+  - spectral:oas
+  name: inFakt API Rules
+  rule_count: 34
+  severity_counts:
+    error: 31
+    hint: 0
+    info: 1
+    warn: 2
+  slug: infakt-rules
 score:
   band: developing
-  composite: 46.3
+  composite: 50.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -229,24 +312,24 @@ score:
       mean: 15.1
       score: 30.4
       weight: 0.15
-    base: 44.01
+    base: 47.86
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.3
+    uncapped: 50.16
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 37.0
-    catalog_earned_first_party: 0.0
-    catalog_gap: 78.0
+    artifact_dirs: 29
+    catalog_earned: 49.8
+    catalog_earned_first_party: 12.0
+    catalog_gap: 65.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.9
   facets:
-    access_clarity: 38.3
-    contract_governance: 4.5
-    contract_quality: 39.0
-    developer_ergonomics: 64.3
-    discoverability: 73.2
-    operational_transparency: 45.2
+    access_clarity: 63.8
+    contract_governance: 22.0
+    contract_quality: 18.6
+    developer_ergonomics: 69.8
+    discoverability: 64.3
+    operational_transparency: 57.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -258,6 +341,11 @@ score:
   previous_composite: 46.3
   provenance:
     conformance: derived
+    contracts:
+      callable: 0.0
+      derived: 1
+      marker_coverage: 100.0
+      total: 1
     mcp: first-party
   regulatory:
     applies: true
@@ -269,8 +357,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

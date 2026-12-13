@@ -15,20 +15,21 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
     mcp_server: false
@@ -36,16 +37,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 24.1
-  scored_at: '2026-11-28'
+  score: 32.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -80,7 +82,11 @@ apis:
   description: Individual account and trade line data
   name: Bloom Credit Trade Lines API
   slug: bloom-credit-trade-lines-api
-artifact_total: 51
+artifact_total: 59
+asyncapis:
+- description: ''
+  name: Bloom Credit Webhooks
+  slug: bloom-credit-webhooks
 collections:
 - collection_type: postman
   name: Bloom Credit Consumers API
@@ -113,6 +119,118 @@ collections:
   name: Bloom Credit Consumers Trade Lines API
   slug: open-bloom-credit-trade-lines-api
 common:
+- group: build
+  href: https://artifacts.apis.io/bloom-credit/packages/bloom-credit-packages.yml
+  title: ''
+  type: Packages
+  url: packages/bloom-credit-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://bloomcredit.io/tos/
+- group: design
+  href: https://artifacts.apis.io/bloom-credit/rules/bloom-credit-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/bloom-credit-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/bloom-credit/rules/bloom-credit-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/bloom-credit-rules.yml
+- group: design
+  href: https://artifacts.apis.io/bloom-credit/rules/bloom-credit-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/bloom-credit-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/bloom-credit/json-ld/bloom-credit-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/bloom-credit-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/bloom-credit/vocabulary/bloom-credit-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/bloom-credit-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/bloom-credit/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/bloom-credit/asyncapi/bloom-credit-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/bloom-credit-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/bloom-credit/data-model/bloom-credit-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/bloom-credit-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/bloom-credit/changelog/bloom-credit-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/bloom-credit-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/bloom-credit/conformance/bloom-credit-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/bloom-credit-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/bloom-credit/llms/bloom-credit-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/bloom-credit-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/bloom-credit/well-known/bloom-credit-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/bloom-credit-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/bloom-credit/hosts/bloom-credit-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/bloom-credit-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/bloom-credit/integrations/bloom-credit-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/bloom-credit-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/bloom-credit/vendors/bloom-credit-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/bloom-credit-vendors.yml
+- group: auth
+  title: ''
+  type: TrustCenter
+  url: https://trust.bloomcredit.io/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://bloomcredit.io/company/news/
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://developers.bloomcredit.io/changelog
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://developers.bloomcredit.io/reference
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developers.bloomcredit.io/getting-started/readme
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developers.bloomcredit.io/
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://docs.bloomcredit.dev/docs/credit-data-api/0d8e4de7cb383-ordering-data
 - group: commercial
   href: https://artifacts.apis.io/bloom-credit/plans/bloom-credit-plans-pricing.yml
   title: ''
@@ -155,14 +273,6 @@ common:
   title: ''
   type: Website
   url: https://bloomcredit.io/
-- group: docs
-  title: ''
-  type: Documentation
-  url: https://bloomcredit.io/
-- group: start
-  title: ''
-  type: GettingStarted
-  url: https://bloomcredit.io/
 - group: build
   title: ''
   type: GitHubOrganization
@@ -177,10 +287,6 @@ common:
   url: https://github.com/bloomcredit/bloomTypescript
 - group: commercial
   title: ''
-  type: TermsOfService
-  url: https://bloomcredit.io/terms
-- group: commercial
-  title: ''
   type: PrivacyPolicy
   url: https://bloomcredit.io/privacy
 - group: design
@@ -193,10 +299,6 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/bloom-credit-vocabulary.yaml
-- group: agent
-  title: ''
-  type: LlmsText
-  url: https://bloomcredit.io/llms.txt
 - group: company
   title: ''
   type: Blog
@@ -206,6 +308,14 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/bloom-credit-privacy-policy.yml
+coverage:
+  checked: '2026-12-07'
+  detail: Provider documentation pages exist but no machine-readable OpenAPI, AsyncAPI, GraphQL, or gRPC specs were found.
+  evidence:
+  - status: 200
+    url: https://developers.bloomcredit.io/reference
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2025-02-24'
 description: Bloom Credit is a fintech infrastructure company providing API access to consumer credit data from all three major credit bureaus (Equifax, Experian, TransUnion). The platform enables fintechs, lenders, and financial services applications to retrieve credit reports, credit scores, trade line data, and enroll consumers in real-time credit monitoring. Bloom Credit provides multi-language SDKs (Python, Ruby, TypeScript, R, Go) and supports the Metro 2 credit reporting format.
 examples:
@@ -256,15 +366,30 @@ json_schemas:
 - name: Consumer
   property_count: 6
   slug: bloom-credit-consumer
+- name: CreateConsumerRequest
+  property_count: 7
+  slug: bloom-credit-create-consumer-request
+- name: CreditReportResponse
+  property_count: 2
+  slug: bloom-credit-credit-report-response
+- name: CreditScoreResponse
+  property_count: 2
+  slug: bloom-credit-credit-score-response
 - name: CreditScore
   property_count: 6
   slug: bloom-credit-credit-score
+- name: MonitoringEnrollRequest
+  property_count: 3
+  slug: bloom-credit-monitoring-enroll-request
 - name: MonitoringEnrollment
   property_count: 5
   slug: bloom-credit-monitoring-enrollment
 - name: TradeLine
   property_count: 10
   slug: bloom-credit-trade-line
+- name: TradeLinesResponse
+  property_count: 2
+  slug: bloom-credit-trade-lines-response
 json_structures:
 - name: Bloom Credit Consumer Structure
   property_count: 0
@@ -291,15 +416,15 @@ network: true
 overview: 'Bloom Credit is listed with 5 APIs on the [APIs.io](https://apis.io/) network, including Consumers API, Reports API, Scores API, and 2 more. Tagged areas include Credit Bureau, Credit Reports, Credit Score, Fintech, and Lending.
 
 
-  The Bloom Credit catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Bloom Credit catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Bloom Credit''s developer surface includes authentication, documentation, getting-started guide, engineering blog, and 17 more developer resources.'
+  Bloom Credit''s developer surface includes changelog, API reference, getting-started guide, documentation, authentication, engineering blog, and 35 more developer resources.'
 plans:
 - name: Bloom Credit Plans Pricing
   plan_count: 3
   slug: bloom-credit-plans-pricing
-random_paper: 21
+random_paper: 13
 rate_limits:
 - limit_count: 5
   name: Bloom Credit Rate Limits
@@ -317,6 +442,18 @@ rules:
     warn: 4
   slug: bloom-credit-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 113
+  extends:
+  - spectral:oas
+  name: Bloom Credit API Rules
+  rule_count: 72
+  severity_counts:
+    error: 70
+    hint: 0
+    info: 1
+    warn: 1
+  slug: bloom-credit-rules
+- authorship: generated
   effective_rule_count: 78
   extends:
   - spectral:oas
@@ -329,15 +466,15 @@ rules:
     warn: 21
   slug: bloom-credit-spectral-rules
 score:
-  band: thin
-  composite: 29.4
+  band: developing
+  composite: 42.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.06
+      contribution: 0.68
       facet: regulatory
       mean: 15.1
-      score: 14.7
+      score: 19.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -345,41 +482,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 30.15
+    base: 42.23
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.39
+    uncapped: 42.2
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 58.0
+    artifact_dirs: 35
+    catalog_earned: 67.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 57.0
+    catalog_gap: 48.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 12.8
   facets:
-    access_clarity: 19.1
-    contract_governance: 27.3
-    contract_quality: 23.0
-    developer_ergonomics: 44.0
-    discoverability: 69.6
-    operational_transparency: 11.9
+    access_clarity: 25.5
+    contract_governance: 31.8
+    contract_quality: 34.9
+    developer_ergonomics: 65.6
+    discoverability: 71.4
+    operational_transparency: 33.3
   previous_composite: 29.4
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 6
       marker_coverage: 100.0
       total: 6
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 19.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -393,6 +533,10 @@ security:
   name: Bloom Credit Domain Security
   slug: bloom-credit-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+skill_count: 1
+skills:
+- name: bloom-credit-create-and-get-consumer
+  slug: bloom-credit-create-and-get-consumer
 slug: bloom-credit
 tags:
 - Credit Bureau

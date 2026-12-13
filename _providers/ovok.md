@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 35.8
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://api.sandbox.ovok.com
@@ -218,7 +220,7 @@ plans:
 - name: Ovok Plans Pricing
   plan_count: 4
   slug: ovok-plans-pricing
-random_paper: 5
+random_paper: 27
 rules:
 - authorship: generated
   effective_rule_count: 82
@@ -233,8 +235,8 @@ rules:
     warn: 1
   slug: ovok-rules
 score:
-  band: developing
-  composite: 41.6
+  band: thin
+  composite: 33.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -243,9 +245,9 @@ score:
       mean: 12.1
       score: 8.6
       weight: 0.15
-    base: 42.09
+    base: 34.29
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.57
+    uncapped: 33.77
   coverage:
     artifact_dirs: 20
     catalog_earned: 74.8
@@ -253,14 +255,14 @@ score:
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -7.8
   facets:
-    access_clarity: 44.7
+    access_clarity: 25.5
     contract_governance: 22.0
     contract_quality: 34.2
-    developer_ergonomics: 50.0
+    developer_ergonomics: 39.5
     discoverability: 73.2
-    operational_transparency: 35.7
+    operational_transparency: 21.4
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
@@ -282,9 +284,9 @@ score:
     regime: Health
     regime_id: health
     score: 8.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

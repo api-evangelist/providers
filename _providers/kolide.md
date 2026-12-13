@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,94 +42,320 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.8
-  scored_at: '2026-11-28'
+  score: 27.3
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - baseURL: https://api.kolide.com
   baseurl_source: declared
   description: The Admin Users API from Kolide — 2 operation(s) for admin users.
   name: Kolide Admin Users API
+  phrasing_intents:
+  - id: getAdminUsers
+    intent: List admin users
+    question: Which admin users have access to the K2 console?
+  - id: getAdminUsersById
+    intent: Get an admin user
+    question: What roles and details does a specific admin user have?
+  phrasing_ops: 2
   slug: kolide-admin-users-api
 - baseURL: https://api.kolide.com
   baseurl_source: declared
   description: The Audit Logs API from Kolide — 2 operation(s) for audit logs.
   name: Kolide Audit Logs API
+  phrasing_intents:
+  - id: getAuditLogs
+    intent: List audit log entries
+    question: Who changed what in our fleet recently?
+  - id: getAuditLogsById
+    intent: Get one audit log entry
+    question: What exactly happened in a particular audit log entry?
+  phrasing_ops: 2
   slug: kolide-audit-logs-api
 - baseURL: https://api.kolide.com
   baseurl_source: declared
   description: The Auth Logs API from Kolide — 2 operation(s) for auth logs.
   name: Kolide Auth Logs API
+  phrasing_intents:
+  - id: getAuthLogs
+    intent: List authentication log sessions
+    question: Which users signed in to the device fleet recently?
+  - id: getAuthLogsById
+    intent: Get one authentication log session
+    question: What happened in a specific sign-in session?
+  phrasing_ops: 2
   slug: kolide-auth-logs-api
 - baseURL: https://api.kolide.com
   baseurl_source: declared
   description: The Checks API from Kolide — 5 operation(s) for checks.
   name: Kolide Checks API
+  phrasing_intents:
+  - id: getChecksByCheckIdResults
+    intent: List results of a check
+    question: How do I see the results of a check across my fleet?
+  - id: getChecksByCheckIdConfigurations
+    intent: Get a check's configuration
+    question: What groups and platforms does a check target?
+  - id: patchChecksByCheckIdConfigurations
+    intent: Update a check's configuration
+    question: Can I change which groups a check targets without replacing the whole config?
+  - id: putChecksByCheckIdConfigurations
+    intent: Replace a check's configuration
+    question: How do I pause a check or change its blocking grace period?
+  - id: postChecksByCheckIdRuns
+    intent: Record an external check run
+    question: How do I report a check result from an external script?
+  - id: getChecks
+    intent: List checks
+    question: Which checks are configured in my fleet?
+  - id: getChecksById
+    intent: Get a check
+    question: What does a particular check do and how is it configured?
+  phrasing_ops: 7
   slug: kolide-checks-api
 - baseURL: https://api.kolide.com
   baseurl_source: declared
   description: The Custom Check Drafts API from Kolide — 2 operation(s) for custom check drafts.
   name: Kolide Custom Check Drafts API
+  phrasing_intents:
+  - id: getCustomCheckDrafts
+    intent: List custom check drafts
+    question: Which custom check drafts have I saved but not published?
+  - id: getCustomCheckDraftsById
+    intent: Get a custom check draft
+    question: What command and name does a particular custom check draft have?
+  - id: deleteCustomCheckDraftsById
+    intent: Delete a custom check draft
+    question: How do I delete a custom check draft I no longer need?
+  phrasing_ops: 3
   slug: kolide-custom-check-drafts-api
 - baseURL: https://api.kolide.com
   baseurl_source: declared
   description: The Deprovisioned People API from Kolide — 1 operation(s) for deprovisioned people.
   name: Kolide Deprovisioned People API
+  phrasing_intents:
+  - id: getDeprovisionedPeople
+    intent: List deprovisioned people
+    question: Who has been deprovisioned from our account?
+  phrasing_ops: 1
   slug: kolide-deprovisioned-people-api
 - baseURL: https://api.kolide.com
   baseurl_source: declared
   description: The Device Groups API from Kolide — 5 operation(s) for device groups.
   name: Kolide Device Groups API
+  phrasing_intents:
+  - id: getDeviceGroupsByDeviceGroupIdDevices
+    intent: List devices in a device group
+    question: Which devices belong to a particular device group?
+  - id: postDeviceGroupsByDeviceGroupIdMemberships
+    intent: Add devices to a device group
+    question: How do I add several devices to a device group at once?
+  - id: deleteDeviceGroupsByDeviceGroupIdMembershipsById
+    intent: Remove a device from a device group
+    question: How do I take one device out of a device group?
+  - id: getDeviceGroups
+    intent: List device groups
+    question: What device groups exist in my fleet?
+  - id: getDeviceGroupsById
+    intent: Get a device group
+    question: What are the details of one device group?
+  phrasing_ops: 5
   slug: kolide-device-groups-api
 - baseURL: https://api.kolide.com
   baseurl_source: declared
   description: The Devices API from Kolide — 7 operation(s) for devices.
   name: Kolide Devices API
+  phrasing_intents:
+  - id: getDevicesByDeviceIdOpenIssues
+    intent: List a device's open issues
+    question: What issues are still open on a particular device?
+  - id: patchDevicesByDeviceIdAuthenticationMode
+    intent: Change a device's authentication mode
+    question: Can I change a device's authentication mode without replacing it?
+  - id: putDevicesByDeviceIdAuthenticationMode
+    intent: Set a device's authentication mode
+    question: How do I change which users can authenticate to a device?
+  - id: deleteDevicesByDeviceIdRegistration
+    intent: Delete a device's registration
+    question: How do I unregister a device so its owner can't authenticate with it?
+  - id: postDevicesByDeviceIdCheckRefreshes
+    intent: Refresh a check on a device
+    question: How do I force a device to re-run a specific check?
+  - id: getDevicesByDeviceIdCheckResults
+    intent: List a device's check results
+    question: What did a device report back for each check?
+  - id: getDevices
+    intent: List devices
+    question: Which devices are enrolled in Kolide?
+  - id: getDevicesById
+    intent: Get a device's details
+    question: What information is stored about a specific device?
+  phrasing_ops: 9
   slug: kolide-devices-api
 - baseURL: https://api.kolide.com
   baseurl_source: declared
   description: The Exemption Requests API from Kolide — 2 operation(s) for exemption requests.
   name: Kolide Exemption Requests API
+  phrasing_intents:
+  - id: getExemptionRequests
+    intent: List software exemption requests
+    question: Which software exemption requests have been submitted?
+  - id: getExemptionRequestsById
+    intent: Get one exemption request
+    question: What is the status of a specific exemption request?
+  - id: patchExemptionRequestsById
+    intent: Update an exemption request
+    question: Can I change the status of an exemption request without resending it?
+  - id: putExemptionRequestsById
+    intent: Approve or deny an exemption request
+    question: How do I approve an exemption request?
+  phrasing_ops: 4
   slug: kolide-exemption-requests-api
 - baseURL: https://api.kolide.com
   baseurl_source: declared
   description: The Issues API from Kolide — 2 operation(s) for issues.
   name: Kolide Issues API
+  phrasing_intents:
+  - id: getIssues
+    intent: List device and policy issues
+    question: Which devices have failed policy checks?
+  - id: getIssuesById
+    intent: Get one issue
+    question: What does a specific issue report about a device?
+  phrasing_ops: 2
   slug: kolide-issues-api
 - baseURL: https://api.kolide.com
   baseurl_source: declared
   description: The Live Query Campaigns API from Kolide — 3 operation(s) for live query campaigns.
   name: Kolide Live Query Campaigns API
+  phrasing_intents:
+  - id: getLiveQueryCampaignsByLiveQueryCampaignIdQueryResults
+    intent: List results of a live query campaign
+    question: Which devices returned results from a live query campaign?
+  - id: getLiveQueryCampaigns
+    intent: List live query campaigns
+    question: What live query campaigns have I run?
+  - id: postLiveQueryCampaigns
+    intent: Run a live query across devices
+    question: How do I run a SQL query against all my Macs?
+  - id: getLiveQueryCampaignsById
+    intent: Get a live query campaign
+    question: What SQL does a particular live query campaign run?
+  - id: patchLiveQueryCampaignsById
+    intent: Update a live query campaign
+    question: Can I change just the SQL of a live query campaign?
+  - id: putLiveQueryCampaignsById
+    intent: Replace a live query campaign
+    question: Can I overwrite a live query campaign's SQL and targets?
+  - id: deleteLiveQueryCampaignsById
+    intent: Delete a live query campaign
+    question: How do I delete a live query campaign?
+  phrasing_ops: 7
   slug: kolide-live-query-campaigns-api
 - baseURL: https://api.kolide.com
   baseurl_source: declared
   description: The Packages API from Kolide — 2 operation(s) for packages.
   name: Kolide Packages API
+  phrasing_intents:
+  - id: getPackages
+    intent: List packages
+    question: Which packages are available to install on my devices?
+  - id: getPackagesById
+    intent: Get a package
+    question: What details are stored for one package?
+  phrasing_ops: 2
   slug: kolide-packages-api
 - baseURL: https://api.kolide.com
   baseurl_source: declared
   description: The People API from Kolide — 5 operation(s) for people.
   name: Kolide People API
+  phrasing_intents:
+  - id: getPeopleByPersonIdRegisteredDevices
+    intent: List devices registered to a person
+    question: Which devices are registered to a particular user?
+  - id: getPeopleByPersonIdOpenIssues
+    intent: List open issues for a person
+    question: What open issues are assigned to a user?
+  - id: getPeopleByPersonIdPersonGroups
+    intent: List person groups a person belongs to
+    question: Which person groups is a user a member of?
+  - id: getPeople
+    intent: List people
+    question: Who are the people in the People directory?
+  - id: getPeopleById
+    intent: Get a person's profile
+    question: What profile information is stored for a user?
+  phrasing_ops: 5
   slug: kolide-people-api
 - baseURL: https://api.kolide.com
   baseurl_source: declared
   description: The Person Groups API from Kolide — 3 operation(s) for person groups.
   name: Kolide Person Groups API
+  phrasing_intents:
+  - id: getPersonGroupsByPersonGroupIdPeople
+    intent: List the people in a person group
+    question: Who belongs to a particular person group?
+  - id: getPersonGroups
+    intent: List person groups
+    question: What person groups exist in my account?
+  - id: getPersonGroupsById
+    intent: Get a person group
+    question: What details are stored for one person group?
+  phrasing_ops: 3
   slug: kolide-person-groups-api
 - baseURL: https://api.kolide.com
   baseurl_source: declared
   description: The Registration Requests API from Kolide — 2 operation(s) for registration requests.
   name: Kolide Registration Requests API
+  phrasing_intents:
+  - id: getRegistrationRequests
+    intent: List device registration requests
+    question: Which devices have asked to register with the fleet?
+  - id: getRegistrationRequestsById
+    intent: Get one registration request
+    question: What is the status of a specific registration request?
+  - id: patchRegistrationRequestsById
+    intent: Change a registration request's status
+    question: Can I change a registration request's status without replacing it?
+  - id: putRegistrationRequestsById
+    intent: Approve or deny a registration request
+    question: How do I approve a device registration request?
+  phrasing_ops: 4
   slug: kolide-registration-requests-api
 - baseURL: https://api.kolide.com
   baseurl_source: declared
   description: The Reporting API from Kolide — 6 operation(s) for reporting.
   name: Kolide Reporting API
+  phrasing_intents:
+  - id: getReportingTablesByTableNameTableRecords
+    intent: List records of a reporting table
+    question: What data rows are in a particular reporting table?
+  - id: getReportingTables
+    intent: List reporting tables
+    question: Which reporting tables are available for queries?
+  - id: getReportingTablesByName
+    intent: Get a reporting table
+    question: What columns and metadata does a specific reporting table have?
+  - id: getReportingQueriesByQueryIdResults
+    intent: List results of a report query
+    question: What results did a saved report query return?
+  - id: getReportingQueries
+    intent: List report queries
+    question: Which saved report queries exist in the reporting system?
+  - id: getReportingQueriesById
+    intent: Get a report query
+    question: What columns and schedule does a specific report query use?
+  phrasing_ops: 6
   slug: kolide-reporting-api
 - baseURL: https://api.kolide.com
   baseurl_source: declared
   description: The Whoami API from Kolide — 1 operation(s) for whoami.
   name: Kolide Whoami API
+  phrasing_intents:
+  - id: getWhoami
+    intent: Look up the organization behind the API key
+    question: Which Kolide organization does my API key belong to?
+  phrasing_ops: 1
   slug: kolide-whoami-api
 artifact_total: 45
 asyncapis:
@@ -383,7 +611,7 @@ overview: 'Kolide publishes 2 API contracts, indexed on the [APIs.io](https://ap
 
 
   Kolide''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 31 more developer resources.'
-random_paper: 8
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 91
@@ -399,7 +627,7 @@ rules:
   slug: kolide-rules
 score:
   band: strong
-  composite: 58.7
+  composite: 58.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -414,22 +642,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 56.42
+    base: 56.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.75
+    uncapped: 58.47
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 34
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 61.7
     contract_governance: 31.8
     contract_quality: 57.7
-    developer_ergonomics: 60.1
+    developer_ergonomics: 58.7
     discoverability: 73.2
     operational_transparency: 50.0
   previous_composite: 58.7
@@ -448,8 +676,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 15.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: API for Orbylon platform as described in the developer guide.
@@ -174,7 +176,7 @@ plans:
 - name: Orbylon Plans Pricing
   plan_count: 4
   slug: orbylon-com-plans-pricing
-random_paper: 19
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 73
@@ -199,9 +201,9 @@ score:
       mean: 19.5
       score: 10.8
       weight: 0.15
-    base: 29.82
+    base: 29.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.52
+    uncapped: 28.46
   coverage:
     artifact_dirs: 18
     catalog_earned: 63.8
@@ -214,7 +216,7 @@ score:
     access_clarity: 61.7
     contract_governance: 22.0
     contract_quality: 22.2
-    developer_ergonomics: 14.3
+    developer_ergonomics: 14.0
     discoverability: 64.3
     operational_transparency: 0.0
   previous_composite: 28.5
@@ -232,8 +234,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 38.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: API for Bareun AI spell‑checking and grammar‑checking service. Documentation at https://bareun.ai/docs. No public machine‑readable contract found.
@@ -53,6 +55,11 @@ apis:
   slug: bareun-ai-api
 artifact_total: 12
 common:
+- group: other
+  href: https://artifacts.apis.io/bareun-ai/capabilities/bareun-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/bareun-ai-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/bareun-ai/rules/bareun-ai-rules.yml
   title: ''
@@ -182,8 +189,8 @@ overview: 'Bareun AI is listed with 2 APIs on the [APIs.io](https://apis.io/) ne
   The Bareun AI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Bareun AI''s developer surface includes support, documentation, FAQ, and 14 more developer resources.'
-random_paper: 0
+  Bareun AI''s developer surface includes support, documentation, FAQ, and 15 more developer resources.'
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 78
@@ -208,11 +215,11 @@ score:
       mean: 15.1
       score: 13.6
       weight: 0.15
-    base: 21.96
+    base: 21.9
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 21.73
+    uncapped: 21.67
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
@@ -223,7 +230,7 @@ score:
     access_clarity: 12.8
     contract_governance: 22.0
     contract_quality: 28.9
-    developer_ergonomics: 14.3
+    developer_ergonomics: 14.0
     discoverability: 66.7
     operational_transparency: 0.0
   needs_work:
@@ -247,8 +254,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 13.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

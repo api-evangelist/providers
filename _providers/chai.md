@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: platform
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 19.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 1
 common:
@@ -132,7 +134,7 @@ name: Chai
 nav: Providers
 network: true
 overview: Chai is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Platform, Chatbots, and Conversational AI.
-random_paper: 15
+random_paper: 13
 score:
   band: emerging
   composite: 11.5
@@ -144,9 +146,9 @@ score:
       mean: 17.9
       score: 7.3
       weight: 0.15
-    base: 13.09
+    base: 13.07
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 11.5
+    uncapped: 11.48
   coverage:
     artifact_dirs: 13
     catalog_earned: 27.0
@@ -159,7 +161,7 @@ score:
     access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 57.1
     operational_transparency: 0.0
   previous_composite: 11.5
@@ -171,8 +173,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 7.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

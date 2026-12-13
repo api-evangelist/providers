@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,10 +42,25 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 1.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 1
 common:
+- group: other
+  href: https://artifacts.apis.io/aemon/hosts/aemon-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/aemon-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/aemon/integrations/aemon-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/aemon-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/aemon/vendors/aemon-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/aemon-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/aemon/security/aemon-domain-security.yml
   title: ''
@@ -57,6 +74,13 @@ common:
   title: ''
   type: CompanyProfile
   url: https://www.ycombinator.com/companies/aemon
+coverage:
+  detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
+  evidence:
+  - status: 200
+    url: https://aemon.ai/
+  reason: no-developer-program
+  state: none
 created: '2026-07-17'
 description: Aemon is an autonomous AI research-and-development engineer founded in 2025 by Ray Xu and Richard Zhou and backed by Y Combinator (Winter 2026 batch). Given an engineering problem and a measurable objective, Aemon reads state-of-the-art research, then generates, tests, and evolves thousands of candidate approaches at machine speed to discover optimal solutions that can exceed what human experts find. The team demonstrated the approach by setting a new world record on the NP-hard circle-packing optimization problem for under $10 of compute, beating a prior Google DeepMind result. Aemon is an early-stage, demo-first enterprise product headquartered in San Francisco; as of this profile it publishes no public developer API, SDKs, or documentation surface.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/aemon.png
@@ -66,7 +90,7 @@ name: Aemon
 nav: Providers
 network: true
 overview: Aemon is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Machine Learning, Research, and Optimization.
-random_paper: 8
+random_paper: 24
 score:
   band: minimal
   composite: 2.6
@@ -82,7 +106,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 2.56
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -104,15 +128,16 @@ score:
     regions:
     - north-america
   previous_composite: 2.6
-  provenance: null
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
@@ -123,7 +148,7 @@ security:
 - kind: domain-security
   name: Aemon Domain Security
   slug: aemon-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: aemon
 tags:
 - Company

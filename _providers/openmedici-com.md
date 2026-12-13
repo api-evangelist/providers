@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 19.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Read-only public API for searching opportunities, programs, and exporting data.
@@ -164,7 +166,7 @@ overview: 'Open Medici publishes 1 API contract, indexed on the [APIs.io](https:
 
 
   Open Medici''s developer surface includes API reference and 13 more developer resources.'
-random_paper: 13
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 91
@@ -189,9 +191,9 @@ score:
       mean: 18.4
       score: 4.9
       weight: 0.15
-    base: 27.64
+    base: 27.62
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.61
+    uncapped: 25.59
   coverage:
     artifact_dirs: 18
     catalog_earned: 62.8
@@ -204,7 +206,7 @@ score:
     access_clarity: 0.0
     contract_governance: 22.0
     contract_quality: 60.3
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 85.0
     operational_transparency: 0.0
   needs_work:
@@ -223,8 +225,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 4.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

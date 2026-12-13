@@ -7,6 +7,7 @@ access_model:
   public: false
   source:
   - plans
+  - authentication
   - security
   trial: false
   try_now: false
@@ -14,16 +15,17 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
-    agentic_access: false
+    agent_skills: documented
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
@@ -32,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -40,8 +43,15 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.5
-  scored_at: '2026-11-28'
+  score: 20.3
+  scored_at: '2026-12-12'
+agentic_access:
+- acting_count: 12
+  human_in_the_loop: 0
+  name: A10 Networks Agentic Access
+  operation_count: 19
+  slug: a10-networks-agentic-access
+  summary_line: 19 operations · 12 acting
 api_count: 1
 apis:
 - description: The Thunder Kubernetes Connector (TKC) runs inside Kubernetes and configures upstream Thunder ADC objects automatically as pods are created and scaled. It defines 24 CRDs covering VirtualServer, Virtu
@@ -72,7 +82,7 @@ apis:
   description: Virtual servers (VIPs) that front pools of real servers
   name: A10 Networks SLB Virtual Server API
   slug: a10-networks-slb-virtual-server-api
-artifact_total: 24
+artifact_total: 29
 collections:
 - collection_type: open
   name: A10 Networks ACOS aXAPI v3 Authentication API
@@ -90,6 +100,79 @@ collections:
   name: A10 Networks ACOS aXAPI v3 SLB Virtual Server API
   slug: open-a10-networks-slb-virtual-server-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/a10-networks/agentic-access/a10-networks-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/a10-networks-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/a10-networks/rules/a10-networks-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/a10-networks-rules.yml
+- group: design
+  href: https://artifacts.apis.io/a10-networks/rules/a10-networks-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/a10-networks-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/a10-networks/vocabulary/a10-networks-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/a10-networks-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/a10-networks/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/a10-networks/data-model/a10-networks-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/a10-networks-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/a10-networks/errors/a10-networks-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/a10-networks-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/a10-networks/conformance/a10-networks-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/a10-networks-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/a10-networks/llms/a10-networks-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/a10-networks-llms.txt
+- group: other
+  href: https://artifacts.apis.io/a10-networks/hosts/a10-networks-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/a10-networks-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/a10-networks/integrations/a10-networks-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/a10-networks-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/a10-networks/vendors/a10-networks-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/a10-networks-vendors.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.a10networks.com/solutions/security/
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.a10networks.com/company/leadership/
+- group: auth
+  href: https://artifacts.apis.io/a10-networks/authentication/a10-networks-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/a10-networks-authentication.yml
 - group: commercial
   href: https://artifacts.apis.io/a10-networks/plans/a10-networks-plans-pricing.yml
   title: ''
@@ -223,6 +306,18 @@ common:
   title: ''
   type: GitHub
   url: https://github.com/a10networks
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://documentation.a10networks.com/ACOS-Docs/axapi/702/start_here.html
+coverage:
+  checked: '2026-12-06'
+  detail: No public OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL specifications were found on the provider's developer site.
+  evidence:
+  - status: 0
+    url: https://developer.a10networks.com
+  reason: no-machine-readable-spec
+  state: unreadable
 crds:
 - name: A10IPPool
   url: https://artifacts.apis.io/a10-networks/crd/A10IPPool.yaml
@@ -323,12 +418,12 @@ overview: 'A10 Networks publishes 1 API contract, indexed on the [APIs.io](https
   The A10 Networks catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  A10 Networks'' developer surface includes documentation, support, engineering blog, YouTube channel, GitHub presence, and 27 more developer resources.'
+  A10 Networks'' developer surface includes authentication, documentation, support, engineering blog, YouTube channel, GitHub presence, API reference, and 41 more developer resources.'
 plans:
 - name: A10 Networks Plans Pricing
   plan_count: 6
   slug: a10-networks-plans-pricing
-random_paper: 14
+random_paper: 12
 rate_limits:
 - limit_count: 0
   name: A10 Networks Rate Limits
@@ -359,14 +454,14 @@ rules:
   slug: a10-networks-rules
 score:
   band: thin
-  composite: 28.4
+  composite: 37.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.53
+      contribution: 0.24
       facet: regulatory
       mean: 15.1
-      score: 4.9
+      score: 16.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -374,49 +469,65 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 30.62
+    base: 38.2
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.38
+    uncapped: 37.73
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 56.5
+    artifact_dirs: 34
+    catalog_earned: 61.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 58.5
+    catalog_gap: 54.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 9.3
   facets:
     access_clarity: 12.8
-    contract_governance: 13.6
+    contract_governance: 31.8
     contract_quality: 63.4
-    developer_ergonomics: 16.7
-    discoverability: 66.1
-    operational_transparency: 4.8
+    developer_ergonomics: 36.6
+    discoverability: 67.9
+    operational_transparency: 14.3
   previous_composite: 28.4
   provenance:
+    agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 5
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 4.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 16.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/a10-networks/a10-networks-2026-06-20T162934.png
 security:
+- kind: authentication
+  name: A10 Networks Authentication
+  slug: a10-networks-authentication
+  summary_line: apiKey · 1 scheme
 - kind: domain-security
   name: A10 Networks Domain Security
   slug: a10-networks-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 3
+skills:
+- name: a10-networks-authenticate
+  slug: a10-networks-authenticate
+- name: a10-networks-create-slb-server
+  slug: a10-networks-create-slb-server
+- name: a10-networks-create-virtual-server
+  slug: a10-networks-create-virtual-server
 slug: a10-networks
 tags:
 - Application Delivery

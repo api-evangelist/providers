@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.4
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -194,7 +196,7 @@ plans:
 - name: Jelly Belly Plans Pricing
   plan_count: 3
   slug: jelly-belly-plans-pricing
-random_paper: 7
+random_paper: 5
 rate_limits:
 - limit_count: 5
   name: Jelly Belly Rate Limits
@@ -223,9 +225,9 @@ score:
       mean: 15.1
       score: 3.9
       weight: 0.15
-    base: 25.79
+    base: 25.75
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 24.11
+    uncapped: 24.07
   coverage:
     artifact_dirs: 15
     catalog_earned: 42.5
@@ -238,7 +240,7 @@ score:
     access_clarity: 19.1
     contract_governance: 13.6
     contract_quality: 47.2
-    developer_ergonomics: 9.5
+    developer_ergonomics: 9.3
     discoverability: 57.1
     operational_transparency: 7.1
   jurisdiction:
@@ -260,8 +262,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 3.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

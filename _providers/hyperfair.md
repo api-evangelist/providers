@@ -1,0 +1,185 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    cli: na
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 0.0
+  scored_at: '2026-12-12'
+api_count: 1
+apis:
+- description: API integrations for Hyperfair platform, enabling access to digital twin and immersive experience features.
+  name: Hyperfair API
+  slug: hyperfair-api
+artifact_total: 2
+common:
+- group: design
+  href: https://artifacts.apis.io/hyperfair/conformance/hyperfair-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/hyperfair-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/hyperfair/hosts/hyperfair-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/hyperfair-hosts.yml
+- group: auth
+  href: https://artifacts.apis.io/hyperfair/security/hyperfair-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/hyperfair-domain-security.yml
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://hyperfair.com
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://hyperfair.com/terms-of-use.html
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://hyperfair.com/privacy-policy.html
+- group: commercial
+  title: ''
+  type: PlatformPrivacyPolicy
+  url: https://hyperfair.com/platform-privacy-policy.html
+- group: auth
+  title: ''
+  type: GDPRCompliance
+  url: https://hyperfair.com/gdpr-compliance.html
+- group: other
+  title: ''
+  type: CookiePolicy
+  url: https://hyperfair.com/cookie-policy.html
+- group: other
+  title: ''
+  type: Subprocessor
+  url: https://hyperfair.com/subprocessor.html
+coverage:
+  checked: '2026-11-30'
+  detail: The provider's website is a JavaScript‑rendered single‑page app with no machine‑readable API specifications.
+  evidence:
+  - status: 200
+    url: https://hyperfair.com
+  reason: js-rendered-docs
+  state: unreadable
+created: '2026-11-29'
+description: Hyperfair provides a white‑label, real‑time hybrid gateway platform enabling businesses to create immersive digital twins, multi‑user events, simulations and interactive experiences across 2D, 3D and XR. Their solution combines customizable modules such as AI‑driven engagement, gamification, training and configurator tools, allowing clients to showcase products, train staff and interact with customers in a shared virtual environment. Hyperfair targets enterprises seeking advanced digital engagement, offering a turnkey, multi‑device, cross‑platform service without installation requirements.
+layout: provider
+modified: '2026-11-29'
+name: Hyperfair
+nav: Providers
+network: true
+overview: 'Hyperfair is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Platform, Digital Twin, Extended Reality, and Immersive.
+
+
+  Hyperfair''s developer surface includes documentation and 9 more developer resources.'
+random_paper: 18
+score:
+  band: emerging
+  composite: 12.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 12.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.44
+  coverage:
+    artifact_dirs: 9
+    catalog_earned: 30.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 85.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: -0.1
+  facets:
+    access_clarity: 17.0
+    contract_governance: 18.2
+    contract_quality: 0.0
+    developer_ergonomics: 9.3
+    discoverability: 53.6
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 12.5
+  provenance:
+    conformance: first-party
+    mcp: derived
+  regulatory:
+    applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 12.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+screenshot: https://apis.io/screenshots/hyperfair/hyperfair-2026-12-08T215624.png
+security:
+- kind: domain-security
+  name: Hyperfair Domain Security
+  slug: hyperfair-domain-security
+  summary_line: TLSv1.3
+slug: hyperfair
+tags:
+- Company
+- Platform
+- Digital Twin
+- Extended Reality
+- Immersive
+---

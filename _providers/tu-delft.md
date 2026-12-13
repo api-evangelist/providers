@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.8
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: TU Delft's SimpleSAMLphp identity provider — the machine-readable half of NetID. It publishes a signed SAML 2.0 EntityDescriptor with an IDPSSODescriptor and is registered in SURFconext, the Dutch nat
@@ -72,7 +74,7 @@ apis:
   description: Controlled vocabularies — licenses, categories and depositing groups.
   name: Delft University of Technology Reference API
   slug: tu-delft-reference-api
-artifact_total: 17
+artifact_total: 16
 common:
 - group: other
   href: https://artifacts.apis.io/tu-delft/capabilities/tu-delft-capability-edges.yml
@@ -302,7 +304,7 @@ plans:
 - name: Delft University of Technology Plans Pricing
   plan_count: 2
   slug: tu-delft-plans-pricing
-random_paper: 25
+random_paper: 21
 rate_limits:
 - limit_count: 1
   name: Delft University of Technology Rate Limits
@@ -320,25 +322,20 @@ rules:
     info: 0
     warn: 2
   slug: tu-delft-4tu-rules
-scopes:
-- name: Delft University of Technology Scopes
-  scope_count: 0
-  slug: tu-delft-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 49.7
+  composite: 48.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.44
+      contribution: 2.97
       facet: regulatory
       mean: 18.4
-      score: 48.0
+      score: 38.2
       weight: 0.15
-    base: 45.31
+    base: 45.15
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.75
+    uncapped: 48.12
   coverage:
     artifact_dirs: 27
     catalog_earned: 59.4
@@ -346,12 +343,12 @@ score:
     catalog_gap: 55.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.6
   facets:
     access_clarity: 27.7
     contract_governance: 33.3
     contract_quality: 66.5
-    developer_ergonomics: 35.7
+    developer_ergonomics: 34.9
     discoverability: 76.8
     operational_transparency: 33.3
   jurisdiction:
@@ -375,9 +372,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 48.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 38.2
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

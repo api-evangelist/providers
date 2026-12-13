@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.5
-  scored_at: '2026-11-28'
+  score: 41.1
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://api.mystars.tg
@@ -58,16 +60,49 @@ apis:
   baseurl_source: declared
   description: Create, inspect, list and cancel fulfilment orders.
   name: MyStars FaaS Orders API
+  phrasing_intents:
+  - id: createOrder
+    intent: Buy Telegram Stars or Premium for a user
+    question: How do I buy Telegram Stars for a Telegram username?
+  - id: listOrders
+    intent: List my fulfilment orders
+    question: Which Telegram Stars or Premium orders have I placed?
+  - id: getOrder
+    intent: Get one fulfilment order
+    question: Has the Telegram Stars order I placed been paid for yet?
+  - id: cancelOrder
+    intent: Cancel an unpaid fulfilment order
+    question: Can I cancel a Telegram Stars order before it's paid?
+  phrasing_ops: 4
   slug: mystars-orders-api
 - baseURL: https://api.mystars.tg
   baseurl_source: declared
   description: Quote a price; list supported payment currencies and products.
   name: MyStars FaaS Pricing API
+  phrasing_intents:
+  - id: getPricing
+    intent: Quote a price for Stars or Premium
+    question: How much will it cost to buy 1000 Stars in USDT?
+  - id: getPricingBatch
+    intent: Quote prices for many Stars quantities
+    question: Can I get prices for a whole pack of Stars quantities in one call?
+  - id: listCurrencies
+    intent: List payment currencies
+    question: Which payment currencies can I use to buy Stars?
+  - id: listProducts
+    intent: List available products
+    question: What products can I sell, and what quantities or months are allowed?
+  phrasing_ops: 4
   slug: mystars-pricing-api
 - baseURL: https://api.mystars.tg
   baseurl_source: declared
   description: Resolve a recipient and check delivery eligibility before ordering.
   name: MyStars FaaS Recipients API
+  phrasing_intents:
+  - id: checkRecipient
+    intent: Check whether a Telegram user can receive Stars or Premium
+    question: Can I check whether a Telegram username can receive Stars before placing an order?
+  phrasing_ops: 1
   slug: mystars-recipients-api
 artifact_total: 16
 asyncapis:
@@ -298,7 +333,7 @@ plans:
 - name: MyStars FaaS Price Estimates
   plan_count: 0
   slug: mystars-price-estimates
-random_paper: 7
+random_paper: 3
 rate_limits:
 - limit_count: 3
   name: MyStars FaaS Rate Limits
@@ -318,7 +353,7 @@ rules:
   slug: mystars-rules
 score:
   band: exemplar
-  composite: 67.1
+  composite: 67.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -333,9 +368,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 66.6
+    base: 66.72
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.13
+    uncapped: 67.25
   coverage:
     artifact_dirs: 37
     catalog_earned: 64.5
@@ -343,12 +378,12 @@ score:
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 72.3
     contract_governance: 18.2
     contract_quality: 71.4
-    developer_ergonomics: 73.2
+    developer_ergonomics: 73.8
     discoverability: 91.1
     operational_transparency: 64.3
   previous_composite: 67.1
@@ -367,8 +402,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 27.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

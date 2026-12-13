@@ -17,36 +17,39 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: false
+    dynamic_client_registration: true
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
-    markdown_negotiation: na
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 37.0
-  scored_at: '2026-11-28'
+  score: 46.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 257
   human_in_the_loop: 15
@@ -54,7 +57,7 @@ agentic_access:
   operation_count: 495
   slug: aiven-agentic-access
   summary_line: 495 operations · 257 acting · 15 human-in-the-loop
-api_count: 1
+api_count: 3
 apis:
 - baseURL: https://api.aiven.io/v1
   baseurl_source: declared
@@ -255,7 +258,7 @@ apis:
   description: The Service:_Managed_Agents API from Aiven — 8 operation(s) for service:_managed_agents.
   name: 'Aiven Service: Managed Agents API'
   slug: aiven-service-managed-agents-api
-artifact_total: 157
+artifact_total: 249
 collections:
 - collection_type: open
   name: Aiven API Documentation Account API
@@ -360,6 +363,140 @@ collections:
   name: Aiven API Documentation Account Users API
   slug: open-aiven-users-api
 common:
+- group: start
+  title: ''
+  type: Login
+  url: https://console.azure.aiven.io/login
+- group: start
+  title: ''
+  type: SignUp
+  url: https://console.aiven.io/signup?campaign=mcp
+- group: design
+  href: https://artifacts.apis.io/aiven/rules/aiven-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/aiven-rules.yml
+- group: design
+  href: https://artifacts.apis.io/aiven/rules/aiven-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/aiven-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/aiven/json-ld/aiven-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/aiven-context.jsonld
+- group: agent
+  href: https://artifacts.apis.io/aiven/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/aiven/data-model/aiven-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/aiven-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/aiven/cli/aiven-cli.yml
+  title: ''
+  type: CLI
+  url: cli/aiven-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/aiven/changelog/aiven-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/aiven-changelog.yml
+- group: operate
+  href: https://artifacts.apis.io/aiven/lifecycle/aiven-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/aiven-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/aiven/lifecycle/aiven-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/aiven-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/aiven/errors/aiven-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/aiven-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/aiven/conformance/aiven-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/aiven-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/aiven/llms/aiven-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/aiven-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/aiven/well-known/aiven-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/aiven-security.txt
+- group: auth
+  href: https://artifacts.apis.io/aiven/well-known/aiven-console-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/aiven-console-security.txt
+- group: agent
+  href: https://artifacts.apis.io/aiven/well-known/aiven-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/aiven-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/aiven/hosts/aiven-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/aiven-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/aiven/integrations/aiven-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/aiven-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/aiven/vendors/aiven-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/aiven-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://aiven.io/terms
+- group: operate
+  title: ''
+  type: Support
+  url: https://support.aiven.io/auth/v3/signin?brand_id=20045000763537&locale=en-us&return_to=https%3A%2F%2Fsupport.aiven.io%2Fhc%2Fen-us&role=end_user
+- group: auth
+  title: ''
+  type: Security
+  url: https://aiven.io/blog/category/security
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://aiven.io/privacy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aiven.io/newsroom
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://aiven.io/developer
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://aiven.io/changelog
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://aiven.io/docs/tools/mcp-server
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://api.aiven.io/doc/
 - group: other
   href: https://artifacts.apis.io/aiven/capabilities/aiven-capability-edges.yml
   title: ''
@@ -455,6 +592,14 @@ common:
   title: ''
   type: MCPServer
   url: https://aiven.io/docs/tools/mcp-server
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/aiven-open/aiven-skills-bundle
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/aiven/aiven-ai-plugins
 created: '2026-06-13'
 description: Aiven is a managed open-source data infrastructure platform that enables developers and organizations to provision, operate, and scale open-source data services across all major cloud providers. The platform offers fully managed Apache Kafka, PostgreSQL, OpenSearch, Redis, MySQL, ClickHouse, and other data technologies through a unified REST API and console. Aiven handles infrastructure provisioning, backups, upgrades, monitoring, and security so teams can focus on building applications rather than managing infrastructure. Pricing is all-inclusive and hourly-billed, covering VMs, networking, backups, and maintenance with no hidden fees across Free, Developer, Startup, Business, and Premium tiers.
 examples:
@@ -483,6 +628,24 @@ json_schemas:
 - name: AccountAuthenticationMethodCreateRequestBody
   property_count: 20
   slug: aiven-account-auth
+- name: AIGatewayKeyCreateResponse
+  property_count: 8
+  slug: aiven-aigateway-key-create-response
+- name: AIGatewayKeyGetResponse
+  property_count: 1
+  slug: aiven-aigateway-key-get-response
+- name: AIGatewayKeyListResponse
+  property_count: 5
+  slug: aiven-aigateway-key-list-response
+- name: AIGatewayKeyUpdateResponse
+  property_count: 7
+  slug: aiven-aigateway-key-update-response
+- name: AIGatewayModelListResponse
+  property_count: 1
+  slug: aiven-aigateway-model-list-response
+- name: AIGatewayUsageGetResponse
+  property_count: 1
+  slug: aiven-aigateway-usage-get-response
 - name: ApplicationUserAccessTokenCreateRequestBody
   property_count: 5
   slug: aiven-application-user-access-token-create-request-body
@@ -510,6 +673,24 @@ json_schemas:
 - name: BillingGroupCreateRequestBody
   property_count: 17
   slug: aiven-billing-group
+- name: CMKAccessCheckTriggerResponse
+  property_count: 1
+  slug: aiven-cmkaccess-check-trigger-response
+- name: CMKAccessorsListResponse
+  property_count: 1
+  slug: aiven-cmkaccessors-list-response
+- name: CMKCreateResponse
+  property_count: 3
+  slug: aiven-cmkcreate-response
+- name: CMKDeleteResponse
+  property_count: 1
+  slug: aiven-cmkdelete-response
+- name: CMKListResponse
+  property_count: 1
+  slug: aiven-cmklist-response
+- name: CMKUpdateResponse
+  property_count: 1
+  slug: aiven-cmkupdate-response
 - name: CreditCardCreateResponse
   property_count: 10
   slug: aiven-credit-card-create-response
@@ -540,12 +721,66 @@ json_schemas:
 - name: CustomCloudEnvironmentUpdateResponse
   property_count: 3
   slug: aiven-custom-cloud-environment-update-response
+- name: KafkaConnectCustomPluginFileCreateResponse
+  property_count: 15
+  slug: aiven-kafka-connect-custom-plugin-file-create-response
+- name: KafkaConnectCustomPluginFileGetLatestResponse
+  property_count: 14
+  slug: aiven-kafka-connect-custom-plugin-file-get-latest-response
+- name: KafkaConnectCustomPluginFileGetResponse
+  property_count: 17
+  slug: aiven-kafka-connect-custom-plugin-file-get-response
+- name: KafkaConnectCustomPluginFileListByNameResponse
+  property_count: 1
+  slug: aiven-kafka-connect-custom-plugin-file-list-by-name-response
+- name: KafkaConnectCustomPluginFileListResponse
+  property_count: 1
+  slug: aiven-kafka-connect-custom-plugin-file-list-response
+- name: KafkaConnectCustomPluginFileUpdateResponse
+  property_count: 14
+  slug: aiven-kafka-connect-custom-plugin-file-update-response
 - name: ListCloudsResponse
   property_count: 3
   slug: aiven-list-clouds-response
 - name: ListProjectCloudsResponse
   property_count: 3
   slug: aiven-list-project-clouds-response
+- name: ManagedAgentsAgentListResponse
+  property_count: 1
+  slug: aiven-managed-agents-agent-list-response
+- name: ManagedAgentsAgentScheduleCreateRequestBody
+  property_count: 6
+  slug: aiven-managed-agents-agent-schedule-create-request-body
+- name: ManagedAgentsAgentScheduleCreateResponse
+  property_count: 10
+  slug: aiven-managed-agents-agent-schedule-create-response
+- name: ManagedAgentsAgentScheduleUpdateResponse
+  property_count: 10
+  slug: aiven-managed-agents-agent-schedule-update-response
+- name: ManagedAgentsAgentUpdateResponse
+  property_count: 6
+  slug: aiven-managed-agents-agent-update-response
+- name: ManagedAgentsIntegrationCatalogResponse
+  property_count: 1
+  slug: aiven-managed-agents-integration-catalog-response
+- name: MySQLAccountQueryOptimizeRequestBody
+  property_count: 5
+  slug: aiven-my-sqlaccount-query-optimize-request-body
+- name: MySQLAccountQueryOptimizeResponse
+  property_count: 1
+  slug: aiven-my-sqlaccount-query-optimize-response
+- name: MySQLServiceMetadataValidateRequestBody
+  property_count: 2
+  slug: aiven-my-sqlservice-metadata-validate-request-body
+- name: MySQLServiceQueryStatisticsRequestBody
+  property_count: 3
+  slug: aiven-my-sqlservice-query-statistics-request-body
+- name: MySQLServiceQueryStatisticsResponse
+  property_count: 3
+  slug: aiven-my-sqlservice-query-statistics-response
+- name: MySQLServiceQueryValidateRequestBody
+  property_count: 2
+  slug: aiven-my-sqlservice-query-validate-request-body
 - name: OrganizationAuthDomainLinkRequestBody
   property_count: 1
   slug: aiven-organization-auth-domain-link-request-body
@@ -612,6 +847,9 @@ json_schemas:
 - name: OrganizationProjectsUpdateResponse
   property_count: 10
   slug: aiven-organization-projects-update-response
+- name: OrganizationTicketListResponse
+  property_count: 3
+  slug: aiven-organization-ticket-list-response
 - name: PermissionsGetResponse
   property_count: 1
   slug: aiven-permissions-get-response
@@ -621,6 +859,21 @@ json_schemas:
 - name: PermissionsUpdateRequestBody
   property_count: 2
   slug: aiven-permissions-update-request-body
+- name: PGAccountQueryOptimizeResponse
+  property_count: 1
+  slug: aiven-pgaccount-query-optimize-response
+- name: PGServiceAvailableExtensionsResponse
+  property_count: 3
+  slug: aiven-pgservice-available-extensions-response
+- name: PGServiceQueryStatisticsDeprecatedResponse
+  property_count: 3
+  slug: aiven-pgservice-query-statistics-deprecated-response
+- name: PGServiceQueryStatisticsRequestBody
+  property_count: 3
+  slug: aiven-pgservice-query-statistics-request-body
+- name: PGServiceQueryStatisticsResponse
+  property_count: 3
+  slug: aiven-pgservice-query-statistics-response
 - name: ProjectCreateRequestBody
   property_count: 23
   slug: aiven-project-create
@@ -636,18 +889,174 @@ json_schemas:
 - name: ProjectKmsGetCAResponse
   property_count: 3
   slug: aiven-project-kms-get-caresponse
+- name: ProjectStaticIPAssociateResponse
+  property_count: 8
+  slug: aiven-project-static-ipassociate-response
+- name: ProjectStaticIPDissociateResponse
+  property_count: 8
+  slug: aiven-project-static-ipdissociate-response
+- name: ProjectStaticIPPatchResponse
+  property_count: 8
+  slug: aiven-project-static-ippatch-response
+- name: ProjectTicketCreateResponse
+  property_count: 3
+  slug: aiven-project-ticket-create-response
+- name: ProjectTicketInviteResponse
+  property_count: 2
+  slug: aiven-project-ticket-invite-response
+- name: ProjectTicketListResponse
+  property_count: 3
+  slug: aiven-project-ticket-list-response
 - name: PublicPrivatelinkAvailabilityListResponse
   property_count: 3
   slug: aiven-public-privatelink-availability-list-response
 - name: PublicStaticIPAvailabilityListResponse
   property_count: 3
   slug: aiven-public-static-ipavailability-list-response
+- name: ServiceClickHouseQueryResponse
+  property_count: 5
+  slug: aiven-service-click-house-query-response
+- name: ServiceClickHouseQueryStatsResponse
+  property_count: 3
+  slug: aiven-service-click-house-query-stats-response
+- name: ServiceClickHouseRoleListResponse
+  property_count: 3
+  slug: aiven-service-click-house-role-list-response
+- name: ServiceClickHouseTieredStorageSummaryResponse
+  property_count: 7
+  slug: aiven-service-click-house-tiered-storage-summary-response
+- name: ServiceClickHouseUserCreateResponse
+  property_count: 3
+  slug: aiven-service-click-house-user-create-response
+- name: ServiceClickHouseUserListResponse
+  property_count: 3
+  slug: aiven-service-click-house-user-list-response
 - name: ServiceCreateRequestBody
   property_count: 16
   slug: aiven-service-create
+- name: ServiceFlinkCreateApplicationResponse
+  property_count: 10
+  slug: aiven-service-flink-create-application-response
+- name: ServiceFlinkCreateJarApplicationResponse
+  property_count: 10
+  slug: aiven-service-flink-create-jar-application-response
+- name: ServiceFlinkDeleteApplicationResponse
+  property_count: 10
+  slug: aiven-service-flink-delete-application-response
+- name: ServiceFlinkGetApplicationResponse
+  property_count: 10
+  slug: aiven-service-flink-get-application-response
+- name: ServiceFlinkUpdateApplicationResponse
+  property_count: 10
+  slug: aiven-service-flink-update-application-response
+- name: ServiceFlinkValidateApplicationVersionResponse
+  property_count: 6
+  slug: aiven-service-flink-validate-application-version-response
+- name: ServiceIntegrationCreateRequestBody
+  property_count: 8
+  slug: aiven-service-integration-create-request-body
+- name: ServiceIntegrationCreateResponse
+  property_count: 3
+  slug: aiven-service-integration-create-response
+- name: ServiceIntegrationEndpointListResponse
+  property_count: 3
+  slug: aiven-service-integration-endpoint-list-response
+- name: ServiceIntegrationGetResponse
+  property_count: 3
+  slug: aiven-service-integration-get-response
+- name: ServiceIntegrationListResponse
+  property_count: 3
+  slug: aiven-service-integration-list-response
+- name: ServiceIntegrationUpdateResponse
+  property_count: 3
+  slug: aiven-service-integration-update-response
+- name: ServiceKafkaConnectCreateConnectorResponse
+  property_count: 3
+  slug: aiven-service-kafka-connect-create-connector-response
+- name: ServiceKafkaConnectListResponse
+  property_count: 4
+  slug: aiven-service-kafka-connect-list-response
+- name: ServiceKafkaMirrorMakerCreateReplicationFlowRequestBody
+  property_count: 19
+  slug: aiven-service-kafka-mirror-maker-create-replication-flow-request-body
+- name: ServiceKafkaMirrorMakerCreateReplicationFlowResponse
+  property_count: 2
+  slug: aiven-service-kafka-mirror-maker-create-replication-flow-response
+- name: ServiceKafkaMirrorMakerGetReplicationFlowResponse
+  property_count: 3
+  slug: aiven-service-kafka-mirror-maker-get-replication-flow-response
+- name: ServiceKafkaMirrorMakerGetReplicationFlowsResponse
+  property_count: 3
+  slug: aiven-service-kafka-mirror-maker-get-replication-flows-response
+- name: ServiceKafkaMirrorMakerPatchReplicationFlowRequestBody
+  property_count: 17
+  slug: aiven-service-kafka-mirror-maker-patch-replication-flow-request-body
+- name: ServiceKafkaMirrorMakerPatchReplicationFlowResponse
+  property_count: 3
+  slug: aiven-service-kafka-mirror-maker-patch-replication-flow-response
+- name: ServiceKafkaTopicCreateRequestBody
+  property_count: 11
+  slug: aiven-service-kafka-topic-create-request-body
+- name: ServiceKafkaTopicGetResponse
+  property_count: 3
+  slug: aiven-service-kafka-topic-get-response
+- name: ServiceKafkaTopicListResponse
+  property_count: 3
+  slug: aiven-service-kafka-topic-list-response
+- name: ServiceKafkaTopicUpdateRequestBody
+  property_count: 9
+  slug: aiven-service-kafka-topic-update-request-body
 - name: ServiceListResponse
   property_count: 3
   slug: aiven-service-list
+- name: ServiceOpenSearchAclGetResponse
+  property_count: 3
+  slug: aiven-service-open-search-acl-get-response
+- name: ServiceOpenSearchAclSetResponse
+  property_count: 3
+  slug: aiven-service-open-search-acl-set-response
+- name: ServiceOpenSearchAclUpdateResponse
+  property_count: 3
+  slug: aiven-service-open-search-acl-update-response
+- name: ServiceOpenSearchIndexListResponse
+  property_count: 3
+  slug: aiven-service-open-search-index-list-response
+- name: ServiceOpensearchCustomRepoRestoreSnapshotRequestBody
+  property_count: 11
+  slug: aiven-service-opensearch-custom-repo-restore-snapshot-request-body
+- name: ServiceOpensearchTieredStorageSummaryResponse
+  property_count: 7
+  slug: aiven-service-opensearch-tiered-storage-summary-response
+- name: ServicePGBouncerCreateRequestBody
+  property_count: 5
+  slug: aiven-service-pgbouncer-create-request-body
+- name: ServiceThanosStorageSummaryResponse
+  property_count: 7
+  slug: aiven-service-thanos-storage-summary-response
+- name: StaticIPCreateResponse
+  property_count: 8
+  slug: aiven-static-ipcreate-response
+- name: StaticIPListResponse
+  property_count: 3
+  slug: aiven-static-iplist-response
+- name: UpgradePipelineStepCreateRequestBody
+  property_count: 5
+  slug: aiven-upgrade-pipeline-step-create-request-body
+- name: UpgradePipelineStepCreateResponse
+  property_count: 7
+  slug: aiven-upgrade-pipeline-step-create-response
+- name: UpgradePipelineStepGetResponse
+  property_count: 7
+  slug: aiven-upgrade-pipeline-step-get-response
+- name: UpgradePipelineStepListResponse
+  property_count: 6
+  slug: aiven-upgrade-pipeline-step-list-response
+- name: UpgradePipelineStepUpdateRequestBody
+  property_count: 1
+  slug: aiven-upgrade-pipeline-step-update-request-body
+- name: UpgradePipelineStepUpdateResponse
+  property_count: 7
+  slug: aiven-upgrade-pipeline-step-update-response
 - name: UserCreditCardAddResponse
   property_count: 3
   slug: aiven-user-credit-card-add-response
@@ -678,6 +1087,9 @@ json_schemas:
 - name: UserGroupsListResponse
   property_count: 1
   slug: aiven-user-groups-list-response
+- name: UserInfoGetResponse
+  property_count: 5
+  slug: aiven-user-info-get-response
 - name: UserInfoResponse
   property_count: 3
   slug: aiven-user-info
@@ -698,13 +1110,13 @@ modified: '2026-07-12'
 name: Aiven
 nav: Providers
 network: true
-overview: 'Aiven publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 39 APIs, including Account API, Application_Users API, Authentication_Methods API, and 36 more. Tagged areas include Managed Data Infrastructure, Apache Kafka, PostgreSQL, OpenSearch, and ClickHouse.
+overview: 'Aiven publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 39 APIs, including Account API, Application_Users API, Authentication_Methods API, and 36 more. Tagged areas include Managed Data Infrastructure, Apache Kafka, PostgreSQL, OpenSearch, and ClickHouse.
 
 
-  The Aiven catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Aiven catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Aiven''s developer surface includes authentication, documentation, engineering blog, pricing, and 17 more developer resources.'
+  Aiven''s developer surface includes signup flow, CLI, changelog, support, getting-started guide, API reference, authentication, and 45 more developer resources.'
 plans:
 - name: Aiven Plans Pricing
   plan_count: 6
@@ -712,7 +1124,7 @@ plans:
 - name: Aiven Price Estimates
   plan_count: 0
   slug: aiven-price-estimates
-random_paper: 11
+random_paper: 27
 rate_limits:
 - limit_count: 0
   name: Aiven Rate Limits
@@ -729,21 +1141,33 @@ rules:
     info: 1
     warn: 4
   slug: aiven-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 98
+  extends:
+  - spectral:oas
+  name: Aiven API Rules
+  rule_count: 57
+  severity_counts:
+    error: 46
+    hint: 0
+    info: 1
+    warn: 10
+  slug: aiven-rules
 scopes:
 - name: Aiven Scopes
   scope_count: 34
   slug: aiven-scopes
   summary_line: 34 scopes · authorizationCode
 score:
-  band: developing
-  composite: 48.0
+  band: exemplar
+  composite: 70.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.59
+      contribution: 3.77
       facet: regulatory
       mean: 15.1
-      score: 32.4
+      score: 40.2
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -751,47 +1175,50 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 46.15
+    base: 67.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.04
+    uncapped: 70.65
   coverage:
-    artifact_dirs: 26
-    catalog_earned: 76.8
+    artifact_dirs: 40
+    catalog_earned: 81.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 38.3
+    catalog_gap: 34.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 21.7
   facets:
-    access_clarity: 40.4
-    contract_governance: 23.5
-    contract_quality: 78.4
-    developer_ergonomics: 23.8
-    discoverability: 71.7
-    operational_transparency: 28.6
+    access_clarity: 68.1
+    contract_governance: 31.8
+    contract_quality: 84.4
+    developer_ergonomics: 66.9
+    discoverability: 91.7
+    operational_transparency: 50.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 48.0
+  previous_composite: 48.9
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 1.4
-      total: 74
+      marker_coverage: 87.2
+      total: 39
+    mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 40.2
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -809,6 +1236,12 @@ security:
   name: Aiven Vulnerability Disclosure
   slug: aiven-vulnerability-disclosure
   summary_line: Bugcrowd · security.txt · contact published
+skill_count: 2
+skills:
+- name: aiven-create-and-view-service
+  slug: aiven-create-and-view-service
+- name: aiven-payment-add-and-list-card
+  slug: aiven-payment-add-and-list-card
 slug: aiven
 tags:
 - Managed Data Infrastructure

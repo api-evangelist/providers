@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 59.1
-  scored_at: '2026-11-28'
+  score: 58.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 2
@@ -70,6 +72,11 @@ apis:
   slug: cuddler-ai-platform-ark-api
 artifact_total: 28
 common:
+- group: other
+  href: https://artifacts.apis.io/cuddler-ai/capabilities/cuddler-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/cuddler-ai-capability-edges.yml
 - group: agent
   title: ''
   type: MCPServer
@@ -319,6 +326,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/cuddler-ai-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/cuddlerai/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/cuddlerai/cuddler-publish
 created: '2026-11-04'
 description: 'Cuddler (cuddler.ai, "Living Stories") is an AI interactive storytelling platform: users watch and play AI-made story series and short dramas with branching choices, read serialized webtoons, chat with AI characters, and make their own short films in Cuddler Video Studio, paid for in credits under Cuddler+ membership plans. Cuddler MCP connects Video Studio and a user''s characters to ChatGPT, Claude, Cursor, Claude Code, Codex and Gemini CLI. For developers, the separate Cuddler Platform API (platform.cuddler.ai, base URL https://api.cuddler.ai/v1) puts video, image, speech and music models such as Seedance, Kling, Veo and Seedream behind one organization key, with async jobs, webhooks and per-organization billing in US dollars. Official packages are published on npm and PyPI, plus n8n and ComfyUI integrations.'
 image: https://cuddler.ai/icon-512.png
@@ -358,12 +373,12 @@ overview: 'Cuddler publishes 1 API contract, indexed on the [APIs.io](https://ap
   The Cuddler catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Cuddler''s developer surface includes CLI, changelog, authentication, documentation, API reference, getting-started guide, pricing, and 47 more developer resources.'
+  Cuddler''s developer surface includes CLI, changelog, authentication, documentation, API reference, getting-started guide, pricing, and 50 more developer resources.'
 plans:
 - name: Cuddler Plans Pricing
   plan_count: 2
   slug: cuddler-ai-plans-pricing
-random_paper: 24
+random_paper: 6
 rate_limits:
 - limit_count: 9
   name: Cuddler Rate Limits
@@ -383,7 +398,7 @@ rules:
   slug: cuddler-ai-rules
 score:
   band: strong
-  composite: 60.6
+  composite: 60.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -398,22 +413,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 61.42
+    base: 61.5
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.63
+    uncapped: 60.71
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 38
     catalog_earned: 82.8
     catalog_earned_first_party: 20.0
     catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 57.4
     contract_governance: 22.0
     contract_quality: 62.7
-    developer_ergonomics: 80.4
+    developer_ergonomics: 80.8
     discoverability: 75.0
     operational_transparency: 61.9
   needs_work:
@@ -439,8 +454,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

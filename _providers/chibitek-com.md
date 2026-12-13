@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: false
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,14 +45,14 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 10.9
-  scored_at: '2026-11-28'
+  score: 13.3
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Explore AI-driven managed IT solutions with Chibitek.
   name: ChibiTek API
   slug: chibitek-api
-artifact_total: 6
+artifact_total: 5
 common:
 - group: agent
   href: https://artifacts.apis.io/chibitek-com/mcp/chibitek-com-hosted-mcp.yml
@@ -101,6 +103,14 @@ common:
   title: ''
   type: APIReference
   url: https://api.chibitek.com
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/chibitek/atomic-oss
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/chibitek/reverseplumbing
 coverage:
   checked: '2026-10-30'
   detail: Documentation pages redirect to a login portal, preventing access to API specifications.
@@ -120,35 +130,30 @@ network: true
 overview: 'chibitek-com is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Managed Service, IT Support, and Cloud.
 
 
-  chibitek-com''s developer surface includes engineering blog, documentation, API reference, and 8 more developer resources.'
+  chibitek-com''s developer surface includes engineering blog, documentation, API reference, and 10 more developer resources.'
 plans:
 - name: chibitek-com Plans Pricing
   plan_count: 0
   slug: chibitek-com-plans-pricing
-random_paper: 3
+random_paper: 23
 rate_limits:
 - limit_count: 0
   name: chibitek-com Rate Limits
   slug: chibitek-com-rate-limits
-scopes:
-- name: chibitek-com Scopes
-  scope_count: 0
-  slug: chibitek-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: minimal
-  composite: 10.2
+  composite: 9.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.9
+      contribution: -2.26
       facet: regulatory
       mean: 15.1
-      score: 9.1
+      score: 0.0
       weight: 0.15
-    base: 11.09
+    base: 11.57
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 10.19
+    uncapped: 9.31
   coverage:
     artifact_dirs: 24
     catalog_earned: 32.0
@@ -156,12 +161,12 @@ score:
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.9
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 19.0
+    developer_ergonomics: 21.4
     discoverability: 66.7
     operational_transparency: 4.8
   needs_work:
@@ -179,9 +184,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 0.0
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

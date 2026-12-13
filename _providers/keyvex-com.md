@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: deployed
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.8
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -383,6 +385,11 @@ apis:
   slug: keyvex-com-unified-search-api
 artifact_total: 71
 common:
+- group: other
+  href: https://artifacts.apis.io/keyvex-com/capabilities/keyvex-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/keyvex-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/keyvex-com/agentic-access/keyvex-com-agentic-access.yml
   title: ''
@@ -493,8 +500,8 @@ overview: 'KeyVex publishes 1 API contract, indexed on the [APIs.io](https://api
   The KeyVex catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  KeyVex''s developer surface includes authentication, documentation, API reference, pricing, signup flow, and 16 more developer resources.'
-random_paper: 18
+  KeyVex''s developer surface includes authentication, documentation, API reference, pricing, signup flow, and 17 more developer resources.'
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 90
@@ -510,7 +517,7 @@ rules:
   slug: keyvex-com-rules
 score:
   band: developing
-  composite: 39.7
+  composite: 39.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -519,22 +526,22 @@ score:
       mean: 20.6
       score: 26.7
       weight: 0.15
-    base: 38.77
+    base: 38.63
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.69
+    uncapped: 39.55
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 18
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 36.2
     contract_governance: 18.2
     contract_quality: 55.3
-    developer_ergonomics: 28.6
+    developer_ergonomics: 27.9
     discoverability: 85.7
     operational_transparency: 9.5
   needs_work:
@@ -559,13 +566,14 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 26.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
     reason: read_only
+screenshot: https://apis.io/screenshots/keyvex-com/keyvex-com-2026-12-08T222706.png
 security:
 - kind: authentication
   name: KeyVex Authentication

@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 5
 apis:
 - description: Inner Circle Rewards is Circle K's free loyalty program letting members earn fuel discounts, food rewards, and other in-store rewards. Membership is managed via the Circle K mobile app, website, and i
@@ -60,6 +62,33 @@ apis:
   slug: store-locator
 artifact_total: 22
 common:
+- group: start
+  title: ''
+  type: Login
+  url: https://www.circlek.com/us/holiday-station/fleet/sign-in
+- group: other
+  href: https://artifacts.apis.io/circlek/hosts/circlek-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/circlek-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/circlek/integrations/circlek-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/circlek-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/circlek/vendors/circlek-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/circlek-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.circlek.com/terms-of-use
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.circlek.com/privacy-policy
 - group: company
   title: ''
   type: Blog
@@ -83,16 +112,16 @@ common:
   url: https://corpo.couche-tard.com/
 - group: start
   title: ''
-  type: Login
-  url: https://www.circlek.com/sign-in
-- group: start
-  title: ''
-  type: Signup
-  url: https://www.circlek.com/sign-up
-- group: start
-  title: ''
   type: DeveloperPortal
   url: https://developer.circlek.com/
+coverage:
+  checked: '2026-12-10'
+  detail: Developer portal at https://developer.circlek.com returns HTML but no OpenAPI/GraphQL spec.
+  evidence:
+  - status: 200
+    url: https://developer.circlek.com
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-05-05'
 description: Circle K is a global convenience store and fuel station chain operating more than 14,800 stores worldwide including 9,799 locations in North America and 2,697 in Europe across 48 U.S. states and over 30 countries. A subsidiary of Alimentation Couche-Tard, Circle K operates the Inner Circle Rewards loyalty program, the Easy Pay fuel payment system, an EV charging network, and the Circle K PRO Business Fleet Card.
 features:
@@ -128,47 +157,48 @@ network: true
 overview: 'Circle K is listed with 5 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Retail, Convenience Stores, Fuel, Loyalty, and EV Charging.
 
 
-  Circle K''s developer surface includes engineering blog, signup flow, and 6 more developer resources.'
+  Circle K''s developer surface includes engineering blog and 11 more developer resources.'
 random_paper: 5
 score:
-  band: minimal
-  composite: 10.7
+  band: emerging
+  composite: 15.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.98
+      contribution: -0.99
       facet: regulatory
       mean: 13.2
-      score: 0.0
+      score: 6.6
       weight: 0.15
-    base: 12.65
+    base: 15.97
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 10.67
+    uncapped: 14.98
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 10
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 4.3
   facets:
-    access_clarity: 10.6
+    access_clarity: 27.7
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 21.4
+    developer_ergonomics: 20.9
     discoverability: 62.5
     operational_transparency: 0.0
   previous_composite: 10.7
-  provenance: null
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 6.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
@@ -179,7 +209,7 @@ security:
 - kind: domain-security
   name: Circle K Domain Security
   slug: circlek-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: circlek
 tags:
 - Retail

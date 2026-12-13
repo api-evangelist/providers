@@ -1,51 +1,55 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
-  label: Freemium · Self-serve signup
+  label: Paid (free trial) · Self-serve signup
   onboarding: self-serve
-  pricing: freemium
+  pricing: paid
   public: false
   source:
   - plans
   - authentication
+  - rate-limits
   - security
-  trial: false
+  trial: true
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: signal
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
-    mcp_server: false
+    mcp_server: documented
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.8
-  scored_at: '2026-11-28'
+  score: 51.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -87,7 +91,7 @@ apis:
   slug: datasportsapi-livescores-api
 - baseURL: https://api.datasportsapi.com
   baseurl_source: declared
-  description: 'Betting odds. Prices from a single bookmaker (bet365, supplied through our data source), both before kick-off and in play, available since 2026-11-04. Odds live exclusively on dedicated endpoints and '
+  description: Betting odds. Prices are those of a single bookmaker, before kick-off and in play, and reach DataSportsAPI through its data source with no bookmaker named; available since 2026-11-04. Odds live exclus
   name: DataSportsAPI Odds API
   slug: datasportsapi-odds-api
 - baseURL: https://api.datasportsapi.com
@@ -130,12 +134,55 @@ apis:
   description: WebSocket. Live deltas for scores and statuses. Obtain a single-use ticket via REST and then open the connection, so your API key never appears in a WebSocket URL. Offered on Business (three simultane
   name: DataSportsAPI WebSocket API
   slug: datasportsapi-websocket-api
-artifact_total: 29
+artifact_total: 31
 asyncapis:
 - description: ''
   name: Datasportsapi Webhooks
   slug: datasportsapi-webhooks
 common:
+- group: operate
+  href: https://artifacts.apis.io/datasportsapi/rate-limits/datasportsapi-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/datasportsapi-rate-limits.yml
+- group: build
+  href: https://artifacts.apis.io/datasportsapi/mcp/datasportsapi-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/datasportsapi-tool-crosswalk.yml
+- group: agent
+  href: https://artifacts.apis.io/datasportsapi/mcp/datasportsapi-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/datasportsapi-mcp.yml
+- group: other
+  href: https://artifacts.apis.io/datasportsapi/capabilities/datasportsapi-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/datasportsapi-capability-edges.yml
+- group: agent
+  href: https://artifacts.apis.io/datasportsapi/well-known/datasportsapi-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/datasportsapi-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/datasportsapi/vendors/datasportsapi-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/datasportsapi-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/datasportsapi/packages/datasportsapi-packages.yml
+  title: ''
+  type: Packages
+  url: packages/datasportsapi-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://datasportsapi.com/terms/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://datasportsapi.com/privacy/
 - group: agent
   href: https://artifacts.apis.io/datasportsapi/agentic-access/datasportsapi-agentic-access.yml
   title: ''
@@ -196,10 +243,6 @@ common:
   title: ''
   type: Hosts
   url: hosts/datasportsapi-hosts.yml
-- group: operate
-  title: ''
-  type: StatusPage
-  url: https://datasportsapi.com/status/
 - group: start
   title: ''
   type: Sandbox
@@ -255,8 +298,8 @@ common:
   type: Support
   url: https://datasportsapi.com/contact
 created: '2026-11-12'
-description: DataSportsAPI provides live sports data across 24 sports, offering real-time scores, fixtures, lineups, statistics and standings via a simple JSON API and WebSocket streams. The platform supports football, tennis, basketball, ice hockey, esports, volleyball, handball, baseball, American football, rugby, cricket, MMA, table tennis, darts, snooker, futsal, badminton, water polo, cycling, motorsport and more, enabling developers to build live score apps, media integrations, fantasy platforms, AI data products, and website widgets.
-image: https://datasportsapi.com/opengraph-image?38edc71c77436faa
+description: DataSportsAPI provides live sports data across 25 sports, offering real-time scores, fixtures, lineups, statistics and standings via a simple JSON API and WebSocket streams. The platform supports football, tennis, basketball, ice hockey, esports, volleyball, handball, baseball, American football, rugby, cricket, MMA, table tennis, darts, snooker, futsal, badminton, water polo, cycling, motorsport and more, enabling developers to build live score apps, media integrations, fantasy platforms, AI data products, and website widgets.
+image: https://datasportsapi.com/icon/512
 json_schemas:
 - name: FighterCareerStatistics
   property_count: 50
@@ -282,7 +325,11 @@ jsonld:
   property_count: 418
   slug: datasportsapi-context
 layout: provider
-modified: '2026-11-12'
+mcp_servers:
+- description: Remote MCP server at mcp.datasportsapi.com requiring an API key; 12 tools listed.
+  name: DataSportsAPI MCP Server
+  slug: datasportsapi-mcp-server
+modified: '2026-12-07'
 name: DataSportsAPI
 nav: Providers
 network: true
@@ -292,35 +339,39 @@ overview: 'DataSportsAPI publishes 1 API contract, indexed on the [APIs.io](http
   The DataSportsAPI catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  DataSportsAPI''s developer surface includes sandbox, changelog, API reference, authentication, documentation, pricing, support, and 19 more developer resources.'
+  DataSportsAPI''s developer surface includes sandbox, changelog, API reference, authentication, documentation, pricing, support, and 27 more developer resources.'
 plans:
 - name: DataSportsAPI Plans Pricing
   plan_count: 5
   slug: datasportsapi-plans-pricing
-random_paper: 3
+random_paper: 7
+rate_limits:
+- limit_count: 10
+  name: DataSportsAPI Rate Limits
+  slug: datasportsapi-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 107
+  effective_rule_count: 111
   extends:
   - spectral:oas
   name: DataSportsAPI API Rules
-  rule_count: 66
+  rule_count: 70
   severity_counts:
-    error: 62
+    error: 65
     hint: 0
     info: 1
-    warn: 3
+    warn: 4
   slug: datasportsapi-rules
 score:
-  band: developing
-  composite: 52.2
+  band: strong
+  composite: 59.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: 0.53
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 18.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -328,49 +379,49 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 53.51
+    base: 59.29
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.16
+    uncapped: 59.11
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 69.8
-    catalog_earned_first_party: 12.0
-    catalog_gap: 45.3
+    artifact_dirs: 24
+    catalog_earned: 81.8
+    catalog_earned_first_party: 24.0
+    catalog_gap: 33.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 4.2
   facets:
-    access_clarity: 44.7
+    access_clarity: 61.7
     contract_governance: 22.0
-    contract_quality: 75.6
-    developer_ergonomics: 58.9
-    discoverability: 66.1
-    operational_transparency: 35.7
+    contract_quality: 81.6
+    developer_ergonomics: 52.9
+    discoverability: 68.3
+    operational_transparency: 50.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 52.2
+  previous_composite: 54.9
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 100.0
       total: 15
-    mcp: derived
+    mcp: first-party
     skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -383,7 +434,7 @@ security:
 - kind: domain-security
   name: DataSportsAPI Domain Security
   slug: datasportsapi-domain-security
-  summary_line: TLSv1.3 · HSTS
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1
 skills:
 - name: datasportsapi-exports-workflow

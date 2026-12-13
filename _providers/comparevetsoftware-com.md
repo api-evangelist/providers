@@ -38,6 +38,11 @@ apis:
   slug: comparevetsoftware-com-mcp-api
 artifact_total: 13
 common:
+- group: other
+  href: https://artifacts.apis.io/comparevetsoftware-com/capabilities/comparevetsoftware-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/comparevetsoftware-com-capability-edges.yml
 - group: agent
   title: ''
   type: MCPServer
@@ -190,12 +195,12 @@ overview: 'Compare Vet Software publishes 1 API contract, indexed on the [APIs.i
   The Compare Vet Software catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Compare Vet Software''s developer surface includes authentication, support, and 26 more developer resources.'
+  Compare Vet Software''s developer surface includes authentication, support, and 27 more developer resources.'
 plans:
 - name: Compare Vet Software Plans Pricing
   plan_count: 0
   slug: comparevetsoftware-com-plans-pricing
-random_paper: 3
+random_paper: 21
 rate_limits:
 - limit_count: 1
   name: Compare Vet Software Rate Limits

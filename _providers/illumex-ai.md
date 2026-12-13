@@ -11,6 +11,6 @@ layout: provider
 name: illumex-ai
 nav: Providers
 network: true
-random_paper: 1
+random_paper: 7
 slug: illumex-ai
 ---

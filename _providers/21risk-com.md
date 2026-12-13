@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 35.3
-  scored_at: '2026-11-28'
+  score: 38.5
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Programmatic access to 21RISK data via a REST API and MCP server as described in the developer portal.
@@ -58,6 +60,11 @@ apis:
   slug: 21risk-com-api
 artifact_total: 7
 common:
+- group: other
+  href: https://artifacts.apis.io/21risk-com/capabilities/21risk-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/21risk-com-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/21risk-com/plans/21risk-com-plans-pricing.yml
   title: ''
@@ -181,6 +188,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/21risk-com-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://21risk.com/.well-known/agent-skills/index.json
 coverage:
   checked: '2026-10-31'
   detail: Documentation pages are HTML-only and no OpenAPI/AsyncAPI/GraphQL spec was found.
@@ -203,12 +214,12 @@ overview: '21RISK is listed with 2 APIs on the [APIs.io](https://apis.io/) netwo
   The 21RISK catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  21RISK''s developer surface includes authentication, engineering blog, documentation, API reference, getting-started guide, pricing, signup flow, and 20 more developer resources.'
+  21RISK''s developer surface includes authentication, engineering blog, documentation, API reference, getting-started guide, pricing, signup flow, and 22 more developer resources.'
 plans:
 - name: 21RISK Plans Pricing
   plan_count: 2
   slug: 21risk-com-plans-pricing
-random_paper: 20
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -223,8 +234,8 @@ rules:
     warn: 1
   slug: 21risk-com-rules
 score:
-  band: developing
-  composite: 39.8
+  band: thin
+  composite: 38.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -233,22 +244,22 @@ score:
       mean: 16.6
       score: 27.2
       weight: 0.15
-    base: 38.2
+    base: 36.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.79
+    uncapped: 38.47
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 22
     catalog_earned: 45.8
     catalog_earned_first_party: 8.0
     catalog_gap: 69.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.3
   facets:
     access_clarity: 66.0
     contract_governance: 22.0
     contract_quality: 13.5
-    developer_ergonomics: 57.1
+    developer_ergonomics: 50.5
     discoverability: 57.1
     operational_transparency: 14.3
   needs_work:
@@ -272,13 +283,14 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 27.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/21risk-com/21risk-com-2026-12-08T090434.png
 security:
 - kind: authentication
   name: 21RISK Authentication

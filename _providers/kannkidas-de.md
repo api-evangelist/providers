@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: true
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: self
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: true
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 66.4
-  scored_at: '2026-11-28'
+  score: 65.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -297,6 +299,10 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/kannkidas-de-eligibility.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://kannkidas.de/.well-known/agent-skills/index.json
 created: '2026-09-19'
 description: 'Kann KI das? is an independent German-language publisher of build-or-buy test reports that assess whether well-known business software can realistically be rebuilt with AI, and where buying remains the better decision. The site is financed by ten fixed, clearly labelled sponsor placements (P01-P10, 990 EUR net for 30 days) that are sold through an agent-native commerce path: a public OpenAPI 3.1.1 contract at kannkidas.de/openapi.json (faceted product search, live slot availability, anonymous OAuth 2.0 client registration and client-credentials tokens, and a buyer-confirmed, idempotent Stripe hosted checkout), a remote Streamable HTTP MCP server with two tools, a read-only A2A agent at /api/a2a with a published agent card, RFC 8414/9728 OAuth discovery, an RFC 9727 API catalog, provider-published Agent Skills with SHA-256 digests, llms.txt and AGENTS.md, a UCP profile, DNS-AID records and a separately marked x402 v2 testnet demo endpoint. The sponsor agent operates in read-only
   mode; commercial writes require OAuth scopes and explicit buyer confirmation.'
@@ -344,12 +350,12 @@ overview: 'Kann KI das? Sponsoring Agent publishes 1 API contract, indexed on th
   The Kann KI das? Sponsoring Agent catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Kann KI das? Sponsoring Agent''s developer surface includes authentication, documentation, getting-started guide, API reference, sandbox, pricing, engineering blog, and 38 more developer resources.'
+  Kann KI das? Sponsoring Agent''s developer surface includes authentication, documentation, getting-started guide, API reference, sandbox, pricing, engineering blog, and 39 more developer resources.'
 plans:
 - name: Kann KI das? Sponsoring Agent Plans Pricing
   plan_count: 1
   slug: kannkidas-de-plans-pricing
-random_paper: 24
+random_paper: 18
 rate_limits:
 - limit_count: 0
   name: Kann KI das? Sponsoring Agent Rate Limits
@@ -374,7 +380,7 @@ scopes:
   summary_line: 2 scopes · clientCredentials
 score:
   band: developing
-  composite: 53.6
+  composite: 53.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -389,9 +395,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 53.35
+    base: 53.03
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.61
+    uncapped: 53.29
   coverage:
     artifact_dirs: 40
     catalog_earned: 57.9
@@ -399,12 +405,12 @@ score:
     catalog_gap: 57.1
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 59.6
     contract_governance: 31.8
     contract_quality: 63.1
-    developer_ergonomics: 66.7
+    developer_ergonomics: 65.1
     discoverability: 85.0
     operational_transparency: 0.0
   jurisdiction:
@@ -432,8 +438,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 25.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: flavored
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,17 +33,18 @@ agent_readiness:
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: na
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
-    spec_presence: false
+    spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.5
-  scored_at: '2026-11-28'
+  score: 21.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -51,8 +53,39 @@ agentic_access:
   slug: a2ainfrastructure-com-agentic-access
   summary_line: 6 operations · 3 acting
 api_count: 1
-artifact_total: 11
+apis:
+- baseURL: https://a2ainfrastructure.com
+  baseurl_source: declared
+  description: The Audit API from A2A Infrastructure, for audit.
+  name: A2A Infrastructure Audit API
+  slug: a2ainfrastructure-com-audit-api
+- baseURL: https://a2ainfrastructure.com
+  baseurl_source: declared
+  description: The Docs API from A2A Infrastructure, for docs.
+  name: A2A Infrastructure Docs API
+  slug: a2ainfrastructure-com-docs-api
+- baseURL: https://a2ainfrastructure.com
+  baseurl_source: declared
+  description: The Evaluate API from A2A Infrastructure, for evaluate.
+  name: A2A Infrastructure Evaluate API
+  slug: a2ainfrastructure-com-evaluate-api
+- baseURL: https://a2ainfrastructure.com
+  baseurl_source: declared
+  description: The Signup API from A2A Infrastructure, for signup.
+  name: A2A Infrastructure Signup API
+  slug: a2ainfrastructure-com-signup-api
+- baseURL: https://a2ainfrastructure.com
+  baseurl_source: declared
+  description: The Usage API from A2A Infrastructure, for usage.
+  name: A2A Infrastructure Usage API
+  slug: a2ainfrastructure-com-usage-api
+artifact_total: 15
 common:
+- group: other
+  href: https://artifacts.apis.io/a2ainfrastructure-com/capabilities/a2ainfrastructure-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/a2ainfrastructure-com-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/a2ainfrastructure-com/plans/a2ainfrastructure-com-plans-pricing.yml
   title: ''
@@ -193,18 +226,18 @@ modified: '2026-10-31'
 name: A2A Infrastructure
 nav: Providers
 network: true
-overview: 'A2A Infrastructure publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Compliance, Enterprise, Governance, and Infrastructure.
+overview: 'A2A Infrastructure publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Audit API, Docs API, Evaluate API, and 2 more. Tagged areas include Artificial Intelligence, Compliance, Enterprise, Governance, and Infrastructure.
 
 
   The A2A Infrastructure catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  A2A Infrastructure''s developer surface includes CLI, authentication, pricing, documentation, API reference, getting-started guide, engineering blog, and 20 more developer resources.'
+  A2A Infrastructure''s developer surface includes CLI, authentication, pricing, documentation, API reference, getting-started guide, engineering blog, and 21 more developer resources.'
 plans:
 - name: A2A Infrastructure Plans Pricing
   plan_count: 4
   slug: a2ainfrastructure-com-plans-pricing
-random_paper: 13
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -218,21 +251,16 @@ rules:
     info: 1
     warn: 0
   slug: a2ainfrastructure-com-rules
-scopes:
-- name: A2A Infrastructure Scopes
-  scope_count: 0
-  slug: a2ainfrastructure-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 42.2
+  composite: 52.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.37
+      contribution: 1.01
       facet: regulatory
       mean: 15.1
-      score: 30.9
+      score: 21.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -240,23 +268,23 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 40.51
+    base: 51.82
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.18
+    uncapped: 52.12
   coverage:
-    artifact_dirs: 32
-    catalog_earned: 42.8
+    artifact_dirs: 34
+    catalog_earned: 47.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 72.3
+    catalog_gap: 67.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 9.9
   facets:
     access_clarity: 87.2
     contract_governance: 29.5
-    contract_quality: 7.1
-    developer_ergonomics: 51.8
-    discoverability: 55.4
+    contract_quality: 47.9
+    developer_ergonomics: 52.9
+    discoverability: 64.3
     operational_transparency: 14.3
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -286,13 +314,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 21.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/a2ainfrastructure-com/a2ainfrastructure-com-2026-12-08T090748.png
 security:
 - kind: authentication
   name: A2A Infrastructure Authentication

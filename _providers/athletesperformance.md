@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Athletesperformance provides a human performance coaching platform; API details are not publicly documented.
@@ -63,10 +65,12 @@ common:
   type: Vendors
   url: vendors/athletesperformance-vendors.yml
 - group: commercial
+  href: https://legal-docs.teamexos.com/terms-of-service
   title: ''
   type: TermsOfService
   url: https://legal-docs.teamexos.com/terms-of-service?_gl=1*alm51s*_ga*MjA3MTE2ODIzOS4xNzI5MzI2NDU0*_ga_D3D03WYX8T*MTczMDQwNTcxNS4xNy4xLjE3MzA0MDcwODkuMTYuMC4w*_gcl_au*MzU5MTYzNzc3LjE3MjkzMjY0NTg.
 - group: commercial
+  href: https://legal-docs.teamexos.com/privacy-policy
   title: ''
   type: PrivacyPolicy
   url: https://legal-docs.teamexos.com/privacy-policy?_gl=1*j3dme7*_ga*MjA3MTE2ODIzOS4xNzI5MzI2NDU0*_ga_D3D03WYX8T*MTczMDQwNTcxNS4xNy4xLjE3MzA0MDcwODkuMTYuMC4w*_gcl_au*MzU5MTYzNzc3LjE3MjkzMjY0NTg.
@@ -132,7 +136,7 @@ name: Athletesperformance
 nav: Providers
 network: true
 overview: Athletesperformance is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Human Performance, Coaching, Wellness, and Sports.
-random_paper: 0
+random_paper: 12
 score:
   band: emerging
   composite: 11.6
@@ -171,8 +175,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 7.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

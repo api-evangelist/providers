@@ -14,10 +14,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.7
-  scored_at: '2026-11-28'
+  score: 39.5
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - baseURL: https://api.dynamitecircle.com
@@ -156,6 +158,11 @@ apis:
   slug: dynamitecircle-com-trips-api
 artifact_total: 23
 common:
+- group: other
+  href: https://artifacts.apis.io/dynamitecircle-com/capabilities/dynamitecircle-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/dynamitecircle-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/dynamitecircle-com/skills/_index.yml
   title: ''
@@ -218,6 +225,10 @@ common:
   title: ''
   type: TermsOfService
   url: https://dynamitecircle.com/terms-of-service/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/dynamitecircle/dc
 created: '2026-11-06'
 description: Dynamite Circle is a curated community of over 1,400 location‑independent entrepreneurs running profitable businesses worldwide. Founded in 2011, it connects founders across the globe through international events in Bangkok and Mexico, local meetups in 40+ cities, and an online platform that fosters collaboration, mentorship, and growth for location‑independent ventures.
 image: https://cdn.dynamitecircle.com/images/889a6c13253ddfc0d3aae45522308b40.jpg
@@ -229,8 +240,8 @@ network: true
 overview: 'Dynamite Circle publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Alerts API, Announcements API, Calendar API, and 19 more. Tagged areas include Community, Entrepreneurs, Networking, Event, and Remote Work.
 
 
-  Dynamite Circle''s developer surface includes API reference, engineering blog, and 12 more developer resources.'
-random_paper: 3
+  Dynamite Circle''s developer surface includes API reference, engineering blog, and 14 more developer resources.'
+random_paper: 1
 score:
   band: thin
   composite: 34.8
@@ -248,11 +259,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 34.88
+    base: 34.8
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.85
+    uncapped: 34.77
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 12
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -263,7 +274,7 @@ score:
     access_clarity: 27.7
     contract_governance: 0.0
     contract_quality: 66.4
-    developer_ergonomics: 16.0
+    developer_ergonomics: 15.6
     discoverability: 76.8
     operational_transparency: 14.3
   needs_work:
@@ -287,8 +298,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

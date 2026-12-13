@@ -1,0 +1,268 @@
+---
+access_model:
+  confidence: low
+  gated: none
+  gated_source:
+  - onboarding
+  label: Open access
+  onboarding: open
+  pricing: unknown
+  public: true
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: derived
+    agentic_commerce: false
+    auth_clarity: false
+    cli: na
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: derived
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: partial
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: true
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 17.6
+  scored_at: '2026-12-12'
+agentic_access:
+- acting_count: 5
+  human_in_the_loop: 0
+  name: Wenbu Agentic Access
+  operation_count: 9
+  slug: wenbu-app-agentic-access
+  summary_line: 9 operations · 5 acting
+api_count: 1
+apis:
+- baseURL: https://wenbu.app
+  baseurl_source: declared
+  description: The Agent API from Wenbu, for agent.
+  name: Wenbu Agent API
+  slug: wenbu-app-agent-api
+- baseURL: https://wenbu.app
+  baseurl_source: declared
+  description: The Bazi API from Wenbu, for bazi.
+  name: Wenbu Bazi API
+  slug: wenbu-app-bazi-api
+- baseURL: https://wenbu.app
+  baseurl_source: declared
+  description: The Capabilities API from Wenbu, for capabilities.
+  name: Wenbu Capabilities API
+  slug: wenbu-app-capabilities-api
+- baseURL: https://wenbu.app
+  baseurl_source: declared
+  description: The Daily API from Wenbu, for daily.
+  name: Wenbu Daily API
+  slug: wenbu-app-daily-api
+- baseURL: https://wenbu.app
+  baseurl_source: declared
+  description: The Feedback API from Wenbu, for feedback.
+  name: Wenbu Feedback API
+  slug: wenbu-app-feedback-api
+- baseURL: https://wenbu.app
+  baseurl_source: declared
+  description: The Iching API from Wenbu, for iching.
+  name: Wenbu Iching API
+  slug: wenbu-app-iching-api
+- baseURL: https://wenbu.app
+  baseurl_source: declared
+  description: The Interpret API from Wenbu, for interpret.
+  name: Wenbu Interpret API
+  slug: wenbu-app-interpret-api
+- baseURL: https://wenbu.app
+  baseurl_source: declared
+  description: The Tarot API from Wenbu, for tarot.
+  name: Wenbu Tarot API
+  slug: wenbu-app-tarot-api
+- baseURL: https://wenbu.app
+  baseurl_source: declared
+  description: The Ziwei API from Wenbu, for ziwei.
+  name: Wenbu Ziwei API
+  slug: wenbu-app-ziwei-api
+artifact_total: 12
+common:
+- group: agent
+  href: https://artifacts.apis.io/wenbu-app/agentic-access/wenbu-app-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/wenbu-app-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/wenbu-app/rules/wenbu-app-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/wenbu-app-rules.yml
+- group: design
+  href: https://artifacts.apis.io/wenbu-app/errors/wenbu-app-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/wenbu-app-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/wenbu-app/conformance/wenbu-app-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/wenbu-app-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/wenbu-app/llms/wenbu-app-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/wenbu-app-llms.txt
+- group: other
+  href: https://artifacts.apis.io/wenbu-app/hosts/wenbu-app-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/wenbu-app-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/wenbu-app/vendors/wenbu-app-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/wenbu-app-vendors.yml
+- group: company
+  title: ''
+  type: Blog
+  url: https://wenbu.app/blog/
+- group: auth
+  href: https://artifacts.apis.io/wenbu-app/security/wenbu-app-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/wenbu-app-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://wenbu.app/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://wenbu.app/learn/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://wenbu.app/privacy/
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://wenbu.app/terms/
+created: '2026-11-28'
+description: Wenbu (问卜) offers free online tools for Chinese metaphysics and divination, including Bazi (four pillars), I Ching, Tarot, and Zi Wei Dou Shu. Users can generate personal charts, receive AI‑assisted interpretations, and explore knowledge manuals without registration. The platform emphasizes transparency, providing source code on GitHub and clear privacy notices. It aims to help individuals gain insight into work, relationships, and personal decisions through accessible, AI‑enhanced traditional practices.
+image: https://wenbu.app/og.png
+layout: provider
+modified: '2026-11-28'
+name: Wenbu
+nav: Providers
+network: true
+overview: 'Wenbu publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Agent API, Bazi API, Capabilities API, and 6 more. Tagged areas include Astrology, Divination, Artificial Intelligence, and Chinese Culture.
+
+
+  The Wenbu catalog on APIs.io includes 1 Spectral governance ruleset.
+
+
+  Wenbu''s developer surface includes engineering blog, documentation, and 11 more developer resources.'
+random_paper: 15
+rules:
+- authorship: generated
+  effective_rule_count: 76
+  extends:
+  - spectral:oas
+  name: Wenbu API Rules
+  rule_count: 35
+  severity_counts:
+    error: 33
+    hint: 0
+    info: 1
+    warn: 1
+  slug: wenbu-app-rules
+score:
+  band: emerging
+  composite: 25.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 27.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.88
+  coverage:
+    artifact_dirs: 14
+    catalog_earned: 36.5
+    catalog_earned_first_party: 0.0
+    catalog_gap: 78.5
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: -0.7
+  facets:
+    access_clarity: 17.0
+    contract_governance: 18.2
+    contract_quality: 51.0
+    developer_ergonomics: 11.6
+    discoverability: 64.3
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 26.6
+  provenance:
+    agentic_access: derived
+    conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 0
+      marker_coverage: 0.0
+      total: 9
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 11.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
+  upsert:
+    applies: true
+    score: 0.0
+security:
+- kind: domain-security
+  name: Wenbu Domain Security
+  slug: wenbu-app-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: wenbu-app
+tags:
+- Astrology
+- Divination
+- Artificial Intelligence
+- Chinese Culture
+website: https://wenbu.app/
+---

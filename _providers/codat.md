@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,9 +33,10 @@ agent_readiness:
     mcp_server: false
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: verified
-    operation_distinctiveness: distinct
-    pagination_ratio: false
+    openapi_examples: partial
+    operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: verified
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 51.6
-  scored_at: '2026-11-28'
+  score: 50.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 70
   human_in_the_loop: 0
@@ -51,7 +53,7 @@ agentic_access:
   operation_count: 240
   slug: codat-agentic-access
   summary_line: 240 operations · 70 acting
-api_count: 3
+api_count: 4
 apis:
 - description: 'The Codat Sync for Expenses API enables corporate card and expense management platforms to provide high-quality integrations with multiple accounting platforms, synchronizing categorized expense data '
   name: Codat Sync for Expenses API
@@ -120,11 +122,6 @@ apis:
   slug: codat-connection-management-api
 - baseURL: https://api.codat.io
   baseurl_source: spec
-  description: Create new and manage existing data connections for a company.
-  name: Codat Connections API
-  slug: codat-connections-api
-- baseURL: https://api.codat.io
-  baseurl_source: spec
   description: Configure and pull additional data types that are not included in Codat's standardized data model.
   name: Codat Custom data type API
   slug: codat-custom-data-type-api
@@ -153,9 +150,7 @@ apis:
   description: View financial summary information for a company, including credit model reports and accounting score.
   name: Codat Financial summary API
   slug: codat-financial-summary-api
-- baseURL: https://api.codat.io
-  baseurl_source: spec
-  description: Get a list of integrations supported by Codat and their logos.
+- description: Get a list of integrations supported by Codat and their logos.
   name: Codat Integrations API
   slug: codat-integrations-api
 - baseURL: https://api.codat.io
@@ -220,30 +215,208 @@ apis:
   slug: codat-supplemental-data-api
 - baseURL: https://api.codat.io
   baseurl_source: spec
+  description: Create and manage webhooks that listen to Codat's events.
+  name: Codat Webhooks API
+  slug: codat-webhooks-api
+- description: The Accounts API from Codat, for accounts.
+  name: Codat Accounts API
+  slug: codat-accounts-api
+- description: The AccountTransactions API from Codat, for accounttransactions.
+  name: Codat Account Transactions API
+  slug: codat-accounttransactions-api
+- description: The Assess API from Codat, for assess.
+  name: Codat Assess API
+  slug: codat-assess-api
+- description: The BankingAccountBalances API from Codat, for bankingaccountbalances.
+  name: Codat Banking Account Balances API
+  slug: codat-bankingaccountbalances-api
+- description: The BankingAccounts API from Codat, for bankingaccounts.
+  name: Codat Banking Accounts API
+  slug: codat-bankingaccounts-api
+- description: The BankingTransactionCategories API from Codat, for bankingtransactioncategories.
+  name: Codat Banking Transaction Categories API
+  slug: codat-bankingtransactioncategories-api
+- description: The BankingTransactions API from Codat, for bankingtransactions.
+  name: Codat Banking Transactions API
+  slug: codat-bankingtransactions-api
+- description: The BillCreditNotes API from Codat, for billcreditnotes.
+  name: Codat Bill Credit Notes API
+  slug: codat-billcreditnotes-api
+- description: The BillPayments API from Codat, for billpayments.
+  name: Codat Bill Payments API
+  slug: codat-billpayments-api
+- description: The Bills API from Codat, for bills.
+  name: Codat Bills API
+  slug: codat-bills-api
+- description: The CommerceCustomers API from Codat, for commercecustomers.
+  name: Codat Commerce Customers API
+  slug: codat-commercecustomers-api
+- description: The CommerceDisputes API from Codat, for commercedisputes.
+  name: Codat Commerce Disputes API
+  slug: codat-commercedisputes-api
+- description: The CommerceInfo API from Codat, for commerceinfo.
+  name: Codat Commerce Info API
+  slug: codat-commerceinfo-api
+- description: The CommerceLocations API from Codat, for commercelocations.
+  name: Codat Commerce Locations API
+  slug: codat-commercelocations-api
+- description: The CommerceOrders API from Codat, for commerceorders.
+  name: Codat Commerce Orders API
+  slug: codat-commerceorders-api
+- description: The CommercePaymentMethods API from Codat, for commercepaymentmethods.
+  name: Codat Commerce Payment Methods API
+  slug: codat-commercepaymentmethods-api
+- description: The CommercePayments API from Codat, for commercepayments.
+  name: Codat Commerce Payments API
+  slug: codat-commercepayments-api
+- description: The CommerceProductCategories API from Codat, for commerceproductcategories.
+  name: Codat Commerce Product Categories API
+  slug: codat-commerceproductcategories-api
+- description: The CommerceProducts API from Codat, for commerceproducts.
+  name: Codat Commerce Products API
+  slug: codat-commerceproducts-api
+- description: The CommerceTransactions API from Codat, for commercetransactions.
+  name: Codat Commerce Transactions API
+  slug: codat-commercetransactions-api
+- description: The Connection API from Codat, for connection.
+  name: Codat Connection API
+  slug: codat-connection-api
+- description: The CreditNotes API from Codat, for creditnotes.
+  name: Codat Credit Notes API
+  slug: codat-creditnotes-api
+- description: The Customers API from Codat, for customers.
+  name: Codat Customers API
+  slug: codat-customers-api
+- description: The Data API from Codat, for data.
+  name: Codat Data API
+  slug: codat-data-api
+- description: The DatasetLogs API from Codat, for datasetlogs.
+  name: Codat Dataset Logs API
+  slug: codat-datasetlogs-api
+- description: The DataStatus API from Codat, for datastatus.
+  name: Codat Data Status API
+  slug: codat-datastatus-api
+- description: The DirectCosts API from Codat, for directcosts.
+  name: Codat Direct Costs API
+  slug: codat-directcosts-api
+- description: The DirectIncomes API from Codat, for directincomes.
+  name: Codat Direct Incomes API
+  slug: codat-directincomes-api
+- description: The DownstreamServicesStatus API from Codat, for downstreamservicesstatus.
+  name: Codat Downstream Services Status API
+  slug: codat-downstreamservicesstatus-api
+- description: The Employees API from Codat, for employees.
+  name: Codat Employees API
+  slug: codat-employees-api
+- description: The Files API from Codat, for files.
+  name: Codat Files API
+  slug: codat-files-api
+- description: The Financials API from Codat, for financials.
+  name: Codat Financials API
+  slug: codat-financials-api
+- description: The Info API from Codat, for info.
+  name: Codat Info API
+  slug: codat-info-api
+- description: The Invoices API from Codat, for invoices.
+  name: Codat Invoices API
+  slug: codat-invoices-api
+- description: The ItemReceipts API from Codat, for itemreceipts.
+  name: Codat Item Receipts API
+  slug: codat-itemreceipts-api
+- description: The Items API from Codat, for items.
+  name: Codat Items API
+  slug: codat-items-api
+- description: The Journals API from Codat, for journals.
+  name: Codat Journals API
+  slug: codat-journals-api
+- description: The Payments API from Codat, for payments.
+  name: Codat Payments API
+  slug: codat-payments-api
+- description: The Products API from Codat, for products.
+  name: Codat Products API
+  slug: codat-products-api
+- description: The Profile API from Codat, for profile.
+  name: Codat Profile API
+  slug: codat-profile-api
+- description: The Push API from Codat, for push.
+  name: Codat Push API
+  slug: codat-push-api
+- description: The Reports API from Codat, for reports.
+  name: Codat Reports API
+  slug: codat-reports-api
+- description: The Rules API from Codat, for rules.
+  name: Codat Rules API
+  slug: codat-rules-api
+- description: The Suppliers API from Codat, for suppliers.
+  name: Codat Suppliers API
+  slug: codat-suppliers-api
+- description: The TaxRates API from Codat, for taxrates.
+  name: Codat Tax Rates API
+  slug: codat-taxrates-api
+- description: The TrackingCategories API from Codat, for trackingcategories.
+  name: Codat Tracking Categories API
+  slug: codat-trackingcategories-api
+- description: The Transfers API from Codat, for transfers.
+  name: Codat Transfers API
+  slug: codat-transfers-api
+- description: The WebJobsStatus API from Codat, for webjobsstatus.
+  name: Codat Web Jobs Status API
+  slug: codat-webjobsstatus-api
+- baseURL: https://api.codat.io
+  baseurl_source: declared
+  description: Create new and manage existing data connections for a company.
+  name: Codat Connections API
+  slug: codat-connections-api
+- baseURL: https://api.codat.io
+  baseurl_source: declared
+  description: The Data Types API from Codat — 3 operation(s) for data types.
+  name: Codat Data Types API
+  slug: codat-data-types-api
+- baseURL: https://api.codat.io
+  baseurl_source: declared
+  description: The Journal Entries API from Codat — 3 operation(s) for journal entries.
+  name: Codat Journal Entries API
+  slug: codat-journal-entries-api
+- baseURL: https://api.codat.io
+  baseurl_source: declared
+  description: The Payment Methods API from Codat — 2 operation(s) for payment methods.
+  name: Codat Payment Methods API
+  slug: codat-payment-methods-api
+- baseURL: https://api.codat.io
+  baseurl_source: declared
+  description: The Purchase Orders API from Codat — 8 operation(s) for purchase orders.
+  name: Codat Purchase Orders API
+  slug: codat-purchase-orders-api
+- baseURL: https://api.codat.io
+  baseurl_source: declared
+  description: The Sales Orders API from Codat — 2 operation(s) for sales orders.
+  name: Codat Sales Orders API
+  slug: codat-sales-orders-api
+- baseURL: https://api.codat.io
+  baseurl_source: declared
   description: Create new bank account transactions for a company's connections, and see previous operations.
   name: Codat Transactions API
   slug: codat-transactions-api
 - baseURL: https://api.codat.io
-  baseurl_source: spec
-  description: Create and manage webhooks that listen to Codat's events.
-  name: Codat Webhooks API
-  slug: codat-webhooks-api
-- baseURL: https://api.codat.io
-  baseurl_source: spec
-  description: The Bank Feeds API from Codat — 0 operation(s) for bank feeds.
+  baseurl_source: declared
+  description: The Bank Feeds API from Codat, for bank feeds.
   name: Codat Bank Feeds API
   slug: codat-bank-feeds-api
 - baseURL: https://api.codat.io
-  baseurl_source: spec
-  description: The Lending API from Codat — 0 operation(s) for lending.
+  baseurl_source: declared
+  description: The Lending API from Codat, for lending.
   name: Codat Lending API
   slug: codat-lending-api
 - baseURL: https://api.codat.io
-  baseurl_source: spec
-  description: The Platform API API from Codat — 0 operation(s) for platform api.
+  baseurl_source: declared
+  description: The Platform API API from Codat, for platform api.
   name: Codat Platform API
   slug: codat-platform-api-api
-artifact_total: 385
+artifact_total: 645
+asyncapis:
+- description: ''
+  name: Codat Webhooks
+  slug: codat-webhooks
 collections:
 - collection_type: open
   name: Bank Feeds Account mapping API
@@ -351,6 +524,97 @@ collections:
   name: Bank Feeds Account mapping Webhooks API
   slug: open-codat-webhooks-api
 common:
+- group: design
+  href: https://artifacts.apis.io/codat/rules/codat-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/codat-rules.yml
+- group: design
+  href: https://artifacts.apis.io/codat/rules/codat-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/codat-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/codat/json-ld/codat-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/codat-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/codat/vocabulary/codat-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/codat-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/codat/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/codat/asyncapi/codat-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/codat-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/codat/data-model/codat-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/codat-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/codat/changelog/codat-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/codat-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/codat/errors/codat-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/codat-problem-types.yml
+- group: agent
+  href: https://artifacts.apis.io/codat/llms/codat-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/codat-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/codat/well-known/codat-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/codat-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/codat/hosts/codat-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/codat-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/codat/integrations/codat-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/codat-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/codat/vendors/codat-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/codat-vendors.yml
+- group: auth
+  title: ''
+  type: TrustCenter
+  url: https://trust.codat.io/
+- group: operate
+  title: ''
+  type: Support
+  url: https://help.codat.io/
+- group: auth
+  title: ''
+  type: Security
+  url: https://codat.io/security/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://codat.io/privacy-policy/
+- group: auth
+  href: https://artifacts.apis.io/codat/scopes/codat-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/codat-scopes.yml
 - group: commercial
   href: https://artifacts.apis.io/codat/plans/codat-plans-pricing.yml
   title: ''
@@ -369,7 +633,7 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://www.codat.io/
+  url: https://codat.io/
 - group: other
   href: https://artifacts.apis.io/codat/capabilities/codat-capability-edges.yml
   title: ''
@@ -467,7 +731,7 @@ common:
   type: LlmsText
   url: https://codat.io/llms.txt
 created: '2026-03-03'
-description: Codat is a unified API platform focused on SMB financial data, connecting to 30+ accounting, ERP, banking, and payment platforms.
+description: Codat provides a unified API platform that enables businesses to access and integrate financial data from accounting, ERP, banking, and payment systems. It powers fintech applications, commercial banking advisory services, and offers data aggregation, analytics, and automation for SMBs and enterprises alike, supporting a wide range of use cases across spend insights, bill pay, and cash flow management.
 examples:
 - key_count: 6
   name: Codat Configure Custom Data Type Example
@@ -838,6 +1102,78 @@ json_schemas:
   slug: codat-accountcategoriesupdatedwebhook
 - name: 'Accounting: Account'
   property_count: 2
+  slug: codat-accounting-account
+- name: 'Accounting: Account transaction'
+  property_count: 11
+  slug: codat-accounting-account-transaction
+- name: 'Accounting: Accounts'
+  property_count: 5
+  slug: codat-accounting-accounts
+- name: 'Accounting: Aged creditors report'
+  property_count: 3
+  slug: codat-accounting-aged-creditor-report
+- name: 'Accounting: Aged debtors report'
+  property_count: 3
+  slug: codat-accounting-aged-debtor-report
+- name: 'Accounting: Attachment'
+  property_count: 6
+  slug: codat-accounting-attachment
+- name: 'Accounting: Balance sheet'
+  property_count: 4
+  slug: codat-accounting-balance-sheet
+- name: 'Accounting: Bank account'
+  property_count: 3
+  slug: codat-accounting-bank-account
+- name: 'Accounting: Bank accounts'
+  property_count: 5
+  slug: codat-accounting-bank-accounts
+- name: 'Accounting: Accounting bank transactions'
+  property_count: 5
+  slug: codat-accounting-bank-transactions
+- name: 'Accounting: Bill credit note'
+  property_count: 21
+  slug: codat-accounting-bill-credit-note
+- name: 'Accounting: Bill payment'
+  property_count: 13
+  slug: codat-accounting-bill-payment
+- name: 'Accounting: Bill'
+  property_count: 19
+  slug: codat-accounting-bill
+- name: 'Accounting: Cash flow statement'
+  property_count: 6
+  slug: codat-accounting-cash-flow-statement
+- name: 'Accounting: Company information'
+  property_count: 14
+  slug: codat-accounting-company-info
+- name: 'Accounting: Credit note'
+  property_count: 22
+  slug: codat-accounting-credit-note
+- name: 'Accounting: Direct cost'
+  property_count: 2
+  slug: codat-accounting-direct-cost
+- name: 'Accounting: Direct income'
+  property_count: 14
+  slug: codat-accounting-direct-income
+- name: 'Accounting: Invoice'
+  property_count: 24
+  slug: codat-accounting-invoice
+- name: 'Accounting: Journal entry'
+  property_count: 10
+  slug: codat-accounting-journal-entry
+- name: 'Accounting: Journal'
+  property_count: 2
+  slug: codat-accounting-journal
+- name: 'Accounting: Payment'
+  property_count: 13
+  slug: codat-accounting-payment
+- name: 'Accounting: Profit and loss report'
+  property_count: 5
+  slug: codat-accounting-profit-and-loss-report
+- name: 'Accounting: Supplier'
+  property_count: 12
+  slug: codat-accounting-supplier
+- name: 'Accounting: Account'
+  property_count: 2
   slug: codat-accountingaccount
 - name: 'Accounting: Accounts'
   property_count: 1
@@ -1012,6 +1348,9 @@ json_schemas:
   slug: codat-agedcurrencyoutstanding
 - name: API key details
   property_count: 4
+  slug: codat-api-key-details
+- name: API key details
+  property_count: 4
   slug: codat-apikeydetails
 - name: API keys
   property_count: 1
@@ -1019,6 +1358,18 @@ json_schemas:
 - name: Attachments
   property_count: 1
   slug: codat-attachments
+- name: Bank Account Credentials
+  property_count: 2
+  slug: codat-bank-account-credentials
+- name: 'Accounting: Bank accounts'
+  property_count: 1
+  slug: codat-bank-accounts
+- name: Bank feed account mapping response
+  property_count: 4
+  slug: codat-bank-feed-account-mapping-response
+- name: Bank feed account mapping
+  property_count: 3
+  slug: codat-bank-feed-account-mapping
 - name: Bank Account Credentials
   property_count: 2
   slug: codat-bankaccountcredentials
@@ -1040,6 +1391,12 @@ json_schemas:
 - name: Bank feed mapping
   property_count: 10
   slug: codat-bankfeedmapping
+- name: 'Banking: Bank account'
+  property_count: 9
+  slug: codat-banking-account
+- name: 'Banking: Transaction'
+  property_count: 10
+  slug: codat-banking-transaction
 - name: 'Banking: Bank account'
   property_count: 9
   slug: codat-bankingaccount
@@ -1074,6 +1431,12 @@ json_schemas:
   property_count: 3
   slug: codat-branding
 - name: Categorized bank statement accounts
+  property_count: 5
+  slug: codat-categorized-bank-statement-accounts
+- name: Categorized bank statement transactions
+  property_count: 5
+  slug: codat-categorized-bank-statement-transactions
+- name: Categorized bank statement accounts
   property_count: 1
   slug: codat-categorizedbankstatementaccounts
 - name: Categorized bank statement transactions
@@ -1085,6 +1448,372 @@ json_schemas:
 - name: Client rate limit webhook
   property_count: 4
   slug: codat-clientratelimitwebhook
+- name: Codat.Assess.DataContracts.Financials.Statements.EnhancedFinancialStatement
+  property_count: 2
+  slug: codat-codat-assess-data-contracts-financials-statements-enhanced-financial-statement
+- name: Codat.Assess.DataContracts.Loans.LoanTransactionsReport
+  property_count: 2
+  slug: codat-codat-assess-data-contracts-loans-loan-transactions-report
+- name: Codat.Clients.Api.Client.Contract.ClientProduct
+  property_count: 8
+  slug: codat-codat-clients-api-client-contract-client-product
+- name: Codat.Clients.Api.Client.Contract.ClientSyncSettings
+  property_count: 3
+  slug: codat-codat-clients-api-client-contract-client-sync-settings
+- name: Codat.Clients.Api.Client.Contract.Parameters.UpdateClientProduct
+  property_count: 2
+  slug: codat-codat-clients-api-client-contract-parameters-update-client-product
+- name: Codat.Clients.Api.Client.Contract.ProductIntegrationSupport
+  property_count: 3
+  slug: codat-codat-clients-api-client-contract-product-integration-support
+- name: Codat.Clients.Api.Client.Contract.ProductSettingWithValue
+  property_count: 12
+  slug: codat-codat-clients-api-client-contract-product-setting-with-value
+- name: Codat.DataContracts.Datasets.AccountPagedResponse
+  property_count: 5
+  slug: codat-codat-data-contracts-datasets-account-paged-response
+- name: Codat.DataContracts.Datasets.AccountPushOperation
+  property_count: 15
+  slug: codat-codat-data-contracts-datasets-account-push-operation
+- name: Codat.DataContracts.Datasets.Account
+  property_count: 16
+  slug: codat-codat-data-contracts-datasets-account
+- name: Codat.DataContracts.Datasets.AccountTransactionPagedResponse
+  property_count: 5
+  slug: codat-codat-data-contracts-datasets-account-transaction-paged-response
+- name: Codat.DataContracts.Datasets.AccountTransaction
+  property_count: 13
+  slug: codat-codat-data-contracts-datasets-account-transaction
+- name: Codat.DataContracts.Datasets.AgedCreditorOutstandingICollectionReport
+  property_count: 3
+  slug: codat-codat-data-contracts-datasets-aged-creditor-outstanding-icollection-report
+- name: Codat.DataContracts.Datasets.AgedDebtorOutstandingICollectionReport
+  property_count: 3
+  slug: codat-codat-data-contracts-datasets-aged-debtor-outstanding-icollection-report
+- name: Codat.DataContracts.Datasets.AttachmentsDataset_Attachment
+  property_count: 8
+  slug: codat-codat-data-contracts-datasets-attachments-dataset-attachment
+- name: Codat.DataContracts.Datasets.AttachmentsDataset
+  property_count: 1
+  slug: codat-codat-data-contracts-datasets-attachments-dataset
+- name: Codat.DataContracts.Datasets.Banking.AccountBalancePagedResponse
+  property_count: 5
+  slug: codat-codat-data-contracts-datasets-banking-account-balance-paged-response
+- name: Codat.DataContracts.Datasets.Banking.AccountPagedResponse
+  property_count: 5
+  slug: codat-codat-data-contracts-datasets-banking-account-paged-response
+- name: Codat.DataContracts.Datasets.Banking.Account
+  property_count: 11
+  slug: codat-codat-data-contracts-datasets-banking-account
+- name: Codat.DataContracts.Datasets.Banking.TransactionCategoryPagedResponse
+  property_count: 5
+  slug: codat-codat-data-contracts-datasets-banking-transaction-category-paged-response
+- name: Codat.DataContracts.Datasets.Banking.TransactionCategory
+  property_count: 7
+  slug: codat-codat-data-contracts-datasets-banking-transaction-category
+- name: Codat.DataContracts.Datasets.Banking.TransactionPagedResponse
+  property_count: 5
+  slug: codat-codat-data-contracts-datasets-banking-transaction-paged-response
+- name: Codat.DataContracts.Datasets.Banking.Transaction
+  property_count: 12
+  slug: codat-codat-data-contracts-datasets-banking-transaction
+- name: Codat.DataContracts.Datasets.BillCreditNotePagedResponse
+  property_count: 5
+  slug: codat-codat-data-contracts-datasets-bill-credit-note-paged-response
+- name: Codat.DataContracts.Datasets.BillCreditNotePushOperation
+  property_count: 15
+  slug: codat-codat-data-contracts-datasets-bill-credit-note-push-operation
+- name: Codat.DataContracts.Datasets.BillCreditNote
+  property_count: 23
+  slug: codat-codat-data-contracts-datasets-bill-credit-note
+- name: Codat.DataContracts.Datasets.BillPagedResponse
+  property_count: 5
+  slug: codat-codat-data-contracts-datasets-bill-paged-response
+- name: Codat.DataContracts.Datasets.BillPaymentPagedResponse
+  property_count: 5
+  slug: codat-codat-data-contracts-datasets-bill-payment-paged-response
+- name: Codat.DataContracts.Datasets.BillPaymentPushOperation
+  property_count: 15
+  slug: codat-codat-data-contracts-datasets-bill-payment-push-operation
+- name: Codat.DataContracts.Datasets.BillPayment
+  property_count: 15
+  slug: codat-codat-data-contracts-datasets-bill-payment
+- name: Codat.DataContracts.Datasets.BillPushOperation
+  property_count: 15
+  slug: codat-codat-data-contracts-datasets-bill-push-operation
+- name: Codat.DataContracts.Datasets.Bill
+  property_count: 21
+  slug: codat-codat-data-contracts-datasets-bill
+- name: Codat.DataContracts.Datasets.Commerce.CompanyInfo
+  property_count: 13
+  slug: codat-codat-data-contracts-datasets-commerce-company-info
+- name: Codat.DataContracts.Datasets.Commerce.CustomerPagedResponse
+  property_count: 5
+  slug: codat-codat-data-contracts-datasets-commerce-customer-paged-response
+- name: Codat.DataContracts.Datasets.Commerce.Customer
+  property_count: 10
+  slug: codat-codat-data-contracts-datasets-commerce-customer
+- name: Codat.DataContracts.Datasets.Commerce.DisputePagedResponse
+  property_count: 5
+  slug: codat-codat-data-contracts-datasets-commerce-dispute-paged-response
+- name: Codat.DataContracts.Datasets.Commerce.Dispute
+  property_count: 10
+  slug: codat-codat-data-contracts-datasets-commerce-dispute
+- name: Codat.DataContracts.Datasets.Commerce.LocationPagedResponse
+  property_count: 5
+  slug: codat-codat-data-contracts-datasets-commerce-location-paged-response
+- name: Codat.DataContracts.Datasets.Commerce.Location
+  property_count: 6
+  slug: codat-codat-data-contracts-datasets-commerce-location
+- name: Codat.DataContracts.Datasets.Commerce.OrderPagedResponse
+  property_count: 5
+  slug: codat-codat-data-contracts-datasets-commerce-order-paged-response
+- name: Codat.DataContracts.Datasets.Commerce.Order
+  property_count: 19
+  slug: codat-codat-data-contracts-datasets-commerce-order
+- name: Codat.DataContracts.Datasets.Commerce.PaymentMethodPagedResponse
+  property_count: 5
+  slug: codat-codat-data-contracts-datasets-commerce-payment-method-paged-response
+- name: Codat.DataContracts.Datasets.Commerce.PaymentMethod
+  property_count: 5
+  slug: codat-codat-data-contracts-datasets-commerce-payment-method
+- name: Codat.DataContracts.Datasets.Commerce.PaymentPagedResponse
+  property_count: 5
+  slug: codat-codat-data-contracts-datasets-commerce-payment-paged-response
+- name: Codat.DataContracts.Datasets.Commerce.ProductCategoryPagedResponse
+  property_count: 5
+  slug: codat-codat-data-contracts-datasets-commerce-product-category-paged-response
+- name: Codat.DataContracts.Datasets.Commerce.ProductCategory
+  property_count: 6
+  slug: codat-codat-data-contracts-datasets-commerce-product-category
+- name: Codat.DataContracts.Datasets.Commerce.ProductPagedResponse
+  property_count: 5
+  slug: codat-codat-data-contracts-datasets-commerce-product-paged-response
+- name: Codat.DataContracts.Datasets.Commerce.Product
+  property_count: 12
+  slug: codat-codat-data-contracts-datasets-commerce-product
+- name: Codat.DataContracts.Datasets.Commerce.TransactionPagedResponse
+  property_count: 5
+  slug: codat-codat-data-contracts-datasets-commerce-transaction-paged-response
+- name: Codat.DataContracts.Datasets.Commerce.Transaction
+  property_count: 10
+  slug: codat-codat-data-contracts-datasets-commerce-transaction
+- name: Codat.DataContracts.Datasets.CompanyDataset
+  property_count: 15
+  slug: codat-codat-data-contracts-datasets-company-dataset
+- name: Codat.DataContracts.Datasets.CreditNotePagedResponse
+  property_count: 5
+  slug: codat-codat-data-contracts-datasets-credit-note-paged-response
+- name: Codat.DataContracts.Datasets.CreditNotePushOperation
+  property_count: 15
+  slug: codat-codat-data-contracts-datasets-credit-note-push-operation
+- name: Codat.DataContracts.Datasets.CreditNote
+  property_count: 24
+  slug: codat-codat-data-contracts-datasets-credit-note
+- name: Codat.DataContracts.Datasets.CustomerPagedResponse
+  property_count: 5
+  slug: codat-codat-data-contracts-datasets-customer-paged-response
+- name: Codat.DataContracts.Datasets.CustomerPushOperation
+  property_count: 15
+  slug: codat-codat-data-contracts-datasets-customer-push-operation
+- name: Codat.DataContracts.Datasets.Customer
+  property_count: 15
+  slug: codat-codat-data-contracts-datasets-customer
+- name: Codat.DataContracts.Datasets.DirectCostPagedResponse
+  property_count: 5
+  slug: codat-codat-data-contracts-datasets-direct-cost-paged-response
+- name: Codat.DataContracts.Datasets.DirectCostPushOperation
+  property_count: 15
+  slug: codat-codat-data-contracts-datasets-direct-cost-push-operation
+- name: Codat.DataContracts.Datasets.DirectCost
+  property_count: 16
+  slug: codat-codat-data-contracts-datasets-direct-cost
+- name: Codat.DataContracts.Datasets.DirectIncomePagedResponse
+  property_count: 5
+  slug: codat-codat-data-contracts-datasets-direct-income-paged-response
+- name: Codat.DataContracts.Datasets.DirectIncomePushOperation
+  property_count: 15
+  slug: codat-codat-data-contracts-datasets-direct-income-push-operation
+- name: Codat.DataContracts.Datasets.DirectIncome
+  property_count: 16
+  slug: codat-codat-data-contracts-datasets-direct-income
+- name: Codat.DataContracts.Datasets.EmployeePagedResponse
+  property_count: 5
+  slug: codat-codat-data-contracts-datasets-employee-paged-response
+- name: Codat.DataContracts.Datasets.Employee
+  property_count: 9
+  slug: codat-codat-data-contracts-datasets-employee
+- name: Codat.DataContracts.Datasets.InvoicePagedResponse
+  property_count: 5
+  slug: codat-codat-data-contracts-datasets-invoice-paged-response
+- name: Codat.DataContracts.Datasets.InvoicePushOperation
+  property_count: 15
+  slug: codat-codat-data-contracts-datasets-invoice-push-operation
+- name: Codat.DataContracts.Datasets.Invoice
+  property_count: 26
+  slug: codat-codat-data-contracts-datasets-invoice
+- name: Codat.DataContracts.Datasets.ItemPagedResponse
+  property_count: 5
+  slug: codat-codat-data-contracts-datasets-item-paged-response
+- name: Codat.DataContracts.Datasets.ItemPushOperation
+  property_count: 15
+  slug: codat-codat-data-contracts-datasets-item-push-operation
+- name: Codat.DataContracts.Datasets.ItemReceiptPagedResponse
+  property_count: 5
+  slug: codat-codat-data-contracts-datasets-item-receipt-paged-response
+- name: Codat.DataContracts.Datasets.ItemReceipt
+  property_count: 16
+  slug: codat-codat-data-contracts-datasets-item-receipt
+- name: Codat.DataContracts.Datasets.Item
+  property_count: 13
+  slug: codat-codat-data-contracts-datasets-item
+- name: Codat.DataContracts.Datasets.JournalPagedResponse
+  property_count: 5
+  slug: codat-codat-data-contracts-datasets-journal-paged-response
+- name: Codat.DataContracts.Datasets.JournalPushOperation
+  property_count: 15
+  slug: codat-codat-data-contracts-datasets-journal-push-operation
+- name: Codat.DataContracts.Datasets.Journal
+  property_count: 11
+  slug: codat-codat-data-contracts-datasets-journal
+- name: Codat.DataContracts.Datasets.PaymentPagedResponse
+  property_count: 5
+  slug: codat-codat-data-contracts-datasets-payment-paged-response
+- name: Codat.DataContracts.Datasets.PaymentPushOperation
+  property_count: 15
+  slug: codat-codat-data-contracts-datasets-payment-push-operation
+- name: Codat.DataContracts.Datasets.Payment
+  property_count: 15
+  slug: codat-codat-data-contracts-datasets-payment
+- name: Codat.DataContracts.Datasets.SupplierPagedResponse
+  property_count: 5
+  slug: codat-codat-data-contracts-datasets-supplier-paged-response
+- name: Codat.DataContracts.Datasets.SupplierPushOperation
+  property_count: 15
+  slug: codat-codat-data-contracts-datasets-supplier-push-operation
+- name: Codat.DataContracts.Datasets.Supplier
+  property_count: 14
+  slug: codat-codat-data-contracts-datasets-supplier
+- name: Codat.DataContracts.Datasets.TaxRatePagedResponse
+  property_count: 5
+  slug: codat-codat-data-contracts-datasets-tax-rate-paged-response
+- name: Codat.DataContracts.Datasets.TaxRate
+  property_count: 12
+  slug: codat-codat-data-contracts-datasets-tax-rate
+- name: Codat.DataContracts.Datasets.TransferPushOperation
+  property_count: 15
+  slug: codat-codat-data-contracts-datasets-transfer-push-operation
+- name: Codat.DataContracts.Push.PushOption
+  property_count: 8
+  slug: codat-codat-data-contracts-push-push-option
+- name: Codat.DataIntegrity.Contracts.Details.TransactionDetailsPagedResponse
+  property_count: 5
+  slug: codat-codat-data-integrity-contracts-details-transaction-details-paged-response
+- name: Codat.DataIntegrity.Contracts.Reports.InvoicesReport
+  property_count: 2
+  slug: codat-codat-data-integrity-contracts-reports-invoices-report
+- name: Codat.Http.StatusEndpoint.ServiceStatus
+  property_count: 4
+  slug: codat-codat-http-status-endpoint-service-status
+- name: Codat.Public.Api.Models.Assess.AssessExcelMeta
+  property_count: 8
+  slug: codat-codat-public-api-models-assess-assess-excel-meta
+- name: Codat.Public.Api.Models.Clients.ClientSyncSettingsModel
+  property_count: 3
+  slug: codat-codat-public-api-models-clients-client-sync-settings-model
+- name: Codat.Public.Api.Models.Clients.ClientSyncSettingsSinglePutModel
+  property_count: 5
+  slug: codat-codat-public-api-models-clients-client-sync-settings-single-put-model
+- name: Codat.Public.Api.Models.Company.CompanyEventStream
+  property_count: 4
+  slug: codat-codat-public-api-models-company-company-event-stream
+- name: Codat.Public.Api.Models.Company.DataConnectionPagedResponse
+  property_count: 5
+  slug: codat-codat-public-api-models-company-data-connection-paged-response
+- name: Codat.Public.Api.Models.Company.DataConnection
+  property_count: 12
+  slug: codat-codat-public-api-models-company-data-connection
+- name: Codat.Public.Api.Models.Company.ProfileModel
+  property_count: 7
+  slug: codat-codat-public-api-models-company-profile-model
+- name: Codat.Public.Api.Models.Data.AccountResponse
+  property_count: 16
+  slug: codat-codat-public-api-models-data-account-response
+- name: Codat.Public.Api.Models.Data.BalanceSheetResponse
+  property_count: 4
+  slug: codat-codat-public-api-models-data-balance-sheet-response
+- name: Codat.Public.Api.Models.Data.CashFlowStatementResponse
+  property_count: 6
+  slug: codat-codat-public-api-models-data-cash-flow-statement-response
+- name: Codat.Public.Api.Models.Data.DataSetPagedResponse
+  property_count: 5
+  slug: codat-codat-public-api-models-data-data-set-paged-response
+- name: Codat.Public.Api.Models.Data.DataSet
+  property_count: 17
+  slug: codat-codat-public-api-models-data-data-set
+- name: Codat.Public.Api.Models.Data.DataStatus
+  property_count: 5
+  slug: codat-codat-public-api-models-data-data-status
+- name: Codat.Public.Api.Models.Data.ProfitAndLossResponse
+  property_count: 5
+  slug: codat-codat-public-api-models-data-profit-and-loss-response
+- name: Codat.Public.Api.Models.Data.TrackingCategoryPagedResponse
+  property_count: 5
+  slug: codat-codat-public-api-models-data-tracking-category-paged-response
+- name: Codat.Public.Api.Models.Data.TrackingCategoryTree
+  property_count: 10
+  slug: codat-codat-public-api-models-data-tracking-category-tree
+- name: Codat.Public.Api.Models.FileMetadataModel
+  property_count: 7
+  slug: codat-codat-public-api-models-file-metadata-model
+- name: Codat.Public.Api.Models.Rules.AddRuleModel
+  property_count: 3
+  slug: codat-codat-public-api-models-rules-add-rule-model
+- name: Codat.Public.Api.Models.Rules.AlertModelPagedResponse
+  property_count: 5
+  slug: codat-codat-public-api-models-rules-alert-model-paged-response
+- name: Codat.Public.Api.Models.Rules.AlertModel
+  property_count: 12
+  slug: codat-codat-public-api-models-rules-alert-model
+- name: Codat.Public.Api.Models.Rules.RulePagedResponse
+  property_count: 5
+  slug: codat-codat-public-api-models-rules-rule-paged-response
+- name: Codat.Public.Api.Models.Rules.Rule
+  property_count: 4
+  slug: codat-codat-public-api-models-rules-rule
+- name: Codat.Public.Api.Models.SyncSettings.SyncSettingModel
+  property_count: 8
+  slug: codat-codat-public-api-models-sync-settings-sync-setting-model
+- name: Codat.StandardReporting.Contracts.Report
+  property_count: 5
+  slug: codat-codat-standard-reporting-contracts-report
+- name: Codat.Standardization.BankFeeds.Accounts.Contract.BankFeedBankAccountMapping
+  property_count: 3
+  slug: codat-codat-standardization-bank-feeds-accounts-contract-bank-feed-bank-account-mapping
+- name: Codat.Standardization.BankFeeds.Accounts.Contract.BankFeedBankAccount
+  property_count: 12
+  slug: codat-codat-standardization-bank-feeds-accounts-contract-bank-feed-bank-account
+- name: 'Commerce: Company profile'
+  property_count: 10
+  slug: codat-commerce-company-info
+- name: 'Commerce: Customer'
+  property_count: 6
+  slug: codat-commerce-customer
+- name: 'Commerce: Order'
+  property_count: 19
+  slug: codat-commerce-order
+- name: 'Commerce: Payment'
+  property_count: 7
+  slug: codat-commerce-payment
+- name: 'Commerce: Product'
+  property_count: 6
+  slug: codat-commerce-product
+- name: Commerce report
+  property_count: 5
+  slug: codat-commerce-report
+- name: 'Commerce: Transaction'
+  property_count: 7
+  slug: codat-commerce-transaction
 - name: 'Commerce: Address'
   property_count: 7
   slug: codat-commerceaddress
@@ -1157,9 +1886,21 @@ json_schemas:
 - name: Companies
   property_count: 5
   slug: codat-companies
+- name: Company access token
+  property_count: 0
+  slug: codat-company-access-token
+- name: Company information
+  property_count: 5
+  slug: codat-company-information
+- name: Create company request
+  property_count: 3
+  slug: codat-company-request-body
 - name: Company
   property_count: 1
   slug: codat-company
+- name: Company sync settings
+  property_count: 3
+  slug: codat-company-sync-settings
 - name: Company access token
   property_count: 0
   slug: codat-companyaccesstoken
@@ -1180,6 +1921,15 @@ json_schemas:
   slug: codat-companywebhook
 - name: Connection
   property_count: 12
+  slug: codat-connection-3
+- name: Access token
+  property_count: 1
+  slug: codat-connection-management-access-token
+- name: Allowed origins
+  property_count: 1
+  slug: codat-connection-management-allowed-origins
+- name: Connection
+  property_count: 12
   slug: codat-connection
 - name: Access token
   property_count: 1
@@ -1195,6 +1945,9 @@ json_schemas:
   slug: codat-connectionwebhook
 - name: Create API key
   property_count: 1
+  slug: codat-create-api-key
+- name: Create API key
+  property_count: 1
   slug: codat-createapikey
 - name: Create bank transactions
   property_count: 2
@@ -1204,10 +1957,31 @@ json_schemas:
   slug: codat-createbanktransactionsresponse
 - name: Custom data type configuration
   property_count: 4
+  slug: codat-custom-data-type-configuration
+- name: Custom data type records
+  property_count: 4
+  slug: codat-custom-data-type-records
+- name: Custom data type configuration
+  property_count: 4
   slug: codat-customdatatypeconfiguration
 - name: Custom data type records
   property_count: 4
   slug: codat-customdatatyperecords
+- name: Data integrity details
+  property_count: 5
+  slug: codat-data-integrity-details
+- name: Data integrity statuses
+  property_count: 1
+  slug: codat-data-integrity-statuses
+- name: Data integrity summaries
+  property_count: 1
+  slug: codat-data-integrity-summaries
+- name: Data status
+  property_count: 5
+  slug: codat-data-status
+- name: Data statuses
+  property_count: 43
+  slug: codat-data-statuses
 - name: Data integrity detail
   property_count: 8
   slug: codat-dataintegritydetail
@@ -1249,6 +2023,15 @@ json_schemas:
   slug: codat-enduploadsessionrequest
 - name: Enhanced cash flow transactions
   property_count: 3
+  slug: codat-enhanced-cash-flow-transactions
+- name: Enhanced report
+  property_count: 2
+  slug: codat-enhanced-financial-report
+- name: Enhanced invoices report
+  property_count: 2
+  slug: codat-enhanced-invoices-report
+- name: Enhanced cash flow transactions
+  property_count: 3
   slug: codat-enhancedcashflowtransactions
 - name: Enhanced report
   property_count: 2
@@ -1261,16 +2044,25 @@ json_schemas:
   slug: codat-errormessage
 - name: Excel status
   property_count: 8
+  slug: codat-excel-status
+- name: Excel status
+  property_count: 8
   slug: codat-excelstatus
 - name: File
   property_count: 4
   slug: codat-file
+- name: Attachment upload
+  property_count: 1
+  slug: codat-file-upload
 - name: Files
   property_count: 0
   slug: codat-files
 - name: Attachment upload
   property_count: 1
   slug: codat-fileupload
+- name: Closed Books Indicator
+  property_count: 2
+  slug: codat-financial-summary
 - name: Closed Books Indicator
   property_count: 2
   slug: codat-financialsummary
@@ -1280,6 +2072,12 @@ json_schemas:
 - name: Integrations
   property_count: 1
   slug: codat-integrations
+- name: Loan summary
+  property_count: 2
+  slug: codat-loan-summary
+- name: Loan transactions
+  property_count: 2
+  slug: codat-loan-transactions
 - name: Loan summary
   property_count: 2
   slug: codat-loansummary
@@ -1306,10 +2104,25 @@ json_schemas:
   slug: codat-projectref
 - name: Pull operation
   property_count: 12
+  slug: codat-pull-operation
+- name: Pull operations
+  property_count: 5
+  slug: codat-pull-operations
+- name: Pull operation
+  property_count: 12
   slug: codat-pulloperation
 - name: Pull operations
   property_count: 1
   slug: codat-pulloperations
+- name: Push operation
+  property_count: 13
+  slug: codat-push-operation
+- name: Push operations
+  property_count: 5
+  slug: codat-push-operations
+- name: Push option
+  property_count: 7
+  slug: codat-push-option
 - name: Push operation
   property_count: 13
   slug: codat-pushoperation
@@ -1322,12 +2135,30 @@ json_schemas:
 - name: Read completed webhook
   property_count: 4
   slug: codat-readcompletedwebhook
+- name: Report
+  property_count: 6
+  slug: codat-report-operation
 - name: 'Accounting: Report line'
   property_count: 4
   slug: codat-reportline
 - name: Report
   property_count: 6
   slug: codat-reportoperation
+- name: Batch source account request creation response
+  property_count: 2
+  slug: codat-source-account-batch-create-response
+- name: Batch source account creation error
+  property_count: 2
+  slug: codat-source-account-batch-error-response
+- name: Source account (v1)
+  property_count: 10
+  slug: codat-source-account
+- name: Batch source account (v2) creation response
+  property_count: 2
+  slug: codat-source-account-v2-batch-create-response
+- name: Source account (v2)
+  property_count: 12
+  slug: codat-source-account-v2
 - name: Source account (v1)
   property_count: 10
   slug: codat-sourceaccount
@@ -1348,16 +2179,31 @@ json_schemas:
   slug: codat-sourceaccountwebhook
 - name: Start scheduled sync result
   property_count: 1
+  slug: codat-start-scheduled-sync-result
+- name: Start scheduled sync result
+  property_count: 1
   slug: codat-startscheduledsyncresult
 - name: Upload session start request
   property_count: 1
   slug: codat-startuploadsessionrequest
+- name: Supplemental data configuration
+  property_count: 1
+  slug: codat-supplemental-data-configuration
 - name: Supplemental data
   property_count: 1
   slug: codat-supplementaldata
 - name: Supplemental data configuration
   property_count: 1
   slug: codat-supplementaldataconfiguration
+- name: SyncSetting
+  property_count: 8
+  slug: codat-sync-setting
+- name: Sync settings
+  property_count: 3
+  slug: codat-sync-settings
+- name: Sync status
+  property_count: 14
+  slug: codat-sync-status-result
 - name: SyncSetting
   property_count: 8
   slug: codat-syncsetting
@@ -1367,6 +2213,12 @@ json_schemas:
 - name: Sync status
   property_count: 14
   slug: codat-syncstatusresult
+- name: System.ObjectPushOperationPagedResponse
+  property_count: 5
+  slug: codat-system-object-push-operation-paged-response
+- name: System.ObjectPushOperation
+  property_count: 15
+  slug: codat-system-object-push-operation
 - name: Third-party schema
   property_count: 0
   slug: codat-thirdpartyschema
@@ -1375,7 +2227,16 @@ json_schemas:
   slug: codat-updateconnectionstatus
 - name: Validation result
   property_count: 2
+  slug: codat-validation-result
+- name: Validation result
+  property_count: 2
   slug: codat-validationresult
+- name: Webhook consumer
+  property_count: 5
+  slug: codat-webhook-consumer
+- name: Zapier integration key
+  property_count: 1
+  slug: codat-webhook-zapier-key
 - name: Webhook consumer
   property_count: 5
   slug: codat-webhookconsumer
@@ -1389,23 +2250,28 @@ json_structures:
 - name: Codat Structure
   property_count: 0
   slug: codat-structure
+jsonld:
+- class_count: 120
+  name: Codat Context
+  property_count: 241
+  slug: codat-context
 layout: provider
 modified: '2026-05-19'
 name: Codat
 nav: Providers
 network: true
-overview: 'Codat publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 40 APIs, including Account mapping API, Accounting bank data API, Accounts payable API, and 37 more. Tagged areas include Unified API, Accounting, and Integration.
+overview: 'Codat publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 93 APIs, including Account mapping API, Accounting bank data API, Accounts payable API, and 90 more. Tagged areas include Unified API, Accounting, Integration, Financial Data, and Banking.
 
 
-  The Codat catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Codat catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Codat''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, changelog, signup flow, and 20 more developer resources.'
+  Codat''s developer surface includes changelog, support, authentication, developer portal, documentation, getting-started guide, engineering blog, and 39 more developer resources.'
 plans:
 - name: Codat Plans Pricing
   plan_count: 1
   slug: codat-plans-pricing
-random_paper: 3
+random_paper: 19
 rate_limits:
 - limit_count: 3
   name: Codat Rate Limits
@@ -1422,16 +2288,33 @@ rules:
     info: 2
     warn: 4
   slug: codat-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 95
+  extends:
+  - spectral:oas
+  name: Codat API Rules
+  rule_count: 54
+  severity_counts:
+    error: 39
+    hint: 0
+    info: 3
+    warn: 12
+  slug: codat-rules
+scopes:
+- name: Codat Scopes
+  scope_count: 2
+  slug: codat-scopes
+  summary_line: 2 scopes · authorizationCode
 score:
-  band: developing
-  composite: 43.7
+  band: strong
+  composite: 59.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.38
+      contribution: 2.03
       facet: regulatory
-      mean: 15.1
-      score: 5.9
+      mean: 20.4
+      score: 33.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1439,41 +2322,43 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 45.83
+    base: 58.33
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.75
+    uncapped: 59.65
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 36.3
+    artifact_dirs: 38
+    catalog_earned: 72.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 78.8
+    catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 16.0
   facets:
-    access_clarity: 21.3
-    contract_governance: 9.8
-    contract_quality: 64.6
-    developer_ergonomics: 69.0
-    discoverability: 51.8
-    operational_transparency: 40.5
+    access_clarity: 36.2
+    contract_governance: 27.3
+    contract_quality: 74.7
+    developer_ergonomics: 73.8
+    discoverability: 69.6
+    operational_transparency: 57.1
   previous_composite: 43.7
   provenance:
     agentic_access: derived
     contracts:
-      callable: 100.0
+      callable: 38.6
       derived: 0
-      marker_coverage: 14.3
-      total: 35
+      marker_coverage: 83.0
+      total: 88
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
-    matched_via: fallback
-    regime: Horizontal (data, software, accessibility, platform)
-    regime_id: horizontal
-    score: 5.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    matched_via: tags
+    regime: Banking & Open Finance
+    regime_id: banking_open_finance
+    score: 33.9
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -1487,10 +2372,23 @@ security:
   name: Codat Domain Security
   slug: codat-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+skill_count: 4
+skills:
+- name: codat-company-lifecycle
+  slug: codat-company-lifecycle
+- name: codat-create-bank-transactions
+  slug: codat-create-bank-transactions
+- name: codat-manage-connections
+  slug: codat-manage-connections
+- name: codat-webhook-setup
+  slug: codat-webhook-setup
 slug: codat
 tags:
 - Unified API
 - Accounting
 - Integration
-website: https://www.codat.io/
+- Financial Data
+- Banking
+- Payments
+website: https://codat.io/
 ---

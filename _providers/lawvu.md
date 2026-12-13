@@ -11,6 +11,7 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   - sandbox
   trial: false
@@ -20,10 +21,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -38,16 +40,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
-    rate_limit_signal: false
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 54.4
-  scored_at: '2026-11-28'
+  score: 57.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -55,44 +58,154 @@ agentic_access:
   operation_count: 32
   slug: lawvu-agentic-access
   summary_line: 32 operations · 12 acting
-api_count: 2
+api_count: 3
 apis:
-- baseURL: https://api.lawvu.com
-  baseurl_source: declared
-  description: The Contracts API from LawVu — 12 operation(s) for contracts.
-  name: LawVu Contracts API
-  slug: lawvu-contracts-api
 - baseURL: https://api.lawvu.com
   baseurl_source: declared
   description: The Fields API from LawVu — 5 operation(s) for fields.
   name: LawVu Fields API
+  phrasing_intents:
+  - id: get-v2-fields
+    intent: List custom form fields
+    question: Which custom fields can I add to a matter form?
+  - id: get-v2-fields-fieldid-options
+    intent: List options for a form field
+    question: What values can a multi-option form field take?
+  - id: post-v2-fields-fieldid-options
+    intent: Add an option to a form field
+    question: How do I add a new choice to a multi-option form field?
+  - id: get-v2-fields-fieldid-options-value
+    intent: Get one option of a form field
+    question: What label is attached to a given form field option value?
+  - id: patch-v2-fields-fieldid-options-value
+    intent: Update an option on a form field
+    question: Can I rename an existing choice on a form field?
+  - id: delete-v2-fields-fieldid-options-value
+    intent: Remove an option from a form field
+    question: How do I delete a choice from a multi-option form field?
+  phrasing_ops: 6
   slug: lawvu-fields-api
 - baseURL: https://api.lawvu.com
   baseurl_source: declared
   description: The Files API from LawVu — 9 operation(s) for files.
   name: LawVu Files API
+  phrasing_intents:
+  - id: get-v2-files
+    intent: List files and folders
+    question: How do I list all files and folders in a resource?
+  - id: post-v2-files
+    intent: Upload a file or create a folder
+    question: How do I upload a document into a folder?
+  - id: get-v2-files-fileid
+    intent: Get a file or folder
+    question: How do I look up one file or folder by its ID?
+  - id: delete-v2-files-fileid
+    intent: Delete a file or folder
+    question: How do I delete a file or folder?
+  - id: patch-v2-files-fileid
+    intent: Rename or move a file
+    question: How do I rename a file?
+  - id: post-v2-files-fileid
+    intent: Upload a new version of a file
+    question: How do I upload a revised version of a document?
+  - id: get-v2-files-fileid-content
+    intent: Download a file's content
+    question: How do I download the binary content of a file?
+  phrasing_ops: 7
   slug: lawvu-files-api
 - baseURL: https://api.lawvu.com
   baseurl_source: declared
   description: The Invoices API from LawVu — 3 operation(s) for invoices.
   name: LawVu Invoices API
+  phrasing_intents:
+  - id: get-v1-invoices
+    intent: List invoices
+    question: Which invoices have been raised for a client?
+  - id: patch-v1-invoices-invoiceid
+    intent: Update an invoice
+    question: How do I change an invoice's status or amount?
+  - id: get-v1-invoices-recipients
+    intent: List invoice recipients
+    question: Who are the recipients of invoices?
+  phrasing_ops: 3
   slug: lawvu-invoices-api
 - baseURL: https://api.lawvu.com
   baseurl_source: declared
   description: The Matters API from LawVu — 11 operation(s) for matters.
   name: LawVu Matters API
+  phrasing_intents:
+  - id: get-v2-matters
+    intent: List matters
+    question: How do I list all matters in my organization?
+  - id: post-v2-matters
+    intent: Create a matter
+    question: How do I create a new matter from a matter type?
+  - id: get-v2-matters-matterid
+    intent: Get a matter
+    question: How do I look up one matter by its ID?
+  - id: patch-v2-matters-matterid
+    intent: Update a matter
+    question: How do I change the owner or status of an existing matter?
+  - id: get-v2-matters-matterid-files-fileid
+    intent: Get a file on a matter
+    question: How do I get the details of one file attached to a matter?
+  - id: get-v2-mattertypes
+    intent: List matter types
+    question: What matter types can I create?
+  phrasing_ops: 6
   slug: lawvu-matters-api
 - baseURL: https://api.lawvu.com
   baseurl_source: declared
   description: The Teams API from LawVu — 1 operation(s) for teams.
   name: LawVu Teams API
+  phrasing_intents:
+  - id: get-v2-teams
+    intent: List teams
+    question: Which teams exist in LawVu Teams?
+  - id: get-v2-teams-teamid
+    intent: Get a team
+    question: What details are stored for one team?
+  phrasing_ops: 2
   slug: lawvu-teams-api
 - baseURL: https://api.lawvu.com
   baseurl_source: declared
   description: The Users API from LawVu — 2 operation(s) for users.
   name: LawVu Users API
+  phrasing_intents:
+  - id: get-v2-users
+    intent: List users
+    question: Who are the users in my LawVu account?
+  - id: get-v2-users-userid
+    intent: Get a user
+    question: How do I look up one user by their ID?
+  phrasing_ops: 2
   slug: lawvu-users-api
-artifact_total: 47
+- baseURL: https://api.lawvu.com
+  baseurl_source: declared
+  description: The Contracts API from LawVu, for contracts.
+  name: LawVu Contracts API
+  phrasing_intents:
+  - id: get-v2-contracts
+    intent: List contracts
+    question: Which contracts exist in my LawVu account?
+  - id: post-v2-contracts
+    intent: Create a contract
+    question: How do I create a new contract from a contract type?
+  - id: get-v2-contracts-contractid
+    intent: Get a contract
+    question: How do I look up one contract by its ID?
+  - id: patch-v2-contracts-contractid
+    intent: Update a contract
+    question: How do I change the owner or expiry of an existing contract?
+  - id: get-v2-contracts-contractid-files-fileid
+    intent: Get a file on a contract
+    question: How do I get the details of one file attached to a contract?
+  - id: get-v2-contracttypes
+    intent: List contract types
+    question: What contract types are available to create contracts from?
+  phrasing_ops: 6
+  slug: lawvu-contracts-api
+artifact_total: 78
 asyncapis:
 - description: ''
   name: Lawvu Webhooks
@@ -177,6 +290,63 @@ collections:
   name: LawVu Account Auth WebhookSubscriptions API
   slug: open-lawvu-webhooksubscriptions-api
 common:
+- group: operate
+  href: https://artifacts.apis.io/lawvu/rate-limits/lawvu-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/lawvu-rate-limits.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://lawvu.com/getting-started/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://api-docs.lawvu.com/
+- group: commercial
+  href: https://artifacts.apis.io/lawvu/finops/lawvu-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/lawvu-finops.yml
+- group: design
+  href: https://artifacts.apis.io/lawvu/rules/lawvu-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/lawvu-rules.yml
+- group: design
+  href: https://artifacts.apis.io/lawvu/json-ld/lawvu-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/lawvu-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/lawvu/vocabulary/lawvu-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/lawvu-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/lawvu/a2a/lawvu-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/lawvu-a2a.yml
+- group: other
+  href: https://artifacts.apis.io/lawvu/hosts/lawvu-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/lawvu-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/lawvu/integrations/lawvu-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/lawvu-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/lawvu/vendors/lawvu-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/lawvu-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://lawvu.com/news/
 - group: commercial
   href: https://artifacts.apis.io/lawvu/plans/lawvu-plans-pricing.yml
   title: ''
@@ -206,16 +376,8 @@ common:
   url: https://developer.lawvu.com/
 - group: docs
   title: ''
-  type: Documentation
-  url: https://api-docs.lawvu.com/docs
-- group: docs
-  title: ''
   type: APIReference
   url: https://api-docs.lawvu.com/new-api/lawvuapi.openapi
-- group: start
-  title: ''
-  type: GettingStarted
-  url: https://api-docs.lawvu.com/docs
 - group: start
   title: ''
   type: SignUp
@@ -301,11 +463,6 @@ common:
   title: ''
   type: Sandbox
   url: sandbox/lawvu-sandbox.yml
-- group: build
-  href: https://artifacts.apis.io/lawvu/packages/lawvu-packages.yml
-  title: ''
-  type: Packages
-  url: packages/lawvu-packages.yml
 - group: design
   href: https://artifacts.apis.io/lawvu/data-model/lawvu-data-model.yml
   title: ''
@@ -400,6 +557,99 @@ finops:
   slug: lawvu-finops
   template: true
 image: https://lawvu.com/wp-content/uploads/2023/09/cropped-fav-icon-192x192.png
+json_schemas:
+- name: BillingRecipient
+  property_count: 10
+  slug: lawvu-billing-recipient
+- name: Contract
+  property_count: 12
+  slug: lawvu-contract
+- name: ContractTypeCollectionResponse
+  property_count: 1
+  slug: lawvu-contract-type-collection-response
+- name: CreateContract
+  property_count: 9
+  slug: lawvu-create-contract
+- name: CreateFieldOption
+  property_count: 2
+  slug: lawvu-create-field-option
+- name: CreateFolder
+  property_count: 3
+  slug: lawvu-create-folder
+- name: CreateMatter
+  property_count: 8
+  slug: lawvu-create-matter
+- name: CreatedContract
+  property_count: 1
+  slug: lawvu-created-contract
+- name: CreatedFieldOption
+  property_count: 1
+  slug: lawvu-created-field-option
+- name: CreatedMatter
+  property_count: 1
+  slug: lawvu-created-matter
+- name: FieldCollectionResponse
+  property_count: 1
+  slug: lawvu-field-collection-response
+- name: FieldOptionCollectionResponse
+  property_count: 1
+  slug: lawvu-field-option-collection-response
+- name: FieldOption
+  property_count: 3
+  slug: lawvu-field-option
+- name: FileCollectionResponse
+  property_count: 1
+  slug: lawvu-file-collection-response
+- name: File
+  property_count: 12
+  slug: lawvu-file
+- name: InvoiceDataSourceResult
+  property_count: 2
+  slug: lawvu-invoice-data-source-result
+- name: Matter
+  property_count: 12
+  slug: lawvu-matter
+- name: MatterTypeCollectionResponse
+  property_count: 1
+  slug: lawvu-matter-type-collection-response
+- name: OperationArray
+  property_count: 0
+  slug: lawvu-operation-array
+- name: TeamCollectionResponse
+  property_count: 1
+  slug: lawvu-team-collection-response
+- name: Team
+  property_count: 5
+  slug: lawvu-team
+- name: UpdateContract
+  property_count: 8
+  slug: lawvu-update-contract
+- name: UpdateFieldOption
+  property_count: 2
+  slug: lawvu-update-field-option
+- name: UpdateFile
+  property_count: 2
+  slug: lawvu-update-file
+- name: UpdateMatter
+  property_count: 8
+  slug: lawvu-update-matter
+- name: UploadFileForm
+  property_count: 4
+  slug: lawvu-upload-file-form
+- name: UploadedFile
+  property_count: 1
+  slug: lawvu-uploaded-file
+- name: UserCollectionResponse
+  property_count: 1
+  slug: lawvu-user-collection-response
+- name: User
+  property_count: 13
+  slug: lawvu-user
+jsonld:
+- class_count: 62
+  name: Lawvu Context
+  property_count: 92
+  slug: lawvu-context
 layout: provider
 mcp_servers:
 - description: Remote MCP server at lawvu.com.
@@ -409,34 +659,38 @@ modified: '2026-07-19'
 name: LawVu
 nav: Providers
 network: true
-overview: 'LawVu publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Contracts API, Fields API, Files API, and 4 more. Tagged areas include Company, Legal, Legal Tech, Legal Operations, and Contract Lifecycle Management.
+overview: 'LawVu publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Fields API, Files API, Invoices API, and 4 more. Tagged areas include Company, Legal, Legal Tech, Legal Operations, and Contract Lifecycle Management.
 
 
-  The LawVu catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The LawVu catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  LawVu''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, engineering blog, pricing, and 39 more developer resources.'
+  LawVu''s developer surface includes getting-started guide, documentation, API reference, signup flow, support, engineering blog, pricing, and 48 more developer resources.'
 plans:
 - name: LawVu Plans Pricing
   plan_count: 3
   slug: lawvu-plans-pricing
-random_paper: 13
+random_paper: 27
+rate_limits:
+- limit_count: 3
+  name: LawVu Rate Limits
+  slug: lawvu-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 102
+  effective_rule_count: 101
   extends:
   - spectral:oas
   name: LawVu API Rules
-  rule_count: 61
+  rule_count: 60
   severity_counts:
-    error: 49
+    error: 48
     hint: 0
     info: 6
     warn: 6
   slug: lawvu-rules
 score:
   band: exemplar
-  composite: 66.7
+  composite: 76.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -451,24 +705,24 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 61.64
+    base: 71.38
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.75
+    uncapped: 76.48
   coverage:
-    artifact_dirs: 39
-    catalog_earned: 53.5
-    catalog_earned_first_party: 12.0
-    catalog_gap: 61.5
+    artifact_dirs: 47
+    catalog_earned: 89.8
+    catalog_earned_first_party: 24.0
+    catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 9.8
   facets:
     access_clarity: 83.0
-    contract_governance: 31.8
-    contract_quality: 60.9
-    developer_ergonomics: 55.4
-    discoverability: 75.0
-    operational_transparency: 57.1
+    contract_governance: 35.6
+    contract_quality: 77.9
+    developer_ergonomics: 58.6
+    discoverability: 81.7
+    operational_transparency: 85.7
   previous_composite: 66.7
   provenance:
     agentic_access: derived
@@ -476,10 +730,10 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 15.8
-      total: 38
+      marker_coverage: 85.7
+      total: 7
     mcp: first-party
-    skills: derived
+    skills: unknown
   regulatory:
     applies: true
     jurisdictions:
@@ -494,9 +748,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 27.8
@@ -517,16 +771,16 @@ security:
 - kind: trust-center
   name: LawVu Trust Center
   slug: lawvu-trust-center
-  summary_line: ISO 27001, SOC 1, SOC 2
+  summary_line: SOC 2, ISO 27001, HIPAA, GDPR
 skill_count: 4
 skills:
-- name: Move a LawVu contract through its lifecycle
+- name: move-a-lawvu-contract-through-its-lifecycle
   slug: lawvu-contract-lifecycle
-- name: Create and track a LawVu matter
+- name: create-and-track-a-lawvu-matter
   slug: lawvu-create-and-track-matter
-- name: Manage LawVu custom fields and their options
+- name: manage-lawvu-custom-fields-and-their-options
   slug: lawvu-manage-fields-and-options
-- name: Subscribe to LawVu events
+- name: subscribe-to-lawvu-events
   slug: lawvu-subscribe-to-events
 slug: lawvu
 tags:

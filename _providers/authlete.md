@@ -1,27 +1,29 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
-  label: Freemium (free trial) · Self-serve signup
+  label: Paid (free trial) · Self-serve signup
   onboarding: self-serve
-  pricing: freemium
+  pricing: paid
   public: false
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: true
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,16 +38,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
-    pagination_ratio: na
+    oss_agent_tooling: na
+    pagination_ratio: partial
     protected_resource_metadata: false
-    rate_limit_signal: false
+    rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.4
-  scored_at: '2026-11-28'
+  score: 42.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 63
   human_in_the_loop: 1
@@ -53,115 +56,368 @@ agentic_access:
   operation_count: 86
   slug: authlete-agentic-access
   summary_line: 86 operations · 63 acting · 1 human-in-the-loop
-api_count: 1
+api_count: 2
 apis:
+- baseURL: https://us.authlete.com
+  baseurl_source: declared
+  description: API endpoints for retrieving audit logs, hosted on the Authlete IdP server.
+  name: Authlete Audit Logs API
+  slug: authlete-audit-logs-api
 - baseURL: https://us.authlete.com
   baseurl_source: declared
   description: API endpoints for implementing OAuth 2.0 Authorization Endpoint.
   name: Authlete Authorization Endpoint API
+  phrasing_intents:
+  - id: auth_authorization_api
+    intent: Process an OAuth 2.0 authorization request
+    question: How does the authorization server parse an OAuth 2.0 authorization request?
+  - id: auth_authorization_fail_api
+    intent: Fail an authorization request with a reason
+    question: How do I reject an OAuth 2.0 authorization request with a custom error?
+  - id: auth_authorization_issue_api
+    intent: Issue an authorization response after consent
+    question: How does the authorization server issue tokens after the user consents?
+  - id: getAuthorizationTicketInfo
+    intent: Get information about an authorization ticket
+    question: What details were recorded on an authorization request ticket?
+  - id: updateAuthorizationTicket
+    intent: Update an authorization ticket
+    question: Can I change the information stored on an authorization request ticket?
+  phrasing_ops: 5
   slug: authlete-authorization-endpoint-api
+- baseURL: https://us.authlete.com
+  baseurl_source: declared
+  description: The Back-Channel Logout API from Authlete, for back-channel logout.
+  name: Authlete Back-Channel Logout API
+  slug: authlete-back-channel-logout-api
 - baseURL: https://us.authlete.com
   baseurl_source: declared
   description: API endpoints for implementing Client-Initiated Backchannel Authentication (CIBA).
   name: Authlete CIBA API
+  phrasing_intents:
+  - id: backchannel_authentication_api
+    intent: Process a backchannel authentication request
+    question: How does an authorization server parse a backchannel authentication request from a client?
+  - id: backchannel_authentication_issue_api
+    intent: Issue a backchannel authentication response
+    question: How do I return the auth_req_id to a client that sent a backchannel authentication request?
+  - id: backchannel_authentication_fail_api
+    intent: Fail a backchannel authentication request
+    question: How do I reject a backchannel authentication request with a reason?
+  - id: backchannel_authentication_complete_api
+    intent: Complete a backchannel authentication response
+    question: What does the authorization server say after the user approves a backchannel login?
+  phrasing_ops: 4
   slug: authlete-ciba-api
 - baseURL: https://us.authlete.com
   baseurl_source: declared
   description: API endpoints for managing OAuth clients, including creation, update, and deletion of clients.
   name: Authlete Client Management API
+  phrasing_intents:
+  - id: client_get_api
+    intent: Get a client
+    question: How do I look up one client application by its ID?
+  - id: client_get_list_api
+    intent: List clients on a service
+    question: Which client applications exist on a service?
+  - id: client_create_api
+    intent: Create a client application
+    question: How do I register a new OAuth client application?
+  - id: client_update_api
+    intent: Update a client application's metadata
+    question: Can I change the redirect URIs or grant types of an OAuth client?
+  - id: client_delete_api
+    intent: Delete a client application
+    question: How do I remove a client application from my service?
+  - id: client_flag_update_api
+    intent: Lock or unlock a client
+    question: Can I temporarily lock a client so it can't issue tokens?
+  - id: client_secret_refresh_api
+    intent: Rotate a client's secret
+    question: How do I rotate the client secret of a registered client?
+  - id: client_secret_update_api
+    intent: Set a client's secret to a custom value
+    question: Can I supply my own client secret instead of letting Authlete generate it?
+  phrasing_ops: 24
   slug: authlete-client-management-api
 - baseURL: https://us.authlete.com
   baseurl_source: declared
   description: API endpoints for implementing OAuth 2.0 Device Flow
   name: Authlete Device Flow API
+  phrasing_intents:
+  - id: device_authorization_api
+    intent: Start a device authorization request
+    question: How do I begin the device flow when the user is on a device without a keyboard?
+  - id: device_verification_api
+    intent: Look up a user code
+    question: What does the device know once the user enters their user code?
+  - id: device_complete_api
+    intent: Complete the device authorization
+    question: How do I tell the authorization server whether the user approved the device flow?
+  phrasing_ops: 3
   slug: authlete-device-flow-api
 - baseURL: https://us.authlete.com
   baseurl_source: declared
   description: API endpoints for implementing OAuth 2.0 Dynamic Client Registration.
   name: Authlete Dynamic Client Registration API
+  phrasing_intents:
+  - id: client_registration_api
+    intent: Register a dynamically registered client
+    question: How do I register a new OAuth client through dynamic client registration?
+  - id: client_registration_get_api
+    intent: Get a dynamically registered client
+    question: How do I look up a client I registered dynamically?
+  - id: client_registration_update_api
+    intent: Update a dynamically registered client
+    question: How do I change the redirect URIs of a client I registered dynamically?
+  - id: client_registration_delete_api
+    intent: Delete a dynamically registered client
+    question: How do I unregister a client I registered dynamically?
+  phrasing_ops: 4
   slug: authlete-dynamic-client-registration-api
 - baseURL: https://us.authlete.com
   baseurl_source: declared
   description: API endpoints for implementing OpenID Federation using Authlete.
   name: Authlete Federation Endpoint API
+  phrasing_intents:
+  - id: federation_configuration_api
+    intent: Get a service's federation configuration
+    question: What federation configuration does a service use?
+  - id: federation_registration_api
+    intent: Register a relying party in the federation
+    question: How do I register a relying party with an entity statement?
+  phrasing_ops: 2
   slug: authlete-federation-endpoint-api
 - baseURL: https://us.authlete.com
   baseurl_source: declared
   description: API endpoint for implementing OAuth 2.0 grants, including grant management actions like updating and revoking grants.
   name: Authlete Grant Management Endpoint API
+  phrasing_intents:
+  - id: grant_m_api
+    intent: Process a grant management request
+    question: How does a device authorization grant get processed?
+  phrasing_ops: 1
   slug: authlete-grant-management-endpoint-api
 - baseURL: https://us.authlete.com
   baseurl_source: declared
   description: API endpoints for managing hardware security keys (HSK).
   name: Authlete Hardware Security Key API
+  phrasing_intents:
+  - id: hsk_create_api
+    intent: Create a hardware security key
+    question: How do I create a hardware security key on my service?
+  - id: hsk_delete_api
+    intent: Delete a hardware security key
+    question: How do I delete a hardware security key from my service?
+  - id: hsk_get_api
+    intent: Get a hardware security key
+    question: How do I look up one hardware security key by its handle?
+  - id: hsk_get_list_api
+    intent: List hardware security keys
+    question: Which hardware security keys are registered on my service?
+  phrasing_ops: 4
   slug: authlete-hardware-security-key-api
 - baseURL: https://us.authlete.com
   baseurl_source: declared
   description: API endpoints for implementing OAuth 2.0 Introspection Endpoint.
   name: Authlete Introspection Endpoint API
+  phrasing_intents:
+  - id: auth_introspection_api
+    intent: Introspect an access token
+    question: How do I check whether an access token is valid and what scopes it has?
+  - id: auth_introspection_standard_api
+    intent: Introspect a token per RFC 7662
+    question: How do I implement an introspection endpoint that complies with RFC 7662?
+  phrasing_ops: 2
   slug: authlete-introspection-endpoint-api
 - baseURL: https://us.authlete.com
   baseurl_source: declared
   description: API endpoints for JOSE objects.
   name: Authlete Jose Object API
+  phrasing_intents:
+  - id: jose_verify_api
+    intent: Verify a JOSE object
+    question: How do I verify a JWT or JWE object?
+  phrasing_ops: 1
   slug: authlete-jose-object-api
 - baseURL: https://us.authlete.com
   baseurl_source: declared
   description: API endpoints for to generate JSON Web Key Set (JWKS) for a service.
   name: Authlete JWK Set Endpoint API
+  phrasing_intents:
+  - id: service_jwks_get_api
+    intent: Get a service's JWK Set
+    question: Where can client applications get the public keys a service uses to sign tokens?
+  phrasing_ops: 1
   slug: authlete-jwk-set-endpoint-api
 - baseURL: https://us.authlete.com
   baseurl_source: declared
-  description: The Lifecycle API from Authlete — 1 operation(s) for lifecycle.
+  description: The Lifecycle API from Authlete, for lifecycle.
   name: Authlete Lifecycle API
+  phrasing_intents:
+  - id: getApiLifecycleHealthcheck
+    intent: Check the server's health
+    question: Is the Authlete server up and responding?
+  phrasing_ops: 1
   slug: authlete-lifecycle-api
 - baseURL: https://us.authlete.com
   baseurl_source: declared
   description: API endpoints for Native SSO
   name: Authlete Native SSO API
+  phrasing_intents:
+  - id: native_sso_api
+    intent: Issue an ID token for native SSO
+    question: How does a mobile app get an ID token when the token endpoint returns NATIVE_SSO?
+  - id: native_sso_logout_api
+    intent: Log a user out of all apps via native SSO
+    question: How do I log a user out of every app at once with native SSO?
+  phrasing_ops: 2
   slug: authlete-native-sso-api
 - baseURL: https://us.authlete.com
   baseurl_source: declared
   description: API endpoints for implementing OAuth 2.0 Pushed Authorization Requests (PAR).
   name: Authlete Pushed Authorization Endpoint API
+  phrasing_intents:
+  - id: pushed_auth_req_api
+    intent: Create a pushed authorization request
+    question: How does an authorization server create a pushed authorization request for a client?
+  phrasing_ops: 1
   slug: authlete-pushed-authorization-endpoint-api
 - baseURL: https://us.authlete.com
   baseurl_source: declared
   description: API endpoint for implementing OAuth 2.0 Revocation Endpoint.
   name: Authlete Revocation Endpoint API
+  phrasing_intents:
+  - id: auth_revocation_api
+    intent: Revoke an access or refresh token
+    question: How do I revoke an access token through the authorization server?
+  phrasing_ops: 1
   slug: authlete-revocation-endpoint-api
 - baseURL: https://us.authlete.com
   baseurl_source: declared
   description: API endpoints for managing services, including creation, update, and deletion of services.
   name: Authlete Service Management API
+  phrasing_intents:
+  - id: service_get_api
+    intent: Get a service
+    question: How do I look up one service by its ID?
+  - id: service_get_list_api
+    intent: List services
+    question: Which services exist on my Authlete instance?
+  - id: service_create_api
+    intent: Create an OAuth 2.0 and OpenID Connect service
+    question: How do I register a new OAuth service with Authlete?
+  - id: service_update_api
+    intent: Update an OAuth service
+    question: How do I change the issuer URL of an OAuth service?
+  - id: service_delete_api
+    intent: Delete a service
+    question: How do I delete a service I no longer use?
+  - id: service_configuration_api
+    intent: Get a service's OpenID Connect configuration
+    question: Where can I get the OpenID Connect discovery document for a service?
+  phrasing_ops: 6
   slug: authlete-service-management-api
 - baseURL: https://us.authlete.com
   baseurl_source: declared
   description: API endpoints for implementing OAuth 2.0 Token Endpoint.
   name: Authlete Token Endpoint API
+  phrasing_intents:
+  - id: auth_token_api
+    intent: Parse and validate an OAuth 2.0 token request
+    question: How does an authorization server parse the parameters of a client's token request?
+  - id: auth_token_fail_api
+    intent: Fail a token request with an error response
+    question: How do I return an error response to a client that sent a bad token request?
+  - id: auth_token_issue_api
+    intent: Issue a successful token response
+    question: How do I issue an access token and refresh token to a client?
+  - id: idtoken_reissue_api
+    intent: Reissue an ID token with a new access token
+    question: How do I issue a new ID token along with a new access token?
+  phrasing_ops: 4
   slug: authlete-token-endpoint-api
 - baseURL: https://us.authlete.com
   baseurl_source: declared
   description: API endpoints for various token related operations, including creating, revoking and deleting access_tokens with specified scopes.
   name: Authlete Token Operations API
+  phrasing_intents:
+  - id: auth_token_get_list_api
+    intent: List issued access tokens
+    question: Which access tokens has my service issued?
+  - id: auth_token_create_api
+    intent: Create an access token
+    question: How do I issue a new access token for a user?
+  - id: auth_token_update_api
+    intent: Update an access token
+    question: Can I extend the expiry of an existing access token?
+  - id: auth_token_delete_api
+    intent: Delete an access token
+    question: How do I delete an access token by its identifier?
+  - id: auth_token_revoke_api
+    intent: Revoke an access token
+    question: How do I revoke an access token so it can no longer be used?
+  phrasing_ops: 5
   slug: authlete-token-operations-api
 - baseURL: https://us.authlete.com
   baseurl_source: declared
   description: API endpoints for implementing OpenID Connect UserInfo Endpoint.
   name: Authlete UserInfo Endpoint API
+  phrasing_intents:
+  - id: auth_userinfo_api
+    intent: Process a user info request
+    question: How does Authlete verify a client's userinfo request?
+  - id: auth_userinfo_issue_api
+    intent: Issue a user info response
+    question: How do I generate an ID token from a userinfo request?
+  phrasing_ops: 2
   slug: authlete-userinfo-endpoint-api
 - baseURL: https://us.authlete.com
   baseurl_source: declared
   conformant_ops: 1
   description: API endpoints for various utility operations.
   name: Authlete Utility Endpoints API
+  phrasing_intents:
+  - id: info_api
+    intent: Get server version and enabled features
+    question: Which version of the Authlete server is running?
+  - id: misc_echo_api
+    intent: Echo path parameters back
+    question: Can I test how path parameters are returned by echoing them?
+  phrasing_ops: 2
   slug: authlete-utility-endpoints-api
 - baseURL: https://us.authlete.com
   baseurl_source: declared
   description: API endpoints for implementing and running a Verifiable Credential Issuer (VCI).
   name: Authlete Verifiable Credential Issuer API
+  phrasing_intents:
+  - id: vci_metadata_api
+    intent: Get verifiable credential issuer metadata
+    question: Where can I get the issuer metadata for verifiable credentials?
+  - id: vci_jwtissuer_api
+    intent: Get JWT issuer information for VCI
+    question: What JWT issuer information does the verifiable credential issuer publish?
+  - id: vci_jwks_api
+    intent: Get the JSON Web Key Set for VCI
+    question: Where do I find the public keys for verifying verifiable credential signatures?
+  - id: vci_offer_create_api
+    intent: Create a verifiable credential offer
+    question: How do I issue a verifiable credential offer to a holder?
+  - id: vci_offer_info_api
+    intent: Get information about a credential offer
+    question: What state is a verifiable credential offer in?
+  - id: vci_single_parse_api
+    intent: Parse a single verifiable credential
+    question: How do I validate one verifiable credential from a holder?
+  - id: vci_single_issue_api
+    intent: Issue a single verifiable credential
+    question: How do I issue one verifiable credential to a holder?
+  - id: vci_batch_parse_api
+    intent: Parse multiple verifiable credentials in batch
+    question: Can I validate a batch of verifiable credentials at once?
+  phrasing_ops: 11
   slug: authlete-verifiable-credential-issuer-api
-artifact_total: 53
+artifact_total: 63
 collections:
 - collection_type: open
   name: Authlete Authorization Endpoint API
@@ -227,6 +483,64 @@ collections:
   name: Authlete Authorization Endpoint Verifiable Credential Issuer API
   slug: open-authlete-verifiable-credential-issuer-api
 common:
+- group: commercial
+  href: https://artifacts.apis.io/authlete/finops/authlete-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/authlete-finops.yml
+- group: operate
+  href: https://artifacts.apis.io/authlete/rate-limits/authlete-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/authlete-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/authlete/rules/authlete-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/authlete-rules.yml
+- group: design
+  href: https://artifacts.apis.io/authlete/json-ld/authlete-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/authlete-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/authlete/vocabulary/authlete-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/authlete-vocabulary.yml
+- group: operate
+  href: https://artifacts.apis.io/authlete/changelog/authlete-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/authlete-changelog.yml
+- group: other
+  href: https://artifacts.apis.io/authlete/a2a/authlete-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/authlete-a2a.yml
+- group: other
+  href: https://artifacts.apis.io/authlete/hosts/authlete-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/authlete-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/authlete/integrations/authlete-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/authlete-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/authlete/vendors/authlete-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/authlete-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.authlete.com/news/20190514-mdi
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.authlete.com/team/ali-adnan
 - group: commercial
   href: https://artifacts.apis.io/authlete/plans/authlete-plans-pricing.yml
   title: ''
@@ -416,6 +730,10 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/authlete-eligibility.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/authlete/authlete-skills
 created: '2026-07-17'
 description: Authlete is an API-first OAuth 2.0 and OpenID Connect backend service that provides a headless authorization-server engine. It handles the OAuth/OIDC protocol logic and token management so organizations can stand up standards-compliant authorization servers and verifiable-credential issuers without building the protocol layer themselves. Authlete separates the Management APIs (configure services and clients) from the Runtime APIs (power authorization, token, introspection, CIBA, device-flow, federation, and OID4VCI endpoints), and offers managed shared cloud, dedicated cloud, and self-managed deployment across US, Japan, Europe, and Brazil regional clusters. It supports advanced profiles including FAPI / FAPI 2.0, CIBA, PAR, Grant Management, OpenID Federation, Native SSO, and OpenID for Verifiable Credential Issuance, plus regional open-banking standards (Brazil Open Banking, Australia CDR). Backed by 500 Global.
 finops:
@@ -427,18 +745,42 @@ finops:
   slug: authlete-finops
   template: false
 image: https://avatars.githubusercontent.com/u/8684109?v=4
+json_schemas:
+- name: authorization_response
+  property_count: 40
+  slug: authlete-authorization-response
+- name: backchannel_authentication_response
+  property_count: 37
+  slug: authlete-backchannel-authentication-response
+- name: client
+  property_count: 109
+  slug: authlete-client
+- name: service
+  property_count: 199
+  slug: authlete-service
+- name: token_create_request
+  property_count: 23
+  slug: authlete-token-create-request
+- name: token_response
+  property_count: 53
+  slug: authlete-token-response
+jsonld:
+- class_count: 120
+  name: Authlete Context
+  property_count: 308
+  slug: authlete-context
 layout: provider
 modified: '2026-07-18'
 name: Authlete
 nav: Providers
 network: true
-overview: 'Authlete publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Authorization Endpoint API, CIBA API, Client Management API, and 18 more. Tagged areas include Company, OAuth, OpenID Connect, Authentication, and Authorization.
+overview: 'Authlete publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Audit Logs API, Authorization Endpoint API, Back-Channel Logout API, and 20 more. Tagged areas include Company, OAuth, OpenID Connect, Authentication, and Authorization.
 
 
-  The Authlete catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Authlete catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Authlete''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 34 more developer resources.'
+  Authlete''s developer surface includes changelog, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 47 more developer resources.'
 plans:
 - name: Authlete Plans Pricing
   plan_count: 4
@@ -446,7 +788,11 @@ plans:
 - name: Authlete Price Estimates
   plan_count: 0
   slug: authlete-price-estimates
-random_paper: 2
+random_paper: 20
+rate_limits:
+- limit_count: 6
+  name: Authlete Rate Limits
+  slug: authlete-rate-limits
 rules:
 - authorship: generated
   effective_rule_count: 107
@@ -455,14 +801,14 @@ rules:
   name: Authlete API Rules
   rule_count: 66
   severity_counts:
-    error: 48
+    error: 46
     hint: 0
     info: 1
-    warn: 17
+    warn: 19
   slug: authlete-rules
 score:
-  band: strong
-  composite: 61.5
+  band: exemplar
+  composite: 70.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -477,24 +823,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 59.96
+    base: 69.03
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.55
+    uncapped: 70.62
   coverage:
-    artifact_dirs: 39
-    catalog_earned: 56.5
-    catalog_earned_first_party: 12.0
-    catalog_gap: 58.5
+    artifact_dirs: 47
+    catalog_earned: 89.8
+    catalog_earned_first_party: 24.0
+    catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 9.1
   facets:
     access_clarity: 68.1
-    contract_governance: 18.2
-    contract_quality: 61.6
-    developer_ergonomics: 68.5
-    discoverability: 73.2
-    operational_transparency: 59.5
+    contract_governance: 22.0
+    contract_quality: 75.5
+    developer_ergonomics: 73.8
+    discoverability: 76.8
+    operational_transparency: 88.1
   previous_composite: 61.5
   provenance:
     agentic_access: derived
@@ -502,8 +848,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 100.0
-      total: 21
+      marker_coverage: 82.6
+      total: 23
     mcp: derived
     skills: derived
   regulatory:
@@ -512,9 +858,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -527,18 +873,18 @@ security:
 - kind: domain-security
   name: Authlete Domain Security
   slug: authlete-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Authlete Vulnerability Disclosure
   slug: authlete-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 3
 skills:
-- name: Drive an authorization-code flow at the runtime endpoints
+- name: drive-an-authorization-code-flow-at-the-runtime-endpoints
   slug: authlete-authorization-code-flow
-- name: Issue a verifiable credential (OID4VCI)
+- name: issue-a-verifiable-credential-oid4vci
   slug: authlete-issue-verifiable-credential
-- name: Provision a service and register a client
+- name: provision-a-service-and-register-a-client
   slug: authlete-provision-service-and-client
 slug: authlete
 tags:

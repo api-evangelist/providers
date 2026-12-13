@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.7
-  scored_at: '2026-11-28'
+  score: 49.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 0
@@ -111,6 +113,11 @@ collections:
   name: HTML/CSS to Image API
   slug: open-htmlcsstoimage
 common:
+- group: other
+  href: https://artifacts.apis.io/htmlcsstoimage/capabilities/htmlcsstoimage-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/htmlcsstoimage-capability-edges.yml
 - group: company
   title: ''
   type: Blog
@@ -165,6 +172,10 @@ common:
   title: ''
   type: FinOps
   url: finops/htmlcsstoimage-finops.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/htmlcsstoimage/agent-plugins
 created: '2026-06-20'
 description: HTML/CSS to Image (HCTI) is a REST API that renders HTML, CSS, and JavaScript into high quality images (PNG, JPG, WebP, PDF). Send markup or a URL to the API and receive a permanent, hosted image URL. It supports reusable templates with variable substitution and HMAC-signed URLs for generating images from a simple GET request.
 finops:
@@ -187,12 +198,12 @@ overview: 'HTML/CSS to Image publishes 1 API contract, indexed on the [APIs.io](
   The HTML/CSS to Image catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  HTML/CSS to Image''s developer surface includes engineering blog, authentication, documentation, and 9 more developer resources.'
+  HTML/CSS to Image''s developer surface includes engineering blog, authentication, documentation, and 11 more developer resources.'
 plans:
 - name: HTML/CSS to Image Plans Pricing
   plan_count: 12
   slug: htmlcsstoimage-plans-pricing
-random_paper: 0
+random_paper: 24
 rate_limits:
 - limit_count: 3
   name: HTML/CSS to Image Rate Limits
@@ -212,7 +223,7 @@ rules:
   slug: htmlcsstoimage-rules
 score:
   band: thin
-  composite: 31.5
+  composite: 33.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -227,22 +238,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 34.0
+    base: 35.62
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.49
+    uncapped: 33.11
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.6
   facets:
     access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 63.2
-    developer_ergonomics: 32.1
+    contract_quality: 65.2
+    developer_ergonomics: 37.7
     discoverability: 73.2
     operational_transparency: 11.9
   previous_composite: 31.5
@@ -251,16 +262,16 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 66.7
-      total: 12
+      marker_coverage: 100.0
+      total: 8
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 5.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

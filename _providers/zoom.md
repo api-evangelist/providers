@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 57.4
-  scored_at: '2026-11-28'
+  score: 56.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 106
   human_in_the_loop: 0
@@ -978,6 +980,38 @@ common:
   title: ''
   type: DataLicense
   url: data-license/zoom-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/zoom/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/zoom/zoom-plugin-claude
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/zoom/zoom-plugin-codex
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/zoom/zoom-mcp-plugin-for-claude
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/zoom/zoom-workflows-plugin-claude
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/zoom/zoom-zra-plugin-codex
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/zoom/slack-to-zoom
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://zoom.us/.well-known/agent-skills/index.json
 created: '2024-04-14'
 description: Zoom is a communications platform that allows users to connect with video, audio, phone, and chat. The Zoom API provides programmatic access to Zoom's core features including meetings, webinars, recordings, users, and more.
 examples:
@@ -1265,12 +1299,12 @@ overview: 'Zoom publishes 12 API contracts, indexed on the [APIs.io](https://api
   The Zoom catalog on APIs.io includes 1 event-driven AsyncAPI specification, 2 JSON-LD contexts, and 3 Spectral governance rulesets.
 
 
-  Zoom''s developer surface includes authentication, getting-started guide, changelog, support, developer portal, documentation, engineering blog, and 52 more developer resources.'
+  Zoom''s developer surface includes authentication, getting-started guide, changelog, support, developer portal, documentation, engineering blog, and 60 more developer resources.'
 plans:
 - name: Zoom Plans Pricing
   plan_count: 4
   slug: zoom-plans-pricing
-random_paper: 11
+random_paper: 5
 rate_limits:
 - limit_count: 5
   name: Zoom Rate Limits
@@ -1318,7 +1352,7 @@ scopes:
   summary_line: 19 scopes · authorizationCode
 score:
   band: strong
-  composite: 57.1
+  composite: 56.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1333,22 +1367,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 54.04
+    base: 53.74
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.1
+    uncapped: 56.8
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 40
     catalog_earned: 67.5
     catalog_earned_first_party: 0.0
     catalog_gap: 47.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 48.9
     contract_governance: 13.6
     contract_quality: 68.1
-    developer_ergonomics: 64.8
+    developer_ergonomics: 63.3
     discoverability: 80.0
     operational_transparency: 35.7
   previous_composite: 57.1
@@ -1366,8 +1400,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

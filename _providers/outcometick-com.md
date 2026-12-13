@@ -15,10 +15,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 40.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
@@ -79,6 +81,11 @@ apis:
   slug: outcometick-com-smart-money-api
 artifact_total: 18
 common:
+- group: other
+  href: https://artifacts.apis.io/outcometick-com/capabilities/outcometick-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/outcometick-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/outcometick-com/agentic-access/outcometick-com-agentic-access.yml
   title: ''
@@ -217,8 +224,8 @@ overview: 'Outcometick publishes 1 API contract, indexed on the [APIs.io](https:
   The Outcometick catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Outcometick''s developer surface includes CLI, authentication, changelog, API reference, and 17 more developer resources.'
-random_paper: 21
+  Outcometick''s developer surface includes CLI, authentication, changelog, API reference, and 18 more developer resources.'
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 104
@@ -234,7 +241,7 @@ rules:
   slug: outcometick-com-rules
 score:
   band: thin
-  composite: 36.7
+  composite: 37.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -249,22 +256,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 37.85
+    base: 38.15
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.69
+    uncapped: 36.99
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
     access_clarity: 17.0
     contract_governance: 22.0
     contract_quality: 66.0
-    developer_ergonomics: 35.1
+    developer_ergonomics: 36.6
     discoverability: 64.3
     operational_transparency: 14.3
   needs_work:
@@ -290,8 +297,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 17.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

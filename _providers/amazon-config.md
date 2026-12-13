@@ -20,6 +20,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.0
-  scored_at: '2026-11-28'
+  score: 36.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 74
   human_in_the_loop: 1
@@ -57,16 +59,82 @@ apis:
   baseurl_source: declared
   description: The AWS Config API from Amazon Config — 92 operation(s) for aws config.
   name: Amazon Config AWS Config API
+  phrasing_intents:
+  - id: BatchGetAggregateResourceConfig
+    intent: Get aggregated configuration of resources
+    question: How do I get the current configuration of resources across my Config aggregator?
+  - id: GetAggregateResourceConfig
+    intent: Get aggregated config of one resource
+    question: What is the current configuration of a specific resource in my aggregator?
+  - id: BatchGetResourceConfig
+    intent: Get current config of resources
+    question: How do I get the current configuration of several resources in my account?
+  - id: DeleteResourceConfig
+    intent: Record a deleted custom resource's config
+    question: How do I record that a custom resource was deleted?
+  - id: PutResourceConfig
+    intent: Record custom resource configuration
+    question: How do I record the configuration state of a custom resource?
+  - id: DeleteAggregationAuthorization
+    intent: Revoke an aggregator authorization
+    question: How do I stop an account from aggregating data into my aggregator?
+  - id: DescribeAggregationAuthorizations
+    intent: List aggregation authorizations
+    question: Which accounts and regions are authorized to aggregate data into my aggregator?
+  - id: PutAggregationAuthorization
+    intent: Authorize an account to aggregate data
+    question: How do I let another account collect aggregated data into my aggregator?
+  phrasing_ops: 92
   slug: amazon-config-aws-config-api
 - baseURL: https://config.amazonaws.com
   baseurl_source: declared
   description: The Config Connector API from Amazon Config — 4 operation(s) for config connector.
   name: Amazon Config Config Connector API
+  phrasing_intents:
+  - id: DeleteConnector
+    intent: Delete a Config Connector
+    question: How do I remove a connector that Config no longer needs?
+  - id: GetConnector
+    intent: Get a Config Connector
+    question: What are the details of a Config Connector?
+  - id: ListConnectors
+    intent: List Config Connectors
+    question: Which connectors are configured in my account?
+  - id: PutConnector
+    intent: Create a Config Connector
+    question: How do I connect a third-party cloud provider to Config?
+  phrasing_ops: 4
   slug: amazon-config-connector-api
 - baseURL: https://config.amazonaws.com
   baseurl_source: declared
   description: The Config Operations API from Amazon Config — 6 operation(s) for config operations.
   name: Amazon Config Config Operations API
+  phrasing_intents:
+  - id: DeliverConfigSnapshot
+    intent: Send a configuration snapshot to S3
+    question: How do I push the current configuration state to my S3 bucket?
+  - id: SelectAggregateResourceConfig
+    intent: Query aggregated resource config across accounts
+    question: How do I query configuration state across all my accounts and regions?
+  - id: SelectResourceConfig
+    intent: Query resource configuration in a single account
+    question: How do I find the configuration of a resource in my current account?
+  - id: AssociateResourceTypes
+    intent: Record additional resource types
+    question: How do I start recording a new resource type with a configuration recorder?
+  - id: DisassociateResourceTypes
+    intent: Stop recording resource types
+    question: How do I stop recording certain resource types?
+  - id: ListConfigurationRecorders
+    intent: List configuration recorders
+    question: Which configuration recorders are set up in my account?
+  - id: DeleteServiceLinkedConfigurationRecorder
+    intent: Delete a service-linked recorder
+    question: How do I delete a service-linked configuration recorder?
+  - id: PutServiceLinkedConfigurationRecorder
+    intent: Create a service-linked recorder
+    question: How do I create a configuration recorder linked to a service?
+  phrasing_ops: 9
   slug: amazon-config-operations-api
 artifact_total: 1361
 collections:
@@ -4367,7 +4435,7 @@ plans:
 - name: Amazon Config Plans Pricing
   plan_count: 4
   slug: amazon-config-plans-pricing
-random_paper: 21
+random_paper: 5
 rate_limits:
 - limit_count: 8
   name: Amazon Config Rate Limits
@@ -4410,7 +4478,7 @@ rules:
   slug: amazon-config-spectral-rules
 score:
   band: exemplar
-  composite: 79.1
+  composite: 79.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -4425,9 +4493,9 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 75.63
+    base: 76.16
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 79.07
+    uncapped: 79.59
   coverage:
     artifact_dirs: 44
     catalog_earned: 96.0
@@ -4435,12 +4503,12 @@ score:
     catalog_gap: 19.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
     access_clarity: 97.9
     contract_governance: 31.8
-    contract_quality: 79.8
-    developer_ergonomics: 78.6
+    contract_quality: 81.5
+    developer_ergonomics: 79.1
     discoverability: 82.1
     operational_transparency: 64.3
   jurisdiction:
@@ -4455,8 +4523,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 75.0
-      total: 4
+      marker_coverage: 100.0
+      total: 3
     mcp: derived
   regulatory:
     applies: true
@@ -4464,8 +4532,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

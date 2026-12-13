@@ -13,12 +13,14 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 36.9
-  scored_at: '2026-11-28'
+  score: 40.5
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://api.gojinko.com
@@ -194,6 +197,14 @@ common:
   title: ''
   type: Website
   url: https://gojinko.com/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.gojinko.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.gojinko.com/.well-known/skills/index.json
 created: '2026-11-10'
 description: Jinko provides a travel infrastructure platform for personal AI agents, offering real‑time global flight inventory, search, comparison and booking capabilities through a single MCP. The service integrates with various travel providers and supports developers building agent‑centric travel applications. It emphasizes privacy, scalability, and seamless API access for automated travel workflows.
 json_schemas:
@@ -231,7 +242,7 @@ overview: 'Jinko is listed with 1 API on the [APIs.io](https://apis.io/) network
   The Jinko catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Jinko''s developer surface includes CLI, changelog, authentication, signup flow, pricing, engineering blog, API reference, and 23 more developer resources.'
+  Jinko''s developer surface includes CLI, changelog, authentication, signup flow, pricing, engineering blog, API reference, and 25 more developer resources.'
 plans:
 - name: Jinko Plans Pricing
   plan_count: 3
@@ -252,7 +263,7 @@ rules:
   slug: gojinko-com-rules
 score:
   band: developing
-  composite: 49.0
+  composite: 49.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -261,22 +272,22 @@ score:
       mean: 15.1
       score: 18.6
       weight: 0.15
-    base: 48.45
+    base: 48.97
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.97
+    uncapped: 49.49
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 24
     catalog_earned: 72.8
     catalog_earned_first_party: 12.0
     catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
     contract_quality: 36.8
-    developer_ergonomics: 59.5
+    developer_ergonomics: 62.1
     discoverability: 80.4
     operational_transparency: 33.3
   needs_work:
@@ -300,13 +311,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/gojinko-com/gojinko-com-2026-12-08T212741.png
 security:
 - kind: authentication
   name: Jinko Authentication

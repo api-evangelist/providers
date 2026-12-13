@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 33.9
-  scored_at: '2026-11-28'
+  score: 34.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 46
   human_in_the_loop: 0
@@ -60,6 +62,32 @@ apis:
   baseurl_source: declared
   description: Moody's Analytics Data Buffet application program interface enables you to retrieve economic, demographic and financial time series directly from the Data Buffet repository, including international an
   name: Moody's Data Buffet API
+  phrasing_intents:
+  - id: getSeries
+    intent: Get one economic time series by mnemonic
+    question: How do I pull a single economic or financial series by its mnemonic?
+  - id: getMultiSeries
+    intent: Get up to 25 time series at once
+    question: Can I fetch several related economic indicators in one request?
+  - id: Series_GetSeriesAsync
+    intent: Get a series in a Scenario Studio scenario
+    question: How do I read the definition of one series inside a Scenario Studio scenario?
+  - id: Series_EditEquation
+    intent: Edit a series' equation in a scenario
+    question: How do I change the formula behind a series in a Scenario Studio scenario?
+  - id: Series_ChangeLastHistorical
+    intent: Change a series' last historical end point
+    question: How do I extend a series' historical data end point?
+  - id: Series_GetSharedownInfoAsync
+    intent: Get sharedown info for a series
+    question: Who is currently editing a series in a Scenario Studio scenario?
+  - id: Series_CheckoutSharedownAsync
+    intent: Check out a series for editing
+    question: How do I claim a series so I can edit it in a Scenario Studio scenario?
+  - id: Series_CheckIn
+    intent: Release a series back to the scenario
+    question: How do I release a series I was editing back to the scenario?
+  phrasing_ops: 19
   slug: data-buffet-api
 - description: Retrieves expected consumer credit loss forecasts under baseline and stress scenarios. The ECCL API combines customer data, economic data from Moody's Analytics, and consumer credit data for credit ri
   name: Moody's Consumer Credit Loss Forecasts API
@@ -95,76 +123,235 @@ apis:
   baseurl_source: declared
   description: The Audit API from Moody's — 2 operation(s) for audit.
   name: Moody's Audit API
+  phrasing_intents:
+  - id: Audit_AuditProjectAsync
+    intent: List audit records for a project
+    question: What changes were made to a Scenario Studio project?
+  - id: Audit_AuditSizeAsync
+    intent: Count audit records for a project
+    question: How many audit records exist for a project?
+  phrasing_ops: 2
   slug: moodys-audit-api
 - baseURL: https://api.economy.com
   baseurl_source: declared
   description: The DataSeries API from Moody's — 3 operation(s) for dataseries.
   name: Moody's Data Series API
+  phrasing_intents:
+  - id: DataSeries_GetBulkSeriesDataAsync
+    intent: Get many series or expressions at once
+    question: How do I pull several series and expressions from Scenario Studio in one call?
+  - id: DataSeries_GetBulkSeriesDataPostAsync
+    intent: Get data for several series or expressions
+    question: How do I get the values of several Scenario Studio series for a date range?
+  - id: DataSeries_SaveLocalSeriesDataAsync
+    intent: Save local series data for a scenario
+    question: How do I save my own data for a variable in a scenario?
+  - id: DataSeries_ClearLocalAddFactorsAsync
+    intent: Clear add factors on claimed series
+    question: How do I clear the add factors on series I claimed in a scenario?
+  phrasing_ops: 4
   slug: moodys-dataseries-api
 - baseURL: https://api.economy.com
   baseurl_source: declared
   description: The Forecast API from Moody's — 2 operation(s) for forecast.
   name: Moody's Forecast API
+  phrasing_intents:
+  - id: Forecast_ForecastBatch
+    intent: Run a batch of loss forecasts
+    question: How do I forecast loss rates for many assets at once?
+  - id: Forecast_LookUpForecast
+    intent: Look up a loss forecast for a scenario
+    question: What loss forecast does a scenario return?
+  phrasing_ops: 2
   slug: moodys-forecast-api
 - baseURL: https://api.economy.com
   baseurl_source: declared
   description: The Interpolation API from Moody's — 1 operation(s) for interpolation.
   name: Moody's Interpolation API
+  phrasing_intents:
+  - id: Interpolation_GetInterpolationAsync
+    intent: Interpolate annual data to quarterly
+    question: How do I turn my annual data series into quarterly values?
+  phrasing_ops: 1
   slug: moodys-interpolation-api
 - baseURL: https://api.economy.com
   baseurl_source: declared
   description: The Order API from Moody's — 2 operation(s) for order.
   name: Moody's Order API
+  phrasing_intents:
+  - id: Order_GetOrderAsync
+    intent: Get an order in a Scenario Studio project
+    question: What is the status of an order in my Scenario Studio project?
+  - id: Order_GetProjectBuildOrderAsync
+    intent: Check a Scenario Studio project build
+    question: Has my Scenario Studio project finished building?
+  phrasing_ops: 2
   slug: moodys-order-api
 - baseURL: https://api.economy.com
   baseurl_source: declared
   description: The Project API from Moody's — 17 operation(s) for project.
   name: Moody's Project API
+  phrasing_intents:
+  - id: Project_GetListAsync
+    intent: List my Scenario Studio projects
+    question: Which Scenario Studio projects do I have access to?
+  - id: Project_GetProjectAsync
+    intent: Get a Scenario Studio project
+    question: What are the details of one Scenario Studio project?
+  - id: Project_DeleteAsync
+    intent: Delete a Scenario Studio project
+    question: How do I delete a Scenario Studio project?
+  - id: Project_BuildAsync
+    intent: Build a Scenario Studio project
+    question: How do I kick off a build of a Scenario Studio project?
+  - id: Project_GetCheckpointsAsync
+    intent: List checkpoints for a scenario
+    question: What checkpoints exist for a scenario in my project?
+  - id: Project_UpsertContributorsAsync
+    intent: Add contributors to a project
+    question: How do I add an admin or editor to a Scenario Studio project?
+  - id: Project_GeoListAsync
+    intent: List geographies in a project
+    question: Which geographies are in my Scenario Studio project?
+  - id: Project_GetScenariosAsync
+    intent: List scenarios in a project
+    question: What scenarios are in my Scenario Studio project?
+  phrasing_ops: 18
   slug: moodys-project-api
 - baseURL: https://api.economy.com
   baseurl_source: declared
   description: The Scenario API from Moody's — 7 operation(s) for scenario.
   name: Moody's Scenario API
+  phrasing_intents:
+  - id: Scenario_GetAsync
+    intent: Get a scenario's details
+    question: What are the settings of a particular scenario in Scenario Studio?
+  - id: Scenario_EditOptionsAsync
+    intent: Update a scenario's options
+    question: How do I change the forecast or history dates on a scenario?
+  - id: Series_CreateCheckpointAsync
+    intent: Create a checkpoint on a scenario
+    question: How do I save a point-in-time copy of a scenario's series?
+  - id: Scenario_RestoreCheckpoint
+    intent: Restore a scenario from a checkpoint
+    question: How do I roll a scenario back to an earlier checkpoint?
+  - id: Scenario_SolveCentralAsync
+    intent: Run a central solve on a scenario
+    question: How do I solve a scenario on the central server?
+  - id: Scenario_SolveLocalAsync
+    intent: Run a local solve on a scenario
+    question: How do I solve a scenario on my own computer?
+  - id: Scenario_CreateTransferOrderAsync
+    intent: Import series from another scenario
+    question: How do I bring data from one scenario into another?
+  - id: Scenario_ReendogenizeAsync
+    intent: Re-endogenize a project
+    question: How do I re-endogenize all scenarios in a project?
+  phrasing_ops: 8
   slug: moodys-scenario-api
 - baseURL: https://api.economy.com
   baseurl_source: declared
   description: The SeriesSearch API from Moody's — 2 operation(s) for seriessearch.
   name: Moody's Series Search API
+  phrasing_intents:
+  - id: SeriesSearch_GetCountAsync
+    intent: Count series matching a search
+    question: How many series match a search in Scenario Studio?
+  - id: SeriesSearch_GetResultsAsync
+    intent: List series matching a search
+    question: Which series match a search in Scenario Studio?
+  phrasing_ops: 2
   slug: moodys-seriessearch-api
 - baseURL: https://api.economy.com
   baseurl_source: declared
   description: The Universe API from Moody's — 8 operation(s) for universe.
   name: Moody's Universe API
+  phrasing_intents:
+  - id: Universe_ScenariosListAsync
+    intent: List base Moody's scenarios
+    question: What base scenarios does Moody's offer?
+  - id: Universe_GetScenarioAsync
+    intent: Get a base scenario by ID
+    question: Can I fetch one base scenario by its ID?
+  - id: Universe_ScenarioDetailsAsync
+    intent: Get full details of a base scenario
+    question: Can I see the full details of a base scenario?
+  - id: Universe_SearchBaseScenariosListAsync
+    intent: Search base scenarios
+    question: How do I search base scenarios by vintage?
+  - id: Universe_SearchBaseScenariosListCountAsync
+    intent: Count base scenarios matching a search
+    question: How many base scenarios match my search terms?
+  - id: Universe_ClientsListAsync
+    intent: List permissionable clients
+    question: Which clients can I permission in Scenario Studio?
+  - id: Universe_SearchProjectScenariosListAsync
+    intent: Search a client's scenarios
+    question: Can I search a client's scenarios by vintage?
+  - id: Universe_SearchProjectScenariosListCountAsync
+    intent: Count a client's scenarios matching a search
+    question: How many of a client's scenarios match my search?
+  phrasing_ops: 8
   slug: moodys-universe-api
 - baseURL: https://api.economy.com
   baseurl_source: declared
   description: The Vin API from Moody's — 1 operation(s) for vin.
   name: Moody's Vin API
+  phrasing_intents:
+  - id: Vin_VinLookup
+    intent: Look up a vehicle's VIN
+    question: Can I get a vehicle's VIN from its make, model and year?
+  phrasing_ops: 1
   slug: moodys-vin-api
 - baseURL: https://api.economy.com
   baseurl_source: declared
   description: The Frequency API from Moody's — 1 operation(s) for frequency.
   name: Moody's Frequency API
+  phrasing_intents:
+  - id: Frequency_Index
+    intent: List data frequencies
+    question: What frequencies are available for economic time series?
+  phrasing_ops: 1
   slug: moodys-frequency-api
 - baseURL: https://api.economy.com
   baseurl_source: declared
   description: The MultiSeries API from Moody's — 1 operation(s) for multiseries.
   name: Moody's Multi Series API
+  phrasing_intents:
+  - id: MultiSeries_Get
+    intent: Get multi-series data
+    question: Can I pull several series' data in one request?
+  phrasing_ops: 1
   slug: moodys-multiseries-api
 - baseURL: https://api.economy.com
   baseurl_source: declared
   description: The Vintage API from Moody's — 1 operation(s) for vintage.
   name: Moody's Vintage API
+  phrasing_intents:
+  - id: Vintage_Get
+    intent: List vintages available for a series
+    question: Which vintages exist for a given series code?
+  phrasing_ops: 1
   slug: moodys-vintage-api
 - baseURL: https://api.economy.com
   baseurl_source: declared
   description: The File Types API from Moody's — 1 operation(s) for file types.
   name: Moody's File Types API
+  phrasing_intents:
+  - id: FileTypes_Get
+    intent: List file types for an object type
+    question: Which file types can I download for a given object type?
+  phrasing_ops: 1
   slug: moodys-file-types-api
 - baseURL: https://api.economy.com
   baseurl_source: declared
   description: The Health Check API from Moody's — 1 operation(s) for health check.
   name: Moody's Health Check API
+  phrasing_intents:
+  - id: HealthCheck_HealthCheck
+    intent: Check the service health
+    question: Is the service up and responding?
+  phrasing_ops: 1
   slug: moodys-health-check-api
 artifact_total: 116
 collections:
@@ -649,7 +836,7 @@ press:
 - date: ''
   title: Moody's Advances Decision-Grade Credit Intelligence ...
   url: https://www.businesswire.com/news/home/20260421137955/en/Moodys-Advances-Decision-Grade-Credit-Intelligence-Across-Enterprise-AI-Workflows-Powered-by-Microsoft-365-Copilot
-random_paper: 17
+random_paper: 23
 rate_limits:
 - limit_count: 1
   name: Moody's Rate Limits
@@ -685,7 +872,7 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 56.2
+  composite: 56.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -700,9 +887,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 54.0
+    base: 54.1
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.2
+    uncapped: 56.3
   coverage:
     artifact_dirs: 44
     catalog_earned: 71.9
@@ -710,12 +897,12 @@ score:
     catalog_gap: 43.1
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 63.8
     contract_governance: 18.2
     contract_quality: 50.1
-    developer_ergonomics: 76.8
+    developer_ergonomics: 77.3
     discoverability: 71.4
     operational_transparency: 31.0
   previous_composite: 56.2
@@ -735,8 +922,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 36.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.7
-  scored_at: '2026-11-28'
+  score: 36.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 113
   human_in_the_loop: 2
@@ -56,191 +58,753 @@ apis:
   baseurl_source: declared
   description: Operations for managing data assets in the catalog
   name: Amazon DataZone Assets API
+  phrasing_intents:
+  - id: CreateAsset
+    intent: Create an asset in a domain
+    question: How do I add a new data asset to a DataZone domain?
+  - id: GetAsset
+    intent: Get an asset in a domain
+    question: What metadata is stored for a given asset?
+  - id: DeleteAsset
+    intent: Delete an asset from a domain
+    question: How do I remove an asset from a domain?
+  phrasing_ops: 3
   slug: amazon-datazone-assets-api
 - baseURL: https://datazone.amazonaws.com
   baseurl_source: declared
   description: Operations for managing DataZone domains
   name: Amazon DataZone Domains API
+  phrasing_intents:
+  - id: CreateDomain
+    intent: Create a DataZone domain
+    question: How do I create a new DataZone domain?
+  - id: ListDomains
+    intent: List DataZone domains
+    question: Which DataZone domains exist in my account?
+  - id: GetDomain
+    intent: Get a DataZone domain
+    question: What are the details of one DataZone domain?
+  - id: UpdateDomain
+    intent: Update a DataZone domain
+    question: How do I rename an existing DataZone domain?
+  - id: DeleteDomain
+    intent: Delete a DataZone domain
+    question: How do I delete a DataZone domain?
+  phrasing_ops: 5
   slug: amazon-datazone-domains-api
 - baseURL: https://datazone.amazonaws.com
   baseurl_source: declared
   description: Operations for managing data environments
   name: Amazon DataZone Environments API
+  phrasing_intents:
+  - id: CreateEnvironment
+    intent: Create an environment in a project
+    question: How do I create a new environment in a DataZone project?
+  - id: ListEnvironments
+    intent: List environments in a project
+    question: Which environments exist in my DataZone project?
+  - id: DeleteEnvironment
+    intent: Delete an environment
+    question: How do I delete an environment from a project?
+  - id: GetEnvironment
+    intent: Get an environment
+    question: What are the details of one environment?
+  - id: UpdateEnvironment
+    intent: Update an environment
+    question: Can I rename an existing environment?
+  phrasing_ops: 5
   slug: amazon-datazone-environments-api
 - baseURL: https://datazone.amazonaws.com
   baseurl_source: declared
   description: Operations for managing asset listings in the catalog
   name: Amazon DataZone Listings API
+  phrasing_intents:
+  - id: CreateListingChangeSet
+    intent: Publish or unpublish a listing
+    question: How do I publish a data asset listing into the catalog?
+  - id: SearchListings
+    intent: Search listings in a domain
+    question: How do I find published data assets by name or description?
+  - id: GetListing
+    intent: Get a listing
+    question: What details are recorded for a listing at a specific revision?
+  - id: DeleteListing
+    intent: Delete a listing
+    question: How do I remove a listing from the catalog?
+  phrasing_ops: 4
   slug: amazon-datazone-listings-api
 - baseURL: https://datazone.amazonaws.com
   baseurl_source: declared
   description: Operations for managing projects within a domain
   name: Amazon DataZone Projects API
+  phrasing_intents:
+  - id: CreateProject
+    intent: Create a project in a domain
+    question: How do I create a new project in a domain?
+  - id: ListProjects
+    intent: List projects in a domain
+    question: Which projects exist in my DataZone domain?
+  - id: DeleteProject
+    intent: Delete a project in a domain
+    question: How do I delete a project from a domain?
+  - id: GetProject
+    intent: Get a project in a domain
+    question: What are the details of one project in my domain?
+  - id: UpdateProject
+    intent: Update a project in a domain
+    question: How do I rename an existing project?
+  phrasing_ops: 5
   slug: amazon-datazone-projects-api
 - baseURL: https://datazone.amazonaws.com
   baseurl_source: declared
   description: Operations for managing data subscriptions
   name: Amazon DataZone Subscriptions API
+  phrasing_intents:
+  - id: GetSubscription
+    intent: Get a subscription
+    question: What is the status of a specific subscription in my DataZone domain?
+  - id: ListSubscriptions
+    intent: List subscriptions in a domain
+    question: Which subscriptions have been granted in my DataZone domain?
+  - id: CreateSubscriptionRequest
+    intent: Request a subscription to a listing
+    question: How do I ask for access to a published listing in DataZone?
+  - id: ListSubscriptionRequests
+    intent: List subscription requests
+    question: Which subscription requests are still pending in my domain?
+  phrasing_ops: 4
   slug: amazon-datazone-subscriptions-api
 - baseURL: https://datazone.amazonaws.com
   baseurl_source: declared
   description: The Datazone Account Pools API from Amazon DataZone — 2 operation(s) for datazone account pools.
   name: Amazon DataZone Datazone Account Pools API
+  phrasing_intents:
+  - id: CreateAccountPool
+    intent: Create an account pool
+    question: How do I create a pool of accounts for sharing?
+  - id: ListAccountPools
+    intent: List account pools in a domain
+    question: Which account pools exist in my DataZone domain?
+  - id: DeleteAccountPool
+    intent: Delete an account pool
+    question: How do I delete an account pool?
+  - id: GetAccountPool
+    intent: Get an account pool's details
+    question: What are the details of a specific account pool?
+  - id: UpdateAccountPool
+    intent: Update an account pool
+    question: Can I rename an existing account pool?
+  phrasing_ops: 5
   slug: amazon-datazone-account-pools-api
 - baseURL: https://datazone.amazonaws.com
   baseurl_source: declared
   description: The Datazone Actions API from Amazon DataZone — 2 operation(s) for datazone actions.
   name: Amazon DataZone Datazone Actions API
+  phrasing_intents:
+  - id: CreateEnvironmentAction
+    intent: Create an environment action
+    question: How do I add a console link to an analytics tool in an environment?
+  - id: ListEnvironmentActions
+    intent: List an environment's actions
+    question: What console links or actions are configured for an environment?
+  - id: DeleteEnvironmentAction
+    intent: Delete an environment action
+    question: How do I remove a console link from an environment?
+  - id: GetEnvironmentAction
+    intent: Get an environment action
+    question: How do I look up one action defined in an environment?
+  - id: UpdateEnvironmentAction
+    intent: Update an environment action
+    question: How do I rename an existing environment action?
+  phrasing_ops: 5
   slug: amazon-datazone-actions-api
 - baseURL: https://datazone.amazonaws.com
   baseurl_source: declared
   description: The Datazone Asset Types API from Amazon DataZone — 2 operation(s) for datazone asset types.
   name: Amazon DataZone Datazone Asset Types API
+  phrasing_intents:
+  - id: DeleteAssetType
+    intent: Delete an asset type
+    question: How do I remove an asset type I no longer use?
+  - id: GetAssetType
+    intent: Get an asset type definition
+    question: What metadata fields and operations does a given asset type require?
+  - id: CreateAssetType
+    intent: Create a custom asset type
+    question: How do I define a new asset type for my domain?
+  phrasing_ops: 3
   slug: amazon-datazone-asset-types-api
 - baseURL: https://datazone.amazonaws.com
   baseurl_source: declared
   description: The Datazone Connections API from Amazon DataZone — 2 operation(s) for datazone connections.
   name: Amazon DataZone Datazone Connections API
+  phrasing_intents:
+  - id: CreateConnection
+    intent: Create a connection
+    question: How do I connect a domain to an external service?
+  - id: ListConnections
+    intent: List connections in a domain
+    question: Which connections exist in my DataZone domain?
+  - id: DeleteConnection
+    intent: Delete a connection
+    question: How do I remove a connection from a domain?
+  - id: GetConnection
+    intent: Get a connection
+    question: What configurations does a specific connection have?
+  - id: UpdateConnection
+    intent: Update a connection
+    question: How do I change the configurations of an existing connection?
+  phrasing_ops: 5
   slug: amazon-datazone-connections-api
 - baseURL: https://datazone.amazonaws.com
   baseurl_source: declared
   description: The Datazone Data Export Configuration API from Amazon DataZone — 1 operation(s) for datazone data export configuration.
   name: Amazon DataZone Datazone Data Export Configuration API
+  phrasing_intents:
+  - id: DeleteDataExportConfiguration
+    intent: Delete a domain's data export configuration
+    question: How do I remove the data export configuration from a domain?
+  - id: GetDataExportConfiguration
+    intent: Get a domain's data export configuration
+    question: What S3 bucket and prefix are set up for data export in my domain?
+  - id: PutDataExportConfiguration
+    intent: Enable or disable data export for a domain
+    question: How do I turn on data export for a domain so assets are sent to S3?
+  phrasing_ops: 3
   slug: amazon-datazone-data-export-configuration-api
 - baseURL: https://datazone.amazonaws.com
   baseurl_source: declared
   description: The Datazone Data Products API from Amazon DataZone — 2 operation(s) for datazone data products.
   name: Amazon DataZone Datazone Data Products API
+  phrasing_intents:
+  - id: CreateDataProduct
+    intent: Create a data product
+    question: How do I package data assets into a data product?
+  - id: GetDataProduct
+    intent: Get a data product
+    question: What are the details of a data product?
+  - id: DeleteDataProduct
+    intent: Delete a data product
+    question: How do I delete a data product?
+  phrasing_ops: 3
   slug: amazon-datazone-data-products-api
 - baseURL: https://datazone.amazonaws.com
   baseurl_source: declared
   description: The Datazone Data Sources API from Amazon DataZone — 2 operation(s) for datazone data sources.
   name: Amazon DataZone Datazone Data Sources API
+  phrasing_intents:
+  - id: CreateDataSource
+    intent: Create a data source
+    question: How do I import technical metadata from a database into DataZone?
+  - id: ListDataSources
+    intent: List data sources in a project
+    question: Which data sources are connected to a project in my DataZone domain?
+  - id: GetDataSource
+    intent: Get a data source
+    question: What type and configuration does a specific data source have?
+  - id: UpdateDataSource
+    intent: Update a data source
+    question: Can I change the schedule of an existing data source?
+  - id: DeleteDataSource
+    intent: Delete a data source
+    question: How do I remove a data source from a project?
+  phrasing_ops: 5
   slug: amazon-datazone-data-sources-api
 - baseURL: https://datazone.amazonaws.com
   baseurl_source: declared
   description: The Datazone Designations API from Amazon DataZone — 2 operation(s) for datazone designations.
   name: Amazon DataZone Datazone Designations API
+  phrasing_intents:
+  - id: CreateDesignation
+    intent: Create a user-defined designation
+    question: How do I create a new role designation with a Cedar permit policy?
+  - id: ListDesignations
+    intent: List designations in a domain
+    question: What user-created designations exist in my DataZone domain?
+  - id: DeleteDesignation
+    intent: Delete a user-created designation
+    question: How do I remove a designation I no longer need?
+  - id: GetDesignation
+    intent: Get a designation's details
+    question: What permit policy does a specific designation grant?
+  - id: UpdateDesignation
+    intent: Update a user-created designation
+    question: Can I change the policy of an existing designation?
+  phrasing_ops: 5
   slug: amazon-datazone-designations-api
 - baseURL: https://datazone.amazonaws.com
   baseurl_source: declared
   description: The Datazone Domain Units API from Amazon DataZone — 2 operation(s) for datazone domain units.
   name: Amazon DataZone Datazone Domain Units API
+  phrasing_intents:
+  - id: CreateDomainUnit
+    intent: Create a domain unit
+    question: How do I create a new domain unit inside a parent domain unit?
+  - id: ListDomainUnitsForParent
+    intent: List child domain units under a parent
+    question: Which child domain units sit under a given parent domain unit?
+  - id: GetDomainUnit
+    intent: Get a domain unit
+    question: What are the details of one domain unit?
+  - id: UpdateDomainUnit
+    intent: Update a domain unit
+    question: How do I rename an existing domain unit?
+  - id: DeleteDomainUnit
+    intent: Delete a domain unit
+    question: Can I delete a domain unit from my domain?
+  phrasing_ops: 5
   slug: amazon-datazone-domain-units-api
 - baseURL: https://datazone.amazonaws.com
   baseurl_source: declared
   description: The Datazone Environment Blueprint Configurations API from Amazon DataZone — 2 operation(s) for datazone environment blueprint configurations.
   name: Amazon DataZone Datazone Environment Blueprint Configurations API
+  phrasing_intents:
+  - id: PutEnvironmentBlueprintConfiguration
+    intent: Configure an environment blueprint
+    question: How do I set the provisioning role and enabled regions on an environment blueprint?
+  - id: GetEnvironmentBlueprintConfiguration
+    intent: Get an environment blueprint's configuration
+    question: What provisioning role and enabled regions does a DataZone environment blueprint use?
+  - id: DeleteEnvironmentBlueprintConfiguration
+    intent: Delete an environment blueprint's configuration
+    question: Can I delete the configuration of an environment blueprint?
+  - id: ListEnvironmentBlueprintConfigurations
+    intent: List environment blueprint configurations
+    question: Which environment blueprints exist in my DataZone domain?
+  phrasing_ops: 4
   slug: amazon-datazone-environment-blueprint-configurations-api
 - baseURL: https://datazone.amazonaws.com
   baseurl_source: declared
   description: The Datazone Environment Blueprints API from Amazon DataZone — 2 operation(s) for datazone environment blueprints.
   name: Amazon DataZone Datazone Environment Blueprints API
+  phrasing_intents:
+  - id: CreateEnvironmentBlueprint
+    intent: Create an environment blueprint
+    question: How do I create a new environment blueprint for my domain?
+  - id: ListEnvironmentBlueprints
+    intent: List environment blueprints in a domain
+    question: Which environment blueprints exist in my DataZone domain?
+  - id: DeleteEnvironmentBlueprint
+    intent: Delete an environment blueprint
+    question: How do I delete an environment blueprint from a domain?
+  - id: GetEnvironmentBlueprint
+    intent: Get an environment blueprint
+    question: What provisioning properties does a specific environment blueprint have?
+  - id: UpdateEnvironmentBlueprint
+    intent: Update an environment blueprint
+    question: Can I change the provisioning properties of an existing blueprint?
+  phrasing_ops: 5
   slug: amazon-datazone-environment-blueprints-api
 - baseURL: https://datazone.amazonaws.com
   baseurl_source: declared
   description: The Datazone Environment Profiles API from Amazon DataZone — 2 operation(s) for datazone environment profiles.
   name: Amazon DataZone Datazone Environment Profiles API
+  phrasing_intents:
+  - id: CreateEnvironmentProfile
+    intent: Create an environment profile
+    question: How do I create an environment profile for a project?
+  - id: ListEnvironmentProfiles
+    intent: List environment profiles in a domain
+    question: Which environment profiles exist in my DataZone domain?
+  - id: DeleteEnvironmentProfile
+    intent: Delete an environment profile
+    question: How do I delete an environment profile?
+  - id: GetEnvironmentProfile
+    intent: Get an environment profile
+    question: What blueprint and project does a given environment profile use?
+  - id: UpdateEnvironmentProfile
+    intent: Update an environment profile
+    question: Can I change the user parameters of an existing environment profile?
+  phrasing_ops: 5
   slug: amazon-datazone-environment-profiles-api
 - baseURL: https://datazone.amazonaws.com
   baseurl_source: declared
   description: The Datazone Filters API from Amazon DataZone — 2 operation(s) for datazone filters.
   name: Amazon DataZone Datazone Filters API
+  phrasing_intents:
+  - id: CreateAssetFilter
+    intent: Create a filter on a data asset
+    question: How do I create a controlled view of a data asset by filtering columns?
+  - id: ListAssetFilters
+    intent: List filters on a data asset
+    question: Which column and row filters are applied to a data asset?
+  - id: DeleteAssetFilter
+    intent: Delete a data asset filter
+    question: How do I remove a filter from a data asset?
+  - id: GetAssetFilter
+    intent: Get a data asset filter
+    question: What columns and row filters does a specific asset filter apply?
+  - id: UpdateAssetFilter
+    intent: Update a data asset filter
+    question: Can I change the column selection of an existing asset filter?
+  phrasing_ops: 5
   slug: amazon-datazone-filters-api
 - baseURL: https://datazone.amazonaws.com
   baseurl_source: declared
   description: The Datazone Form Types API from Amazon DataZone — 2 operation(s) for datazone form types.
   name: Amazon DataZone Datazone Form Types API
+  phrasing_intents:
+  - id: DeleteFormType
+    intent: Delete a metadata form type
+    question: How do I remove a metadata form type from a domain?
+  - id: GetFormType
+    intent: Get a metadata form type
+    question: What fields and validation rules does a metadata form type define?
+  - id: CreateFormType
+    intent: Create a metadata form type
+    question: How do I define a new form type for metadata collection?
+  phrasing_ops: 3
   slug: amazon-datazone-form-types-api
 - baseURL: https://datazone.amazonaws.com
   baseurl_source: declared
   description: The Datazone Glossaries API from Amazon DataZone — 2 operation(s) for datazone glossaries.
   name: Amazon DataZone Datazone Glossaries API
+  phrasing_intents:
+  - id: CreateGlossary
+    intent: Create a business glossary
+    question: How do I create a business glossary in DataZone?
+  - id: GetGlossary
+    intent: Get a business glossary
+    question: How do I look up a business glossary by ID?
+  - id: UpdateGlossary
+    intent: Update a business glossary
+    question: How do I rename a business glossary?
+  - id: DeleteGlossary
+    intent: Delete a business glossary
+    question: How do I delete a business glossary?
+  phrasing_ops: 4
   slug: amazon-datazone-glossaries-api
 - baseURL: https://datazone.amazonaws.com
   baseurl_source: declared
   description: The Datazone Glossary Terms API from Amazon DataZone — 2 operation(s) for datazone glossary terms.
   name: Amazon DataZone Datazone Glossary Terms API
+  phrasing_intents:
+  - id: CreateGlossaryTerm
+    intent: Create a business glossary term
+    question: How do I add a new business term to a glossary?
+  - id: GetGlossaryTerm
+    intent: Get a business glossary term
+    question: What does a particular glossary term mean?
+  - id: UpdateGlossaryTerm
+    intent: Update a business glossary term
+    question: Can I change the long description of an existing glossary term?
+  - id: DeleteGlossaryTerm
+    intent: Delete a business glossary term
+    question: How do I remove a business glossary term from DataZone?
+  phrasing_ops: 4
   slug: amazon-datazone-glossary-terms-api
 - baseURL: https://datazone.amazonaws.com
   baseurl_source: declared
   description: The Datazone Group Profiles API from Amazon DataZone — 2 operation(s) for datazone group profiles.
   name: Amazon DataZone Datazone Group Profiles API
+  phrasing_intents:
+  - id: CreateGroupProfile
+    intent: Create a group profile
+    question: How do I create a group profile for a group in DataZone?
+  - id: GetGroupProfile
+    intent: Get a group profile
+    question: What role and status does a group profile have?
+  - id: UpdateGroupProfile
+    intent: Update a group profile's status
+    question: How do I deactivate a group profile?
+  phrasing_ops: 3
   slug: amazon-datazone-group-profiles-api
 - baseURL: https://datazone.amazonaws.com
   baseurl_source: declared
   description: The Datazone Lineage API from Amazon DataZone — 3 operation(s) for datazone lineage.
   name: Amazon DataZone Datazone Lineage API
+  phrasing_intents:
+  - id: DeleteLineageEvent
+    intent: Delete a data lineage event
+    question: Can I remove a lineage event from a domain?
+  - id: GetLineageEvent
+    intent: Get a data lineage event
+    question: What happened in a specific data lineage event?
+  - id: GetLineageNode
+    intent: Get a data lineage node
+    question: What does a data lineage node contain?
+  - id: ListLineageEvents
+    intent: List data lineage events
+    question: Which lineage events have been processed in my domain?
+  - id: PostLineageEvent
+    intent: Post a data lineage event
+    question: How do I record a data lineage event in DataZone?
+  phrasing_ops: 5
   slug: amazon-datazone-lineage-api
 - baseURL: https://datazone.amazonaws.com
   baseurl_source: declared
   description: The Datazone Metadata Generation Runs API from Amazon DataZone — 2 operation(s) for datazone metadata generation runs.
   name: Amazon DataZone Datazone Metadata Generation Runs API
+  phrasing_intents:
+  - id: StartMetadataGenerationRun
+    intent: Start a metadata generation run
+    question: How do I generate business descriptions for a table with AI?
+  - id: ListMetadataGenerationRuns
+    intent: List metadata generation runs
+    question: Which automated metadata generation runs have run in my domain?
+  - id: GetMetadataGenerationRun
+    intent: Get a metadata generation run
+    question: What status is a particular metadata generation run in?
+  phrasing_ops: 3
   slug: amazon-datazone-metadata-generation-runs-api
 - baseURL: https://datazone.amazonaws.com
   baseurl_source: declared
   description: The Datazone Notebook Runs API from Amazon DataZone — 2 operation(s) for datazone notebook runs.
   name: Amazon DataZone Datazone Notebook Runs API
+  phrasing_intents:
+  - id: StartNotebookRun
+    intent: Start a notebook run
+    question: How do I run a SageMaker Studio notebook in a project?
+  - id: ListNotebookRuns
+    intent: List notebook runs in a project
+    question: Which SageMaker Studio notebook runs have been executed in my project?
+  - id: GetNotebookRun
+    intent: Get a notebook run
+    question: What are the details of a specific notebook run?
+  phrasing_ops: 3
   slug: amazon-datazone-notebook-runs-api
 - baseURL: https://datazone.amazonaws.com
   baseurl_source: declared
   description: The Datazone Notebooks API from Amazon DataZone — 2 operation(s) for datazone notebooks.
   name: Amazon DataZone Datazone Notebooks API
+  phrasing_intents:
+  - id: CreateNotebook
+    intent: Create a notebook in a project
+    question: How do I create a new SageMaker Unified Studio notebook?
+  - id: ListNotebooks
+    intent: List notebooks in a project
+    question: Which SageMaker Unified Studio notebooks belong to a project?
+  - id: GetNotebook
+    intent: Get a SageMaker Unified Studio notebook
+    question: What are the details of a notebook in Unified Studio?
+  - id: UpdateNotebook
+    intent: Update a notebook
+    question: How do I rename or change the status of a notebook?
+  - id: DeleteNotebook
+    intent: Delete a SageMaker Unified Studio notebook
+    question: Can I delete a notebook by its ID?
+  phrasing_ops: 5
   slug: amazon-datazone-notebooks-api
 - baseURL: https://datazone.amazonaws.com
   baseurl_source: declared
   description: The Datazone Operations API from Amazon DataZone — 41 operation(s) for datazone operations.
   name: Amazon DataZone Datazone Operations API
+  phrasing_intents:
+  - id: AcceptPredictions
+    intent: Accept automatically generated asset metadata
+    question: How do I accept the business metadata predictions DataZone generated for my asset?
+  - id: AcceptSubscriptionRequest
+    intent: Accept a request to subscribe to an asset
+    question: How do I approve a data consumer's request to subscribe to an asset?
+  - id: AddEntityOwner
+    intent: Add an owner to a domain unit
+    question: How do I make a user the owner of a domain unit like a project or environment?
+  - id: AddPolicyGrant
+    intent: Grant a policy to a domain unit
+    question: How do I give a user or group permissions on a domain unit?
+  - id: AssociateEnvironmentRole
+    intent: Associate an environment role with an environment
+    question: How do I attach an IAM role to an environment?
+  - id: DisassociateEnvironmentRole
+    intent: Disassociate an environment role from an environment
+    question: How do I detach an environment role from an environment?
+  - id: AssociateGovernedTerms
+    intent: Associate governed terms with an asset
+    question: How do I tag an asset with governed glossary terms?
+  - id: BatchGetAttributesMetadata
+    intent: Get attribute metadata for an asset
+    question: How do I read the metadata of a column on an asset?
+  phrasing_ops: 43
   slug: amazon-datazone-operations-api
 - baseURL: https://datazone.amazonaws.com
   baseurl_source: declared
   description: The Datazone Project Profiles API from Amazon DataZone — 2 operation(s) for datazone project profiles.
   name: Amazon DataZone Datazone Project Profiles API
+  phrasing_intents:
+  - id: CreateProjectProfile
+    intent: Create a project profile
+    question: How do I create a new project profile for a domain?
+  - id: ListProjectProfiles
+    intent: List project profiles in a domain
+    question: Which project profiles exist in my DataZone domain?
+  - id: DeleteProjectProfile
+    intent: Delete a project profile
+    question: How do I delete a project profile?
+  - id: GetProjectProfile
+    intent: Get a project profile
+    question: What are the details of one project profile?
+  - id: UpdateProjectProfile
+    intent: Update a project profile
+    question: How do I change the status or tags of an existing project profile?
+  phrasing_ops: 5
   slug: amazon-datazone-project-profiles-api
 - baseURL: https://datazone.amazonaws.com
   baseurl_source: declared
   description: The Datazone Revisions API from Amazon DataZone — 2 operation(s) for datazone revisions.
   name: Amazon DataZone Datazone Revisions API
+  phrasing_intents:
+  - id: ListAssetRevisions
+    intent: List revisions of an asset
+    question: Who changed an asset and when?
+  - id: CreateAssetRevision
+    intent: Create a revision of an asset
+    question: How do I version an existing asset?
+  - id: ListDataProductRevisions
+    intent: List revisions of a data product
+    question: What revisions exist for a data product?
+  - id: CreateDataProductRevision
+    intent: Create a revision of a data product
+    question: How do I version a data product?
+  phrasing_ops: 4
   slug: amazon-datazone-revisions-api
 - baseURL: https://datazone.amazonaws.com
   baseurl_source: declared
   description: The Datazone Rules API from Amazon DataZone — 2 operation(s) for datazone rules.
   name: Amazon DataZone Datazone Rules API
+  phrasing_intents:
+  - id: CreateRule
+    intent: Create a domain rule
+    question: How do I create a rule that enforces metadata when publishing assets?
+  - id: GetRule
+    intent: Get a domain rule
+    question: What target and action does a given rule have?
+  - id: UpdateRule
+    intent: Update a domain rule
+    question: Can I change the description of an existing rule?
+  - id: DeleteRule
+    intent: Delete a domain rule
+    question: How do I remove a rule from a domain?
+  phrasing_ops: 4
   slug: amazon-datazone-rules-api
 - baseURL: https://datazone.amazonaws.com
   baseurl_source: declared
   description: The Datazone Runs API from Amazon DataZone — 2 operation(s) for datazone runs.
   name: Amazon DataZone Datazone Runs API
+  phrasing_intents:
+  - id: ListJobRuns
+    intent: List runs of a domain job
+    question: Which runs of a job in my DataZone domain succeeded or failed?
+  - id: StartDataSourceRun
+    intent: Start a data source run
+    question: How do I kick off a new run of a data source?
+  - id: ListDataSourceRuns
+    intent: List runs of a data source
+    question: What runs have been executed against a data source in my domain?
+  phrasing_ops: 3
   slug: amazon-datazone-runs-api
 - baseURL: https://datazone.amazonaws.com
   baseurl_source: declared
   description: The Datazone Subscription Grants API from Amazon DataZone — 2 operation(s) for datazone subscription grants.
   name: Amazon DataZone Datazone Subscription Grants API
+  phrasing_intents:
+  - id: CreateSubscriptionGrant
+    intent: Grant access to a listing
+    question: How do I give a user or group access to a listing?
+  - id: ListSubscriptionGrants
+    intent: List subscription grants in a domain
+    question: Which users or groups have been granted access to a listing in my DataZone domain?
+  - id: DeleteSubscriptionGrant
+    intent: Revoke a subscription grant
+    question: How do I revoke someone's access to a listing?
+  - id: GetSubscriptionGrant
+    intent: Get a subscription grant
+    question: What does a specific subscription grant cover?
+  phrasing_ops: 4
   slug: amazon-datazone-subscription-grants-api
 - baseURL: https://datazone.amazonaws.com
   baseurl_source: declared
   description: The Datazone Subscription Requests API from Amazon DataZone — 2 operation(s) for datazone subscription requests.
   name: Amazon DataZone Datazone Subscription Requests API
+  phrasing_intents:
+  - id: CreateSubscriptionRequest
+    intent: Request a subscription to a listing
+    question: How do I ask a user to subscribe to a published listing?
+  - id: ListSubscriptionRequests
+    intent: List subscription requests in a domain
+    question: Which users have asked to subscribe to a listing in my DataZone domain?
+  - id: DeleteSubscriptionRequest
+    intent: Delete a subscription request
+    question: How do I withdraw a subscription request I submitted?
+  - id: GetSubscriptionRequestDetails
+    intent: Get a subscription request
+    question: What are the details of a specific subscription request?
+  - id: UpdateSubscriptionRequest
+    intent: Update a subscription request
+    question: Can I change the reason on a subscription request after creating it?
+  phrasing_ops: 5
   slug: amazon-datazone-subscription-requests-api
 - baseURL: https://datazone.amazonaws.com
   baseurl_source: declared
   description: The Datazone Subscription Targets API from Amazon DataZone — 2 operation(s) for datazone subscription targets.
   name: Amazon DataZone Datazone Subscription Targets API
+  phrasing_intents:
+  - id: CreateSubscriptionTarget
+    intent: Create a subscription target
+    question: How do I create a subscription target so consumers can subscribe to my assets?
+  - id: ListSubscriptionTargets
+    intent: List subscription targets in an environment
+    question: Which subscription targets exist in my DataZone environment?
+  - id: DeleteSubscriptionTarget
+    intent: Delete a subscription target
+    question: How do I remove a subscription target so no one can subscribe to it?
+  - id: GetSubscriptionTarget
+    intent: Get a subscription target
+    question: What are the settings of one subscription target?
+  - id: UpdateSubscriptionTarget
+    intent: Update a subscription target
+    question: Can I change the authorized principals on an existing subscription target?
+  phrasing_ops: 5
   slug: amazon-datazone-subscription-targets-api
 - baseURL: https://datazone.amazonaws.com
   baseurl_source: declared
   description: The Datazone Tags API from Amazon DataZone — 1 operation(s) for datazone tags.
   name: Amazon DataZone Datazone Tags API
+  phrasing_intents:
+  - id: ListTagsForResource
+    intent: List tags on a DataZone resource
+    question: What tags are attached to a DataZone project or domain?
+  - id: TagResource
+    intent: Tag a DataZone resource
+    question: How do I add tags to a DataZone project?
+  - id: UntagResource
+    intent: Remove tags from a DataZone resource
+    question: How do I remove a tag from a DataZone resource?
+  phrasing_ops: 3
   slug: amazon-datazone-tags-api
 - baseURL: https://datazone.amazonaws.com
   baseurl_source: declared
   description: The Datazone Time Series Data Points API from Amazon DataZone — 2 operation(s) for datazone time series data points.
   name: Amazon DataZone Datazone Time Series Data Points API
+  phrasing_intents:
+  - id: DeleteTimeSeriesDataPoints
+    intent: Delete a time series form from an asset
+    question: How do I remove a time series form from a device?
+  - id: ListTimeSeriesDataPoints
+    intent: List time series data points for an asset
+    question: How do I pull time series data points for a sensor or device in DataZone?
+  - id: PostTimeSeriesDataPoints
+    intent: Post time series data points to an asset
+    question: How do I send sensor readings into DataZone for a device?
+  - id: GetTimeSeriesDataPoint
+    intent: Get one time series data point
+    question: How do I read a single time series data point for a device?
+  phrasing_ops: 4
   slug: amazon-datazone-time-series-data-points-api
 - baseURL: https://datazone.amazonaws.com
   baseurl_source: declared
   description: The Datazone User Profiles API from Amazon DataZone — 2 operation(s) for datazone user profiles.
   name: Amazon DataZone Datazone User Profiles API
+  phrasing_intents:
+  - id: CreateUserProfile
+    intent: Create a user profile in a domain
+    question: How do I create a user profile for a new user in a DataZone domain?
+  - id: GetUserProfile
+    intent: Get a user profile
+    question: What is the status of a user profile in a domain?
+  - id: UpdateUserProfile
+    intent: Update a user profile's status
+    question: How do I deactivate a user profile?
+  phrasing_ops: 3
   slug: amazon-datazone-user-profiles-api
 arazzos:
 - description: List pending subscription requests and active subscriptions to audit data access.
@@ -1373,7 +1937,7 @@ plans:
 - name: Amazon DataZone Price Estimates
   plan_count: 0
   slug: amazon-datazone-price-estimates
-random_paper: 11
+random_paper: 5
 rate_limits:
 - limit_count: 5
   name: Amazon DataZone Rate Limits
@@ -1416,7 +1980,7 @@ rules:
   slug: amazon-datazone-spectral-rules
 score:
   band: exemplar
-  composite: 78.1
+  composite: 78.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1431,22 +1995,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 75.73
+    base: 75.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 78.05
+    uncapped: 78.2
   coverage:
-    artifact_dirs: 49
+    artifact_dirs: 50
     catalog_earned: 84.0
     catalog_earned_first_party: 12.0
     catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 97.9
     contract_governance: 31.8
-    contract_quality: 82.8
-    developer_ergonomics: 81.5
+    contract_quality: 83.0
+    developer_ergonomics: 82.0
     discoverability: 88.3
     operational_transparency: 50.0
   jurisdiction:
@@ -1461,8 +2025,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 97.4
-      total: 39
+      marker_coverage: 100.0
+      total: 38
     mcp: third-party
     skills: derived
   regulatory:
@@ -1471,8 +2035,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

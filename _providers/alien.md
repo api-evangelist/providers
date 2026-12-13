@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,24 +33,65 @@ agent_readiness:
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: na
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
-    spec_presence: false
+    spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 14.3
-  scored_at: '2026-11-28'
-api_count: 1
+  score: 28.3
+  scored_at: '2026-12-12'
+api_count: 2
 apis:
 - description: OpenID Connect / OAuth 2.0 identity provider for proof-of-humanity sign-in. Authorization code + PKCE (S256), refresh tokens, optional DPoP (RFC 9449) sender-constrained tokens, and Agent ID (Ed25519)
   name: Alien SSO
   slug: alien-sso
-artifact_total: 6
+- baseURL: https://sso.alien-api.com
+  baseurl_source: declared
+  description: Alien API as documented publicly. Contract generated from the documentation by API Evangelist (2026-12-07); not the provider's own document.
+  name: Alien API
+  slug: alien-api
+artifact_total: 15
 common:
+- group: design
+  href: https://artifacts.apis.io/alien/rules/alien-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/alien-rules.yml
+- group: design
+  href: https://artifacts.apis.io/alien/json-ld/alien-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/alien-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/alien/vocabulary/alien-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/alien-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/alien/data-model/alien-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/alien-data-model.yml
+- group: other
+  href: https://artifacts.apis.io/alien/hosts/alien-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/alien-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/alien/integrations/alien-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/alien-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/alien/vendors/alien-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/alien-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/alien/security/alien-domain-security.yml
   title: ''
@@ -198,27 +240,83 @@ common:
   title: ''
   type: DataLicense
   url: data-license/alien-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/alien-id/agent-id
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/alien-id/mcon
+coverage:
+  checked: '2026-12-07'
+  detail: Documentation site docs.alien.org is a JavaScript‑rendered Nextra portal, preventing machine‑readable spec discovery.
+  evidence:
+  - status: 200
+    url: https://docs.alien.org/
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-07-17'
 description: 'Alien is a proof-of-humanity protocol with its own Layer 1 blockchain that verifies users are real, unique humans without storing biometrics, documents, or personal data — retaining only cryptographic proofs, hashes, and Merkle roots via its Continuous Human Verification Protocol (CHVP). For developers, Alien ships Alien SSO: a standard OpenID Connect / OAuth 2.0 identity provider (authorization code + PKCE, DPoP-bound tokens) that lets apps offer "Sign in with Alien ID" so users prove personhood without sharing name or email. It also provides Alien Agent ID (Ed25519 cryptographic identity linking AI agents to a verified human owner), a Mini Apps SDK, Solana wallet-linking attestations, and first-party JavaScript/React/Python SDKs plus a CLI. Backed by Initialized Capital.'
 image: https://alien.org/favicon.ico
+json_schemas:
+- name: GetOauthAuthorizeResponse
+  property_count: 3
+  slug: alien-get-oauth-authorize-response
+- name: PostApiV1NotificationsSendRequest
+  property_count: 4
+  slug: alien-post-api-v1-notifications-send-request
+- name: PostApiV1NotificationsSendResponse
+  property_count: 2
+  slug: alien-post-api-v1-notifications-send-response
+- name: PostOauthPollResponse
+  property_count: 4
+  slug: alien-post-oauth-poll-response
+- name: PostOauthTokenRequest
+  property_count: 5
+  slug: alien-post-oauth-token-request
+- name: PostOauthTokenResponse
+  property_count: 5
+  slug: alien-post-oauth-token-response
+jsonld:
+- class_count: 10
+  name: Alien Context
+  property_count: 23
+  slug: alien-context
 layout: provider
 modified: '2026-07-17'
 name: Alien
 nav: Providers
 network: true
-overview: 'Alien is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cryptocurrency, Identity, Authentication, and OAuth.
+overview: 'Alien is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cryptocurrency, Identity, Authentication, and OAuth.
 
 
-  Alien''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, CLI, and 25 more developer resources.'
-random_paper: 1
+  The Alien catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+
+
+  Alien''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, CLI, and 34 more developer resources.'
+random_paper: 17
+rules:
+- authorship: generated
+  effective_rule_count: 82
+  extends:
+  - spectral:oas
+  name: Alien API Rules
+  rule_count: 41
+  severity_counts:
+    error: 38
+    hint: 0
+    info: 2
+    warn: 1
+  slug: alien-rules
 scopes:
 - name: Alien Scopes
   scope_count: 1
   slug: alien-scopes
   summary_line: 1 scope · authorizationCode
 score:
-  band: thin
-  composite: 35.3
+  band: developing
+  composite: 44.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -227,27 +325,32 @@ score:
       mean: 15.1
       score: 28.4
       weight: 0.15
-    base: 33.29
+    base: 42.4
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.28
+    uncapped: 44.39
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 37.0
+    artifact_dirs: 35
+    catalog_earned: 62.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 78.0
+    catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 9.1
   facets:
     access_clarity: 42.6
-    contract_governance: 18.2
-    contract_quality: 0.0
-    developer_ergonomics: 73.2
+    contract_governance: 35.6
+    contract_quality: 27.6
+    developer_ergonomics: 73.8
     discoverability: 73.2
     operational_transparency: 4.8
   previous_composite: 35.3
   provenance:
     conformance: first-party
+    contracts:
+      callable: 100.0
+      derived: 1
+      marker_coverage: 100.0
+      total: 1
     mcp: derived
     skills: derived
   regulatory:
@@ -256,9 +359,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -275,9 +378,9 @@ security:
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2
 skills:
-- name: Sign in with Alien ID
+- name: sign-in-with-alien-id
   slug: alien-sign-in-with-alien-id
-- name: Verify an Alien Agent ID
+- name: verify-an-alien-agent-id
   slug: alien-verify-agent-id
 slug: alien
 tags:

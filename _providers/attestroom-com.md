@@ -26,7 +26,7 @@ apis:
 - description: ''
   name: Attestroom API
   slug: attestroom-api
-artifact_total: 11
+artifact_total: 10
 common:
 - group: agent
   href: https://artifacts.apis.io/attestroom-com/agentic-access/attestroom-com-agentic-access.yml
@@ -208,11 +208,6 @@ rules:
     info: 1
     warn: 1
   slug: attestroom-com-rules
-scopes:
-- name: attestroom-com Scopes
-  scope_count: 0
-  slug: attestroom-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 screenshot: https://apis.io/screenshots/attestroom-com/attestroom-com-2026-11-03T121258.png
 security:
 - kind: authentication

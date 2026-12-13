@@ -15,20 +15,22 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
     mcp_server: false
@@ -36,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.2
-  scored_at: '2026-11-28'
+  score: 40.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 408
   human_in_the_loop: 6
@@ -220,7 +223,11 @@ apis:
   description: The webhooks API from Misskey — 7 operation(s) for webhooks.
   name: Misskey Webhooks API
   slug: misskey-webhooks-api
-artifact_total: 194
+artifact_total: 219
+asyncapis:
+- description: ''
+  name: Misskey Webhooks
+  slug: misskey-webhooks
 collections:
 - collection_type: open
   name: Misskey account API
@@ -319,6 +326,76 @@ collections:
   name: Misskey account webhooks API
   slug: open-misskey-webhooks-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/misskey/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/misskey/asyncapi/misskey-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/misskey-webhooks.yml
+- group: build
+  href: https://artifacts.apis.io/misskey/packages/misskey-packages.yml
+  title: ''
+  type: Packages
+  url: packages/misskey-packages.yml
+- group: design
+  href: https://artifacts.apis.io/misskey/rules/misskey-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/misskey-rules.yml
+- group: design
+  href: https://artifacts.apis.io/misskey/rules/misskey-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/misskey-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/misskey/json-ld/misskey-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/misskey-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/misskey/vocabulary/misskey-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/misskey-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/misskey/data-model/misskey-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/misskey-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/misskey/errors/misskey-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/misskey-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/misskey/conformance/misskey-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/misskey-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/misskey/well-known/misskey-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/misskey-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/misskey/hosts/misskey-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/misskey-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/misskey/integrations/misskey-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/misskey-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/misskey/vendors/misskey-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/misskey-vendors.yml
 - group: commercial
   href: https://artifacts.apis.io/misskey/plans/misskey-plans-pricing.yml
   title: ''
@@ -639,10 +716,25 @@ json_schemas:
   slug: misskey-clip
 - name: DriveFile
   property_count: 17
+  slug: misskey-drive-file
+- name: DriveFolder
+  property_count: 7
+  slug: misskey-drive-folder
+- name: DriveFile
+  property_count: 17
   slug: misskey-drivefile
 - name: DriveFolder
   property_count: 7
   slug: misskey-drivefolder
+- name: EmojiDetailedAdmin
+  property_count: 14
+  slug: misskey-emoji-detailed-admin
+- name: EmojiDetailed
+  property_count: 15
+  slug: misskey-emoji-detailed
+- name: EmojiSimple
+  property_count: 8
+  slug: misskey-emoji-simple
 - name: EmojiDetailed
   property_count: 15
   slug: misskey-emojidetailed
@@ -655,6 +747,9 @@ json_schemas:
 - name: Error
   property_count: 1
   slug: misskey-error
+- name: FederationInstance
+  property_count: 26
+  slug: misskey-federation-instance
 - name: FederationInstance
   property_count: 26
   slug: misskey-federationinstance
@@ -670,6 +765,9 @@ json_schemas:
 - name: FollowRequest
   property_count: 3
   slug: misskey-followrequest
+- name: GalleryPost
+  property_count: 13
+  slug: misskey-gallery-post
 - name: GalleryLike
   property_count: 2
   slug: misskey-gallerylike
@@ -681,13 +779,25 @@ json_schemas:
   slug: misskey-hashtag
 - name: InviteCode
   property_count: 8
+  slug: misskey-invite-code
+- name: InviteCode
+  property_count: 8
   slug: misskey-invitecode
+- name: MeDetailed
+  property_count: 105
+  slug: misskey-me-detailed
 - name: MeDetailed
   property_count: 0
   slug: misskey-medetailed
 - name: MeDetailedOnly
   property_count: 44
   slug: misskey-medetailedonly
+- name: MetaDetailed
+  property_count: 61
+  slug: misskey-meta-detailed
+- name: MetaLite
+  property_count: 56
+  slug: misskey-meta-lite
 - name: MetaDetailed
   property_count: 0
   slug: misskey-metadetailed
@@ -703,6 +813,12 @@ json_schemas:
 - name: Muting
   property_count: 5
   slug: misskey-muting
+- name: NoteDraft
+  property_count: 8
+  slug: misskey-note-draft
+- name: NoteReaction
+  property_count: 4
+  slug: misskey-note-reaction
 - name: Note
   property_count: 35
   slug: misskey-note
@@ -735,10 +851,19 @@ json_schemas:
   slug: misskey-renotemuting
 - name: ReversiGameDetailed
   property_count: 27
+  slug: misskey-reversi-game-detailed
+- name: ReversiGameLite
+  property_count: 21
+  slug: misskey-reversi-game-lite
+- name: ReversiGameDetailed
+  property_count: 27
   slug: misskey-reversigamedetailed
 - name: ReversiGameLite
   property_count: 21
   slug: misskey-reversigamelite
+- name: RolePolicies
+  property_count: 49
+  slug: misskey-role-policies
 - name: Role
   property_count: 12
   slug: misskey-role
@@ -778,6 +903,18 @@ json_schemas:
 - name: SystemWebhook
   property_count: 9
   slug: misskey-systemwebhook
+- name: UserDetailedNotMe
+  property_count: 65
+  slug: misskey-user-detailed-not-me
+- name: UserDetailed
+  property_count: 0
+  slug: misskey-user-detailed
+- name: UserList
+  property_count: 5
+  slug: misskey-user-list
+- name: UserLite
+  property_count: 16
+  slug: misskey-user-lite
 - name: User
   property_count: 0
   slug: misskey-user
@@ -819,15 +956,15 @@ network: true
 overview: 'Misskey publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 32 APIs, including Account API, Admin API, Antennas API, and 29 more. Tagged areas include Open Source, Social Network, Fediverse, ActivityPub, and Decentralized.
 
 
-  The Misskey catalog on APIs.io includes 2 JSON-LD contexts and 1 Spectral governance ruleset.
+  The Misskey catalog on APIs.io includes 1 event-driven AsyncAPI specification, 2 JSON-LD contexts, and 2 Spectral governance rulesets.
 
 
-  Misskey''s developer surface includes engineering blog, authentication, documentation, getting-started guide, support, and 20 more developer resources.'
+  Misskey''s developer surface includes engineering blog, authentication, documentation, getting-started guide, support, and 34 more developer resources.'
 plans:
 - name: Misskey Plans Pricing
   plan_count: 3
   slug: misskey-plans-pricing
-random_paper: 19
+random_paper: 17
 rate_limits:
 - limit_count: 6
   name: Misskey Rate Limits
@@ -844,9 +981,21 @@ rules:
     info: 2
     warn: 3
   slug: misskey-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 86
+  extends:
+  - spectral:oas
+  name: Misskey API Rules
+  rule_count: 45
+  severity_counts:
+    error: 34
+    hint: 0
+    info: 5
+    warn: 6
+  slug: misskey-rules
 score:
   band: developing
-  composite: 45.6
+  composite: 48.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -856,7 +1005,7 @@ score:
       score: 16.7
       weight: 0.15
     - against: base
-      contribution: 5.99
+      contribution: 5.7
       facet: open_source
       score: 100.0
       weight: 0.1
@@ -866,43 +1015,46 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 40.12
+    base: 43.02
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.64
+    uncapped: 48.25
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 53.8
+    artifact_dirs: 36
+    catalog_earned: 60.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 61.3
+    catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.6
   facets:
     access_clarity: 6.4
-    contract_governance: 23.5
-    contract_quality: 64.6
-    developer_ergonomics: 47.6
+    contract_governance: 22.0
+    contract_quality: 72.6
+    developer_ergonomics: 48.3
     discoverability: 57.1
-    operational_transparency: 35.7
+    operational_transparency: 42.9
   open_source:
     applies: true
     score: 100.0
   previous_composite: 45.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 32
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -917,6 +1069,14 @@ security:
   name: Misskey Domain Security
   slug: misskey-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+skill_count: 3
+skills:
+- name: misskey-create-and-show-note
+  slug: misskey-create-and-show-note
+- name: misskey-create-and-update-channel
+  slug: misskey-create-and-update-channel
+- name: misskey-webhook-management
+  slug: misskey-webhook-management
 slug: misskey
 tags:
 - Open Source

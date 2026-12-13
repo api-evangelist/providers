@@ -1,7 +1,7 @@
 ---
 access_model:
   confidence: low
-  generated: '2026-11-28'
+  generated: '2026-07-22'
   label: Unknown
   method: derived
   onboarding: unknown
@@ -20,11 +20,11 @@ description: EQT Ventures is the early-stage venture capital business within EQT
   AnyDesk, Netlify, Fly.io, Einride, Small Giant Games, Kry, and Beamery.
 image: https://eqtgroup.com/favicon.ico
 layout: provider
-modified: '2026-07-17'
+modified: '2026-12-06'
 name: EQT Ventures
 nav: Providers
 network: true
-random_paper: 19
+random_paper: 7
 slug: eqt-ventures
 tags:
 - Venture Capital

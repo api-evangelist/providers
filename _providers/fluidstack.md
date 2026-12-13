@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.7
-  scored_at: '2026-11-28'
+  score: 26.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -86,7 +88,7 @@ apis:
   description: The User API from Fluidstack — 2 operation(s) for user.
   name: Fluidstack User API
   slug: fluidstack-user-api
-artifact_total: 33
+artifact_total: 42
 collections:
 - collection_type: open
   name: Management Clusters API
@@ -113,6 +115,61 @@ collections:
   name: Management Clusters User API
   slug: open-fluidstack-user-api
 common:
+- group: design
+  href: https://artifacts.apis.io/fluidstack/rules/fluidstack-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/fluidstack-rules.yml
+- group: design
+  href: https://artifacts.apis.io/fluidstack/json-ld/fluidstack-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/fluidstack-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/fluidstack/vocabulary/fluidstack-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/fluidstack-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/fluidstack/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/fluidstack/data-model/fluidstack-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/fluidstack-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/fluidstack/errors/fluidstack-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/fluidstack-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/fluidstack/conformance/fluidstack-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/fluidstack-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/fluidstack/hosts/fluidstack-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/fluidstack-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/fluidstack/integrations/fluidstack-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/fluidstack-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/fluidstack/vendors/fluidstack-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/fluidstack-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/fluidstack/packages/fluidstack-packages.yml
+  title: ''
+  type: Packages
+  url: packages/fluidstack-packages.yml
 - group: other
   href: https://artifacts.apis.io/fluidstack/capabilities/fluidstack-capability-edges.yml
   title: ''
@@ -193,10 +250,6 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/fluidstack
-- group: company
-  title: ''
-  type: Twitter
-  url: https://twitter.com/fluidstackio
 created: '2026-05-25'
 description: Fluidstack is an AI cloud platform that builds and operates high-performance, single-tenant GPU clusters for top AI labs, governments, and enterprises. Founded in 2017 out of Oxford University and now headquartered in New York City, Fluidstack manages more than 100,000 GPUs across its global network and has been selected by customers including Anthropic, Meta, Mistral, Poolside, Black Forest Labs, and Character.AI. Its core offering combines on-demand bare-metal GPU clusters (including thousands of NVIDIA H200s with InfiniBand) with managed Kubernetes and managed Slurm orchestration layers, Lighthouse observability, and human-on-call site reliability. Fluidstack exposes a global REST Management API (api.atlas.fluidstack.io/api/v1alpha1) and the fluidctl CLI for managing organizations, projects, regions, clusters, instances, members, invitations, and SSH keys. The platform is GDPR, SOC 2 Type 2, and ISO 27001 certified, and was awarded ClusterMAX Gold by SemiAnalysis.
 features:
@@ -215,6 +268,33 @@ features:
 - GDPR, SOC 2 Type 2, and ISO 27001 certified
 - ClusterMAX Gold awarded by SemiAnalysis (Nov 2025)
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/fluidstack.png
+json_schemas:
+- name: Cluster
+  property_count: 7
+  slug: fluidstack-cluster
+- name: Instance
+  property_count: 13
+  slug: fluidstack-instance
+- name: Invitation
+  property_count: 3
+  slug: fluidstack-invitation
+- name: OrganizationMember
+  property_count: 4
+  slug: fluidstack-organization-member
+- name: Organization
+  property_count: 3
+  slug: fluidstack-organization
+- name: Region
+  property_count: 2
+  slug: fluidstack-region
+- name: SSHKey
+  property_count: 2
+  slug: fluidstack-sshkey
+jsonld:
+- class_count: 12
+  name: Fluidstack Context
+  property_count: 19
+  slug: fluidstack-context
 layout: provider
 modified: '2026-05-25'
 name: Fluidstack
@@ -223,11 +303,11 @@ network: true
 overview: 'Fluidstack publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Clusters API, Instances API, Invitations API, and 4 more. Tagged areas include Artificial Intelligence, GPU, Cloud, Compute, and Infrastructure.
 
 
-  The Fluidstack catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Fluidstack catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Fluidstack''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, and 15 more developer resources.'
-random_paper: 0
+  Fluidstack''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, and 25 more developer resources.'
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -243,14 +323,14 @@ rules:
   slug: fluidstack-rules
 score:
   band: thin
-  composite: 27.7
+  composite: 33.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.86
+      contribution: -1.18
       facet: regulatory
       mean: 17.9
-      score: 5.5
+      score: 10.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -258,22 +338,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 30.29
+    base: 35.3
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.73
+    uncapped: 33.4
   coverage:
-    artifact_dirs: 13
-    catalog_earned: 41.5
+    artifact_dirs: 26
+    catalog_earned: 59.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 73.5
+    catalog_gap: 55.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 5.7
   facets:
     access_clarity: 0.0
-    contract_governance: 13.6
-    contract_quality: 48.2
-    developer_ergonomics: 50.0
+    contract_governance: 22.0
+    contract_quality: 63.7
+    developer_ergonomics: 50.6
     discoverability: 66.1
     operational_transparency: 0.0
   jurisdiction:
@@ -284,20 +364,23 @@ score:
   previous_composite: 27.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 7
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 5.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 10.0
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -310,7 +393,11 @@ security:
 - kind: domain-security
   name: Fluidstack Domain Security
   slug: fluidstack-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+  summary_line: TLSv1.3 · DNSSEC · DMARC
+skill_count: 1
+skills:
+- name: fluidstack-manage-user-keys
+  slug: fluidstack-manage-user-keys
 slug: fluidstack
 tags:
 - Artificial Intelligence

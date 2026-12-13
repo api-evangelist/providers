@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.4
-  scored_at: '2026-11-28'
+  score: 21.3
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 5
 common:
@@ -132,6 +134,10 @@ common:
   title: ''
   type: Attestations
   url: compliance/360-privacy-compliance.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://360privacy.io/.well-known/agent-skills/index.json
 coverage:
   checked: '2026-09-05'
   detail: '360 Privacy sells analyst-led data removal as a managed service, not as software an integrator calls: api. and developer. subdomains do not resolve, /openapi.json 404s on the marketing site, the site''s own llms.txt indexes only marketing pages with no developer section, and the single docs host docs.360privacy.io is a GitBook knowledge base for the customer dashboard sealed behind GitBook Visitor Auth into the company Auth0 tenant.'
@@ -157,30 +163,30 @@ network: true
 overview: '360 Privacy is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Privacy, Data Removal, Executive Protection, and Cybersecurity.
 
 
-  360 Privacy''s developer surface includes engineering blog, authentication, and 17 more developer resources.'
+  360 Privacy''s developer surface includes engineering blog, authentication, and 18 more developer resources.'
 plans:
 - name: 360 Privacy Plans Pricing
   plan_count: 0
   slug: 360-privacy-plans-pricing
-random_paper: 2
+random_paper: 12
 rate_limits:
 - limit_count: 0
   name: 360 Privacy Rate Limits
   slug: 360-privacy-rate-limits
 score:
   band: emerging
-  composite: 18.8
+  composite: 17.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.26
+      contribution: 0.68
       facet: regulatory
       mean: 15.1
-      score: 23.5
+      score: 19.6
       weight: 0.15
-    base: 17.59
+    base: 17.07
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 18.85
+    uncapped: 17.74
   coverage:
     artifact_dirs: 14
     catalog_earned: 27.0
@@ -188,12 +194,12 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.1
   facets:
-    access_clarity: 31.9
+    access_clarity: 23.4
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 14.3
+    developer_ergonomics: 20.2
     discoverability: 55.4
     operational_transparency: 4.8
   previous_composite: 18.8
@@ -204,9 +210,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 19.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -6,7 +6,6 @@ access_model:
   pricing: unknown
   public: false
   source:
-  - rate-limits
   - security
   trial: false
   try_now: false
@@ -18,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,10 +42,25 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 14
 common:
+- group: other
+  href: https://artifacts.apis.io/allstate/hosts/allstate-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/allstate-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/allstate/integrations/allstate-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/allstate-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/allstate/vendors/allstate-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/allstate-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/allstate/security/allstate-domain-security.yml
   title: ''
@@ -78,26 +94,11 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/Allstate
-- group: agent
-  href: https://artifacts.apis.io/allstate/llms/allstate-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/allstate-llms.txt
-- group: build
-  href: https://artifacts.apis.io/allstate/packages/allstate-packages.yml
-  title: ''
-  type: Packages
-  url: packages/allstate-packages.yml
 - group: commercial
   href: https://artifacts.apis.io/allstate/plans/allstate-plans-pricing.yml
   title: ''
   type: Plans
   url: plans/allstate-plans-pricing.yml
-- group: operate
-  href: https://artifacts.apis.io/allstate/rate-limits/allstate-rate-limits.yml
-  title: ''
-  type: RateLimits
-  url: rate-limits/allstate-rate-limits.yml
 - group: commercial
   href: https://artifacts.apis.io/allstate/terms/allstate-terms-of-service.yml
   title: ''
@@ -189,7 +190,7 @@ press:
 - date: ''
   title: Allstate CEO Touts New AI Agent System to Lower Costs
   url: https://news.ambest.com/newscontent.aspx?refnum=270450&altsrc=23
-random_paper: 0
+random_paper: 18
 rate_limits:
 - limit_count: 0
   name: Allstate Rate Limits
@@ -205,11 +206,11 @@ score:
       mean: 16.6
       score: 7.0
       weight: 0.15
-    base: 15.88
+    base: 15.8
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 14.44
+    uncapped: 14.36
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 21
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -220,19 +221,20 @@ score:
     access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 16.7
+    developer_ergonomics: 16.3
     discoverability: 55.4
     operational_transparency: 4.8
   previous_composite: 14.4
-  provenance: null
+  provenance:
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Insurance
     regime_id: insurance
     score: 7.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

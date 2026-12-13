@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.2
-  scored_at: '2026-11-28'
+  score: 37.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 51
   human_in_the_loop: 1
@@ -750,7 +752,7 @@ arazzos:
 - description: Create a COR termination request, confirm it, and submit the termination.
   name: Remote Terminate A Contractor Of Record Engagement
   slug: remote-com-terminate-contractor-workflow
-artifact_total: 194
+artifact_total: 199
 asyncapis:
 - description: Remote emits webhook events for nearly every state change across its Companies, Employments, Contractors, Payroll, Billing, Time Off, Timesheets, Benefits, Identity Verification, and SSO surfaces. All
   name: Remote Webhooks
@@ -922,6 +924,66 @@ collections:
   name: Remote Time and Attendance API
   slug: open-remote-time-attendance-api
 common:
+- group: design
+  href: https://artifacts.apis.io/remote-com/rules/remote-com-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/remote-com-rules.yml
+- group: design
+  href: https://artifacts.apis.io/remote-com/rules/remote-com-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/remote-com-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/remote-com/rules/remote-com-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/remote-com-asyncapi-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/remote-com/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/remote-com/asyncapi/remote-webhooks-asyncapi.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/remote-webhooks-asyncapi.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://trust.remote.com/
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://developer.remote.com/docs/changelogs
+- group: other
+  href: https://artifacts.apis.io/remote-com/hosts/remote-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/remote-com-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/remote-com/integrations/remote-com-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/remote-com-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/remote-com/vendors/remote-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/remote-com-vendors.yml
+- group: start
+  title: ''
+  type: Login
+  url: https://employ.remote.com/sign-in
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://developer.remote.com/reference
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.remote.com/docs/getting-started-with-remote
 - group: other
   href: https://artifacts.apis.io/remote-com/capabilities/remote-com-capability-edges.yml
   title: ''
@@ -987,11 +1049,6 @@ common:
   title: ''
   type: Conventions
   url: conventions/remote-com-conventions.yml
-- group: operate
-  href: https://artifacts.apis.io/remote-com/changelog/remote-com-changelog.yml
-  title: ''
-  type: ChangeLog
-  url: changelog/remote-com-changelog.yml
 - group: build
   href: https://artifacts.apis.io/remote-com/cli/remote-com-cli.yml
   title: ''
@@ -1466,7 +1523,7 @@ overview: 'Remote publishes 8 API contracts, indexed on the [APIs.io](https://ap
   The Remote catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Remote''s developer surface includes sandbox, changelog, CLI, authentication, pricing, engineering blog, support, and 60 more developer resources.'
+  Remote''s developer surface includes API reference, getting-started guide, sandbox, CLI, authentication, changelog, pricing, and 72 more developer resources.'
 plans:
 - name: Remote Plans Pricing
   plan_count: 6
@@ -1474,7 +1531,7 @@ plans:
 - name: Remote Price Estimates
   plan_count: 0
   slug: remote-com-price-estimates
-random_paper: 2
+random_paper: 8
 rate_limits:
 - limit_count: 2
   name: Remote Rate Limits
@@ -1522,7 +1579,7 @@ scopes:
   summary_line: 74 scopes · authorizationCode/clientCredentials/urn:ietf:params:oauth:grant-type:jwt-bearer
 score:
   band: exemplar
-  composite: 70.8
+  composite: 80.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1537,24 +1594,24 @@ score:
       mean: 7.06
       score: 50.0
       weight: 0.1
-    base: 62.53
+    base: 72.01
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 70.77
+    uncapped: 80.25
   coverage:
-    artifact_dirs: 44
+    artifact_dirs: 48
     catalog_earned: 80.0
     catalog_earned_first_party: 12.0
     catalog_gap: 35.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 9.5
   facets:
-    access_clarity: 68.1
+    access_clarity: 85.1
     contract_governance: 31.8
     contract_quality: 68.3
-    developer_ergonomics: 70.2
+    developer_ergonomics: 91.3
     discoverability: 71.7
-    operational_transparency: 52.4
+    operational_transparency: 66.7
   previous_composite: 70.8
   provenance:
     agentic_access: derived
@@ -1565,6 +1622,7 @@ score:
       marker_coverage: 0.0
       total: 39
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     jurisdictions:
@@ -1575,9 +1633,9 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 50.0
@@ -1599,6 +1657,18 @@ security:
   name: Remote Trust Center
   slug: remote-com-trust-center
   summary_line: SOC 2, ISO 27001, GDPR, CSA STAR
+skill_count: 5
+skills:
+- name: remote-com-bulk-create-scheduled-invoices
+  slug: remote-com-bulk-create-scheduled-invoices
+- name: remote-com-create-and-approve-expense
+  slug: remote-com-create-and-approve-expense
+- name: remote-com-create-and-show-company
+  slug: remote-com-create-and-show-company
+- name: remote-com-manage-contractor-subscription
+  slug: remote-com-manage-contractor-subscription
+- name: remote-com-onboarding
+  slug: remote-com-onboarding
 slug: remote-com
 tags:
 - Global Payroll

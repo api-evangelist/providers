@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: false
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,15 +45,20 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 10.9
-  scored_at: '2026-11-28'
+  score: 13.3
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: doc2mcp product documentation
   name: doc2mcp MCP Service
   slug: mcp
-artifact_total: 6
+artifact_total: 5
 common:
+- group: agent
+  href: https://artifacts.apis.io/doc2mcp-site/mcp/doc2mcp-site-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/doc2mcp-site-hosted-mcp.yml
 - group: other
   href: https://artifacts.apis.io/doc2mcp-site/hosts/doc2mcp-site-hosts.yml
   title: ''
@@ -111,6 +118,14 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/doc2mcp
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/doc2mcp/doc2mcp
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/doc2mcp/doc2mcp-sdk
 coverage:
   checked: '2026-10-29'
   detail: Docs are public HTML but no OpenAPI/GraphQL/AsyncAPI spec was found at any discovered host.
@@ -130,35 +145,30 @@ network: true
 overview: 'doc2mcp-site is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include API Documentation, AI Integration, MCP, Developer Tools, and No-Code.
 
 
-  doc2mcp-site''s developer surface includes changelog, getting-started guide, documentation, engineering blog, pricing, and 9 more developer resources.'
+  doc2mcp-site''s developer surface includes changelog, getting-started guide, documentation, engineering blog, pricing, and 12 more developer resources.'
 plans:
-- name: Doc2Mcp Site Plans Pricing
+- name: doc2mcp-site Plans Pricing
   plan_count: 0
   slug: doc2mcp-site-plans-pricing
-random_paper: 18
+random_paper: 14
 rate_limits:
 - limit_count: 0
-  name: Doc2Mcp Site Rate Limits
+  name: doc2mcp-site Rate Limits
   slug: doc2mcp-site-rate-limits
-scopes:
-- name: Doc2Mcp Site Scopes
-  scope_count: 0
-  slug: doc2mcp-site-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 22.7
+  composite: 15.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.38
+      contribution: -1.68
       facet: regulatory
       mean: 15.1
-      score: 17.6
+      score: 3.9
       weight: 0.15
-    base: 22.37
+    base: 16.75
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 22.75
+    uncapped: 15.07
   coverage:
     artifact_dirs: 21
     catalog_earned: 32.0
@@ -166,14 +176,14 @@ score:
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -7.6
   facets:
-    access_clarity: 36.2
+    access_clarity: 23.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 33.3
+    developer_ergonomics: 22.6
     discoverability: 60.0
-    operational_transparency: 19.0
+    operational_transparency: 11.9
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
@@ -189,10 +199,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 3.9
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -200,11 +210,11 @@ score:
 screenshot: https://apis.io/screenshots/doc2mcp-site/doc2mcp-site-2026-11-03T130833.png
 security:
 - kind: authentication
-  name: Doc2Mcp Site Authentication
+  name: doc2mcp-site Authentication
   slug: doc2mcp-site-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Doc2Mcp Site Domain Security
+  name: doc2mcp-site Domain Security
   slug: doc2mcp-site-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: doc2mcp-site

@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.4
-  scored_at: '2026-11-28'
+  score: 28.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 96
   human_in_the_loop: 4
@@ -366,6 +368,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/utrecht-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/utrechtuniversity/claude-code-template
 created: '2026-06-03'
 description: 'Utrecht University (Universiteit Utrecht) is a public research university in Utrecht, Netherlands, founded in 1636 and a member of the League of European Research Universities. It is one of the few universities in this catalog whose largest machine-readable surface is its OWN engineering rather than a vendor''s: Utrecht authors and operates Yoda, a GPL-3.0 iRODS-based research data management platform (github.com/UtrechtUniversity/yoda-ruleset), and runs it in production at portal.yoda.uu.nl. The Yoda HTTP API is real but not open — every call redirects to SolisID login unless it carries a session cookie or a Yoda data access token — so the OpenAPIs in this repo describe a live institution-operated API that no anonymous client can call. Alongside it the University Library runs a DSpace 9.0 institutional repository whose REST API and OAI-PMH interface are both openly readable at dspace.library.uu.nl, and IT Services operates a SAML 2.0 identity provider registered in the SURFconext
   federation. The research information system is NOT Utrecht''s: research-portal.uu.nl is an Elsevier Pure tenancy (uu.elsevierpure.com), recorded here as a tenant relationship and not as Utrecht''s contract. There is no central developer portal, no api.uu.nl, no public course-catalog or campus API, and no published API terms or rate limits; OSIRIS, the student administration system, returns 403 to unauthenticated clients.'
@@ -415,12 +421,12 @@ overview: 'Utrecht University publishes 2 API contracts, indexed on the [APIs.io
   The Utrecht University catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Utrecht University''s developer surface includes engineering blog, authentication, GitHub presence, documentation, API reference, support, and 25 more developer resources.'
+  Utrecht University''s developer surface includes engineering blog, authentication, GitHub presence, documentation, API reference, support, and 26 more developer resources.'
 plans:
 - name: Utrecht University Plans Pricing
   plan_count: 2
   slug: utrecht-plans-pricing
-random_paper: 13
+random_paper: 11
 rate_limits:
 - limit_count: 1
   name: Utrecht University Rate Limits
@@ -450,7 +456,7 @@ rules:
   slug: utrecht-rules
 score:
   band: developing
-  composite: 40.8
+  composite: 41.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -460,7 +466,7 @@ score:
       score: 30.4
       weight: 0.15
     - against: base
-      contribution: 1.27
+      contribution: 1.16
       facet: open_source
       score: 50.0
       weight: 0.1
@@ -470,9 +476,9 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 37.29
+    base: 38.39
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.76
+    uncapped: 41.75
   coverage:
     artifact_dirs: 26
     catalog_earned: 57.7
@@ -480,12 +486,12 @@ score:
     catalog_gap: 57.4
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.0
   facets:
     access_clarity: 27.7
     contract_governance: 9.8
     contract_quality: 57.4
-    developer_ergonomics: 35.7
+    developer_ergonomics: 41.2
     discoverability: 66.1
     operational_transparency: 19.0
   jurisdiction:
@@ -514,8 +520,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

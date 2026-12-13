@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: true
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.5
-  scored_at: '2026-11-28'
+  score: 38.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 91
   human_in_the_loop: 7
@@ -59,196 +61,679 @@ apis:
   baseurl_source: spec_template
   description: These APIs helps you get,add and delete (CRUD) a list of additional (custom) permissions for your Dashboard users. You can use the created additional permissions with Open Policy Agent (OPA). <br/> On
   name: Tyk Additional Permissions API
+  phrasing_intents:
+  - id: listAdditionalPermissions
+    intent: List additional permissions
+    question: What additional permissions are defined for my organisation?
+  - id: updateAdditionalPermissions
+    intent: Add, update or delete additional permissions
+    question: How do I add a new permission like custom_permission?
+  phrasing_ops: 2
   slug: tyk-additional-permissions-api
 - baseURL_template: https://{tenant}
   baseurl_source: spec_template
   description: The Tyk Dashboard provides a full set of analytics functions and graphs that you can use to segment and view your API traffic and activity.
   name: Tyk Analytics API
+  phrasing_intents:
+  - id: getAnalyticsOfApiKey
+    intent: Get analytics for an API key
+    question: How many requests did a particular API key make over a date range?
+  - id: getAnalyticsOfOauthClientId
+    intent: Get analytics for an OAuth client
+    question: Which endpoints did a given OAuth client ID use?
+  phrasing_ops: 2
   slug: tyk-analytics-api
 - baseURL_template: https://{tenant}
   baseurl_source: spec_template
   description: An API template is an asset managed by Tyk Dashboard that is used as the starting point - a blueprint - from which you can create a new Tyk OAS API definition. <br/> Templates are used only during the
   name: Tyk Assets API
+  phrasing_intents:
+  - id: listAssets
+    intent: List API definition assets
+    question: What API definition assets are stored in the dashboard?
+  - id: addAsset
+    intent: Create an API definition asset
+    question: How do I save an API definition blueprint to the dashboard?
+  - id: deleteAsset
+    intent: Delete an API definition asset
+    question: How do I remove an API definition asset?
+  - id: getAsset
+    intent: Retrieve an API definition asset
+    question: How do I fetch one API definition asset by ID?
+  - id: updateAsset
+    intent: Update an API definition asset
+    question: How do I edit an existing API definition asset?
+  phrasing_ops: 5
   slug: tyk-assets-api
 - baseURL_template: https://{tenant}
   baseurl_source: spec_template
   description: An API request made using Basic Authentication will have an Authorization header that contains the API key. The value of the Authorization header will be in the form:</br> `Basic base64Encode(username
   name: Tyk Basic Authentication API
+  phrasing_intents:
+  - id: createBasicAuthUser
+    intent: Create a Basic Auth user
+    question: How do I create a Basic Auth user for my Tyk APIs?
+  phrasing_ops: 1
   slug: tyk-basic-authentication-api
 - baseURL_template: https://{tenant}
   baseurl_source: spec_template
   description: Tyk supports batch requests, so a client makes a single request to the API but gets a compound response object back. This is especially handy if clients have complex requests that have multiple synchr
   name: Tyk Batch Requests API
+  phrasing_intents:
+  - id: batch
+    intent: Run a batch of requests against an API
+    question: How do I send several requests to an API in one call?
+  phrasing_ops: 1
   slug: tyk-batch-requests-api
 - baseURL_template: https://{tenant}
   baseurl_source: spec_template
   description: Sometimes a cache might contain stale data, or it may just need to be cleared because of an invalid configuration. This call will purge all keys associated with a cache on an API-by-API basis.
   name: Tyk Cache Invalidation API
+  phrasing_intents:
+  - id: invalidateCache
+    intent: Invalidate an API's cache
+    question: How do I clear the cached responses for an API?
+  phrasing_ops: 1
   slug: tyk-cache-invalidation-api
 - baseURL_template: https://{tenant}
   baseurl_source: spec_template
   description: Use the endpoints under this tag to manage your certificates. You can add, delete and list certificates using these endpoints.
   name: Tyk Certificates API
+  phrasing_intents:
+  - id: listCertificates
+    intent: List certificates in the org store
+    question: Which SSL certificates are stored in my Tyk organization?
+  - id: createCertificates
+    intent: Upload an SSL certificate
+    question: How do I upload a new SSL certificate to the organization store?
+  - id: deleteCertificates
+    intent: Delete a certificate
+    question: How do I remove a certificate from the organization store?
+  - id: getCertificate
+    intent: Get a certificate by ID
+    question: What are the details of a specific certificate?
+  - id: deleteCertificateDependencies
+    intent: Remove a certificate from all APIs
+    question: How do I detach a certificate from every API that uses it?
+  - id: getCertificateDependencies
+    intent: Find APIs using a certificate
+    question: Which APIs use a given certificate as an upstream or client certificate?
+  - id: listDetailedCertificates
+    intent: List all certificate details
+    question: Can I get the full details of every certificate in the org?
+  phrasing_ops: 7
   slug: tyk-certificates-api
 - baseURL_template: https://{tenant}
   baseurl_source: spec_template
   description: Use the endpoints under this tag to manage your certificates. You can add, delete and list certificates using these endpoints.
   name: Tyk Certs API
+  phrasing_intents:
+  - id: listCerts
+    intent: List certificates in the gateway
+    question: Which TLS certificates are installed on my Tyk gateway?
+  - id: addCert
+    intent: Add a certificate to the gateway
+    question: How do I upload a new TLS certificate to the gateway?
+  - id: deleteCerts
+    intent: Delete a certificate from the gateway
+    question: How do I remove a TLS certificate from the gateway?
+  phrasing_ops: 3
   slug: tyk-certs-api
 - baseURL_template: https://{tenant}
   baseurl_source: spec_template
   description: The CertsTag API from Tyk — 1 operation(s) for certstag.
   name: Tyk CertsTag API
+  phrasing_intents:
+  - id: listCertsWithIDs
+    intent: List certificates by ID
+    question: How do I look up several certificates in the gateway at once?
+  phrasing_ops: 1
   slug: tyk-certstag-api
 - baseURL_template: https://{tenant}
   baseurl_source: spec_template
   description: The Config API from Tyk — 1 operation(s) for config.
   name: Tyk Config API
+  phrasing_intents:
+  - id: configGet
+    intent: Get the current configuration status
+    question: What is the current configuration status of my system?
+  phrasing_ops: 1
   slug: tyk-config-api
 - baseURL: http://localhost/
   baseurl_source: spec
   description: Since the Dashboard can have multiple URLs associated with it. It is possible to force a URL reload by calling an API endpoint of the Dashboard API.
   name: Tyk Dashboard URL Reload API
+  phrasing_intents:
+  - id: reloadURLs
+    intent: Reload dashboard URLs
+    question: How do I reload the dashboard URLs after changing them?
+  phrasing_ops: 1
   slug: tyk-dashboard-url-reload-api
 - baseURL_template: https://{tenant}
   baseurl_source: spec_template
   description: The Debug API from Tyk — 3 operation(s) for debug.
   name: Tyk Debug API
+  phrasing_intents:
+  - id: debugApiDefinition
+    intent: Test an API definition with a sample request
+    question: Can I send a sample request to test how an API definition responds?
+  - id: debugPprofProfileGet
+    intent: Get CPU profiling data
+    question: Where can I get CPU profiling data for the gateway?
+  - id: debugPprofProfileTypeGet
+    intent: Get pprof profiling data for a type
+    question: Can I fetch heap or goroutine profiling data from the gateway?
+  phrasing_ops: 3
   slug: tyk-debug-api
 - baseURL_template: https://{tenant}
   baseurl_source: spec_template
   description: The Env API from Tyk — 1 operation(s) for env.
   name: Tyk Env API
+  phrasing_intents:
+  - id: envGet
+    intent: Get the system configuration status
+    question: What is the current configuration status of my system?
+  phrasing_ops: 1
   slug: tyk-env-api
 - baseURL: http://localhost/
   baseurl_source: spec
   description: To make Tyk installations more portable, the Export API enables you to export key configuration objects required to back-up and re-deploy a basic Tyk Pro installation.
   name: Tyk Export API
+  phrasing_intents:
+  - id: exportOrgs
+    intent: Export one organisation
+    question: How do I get the details of a single organisation?
+  phrasing_ops: 1
   slug: tyk-export-api
 - baseURL_template: https://{tenant}
   baseurl_source: spec_template
   description: The Health API from Tyk — 1 operation(s) for health.
   name: Tyk Health API
+  phrasing_intents:
+  - id: healthGet
+    intent: Check the service is up
+    question: Is the service up and running?
+  phrasing_ops: 1
   slug: tyk-health-api
 - baseURL_template: https://{tenant}
   baseurl_source: spec_template
   description: Check health status of the Tyk Gateway and loaded APIs.
   name: Tyk Health Checking API
+  phrasing_intents:
+  - id: hello
+    intent: Check the health of the Tyk gateway
+    question: Is the Tyk gateway up and responding?
+  phrasing_ops: 1
   slug: tyk-health-checking-api
 - baseURL_template: https://{tenant}
   baseurl_source: spec_template
   description: Force restart of the Gateway or whole cluster.
   name: Tyk Hot Reload API
+  phrasing_intents:
+  - id: hotReload
+    intent: Reload the gateway configuration without downtime
+    question: Can I reload the gateway configuration without restarting the server?
+  - id: hotReloadGroup
+    intent: Reload a group of nodes
+    question: How do I reload all nodes in a cluster at once?
+  phrasing_ops: 2
   slug: tyk-hot-reload-api
 - baseURL: http://localhost/
   baseurl_source: spec
   description: The import API enables you to add Organisations, APIs and Policies back into a Tyk installation while retaining their base IDs so that they work together.
   name: Tyk Import API
+  phrasing_intents:
+  - id: importOrgs
+    intent: Import organisations
+    question: How do I bulk import organisations into a Tyk dashboard?
+  - id: importAPIs
+    intent: Import APIs
+    question: How do I import a list of APIs into the dashboard?
+  - id: importPolocies
+    intent: Import policies
+    question: How do I bulk import policies into the dashboard?
+  phrasing_ops: 3
   slug: tyk-import-api
 - baseURL_template: https://{tenant}
   baseurl_source: spec_template
   description: All keys that are used to access services via Tyk correspond to a session object that informs Tyk about the context of this particular token, like access rules and rate/quota allowance.
   name: Tyk Keys API
+  phrasing_intents:
+  - id: listApiKeys
+    intent: List keys for an API
+    question: Which API keys grant access to a particular API?
+  - id: deleteApiKeyDetail
+    intent: Delete an API key
+    question: How do I permanently remove an API key?
+  - id: getApiKeyDetail
+    intent: Get an API key's details
+    question: What are the access rights and rate limits on a specific API key?
+  - id: updateApiKeyDetail
+    intent: Update an API key's settings
+    question: How do I change the rate limit on an API key?
+  - id: SearchKeys
+    intent: Search API keys by text
+    question: Can I find API keys whose ID contains a certain word?
+  - id: listKeys
+    intent: List all API keys across APIs
+    question: What keys exist across all my APIs?
+  - id: addKey
+    intent: Create an API key
+    question: How do I generate a new API key for an API?
+  - id: deleteKey
+    intent: Delete a key
+    question: How do I permanently remove a key?
+  phrasing_ops: 22
   slug: tyk-keys-api
 - baseURL_template: https://{tenant}
   baseurl_source: spec_template
   description: The Liveness API from Tyk — 1 operation(s) for liveness.
   name: Tyk Liveness API
+  phrasing_intents:
+  - id: livenessGet
+    intent: Check the service liveness status
+    question: Is the service up and responding?
+  phrasing_ops: 1
   slug: tyk-liveness-api
 - baseURL_template: https://{tenant}
   baseurl_source: spec_template
   description: Tyk allows you to work with APIs that you ve designed with the OpenAPI Specification version 3.0.x, making it even easier to get your API up and running. Use the endpoints in this tag to create,delete
   name: Tyk OAS APIs API
+  phrasing_intents:
+  - id: createApiOAS
+    intent: Create an OpenAPI API definition
+    question: How do I import an OpenAPI spec as an API in Tyk?
+  - id: deleteOASApi
+    intent: Delete an OAS API definition
+    question: How do I remove an OAS API definition from the dashboard?
+  - id: getOASAPIDetails
+    intent: Get an OAS API definition
+    question: What does the OpenAPI spec of an OAS API contain?
+  - id: patchApiOAS
+    intent: Patch an OAS API's OpenAPI part
+    question: Can I change just the OpenAPI part of an OAS API without touching the Tyk extension?
+  - id: updateApiOAS
+    intent: Replace an OpenAPI API definition
+    question: Can I push a changed OpenAPI spec to an existing API without redeploying?
+  - id: getApiCategories
+    intent: List categories of an OAS API
+    question: Which categories are assigned to an OAS API?
+  - id: updateApiCategories
+    intent: Set categories on an OAS API
+    question: How do I change the categories on an OAS API?
+  - id: downloadApiOASPublic
+    intent: Export an OAS API without the Tyk extension
+    question: Can I export an OAS API without the x-tyk-api-gateway part?
+  phrasing_ops: 11
   slug: tyk-oas-apis-api
 - baseURL_template: https://{tenant}
   baseurl_source: spec_template
   description: 'The Tyk Dashboard permission system can be extended by writing custom rules using an Open Policy Agent (OPA). The rules engine works on top of your Dashboard API, which means you can control not only '
   name: Tyk Open Policy Agent API
+  phrasing_intents:
+  - id: getOPARules
+    intent: List Open Policy Agent rules
+    question: What OPA rules are configured for my organisation?
+  - id: updateOrgOPARules
+    intent: Update Open Policy Agent rules
+    question: How do I change the OPA rules my organisation uses?
+  phrasing_ops: 2
   slug: tyk-open-policy-agent-api
 - baseURL_template: https://{tenant}
   baseurl_source: spec_template
   description: It is possible to force API quota and rate limit across all keys that belong to a specific organisation ID. Rate limiting at an organisation level is useful for creating tiered access levels and trial
   name: Tyk Organisation Quotas API
+  phrasing_intents:
+  - id: listOrgKeys
+    intent: List organisation keys
+    question: Which organisation keys are set up for rate limiting?
+  - id: deleteOrgKey
+    intent: Delete an organisation key
+    question: How do I remove the rate limits from an organisation key?
+  - id: getOrgKey
+    intent: Get an organisation key
+    question: What rate limit and quota usage does a given organisation key have?
+  - id: addOrgKey
+    intent: Create an organisation key
+    question: How do I create a new organisation key with a quota?
+  - id: updateOrgKey
+    intent: Update an organisation key
+    question: How do I change the rate limit on an organisation key?
+  phrasing_ops: 5
   slug: tyk-organisation-quotas-api
 - baseURL: http://localhost/
   baseurl_source: spec
   description: The organisations API gives the ability to manage your Tyk organisation(s).
   name: Tyk Organisations API
+  phrasing_intents:
+  - id: getOrg
+    intent: Get one organisation
+    question: How do I look up a single organisation by ID?
+  - id: updateOrg
+    intent: Update an organisation
+    question: How do I change an organisation's details like its owner or APIs?
+  - id: deleteOrg
+    intent: Delete an organisation
+    question: How do I delete an organisation through the admin API?
+  - id: getOrgs
+    intent: List organisations
+    question: Which organisations are defined in my Tyk analytics setup?
+  - id: createOrg
+    intent: Create an organisation
+    question: How do I add a new customer organisation through the admin API?
+  phrasing_ops: 5
   slug: tyk-organisations-api
 - baseURL_template: https://{tenant}
   baseurl_source: spec_template
   description: 'Policies are a template that enable you to create access rules, usage quota and rate limits that can be applied to multiple keys. They are a useful way to manage large groups of users, and to enforce '
   name: Tyk Policies API
+  phrasing_intents:
+  - id: getPolicies
+    intent: List portal policies
+    question: Which policies are defined in the portal?
+  - id: postPolicies
+    intent: Create a portal policy
+    question: How do I create a new policy definition in the portal?
+  - id: deletePolicy
+    intent: Delete a portal policy
+    question: How do I remove a policy definition from the portal?
+  - id: getPolicy
+    intent: Get a portal policy
+    question: What rate limit and quota does a given portal policy have?
+  - id: putPolicies
+    intent: Update a portal policy
+    question: How do I change the rate limit on an existing portal policy?
+  - id: searchPolicies
+    intent: Search portal policies
+    question: Can I find a portal policy by name?
+  - id: listPolicies
+    intent: List all policies
+    question: What policies exist in my Tyk instance?
+  - id: addPolicy
+    intent: Create a policy
+    question: Can I create a policy to limit how many requests an API key can make?
+  phrasing_ops: 11
   slug: tyk-policies-api
 - baseURL_template: https://{tenant}
   baseurl_source: spec_template
   description: The Readiness API from Tyk — 1 operation(s) for readiness.
   name: Tyk Readiness API
+  phrasing_intents:
+  - id: readinessGet
+    intent: Check system readiness
+    question: Are the essential services and dependencies ready to handle requests?
+  phrasing_ops: 1
   slug: tyk-readiness-api
 - baseURL_template: https://{tenant}
   baseurl_source: spec_template
   description: Get OAS schema.
   name: Tyk Schema API
+  phrasing_intents:
+  - id: getSchema
+    intent: Get the OpenAPI schema
+    question: Where can I download the OpenAPI schema for my Tyk API?
+  - id: getTykSchema
+    intent: Get the Tyk OAS schema definition
+    question: How do I get the Tyk-specific OpenAPI schema definition?
+  phrasing_ops: 2
   slug: tyk-schema-api
 - baseURL: http://localhost/
   baseurl_source: spec
   description: The Dashboard SSO API allows you to implement custom authentication schemes for the Dashboard and Portal. Our Tyk Identity Broker (TIB) internally also uses this API.
   name: Tyk Single Sign On API
+  phrasing_intents:
+  - id: generateAuthToken
+    intent: Generate a dashboard SSO token
+    question: How do I get a temporary admin token for the Tyk dashboard?
+  - id: postApiSso
+    intent: Generate an API SSO token
+    question: Can I generate a token for a user to log in to the API dashboard?
+  phrasing_ops: 2
   slug: tyk-single-sign-on-api
 - baseURL_template: https://{tenant}
   baseurl_source: spec_template
   description: The Streams APIs API from Tyk — 2 operation(s) for streams apis.
   name: Tyk Streams APIs API
+  phrasing_intents:
+  - id: createStreamsApi
+    intent: Create a Streams API definition
+    question: Can I create an API definition for streaming data?
+  - id: deleteStreamsApi
+    intent: Delete a Streams API definition
+    question: How do I remove a Streams API definition from the file store?
+  - id: getStreamsAPIDetails
+    intent: Get a Streams API definition
+    question: What does a particular Streams API definition contain?
+  - id: patchApiStreams
+    intent: Patch a Streams API's OAS part
+    question: Can I update just the OpenAPI part of a Streams API?
+  - id: updateStreamsApi
+    intent: Update a Streams API definition
+    question: Can I replace an existing streaming API definition?
+  phrasing_ops: 5
   slug: tyk-streams-apis-api
 - baseURL_template: https://{tenant}
   baseurl_source: spec_template
   description: System API.
   name: Tyk System API
+  phrasing_intents:
+  - id: getSystemStats
+    intent: Get system usage and license stats
+    question: How many licenses are used on my Tyk system each day?
+  phrasing_ops: 1
   slug: tyk-system-api
 - baseURL_template: https://{tenant}
   baseurl_source: spec_template
   description: The Tyk API from Tyk — 3 operation(s) for tyk.
   name: Tyk API
+  phrasing_intents:
+  - id: listApis
+    intent: List all APIs on the gateway
+    question: Which APIs are defined on my Tyk gateway?
+  - id: createApi
+    intent: Create an API definition
+    question: How do I add a new API definition to the gateway?
+  - id: deleteApi
+    intent: Delete an API definition
+    question: How do I remove an API definition from the gateway?
+  - id: getApi
+    intent: Get an API definition
+    question: What are the settings of one API definition?
+  - id: updateApi
+    intent: Update an API definition
+    question: How do I change an existing API definition?
+  - id: listApiVersions
+    intent: List versions of an API
+    question: What versions exist for a given API?
+  phrasing_ops: 6
   slug: tyk-tyk-api
 - baseURL_template: https://{tenant}
   baseurl_source: spec_template
   description: '**Note: Applies only to Tyk Gateway Community Edition** <br/>'
   name: Tyk OAS APIs
+  phrasing_intents:
+  - id: listApisOAS
+    intent: List all OAS-formatted APIs
+    question: Which OpenAPI Specification APIs are configured on my Tyk Gateway?
+  - id: createApiOAS
+    intent: Create an API from an OAS definition
+    question: How do I import an OpenAPI spec as a new API on the gateway?
+  - id: deleteOASApi
+    intent: Delete an OAS API definition
+    question: How do I remove an API definition from the file store?
+  - id: getOASApi
+    intent: Get an OAS-formatted API definition
+    question: What does the OpenAPI spec of one API look like?
+  - id: patchApiOAS
+    intent: Patch an OAS API's configuration
+    question: Can I change just the upstream URL of an API without resending its whole spec?
+  - id: updateApiOAS
+    intent: Replace an OAS API definition
+    question: How do I overwrite an API's full OpenAPI definition?
+  - id: downloadApiOASPublic
+    intent: Download an OAS API without Tyk extensions
+    question: Can I export an API's OpenAPI spec without the x-tyk-api-gateway part?
+  - id: listOASApiVersions
+    intent: List versions of an OAS API
+    question: Which versions exist for an OAS-formatted API?
+  phrasing_ops: 10
   slug: tyk-tyk-oas-apis-api
 - baseURL: http://localhost/
   baseurl_source: spec
   description: The admin portion of the users API gives you the ability to manage password reset policies for your Dashboard users.
   name: Tyk Users API
+  phrasing_intents:
+  - id: allowResetPassword
+    intent: Allow a user to reset their password
+    question: How do I let a user reset their password through the admin API?
+  - id: disallowResetPassword
+    intent: Disallow a user from resetting their password
+    question: How do I stop a user from resetting their password?
+  - id: getUsers
+    intent: List dashboard users
+    question: Who are the users in the dashboard?
+  - id: addUser
+    intent: Create a dashboard user
+    question: How do I create a new user in the dashboard?
+  - id: deleteUser
+    intent: Delete a dashboard user
+    question: How do I remove a user from the dashboard?
+  - id: getUser
+    intent: Get a dashboard user's details
+    question: What are the details of a specific dashboard user?
+  - id: updateUser
+    intent: Update a dashboard user
+    question: How do I deactivate a user so they log out of the dashboard?
+  - id: resetUserKey
+    intent: Reset a user's dashboard API key
+    question: How do I rotate a user's dashboard API access key?
+  phrasing_ops: 13
   slug: tyk-users-api
 - baseURL_template: https://{tenant}
   baseurl_source: spec_template
   description: Webhooks are a great way to let external applications know about the status of a user, an API or an event that has occurred in the Tyk gateway <br/> You can create webhooks that you can then re-use in
   name: Tyk Webhooks API
+  phrasing_intents:
+  - id: getWebhookList
+    intent: List webhooks
+    question: Which webhooks are configured in my Tyk dashboard?
+  - id: createWebhook
+    intent: Create a webhook
+    question: How do I send a notification to a URL when a key is revoked?
+  - id: deleteWebhook
+    intent: Delete a webhook
+    question: How do I remove a webhook I no longer need?
+  - id: getWebhookDetail
+    intent: Get a webhook
+    question: What URL and method does a specific webhook use?
+  - id: updateWebhook
+    intent: Update a webhook
+    question: How do I change the URL a webhook posts to?
+  phrasing_ops: 5
   slug: tyk-webhooks-api
 - baseURL_template: https://{tenant}
   baseurl_source: spec_template
   description: Use the endpoints under this tags to update,add ,delete and fetch the classic APIs.
   name: Tyk APIs API
+  phrasing_intents:
+  - id: getApis
+    intent: List all API definitions
+    question: Which APIs are defined in my Tyk dashboard?
+  - id: postApis
+    intent: Create an API definition
+    question: How do I define a new API in the dashboard?
+  - id: getApiAccessRights
+    intent: List who has access to an API
+    question: Which users and user groups have access to a given API?
+  - id: updateApiAccessRights
+    intent: Set who has access to an API
+    question: How do I restrict an API to specific users or user groups?
+  - id: deleteApi
+    intent: Delete an API definition
+    question: How do I remove an API from the dashboard?
+  - id: getApi
+    intent: Get one API definition
+    question: What are the settings of a specific API?
+  - id: putApi
+    intent: Update an API definition
+    question: How do I change an existing API's definition?
+  - id: getApiUrl
+    intent: Get an API's base path and host
+    question: What base path and host does a given API use?
+  phrasing_ops: 13
   slug: tyk-apis-api
 - baseURL_template: https://{tenant}
   baseurl_source: spec_template
   description: Use the endpoints in this tag to manage OAuth flow.
   name: Tyk OAUTH API
+  phrasing_intents:
+  - id: getOathClientsList
+    intent: List OAuth clients for an API
+    question: Which OAuth client apps are registered on my Tyk instance for an API?
+  - id: createNewClientApp
+    intent: Create an OAuth client app
+    question: How do I register a new OAuth client app with a redirect URI?
+  - id: deleteOathClient
+    intent: Delete an OAuth client
+    question: Can I delete an OAuth client app I no longer use?
+  - id: getOAuthClientDetail
+    intent: Get an OAuth client's details
+    question: What redirect URI and policy does a specific OAuth client have?
+  - id: getClientTokens
+    intent: List tokens issued to an OAuth client
+    question: Which access and refresh tokens exist for an OAuth client?
+  - id: listOAuthClients
+    intent: List OAuth clients for an API
+    question: Which OAuth clients are registered against my API?
+  - id: deleteOAuthClient
+    intent: Delete an OAuth client
+    question: What happens to tokens already issued by an OAuth client after I delete it?
+  - id: getOAuthClient
+    intent: Get an OAuth client's details
+    question: What policy ID, redirect URI and description are set on an OAuth client?
+  phrasing_ops: 17
   slug: tyk-oauth-api
 - baseURL_template: https://{tenant}
   baseurl_source: spec_template
   description: The Audit Logs API from Tyk — 1 operation(s) for audit logs.
   name: Tyk Audit Logs API
+  phrasing_intents:
+  - id: getAuditLogs
+    intent: List audit logs
+    question: Who changed what in the Tyk dashboard last week?
+  phrasing_ops: 1
   slug: tyk-audit-logs-api
 - baseURL_template: https://{tenant}
   baseurl_source: spec_template
   description: The data planes API from Tyk — 1 operation(s) for data planes.
   name: Tyk data planes API
+  phrasing_intents:
+  - id: dataplanesGet
+    intent: List connected data plane nodes
+    question: Which data plane nodes are connected to my MDCB?
+  phrasing_ops: 1
   slug: tyk-data-planes-api
 - baseURL_template: https://{tenant}
   baseurl_source: spec_template
   description: 'When you have a large number of users and teams with different access requirements, instead of setting permissions per user, you can create a user group and configure the permissions for all users in '
   name: Tyk User Group API
+  phrasing_intents:
+  - id: listUserGroups
+    intent: List user groups
+    question: Which user groups are defined in my organization?
+  - id: createUserGroup
+    intent: Create a user group
+    question: How do I create a group of users with the same permissions?
+  - id: deleteUserGroup
+    intent: Delete a user group
+    question: How do I remove a user group I no longer need?
+  - id: getUserGroup
+    intent: Get a user group
+    question: What permissions does a particular user group have?
+  - id: updateUserGroup
+    intent: Update a user group
+    question: How do I change the permissions of an existing user group?
+  phrasing_ops: 5
   slug: tyk-user-group-api
 artifact_total: 863
 asyncapis:
@@ -2882,7 +3367,7 @@ plans:
 - name: Tyk Plans Pricing
   plan_count: 5
   slug: tyk-plans-pricing
-random_paper: 6
+random_paper: 8
 rate_limits:
 - limit_count: 3
   name: Tyk Rate Limits
@@ -2925,7 +3410,7 @@ rules:
   slug: tyk-spectral-rules
 score:
   band: strong
-  composite: 62.6
+  composite: 65.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -2935,9 +3420,9 @@ score:
       score: 35.3
       weight: 0.15
     - against: base
-      contribution: -1.14
+      contribution: -0.12
       facet: open_source
-      score: 50.0
+      score: 62.0
       weight: 0.1
     - against: peer mean
       contribution: -0.71
@@ -2945,27 +3430,27 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 61.37
+    base: 63.23
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.55
+    uncapped: 65.43
   coverage:
-    artifact_dirs: 46
+    artifact_dirs: 48
     catalog_earned: 65.0
     catalog_earned_first_party: 0.0
     catalog_gap: 50.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.8
   facets:
-    access_clarity: 59.6
+    access_clarity: 68.1
     contract_governance: 31.8
     contract_quality: 74.8
-    developer_ergonomics: 65.5
+    developer_ergonomics: 66.3
     discoverability: 73.3
     operational_transparency: 50.0
   open_source:
     applies: true
-    score: 50.0
+    score: 62.0
   previous_composite: 62.6
   provenance:
     agentic_access: derived
@@ -2983,8 +3468,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

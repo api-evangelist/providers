@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 16.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 20
 apis:
 - description: Payment and payout APIs for merchants.
@@ -279,7 +281,7 @@ overview: 'AOPAY Technology is listed with 20 APIs on the [APIs.io](https://apis
 
 
   AOPAY Technology''s developer surface includes authentication, getting-started guide, support, engineering blog, pricing, and 14 more developer resources.'
-random_paper: 18
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -295,7 +297,7 @@ rules:
   slug: aopay-rules
 score:
   band: thin
-  composite: 30.1
+  composite: 29.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -310,9 +312,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 31.11
+    base: 30.95
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.06
+    uncapped: 29.9
   coverage:
     artifact_dirs: 22
     catalog_earned: 55.8
@@ -320,12 +322,12 @@ score:
     catalog_gap: 59.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 36.2
     contract_governance: 35.6
     contract_quality: 29.3
-    developer_ergonomics: 31.0
+    developer_ergonomics: 30.2
     discoverability: 60.7
     operational_transparency: 0.0
   previous_composite: 30.1
@@ -343,8 +345,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 18.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

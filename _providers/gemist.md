@@ -1,0 +1,180 @@
+---
+access_model:
+  confidence: low
+  label: Paid
+  onboarding: unknown
+  pricing: paid
+  public: false
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    cli: na
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 0.0
+  scored_at: '2026-12-12'
+api_count: 1
+apis:
+- description: Custom jewelry studio platform API allowing embedding of design and ordering functionality.
+  name: Gemist API
+  slug: gemist-api
+artifact_total: 3
+common:
+- group: commercial
+  href: https://artifacts.apis.io/gemist/plans/gemist-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/gemist-plans-pricing.yml
+- group: agent
+  href: https://artifacts.apis.io/gemist/llms/gemist-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/gemist-llms.txt
+- group: other
+  href: https://artifacts.apis.io/gemist/hosts/gemist-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/gemist-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/gemist/vendors/gemist-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/gemist-vendors.yml
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://gemist.io/privacy-policy
+- group: company
+  title: ''
+  type: Blog
+  url: https://gemist.io/blog
+- group: auth
+  href: https://artifacts.apis.io/gemist/security/gemist-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/gemist-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://gemist.io/
+coverage:
+  checked: '2026-12-02'
+  detail: Documentation pages exist but no machine-readable OpenAPI/AsyncAPI/GraphQL spec was found.
+  evidence:
+  - status: unreachable
+    url: https://api.gemist.io/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-12-02'
+description: Gemist provides a custom jewelry studio platform that embeds directly into brand websites, allowing customers to design, visualize, and order jewelry with structured order data. The solution eliminates manual quoting, inventory management, and photoshoots, increasing sales and average order values for fine jewelry brands.
+image: http://static1.squarespace.com/static/6348283dd456c070d6812d09/t/68cc64a3670a507a40afff90/1758225571037/Gemist+Logo+gemist+logo.png?format=1500w
+layout: provider
+modified: '2026-12-02'
+name: Gemist
+nav: Providers
+network: true
+overview: 'Gemist is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Custom Jewelry Builder, Fine Jewelry Brands, On‑Model Renders, and Stone Marketplace.
+
+
+  Gemist''s developer surface includes engineering blog and 7 more developer resources.'
+plans:
+- name: Gemist Plans Pricing
+  plan_count: 3
+  slug: gemist-plans-pricing
+random_paper: 5
+score:
+  band: emerging
+  composite: 11.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.68
+      facet: regulatory
+      mean: 15.1
+      score: 3.9
+      weight: 0.15
+    base: 12.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.12
+  coverage:
+    artifact_dirs: 11
+    catalog_earned: 39.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 76.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 34.0
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 2.3
+    discoverability: 55.4
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 11.1
+  provenance:
+    mcp: derived
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 3.9
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+screenshot: https://apis.io/screenshots/gemist/gemist-2026-12-08T211537.png
+security:
+- kind: domain-security
+  name: Gemist Domain Security
+  slug: gemist-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: gemist
+tags:
+- Custom Jewelry Builder
+- Fine Jewelry Brands
+- On‑Model Renders
+- Stone Marketplace
+website: https://gemist.io/
+---

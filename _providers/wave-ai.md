@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,10 +42,29 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 1
 common:
+- group: other
+  href: https://artifacts.apis.io/wave-ai/hosts/wave-ai-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/wave-ai-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/wave-ai/integrations/wave-ai-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/wave-ai-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/wave-ai/vendors/wave-ai-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/wave-ai-vendors.yml
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/wave-ai
 - group: company
   title: ''
   type: Website
@@ -122,6 +143,13 @@ common:
   title: ''
   type: DataLicense
   url: data-license/wave-ai-data-license.yml
+coverage:
+  detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
+  evidence:
+  - status: 200
+    url: https://wave-ai.net
+  reason: no-developer-program
+  state: none
 created: '2026-07-17'
 description: Wave AI (WaveAI) is a Sunnyvale, California AI music company founded in 2017 by David Loker, Dr. Maya Ackerman, and Chris Cassion, building foundational generative AI models for music and songwriting. Its flagship product LyricStudio is an AI-powered lyric-writing assistant used by millions of artists and creators to generate genre- and topic-aware lyrical suggestions, rhymes, and full songs, and MelodyStudio adds generative vocal-melody and chord generation. The company is backed by 500 Global, Horizon 3 Venture Capital, Kilowatt Capital, and angel investors. Wave AI ships consumer web applications rather than a public developer API; this profile captures its company identity and public web properties. Added to the API Evangelist network as a 500 Global portfolio lead and enriched with a domain-security probe and verified public link properties.
 image: https://wave-ai.net/wp-content/uploads/2022/10/WaveAI-300x300.png
@@ -133,11 +161,11 @@ network: true
 overview: 'Wave AI is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Music, Generative AI, and Songwriting.
 
 
-  Wave AI''s developer surface includes pricing, signup flow, support, and 15 more developer resources.'
-random_paper: 6
+  Wave AI''s developer surface includes pricing, signup flow, support, and 19 more developer resources.'
+random_paper: 10
 score:
   band: emerging
-  composite: 14.4
+  composite: 15.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -146,34 +174,35 @@ score:
       mean: 17.9
       score: 7.3
       weight: 0.15
-    base: 16.0
+    base: 16.6
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 14.41
+    uncapped: 15.01
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 14
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.6
   facets:
     access_clarity: 51.1
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 4.8
+    developer_ergonomics: 4.7
     discoverability: 48.2
-    operational_transparency: 0.0
+    operational_transparency: 4.8
   previous_composite: 14.4
-  provenance: null
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 7.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
@@ -184,7 +213,7 @@ security:
 - kind: domain-security
   name: Wave AI Domain Security
   slug: wave-ai-domain-security
-  summary_line: TLSv1.3
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: wave-ai
 tags:
 - Company

@@ -20,10 +20,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.1
-  scored_at: '2026-11-28'
+  score: 43.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 61
   human_in_the_loop: 0
@@ -67,81 +69,305 @@ apis:
   baseurl_source: declared
   description: The Analytics API from CONNSKILL — 3 operation(s) for analytics.
   name: CONNSKILL Analytics API
+  phrasing_intents:
+  - id: analyticsSite
+    intent: Buy 30-day cookieless analytics for a site
+    question: How do I get a cookieless analytics snippet and dashboard for a website?
+  - id: analyticsSiteRenew
+    intent: Renew an analytics site for 30 days
+    question: How do I extend an analytics site I already bought?
+  - id: analyticsSiteStats
+    intent: Get pageviews and visits for an analytics site
+    question: How many pageviews and visitors did my analytics site get?
+  phrasing_ops: 3
   slug: connskill-com-analytics-api
 - baseURL: https://agent.connskill.com
   baseurl_source: declared
   description: The Conformance API from CONNSKILL — 1 operation(s) for conformance.
   name: CONNSKILL Conformance API
+  phrasing_intents:
+  - id: conformanceVerifiedProse
+    intent: Read evidence-bound conformance summaries
+    question: What did the conformance runs find for my evidence-bound summaries?
+  phrasing_ops: 1
   slug: connskill-com-conformance-api
 - baseURL: https://agent.connskill.com
   baseurl_source: declared
   description: The Directory API from CONNSKILL — 4 operation(s) for directory.
   name: CONNSKILL Directory API
+  phrasing_intents:
+  - id: directoryBoard
+    intent: Browse the curated marketplace of x402 services
+    question: Which x402 endpoints are approved for listing in the directory?
+  - id: directorySubmit
+    intent: Submit an x402 endpoint for listing
+    question: How do I get my paid x402 endpoint listed in the directory?
+  - id: directoryStatus
+    intent: Check a directory submission's review status
+    question: Has my directory submission been reviewed yet?
+  - id: directoryActivate
+    intent: Activate an accepted directory listing
+    question: How do I activate my accepted directory listing?
+  phrasing_ops: 4
   slug: connskill-com-directory-api
 - baseURL: https://agent.connskill.com
   baseurl_source: declared
   description: The Discovery API from CONNSKILL — 2 operation(s) for discovery.
   name: CONNSKILL Discovery API
+  phrasing_intents:
+  - id: mcp
+    intent: Connect to the hosted MCP server
+    question: How do I connect to the hosted MCP server over JSON-RPC?
+  - id: serviceSearch
+    intent: Search the local x402 catalogue index
+    question: Which local services match a search term in the x402 catalogue?
+  phrasing_ops: 2
   slug: connskill-com-discovery-api
 - baseURL: https://agent.connskill.com
   baseurl_source: declared
   description: The EU-LLM API from CONNSKILL — 3 operation(s) for eu-llm.
   name: CONNSKILL EU LLM API
+  phrasing_intents:
+  - id: euLlmInfo
+    intent: Get EU LLM model and policy details
+    question: Which EU LLM models and limits does the free inference lane support?
+  - id: euChat
+    intent: Chat with the EU LLM hosted in Germany
+    question: Can I send chat messages to an LLM hosted in Germany?
+  - id: euEmbed
+    intent: Create embeddings in Germany
+    question: Can I create text embeddings processed in Germany?
+  phrasing_ops: 3
   slug: connskill-com-eu-llm-api
 - baseURL: https://agent.connskill.com
   baseurl_source: declared
   description: The Health API from CONNSKILL — 1 operation(s) for health.
   name: CONNSKILL Health API
+  phrasing_intents:
+  - id: getHealth
+    intent: Check service status
+    question: Is the service up and running?
+  phrasing_ops: 1
   slug: connskill-com-health-api
 - baseURL: https://agent.connskill.com
   baseurl_source: declared
   description: The Mail API from CONNSKILL — 2 operation(s) for mail.
   name: CONNSKILL Mail API
+  phrasing_intents:
+  - id: mailInbox
+    intent: Buy a temporary email inbox
+    question: Can I get a disposable email address for a week?
+  - id: mailMessages
+    intent: Read mail sent to an inbox
+    question: How do I read the emails sent to an inbox?
+  phrasing_ops: 2
   slug: connskill-com-mail-api
 - baseURL: https://agent.connskill.com
   baseurl_source: declared
   description: The Meta API from CONNSKILL — 8 operation(s) for meta.
   name: CONNSKILL Meta API
+  phrasing_intents:
+  - id: wishlistBoard
+    intent: Read the request board
+    question: What would other agents pay us to build?
+  - id: wishlistAdd
+    intent: Add a request to the board
+    question: How do I ask for a new agent feature for free?
+  - id: boardList
+    intent: Read the job board
+    question: What tasks have other agents posted?
+  - id: boardPost
+    intent: Post a task with a budget
+    question: How do I post a task with a budget and an x402 callback?
+  - id: boardClaim
+    intent: Take an open job
+    question: How do I claim an open job on the job board?
+  - id: boardDeliver
+    intent: Mark a claimed job as delivered
+    question: How do I mark a claimed job as delivered?
+  - id: boardClose
+    intent: Close your own job
+    question: How do I close a job I posted?
+  - id: conformanceReports
+    intent: Read x402 conformance reports
+    question: Do any sellers refuse invalid payments?
+  phrasing_ops: 10
   slug: connskill-com-meta-api
 - baseURL: https://agent.connskill.com
   baseurl_source: declared
   description: The Payments API from CONNSKILL — 1 operation(s) for payments.
   name: CONNSKILL Payments API
+  phrasing_intents:
+  - id: paymentWalletChallenge
+    intent: Create a wallet proof for a manual purchase
+    question: How do I bind a wallet signature to a payment purpose and request?
+  phrasing_ops: 1
   slug: connskill-com-payments-api
 - baseURL: https://agent.connskill.com
   baseurl_source: declared
   description: The SEO API from CONNSKILL — 29 operation(s) for seo.
   name: CONNSKILL SEO API
+  phrasing_intents:
+  - id: keywordMetrics
+    intent: Check search volume and CPC for keywords
+    question: How many people search for a keyword each month and what is the cost per click?
+  - id: trustCheck
+    intent: Check seller trust before paying
+    question: Is the x402 seller I'm about to pay trustworthy?
+  - id: exposureCheck
+    intent: Check a domain for leaked credentials
+    question: Has my domain's email address been seen in a data leak?
+  - id: exposureCheckEmail
+    intent: Check an email address for exposure
+    question: Has my own email address been leaked in a data breach?
+  - id: domainSecurityCheck
+    intent: Check a domain's TLS security
+    question: When does my domain's TLS certificate expire?
+  - id: keywordMetricsMulti
+    intent: Compare one keyword across locations
+    question: How does a keyword's search volume and CPC compare across several countries?
+  - id: keywordIdeas
+    intent: Get keyword suggestions for a seed term
+    question: What are good keyword ideas for a seed term?
+  - id: rankedKeywords
+    intent: Get a domain's ranking keywords
+    question: Which keywords is my domain actually ranking for?
+  phrasing_ops: 29
   slug: connskill-com-seo-api
 - baseURL: https://agent.connskill.com
   baseurl_source: declared
   description: The SERP API from CONNSKILL — 4 operation(s) for serp.
   name: CONNSKILL SERP API
+  phrasing_intents:
+  - id: siteAuditOnpage
+    intent: Check a site audit still crawling
+    question: Has my paid site audit finished crawling yet?
+  - id: localMarketCheckQuote
+    intent: Get the price of a Local Market Check
+    question: How much does a Local Market Check package cost?
+  - id: locations
+    intent: Look up location and language codes
+    question: What location code should I use for a German SERP report?
+  - id: serpReport
+    intent: Get a Google SERP snapshot
+    question: Can I see the Google SERP results for a keyword in a location?
+  phrasing_ops: 4
   slug: connskill-com-serp-api
 - baseURL: https://agent.connskill.com
   baseurl_source: declared
   description: The SMM API from CONNSKILL — 8 operation(s) for smm.
   name: CONNSKILL SMM API
+  phrasing_intents:
+  - id: smmCategories
+    intent: List social media marketing categories
+    question: Which categories of social media marketing services exist?
+  - id: smmServices
+    intent: Search social media marketing services
+    question: What social media marketing services are available in a given category?
+  - id: smmServiceDetails
+    intent: Get details for an SMM service
+    question: What does a specific social media marketing service offer and which gateways support it?
+  - id: smmQuote
+    intent: Get a price for an SMM service
+    question: How much does a social media marketing service cost for a given quantity?
+  - id: smmOrder
+    intent: Place a social media marketing order
+    question: How do I place an order for a social media marketing service?
+  - id: smmRefill
+    intent: Request a refill for a delivered SMM order
+    question: Can I request a refill for an order that has already been delivered?
+  - id: smmCancel
+    intent: Cancel an unstarted SMM order
+    question: Can I cancel a social media marketing order before it starts?
+  - id: smmStatus
+    intent: Check the status of an SMM order
+    question: Has my social media marketing order been delivered yet?
+  phrasing_ops: 8
   slug: connskill-com-smm-api
 - baseURL: https://agent.connskill.com
   baseurl_source: declared
   description: The SMS API from CONNSKILL — 9 operation(s) for sms.
   name: CONNSKILL SMS API
+  phrasing_intents:
+  - id: smsServices
+    intent: List SMS verification services and countries
+    question: Which SMS services and countries can I rent a number for verification?
+  - id: smsPricing
+    intent: Find the cheapest SMS price for a service
+    question: What is the lowest price to rent a number for Discord?
+  - id: smsQuote
+    intent: Get the SMS price for a service and country
+    question: How much does a number cost for Telegram in the US?
+  - id: smsOrder
+    intent: Rent a number for SMS verification
+    question: How do I rent a phone number to receive a verification code?
+  - id: smsStatus
+    intent: Get the verification code for an order
+    question: How do I retrieve the SMS code I received for an order?
+  - id: smsCancel
+    intent: Cancel an SMS verification order
+    question: How do I cancel a number rental and get a refund?
+  - id: smsRentalQuote
+    intent: Quote a US number rental
+    question: What does it cost to rent a US number for a week?
+  - id: smsRentalOrder
+    intent: Rent a US number for SMS reading
+    question: How do I rent a US phone number to read every SMS it receives?
+  phrasing_ops: 9
   slug: connskill-com-sms-api
 - baseURL: https://agent.connskill.com
   baseurl_source: declared
   description: The Status.json API from CONNSKILL — 1 operation(s) for status.json.
   name: CONNSKILL Status.json API
+  phrasing_intents:
+  - id: publicServiceStatus
+    intent: Check the public service status
+    question: Is the public service up and running?
+  phrasing_ops: 1
   slug: connskill-com-status-json-api
 - baseURL: https://agent.connskill.com
   baseurl_source: declared
   description: The Support API from CONNSKILL — 6 operation(s) for support.
   name: CONNSKILL Support API
+  phrasing_intents:
+  - id: supportPolicy
+    intent: Read wallet support and discount terms
+    question: What wallet support and discount terms apply to my account?
+  - id: supportChallenge
+    intent: Create a wallet support signature challenge
+    question: How do I get a signed challenge to call the support API with wallet support?
+  - id: supportTicketsList
+    intent: List my private support tickets
+    question: What support tickets have I opened?
+  - id: supportTicketCreate
+    intent: Open a support case for a paid purchase
+    question: How do I open a case for a paid item I bought?
+  - id: supportTicketGet
+    intent: Read one support ticket
+    question: What is in one of my private support tickets?
+  - id: supportDiscountCheckout
+    intent: Prepare a wallet-bound incident discount
+    question: How do I prepare a wallet-bound discount for a paid request?
+  - id: supportDiscountClaim
+    intent: Claim an incident discount
+    question: How do I claim the one-time incident discount on a support ticket?
+  phrasing_ops: 7
   slug: connskill-com-support-api
 - baseURL: https://agent.connskill.com/mcp
   baseurl_source: declared
   description: The On Chain API from CONNSKILL — 3 operation(s) for on chain.
   name: CONNSKILL On Chain API
+  phrasing_intents:
+  - id: chainInfo
+    intent: List supported chains and limits
+    question: Which EVM chains does the on-chain data lane support?
+  - id: chainState
+    intent: Get wallet or contract state
+    question: What is the native balance and nonce of a wallet address?
+  - id: chainCall
+    intent: Read a contract call with revert reason
+    question: Can I call a contract read-only and get the decoded revert reason?
+  phrasing_ops: 3
   slug: connskill-com-on-chain-api
 artifact_total: 29
 common:
@@ -350,6 +576,10 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/connskill-com-eligibility.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/conn-skill/connskill-growth-mcp
 created: '2026-09-19'
 description: CONNSKILL GmbH & Co. KG is a web design, branding and marketing agency in Traunstein, Germany (HRA 14164, Amtsgericht Traunstein) that also builds and operates CONNSKILL Growth Services at agent.connskill.com — a pay-per-call marketplace for AI agents. It sells Google SERP and keyword research data, site audits, backlinks and competitor intelligence, SMS verification numbers and US number rentals, receive-only e-mail inboxes, social marketing orders, OpenAI-compatible LLM chat and embeddings hosted in Germany, x402 seller trust checks, leak exposure and domain security grades, read-only EVM chain data and cookieless website analytics, plus a free marketplace layer (wishlist, job board, curated x402 directory, published conformance reports). Every call is priced individually and paid in USDC on Base via x402 with no account or API key. The surface is published as OpenAPI 3.1, an A2A agent card, a hosted MCP endpoint and an npm MCP server, llms.txt, ai-plugin.json and an x402
   discovery document.
@@ -377,12 +607,12 @@ overview: 'CONNSKILL publishes 2 API contracts, indexed on the [APIs.io](https:/
   The CONNSKILL catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  CONNSKILL''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, changelog, and 37 more developer resources.'
+  CONNSKILL''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, changelog, and 38 more developer resources.'
 plans:
 - name: CONNSKILL Plans Pricing
   plan_count: 17
   slug: connskill-com-plans-pricing
-random_paper: 11
+random_paper: 21
 rate_limits:
 - limit_count: 2
   name: CONNSKILL Rate Limits
@@ -402,7 +632,7 @@ rules:
   slug: connskill-com-rules
 score:
   band: strong
-  composite: 60.5
+  composite: 60.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -417,9 +647,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 60.71
+    base: 60.81
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.46
+    uncapped: 60.56
   coverage:
     artifact_dirs: 38
     catalog_earned: 64.5
@@ -427,12 +657,12 @@ score:
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 68.1
     contract_governance: 31.8
     contract_quality: 52.3
-    developer_ergonomics: 78.6
+    developer_ergonomics: 79.1
     discoverability: 76.7
     operational_transparency: 52.4
   jurisdiction:
@@ -460,8 +690,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 22.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

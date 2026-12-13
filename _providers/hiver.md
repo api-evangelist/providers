@@ -17,10 +17,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -43,19 +45,59 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.8
-  scored_at: '2026-11-28'
+  score: 45.3
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://api2.hiverhq.com/v1
   baseurl_source: declared
   description: The Conversations API from Hiver — 4 operation(s) for conversations.
   name: Hiver Conversations API
+  phrasing_intents:
+  - id: Conversations_conversations/get-conversations-in-the-inbox
+    intent: List conversations in an inbox
+    question: Which conversations are in a shared inbox?
+  - id: Conversations_conversations/get-a-conversation-in-the-inbox
+    intent: Get a conversation in an inbox
+    question: How do I fetch one conversation in a shared inbox?
+  - id: Conversations_conversations/update-conversation-in-the-inbox
+    intent: Change a conversation's status, assignee or tags
+    question: How do I change the status of a conversation in a shared inbox?
+  - id: Conversations_conversations/update-conversation-in-the-inbox-copy
+    intent: Create a shared draft reply to a conversation
+    question: How do I create a shared draft reply to a conversation?
+  - id: Conversations_conversations/create-note-on-conversation
+    intent: Add a note to a conversation
+    question: How do I add a note to a conversation in a shared inbox?
+  phrasing_ops: 5
   slug: hiver-conversations-api
 - baseURL: https://api2.hiverhq.com/v1
   baseurl_source: declared
   description: The Inbox API from Hiver — 6 operation(s) for inbox.
   name: Hiver Inbox API
+  phrasing_intents:
+  - id: Inbox_inbox/list-all-the-inboxes
+    intent: List all inboxes
+    question: Which inboxes do I have access to?
+  - id: Inbox_inbox/get-an-inbox-by-id
+    intent: Get an inbox
+    question: What are the details of one inbox?
+  - id: Inbox_inbox/get-all-users-in-the-inbox
+    intent: List users in an inbox
+    question: Who are the users on an inbox?
+  - id: Inbox_inbox/search-users-in-the-inbox
+    intent: Find a user in an inbox by email
+    question: Can I find a user in an inbox by their email?
+  - id: Inbox_inbox/get-tags-in-the-inbox
+    intent: List tags in an inbox
+    question: What tags exist in an inbox?
+  - id: Inbox_inbox/create-tags-in-the-inbox
+    intent: Create a tag in an inbox
+    question: Can I add a new tag to an inbox?
+  - id: Inbox_inbox/search-tags-in-the-inbox
+    intent: Find a tag in an inbox by name
+    question: Can I search an inbox's tags by name?
+  phrasing_ops: 7
   slug: hiver-inbox-api
 artifact_total: 15
 asyncapis:
@@ -264,7 +306,7 @@ plans:
 - name: Hiver Price Estimates
   plan_count: 0
   slug: hiver-price-estimates
-random_paper: 22
+random_paper: 10
 rate_limits:
 - limit_count: 2
   name: Hiver Rate Limits
@@ -284,7 +326,7 @@ rules:
   slug: hiver-rules
 score:
   band: strong
-  composite: 62.6
+  composite: 61.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -299,9 +341,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 60.9
+    base: 59.78
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.56
+    uncapped: 61.44
   coverage:
     artifact_dirs: 37
     catalog_earned: 64.5
@@ -309,12 +351,12 @@ score:
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.2
   facets:
-    access_clarity: 88.3
+    access_clarity: 84.0
     contract_governance: 31.8
     contract_quality: 49.1
-    developer_ergonomics: 58.9
+    developer_ergonomics: 57.6
     discoverability: 73.2
     operational_transparency: 61.9
   previous_composite: 62.6
@@ -333,8 +375,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

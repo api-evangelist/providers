@@ -15,10 +15,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 47.2
-  scored_at: '2026-11-28'
+  score: 48.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -56,38 +58,109 @@ apis:
   baseurl_source: declared
   description: Balance, limits and usage of the key's account.
   name: mobilevalidate-com Account API
+  phrasing_intents:
+  - id: getAccount
+    intent: Check my account balance and usage
+    question: How much money is left on my MobileValidate key?
+  - id: getLimits
+    intent: Check my daily limits and spend cap
+    question: What is my daily spend cap and request rate limit?
+  - id: getUsage
+    intent: Get usage by day or by check
+    question: How many checks did my key run each day last month?
+  phrasing_ops: 3
   slug: mobilevalidate-com-account-api
 - baseURL: https://api.mobilevalidate.com/v1
   baseurl_source: declared
   conformant_ops: 1
   description: 'Service catalog (GET /v1/services is authoritative at run time). **Spam reputation (`number.spam`, alias `spam`).** Whether a phone number appears in spam and nuisance-call reports: telecom-regulator '
   name: mobilevalidate-com Catalog API
+  phrasing_intents:
+  - id: listServices
+    intent: Browse phone and email checks and prices
+    question: What phone and email checks are available and how much do they cost?
+  phrasing_ops: 1
   slug: mobilevalidate-com-catalog-api
 - baseURL: https://api.mobilevalidate.com/v1
   baseurl_source: declared
   description: Bulk checks for up to 50,000 numbers and e-mail addresses per job, with paginated results and downloads.
   name: mobilevalidate-com Jobs API
+  phrasing_intents:
+  - id: estimateJob
+    intent: Estimate the cost of a bulk validation job
+    question: How many of my numbers would be valid, invalid and duplicate before I pay for a bulk validation job?
+  - id: createJob
+    intent: Create a bulk validation job
+    question: How do I validate up to 50,000 phone numbers and emails in one bulk job?
+  - id: getJob
+    intent: Get the status and cost of a job
+    question: Has my bulk validation job finished yet, and how much did it cost?
+  - id: cancelOrPurgeJob
+    intent: Cancel a running job or delete finished results
+    question: How do I stop a validation job that is still running?
+  - id: listJobResults
+    intent: List the results of a validation job
+    question: Which of my numbers were registered on WhatsApp or Gmail?
+  - id: downloadJobResults
+    intent: Download a job's results as CSV or NDJSON
+    question: How do I download all the validation results as a CSV file?
+  phrasing_ops: 6
   slug: mobilevalidate-com-jobs-api
 - baseURL: https://api.mobilevalidate.com/v1
   baseurl_source: declared
   description: Instant personal test keys for developers (no account needed).
   name: mobilevalidate-com Keys API
+  phrasing_intents:
+  - id: createTestKey
+    intent: Get a personal test key
+    question: How do I get a test key for MobileValidate without paying?
+  phrasing_ops: 1
   slug: mobilevalidate-com-keys-api
 - baseURL: https://api.mobilevalidate.com/v1
   baseurl_source: declared
   description: Real-time checks for up to 100 numbers and e-mail addresses per request.
   name: mobilevalidate-com Lookup API
+  phrasing_intents:
+  - id: createLookup
+    intent: Check phone numbers and email addresses
+    question: How do I verify a batch of phone numbers and email addresses in one call?
+  - id: getLookup
+    intent: Get the results of a lookup
+    question: Where do I see the results of a lookup I started?
+  phrasing_ops: 2
   slug: mobilevalidate-com-lookup-api
 - baseURL: https://api.mobilevalidate.com/v1
   baseurl_source: declared
   conformant_ops: 1
   description: Service health.
   name: mobilevalidate-com System API
+  phrasing_intents:
+  - id: getHealth
+    intent: Check that the API is up
+    question: Is the MobileValidate API up and reachable?
+  phrasing_ops: 1
   slug: mobilevalidate-com-system-api
 - baseURL: https://api.mobilevalidate.com/v1
   baseurl_source: declared
   description: Signed notifications (Standard Webhooks) when lookups and jobs finish. See the `webhooks` section for the event payloads and https://mobilevalidate.com/docs/webhooks for signature verification.
   name: mobilevalidate-com Webhooks API
+  phrasing_intents:
+  - id: listWebhookEndpoints
+    intent: List webhook endpoints
+    question: Which webhook endpoints does my account have?
+  - id: createWebhookEndpoint
+    intent: Register a webhook endpoint
+    question: How do I send webhook events to my own server?
+  - id: updateWebhookEndpoint
+    intent: Change a webhook endpoint's URL or events
+    question: Can I change the URL a webhook endpoint posts to?
+  - id: deleteWebhookEndpoint
+    intent: Delete a webhook endpoint
+    question: How do I stop webhook events going to a URL?
+  - id: testWebhookEndpoint
+    intent: Send a test event to a webhook endpoint
+    question: How do I check my webhook signature code works?
+  phrasing_ops: 5
   slug: mobilevalidate-com-webhooks-api
 artifact_total: 26
 asyncapis:
@@ -95,6 +168,11 @@ asyncapis:
   name: Mobilevalidate Com Webhooks
   slug: mobilevalidate-com-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/mobilevalidate-com/capabilities/mobilevalidate-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/mobilevalidate-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/mobilevalidate-com/agentic-access/mobilevalidate-com-agentic-access.yml
   title: ''
@@ -346,7 +424,7 @@ overview: 'mobilevalidate-com publishes 1 API contract, indexed on the [APIs.io]
   The mobilevalidate-com catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  mobilevalidate-com''s developer surface includes CLI, changelog, authentication, engineering blog, documentation, API reference, pricing, and 37 more developer resources.'
+  mobilevalidate-com''s developer surface includes CLI, changelog, authentication, engineering blog, documentation, API reference, pricing, and 38 more developer resources.'
 plans:
 - name: mobilevalidate-com Plans Pricing
   plan_count: 0
@@ -367,7 +445,7 @@ rules:
   slug: mobilevalidate-com-rules
 score:
   band: strong
-  composite: 63.2
+  composite: 63.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -382,22 +460,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 62.43
+    base: 62.59
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.16
+    uncapped: 63.32
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 39
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 57.4
     contract_governance: 22.0
     contract_quality: 77.1
-    developer_ergonomics: 66.1
+    developer_ergonomics: 66.9
     discoverability: 83.9
     operational_transparency: 57.1
   previous_composite: 63.2
@@ -417,8 +495,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 30.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

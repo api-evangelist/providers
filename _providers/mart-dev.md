@@ -34,18 +34,17 @@ agent_readiness:
     mcp_server: false
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: false
+    openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.5
-  scored_at: '2026-11-28'
+  score: 23.2
+  scored_at: '2026-11-21'
 api_count: 2
 apis:
 - description: Provides endpoints for public LinkedIn data such as profiles, companies, posts, and jobs.
@@ -165,7 +164,7 @@ plans:
 - name: Mart.dev Plans Pricing
   plan_count: 2
   slug: mart-dev-plans-pricing
-random_paper: 20
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -181,7 +180,7 @@ rules:
   slug: mart-dev-rules
 score:
   band: thin
-  composite: 29.6
+  composite: 29.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -190,9 +189,9 @@ score:
       mean: 15.1
       score: 18.6
       weight: 0.15
-    base: 29.08
+    base: 28.48
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.6
+    uncapped: 29.0
   coverage:
     artifact_dirs: 18
     catalog_earned: 51.2
@@ -204,11 +203,11 @@ score:
   facets:
     access_clarity: 48.9
     contract_governance: 22.0
-    contract_quality: 20.7
+    contract_quality: 18.3
     developer_ergonomics: 33.3
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 29.6
+  previous_composite: 29.0
   provenance:
     conformance: derived
     contracts:
@@ -223,8 +222,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: false

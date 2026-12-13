@@ -15,14 +15,14 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -30,23 +30,24 @@ agent_readiness:
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: verified
-    idempotency: false
+    idempotency: verified
     markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: partial
-    operation_distinctiveness: distinct
+    operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: derived
-    reversibility_documented: documented
+    reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 56.8
-  scored_at: '2026-11-28'
+  score: 65.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 927
   human_in_the_loop: 11
@@ -54,7 +55,7 @@ agentic_access:
   operation_count: 1567
   slug: posthog-agentic-access
   summary_line: 1567 operations · 927 acting · 11 human-in-the-loop
-api_count: 1
+api_count: 2
 apis:
 - description: The PostHog Capture API allows developers to send events, identify users, and set user or group properties from any server or client. It is the primary ingestion endpoint for sending analytics data to
   name: PostHog Capture API
@@ -1965,9 +1966,899 @@ apis:
     question: How do I queue a batch job for a workflow run?
   phrasing_ops: 42
   slug: posthog-workflows-api
-- baseURL: https://app.posthog.com/api
+- baseURL: https://us.posthog.com
   baseurl_source: declared
-  description: The Heat Maps API from PostHog — 4 operation(s) for heat maps.
+  description: The account_notes API from PostHog, for account_notes.
+  name: PostHog Account Notes API
+  slug: posthog-account-notes-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The account_relationship_definitions API from PostHog, for account_relationship_definitions.
+  name: PostHog Account Relationship Definitions API
+  slug: posthog-account-relationship-definitions-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The account_track_rules API from PostHog, for account_track_rules.
+  name: PostHog Account Track Rules API
+  slug: posthog-account-track-rules-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The account_views API from PostHog, for account_views.
+  name: PostHog Account Views API
+  slug: posthog-account-views-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The accounts API from PostHog, for accounts.
+  name: PostHog Accounts API
+  slug: posthog-accounts-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The accounts_table_query API from PostHog, for accounts_table_query.
+  name: PostHog Accounts Table Query API
+  slug: posthog-accounts-table-query-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The activity_log API from PostHog, for activity_log.
+  name: PostHog Activity Log API
+  slug: posthog-activity-log-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The advanced_activity_logs API from PostHog, for advanced_activity_logs.
+  name: PostHog Advanced Activity Logs API
+  slug: posthog-advanced-activity-logs-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The aeo_brands API from PostHog, for aeo_brands.
+  name: PostHog Aeo Brands API
+  slug: posthog-aeo-brands-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The aeo_engines API from PostHog, for aeo_engines.
+  name: PostHog Aeo Engines API
+  slug: posthog-aeo-engines-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The aeo_keywords API from PostHog, for aeo_keywords.
+  name: PostHog Aeo Keywords API
+  slug: posthog-aeo-keywords-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The aeo_prompts API from PostHog, for aeo_prompts.
+  name: PostHog Aeo Prompts API
+  slug: posthog-aeo-prompts-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The aeo_setup API from PostHog, for aeo_setup.
+  name: PostHog Aeo Setup API
+  slug: posthog-aeo-setup-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The ai_blob API from PostHog, for ai_blob.
+  name: PostHog AI Blob API
+  slug: posthog-ai-blob-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The AI observability API from PostHog, for ai observability.
+  name: PostHog AI observability API
+  slug: posthog-ai-observability-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The annotations API from PostHog, for annotations.
+  name: PostHog Annotations API
+  slug: posthog-annotations-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The announcements API from PostHog, for announcements.
+  name: PostHog Announcements API
+  slug: posthog-announcements-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The apm API from PostHog, for apm.
+  name: PostHog Apm API
+  slug: posthog-apm-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The approval_policies API from PostHog, for approval_policies.
+  name: PostHog Approval Policies API
+  slug: posthog-approval-policies-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The autoresearch API from PostHog, for autoresearch.
+  name: PostHog Autoresearch API
+  slug: posthog-autoresearch-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The billing API from PostHog, for billing.
+  name: PostHog Billing API
+  slug: posthog-billing-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The broadcast_audience_suggestions API from PostHog, for broadcast_audience_suggestions.
+  name: PostHog Broadcast Audience Suggestions API
+  slug: posthog-broadcast-audience-suggestions-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The broadcasts API from PostHog, for broadcasts.
+  name: PostHog Broadcasts API
+  slug: posthog-broadcasts-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The business_knowledge API from PostHog, for business_knowledge.
+  name: PostHog Business Knowledge API
+  slug: posthog-business-knowledge-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The calendar_sync API from PostHog, for calendar_sync.
+  name: PostHog Calendar Sync API
+  slug: posthog-calendar-sync-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The canvases API from PostHog, for canvases.
+  name: PostHog Canvases API
+  slug: posthog-canvases-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The change_feed API from PostHog, for change_feed.
+  name: PostHog Change Feed API
+  slug: posthog-change-feed-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The change_requests API from PostHog, for change_requests.
+  name: PostHog Change Requests API
+  slug: posthog-change-requests-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The cimd_verification_tokens API from PostHog, for cimd_verification_tokens.
+  name: PostHog Cimd Verification Tokens API
+  slug: posthog-cimd-verification-tokens-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The code API from PostHog, for code.
+  name: PostHog Code API
+  slug: posthog-code-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The code_review API from PostHog, for code_review.
+  name: PostHog Code Review API
+  slug: posthog-code-review-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The cohorts API from PostHog, for cohorts.
+  name: PostHog Cohorts API
+  slug: posthog-cohorts-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The comments API from PostHog, for comments.
+  name: PostHog Comments API
+  slug: posthog-comments-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The context_layer API from PostHog, for context_layer.
+  name: PostHog Context Layer API
+  slug: posthog-context-layer-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The cross_project_dashboards API from PostHog, for cross_project_dashboards.
+  name: PostHog Cross Project Dashboards API
+  slug: posthog-cross-project-dashboards-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The custom_property_definitions API from PostHog, for custom_property_definitions.
+  name: PostHog Custom Property Definitions API
+  slug: posthog-custom-property-definitions-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The custom_property_sources API from PostHog, for custom_property_sources.
+  name: PostHog Custom Property Sources API
+  slug: posthog-custom-property-sources-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The customer_tasks API from PostHog, for customer_tasks.
+  name: PostHog Customer Tasks API
+  slug: posthog-customer-tasks-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The dashboard_templates API from PostHog, for dashboard_templates.
+  name: PostHog Dashboard Templates API
+  slug: posthog-dashboard-templates-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The dashboard_v2 API from PostHog, for dashboard_v2.
+  name: PostHog Dashboard V2 API
+  slug: posthog-dashboard-v2-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The data_catalog API from PostHog, for data_catalog.
+  name: PostHog Data Catalog API
+  slug: posthog-data-catalog-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The data_color_themes API from PostHog, for data_color_themes.
+  name: PostHog Data Color Themes API
+  slug: posthog-data-color-themes-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The data_deletion_requests API from PostHog, for data_deletion_requests.
+  name: PostHog Data Deletion Requests API
+  slug: posthog-data-deletion-requests-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The data_modeling_jobs API from PostHog, for data_modeling_jobs.
+  name: PostHog Data Modeling Jobs API
+  slug: posthog-data-modeling-jobs-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The data_modeling_usage API from PostHog, for data_modeling_usage.
+  name: PostHog Data Modeling Usage API
+  slug: posthog-data-modeling-usage-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The data_quality_checks API from PostHog, for data_quality_checks.
+  name: PostHog Data Quality Checks API
+  slug: posthog-data-quality-checks-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The data_quality_runs API from PostHog, for data_quality_runs.
+  name: PostHog Data Quality Runs API
+  slug: posthog-data-quality-runs-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The dataset_items API from PostHog, for dataset_items.
+  name: PostHog Dataset Items API
+  slug: posthog-dataset-items-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The datasets API from PostHog, for datasets.
+  name: PostHog Datasets API
+  slug: posthog-datasets-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The desktop API from PostHog, for desktop.
+  name: PostHog Desktop API
+  slug: posthog-desktop-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The desktop_beta_terms API from PostHog, for desktop_beta_terms.
+  name: PostHog Desktop Beta Terms API
+  slug: posthog-desktop-beta-terms-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The desktop_feedback API from PostHog, for desktop_feedback.
+  name: PostHog Desktop Feedback API
+  slug: posthog-desktop-feedback-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The docs API from PostHog, for docs.
+  name: PostHog Docs API
+  slug: posthog-docs-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The domains API from PostHog, for domains.
+  name: PostHog Domains API
+  slug: posthog-domains-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The early_access_feature API from PostHog, for early_access_feature.
+  name: PostHog Early Access Feature API
+  slug: posthog-early-access-feature-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The elements API from PostHog, for elements.
+  name: PostHog Elements API
+  slug: posthog-elements-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The email_logs API from PostHog, for email_logs.
+  name: PostHog Email Logs API
+  slug: posthog-email-logs-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The email_subscriptions API from PostHog, for email_subscriptions.
+  name: PostHog Email Subscriptions API
+  slug: posthog-email-subscriptions-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The email_templates API from PostHog, for email_templates.
+  name: PostHog Email Templates API
+  slug: posthog-email-templates-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The engineering_analytics API from PostHog, for engineering_analytics.
+  name: PostHog Engineering Analytics API
+  slug: posthog-engineering-analytics-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The evaluation_directories API from PostHog, for evaluation_directories.
+  name: PostHog Evaluation Directories API
+  slug: posthog-evaluation-directories-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The evaluation_runs API from PostHog, for evaluation_runs.
+  name: PostHog Evaluation Runs API
+  slug: posthog-evaluation-runs-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The evaluation_suggestions API from PostHog, for evaluation_suggestions.
+  name: PostHog Evaluation Suggestions API
+  slug: posthog-evaluation-suggestions-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The evaluations API from PostHog, for evaluations.
+  name: PostHog Evaluations API
+  slug: posthog-evaluations-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The event_definitions API from PostHog, for event_definitions.
+  name: PostHog Event Definitions API
+  slug: posthog-event-definitions-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The event_streams API from PostHog, for event_streams.
+  name: PostHog Event Streams API
+  slug: posthog-event-streams-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The events_retention API from PostHog, for events_retention.
+  name: PostHog Events Retention API
+  slug: posthog-events-retention-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The events_retention_setting API from PostHog, for events_retention_setting.
+  name: PostHog Events Retention Setting API
+  slug: posthog-events-retention-setting-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The exports API from PostHog, for exports.
+  name: PostHog Exports API
+  slug: posthog-exports-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The external_data_destinations API from PostHog, for external_data_destinations.
+  name: PostHog External Data Destinations API
+  slug: posthog-external-data-destinations-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The external_data_schemas API from PostHog, for external_data_schemas.
+  name: PostHog External Data Schemas API
+  slug: posthog-external-data-schemas-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The external_data_sources API from PostHog, for external_data_sources.
+  name: PostHog External Data Sources API
+  slug: posthog-external-data-sources-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The feature_flag_replication_links API from PostHog, for feature_flag_replication_links.
+  name: PostHog Feature Flag Replication Links API
+  slug: posthog-feature-flag-replication-links-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The feature_flag_request_usage API from PostHog, for feature_flag_request_usage.
+  name: PostHog Feature Flag Request Usage API
+  slug: posthog-feature-flag-request-usage-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The feature_request_product_areas API from PostHog, for feature_request_product_areas.
+  name: PostHog Feature Request Product Areas API
+  slug: posthog-feature-request-product-areas-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The feature_requests API from PostHog, for feature_requests.
+  name: PostHog Feature Requests API
+  slug: posthog-feature-requests-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The field_notes API from PostHog, for field_notes.
+  name: PostHog Field Notes API
+  slug: posthog-field-notes-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The file_download_batch_exports API from PostHog, for file_download_batch_exports.
+  name: PostHog File Download Batch Exports API
+  slug: posthog-file-download-batch-exports-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The file_system API from PostHog, for file_system.
+  name: PostHog File System API
+  slug: posthog-file-system-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The flag_windows API from PostHog, for flag_windows.
+  name: PostHog Flag Windows API
+  slug: posthog-flag-windows-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The groups API from PostHog, for groups.
+  name: PostHog Groups API
+  slug: posthog-groups-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The heatmap_capture API from PostHog, for heatmap_capture.
+  name: PostHog Heatmap Capture API
+  slug: posthog-heatmap-capture-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The heatmap_screenshot API from PostHog, for heatmap_screenshot.
+  name: PostHog Heatmap Screenshot API
+  slug: posthog-heatmap-screenshot-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The identity_provider_configs API from PostHog, for identity_provider_configs.
+  name: PostHog Identity Provider Configs API
+  slug: posthog-identity-provider-configs-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The ingestion_warnings_v2 API from PostHog, for ingestion_warnings_v2.
+  name: PostHog Ingestion Warnings V2 API
+  slug: posthog-ingestion-warnings-v2-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The insight_variables API from PostHog, for insight_variables.
+  name: PostHog Insight Variables API
+  slug: posthog-insight-variables-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The invites API from PostHog, for invites.
+  name: PostHog Invites API
+  slug: posthog-invites-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The legal_documents API from PostHog, for legal_documents.
+  name: PostHog Legal Documents API
+  slug: posthog-legal-documents-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The llm_prompts API from PostHog, for llm_prompts.
+  name: PostHog Llm Prompts API
+  slug: posthog-llm-prompts-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The llm_skills API from PostHog, for llm_skills.
+  name: PostHog Llm Skills API
+  slug: posthog-llm-skills-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The managed_warehouse_console API from PostHog, for managed_warehouse_console.
+  name: PostHog Managed Warehouse Console API
+  slug: posthog-managed-warehouse-console-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The marketing_analytics API from PostHog, for marketing_analytics.
+  name: PostHog Marketing Analytics API
+  slug: posthog-marketing-analytics-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The marketing_analytics_recommendation_resolutions API from PostHog, for marketing_analytics_recommendation_resolutions.
+  name: PostHog Marketing Analytics Recommendation Resolutions API
+  slug: posthog-marketing-analytics-recommendation-resolutions-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The mcp_analytics API from PostHog, for mcp_analytics.
+  name: PostHog MCP Analytics API
+  slug: posthog-mcp-analytics-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The mcp_gateway API from PostHog, for mcp_gateway.
+  name: PostHog MCP Gateway API
+  slug: posthog-mcp-gateway-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The mcp_server_installations API from PostHog, for mcp_server_installations.
+  name: PostHog MCP Server Installations API
+  slug: posthog-mcp-server-installations-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The mcp_servers API from PostHog, for mcp_servers.
+  name: PostHog MCP Servers API
+  slug: posthog-mcp-servers-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The members API from PostHog, for members.
+  name: PostHog Members API
+  slug: posthog-members-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The messaging_provider_imports API from PostHog, for messaging_provider_imports.
+  name: PostHog Messaging Provider Imports API
+  slug: posthog-messaging-provider-imports-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The messaging_supabase_auth_emails API from PostHog, for messaging_supabase_auth_emails.
+  name: PostHog Messaging Supabase Auth Emails API
+  slug: posthog-messaging-supabase-auth-emails-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The metrics API from PostHog, for metrics.
+  name: PostHog Metrics API
+  slug: posthog-metrics-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The notebook_widgets API from PostHog, for notebook_widgets.
+  name: PostHog Notebook Widgets API
+  slug: posthog-notebook-widgets-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The oauth_applications API from PostHog, for oauth_applications.
+  name: PostHog OAUTH Applications API
+  slug: posthog-oauth-applications-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The paths_v2 API from PostHog, for paths_v2.
+  name: PostHog Paths V2 API
+  slug: posthog-paths-v2-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The platform_alert_receivers API from PostHog, for platform_alert_receivers.
+  name: PostHog Platform Alert Receivers API
+  slug: posthog-platform-alert-receivers-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The platform_alert_routes API from PostHog, for platform_alert_routes.
+  name: PostHog Platform Alert Routes API
+  slug: posthog-platform-alert-routes-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The platform_alerts API from PostHog, for platform_alerts.
+  name: PostHog Platform Alerts API
+  slug: posthog-platform-alerts-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The posthog_connections API from PostHog, for posthog_connections.
+  name: PostHog Posthog Connections API
+  slug: posthog-posthog-connections-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The product_enablement API from PostHog, for product_enablement.
+  name: PostHog Product Enablement API
+  slug: posthog-product-enablement-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The project_secret_api_keys API from PostHog, for project_secret_api_keys.
+  name: PostHog Project Secret API Keys API
+  slug: posthog-project-secret-api-keys-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The projects API from PostHog, for projects.
+  name: PostHog Projects API
+  slug: posthog-projects-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The property_access_controls API from PostHog, for property_access_controls.
+  name: PostHog Property Access Controls API
+  slug: posthog-property-access-controls-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The property_definitions API from PostHog, for property_definitions.
+  name: PostHog Property Definitions API
+  slug: posthog-property-definitions-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The proxy_records API from PostHog, for proxy_records.
+  name: PostHog Proxy Records API
+  slug: posthog-proxy-records-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The public_hog_function_templates API from PostHog, for public_hog_function_templates.
+  name: PostHog Public Hog Function Templates API
+  slug: posthog-public-hog-function-templates-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The pulse API from PostHog, for pulse.
+  name: PostHog Pulse API
+  slug: posthog-pulse-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The push_token_imports API from PostHog, for push_token_imports.
+  name: PostHog Push Token Imports API
+  slug: posthog-push-token-imports-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The quota_limits API from PostHog, for quota_limits.
+  name: PostHog Quota Limits API
+  slug: posthog-quota-limits-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The realtime_cohorts API from PostHog, for realtime_cohorts.
+  name: PostHog Realtime Cohorts API
+  slug: posthog-realtime-cohorts-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The releases API from PostHog, for releases.
+  name: PostHog Releases API
+  slug: posthog-releases-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The reminders API from PostHog, for reminders.
+  name: PostHog Reminders API
+  slug: posthog-reminders-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The remove_blocked_members_and_enforce_verified_domains API from PostHog, for remove_blocked_members_and_enforce_verified_domains.
+  name: PostHog Remove Blocked Members And Enforce Verified Domains API
+  slug: posthog-remove-blocked-members-and-enforce-verified-domains-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The request_ai_access API from PostHog, for request_ai_access.
+  name: PostHog Request AI Access API
+  slug: posthog-request-ai-access-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The revoke_leaked_key API from PostHog, for revoke_leaked_key.
+  name: PostHog Revoke Leaked Key API
+  slug: posthog-revoke-leaked-key-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The role_external_references API from PostHog, for role_external_references.
+  name: PostHog Role External References API
+  slug: posthog-role-external-references-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The roles API from PostHog, for roles.
+  name: PostHog Roles API
+  slug: posthog-roles-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The sandbox-custom-images API from PostHog, for sandbox-custom-images.
+  name: PostHog Sandbox Custom Images API
+  slug: posthog-sandbox-custom-images-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The saved_query_column_annotations API from PostHog, for saved_query_column_annotations.
+  name: PostHog Saved Query Column Annotations API
+  slug: posthog-saved-query-column-annotations-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The scheduled_changes API from PostHog, for scheduled_changes.
+  name: PostHog Scheduled Changes API
+  slug: posthog-scheduled-changes-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The sdk_health API from PostHog, for sdk_health.
+  name: PostHog SDK Health API
+  slug: posthog-sdk-health-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The service_accounts API from PostHog, for service_accounts.
+  name: PostHog Service Accounts API
+  slug: posthog-service-accounts-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The session_recording_playlists API from PostHog, for session_recording_playlists.
+  name: PostHog Session Recording Playlists API
+  slug: posthog-session-recording-playlists-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The session_recordings API from PostHog, for session_recordings.
+  name: PostHog Session Recordings API
+  slug: posthog-session-recordings-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The slack_app_settings API from PostHog, for slack_app_settings.
+  name: PostHog Slack App Settings API
+  slug: posthog-slack-app-settings-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The slack_app_workspace_setup API from PostHog, for slack_app_workspace_setup.
+  name: PostHog Slack App Workspace Setup API
+  slug: posthog-slack-app-workspace-setup-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The streamlit_apps API from PostHog, for streamlit_apps.
+  name: PostHog Streamlit Apps API
+  slug: posthog-streamlit-apps-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The subscriptions API from PostHog, for subscriptions.
+  name: PostHog Subscriptions API
+  slug: posthog-subscriptions-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The task_activity API from PostHog, for task_activity.
+  name: PostHog Task Activity API
+  slug: posthog-task-activity-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The task_channels API from PostHog, for task_channels.
+  name: PostHog Task Channels API
+  slug: posthog-task-channels-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The task_mentions API from PostHog, for task_mentions.
+  name: PostHog Task Mentions API
+  slug: posthog-task-mentions-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The teams API from PostHog, for teams.
+  name: PostHog Teams API
+  slug: posthog-teams-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The terminal_ai API from PostHog, for terminal_ai.
+  name: PostHog Terminal AI API
+  slug: posthog-terminal-ai-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The today API from PostHog, for today.
+  name: PostHog Today API
+  slug: posthog-today-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The tracing API from PostHog, for tracing.
+  name: PostHog Tracing API
+  slug: posthog-tracing-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The transactional_email API from PostHog, for transactional_email.
+  name: PostHog Transactional Email API
+  slug: posthog-transactional-email-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The turn_suggestions API from PostHog, for turn_suggestions.
+  name: PostHog Turn Suggestions API
+  slug: posthog-turn-suggestions-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The ui_customization API from PostHog, for ui_customization.
+  name: PostHog UI Customization API
+  slug: posthog-ui-customization-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The user API from PostHog, for user.
+  name: PostHog User API
+  slug: posthog-user-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The user_customer_analytics_config API from PostHog, for user_customer_analytics_config.
+  name: PostHog User Customer Analytics Config API
+  slug: posthog-user-customer-analytics-config-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The user_facet_settings API from PostHog, for user_facet_settings.
+  name: PostHog User Facet Settings API
+  slug: posthog-user-facet-settings-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The user_home_settings API from PostHog, for user_home_settings.
+  name: PostHog User Home Settings API
+  slug: posthog-user-home-settings-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The vision API from PostHog, for vision.
+  name: PostHog Vision API
+  slug: posthog-vision-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The warehouse_alerts API from PostHog, for warehouse_alerts.
+  name: PostHog Warehouse Alerts API
+  slug: posthog-warehouse-alerts-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The warehouse_column_annotations API from PostHog, for warehouse_column_annotations.
+  name: PostHog Warehouse Column Annotations API
+  slug: posthog-warehouse-column-annotations-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The warehouse_column_statistics API from PostHog, for warehouse_column_statistics.
+  name: PostHog Warehouse Column Statistics API
+  slug: posthog-warehouse-column-statistics-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The warehouse_expressions API from PostHog, for warehouse_expressions.
+  name: PostHog Warehouse Expressions API
+  slug: posthog-warehouse-expressions-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The warehouse_migrations API from PostHog, for warehouse_migrations.
+  name: PostHog Warehouse Migrations API
+  slug: posthog-warehouse-migrations-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The warehouse_saved_queries API from PostHog, for warehouse_saved_queries.
+  name: PostHog Warehouse Saved Queries API
+  slug: posthog-warehouse-saved-queries-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The warehouse_saved_query_folders API from PostHog, for warehouse_saved_query_folders.
+  name: PostHog Warehouse Saved Query Folders API
+  slug: posthog-warehouse-saved-query-folders-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The warehouse_suggestions API from PostHog, for warehouse_suggestions.
+  name: PostHog Warehouse Suggestions API
+  slug: posthog-warehouse-suggestions-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The web_analytics_achievements API from PostHog, for web_analytics_achievements.
+  name: PostHog Web Analytics Achievements API
+  slug: posthog-web-analytics-achievements-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The web_analytics_bot_rules API from PostHog, for web_analytics_bot_rules.
+  name: PostHog Web Analytics Bot Rules API
+  slug: posthog-web-analytics-bot-rules-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The web_analytics_content_autopilot_opportunities API from PostHog, for web_analytics_content_autopilot_opportunities.
+  name: PostHog Web Analytics Content Autopilot Opportunities API
+  slug: posthog-web-analytics-content-autopilot-opportunities-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The web_analytics_content_autopilot_profiles API from PostHog, for web_analytics_content_autopilot_profiles.
+  name: PostHog Web Analytics Content Autopilot Profiles API
+  slug: posthog-web-analytics-content-autopilot-profiles-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The web_analytics_content_autopilot_proposals API from PostHog, for web_analytics_content_autopilot_proposals.
+  name: PostHog Web Analytics Content Autopilot Proposals API
+  slug: posthog-web-analytics-content-autopilot-proposals-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The web_analytics_content_autopilot_runs API from PostHog, for web_analytics_content_autopilot_runs.
+  name: PostHog Web Analytics Content Autopilot Runs API
+  slug: posthog-web-analytics-content-autopilot-runs-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The web_analytics_path_cleaning_suggestions API from PostHog, for web_analytics_path_cleaning_suggestions.
+  name: PostHog Web Analytics Path Cleaning Suggestions API
+  slug: posthog-web-analytics-path-cleaning-suggestions-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The welcome API from PostHog, for welcome.
+  name: PostHog Welcome API
+  slug: posthog-welcome-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The wizard API from PostHog, for wizard.
+  name: PostHog Wizard API
+  slug: posthog-wizard-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The workflow_data_suggestions API from PostHog, for workflow_data_suggestions.
+  name: PostHog Workflow Data Suggestions API
+  slug: posthog-workflow-data-suggestions-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The workflow_email_drafts API from PostHog, for workflow_email_drafts.
+  name: PostHog Workflow Email Drafts API
+  slug: posthog-workflow-email-drafts-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The workflow_email_sandbox API from PostHog, for workflow_email_sandbox.
+  name: PostHog Workflow Email Sandbox API
+  slug: posthog-workflow-email-sandbox-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The workflow_imports API from PostHog, for workflow_imports.
+  name: PostHog Workflow Imports API
+  slug: posthog-workflow-imports-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The workflow_people_imports API from PostHog, for workflow_people_imports.
+  name: PostHog Workflow People Imports API
+  slug: posthog-workflow-people-imports-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The workflow_sending_rules API from PostHog, for workflow_sending_rules.
+  name: PostHog Workflow Sending Rules API
+  slug: posthog-workflow-sending-rules-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The workflow_setup API from PostHog, for workflow_setup.
+  name: PostHog Workflow Setup API
+  slug: posthog-workflow-setup-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The workload_trust_policies API from PostHog, for workload_trust_policies.
+  name: PostHog Workload Trust Policies API
+  slug: posthog-workload-trust-policies-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The workload_trust_policy_requests API from PostHog, for workload_trust_policy_requests.
+  name: PostHog Workload Trust Policy Requests API
+  slug: posthog-workload-trust-policy-requests-api
+- baseURL: https://us.posthog.com
+  baseurl_source: declared
+  description: The Heat Maps API from PostHog, for heat maps.
   name: PostHog Heat Maps API
   phrasing_intents:
   - id: environments_heatmaps_list
@@ -1984,7 +2875,7 @@ apis:
     question: What events are recorded for heatmaps in a project?
   phrasing_ops: 4
   slug: posthog-heat-maps-api
-artifact_total: 1990
+artifact_total: 2334
 asyncapis:
 - description: 'PostHog''s Customer Data Platform (CDP) exposes a webhook destination that sends event and person data from PostHog to any external HTTP endpoint in real time. The generic Webhook destination supports '
   name: PostHog Webhook Destinations
@@ -2774,6 +3665,131 @@ collections:
   name: PostHog API
   slug: open-posthog
 common:
+- group: design
+  href: https://artifacts.apis.io/posthog/rules/posthog-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/posthog-rules.yml
+- group: design
+  href: https://artifacts.apis.io/posthog/rules/posthog-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/posthog-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/posthog/rules/posthog-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/posthog-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/posthog/json-ld/posthog-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/posthog-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/posthog/vocabulary/posthog-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/posthog-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/posthog/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/posthog/asyncapi/posthog-webhooks-asyncapi.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/posthog-webhooks-asyncapi.yml
+- group: design
+  href: https://artifacts.apis.io/posthog/data-model/posthog-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/posthog-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/posthog/cli/posthog-cli.yml
+  title: ''
+  type: CLI
+  url: cli/posthog-cli.yml
+- group: design
+  href: https://artifacts.apis.io/posthog/conventions/posthog-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/posthog-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/posthog/conventions/posthog-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/posthog-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://trust.posthog.com/
+- group: design
+  href: https://artifacts.apis.io/posthog/errors/posthog-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/posthog-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/posthog/conformance/posthog-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/posthog-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/posthog/overlays/posthog-actions-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/posthog-actions-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/posthog/llms/posthog-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/posthog-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/posthog/mcp/posthog-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/posthog-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/posthog/well-known/posthog-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/posthog-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/posthog/hosts/posthog-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/posthog-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/posthog/integrations/posthog-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/posthog-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/posthog/vendors/posthog-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/posthog-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/posthog/packages/posthog-packages.yml
+  title: ''
+  type: Packages
+  url: packages/posthog-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://posthog.com/teams/security
+- group: operate
+  title: ''
+  type: Roadmap
+  url: https://posthog.com/handbook/engineering/posthog-com/roadmap
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://posthog.com/handbook/marketing/press
+- group: other
+  title: ''
+  type: Leadership
+  url: https://posthog.com/handbook/company/management
 - group: commercial
   href: https://artifacts.apis.io/posthog/plans/posthog-plans-pricing.yml
   title: ''
@@ -2924,6 +3940,46 @@ common:
   title: ''
   type: DataLicense
   url: data-license/posthog-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/posthog/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/posthog/community-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/posthog/mcp-skill-demo
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/posthog/codex-share-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/posthog/posthog
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/posthog/context-mill
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/posthog/hedge
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/posthog/artifacts
+coverage:
+  checked: '2026-12-10'
+  detail: OpenAPI spec was only accessible via a JavaScript-rendered page, requiring rendering to retrieve.
+  evidence:
+  - status: 200
+    url: https://posthog.com/openapi.json
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-03-26'
 description: PostHog is an open source product analytics platform that provides event tracking, session recording, feature flags, A/B testing, and user surveys in a single platform. It can be self-hosted or used as a cloud service, giving teams full control over their product data while providing comprehensive tools for understanding and improving user experiences.
 examples:
@@ -2966,6 +4022,9 @@ json_schemas:
 - name: AccessMethodEnum
   property_count: 0
   slug: posthog-accessmethodenum
+- name: ActionReference
+  property_count: 6
+  slug: posthog-action-reference
 - name: Action
   property_count: 19
   slug: posthog-action
@@ -2993,12 +4052,18 @@ json_schemas:
 - name: ActionStepPropertyFilter
   property_count: 0
   slug: posthog-actionsteppropertyfilter
+- name: ActiveBreakpointsResponse
+  property_count: 1
+  slug: posthog-active-breakpoints-response
 - name: ActiveBreakpoint
   property_count: 6
   slug: posthog-activebreakpoint
 - name: ActiveBreakpointsResponse
   property_count: 1
   slug: posthog-activebreakpointsresponse
+- name: ActivityLog
+  property_count: 12
+  slug: posthog-activity-log
 - name: ActivityLog
   property_count: 12
   slug: posthog-activitylog
@@ -3047,6 +4112,12 @@ json_schemas:
 - name: Alert
   property_count: 25
   slug: posthog-alert
+- name: AlertSimulateResponse
+  property_count: 10
+  slug: posthog-alert-simulate-response
+- name: AlertSimulate
+  property_count: 4
+  slug: posthog-alert-simulate
 - name: AlertCheck
   property_count: 16
   slug: posthog-alertcheck
@@ -3077,6 +4148,15 @@ json_schemas:
 - name: AnnotationScopeEnum
   property_count: 0
   slug: posthog-annotationscopeenum
+- name: AppMetricsResponse
+  property_count: 2
+  slug: posthog-app-metrics-response
+- name: AppMetricsTotalsResponse
+  property_count: 1
+  slug: posthog-app-metrics-totals-response
+- name: AppendSegments
+  property_count: 1
+  slug: posthog-append-segments
 - name: AppendSegments
   property_count: 1
   slug: posthog-appendsegments
@@ -3089,6 +4169,9 @@ json_schemas:
 - name: AppMetricsTotalsResponse
   property_count: 1
   slug: posthog-appmetricstotalsresponse
+- name: ApprovalPolicy
+  property_count: 12
+  slug: posthog-approval-policy
 - name: ApprovalPolicy
   property_count: 12
   slug: posthog-approvalpolicy
@@ -3152,6 +4235,15 @@ json_schemas:
 - name: BaseMathType
   property_count: 0
   slug: posthog-basemathtype
+- name: BatchExportBackfill
+  property_count: 12
+  slug: posthog-batch-export-backfill
+- name: BatchExportRun
+  property_count: 15
+  slug: posthog-batch-export-run
+- name: BatchExport
+  property_count: 19
+  slug: posthog-batch-export
 - name: BatchCheckRequest
   property_count: 3
   slug: posthog-batchcheckrequest
@@ -3224,6 +4316,9 @@ json_schemas:
 - name: BreakdownValue
   property_count: 2
   slug: posthog-breakdownvalue
+- name: BreakpointHitsResponse
+  property_count: 3
+  slug: posthog-breakpoint-hits-response
 - name: BreakpointHit
   property_count: 8
   slug: posthog-breakpointhit
@@ -3233,6 +4328,12 @@ json_schemas:
 - name: BucketingIdentifierEnum
   property_count: 0
   slug: posthog-bucketingidentifierenum
+- name: BulkUpdateTagsRequest
+  property_count: 3
+  slug: posthog-bulk-update-tags-request
+- name: BulkUpdateTagsResponse
+  property_count: 2
+  slug: posthog-bulk-update-tags-response
 - name: BulkUpdateTagsError
   property_count: 2
   slug: posthog-bulkupdatetagserror
@@ -3287,6 +4388,9 @@ json_schemas:
 - name: CdcTableModeEnum
   property_count: 0
   slug: posthog-cdctablemodeenum
+- name: ChangeRequest
+  property_count: 25
+  slug: posthog-change-request
 - name: Change
   property_count: 5
   slug: posthog-change
@@ -3341,6 +4445,9 @@ json_schemas:
 - name: ClusteringJobAnalysisLevelEnum
   property_count: 0
   slug: posthog-clusteringjobanalysislevelenum
+- name: CodeInviteRedeemRequest
+  property_count: 1
+  slug: posthog-code-invite-redeem-request
 - name: CodeInviteRedeemRequest
   property_count: 1
   slug: posthog-codeinviteredeemrequest
@@ -3434,6 +4541,9 @@ json_schemas:
 - name: COPODDetectorConfig
   property_count: 4
   slug: posthog-copoddetectorconfig
+- name: CopyExperimentToProject
+  property_count: 3
+  slug: posthog-copy-experiment-to-project
 - name: CopyDashboardTemplate
   property_count: 1
   slug: posthog-copydashboardtemplate
@@ -3449,6 +4559,12 @@ json_schemas:
 - name: CountPerActorMathType
   property_count: 0
   slug: posthog-countperactormathtype
+- name: CreateRecordingRequest
+  property_count: 1
+  slug: posthog-create-recording-request
+- name: CreateRecordingResponse
+  property_count: 26
+  slug: posthog-create-recording-response
 - name: CreatedViaEnum
   property_count: 0
   slug: posthog-createdviaenum
@@ -3502,6 +4618,12 @@ json_schemas:
   slug: posthog-customchannelrule
 - name: CustomerJourney
   property_count: 7
+  slug: posthog-customer-journey
+- name: CustomerProfileConfig
+  property_count: 6
+  slug: posthog-customer-profile-config
+- name: CustomerJourney
+  property_count: 7
   slug: posthog-customerjourney
 - name: CustomerProfileConfig
   property_count: 6
@@ -3512,6 +4634,9 @@ json_schemas:
 - name: CustomEventConversionGoal
   property_count: 1
   slug: posthog-customeventconversiongoal
+- name: DashboardCollaborator
+  property_count: 7
+  slug: posthog-dashboard-collaborator
 - name: Dashboard
   property_count: 31
   slug: posthog-dashboard
@@ -3536,6 +4661,15 @@ json_schemas:
 - name: DashboardTileResult
   property_count: 2
   slug: posthog-dashboardtileresult
+- name: DataColorTheme
+  property_count: 6
+  slug: posthog-data-color-theme
+- name: DataWarehouseSavedQuery
+  property_count: 23
+  slug: posthog-data-warehouse-saved-query
+- name: DatabaseSchemaRequest
+  property_count: 1
+  slug: posthog-database-schema-request
 - name: DatabaseSchemaBatchExportTable
   property_count: 5
   slug: posthog-databaseschemabatchexporttable
@@ -3670,6 +4804,9 @@ json_schemas:
   slug: posthog-descriptioncontenttypeenum
 - name: DesktopRecording
   property_count: 25
+  slug: posthog-desktop-recording
+- name: DesktopRecording
+  property_count: 25
   slug: posthog-desktoprecording
 - name: DesktopRecordingStatusEnum
   property_count: 0
@@ -3721,6 +4858,12 @@ json_schemas:
   slug: posthog-durationtype
 - name: EarlyAccessFeature
   property_count: 8
+  slug: posthog-early-access-feature
+- name: EarlyAccessFeatureSerializerCreateOnly
+  property_count: 10
+  slug: posthog-early-access-feature-serializer-create-only
+- name: EarlyAccessFeature
+  property_count: 8
   slug: posthog-earlyaccessfeature
 - name: EarlyAccessFeatureSerializerCreateOnly
   property_count: 10
@@ -3760,7 +4903,13 @@ json_schemas:
   slug: posthog-emptypropertyfilter
 - name: EndExperiment
   property_count: 2
+  slug: posthog-end-experiment
+- name: EndExperiment
+  property_count: 2
   slug: posthog-endexperiment
+- name: EndpointVersionResponse
+  property_count: 27
+  slug: posthog-endpoint-version-response
 - name: EndpointColumn
   property_count: 2
   slug: posthog-endpointcolumn
@@ -3842,6 +4991,18 @@ json_schemas:
 - name: EntityType
   property_count: 0
   slug: posthog-entitytype
+- name: ErrorTrackingAssignmentRule
+  property_count: 7
+  slug: posthog-error-tracking-assignment-rule
+- name: ErrorTrackingGroupingRule
+  property_count: 9
+  slug: posthog-error-tracking-grouping-rule
+- name: ErrorTrackingIssueFull
+  property_count: 8
+  slug: posthog-error-tracking-issue-full
+- name: ErrorTrackingRecommendation
+  property_count: 8
+  slug: posthog-error-tracking-recommendation
 - name: ErrorResponse
   property_count: 1
   slug: posthog-errorresponse
@@ -3989,6 +5150,9 @@ json_schemas:
 - name: ErrorTrackingSymbolSet
   property_count: 8
   slug: posthog-errortrackingsymbolset
+- name: EvaluationReport
+  property_count: 18
+  slug: posthog-evaluation-report
 - name: Evaluation
   property_count: 16
   slug: posthog-evaluation
@@ -4031,6 +5195,12 @@ json_schemas:
 - name: EvaluationTypeEnum
   property_count: 0
   slug: posthog-evaluationtypeenum
+- name: EventFilterConfig
+  property_count: 6
+  slug: posthog-event-filter-config
+- name: EventSchema
+  property_count: 6
+  slug: posthog-event-schema
 - name: EventDefinition
   property_count: 3
   slug: posthog-eventdefinition
@@ -4115,6 +5285,12 @@ json_schemas:
 - name: ExitConditionEnum
   property_count: 0
   slug: posthog-exitconditionenum
+- name: ExperimentHoldout
+  property_count: 7
+  slug: posthog-experiment-holdout
+- name: ExperimentSavedMetric
+  property_count: 9
+  slug: posthog-experiment-saved-metric
 - name: Experiment
   property_count: 36
   slug: posthog-experiment
@@ -4255,6 +5431,12 @@ json_schemas:
   slug: posthog-exportformatenum
 - name: ExternalDataSchema
   property_count: 17
+  slug: posthog-external-data-schema
+- name: ExternalDataSourceCreate
+  property_count: 6
+  slug: posthog-external-data-source-create
+- name: ExternalDataSchema
+  property_count: 17
   slug: posthog-externaldataschema
 - name: ExternalDataSourceBulkUpdateSchema
   property_count: 8
@@ -4283,6 +5465,15 @@ json_schemas:
 - name: ExternalQueryStatus
   property_count: 0
   slug: posthog-externalquerystatus
+- name: FeatureFlagCreateRequestSchema
+  property_count: 6
+  slug: posthog-feature-flag-create-request-schema
+- name: FeatureFlag
+  property_count: 35
+  slug: posthog-feature-flag
+- name: FeatureFlagVersionResponse
+  property_count: 21
+  slug: posthog-feature-flag-version-response
 - name: FeatureFlag
   property_count: 35
   slug: posthog-featureflag
@@ -4361,6 +5552,12 @@ json_schemas:
 - name: FeaturePropertyFilter
   property_count: 5
   slug: posthog-featurepropertyfilter
+- name: FileSystemShortcutReorder
+  property_count: 1
+  slug: posthog-file-system-shortcut-reorder
+- name: FileSystemShortcut
+  property_count: 7
+  slug: posthog-file-system-shortcut
 - name: FileSystem
   property_count: 10
   slug: posthog-filesystem
@@ -4382,6 +5579,9 @@ json_schemas:
 - name: FirstEvent
   property_count: 4
   slug: posthog-firstevent
+- name: FlagValueResponse
+  property_count: 2
+  slug: posthog-flag-value-response
 - name: FlagPropertyFilter
   property_count: 5
   slug: posthog-flagpropertyfilter
@@ -4499,6 +5699,12 @@ json_schemas:
 - name: Group
   property_count: 4
   slug: posthog-group
+- name: GroupType
+  property_count: 7
+  slug: posthog-group-type
+- name: GroupUsageMetric
+  property_count: 8
+  slug: posthog-group-usage-metric
 - name: GroupNode
   property_count: 19
   slug: posthog-groupnode
@@ -4526,6 +5732,9 @@ json_schemas:
 - name: HBOSDetectorConfig
   property_count: 5
   slug: posthog-hbosdetectorconfig
+- name: HealthIssue
+  property_count: 9
+  slug: posthog-health-issue
 - name: HealthEnum
   property_count: 0
   slug: posthog-healthenum
@@ -4571,6 +5780,15 @@ json_schemas:
 - name: HedgehogActorSkinOption
   property_count: 0
   slug: posthog-hedgehogactorskinoption
+- name: HogFunctionInvocation
+  property_count: 7
+  slug: posthog-hog-function-invocation
+- name: HogFunction
+  property_count: 24
+  slug: posthog-hog-function
+- name: HogFunctionTemplate
+  property_count: 14
+  slug: posthog-hog-function-template
 - name: HogFlow
   property_count: 17
   slug: posthog-hogflow
@@ -4712,6 +5930,9 @@ json_schemas:
 - name: InsightResult
   property_count: 5
   slug: posthog-insightresult
+- name: InsightsToolCall
+  property_count: 2
+  slug: posthog-insights-tool-call
 - name: InsightsThresholdBounds
   property_count: 2
   slug: posthog-insightsthresholdbounds
@@ -4738,6 +5959,9 @@ json_schemas:
   slug: posthog-insightviznode
 - name: InstallCustom
   property_count: 9
+  slug: posthog-install-custom
+- name: InstallCustom
+  property_count: 9
   slug: posthog-installcustom
 - name: InstallCustomAuthTypeEnum
   property_count: 0
@@ -4748,6 +5972,9 @@ json_schemas:
 - name: InstallTemplate
   property_count: 4
   slug: posthog-installtemplate
+- name: IntegrationConfig
+  property_count: 7
+  slug: posthog-integration-config
 - name: Integration
   property_count: 3
   slug: posthog-integration
@@ -4834,6 +6061,9 @@ json_schemas:
   slug: posthog-limitcontext
 - name: LiveDebuggerBreakpoint
   property_count: 8
+  slug: posthog-live-debugger-breakpoint
+- name: LiveDebuggerBreakpoint
+  property_count: 8
   slug: posthog-livedebuggerbreakpoint
 - name: LLMModelInfo
   property_count: 2
@@ -4874,6 +6104,9 @@ json_schemas:
 - name: LLMProviderKeyStateEnum
   property_count: 0
   slug: posthog-llmproviderkeystateenum
+- name: LLMSkillCreate
+  property_count: 19
+  slug: posthog-llmskill-create
 - name: LLMSkill
   property_count: 19
   slug: posthog-llmskill
@@ -4927,6 +6160,9 @@ json_schemas:
   slug: posthog-llmtraceperson
 - name: LocalEvaluationResponse
   property_count: 3
+  slug: posthog-local-evaluation-response
+- name: LocalEvaluationResponse
+  property_count: 3
   slug: posthog-localevaluationresponse
 - name: LOFDetectorConfig
   property_count: 5
@@ -4964,6 +6200,18 @@ json_schemas:
 - name: _LogPropertyFilterTypeEnum
   property_count: 0
   slug: posthog-logpropertyfiltertypeenum
+- name: LogsAlertConfiguration
+  property_count: 24
+  slug: posthog-logs-alert-configuration
+- name: LogsAlertSimulateRequest
+  property_count: 8
+  slug: posthog-logs-alert-simulate-request
+- name: LogsAlertSimulateResponse
+  property_count: 6
+  slug: posthog-logs-alert-simulate-response
+- name: LogsSamplingRule
+  property_count: 13
+  slug: posthog-logs-sampling-rule
 - name: LogsAlertConfiguration
   property_count: 24
   slug: posthog-logsalertconfiguration
@@ -5167,6 +6415,12 @@ json_schemas:
   slug: posthog-mcpauthtypeenum
 - name: MCPServerInstallation
   property_count: 15
+  slug: posthog-mcpserver-installation
+- name: MCPServerInstallationTool
+  property_count: 10
+  slug: posthog-mcpserver-installation-tool
+- name: MCPServerInstallation
+  property_count: 15
   slug: posthog-mcpserverinstallation
 - name: MCPServerInstallationTool
   property_count: 10
@@ -5186,6 +6440,9 @@ json_schemas:
 - name: Merge
   property_count: 3
   slug: posthog-merge
+- name: MessageMinimal
+  property_count: 1
+  slug: posthog-message-minimal
 - name: Message
   property_count: 10
   slug: posthog-message
@@ -5243,6 +6500,9 @@ json_schemas:
 - name: NonIntegratedConversionsTableQueryResponse
   property_count: 13
   slug: posthog-nonintegratedconversionstablequeryresponse
+- name: NotebookCollabSave
+  property_count: 7
+  slug: posthog-notebook-collab-save
 - name: Notebook
   property_count: 13
   slug: posthog-notebook
@@ -5275,6 +6535,9 @@ json_schemas:
   slug: posthog-oauthredirectresponse
 - name: ObjectMediaPreview
   property_count: 9
+  slug: posthog-object-media-preview
+- name: ObjectMediaPreview
+  property_count: 9
   slug: posthog-objectmediapreview
 - name: OCSVMDetectorConfig
   property_count: 6
@@ -5294,6 +6557,9 @@ json_schemas:
 - name: OrderDirection2
   property_count: 0
   slug: posthog-orderdirection2
+- name: OrganizationIntegration
+  property_count: 7
+  slug: posthog-organization-integration
 - name: Organization
   property_count: 26
   slug: posthog-organization
@@ -5342,6 +6608,117 @@ json_schemas:
 - name: PageURL
   property_count: 1
   slug: posthog-pageurl
+- name: PaginatedActionList
+  property_count: 4
+  slug: posthog-paginated-action-list
+- name: PaginatedActivityLogList
+  property_count: 4
+  slug: posthog-paginated-activity-log-list
+- name: PaginatedAlertList
+  property_count: 4
+  slug: posthog-paginated-alert-list
+- name: PaginatedAsyncDeletionStatusList
+  property_count: 4
+  slug: posthog-paginated-async-deletion-status-list
+- name: PaginatedBatchExportBackfillList
+  property_count: 3
+  slug: posthog-paginated-batch-export-backfill-list
+- name: PaginatedBatchExportList
+  property_count: 4
+  slug: posthog-paginated-batch-export-list
+- name: PaginatedClickhouseEventList
+  property_count: 2
+  slug: posthog-paginated-clickhouse-event-list
+- name: PaginatedConversationMinimalList
+  property_count: 4
+  slug: posthog-paginated-conversation-minimal-list
+- name: PaginatedCustomerJourneyList
+  property_count: 4
+  slug: posthog-paginated-customer-journey-list
+- name: PaginatedCustomerProfileConfigList
+  property_count: 4
+  slug: posthog-paginated-customer-profile-config-list
+- name: PaginatedDataColorThemeList
+  property_count: 4
+  slug: posthog-paginated-data-color-theme-list
+- name: PaginatedDesktopRecordingList
+  property_count: 4
+  slug: posthog-paginated-desktop-recording-list
+- name: PaginatedEarlyAccessFeatureList
+  property_count: 4
+  slug: posthog-paginated-early-access-feature-list
+- name: PaginatedEventSchemaList
+  property_count: 4
+  slug: posthog-paginated-event-schema-list
+- name: PaginatedExperimentHoldoutList
+  property_count: 4
+  slug: posthog-paginated-experiment-holdout-list
+- name: PaginatedExperimentList
+  property_count: 4
+  slug: posthog-paginated-experiment-list
+- name: PaginatedExperimentSavedMetricList
+  property_count: 4
+  slug: posthog-paginated-experiment-saved-metric-list
+- name: PaginatedFileSystemShortcutList
+  property_count: 4
+  slug: posthog-paginated-file-system-shortcut-list
+- name: PaginatedGroupUsageMetricList
+  property_count: 4
+  slug: posthog-paginated-group-usage-metric-list
+- name: PaginatedHealthIssueList
+  property_count: 4
+  slug: posthog-paginated-health-issue-list
+- name: PaginatedHogFunctionMinimalList
+  property_count: 4
+  slug: posthog-paginated-hog-function-minimal-list
+- name: PaginatedHogFunctionTemplateList
+  property_count: 4
+  slug: posthog-paginated-hog-function-template-list
+- name: PaginatedIntegrationConfigList
+  property_count: 4
+  slug: posthog-paginated-integration-config-list
+- name: PaginatedLiveDebuggerBreakpointList
+  property_count: 4
+  slug: posthog-paginated-live-debugger-breakpoint-list
+- name: PaginatedMCPServerInstallationList
+  property_count: 4
+  slug: posthog-paginated-mcpserver-installation-list
+- name: PaginatedMCPServerInstallationToolList
+  property_count: 4
+  slug: posthog-paginated-mcpserver-installation-tool-list
+- name: PaginatedMCPServerTemplateList
+  property_count: 4
+  slug: posthog-paginated-mcpserver-template-list
+- name: PaginatedNotebookMinimalList
+  property_count: 4
+  slug: posthog-paginated-notebook-minimal-list
+- name: PaginatedObjectMediaPreviewList
+  property_count: 4
+  slug: posthog-paginated-object-media-preview-list
+- name: PaginatedOrganizationIntegrationList
+  property_count: 4
+  slug: posthog-paginated-organization-integration-list
+- name: PaginatedPersistedFolderList
+  property_count: 4
+  slug: posthog-paginated-persisted-folder-list
+- name: PaginatedPluginLogEntryList
+  property_count: 4
+  slug: posthog-paginated-plugin-log-entry-list
+- name: PaginatedRoleExternalReferenceList
+  property_count: 4
+  slug: posthog-paginated-role-external-reference-list
+- name: PaginatedTeamBasicList
+  property_count: 4
+  slug: posthog-paginated-team-basic-list
+- name: PaginatedThresholdWithAlertList
+  property_count: 4
+  slug: posthog-paginated-threshold-with-alert-list
+- name: PaginatedTicketList
+  property_count: 4
+  slug: posthog-paginated-ticket-list
+- name: PaginatedTicketViewList
+  property_count: 4
+  slug: posthog-paginated-ticket-view-list
 - name: PaginatedActionList
   property_count: 4
   slug: posthog-paginatedactionlist
@@ -5737,6 +7114,138 @@ json_schemas:
   slug: posthog-paginatedwebexperimentsapilist
 - name: PatchedAction
   property_count: 19
+  slug: posthog-patched-action
+- name: PatchedAlert
+  property_count: 25
+  slug: posthog-patched-alert
+- name: PatchedBatchExport
+  property_count: 19
+  slug: posthog-patched-batch-export
+- name: PatchedConversation
+  property_count: 15
+  slug: posthog-patched-conversation
+- name: PatchedCustomerJourney
+  property_count: 7
+  slug: posthog-patched-customer-journey
+- name: PatchedCustomerProfileConfig
+  property_count: 6
+  slug: posthog-patched-customer-profile-config
+- name: PatchedDataColorTheme
+  property_count: 6
+  slug: posthog-patched-data-color-theme
+- name: PatchedDataWarehouseSavedQuery
+  property_count: 23
+  slug: posthog-patched-data-warehouse-saved-query
+- name: PatchedDesktopRecording
+  property_count: 25
+  slug: posthog-patched-desktop-recording
+- name: PatchedEarlyAccessFeature
+  property_count: 8
+  slug: posthog-patched-early-access-feature
+- name: PatchedElement
+  property_count: 9
+  slug: posthog-patched-element
+- name: PatchedErrorTrackingGroupingRule
+  property_count: 9
+  slug: posthog-patched-error-tracking-grouping-rule
+- name: PatchedErrorTrackingIssueFull
+  property_count: 8
+  slug: posthog-patched-error-tracking-issue-full
+- name: PatchedEvaluationReport
+  property_count: 18
+  slug: posthog-patched-evaluation-report
+- name: PatchedEvaluation
+  property_count: 16
+  slug: posthog-patched-evaluation
+- name: PatchedEventSchema
+  property_count: 6
+  slug: posthog-patched-event-schema
+- name: PatchedExperimentHoldout
+  property_count: 7
+  slug: posthog-patched-experiment-holdout
+- name: PatchedExperimentSavedMetric
+  property_count: 9
+  slug: posthog-patched-experiment-saved-metric
+- name: PatchedExperiment
+  property_count: 36
+  slug: posthog-patched-experiment
+- name: PatchedExternalDataSchema
+  property_count: 17
+  slug: posthog-patched-external-data-schema
+- name: PatchedFeatureFlagPartialUpdateRequestSchema
+  property_count: 6
+  slug: posthog-patched-feature-flag-partial-update-request-schema
+- name: PatchedFileSystemShortcut
+  property_count: 7
+  slug: posthog-patched-file-system-shortcut
+- name: PatchedGroupType
+  property_count: 7
+  slug: posthog-patched-group-type
+- name: PatchedGroupUsageMetric
+  property_count: 8
+  slug: posthog-patched-group-usage-metric
+- name: PatchedHealthIssue
+  property_count: 9
+  slug: posthog-patched-health-issue
+- name: PatchedHogFunctionRearrange
+  property_count: 1
+  slug: posthog-patched-hog-function-rearrange
+- name: PatchedHogFunction
+  property_count: 24
+  slug: posthog-patched-hog-function
+- name: PatchedInsight
+  property_count: 36
+  slug: posthog-patched-insight
+- name: PatchedIntegrationConfig
+  property_count: 7
+  slug: posthog-patched-integration-config
+- name: PatchedJsSnippetVersion
+  property_count: 1
+  slug: posthog-patched-js-snippet-version
+- name: PatchedLiveDebuggerBreakpoint
+  property_count: 8
+  slug: posthog-patched-live-debugger-breakpoint
+- name: PatchedLogsAlertConfiguration
+  property_count: 24
+  slug: posthog-patched-logs-alert-configuration
+- name: PatchedLogsSamplingRule
+  property_count: 13
+  slug: posthog-patched-logs-sampling-rule
+- name: PatchedNotebook
+  property_count: 13
+  slug: posthog-patched-notebook
+- name: PatchedObjectMediaPreview
+  property_count: 9
+  slug: posthog-patched-object-media-preview
+- name: PatchedOrganizationIntegration
+  property_count: 7
+  slug: posthog-patched-organization-integration
+- name: PatchedOrganization
+  property_count: 26
+  slug: posthog-patched-organization
+- name: PatchedPersistedFolder
+  property_count: 6
+  slug: posthog-patched-persisted-folder
+- name: PatchedPersonRecord
+  property_count: 7
+  slug: posthog-patched-person-record
+- name: PatchedProjectBackwardCompat
+  property_count: 69
+  slug: posthog-patched-project-backward-compat
+- name: PatchedSubscription
+  property_count: 25
+  slug: posthog-patched-subscription
+- name: PatchedTeam
+  property_count: 85
+  slug: posthog-patched-team
+- name: PatchedTicket
+  property_count: 31
+  slug: posthog-patched-ticket
+- name: PatchedUser
+  property_count: 40
+  slug: posthog-patched-user
+- name: PatchedAction
+  property_count: 19
   slug: posthog-patchedaction
 - name: PatchedAddPersonsToStaticCohortRequest
   property_count: 1
@@ -6085,10 +7594,25 @@ json_schemas:
   slug: posthog-pendinginvite
 - name: PersistedFolder
   property_count: 6
+  slug: posthog-persisted-folder
+- name: PersistedFolder
+  property_count: 6
   slug: posthog-persistedfolder
 - name: PersistedFolderTypeEnum
   property_count: 0
   slug: posthog-persistedfoldertypeenum
+- name: PersonBulkDeleteRequest
+  property_count: 5
+  slug: posthog-person-bulk-delete-request
+- name: PersonBulkDeleteResponse
+  property_count: 5
+  slug: posthog-person-bulk-delete-response
+- name: PersonPropertiesAtTimeResponse
+  property_count: 9
+  slug: posthog-person-properties-at-time-response
+- name: PersonRecord
+  property_count: 7
+  slug: posthog-person-record
 - name: Person
   property_count: 3
   slug: posthog-person
@@ -6182,6 +7706,9 @@ json_schemas:
 - name: ProductTourSerializerCreateUpdateOnlyCreationContextEnum
   property_count: 0
   slug: posthog-producttourserializercreateupdateonlycreationcontextenum
+- name: ProjectBackwardCompat
+  property_count: 69
+  slug: posthog-project-backward-compat
 - name: ProjectBackwardCompat
   property_count: 69
   slug: posthog-projectbackwardcompat
@@ -6785,6 +8312,9 @@ json_schemas:
 - name: ReviewStateCounts
   property_count: 4
   slug: posthog-reviewstatecounts
+- name: RoleExternalReference
+  property_count: 9
+  slug: posthog-role-external-reference
 - name: Role
   property_count: 6
   slug: posthog-role
@@ -6979,6 +8509,9 @@ json_schemas:
   slug: posthog-sharingconfiguration
 - name: ShipVariant
   property_count: 3
+  slug: posthog-ship-variant
+- name: ShipVariant
+  property_count: 3
   slug: posthog-shipvariant
 - name: ShortcutPositionEnum
   property_count: 0
@@ -7010,6 +8543,9 @@ json_schemas:
 - name: SimpleIntervalType
   property_count: 0
   slug: posthog-simpleintervaltype
+- name: SlackChannelsResponse
+  property_count: 2
+  slug: posthog-slack-channels-response
 - name: SlackChannel
   property_count: 6
   slug: posthog-slackchannel
@@ -7442,6 +8978,9 @@ json_schemas:
 - name: Threshold
   property_count: 4
   slug: posthog-threshold
+- name: ThresholdWithAlert
+  property_count: 5
+  slug: posthog-threshold-with-alert
 - name: ThresholdDetectorConfig
   property_count: 4
   slug: posthog-thresholddetectorconfig
@@ -7454,6 +8993,9 @@ json_schemas:
 - name: Ticket
   property_count: 31
   slug: posthog-ticket
+- name: TicketView
+  property_count: 6
+  slug: posthog-ticket-view
 - name: TicketAssignment
   property_count: 4
   slug: posthog-ticketassignment
@@ -7742,6 +9284,9 @@ json_schemas:
 - name: WeekStartDayEnum
   property_count: 0
   slug: posthog-weekstartdayenum
+- name: WelcomeResponse
+  property_count: 8
+  slug: posthog-welcome-response
 - name: _WelcomeInviter
   property_count: 2
   slug: posthog-welcomeinviter
@@ -7785,6 +9330,11 @@ json_structures:
 - name: PostHog Structure
   property_count: 0
   slug: posthog-structure
+jsonld:
+- class_count: 120
+  name: Posthog Context
+  property_count: 356
+  slug: posthog-context
 layout: provider
 mcp_servers:
 - description: Remote MCP server at mcp.posthog.com over HTTP.
@@ -7794,13 +9344,13 @@ modified: '2026-05-30'
 name: PostHog
 nav: Providers
 network: true
-overview: 'PostHog publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 90 APIs, including Actions API, Activity Logs API, Alerts API, and 87 more. Tagged areas include A/B Testing, Analytics, Feature Flags, Open Source, and Product Analytics.
+overview: 'PostHog publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 268 APIs, including Actions API, Activity Logs API, Alerts API, and 265 more. Tagged areas include A/B Testing, Analytics, Feature Flags, Open Source, and Product Analytics.
 
 
-  The PostHog catalog on APIs.io includes 1 event-driven AsyncAPI specification and 2 Spectral governance rulesets.
+  The PostHog catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  PostHog''s developer surface includes authentication, documentation, getting-started guide, engineering blog, pricing, GitHub presence, signup flow, and 27 more developer resources.'
+  PostHog''s developer surface includes CLI, authentication, documentation, getting-started guide, engineering blog, pricing, GitHub presence, and 61 more developer resources.'
 plans:
 - name: PostHog Plans Pricing
   plan_count: 5
@@ -7808,7 +9358,7 @@ plans:
 - name: PostHog Price Estimates
   plan_count: 0
   slug: posthog-price-estimates
-random_paper: 18
+random_paper: 16
 rate_limits:
 - limit_count: 4
   name: PostHog Rate Limits
@@ -7837,62 +9387,76 @@ rules:
     info: 1
     warn: 4
   slug: posthog-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 88
+  extends:
+  - spectral:oas
+  name: PostHog API Rules
+  rule_count: 47
+  severity_counts:
+    error: 26
+    hint: 0
+    info: 5
+    warn: 16
+  slug: posthog-rules
 score:
-  band: strong
-  composite: 58.0
+  band: exemplar
+  composite: 80.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 3.03
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 35.3
       weight: 0.15
     - against: peer mean
-      contribution: 0.4
+      contribution: 9.29
       facet: upsert
       mean: 7.06
-      score: 11.1
+      score: 100.0
       weight: 0.1
-    base: 55.31
+    base: 68.6
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.01
+    uncapped: 80.92
   coverage:
-    artifact_dirs: 35
-    catalog_earned: 54.5
+    artifact_dirs: 47
+    catalog_earned: 79.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 60.5
+    catalog_gap: 36.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 22.9
   facets:
-    access_clarity: 89.4
-    contract_governance: 13.6
-    contract_quality: 49.4
-    developer_ergonomics: 56.0
-    discoverability: 66.7
-    operational_transparency: 42.9
+    access_clarity: 95.7
+    contract_governance: 31.8
+    contract_quality: 69.9
+    developer_ergonomics: 70.2
+    discoverability: 70.0
+    operational_transparency: 54.8
   previous_composite: 58.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
-      callable: 0.0
-      derived: 0
-      marker_coverage: 0.0
-      total: 82
+      callable: 92.7
+      derived: 1
+      marker_coverage: 0.4
+      total: 260
     mcp: first-party
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 35.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
-    score: 11.1
+    score: 100.0
 screenshot: https://apis.io/screenshots/posthog/posthog-2026-06-20T192012.png
 security:
 - kind: authentication
@@ -7911,6 +9475,10 @@ security:
   name: PostHog Trust Center
   slug: posthog-trust-center
   summary_line: SOC 2, HIPAA, GDPR
+skill_count: 1
+skills:
+- name: billing
+  slug: posthog-billing
 slug: posthog
 tags:
 - A/B Testing

@@ -4,6 +4,6 @@ layout: provider
 name: lean-operations
 nav: Providers
 network: true
-random_paper: 19
+random_paper: 13
 slug: lean-operations
 ---

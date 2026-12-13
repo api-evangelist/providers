@@ -15,13 +15,14 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: human-only
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,17 +37,18 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
     unattended_agent_grants: na
-    well_known_catalog: true
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 5.9
-  scored_at: '2026-11-28'
-api_count: 11
+  score: 3.1
+  scored_at: '2026-12-12'
+api_count: 12
 apis:
 - description: The Citi Accounts and Transactions API provides authorized third-party access to retail customer accounts, current and available balances, and transaction histories, enabling account-aggregation and p
   name: Citi Accounts and Transactions API
@@ -81,8 +83,35 @@ apis:
 - description: The CitiConnect Statements and Reporting API delivers self-service reports, account statements, intraday and prior-day balance and transaction reporting, cut-off times, and proof-of-payment confirmati
   name: CitiConnect Statements and Reporting API
   slug: citiconnect-statements-reporting-api
-artifact_total: 18
+- description: Citigroup's group-level institutional API platform (Citi Developer Experience / CitiConnect, from Treasury and Trade Solutions) that Citi Canada's corporate and institutional clients integrate with fo
+  name: Citi Institutional (CitiConnect) API Platform
+  slug: citi-institutional-citiconnect-api
+artifact_total: 19
 common:
+- group: operate
+  href: https://artifacts.apis.io/citigroup/lifecycle/citigroup-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/citigroup-lifecycle.yml
+- group: other
+  href: https://artifacts.apis.io/citigroup/hosts/citigroup-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/citigroup-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/citigroup/integrations/citigroup-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/citigroup-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/citigroup/vendors/citigroup-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/citigroup-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.citigroup.com/global/news/article/2026/third-quarter-2026-earnings-call
 - group: company
   title: ''
   type: Website
@@ -123,18 +152,6 @@ common:
   title: ''
   type: InvestorRelations
   url: https://www.citigroup.com/global/investors
-- group: commercial
-  title: ''
-  type: TermsOfService
-  url: https://online.citi.com/US/JRS/pands/detail.do?ID=Terms
-- group: commercial
-  title: ''
-  type: PrivacyPolicy
-  url: https://online.citi.com/US/JRS/pands/detail.do?ID=PrivacyTerms
-- group: operate
-  title: ''
-  type: Support
-  url: https://online.citi.com/US/contactus.htm
 - group: auth
   href: https://artifacts.apis.io/citigroup/security/citigroup-domain-security.yml
   title: ''
@@ -185,11 +202,19 @@ common:
   title: ''
   type: Conventions
   url: conventions/citigroup-conventions.yml
-- group: agent
-  href: https://artifacts.apis.io/citigroup/llms/citigroup-llms.txt
+- group: docs
   title: ''
-  type: LLMsTxt
-  url: llms/citigroup-llms.txt
+  type: Documentation
+  url: https://developer.citi.com/apis/
+coverage:
+  detail: the company publishes developer documentation but serves no machine-readable contract from it
+  evidence:
+  - status: 403
+    url: https://partner.citi.com/mcp
+  - status: 200
+    url: https://www.citigroup.com
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-03-23'
 description: 'Citigroup (Citi) is a global, diversified money-center financial services holding company headquartered in New York City, serving consumers, corporations, governments, and institutions across roughly 90 countries. Citi exposes public API access through two distinct, voluntary developer surfaces. The retail Citi Developer Hub (developer.citi.com, now consolidated into the Citi Partner Portal at partner.citi.com) was one of the earliest bank open-banking programs, launched in 2016, and documents seven core API product families: Accounts, Authorize, Customers, Money Movement, Utilities, Onboarding, and Pay with Points, secured with OAuth 2.0 authorization-code and consent flows against a developer sandbox. The corporate surface is CitiConnect, part of Treasury and Trade Solutions (TTS), which has processed more than one billion API calls since 2017 and exposes real-time payments, cross-border WorldLink FX, statements and reporting, request-to-pay, proof-of-payment, and account-balance
   APIs across the full TTS footprint, integrated through ERP and TMS systems with OAuth 2.0 and mutual TLS. As a US institution Citi participates in voluntary open finance rather than a single mandated contract: it is a co-owner of the Akoya data-access network and shares consumer-permissioned data under emerging FDX / CFPB Section 1033 norms. No public downloadable OpenAPI, Swagger, SDK, or Postman artifacts are published; documentation is HTML and partner-gated, so entries below are documented humanURL references without harvested machine-readable specs.'
@@ -212,13 +237,13 @@ modified: '2026-07-23'
 name: Citigroup
 nav: Providers
 network: true
-overview: 'Citigroup is listed with 11 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Banking, Financial Services, United States, Money Center Bank, and Open Banking.
+overview: 'Citigroup is listed with 12 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Banking, Financial Services, United States, Money Center Bank, and Open Banking.
 
 
   The Citigroup catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Citigroup''s developer surface includes documentation, engineering blog, support, authentication, and 20 more developer resources.'
+  Citigroup''s developer surface includes documentation, engineering blog, authentication, and 23 more developer resources.'
 plans:
 - name: Citigroup Plans Pricing
   plan_count: 2
@@ -239,7 +264,7 @@ press:
 - date: ''
   title: Citi eyes AI productivity gains as it consolidates data systems
   url: https://www.ciodive.com/news/citigroup-data-compliance-modernization-generative-ai/745683/
-random_paper: 20
+random_paper: 2
 rate_limits:
 - limit_count: 2
   name: Citigroup Rate Limits
@@ -259,7 +284,7 @@ rules:
   slug: citigroup-rules
 score:
   band: emerging
-  composite: 23.3
+  composite: 24.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -268,24 +293,24 @@ score:
       mean: 20.4
       score: 18.9
       weight: 0.15
-    base: 23.51
+    base: 24.48
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 23.28
+    uncapped: 24.25
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 23
     catalog_earned: 50.8
     catalog_earned_first_party: 0.0
     catalog_gap: 64.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.0
   facets:
     access_clarity: 4.3
     contract_governance: 29.5
     contract_quality: 12.7
-    developer_ergonomics: 33.3
-    discoverability: 80.4
-    operational_transparency: 9.5
+    developer_ergonomics: 32.6
+    discoverability: 82.1
+    operational_transparency: 16.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -296,14 +321,15 @@ score:
   previous_composite: 23.3
   provenance:
     conformance: first-party
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 18.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
@@ -333,5 +359,9 @@ tags:
 - Foreign Exchange
 - Corporate Banking
 - Fortune 100
+- Canada
+- Schedule II Bank
+- Institutional Banking
+- Treasury and Trade
 website: https://www.citigroup.com
 ---

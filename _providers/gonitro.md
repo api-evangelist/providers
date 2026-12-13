@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.9
-  scored_at: '2026-11-28'
+  score: 31.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 28
   human_in_the_loop: 0
@@ -56,21 +58,98 @@ apis:
   baseurl_source: declared
   description: The Authentication API from GoNitro — 1 operation(s) for authentication.
   name: GoNitro Authentication API
+  phrasing_intents:
+  - id: getTokenRfc6749
+    intent: Get an access token with client credentials
+    question: How do I get an access token for the API using my client ID and secret?
+  phrasing_ops: 1
   slug: gonitro-authentication-api
 - baseURL: https://api.gonitro.dev
   baseurl_source: declared
   description: The Platform API from GoNitro — 6 operation(s) for platform.
   name: GoNitro Platform API
+  phrasing_intents:
+  - id: forwardTransformationsRequest
+    intent: Request a transformation job
+    question: How do I send a document to be transformed into another format?
+  - id: requestPresignedFileUrls
+    intent: Get upload and download URLs for files
+    question: How do I upload a file to Nitro Sign without going through the server?
+  - id: forwardGenerationsRequest
+    intent: Request a generation job
+    question: How do I generate a document from a template?
+  - id: forwardExtractionsRequest
+    intent: Request an extraction job
+    question: How do I extract data from a document?
+  - id: forwardConversionsRequest
+    intent: Request a conversion job
+    question: How do I convert a document to another format?
+  - id: getJobResult
+    intent: Get the result of a job
+    question: What did a completed job return?
+  - id: getJobStatus
+    intent: Check the status of a job
+    question: Is my job done yet?
+  phrasing_ops: 7
   slug: gonitro-platform-api
 - baseURL: https://api.gonitro.dev
   baseurl_source: declared
   description: The Sign API from GoNitro — 22 operation(s) for sign.
   name: GoNitro Sign API
+  phrasing_intents:
+  - id: cancelEnvelope
+    intent: Cancel a signing request
+    question: How do I stop a signing request that hasn't been completed yet?
+  - id: reorderDocuments
+    intent: Reorder the documents in an envelope
+    question: Can I change the order documents appear in a signing envelope?
+  - id: sendReminders
+    intent: Send signing reminders to pending participants
+    question: Can I nudge participants who haven't signed yet?
+  - id: sendForSigning
+    intent: Send an envelope out for signatures
+    question: How do I send an envelope to participants for signature?
+  - id: deleteParticipants
+    intent: Remove several participants from an envelope
+    question: Can I remove multiple participants from an envelope at once?
+  - id: listParticipants
+    intent: List the participants on an envelope
+    question: Who is signed up to sign an envelope?
+  - id: createParticipant
+    intent: Add participants to an envelope
+    question: How do I add a signer to an envelope?
+  - id: deleteFields
+    intent: Remove several fields from a document
+    question: Can I delete multiple signature fields from one document?
+  phrasing_ops: 29
   slug: gonitro-sign-api
 - baseURL: https://api.gonitro.dev
   baseurl_source: declared
   description: The Webhooks API from GoNitro — 4 operation(s) for webhooks.
   name: GoNitro Webhooks API
+  phrasing_intents:
+  - id: test
+    intent: Send a test event to a webhook endpoint
+    question: How do I check that my webhook endpoint receives events?
+  - id: list
+    intent: List webhook configurations
+    question: Which webhook endpoints are configured for my app?
+  - id: create
+    intent: Create a webhook configuration
+    question: How do I subscribe to envelope events at my own endpoint?
+  - id: getById
+    intent: Get a webhook configuration
+    question: What URL and events does a specific webhook config use?
+  - id: delete
+    intent: Delete a webhook configuration
+    question: How do I stop sending webhooks to an endpoint?
+  - id: update
+    intent: Update a webhook configuration
+    question: How do I change the endpoint of an existing webhook config?
+  - id: listEventTypes
+    intent: List supported webhook event types
+    question: Which events can I subscribe to on a webhook config?
+  phrasing_ops: 7
   slug: gonitro-webhooks-api
 arazzos:
 - description: Authenticate, create an envelope, add a document, participant, and signature field, then send it for signing.
@@ -351,7 +430,7 @@ plans:
 - name: GoNitro Plans Pricing
   plan_count: 6
   slug: gonitro-plans-pricing
-random_paper: 16
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 92
@@ -367,7 +446,7 @@ rules:
   slug: gonitro-rules
 score:
   band: strong
-  composite: 62.8
+  composite: 62.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -382,9 +461,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 62.23
+    base: 61.93
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.78
+    uncapped: 62.48
   coverage:
     artifact_dirs: 37
     catalog_earned: 56.5
@@ -392,12 +471,12 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 83.0
     contract_governance: 31.8
     contract_quality: 60.1
-    developer_ergonomics: 63.7
+    developer_ergonomics: 62.2
     discoverability: 78.6
     operational_transparency: 47.6
   needs_work:
@@ -414,7 +493,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 8
+      total: 4
     mcp: first-party
     skills: derived
   regulatory:
@@ -431,8 +510,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

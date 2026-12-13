@@ -18,12 +18,13 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: documented
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.1
-  scored_at: '2026-11-28'
+  score: 18.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -79,7 +81,7 @@ apis:
     question: What are my open orders on Hyperliquid?
   phrasing_ops: 1
   slug: hyperliquid-info-api
-artifact_total: 16
+artifact_total: 24
 asyncapis:
 - description: AsyncAPI 2.6 specification for the Hyperliquid public WebSocket API. Clients connect to wss://api.hyperliquid.xyz/ws (mainnet) or wss://api.hyperliquid-testnet.xyz/ws (testnet) and send subscribe / un
   name: Hyperliquid WebSocket API
@@ -92,6 +94,80 @@ collections:
   name: Hyperliquid Info API
   slug: open-hyperliquid
 common:
+- group: design
+  href: https://artifacts.apis.io/hyperliquid/rules/hyperliquid-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/hyperliquid-rules.yml
+- group: design
+  href: https://artifacts.apis.io/hyperliquid/rules/hyperliquid-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/hyperliquid-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/hyperliquid/json-ld/hyperliquid-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/hyperliquid-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/hyperliquid/vocabulary/hyperliquid-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/hyperliquid-vocabulary.yml
+- group: docs
+  href: https://artifacts.apis.io/hyperliquid/asyncapi/hyperliquid-asyncapi.yml
+  title: ''
+  type: AsyncAPI
+  url: asyncapi/hyperliquid-asyncapi.yml
+- group: design
+  href: https://artifacts.apis.io/hyperliquid/data-model/hyperliquid-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/hyperliquid-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/hyperliquid/errors/hyperliquid-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/hyperliquid-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/hyperliquid/conformance/hyperliquid-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/hyperliquid-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/hyperliquid/overlays/hyperliquid-info-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/hyperliquid-info-api-phrasing-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/hyperliquid/hosts/hyperliquid-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/hyperliquid-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/hyperliquid/integrations/hyperliquid-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/hyperliquid-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/hyperliquid/vendors/hyperliquid-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/hyperliquid-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/hyperliquid/packages/hyperliquid-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/hyperliquid-packages.yml
+- group: build
+  href: https://artifacts.apis.io/hyperliquid/packages/hyperliquid-packages.yml
+  title: ''
+  type: Packages
+  url: packages/hyperliquid-packages.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://hyperliquid.xyz/news
 - group: other
   href: https://artifacts.apis.io/hyperliquid/capabilities/hyperliquid-capability-edges.yml
   title: ''
@@ -170,6 +246,14 @@ common:
   title: ''
   type: Discord
   url: https://discord.gg/hyperliquid
+coverage:
+  checked: '2026-12-09'
+  detail: No OpenAPI or other machine‑readable contract was found at the API host (all standard paths returned 404).
+  evidence:
+  - status: 404
+    url: https://api.hyperliquid.xyz/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-05-23'
 description: Hyperliquid is a high-performance Layer 1 blockchain (HyperBFT consensus, HyperCore + HyperEVM execution) best known for its native perpetual futures and spot DEX with capacity for hundreds of thousands of orders per second. Developers and traders interact with Hyperliquid through a public REST and WebSocket API at api.hyperliquid.xyz for trading, order management, market data, and account state. Official Python and Rust SDKs wrap the API, and the node, order-book server, and HyperEVM tooling are open-sourced under the hyperliquid-dex GitHub organization.
 finops:
@@ -181,6 +265,30 @@ finops:
   slug: hyperliquid-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/hyperliquid.png
+json_schemas:
+- name: CandleSnapshotRequest
+  property_count: 2
+  slug: hyperliquid-candle-snapshot-request
+- name: L2BookRequest
+  property_count: 4
+  slug: hyperliquid-l2-book-request
+- name: OpenOrdersRequest
+  property_count: 2
+  slug: hyperliquid-open-orders-request
+- name: OrderStatusRequest
+  property_count: 3
+  slug: hyperliquid-order-status-request
+- name: UserFillsByTimeRequest
+  property_count: 5
+  slug: hyperliquid-user-fills-by-time-request
+- name: UserFillsRequest
+  property_count: 3
+  slug: hyperliquid-user-fills-request
+jsonld:
+- class_count: 15
+  name: Hyperliquid Context
+  property_count: 11
+  slug: hyperliquid-context
 layout: provider
 modified: '2026-05-29'
 name: Hyperliquid
@@ -189,15 +297,15 @@ network: true
 overview: 'Hyperliquid publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including WebSocket API, Info API, and 5 more. Tagged areas include DeFi, Perpetuals, Decentralized Exchange, Layer 1, and Trading.
 
 
-  The Hyperliquid catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Hyperliquid catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Hyperliquid''s developer surface includes documentation, GitHub presence, and 16 more developer resources.'
+  Hyperliquid''s developer surface includes documentation, GitHub presence, and 31 more developer resources.'
 plans:
 - name: Hyperliquid Plans Pricing
   plan_count: 1
   slug: hyperliquid-plans-pricing
-random_paper: 4
+random_paper: 24
 rate_limits:
 - limit_count: 2
   name: Hyperliquid Rate Limits
@@ -215,19 +323,31 @@ rules:
     info: 0
     warn: 4
   slug: hyperliquid-asyncapi-spectral-rules
+- authorship: generated
+  effective_rule_count: 85
+  extends:
+  - spectral:oas
+  name: Hyperliquid API Rules
+  rule_count: 44
+  severity_counts:
+    error: 42
+    hint: 0
+    info: 1
+    warn: 1
+  slug: hyperliquid-rules
 score:
   band: thin
-  composite: 31.1
+  composite: 37.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.43
+      contribution: -0.74
       facet: regulatory
       mean: 20.6
-      score: 11.1
+      score: 15.7
       weight: 0.15
     - against: base
-      contribution: 2.97
+      contribution: 2.4
       facet: open_source
       score: 60.0
       weight: 0.1
@@ -237,23 +357,23 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 30.28
+    base: 36.02
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.12
+    uncapped: 36.98
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 44.8
+    artifact_dirs: 30
+    catalog_earned: 66.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 70.3
+    catalog_gap: 48.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 5.9
   facets:
     access_clarity: 4.3
-    contract_governance: 11.4
-    contract_quality: 57.0
-    developer_ergonomics: 14.3
-    discoverability: 66.1
+    contract_governance: 22.0
+    contract_quality: 68.9
+    developer_ergonomics: 20.9
+    discoverability: 67.9
     operational_transparency: 33.3
   open_source:
     applies: true
@@ -261,20 +381,22 @@ score:
   previous_composite: 31.1
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 1
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 11.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 15.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0

@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.9
-  scored_at: '2026-11-28'
+  score: 38.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -72,16 +74,40 @@ apis:
   baseurl_source: declared
   description: The PackageContent API from Microsoft .NET — 3 operation(s) for packagecontent.
   name: Microsoft .NET PackageContent API
+  phrasing_intents:
+  - id: listPackageVersions
+    intent: List a package's versions
+    question: Which versions of a NuGet package are available to install?
+  - id: downloadPackage
+    intent: Download a NuGet package
+    question: How do I download a NuGet package file (.nupkg) for a specific version?
+  - id: downloadNuspec
+    intent: Download a package manifest
+    question: Where do I get a package's .nuspec manifest?
+  phrasing_ops: 3
   slug: microsoft-net-packagecontent-api
 - baseURL: https://api.nuget.org/v3
   baseurl_source: declared
   description: The Registration API from Microsoft .NET — 2 operation(s) for registration.
   name: Microsoft .NET Registration API
+  phrasing_intents:
+  - id: getRegistrationIndex
+    intent: List all versions of a package
+    question: What versions of a package are available on NuGet?
+  - id: getRegistrationLeaf
+    intent: Get metadata for one package version
+    question: What metadata is stored for a specific version of a package?
+  phrasing_ops: 2
   slug: microsoft-net-registration-api
 - baseURL: https://api.nuget.org/v3
   baseurl_source: declared
   description: The Search API from Microsoft .NET — 1 operation(s) for search.
   name: Microsoft .NET Search API
+  phrasing_intents:
+  - id: searchPackages
+    intent: Search NuGet packages
+    question: How do I find a NuGet package by name?
+  phrasing_ops: 1
   slug: microsoft-net-search-api
 - description: Comprehensive reference documentation for all .NET APIs including the .NET Runtime, base class libraries, ASP.NET Core, Entity Framework, and Azure SDK libraries. Browse types, members, namespaces, an
   name: .NET API Browser
@@ -91,6 +117,11 @@ apis:
   conformant_ops: 1
   description: The Service Index API from Microsoft .NET — 1 operation(s) for service index.
   name: Microsoft .NET Service Index API
+  phrasing_intents:
+  - id: getServiceIndex
+    intent: Get the service index
+    question: What endpoints does this NuGet source support?
+  phrasing_ops: 1
   slug: microsoft-net-service-index-api
 artifact_total: 48
 collections:
@@ -466,7 +497,7 @@ plans:
 - name: Microsoft .NET Plans Pricing
   plan_count: 0
   slug: microsoft-net-plans-pricing
-random_paper: 2
+random_paper: 10
 rate_limits:
 - limit_count: 8
   name: Microsoft .NET Rate Limits
@@ -486,7 +517,7 @@ rules:
   slug: microsoft-net-rules
 score:
   band: exemplar
-  composite: 69.6
+  composite: 69.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -495,9 +526,9 @@ score:
       mean: 15.1
       score: 35.3
       weight: 0.15
-    base: 66.61
+    base: 66.69
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.64
+    uncapped: 69.72
   coverage:
     artifact_dirs: 45
     catalog_earned: 66.2
@@ -505,12 +536,12 @@ score:
     catalog_gap: 48.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 57.4
     contract_governance: 35.6
     contract_quality: 64.6
-    developer_ergonomics: 80.4
+    developer_ergonomics: 80.8
     discoverability: 71.7
     operational_transparency: 88.1
   previous_composite: 69.6
@@ -530,8 +561,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

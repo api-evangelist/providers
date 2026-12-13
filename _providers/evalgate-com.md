@@ -20,10 +20,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: deployed
     delegated_identity: served
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 70.7
-  scored_at: '2026-11-28'
+  score: 68.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 527
   human_in_the_loop: 30
@@ -569,8 +571,13 @@ apis:
   description: The workflows API from EvalGate — 5 operation(s) for workflows.
   name: EvalGate Workflows API
   slug: evalgate-com-workflows-api
-artifact_total: 179
+artifact_total: 178
 common:
+- group: other
+  href: https://artifacts.apis.io/evalgate-com/capabilities/evalgate-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/evalgate-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/evalgate-com/agentic-access/evalgate-com-agentic-access.yml
   title: ''
@@ -779,6 +786,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/evalgate-com-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/evalgate/skills
 created: '2026-11-07'
 description: EvalGate provides measurable AI evaluation checks, inspectable evidence, and clear release decisions for AI behavior. It connects to your repository to find AI model calls, prompts, agents, and tools, testing them to catch regressions before release. The platform offers an OpenAPI contract, TypeScript and Python SDKs, a CLI, and MCP servers, enabling automated governance, observability, and cost tracking for AI applications.
 image: https://www.evalgate.com/opengraph-image?d5c7dc031cbcb0ed
@@ -1001,12 +1012,12 @@ overview: 'EvalGate publishes 1 API contract, indexed on the [APIs.io](https://a
   The EvalGate catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  EvalGate''s developer surface includes CLI, changelog, authentication, sandbox, getting-started guide, documentation, API reference, and 38 more developer resources.'
+  EvalGate''s developer surface includes CLI, changelog, authentication, sandbox, getting-started guide, documentation, API reference, and 40 more developer resources.'
 plans:
 - name: EvalGate Plans Pricing
   plan_count: 5
   slug: evalgate-com-plans-pricing
-random_paper: 9
+random_paper: 1
 rate_limits:
 - limit_count: 1
   name: EvalGate Rate Limits
@@ -1024,21 +1035,16 @@ rules:
     info: 4
     warn: 12
   slug: evalgate-com-rules
-scopes:
-- name: EvalGate Scopes
-  scope_count: 0
-  slug: evalgate-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: exemplar
-  composite: 79.2
+  composite: 77.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.62
+      contribution: 2.14
       facet: regulatory
       mean: 15.1
-      score: 39.2
+      score: 29.4
       weight: 0.15
     - against: peer mean
       contribution: 3.18
@@ -1046,22 +1052,22 @@ score:
       mean: 7.06
       score: 38.9
       weight: 0.1
-    base: 72.4
+    base: 72.5
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 79.2
+    uncapped: 77.83
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 38
     catalog_earned: 82.8
     catalog_earned_first_party: 20.0
     catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.4
   facets:
     access_clarity: 85.1
     contract_governance: 35.6
     contract_quality: 74.1
-    developer_ergonomics: 80.2
+    developer_ergonomics: 80.7
     discoverability: 85.0
     operational_transparency: 61.9
   previous_composite: 79.2
@@ -1086,9 +1092,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 29.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

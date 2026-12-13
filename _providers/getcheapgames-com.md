@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 81
   human_in_the_loop: 4
@@ -157,6 +159,11 @@ apis:
   slug: getcheapgames-com-wishlist-api
 artifact_total: 59
 common:
+- group: other
+  href: https://artifacts.apis.io/getcheapgames-com/capabilities/getcheapgames-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/getcheapgames-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/getcheapgames-com/agentic-access/getcheapgames-com-agentic-access.yml
   title: ''
@@ -245,6 +252,18 @@ common:
   title: ''
   type: Website
   url: https://getcheapgames.com/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/getcheapgames/perplexity-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/getcheapgames/claude-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/getcheapgames/cursor-plugin
 created: '2026-11-09'
 description: Get Cheap Games is an online platform that aggregates discounted video game offers from various digital storefronts. It provides users with curated deals, price comparisons, and links to purchase games at reduced prices. The site features a searchable catalog, regional pricing support, and integrates affiliate links to generate revenue. Its front‑end is built with React and serves static assets via Cloudflare, while the backend APIs deliver game data, pricing, and promotional information.
 json_schemas:
@@ -361,7 +380,7 @@ overview: 'Get Cheap Games publishes 1 API contract, indexed on the [APIs.io](ht
 
 
   The Get Cheap Games catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.'
-random_paper: 6
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 85
@@ -377,7 +396,7 @@ rules:
   slug: getcheapgames-com-rules
 score:
   band: thin
-  composite: 30.1
+  composite: 30.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -392,22 +411,22 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 27.74
+    base: 27.72
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.06
+    uncapped: 30.04
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 20
     catalog_earned: 55.8
     catalog_earned_first_party: 0.0
     catalog_gap: 59.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
     contract_quality: 59.3
-    developer_ergonomics: 6.4
+    developer_ergonomics: 6.3
     discoverability: 71.4
     operational_transparency: 14.3
   previous_composite: 30.1
@@ -427,12 +446,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 27.8
+screenshot: https://apis.io/screenshots/getcheapgames-com/getcheapgames-com-2026-12-08T212015.png
 security:
 - kind: domain-security
   name: Get Cheap Games Domain Security

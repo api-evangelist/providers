@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -77,6 +79,11 @@ apis:
   slug: damolive-com-well-known-api
 artifact_total: 8
 common:
+- group: other
+  href: https://artifacts.apis.io/damolive-com/capabilities/damolive-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/damolive-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/damolive-com/agentic-access/damolive-com-agentic-access.yml
   title: ''
@@ -146,8 +153,8 @@ overview: 'DAMO publishes 1 API contract, indexed on the [APIs.io](https://apis.
   The DAMO catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  DAMO''s developer surface includes pricing and 11 more developer resources.'
-random_paper: 17
+  DAMO''s developer surface includes pricing and 12 more developer resources.'
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 85
@@ -176,7 +183,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 25.31
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 16
     catalog_earned: 39.5
     catalog_earned_first_party: 0.0
     catalog_gap: 75.5
@@ -212,8 +219,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 11.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

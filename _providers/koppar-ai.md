@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.9
-  scored_at: '2026-11-28'
+  score: 20.3
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: API for Koppar AI platform, documented at the developer docs. No machine‑readable contract was found; the docs are served as Markdown via a JavaScript‑rendered site.
@@ -176,6 +178,14 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://koppar.ai/privacy/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.koppar.ai/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.koppar.ai/.well-known/skills/index.json
 coverage:
   checked: '2026-11-14'
   detail: Documentation is served as JavaScript‑rendered Markdown, preventing machine‑readable spec discovery.
@@ -216,12 +226,12 @@ overview: 'Koppar AI is listed with 2 APIs on the [APIs.io](https://apis.io/) ne
   The Koppar AI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Koppar AI''s developer surface includes CLI, documentation, API reference, getting-started guide, pricing, engineering blog, and 20 more developer resources.'
+  Koppar AI''s developer surface includes CLI, documentation, API reference, getting-started guide, pricing, engineering blog, and 22 more developer resources.'
 plans:
 - name: Koppar AI Plans Pricing
   plan_count: 4
   slug: koppar-ai-plans-pricing
-random_paper: 16
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -237,7 +247,7 @@ rules:
   slug: koppar-ai-rules
 score:
   band: thin
-  composite: 36.3
+  composite: 37.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -246,22 +256,22 @@ score:
       mean: 15.1
       score: 22.7
       weight: 0.15
-    base: 35.19
+    base: 36.73
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.33
+    uncapped: 37.87
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 63.8
     catalog_earned_first_party: 12.0
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.6
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
     contract_quality: 23.9
-    developer_ergonomics: 38.1
+    developer_ergonomics: 45.8
     discoverability: 75.0
     operational_transparency: 9.5
   needs_work:
@@ -285,13 +295,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/koppar-ai/koppar-ai-2026-12-08T223541.png
 security:
 - kind: domain-security
   name: Koppar AI Domain Security

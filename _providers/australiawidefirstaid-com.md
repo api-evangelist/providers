@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -45,12 +47,18 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 40.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Read‑only JSON API for AI agents to find first aid courses, venues, sessions and FAQs. No authentication required.
   name: Australia Wide First Aid Agent API
   slug: australia-wide-first-aid-agent-api
+- baseURL: https://www.australiawidefirstaid.com
+  baseurl_source: declared
+  conformant_ops: 3
+  description: The Agent API from australiawidefirstaid-com, for agent.
+  name: australiawidefirstaid-com Agent API
+  slug: australiawidefirstaid-com-agent-api
 artifact_total: 13
 common:
 - group: other
@@ -159,6 +167,14 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/australiawidefirstaid-com-eligibility.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://australiawidefirstaid.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.australiawidefirstaid.com/.well-known/agent-skills/index.json
 created: '2026-10-30'
 description: Australia’s leading first aid training provider, trusted by millions of Australians since 1996. Offers same‑day certificates, nationally accredited courses, and comprehensive health and safety training across the country. Provides online and in‑person classes for workplaces, schools, and community groups, with a focus on practical skills and compliance with Australian standards.
 image: https://www.australiawidefirstaid.com/static/img/og-default.jpg
@@ -176,37 +192,32 @@ modified: '2026-10-30'
 name: australiawidefirstaid-com
 nav: Providers
 network: true
-overview: 'australiawidefirstaid-com publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Australia Wide First Aid Agent API. Tagged areas include Company, First Aid, Training, Australia, and Health.
+overview: 'australiawidefirstaid-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including Agent API, and 1 more. Tagged areas include Company, First Aid, Training, Australia, and Health.
 
 
   The australiawidefirstaid-com catalog on APIs.io includes 1 JSON-LD context.
 
 
-  australiawidefirstaid-com''s developer surface includes pricing, documentation, API reference, getting-started guide, support, and 18 more developer resources.'
+  australiawidefirstaid-com''s developer surface includes pricing, documentation, API reference, getting-started guide, support, and 20 more developer resources.'
 plans:
 - name: australiawidefirstaid-com Plans Pricing
   plan_count: 4
   slug: australiawidefirstaid-com-plans-pricing
-random_paper: 9
-scopes:
-- name: australiawidefirstaid-com Scopes
-  scope_count: 0
-  slug: australiawidefirstaid-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
+random_paper: 5
 score:
   band: developing
-  composite: 47.4
+  composite: 46.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.69
+      contribution: -0.29
       facet: regulatory
       mean: 12.1
-      score: 23.4
+      score: 10.2
       weight: 0.15
-    base: 45.71
+    base: 46.75
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.4
+    uncapped: 46.46
   coverage:
     artifact_dirs: 29
     catalog_earned: 58.3
@@ -214,12 +225,12 @@ score:
     catalog_gap: 56.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.9
   facets:
     access_clarity: 57.4
     contract_governance: 8.3
     contract_quality: 64.6
-    developer_ergonomics: 42.9
+    developer_ergonomics: 48.1
     discoverability: 85.0
     operational_transparency: 0.0
   jurisdiction:
@@ -250,9 +261,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 23.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 10.2
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

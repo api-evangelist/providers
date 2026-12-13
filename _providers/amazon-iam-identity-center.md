@@ -20,6 +20,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.2
-  scored_at: '2026-11-28'
+  score: 34.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 79
   human_in_the_loop: 4
@@ -57,61 +59,274 @@ apis:
   baseurl_source: declared
   description: The AWS Single Sign On Admin API from Amazon IAM Identity Center — 37 operation(s) for aws single sign on admin.
   name: Amazon IAM Identity Center AWS Single Sign On Admin API
+  phrasing_intents:
+  - id: AttachCustomerManagedPolicyReferenceToPermissionSet
+    intent: Attach a customer-managed policy to a permission set
+    question: How do I attach a customer-managed IAM policy to a permission set?
+  - id: DetachCustomerManagedPolicyReferenceFromPermissionSet
+    intent: Detach a customer-managed policy from a permission set
+    question: How do I detach a customer-managed policy from a permission set?
+  - id: ListCustomerManagedPolicyReferencesInPermissionSet
+    intent: List customer-managed policies on a permission set
+    question: Which customer-managed policies are attached to a permission set?
+  - id: AttachManagedPolicyToPermissionSet
+    intent: Attach an AWS managed policy to a permission set
+    question: How do I attach an AWS managed policy to a permission set in IAM Identity Center?
+  - id: DetachManagedPolicyFromPermissionSet
+    intent: Detach an AWS managed policy from a permission set
+    question: How do I detach an AWS managed policy from a permission set?
+  - id: ListManagedPoliciesInPermissionSet
+    intent: List AWS managed policies on a permission set
+    question: Which AWS managed policies are attached to a permission set?
+  - id: CreateAccountAssignment
+    intent: Assign a principal to an AWS account with a permission set
+    question: How do I give a user or group access to an AWS account?
+  - id: DeleteAccountAssignment
+    intent: Revoke a principal's access to an AWS account
+    question: How do I revoke a user's access to an AWS account?
+  phrasing_ops: 37
   slug: amazon-iam-identity-center-aws-single-sign-on-admin-api
 - baseURL: https://identitystore.{region}.amazonaws.com
   baseurl_source: declared
   description: The AWS SSO Identity Store API from Amazon IAM Identity Center — 19 operation(s) for aws sso identity store.
   name: Amazon IAM Identity Center AWS SSO Identity Store API
+  phrasing_intents:
+  - id: IsMemberInGroups
+    intent: Check if a user is in several groups
+    question: Is a given user a member of every one of these groups?
+  - id: GetGroupMembershipId
+    intent: Get a user's membership ID in a group
+    question: What is the membership ID for a user in a group?
+  - id: ListGroupMembershipsForMember
+    intent: List a user's group memberships
+    question: Which groups is a user a member of?
+  - id: CreateGroupMembership
+    intent: Add a user to a group
+    question: How do I add a user to a group in the identity store?
+  - id: DescribeGroupMembership
+    intent: Get a group membership
+    question: What group membership does a membership ID refer to?
+  - id: DeleteGroupMembership
+    intent: Remove a user from a group
+    question: How do I remove a user from a group?
+  - id: ListGroupMemberships
+    intent: List who belongs to an identity store group
+    question: Who are the members of a group in my identity store?
+  - id: GetGroupId
+    intent: Look up a group by an alternate identifier
+    question: How do I find a group's ID from its name or email?
+  phrasing_ops: 19
   slug: amazon-iam-identity-center-aws-sso-identity-store-api
 - baseURL: https://sso.amazonaws.com
   baseurl_source: declared
   description: The Iam Identity Center Application Access Scope API from Amazon IAM Identity Center — 4 operation(s) for iam identity center application access scope.
   name: Amazon IAM Identity Center Iam Identity Center Application Access Scope API
+  phrasing_intents:
+  - id: PutApplicationAccessScope
+    intent: Add or update authorized targets for an app access scope
+    question: How do I restrict an application access scope to certain targets?
+  - id: GetApplicationAccessScope
+    intent: Get the authorized targets of an app access scope
+    question: Which targets is a given access scope authorized for on an application?
+  - id: DeleteApplicationAccessScope
+    intent: Delete an access scope from an application
+    question: How do I remove an access scope from an application?
+  - id: ListApplicationAccessScopes
+    intent: List an application's access scopes and targets
+    question: Which access scopes exist on an application and who do they cover?
+  phrasing_ops: 4
   slug: amazon-iam-identity-center-application-access-scope-api
 - baseURL: https://sso.amazonaws.com
   baseurl_source: declared
   description: The Iam Identity Center Application API from Amazon IAM Identity Center — 5 operation(s) for iam identity center application.
   name: Amazon IAM Identity Center Iam Identity Center Application API
+  phrasing_intents:
+  - id: CreateApplication
+    intent: Create an OAuth 2.0 customer managed app
+    question: How do I register an OAuth 2.0 customer managed application in IAM Identity Center?
+  - id: DeleteApplication
+    intent: Remove an application association
+    question: How do I disconnect an application from IAM Identity Center?
+  - id: DescribeApplication
+    intent: Get an application's details
+    question: What are the details of a customer managed application in IAM Identity Center?
+  - id: ListApplications
+    intent: List applications in an instance
+    question: Which applications are associated with my IAM Identity Center instance?
+  - id: UpdateApplication
+    intent: Update an application's properties
+    question: How do I rename an existing application?
+  phrasing_ops: 5
   slug: amazon-iam-identity-center-application-api
 - baseURL: https://sso.amazonaws.com
   baseurl_source: declared
   description: The Iam Identity Center Application Assignment API from Amazon IAM Identity Center — 5 operation(s) for iam identity center application assignment.
   name: Amazon IAM Identity Center Iam Identity Center Application Assignment API
+  phrasing_intents:
+  - id: CreateApplicationAssignment
+    intent: Grant a user or group access to an application
+    question: How do I give a user direct access to an application in IAM Identity Center?
+  - id: DeleteApplicationAssignment
+    intent: Revoke a user's or group's application access
+    question: How do I remove a user's direct access to an application?
+  - id: DescribeApplicationAssignment
+    intent: Check a direct assignment to an application
+    question: Does a user have a direct assignment to an application?
+  - id: ListApplicationAssignments
+    intent: List users assigned to an application
+    question: Which users have been assigned to a given application?
+  - id: ListApplicationAssignmentsForPrincipal
+    intent: List applications a principal is assigned to
+    question: Which applications is a user or group assigned to?
+  phrasing_ops: 5
   slug: amazon-iam-identity-center-application-assignment-api
 - baseURL: https://sso.amazonaws.com
   baseurl_source: declared
   description: The Iam Identity Center Application Authentication Method API from Amazon IAM Identity Center — 4 operation(s) for iam identity center application authentication method.
   name: Amazon IAM Identity Center Iam Identity Center Application Authentication Method API
+  phrasing_intents:
+  - id: PutApplicationAuthenticationMethod
+    intent: Add or update an application's authentication method
+    question: How do I add SAML SSO to an application?
+  - id: GetApplicationAuthenticationMethod
+    intent: Get an application's authentication method
+    question: Which authentication method is an application using?
+  - id: DeleteApplicationAuthenticationMethod
+    intent: Remove an application's authentication method
+    question: How do I remove SSO from an application?
+  - id: ListApplicationAuthenticationMethods
+    intent: List an application's authentication methods
+    question: Which authentication methods does an application support?
+  phrasing_ops: 4
   slug: amazon-iam-identity-center-application-authentication-method-api
 - baseURL: https://sso.amazonaws.com
   baseurl_source: declared
   description: The Iam Identity Center Application Grant API from Amazon IAM Identity Center — 4 operation(s) for iam identity center application grant.
   name: Amazon IAM Identity Center Iam Identity Center Application Grant API
+  phrasing_intents:
+  - id: PutApplicationGrant
+    intent: Create an application grant
+    question: How do I let my application request tokens through IAM Identity Center?
+  - id: GetApplicationGrant
+    intent: Get an application grant
+    question: What grant type is set on my application?
+  - id: DeleteApplicationGrant
+    intent: Delete an application grant
+    question: How do I revoke a grant from an application?
+  - id: ListApplicationGrants
+    intent: List an application's grants
+    question: Which grants are configured on my application?
+  phrasing_ops: 4
   slug: amazon-iam-identity-center-application-grant-api
 - baseURL: https://identitystore.{region}.amazonaws.com
   baseurl_source: declared
   description: The Iam Identity Center Identity Store API from Amazon IAM Identity Center — 3 operation(s) for iam identity center identity store.
   name: Amazon IAM Identity Center Iam Identity Center Identity Store API
+  phrasing_intents:
+  - id: DescribeIdentityStore
+    intent: Get an identity store's details
+    question: What network configuration does my identity store use?
+  - id: UpdateIdentityStore
+    intent: Update an identity store's network settings
+    question: Can I change the network configuration of an identity store?
+  - id: ListIdentityStores
+    intent: List identity stores I can access
+    question: Which identity stores do I have access to?
+  phrasing_ops: 3
   slug: amazon-iam-identity-center-identity-store-api
 - baseURL: https://sso.amazonaws.com
   baseurl_source: declared
   description: The Iam Identity Center Instance API from Amazon IAM Identity Center — 4 operation(s) for iam identity center instance.
   name: Amazon IAM Identity Center Iam Identity Center Instance API
+  phrasing_intents:
+  - id: CreateInstance
+    intent: Create an IAM Identity Center instance
+    question: How do I set up IAM Identity Center for a standalone account?
+  - id: DeleteInstance
+    intent: Delete an IAM Identity Center instance
+    question: How do I remove IAM Identity Center from my account?
+  - id: DescribeInstance
+    intent: Describe an IAM Identity Center instance
+    question: Is my IAM Identity Center instance active?
+  - id: ListInstances
+    intent: List IAM Identity Center instances
+    question: Which IAM Identity Center instances exist in my account?
+  - id: UpdateInstance
+    intent: Update an IAM Identity Center instance
+    question: How do I change the encryption configuration of my IAM Identity Center instance?
+  phrasing_ops: 5
   slug: amazon-iam-identity-center-instance-api
 - baseURL: https://sso.amazonaws.com
   baseurl_source: declared
   description: The Iam Identity Center Operations API from Amazon IAM Identity Center — 11 operation(s) for iam identity center operations.
   name: Amazon IAM Identity Center Iam Identity Center Operations API
+  phrasing_intents:
+  - id: ProvisionPermissionSet
+    intent: Provision a permission set to an account
+    question: How do I grant a permission set to an AWS account through IAM Identity Center?
+  - id: IsMemberInGroups
+    intent: Check if a user is in several groups
+    question: Is a given user a member of all the groups I list?
+  - id: GetRoleCredentials
+    intent: Get short-term credentials for a role
+    question: How do I get temporary credentials for a role assigned to a user?
+  - id: ListAccountRoles
+    intent: List roles assigned to a user
+    question: Which IAM roles has a user been assigned in a given account?
+  - id: ListAccounts
+    intent: List accounts assigned to a user
+    question: Which AWS accounts has a user been assigned access to?
+  - id: Logout
+    intent: Sign out and clear SSO tokens
+    question: How do I sign out of IAM Identity Center and clear cached tokens?
+  - id: ListAccountAssignmentsForPrincipal
+    intent: List accounts a principal can access
+    question: Which AWS accounts does a given principal have access to?
+  - id: DescribeApplicationProvider
+    intent: Describe an application provider
+    question: What details are stored for an application provider?
+  phrasing_ops: 17
   slug: amazon-iam-identity-center-operations-api
 - baseURL: https://sso.amazonaws.com
   baseurl_source: declared
   description: The Iam Identity Center Region API from Amazon IAM Identity Center — 4 operation(s) for iam identity center region.
   name: Amazon IAM Identity Center Iam Identity Center Region API
+  phrasing_intents:
+  - id: AddRegion
+    intent: Add a region to IAM Identity Center
+    question: How do I replicate my IAM Identity Center instance into a new region?
+  - id: DescribeRegion
+    intent: Describe a region on IAM Identity Center
+    question: What is the status of a region I added to IAM Identity Center?
+  - id: ListRegions
+    intent: List enabled regions on IAM Identity Center
+    question: Which regions are enabled on my IAM Identity Center instance?
+  - id: RemoveRegion
+    intent: Remove a region from IAM Identity Center
+    question: How do I remove an additional region from IAM Identity Center?
+  phrasing_ops: 4
   slug: amazon-iam-identity-center-region-api
 - baseURL: https://sso.amazonaws.com
   baseurl_source: declared
   description: The Iam Identity Center Trusted Token Issuer API from Amazon IAM Identity Center — 5 operation(s) for iam identity center trusted token issuer.
   name: Amazon IAM Identity Center Iam Identity Center Trusted Token Issuer API
+  phrasing_intents:
+  - id: CreateTrustedTokenIssuer
+    intent: Create a trusted token issuer
+    question: How do I connect an external identity provider as a trusted token issuer?
+  - id: DeleteTrustedTokenIssuer
+    intent: Delete a trusted token issuer
+    question: What happens to users when I delete a trusted token issuer?
+  - id: DescribeTrustedTokenIssuer
+    intent: Describe a trusted token issuer
+    question: What issuer URL and attribute mappings does a trusted token issuer use?
+  - id: ListTrustedTokenIssuers
+    intent: List trusted token issuers
+    question: Which external identity providers are trusted in my instance?
+  - id: UpdateTrustedTokenIssuer
+    intent: Update a trusted token issuer
+    question: Can I rename a trusted token issuer or change its attribute mappings?
+  phrasing_ops: 5
   slug: amazon-iam-identity-center-trusted-token-issuer-api
 artifact_total: 725
 collections:
@@ -2484,7 +2699,7 @@ plans:
 - name: Amazon IAM Identity Center Plans Pricing
   plan_count: 0
   slug: amazon-iam-identity-center-plans-pricing
-random_paper: 7
+random_paper: 3
 rate_limits:
 - limit_count: 9
   name: Amazon IAM Identity Center Rate Limits
@@ -2527,7 +2742,7 @@ rules:
   slug: amazon-iam-identity-center-spectral-rules
 score:
   band: exemplar
-  composite: 74.1
+  composite: 74.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -2542,22 +2757,22 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 68.98
+    base: 69.32
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 74.08
+    uncapped: 74.43
   coverage:
-    artifact_dirs: 45
+    artifact_dirs: 46
     catalog_earned: 81.0
     catalog_earned_first_party: 12.0
     catalog_gap: 34.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
     access_clarity: 57.4
     contract_governance: 31.8
-    contract_quality: 80.6
-    developer_ergonomics: 75.7
+    contract_quality: 81.5
+    developer_ergonomics: 76.3
     discoverability: 91.1
     operational_transparency: 71.4
   previous_composite: 74.1
@@ -2567,8 +2782,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 85.7
-      total: 14
+      marker_coverage: 100.0
+      total: 12
     mcp: derived
   regulatory:
     applies: true
@@ -2576,8 +2791,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

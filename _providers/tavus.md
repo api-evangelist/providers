@@ -19,34 +19,36 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
-    error_semantics: false
-    event_surface_described: false
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: verified
-    operation_distinctiveness: distinct
-    pagination_ratio: paginated
+    operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    pagination_ratio: partial
     protected_resource_metadata: verified
-    rate_limit_signal: derived
+    rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 52.6
-  scored_at: '2026-11-28'
+  score: 63.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 31
   human_in_the_loop: 0
@@ -54,11 +56,8 @@ agentic_access:
   operation_count: 54
   slug: tavus-agentic-access
   summary_line: 54 operations · 31 acting
-api_count: 1
+api_count: 2
 apis:
-- description: The Tavus REST API powers personalized video generation and real-time Conversational Video Interface sessions. It exposes endpoints for replicas (Phoenix-4 video and image-to-replica), async video gen
-  name: Tavus API
-  slug: tavus-api
 - baseURL: https://tavusapi.com
   baseurl_source: declared
   description: The Conversations API from Tavus — 3 operation(s) for conversations.
@@ -116,10 +115,59 @@ apis:
   slug: tavus-voices-api
 - baseURL: https://tavusapi.com
   baseurl_source: declared
-  description: The Lip Sync API from Tavus — 2 operation(s) for lip sync.
+  description: The Connectors API from Tavus, for connectors.
+  name: Tavus Connectors API
+  slug: tavus-connectors-api
+- baseURL: https://tavusapi.com
+  baseurl_source: declared
+  description: The Content Verification API from Tavus, for content verification.
+  name: Tavus Content Verification API
+  slug: tavus-content-verification-api
+- baseURL: https://tavusapi.com
+  baseurl_source: declared
+  description: The Deployments API from Tavus, for deployments.
+  name: Tavus Deployments API
+  slug: tavus-deployments-api
+- baseURL: https://tavusapi.com
+  baseurl_source: declared
+  description: The Faces API from Tavus, for faces.
+  name: Tavus Faces API
+  slug: tavus-faces-api
+- baseURL: https://tavusapi.com
+  baseurl_source: declared
+  description: The Memory Stores API from Tavus, for memory stores.
+  name: Tavus Memory Stores API
+  slug: tavus-memory-stores-api
+- baseURL: https://tavusapi.com
+  baseurl_source: declared
+  description: The PAL Tools API from Tavus, for pal tools.
+  name: Tavus PAL Tools API
+  slug: tavus-pal-tools-api
+- baseURL: https://tavusapi.com
+  baseurl_source: declared
+  description: The PALs API from Tavus, for pals.
+  name: Tavus PALs API
+  slug: tavus-pals-api
+- baseURL: https://tavusapi.com
+  baseurl_source: declared
+  description: The Skills API from Tavus, for skills.
+  name: Tavus Skills API
+  slug: tavus-skills-api
+- baseURL: https://tavusapi.com
+  baseurl_source: declared
+  description: The Tools API from Tavus, for tools.
+  name: Tavus Tools API
+  slug: tavus-tools-api
+- baseURL: https://tavusapi.com
+  baseurl_source: declared
+  description: The Lip Sync API from Tavus, for lip sync.
   name: Tavus Lip Sync API
   slug: tavus-lip-sync-api
-artifact_total: 36
+artifact_total: 56
+asyncapis:
+- description: ''
+  name: Tavus Webhooks
+  slug: tavus-webhooks
 collections:
 - collection_type: open
   name: Tavus Developer API Collection Conversations API
@@ -161,6 +209,128 @@ collections:
   name: Tavus Developer API Collection
   slug: open-tavus
 common:
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.tavus.io/terms-of-service
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.tavus.io/privacy-policy
+- group: design
+  href: https://artifacts.apis.io/tavus/rules/tavus-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/tavus-rules.yml
+- group: design
+  href: https://artifacts.apis.io/tavus/json-ld/tavus-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/tavus-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/tavus/vocabulary/tavus-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/tavus-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/tavus/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/tavus/asyncapi/tavus-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/tavus-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/tavus/data-model/tavus-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/tavus-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/tavus/cli/tavus-cli.yml
+  title: ''
+  type: CLI
+  url: cli/tavus-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/tavus/changelog/tavus-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/tavus-changelog.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://trust.tavus.io/
+- group: design
+  href: https://artifacts.apis.io/tavus/errors/tavus-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/tavus-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/tavus/conformance/tavus-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/tavus-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/tavus/llms/tavus-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/tavus-llms.txt
+- group: other
+  href: https://artifacts.apis.io/tavus/a2a/tavus-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/tavus-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/tavus/mcp/tavus-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/tavus-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/tavus/well-known/tavus-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/tavus-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/tavus/hosts/tavus-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/tavus-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/tavus/integrations/tavus-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/tavus-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/tavus/vendors/tavus-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/tavus-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/tavus/packages/tavus-packages.yml
+  title: ''
+  type: Packages
+  url: packages/tavus-packages.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://www.tavus.io/support
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.tavus.io
+- group: start
+  title: ''
+  type: Login
+  url: https://maker.tavus.io/auth/sign-in
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.tavus.io/sections/onboarding-guide/pal-strategies
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://docs.tavus.io\
 - group: other
   href: https://artifacts.apis.io/tavus/capabilities/tavus-capability-edges.yml
   title: ''
@@ -221,26 +391,6 @@ common:
   title: ''
   type: Pricing
   url: https://www.tavus.io/pricing
-- group: commercial
-  title: ''
-  type: TermsOfService
-  url: https://www.tavus.io/legal/terms-of-service
-- group: commercial
-  title: ''
-  type: PrivacyPolicy
-  url: https://www.tavus.io/legal/privacy-policy
-- group: other
-  title: ''
-  type: X
-  url: https://x.com/heyTavus
-- group: company
-  title: ''
-  type: LinkedIn
-  url: https://www.linkedin.com/company/tavus
-- group: operate
-  title: ''
-  type: ChangeLog
-  url: https://docs.tavus.io/changelog
 - group: agent
   title: ''
   type: LlmsText
@@ -250,6 +400,10 @@ common:
   title: ''
   type: Attestations
   url: compliance/tavus-compliance.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/tavus-engineering/tavus-skills
 created: '2026-05-23'
 description: Tavus builds the Conversational Video Interface (CVI), an end-to-end pipeline that combines AI behavior with lifelike digital humans for real-time video conversations. The platform lets developers create personal AI replicas from a short video or a single image (Phoenix-4 and image-to-replica), generate async personalized videos, and run real-time conversational sessions backed by configurable personas, custom LLMs, tools, and document knowledge bases. Tavus targets product teams embedding human-like AI into sales, support, healthcare, education, and recruiting experiences, and monetizes through usage-based developer pricing and enterprise contracts.
 finops:
@@ -261,6 +415,30 @@ finops:
   slug: tavus-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/tavus.png
+json_schemas:
+- name: canvasInteractionRequest
+  property_count: 7
+  slug: tavus-canvas-interaction-request
+- name: connector
+  property_count: 15
+  slug: tavus-connector
+- name: ContentVerification
+  property_count: 5
+  slug: tavus-content-verification
+- name: deployment
+  property_count: 16
+  slug: tavus-deployment
+- name: recording_storage_config
+  property_count: 13
+  slug: tavus-recording-storage-config
+- name: tool
+  property_count: 14
+  slug: tavus-tool
+jsonld:
+- class_count: 42
+  name: Tavus Context
+  property_count: 105
+  slug: tavus-context
 layout: provider
 mcp_servers:
 - description: Remote MCP server at mcp.tavus.io over HTTP.
@@ -270,13 +448,13 @@ modified: '2026-05-23'
 name: Tavus
 nav: Providers
 network: true
-overview: 'Tavus publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Conversations API, Documents API, Guardrails API, and 10 more. Tagged areas include Artificial Intelligence, Generative AI, Video, Conversational AI, and Avatars.
+overview: 'Tavus publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Conversations API, Documents API, Guardrails API, and 18 more. Tagged areas include Artificial Intelligence, Generative AI, Video, Conversational AI, and Avatars.
 
 
-  The Tavus catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Tavus catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Tavus'' developer surface includes authentication, documentation, engineering blog, pricing, changelog, and 15 more developer resources.'
+  Tavus'' developer surface includes CLI, changelog, support, getting-started guide, authentication, documentation, engineering blog, and 35 more developer resources.'
 plans:
 - name: Tavus Plans Pricing
   plan_count: 13
@@ -284,34 +462,34 @@ plans:
 - name: Tavus Price Estimates
   plan_count: 0
   slug: tavus-price-estimates
-random_paper: 17
+random_paper: 3
 rate_limits:
 - limit_count: 2
   name: Tavus Rate Limits
   slug: tavus-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 100
+  effective_rule_count: 99
   extends:
   - spectral:oas
   name: Tavus API Rules
-  rule_count: 59
+  rule_count: 58
   severity_counts:
-    error: 48
+    error: 37
     hint: 0
-    info: 4
-    warn: 7
+    info: 5
+    warn: 16
   slug: tavus-rules
 score:
-  band: developing
-  composite: 46.6
+  band: strong
+  composite: 60.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.18
+      contribution: -0.51
       facet: regulatory
       mean: 17.9
-      score: 10.0
+      score: 14.5
       weight: 0.15
     - against: peer mean
       contribution: 2.07
@@ -319,42 +497,44 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 45.71
+    base: 59.0
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.6
+    uncapped: 60.56
   coverage:
-    artifact_dirs: 25
-    catalog_earned: 58.5
+    artifact_dirs: 40
+    catalog_earned: 76.2
     catalog_earned_first_party: 12.0
-    catalog_gap: 56.5
+    catalog_gap: 38.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 14.0
   facets:
-    access_clarity: 61.7
-    contract_governance: 13.6
-    contract_quality: 57.7
-    developer_ergonomics: 42.9
+    access_clarity: 68.1
+    contract_governance: 22.0
+    contract_quality: 71.3
+    developer_ergonomics: 66.9
     discoverability: 75.0
-    operational_transparency: 9.5
+    operational_transparency: 31.0
   previous_composite: 46.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 12
+      total: 21
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 10.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 14.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 27.8
@@ -372,6 +552,16 @@ security:
   name: Tavus Trust Center
   slug: tavus-trust-center
   summary_line: SOC 2, HIPAA, GDPR
+skill_count: 4
+skills:
+- name: tavus-create-and-get-deployment
+  slug: tavus-create-and-get-deployment
+- name: tavus-create-get-list-delete-transcription
+  slug: tavus-create-get-list-delete-transcription
+- name: tavus-create-retrieve-delete-lipsync
+  slug: tavus-create-retrieve-delete-lipsync
+- name: tavus-voice-creation
+  slug: tavus-voice-creation
 slug: tavus
 tags:
 - Artificial Intelligence

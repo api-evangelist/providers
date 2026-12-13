@@ -20,10 +20,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 58.8
-  scored_at: '2026-11-28'
+  score: 56.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
@@ -137,7 +139,7 @@ apis:
     question: What are the average BI metrics for stores in my category?
   phrasing_ops: 1
   slug: triple-whale-bi-api
-artifact_total: 29
+artifact_total: 28
 collections:
 - collection_type: postman
   name: Triple Whale API Keys API
@@ -462,7 +464,7 @@ plans:
 - name: Triple Whale Plans Pricing
   plan_count: 4
   slug: triple-whale-plans-pricing
-random_paper: 8
+random_paper: 26
 rate_limits:
 - limit_count: 3
   name: Triple Whale Rate Limits
@@ -479,14 +481,9 @@ rules:
     info: 1
     warn: 4
   slug: triple-whale-jsonschema-spectral-rules
-scopes:
-- name: Triple Whale Scopes
-  scope_count: 0
-  slug: triple-whale-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: exemplar
-  composite: 69.5
+  composite: 69.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -501,9 +498,9 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 64.75
+    base: 64.87
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.55
+    uncapped: 69.67
   coverage:
     artifact_dirs: 44
     catalog_earned: 81.3
@@ -511,12 +508,12 @@ score:
     catalog_gap: 33.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 78.7
     contract_governance: 14.4
     contract_quality: 67.4
-    developer_ergonomics: 74.4
+    developer_ergonomics: 75.0
     discoverability: 75.0
     operational_transparency: 61.9
   previous_composite: 69.5
@@ -540,8 +537,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 33.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

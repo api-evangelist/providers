@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Cytado Citation API provides endpoints for citation generation, bibliography creation, verification, and evidence retrieval.
@@ -51,6 +53,11 @@ apis:
   slug: cytado-com-api
 artifact_total: 11
 common:
+- group: other
+  href: https://artifacts.apis.io/cytado-com/capabilities/cytado-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/cytado-com-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/cytado-com/rules/cytado-com-rules.yml
   title: ''
@@ -162,8 +169,8 @@ overview: 'Cytado is listed with 2 APIs on the [APIs.io](https://apis.io/) netwo
   The Cytado catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Cytado''s developer surface includes support, engineering blog, and 12 more developer resources.'
-random_paper: 20
+  Cytado''s developer surface includes support, engineering blog, and 13 more developer resources.'
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 75
@@ -188,11 +195,11 @@ score:
       mean: 18.4
       score: 18.6
       weight: 0.15
-    base: 21.27
+    base: 21.25
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 21.3
+    uncapped: 21.28
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 52.8
     catalog_earned_first_party: 0.0
     catalog_gap: 62.3
@@ -203,7 +210,7 @@ score:
     access_clarity: 27.7
     contract_governance: 22.0
     contract_quality: 27.4
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 48.2
     operational_transparency: 0.0
   previous_composite: 21.3
@@ -221,8 +228,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

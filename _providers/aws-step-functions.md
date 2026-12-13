@@ -20,10 +20,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.9
-  scored_at: '2026-11-28'
+  score: 35.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 32
   human_in_the_loop: 1
@@ -61,46 +63,142 @@ apis:
   baseurl_source: declared
   description: Create, describe, update, delete, and list state machines
   name: AWS Step Functions State Machines API
+  phrasing_intents:
+  - id: CreateStateMachine
+    intent: Create a Step Functions state machine
+    question: How do I define a new state machine with a JSON definition?
+  - id: DeleteStateMachine
+    intent: Delete a state machine
+    question: How do I delete a state machine I no longer use?
+  - id: DescribeStateMachine
+    intent: Describe a state machine
+    question: What IAM role and logging configuration does a state machine use?
+  - id: DescribeStateMachineForExecution
+    intent: Describe the state machine behind an execution
+    question: Which state machine ran a particular execution?
+  - id: ListStateMachines
+    intent: List state machines
+    question: Which state machines do I have in my account?
+  - id: UpdateStateMachine
+    intent: Update a state machine's definition or role
+    question: How do I change the definition of a state machine that is already running?
+  phrasing_ops: 6
   slug: aws-step-functions-state-machines-api
 - baseURL: https://states.{region}.amazonaws.com
   baseurl_source: declared
   description: The AWS Step Functions API from AWS Step Functions — 26 operation(s) for aws step functions.
   name: AWS Step Functions AWS Step Functions API
+  phrasing_intents:
+  - id: CreateActivity
+    intent: Create a Step Functions activity
+    question: How do I register a task that workers poll for?
+  - id: DeleteActivity
+    intent: Delete an activity
+    question: How do I remove an activity I no longer need?
+  - id: DescribeActivity
+    intent: Describe an activity
+    question: What role and encryption does an activity use?
+  - id: ListActivities
+    intent: List activities
+    question: Which activities have I registered?
+  - id: CreateStateMachine
+    intent: Create a state machine
+    question: How do I define a state machine from a JSON definition?
+  - id: DeleteStateMachine
+    intent: Delete a state machine
+    question: How do I delete a state machine?
+  - id: DescribeStateMachine
+    intent: Describe a state machine
+    question: What role and logging does a state machine use?
+  - id: DescribeStateMachineForExecution
+    intent: Describe the state machine of an execution
+    question: Which state machine ran a particular execution?
+  phrasing_ops: 26
   slug: aws-step-functions-aws-step-functions-api
 - baseURL: https://states.{region}.amazonaws.com
   baseurl_source: declared
   description: 'The AWS Step Functions #X Amz Target=AWSStepFunctions.CreateStat… API from AWS Step Functions — 1 operation(s) for aws step functions #x amz target=awsstepfunctions.createstat….'
   name: 'AWS Step Functions AWS Step Functions #X Amz Target=AWSStepFunctions.CreateStat… API'
+  phrasing_intents:
+  - id: CreateStateMachineAlias
+    intent: Create an alias for a state machine
+    question: How do I point an alias at a version of my state machine?
+  phrasing_ops: 1
   slug: aws-step-functions-aws-step-functions-x-amz-target-awsstepfunctions-createstat-api
 - baseURL: https://states.{region}.amazonaws.com
   baseurl_source: declared
   description: 'The AWS Step Functions #X Amz Target=AWSStepFunctions.DeleteStat… API from AWS Step Functions — 2 operation(s) for aws step functions #x amz target=awsstepfunctions.deletestat….'
   name: 'AWS Step Functions AWS Step Functions #X Amz Target=AWSStepFunctions.DeleteStat… API'
+  phrasing_intents:
+  - id: DeleteStateMachineAlias
+    intent: Delete a state machine alias
+    question: How do I stop a state machine alias from starting new executions?
+  - id: DeleteStateMachineVersion
+    intent: Delete a state machine version
+    question: How do I remove an old version of a state machine?
+  phrasing_ops: 2
   slug: aws-step-functions-aws-step-functions-x-amz-target-awsstepfunctions-deletestat-api
 - baseURL: https://states.{region}.amazonaws.com
   baseurl_source: declared
   description: 'The AWS Step Functions #X Amz Target=AWSStepFunctions.DescribeSt… API from AWS Step Functions — 1 operation(s) for aws step functions #x amz target=awsstepfunctions.describest….'
   name: 'AWS Step Functions AWS Step Functions #X Amz Target=AWSStepFunctions.DescribeSt… API'
+  phrasing_intents:
+  - id: DescribeStateMachineAlias
+    intent: Describe a state machine alias
+    question: What version and alias does a state machine alias point to?
+  phrasing_ops: 1
   slug: aws-step-functions-aws-step-functions-x-amz-target-awsstepfunctions-describest-api
 - baseURL: https://states.{region}.amazonaws.com
   baseurl_source: declared
   description: 'The AWS Step Functions #X Amz Target=AWSStepFunctions.ListStateM… API from AWS Step Functions — 2 operation(s) for aws step functions #x amz target=awsstepfunctions.liststatem….'
   name: 'AWS Step Functions AWS Step Functions #X Amz Target=AWSStepFunctions.ListStateM… API'
+  phrasing_intents:
+  - id: ListStateMachineVersions
+    intent: List versions of a state machine
+    question: What versions exist for my Step Functions state machine?
+  - id: ListStateMachineAliases
+    intent: List aliases for a state machine
+    question: Which aliases point to my state machine?
+  phrasing_ops: 2
   slug: aws-step-functions-aws-step-functions-x-amz-target-awsstepfunctions-liststatem-api
 - baseURL: https://states.{region}.amazonaws.com
   baseurl_source: declared
   description: 'The AWS Step Functions #X Amz Target=AWSStepFunctions.PublishSta… API from AWS Step Functions — 1 operation(s) for aws step functions #x amz target=awsstepfunctions.publishsta….'
   name: 'AWS Step Functions AWS Step Functions #X Amz Target=AWSStepFunctions.PublishSta… API'
+  phrasing_intents:
+  - id: PublishStateMachineVersion
+    intent: Publish a state machine version
+    question: How do I create a version of a Step Functions state machine?
+  phrasing_ops: 1
   slug: aws-step-functions-aws-step-functions-x-amz-target-awsstepfunctions-publishsta-api
 - baseURL: https://states.{region}.amazonaws.com
   baseurl_source: declared
   description: 'The AWS Step Functions #X Amz Target=AWSStepFunctions.UpdateStat… API from AWS Step Functions — 1 operation(s) for aws step functions #x amz target=awsstepfunctions.updatestat….'
   name: 'AWS Step Functions AWS Step Functions #X Amz Target=AWSStepFunctions.UpdateStat… API'
+  phrasing_intents:
+  - id: UpdateStateMachineAlias
+    intent: Update a state machine alias
+    question: How do I change the description of a state machine alias?
+  phrasing_ops: 1
   slug: aws-step-functions-aws-step-functions-x-amz-target-awsstepfunctions-updatestat-api
 - baseURL: https://states.{region}.amazonaws.com
   baseurl_source: declared
   description: The Step Functions Operations API from AWS Step Functions — 3 operation(s) for step functions operations.
   name: AWS Step Functions Step Functions Operations API
+  phrasing_intents:
+  - id: PublishStateMachineVersion
+    intent: Publish a state machine version
+    question: How do I create a version snapshot of my state machine?
+  - id: RedriveExecution
+    intent: Redrive a failed execution
+    question: How do I restart a Standard workflow execution that failed or timed out?
+  - id: TestState
+    intent: Test a single state's input and output
+    question: Can I test one state's input and output processing without creating a state machine?
+  - id: ValidateStateMachineDefinition
+    intent: Validate a state machine definition
+    question: How do I check a state machine definition for syntax errors before deploying it?
+  phrasing_ops: 4
   slug: aws-step-functions-operations-api
 artifact_total: 642
 collections:
@@ -2242,7 +2340,7 @@ plans:
 - name: AWS Step Functions Plans Pricing
   plan_count: 7
   slug: aws-step-functions-plans-pricing
-random_paper: 4
+random_paper: 2
 rate_limits:
 - limit_count: 75
   name: AWS Step Functions Rate Limits
@@ -2285,7 +2383,7 @@ rules:
   slug: aws-step-functions-spectral-rules
 score:
   band: exemplar
-  composite: 77.2
+  composite: 80.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -2300,24 +2398,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 74.9
+    base: 77.73
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 77.22
+    uncapped: 80.06
   coverage:
-    artifact_dirs: 47
+    artifact_dirs: 48
     catalog_earned: 93.0
     catalog_earned_first_party: 24.0
     catalog_gap: 22.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.9
   facets:
     access_clarity: 97.9
     contract_governance: 31.8
-    contract_quality: 75.8
-    developer_ergonomics: 81.5
+    contract_quality: 79.3
+    developer_ergonomics: 82.0
     discoverability: 88.3
-    operational_transparency: 57.1
+    operational_transparency: 71.4
   previous_composite: 77.2
   provenance:
     agentic_access: derived
@@ -2325,8 +2423,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 47.4
-      total: 19
+      marker_coverage: 100.0
+      total: 9
     mcp: first-party
     skills: derived
   regulatory:
@@ -2335,8 +2433,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

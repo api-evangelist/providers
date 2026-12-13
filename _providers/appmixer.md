@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -34,16 +35,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 41.5
-  scored_at: '2026-11-28'
+  score: 45.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 72
   human_in_the_loop: 3
@@ -57,96 +59,437 @@ apis:
   baseurl_source: spec_template
   description: Connected third-party account management
   name: Appmixer Accounts API
+  phrasing_intents:
+  - id: getAccountsByComponentType
+    intent: List accounts for a component type
+    question: Which accounts have I authenticated for a given component type?
+  - id: getAccounts
+    intent: List all authenticated accounts
+    question: What accounts have I connected across all services?
+  - id: createAccount
+    intent: Create an account for a service
+    question: How do I create an account for a service without a user login?
+  - id: updateAccount
+    intent: Rename an account
+    question: Can I change the display name of an account?
+  - id: deleteAccount
+    intent: Remove an account
+    question: How do I revoke an account and stop all flows using it?
+  - id: testAccount
+    intent: Test an account's credentials
+    question: Are the tokens on my account still valid?
+  - id: getAccountFlows
+    intent: List flows using an account
+    question: Which flows use a particular account?
+  - id: shareAccount
+    intent: Share an account with a template
+    question: How do I let template users use my account for a component?
+  phrasing_ops: 14
   slug: appmixer-accounts-api
 - baseURL_template: '{tenantApiUrl}'
   baseurl_source: spec_template
   description: Applications and connectors management
   name: Appmixer Apps API
+  phrasing_intents:
+  - id: getApps
+    intent: List the apps available to me
+    question: Which modules and services are available to my user account?
+  - id: getBundles
+    intent: List installed connector bundle versions
+    question: Which connector versions are deployed in my tenant?
+  - id: getAppComponents
+    intent: Get the components of one app
+    question: What components make up a particular module or service?
+  - id: getComponents
+    intent: List all available components
+    question: What components can I use, including custom ones?
+  - id: publishComponent
+    intent: Publish a component, module or service
+    question: How do I upload a new component or module as a zip?
+  - id: downloadComponent
+    intent: Download a component's source files
+    question: How do I download the source files of a component as a zip?
+  - id: deleteComponent
+    intent: Delete a component, module or service
+    question: How do I delete a component or module I no longer need?
+  - id: getComponentUploadStatus
+    intent: Check a component upload's progress
+    question: Is my component upload still in progress?
+  phrasing_ops: 9
   slug: appmixer-apps-api
 - baseURL_template: '{tenantApiUrl}'
   baseurl_source: spec_template
   description: User authentication and token management
   name: Appmixer Authentication API
+  phrasing_intents:
+  - id: signInUser
+    intent: Sign a user in and get an access token
+    question: How do I get an access token for a user by email and password?
+  - id: createUser
+    intent: Create a user account
+    question: How do I create a new user account?
+  - id: getCurrentUser
+    intent: Get the user my access token belongs to
+    question: Which user does my current access token belong to?
+  phrasing_ops: 3
   slug: appmixer-authentication-api
 - baseURL_template: '{tenantApiUrl}'
   baseurl_source: spec_template
   description: File management
   name: Appmixer Files API
+  phrasing_intents:
+  - id: getFiles
+    intent: List my files
+    question: Which files have I uploaded to Appmixer?
+  - id: uploadFile
+    intent: Upload a file
+    question: How do I upload a file to Appmixer?
+  - id: deleteFiles
+    intent: Delete all my files
+    question: How do I delete every file I own?
+  - id: getFilesCount
+    intent: Count my files
+    question: How many files do I have?
+  - id: getFileMetadata
+    intent: Get a file's metadata
+    question: What is the name and size of a file?
+  - id: deleteFile
+    intent: Delete one file
+    question: How do I remove a single file?
+  phrasing_ops: 6
   slug: appmixer-files-api
 - baseURL_template: '{tenantApiUrl}'
   baseurl_source: spec_template
   description: Workflow flow management
   name: Appmixer Flows API
+  phrasing_intents:
+  - id: getFlows
+    intent: List my flows
+    question: Which flows do I have access to in Appmixer?
+  - id: createFlow
+    intent: Create a flow
+    question: How do I create a new flow from scratch?
+  - id: getFlowsCount
+    intent: Count my flows
+    question: How many flows do I have?
+  - id: getFlow
+    intent: Get a flow
+    question: What components and settings does a specific flow have?
+  - id: updateFlow
+    intent: Update a flow
+    question: How do I edit an existing flow?
+  - id: deleteFlow
+    intent: Delete a flow
+    question: How do I delete a flow I no longer need?
+  - id: cloneFlow
+    intent: Clone a flow
+    question: How do I make a copy of a flow?
+  - id: publishFlowDraft
+    intent: Publish a draft
+    question: How do I publish a draft so it changes the original flow?
+  phrasing_ops: 25
   slug: appmixer-flows-api
 - baseURL_template: '{tenantApiUrl}'
   baseurl_source: spec_template
   description: Analytics and insights
   name: Appmixer Insights API
+  phrasing_intents:
+  - id: getLogs
+    intent: Search flow logs
+    question: How do I see the input and output messages a flow ran with?
+  - id: getLogsAggregations
+    intent: Aggregate flow logs
+    question: Can I group flow logs by component or by message size?
+  - id: getLogDetail
+    intent: Get a flow log record
+    question: How do I see the actual data a flow message carried?
+  - id: getTelemetry
+    intent: Get my usage statistics
+    question: How many messages have I used this month?
+  - id: getTelemetryMessages
+    intent: Get message usage for other users
+    question: How many messages have other users sent?
+  - id: getFlowTelemetry
+    intent: Get a flow's usage statistics
+    question: How many messages has a flow processed?
+  phrasing_ops: 6
   slug: appmixer-insights-api
 - baseURL_template: '{tenantApiUrl}'
   baseurl_source: spec_template
   description: ACLs control access to connectors (components) by users or groups of users, and access to any other Appmixer functionality by limiting the API routes users can use (API/UI).
   name: Appmixer ACL API
+  phrasing_intents:
+  - id: getAclTypes
+    intent: List the two ACL types
+    question: What are the two types of access control lists?
+  - id: getAclRules
+    intent: List ACL rules for components or routes
+    question: Which rules apply to a given ACL type?
+  - id: updateAclRules
+    intent: Replace ACL rules for components or routes
+    question: How do I overwrite all component ACL rules?
+  - id: getAclResources
+    intent: List valid resource values for an ACL type
+    question: What resource values are valid for an ACL rule?
+  - id: getAclActions
+    intent: List valid action values for an ACL type
+    question: Which action values can an ACL rule use?
+  - id: getAclResourceAttributes
+    intent: List valid attribute values for an ACL resource
+    question: What attribute values can an ACL rule on a resource have?
+  phrasing_ops: 6
   slug: appmixer-acl-api
 - baseURL_template: '{tenantApiUrl}'
   baseurl_source: spec_template
   description: The audit log records who changed what in your Appmixer tenant, and when. Failed attempts are recorded too. Only users with the `admin` scope can read it. **Attribution to your own users.** If your ap
   name: Appmixer Audit Logs API
+  phrasing_intents:
+  - id: getAuditLogs
+    intent: List audit log entries
+    question: Who changed a flow in Appmixer last week?
+  phrasing_ops: 1
   slug: appmixer-audit-logs-api
 - baseURL_template: '{tenantApiUrl}'
   baseurl_source: spec_template
   description: Automation Hub configuration and shareable link management. Settings configure the hub's appearance, behavior and access controls (admin only). Shareable links enable public access to the Automation H
   name: Appmixer Automation Hub API
+  phrasing_intents:
+  - id: getAutomationHubSettings
+    intent: Get Automation Hub settings
+    question: What are the current settings of the Automation Hub?
+  - id: updateAutomationHubSettings
+    intent: Update Automation Hub settings
+    question: How do I change the Automation Hub settings?
+  - id: deleteAutomationHubSettings
+    intent: Reset Automation Hub settings to defaults
+    question: How do I wipe all Automation Hub settings and start over?
+  - id: requestAutomationHubLogin
+    intent: Request an email login link for the hub
+    question: How do I get an activation link to the Automation Hub by email?
+  - id: activateAutomationHubLink
+    intent: Activate an Automation Hub login link
+    question: How do I activate my Automation Hub login link?
+  - id: refreshAutomationHubLink
+    intent: Request a new login link for an expired session
+    question: How do I get a new activation link after my token expired?
+  phrasing_ops: 6
   slug: appmixer-automation-hub-api
 - baseURL_template: '{tenantApiUrl}'
   baseurl_source: spec_template
   description: System configuration stored in the database. These endpoints are only accessible to users with the `admin` scope.
   name: Appmixer Config API
+  phrasing_intents:
+  - id: getConfig
+    intent: Get the Appmixer configuration
+    question: How do I read the stored configuration values?
+  - id: setConfig
+    intent: Set a configuration value
+    question: How do I store a custom configuration value?
+  - id: deleteConfig
+    intent: Remove a configuration entry
+    question: How do I delete a stored configuration entry?
+  phrasing_ops: 3
   slug: appmixer-config-api
 - baseURL_template: '{tenantApiUrl}'
   baseurl_source: spec_template
   description: Global configuration for your connectors. Values stored for a service are injected into the `context.config` object (alias `context.auth`) of every component of that service, and into the `context` of
   name: Appmixer Connector Configuration API
+  phrasing_intents:
+  - id: getServiceConfigs
+    intent: List stored service configurations
+    question: Which service configurations are stored in Appmixer?
+  - id: createServiceConfig
+    intent: Create a service configuration
+    question: How do I store a configuration for a service?
+  - id: getServiceConfig
+    intent: Get a service configuration
+    question: What configuration is stored for a given service?
+  - id: updateServiceConfig
+    intent: Replace a service configuration
+    question: How do I overwrite the stored configuration for a service?
+  - id: deleteServiceConfig
+    intent: Delete a service configuration
+    question: How do I remove the stored configuration for a service?
+  phrasing_ops: 5
   slug: appmixer-connector-configuration-api
 - baseURL_template: '{tenantApiUrl}'
   baseurl_source: spec_template
   description: Categories organize integration templates in the Automation Hub marketplace. Categories are global resources; all authenticated users can read them, only admins can create, update or delete them. Cate
   name: Appmixer Integration Categories API
+  phrasing_intents:
+  - id: getCategories
+    intent: List integration categories
+    question: What integration categories are available?
+  - id: createCategory
+    intent: Create an integration category
+    question: How do I create a new category for integration templates?
+  - id: getCategory
+    intent: Get an integration category
+    question: What are the details of one category?
+  - id: updateCategory
+    intent: Update an integration category
+    question: Can I rename an existing category?
+  - id: deleteCategory
+    intent: Delete an integration category
+    question: What happens to templates that reference a category I delete?
+  phrasing_ops: 5
   slug: appmixer-integration-categories-api
 - baseURL_template: '{tenantApiUrl}'
   baseurl_source: spec_template
   description: Modifiers are data transformation functions that can be used to transform data variables inside your flows. You can customize the list of modifiers or even define your own functions.
   name: Appmixer Modifiers API
+  phrasing_intents:
+  - id: getModifiers
+    intent: List the available modifiers
+    question: What modifiers come built into Appmixer?
+  - id: updateModifiers
+    intent: Edit the modifiers and categories
+    question: How do I change the modifiers and their categories?
+  - id: deleteModifiers
+    intent: Delete all modifiers
+    question: How do I remove every modifier?
+  - id: testModifier
+    intent: Test a helper function
+    question: Can I test a helper function with arguments before using it?
+  phrasing_ops: 4
   slug: appmixer-modifiers-api
 - baseURL_template: '{tenantApiUrl}'
   baseurl_source: spec_template
   description: 'Public files are files that are available at the root location of your Appmixer tenant API endpoint. For example, uploading `verify.html` makes the file available at `API_URL/verify.html`. All Public '
   name: Appmixer Public Files API
+  phrasing_intents:
+  - id: getPublicFiles
+    intent: List public files
+    question: Which files are available at the public files endpoint?
+  - id: uploadPublicFile
+    intent: Upload a public file
+    question: How do I make a file available at the root of my tenant API URL?
+  - id: deletePublicFile
+    intent: Remove a public file
+    question: How do I delete a public file?
+  phrasing_ops: 3
   slug: appmixer-public-files-api
 - baseURL_template: '{tenantApiUrl}'
   baseurl_source: spec_template
   description: When a message processing fails, even after a certain number of retries, Appmixer stops processing the message and archives it. You can fetch, delete, and even retry those messages programmatically.
   name: Appmixer Unprocessed Messages API
+  phrasing_intents:
+  - id: getUnprocessedMessages
+    intent: List unprocessed messages
+    question: Which messages are waiting to be processed in my flows?
+  - id: getUnprocessedMessage
+    intent: Get an unprocessed message
+    question: What is inside a specific unprocessed message?
+  - id: deleteUnprocessedMessage
+    intent: Delete an unprocessed message
+    question: How do I remove an unprocessed message?
+  - id: retryUnprocessedMessage
+    intent: Retry an unprocessed message
+    question: How do I re-queue a message that failed?
+  phrasing_ops: 4
   slug: appmixer-unprocessed-messages-api
 - baseURL_template: '{tenantApiUrl}'
   baseurl_source: spec_template
   description: Sign in, create and manage users, and change or reset passwords.
   name: Appmixer User API
+  phrasing_intents:
+  - id: getUsers
+    intent: List users
+    question: How do I list all users in my Appmixer tenant?
+  - id: getUsersCount
+    intent: Count users
+    question: How many users exist in my tenant?
+  - id: getUser
+    intent: Get a user
+    question: How do I look up one user's details by ID?
+  - id: updateUser
+    intent: Update a user
+    question: How do I change a user's email or username?
+  - id: deleteUser
+    intent: Delete a user
+    question: How do I permanently delete a user and all their data?
+  - id: getUserDeleteStatus
+    intent: Check a user deletion's progress
+    question: Has the deletion of a user I started finished?
+  - id: changeUserPassword
+    intent: Change my own password
+    question: How do I change the password of the user I'm signed in as?
+  - id: resetUserPassword
+    intent: Set a user's password
+    question: How do I set a new password for a user who forgot theirs?
+  phrasing_ops: 10
   slug: appmixer-user-api
 - baseURL_template: '{tenantApiUrl}'
   baseurl_source: spec_template
   description: User Groups (also known as Workspaces) let teams collaborate by sharing resources such as flows, data stores and files. Group resources are owned by the group rather than by individual users, while au
   name: Appmixer User Groups API
+  phrasing_intents:
+  - id: getUserGroupsOfUser
+    intent: List the groups a user belongs to
+    question: Which user groups does a particular user belong to?
+  - id: createUserGroup
+    intent: Create a user group
+    question: How do I create a new user group?
+  - id: getUserGroups
+    intent: List all user groups
+    question: What user groups exist in the tenant?
+  - id: getUserGroup
+    intent: Get a user group's details
+    question: Who are the members of a specific user group?
+  - id: updateUserGroup
+    intent: Update a user group
+    question: How do I rename a user group?
+  - id: deleteUserGroup
+    intent: Delete a user group
+    question: How do I delete a user group?
+  - id: addUserGroupMembers
+    intent: Add users to a user group
+    question: How do I add several users to a group at once?
+  - id: getUserGroupMembers
+    intent: List members of a user group
+    question: Who belongs to a given user group?
+  phrasing_ops: 12
   slug: appmixer-user-groups-api
 - baseURL_template: '{tenantApiUrl}'
   baseurl_source: spec_template
   description: Variables are placeholders that can be used in component config or inputs. They are replaced either at runtime by data coming from components connected back in the chain (dynamic variables) or by real
   name: Appmixer Variables API
+  phrasing_intents:
+  - id: getFlowVariables
+    intent: Get a flow's variables
+    question: What variables are defined in a flow?
+  phrasing_ops: 1
   slug: appmixer-variables-api
 - baseURL_template: '{tenantApiUrl}'
   baseurl_source: spec_template
   description: Access Data Stores (built-in key-value store).
   name: Appmixer Datastores API
+  phrasing_intents:
+  - id: getDataStores
+    intent: List my key-value stores
+    question: Which key-value stores do I have access to?
+  - id: createDataStore
+    intent: Create a key-value store
+    question: How do I create a new store to hold key-value pairs?
+  - id: getDataStore
+    intent: Get a store's name
+    question: What is the name of a particular store?
+  - id: renameDataStore
+    intent: Rename a key-value store
+    question: How do I rename an existing store?
+  - id: deleteDataStore
+    intent: Delete a key-value store
+    question: How do I delete a store and all its records?
+  - id: getDataStoreItems
+    intent: Search a store's records
+    question: How do I search the records in a store?
+  - id: deleteDataStoreItems
+    intent: Delete items from one or more stores
+    question: How do I delete records from a store?
+  - id: getDataStoreItemsCount
+    intent: Count records in a store
+    question: How many records are in a store?
+  phrasing_ops: 11
   slug: appmixer-datastores-api
 arazzos:
 - description: Sign a user in, confirm the session, and list their flows.
@@ -176,7 +519,7 @@ arazzos:
 - description: Read a flow, then stop it before updating if it is running, otherwise update directly.
   name: Appmixer Update a Flow Safely by Stage
   slug: appmixer-update-running-flow-workflow
-artifact_total: 510
+artifact_total: 515
 collections:
 - collection_type: postman
   name: Appmixer API
@@ -221,6 +564,76 @@ collections:
   name: Appmixer Accounts Users API
   slug: open-appmixer-users-api
 common:
+- group: design
+  href: https://artifacts.apis.io/appmixer/rules/appmixer-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/appmixer-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/appmixer/rules/appmixer-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/appmixer-rules.yml
+- group: design
+  href: https://artifacts.apis.io/appmixer/rules/appmixer-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/appmixer-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/appmixer/vocabulary/appmixer-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/appmixer-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/appmixer/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/appmixer/data-model/appmixer-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/appmixer-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/appmixer/errors/appmixer-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/appmixer-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/appmixer/conformance/appmixer-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/appmixer-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/appmixer/mcp/appmixer-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/appmixer-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/appmixer/well-known/appmixer-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/appmixer-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/appmixer/hosts/appmixer-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/appmixer-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/appmixer/vendors/appmixer-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/appmixer-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/appmixer/packages/appmixer-packages.yml
+  title: ''
+  type: Packages
+  url: packages/appmixer-packages.yml
+- group: other
+  href: https://artifacts.apis.io/appmixer/capabilities/appmixer-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/appmixer-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/appmixer/plans/appmixer-plans-pricing.yml
   title: ''
@@ -386,6 +799,18 @@ common:
   title: ''
   type: DataLicense
   url: data-license/appmixer-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/appmixer-ai/appmixer-skills
+coverage:
+  checked: '2026-12-07'
+  detail: Documentation is served via Gitbook with JavaScript rendering, preventing machine‑readable spec discovery.
+  evidence:
+  - status: 200
+    url: https://docs.appmixer.com/getting-started/api
+  reason: js-rendered-docs
+  state: unreadable
 created: '2025-06-06T00:00:00.000Z'
 description: Let your users build powerful agentic workflowsno code, fully white-labeled, and embedded right in your web app.
 examples:
@@ -860,6 +1285,18 @@ json_schemas:
 - name: Appmixer Account
   property_count: 5
   slug: account
+- name: DataStoreItemRef
+  property_count: 2
+  slug: appmixer-data-store-item-ref
+- name: DataStoreItem
+  property_count: 7
+  slug: appmixer-data-store-item
+- name: DataStoreName
+  property_count: 1
+  slug: appmixer-data-store-name
+- name: DataStore
+  property_count: 3
+  slug: appmixer-data-store
 - name: Appmixer Data Store
   property_count: 2
   slug: data-store
@@ -911,10 +1348,10 @@ network: true
 overview: 'Appmixer publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Accounts API, Apps API, Authentication API, and 16 more. Tagged areas include AI Agents, Automation, Embedded iPaaS, Integration, and Low-Code.
 
 
-  The Appmixer catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Appmixer catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Appmixer''s developer surface includes authentication, documentation, getting-started guide, changelog, CLI, engineering blog, pricing, and 29 more developer resources.'
+  Appmixer''s developer surface includes authentication, documentation, getting-started guide, changelog, CLI, engineering blog, pricing, and 44 more developer resources.'
 plans:
 - name: Appmixer Plans Pricing
   plan_count: 5
@@ -922,7 +1359,7 @@ plans:
 - name: Appmixer Price Estimates
   plan_count: 0
   slug: appmixer-price-estimates
-random_paper: 12
+random_paper: 2
 rate_limits:
 - limit_count: 5
   name: Appmixer Rate Limits
@@ -940,6 +1377,18 @@ rules:
     warn: 3
   slug: appmixer-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 112
+  extends:
+  - spectral:oas
+  name: Appmixer API Rules
+  rule_count: 71
+  severity_counts:
+    error: 54
+    hint: 0
+    info: 1
+    warn: 16
+  slug: appmixer-rules
+- authorship: generated
   effective_rule_count: 65
   extends:
   - spectral:oas
@@ -953,7 +1402,7 @@ rules:
   slug: appmixer-spectral-rules
 score:
   band: strong
-  composite: 60.9
+  composite: 63.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -968,41 +1417,43 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 59.08
+    base: 61.77
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.89
+    uncapped: 63.59
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 44
     catalog_earned: 71.0
     catalog_earned_first_party: 12.0
     catalog_gap: 44.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.7
   facets:
     access_clarity: 70.2
-    contract_governance: 27.3
-    contract_quality: 84.2
-    developer_ergonomics: 51.2
+    contract_governance: 31.8
+    contract_quality: 86.9
+    developer_ergonomics: 58.6
     discoverability: 58.3
     operational_transparency: 35.7
   previous_composite: 60.9
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 59.4
-      total: 32
+      marker_coverage: 100.0
+      total: 19
     mcp: first-party
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

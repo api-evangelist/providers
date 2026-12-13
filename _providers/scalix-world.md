@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 33.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: API reference for Scalix Cloud services covering authentication, compute, storage, AI, and more.
@@ -55,6 +57,11 @@ apis:
   slug: scalix-world-api
 artifact_total: 15
 common:
+- group: other
+  href: https://artifacts.apis.io/scalix-world/capabilities/scalix-world-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/scalix-world-capability-edges.yml
 - group: operate
   href: https://artifacts.apis.io/scalix-world/rate-limits/scalix-world-rate-limits.yml
   title: ''
@@ -230,12 +237,12 @@ overview: 'Scalix World is listed with 2 APIs on the [APIs.io](https://apis.io/)
   The Scalix World catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Scalix World''s developer surface includes pricing, engineering blog, getting-started guide, documentation, API reference, and 25 more developer resources.'
+  Scalix World''s developer surface includes pricing, engineering blog, getting-started guide, documentation, API reference, and 26 more developer resources.'
 plans:
 - name: Scalix World Plans Pricing
   plan_count: 7
   slug: scalix-world-plans-pricing
-random_paper: 19
+random_paper: 9
 rate_limits:
 - limit_count: 1
   name: Scalix World Rate Limits
@@ -255,7 +262,7 @@ rules:
   slug: scalix-world-rules
 score:
   band: developing
-  composite: 47.1
+  composite: 46.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -264,21 +271,22 @@ score:
       mean: 15.1
       score: 32.7
       weight: 0.15
-    base: 44.41
+    base: 44.23
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.05
+    uncapped: 46.87
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 21
     catalog_earned: 77.8
     catalog_earned_first_party: 20.0
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: -0.2
   facets:
     access_clarity: 63.8
     contract_governance: 22.0
     contract_quality: 30.1
-    developer_ergonomics: 38.1
+    developer_ergonomics: 37.2
     discoverability: 76.8
     operational_transparency: 47.6
   needs_work:
@@ -287,6 +295,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 47.1
   provenance:
     conformance: derived
     contracts:
@@ -301,8 +310,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

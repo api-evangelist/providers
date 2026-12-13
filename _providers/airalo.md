@@ -18,10 +18,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -44,84 +46,195 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 42.5
-  scored_at: '2026-11-28'
+  score: 42.0
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://partners-api.airalo.com
   baseurl_source: declared
   description: The REST API/Endpoints/Authenticate API from Airalo — 1 operation(s) for rest api/endpoints/authenticate.
   name: Airalo REST API/Endpoints/Authenticate API
+  phrasing_intents:
+  - id: postV2Token
+    intent: Request an access token
+    question: How do I get an access token to call the Airalo Partners API?
+  phrasing_ops: 1
   slug: airalo-rest-api-endpoints-authenticate-api
 - baseURL: https://partners-api.airalo.com
   baseurl_source: declared
   description: The REST API/Endpoints/Browse packages API from Airalo — 1 operation(s) for rest api/endpoints/browse packages.
   name: Airalo REST API/Endpoints/Browse packages API
+  phrasing_intents:
+  - id: getV2Packages
+    intent: List eSIM packages
+    question: What local and global eSIM packages are available to sell?
+  phrasing_ops: 1
   slug: airalo-rest-api-endpoints-browse-packages-api
 - baseURL: https://partners-api.airalo.com
   baseurl_source: declared
   description: The REST API/Endpoints/Check balance API from Airalo — 1 operation(s) for rest api/endpoints/check balance.
   name: Airalo REST API/Endpoints/Check balance API
+  phrasing_intents:
+  - id: getV2Balance
+    intent: Check my account balance
+    question: How much Airalo credit do I have left?
+  phrasing_ops: 1
   slug: airalo-rest-api-endpoints-check-balance-api
 - baseURL: https://partners-api.airalo.com
   baseurl_source: declared
   description: The REST API/Endpoints/Compatible devices API from Airalo — 2 operation(s) for rest api/endpoints/compatible devices.
   name: Airalo REST API/Endpoints/Compatible devices API
+  phrasing_intents:
+  - id: getV2CompatibleDevices
+    intent: List devices compatible with eSIMs (deprecated)
+    question: Which devices are compatible with eSIMs according to the deprecated endpoint?
+  - id: getV2CompatibleDevicesLite
+    intent: List devices compatible with eSIMs
+    question: Which devices support eSIM functionality?
+  phrasing_ops: 2
   slug: airalo-rest-api-endpoints-compatible-devices-api
 - baseURL: https://partners-api.airalo.com
   baseurl_source: declared
   description: The REST API/Endpoints/Install eSIM API from Airalo — 2 operation(s) for rest api/endpoints/install esim.
   name: Airalo REST API/Endpoints/Install eSIM API
+  phrasing_intents:
+  - id: getV2SimsBySimIccid
+    intent: Get an eSIM's details
+    question: How do I look up an eSIM order by its ICCID?
+  - id: getV2SimsBySimIccidInstructions
+    intent: Get an eSIM's installation instructions
+    question: How do I get the step-by-step setup instructions for an eSIM?
+  phrasing_ops: 2
   slug: airalo-rest-api-endpoints-install-esim-api
 - baseURL: https://partners-api.airalo.com
   baseurl_source: declared
   description: The REST API/Endpoints/Manage eSIMs API from Airalo — 3 operation(s) for rest api/endpoints/manage esims.
   name: Airalo REST API/Endpoints/Manage eSIMs API
+  phrasing_intents:
+  - id: getV2SimsByIccidPackages
+    intent: List an eSIM's package history
+    question: What packages has a given eSIM used and when?
+  - id: getV2Sims
+    intent: List my eSIMs
+    question: Which eSIMs have I purchased?
+  - id: putV2SimsBySimIccidBrand
+    intent: Set branding on an eSIM's sharing link
+    question: How do I brand the sharing link for an eSIM?
+  phrasing_ops: 3
   slug: airalo-rest-api-endpoints-manage-esims-api
 - baseURL: https://partners-api.airalo.com
   baseurl_source: declared
   description: The REST API/Endpoints/Manage orders API from Airalo — 4 operation(s) for rest api/endpoints/manage orders.
   name: Airalo REST API/Endpoints/Manage orders API
+  phrasing_intents:
+  - id: postV2CancelFutureOrders
+    intent: Cancel future orders
+    question: How do I cancel future orders that haven't been fulfilled yet?
+  - id: getV2FutureOrders
+    intent: List future orders
+    question: Which of my future orders are still pending or need retry?
+  - id: getV2OrdersByOrderId
+    intent: Get a future order
+    question: What are the details of one future order?
+  - id: getV2Orders
+    intent: List my orders
+    question: Which of my orders have failed or been refunded?
+  phrasing_ops: 4
   slug: airalo-rest-api-endpoints-manage-orders-api
 - baseURL: https://partners-api.airalo.com
   baseurl_source: declared
   description: The REST API/Endpoints/Monitor usage API from Airalo — 1 operation(s) for rest api/endpoints/monitor usage.
   name: Airalo REST API/Endpoints/Monitor usage API
+  phrasing_intents:
+  - id: getV2SimsBySimIccidUsage
+    intent: Get data, text and voice usage for an eSIM
+    question: How much data, text and voice has a particular eSIM used?
+  phrasing_ops: 1
   slug: airalo-rest-api-endpoints-monitor-usage-api
 - baseURL: https://partners-api.airalo.com
   baseurl_source: declared
   description: The REST API/Endpoints/Notifications API from Airalo — 1 operation(s) for rest api/endpoints/notifications.
   name: Airalo REST API/Endpoints/Notifications API
+  phrasing_intents:
+  - id: postV2SimulatorWebhook
+    intent: Simulate webhook events for testing
+    question: How do I test my webhook handler without placing real orders?
+  phrasing_ops: 1
   slug: airalo-rest-api-endpoints-notifications-api
 - baseURL: https://partners-api.airalo.com
   baseurl_source: declared
   description: 'The REST API/Endpoints/Notifications/Notification: Async orders API from Airalo — 1 operation(s) for rest api/endpoints/notifications/notification: async orders.'
   name: 'Airalo REST API/Endpoints/Notifications/Notification: Async orders API'
+  phrasing_intents:
+  - id: postV2NotificationsOptIn
+    intent: Subscribe to async order notifications
+    question: How do I get notified when async orders are placed?
+  phrasing_ops: 1
   slug: airalo-rest-api-endpoints-notifications-notification-async-orders-api
 - baseURL: https://partners-api.airalo.com
   baseurl_source: declared
   description: 'The REST API/Endpoints/Notifications/Notification: Low data API from Airalo — 2 operation(s) for rest api/endpoints/notifications/notification: low data.'
   name: 'Airalo REST API/Endpoints/Notifications/Notification: Low data API'
+  phrasing_intents:
+  - id: getV2NotificationsOptIn
+    intent: Check low-data notification opt-in
+    question: Am I opted in to low-data usage notifications?
+  - id: postV2NotificationsOptOut
+    intent: Opt out of low-data notifications
+    question: How do I stop getting low-data usage notifications?
+  phrasing_ops: 2
   slug: airalo-rest-api-endpoints-notifications-notification-low-data-api
 - baseURL: https://partners-api.airalo.com
   baseurl_source: declared
   description: The REST API/Endpoints/Place order API from Airalo — 4 operation(s) for rest api/endpoints/place order.
   name: Airalo REST API/Endpoints/Place order API
+  phrasing_intents:
+  - id: postV2VoucherEsim
+    intent: Buy eSIM voucher codes for resale
+    question: How do I buy eSIM activation codes to hand out to my customers?
+  - id: postV2FutureOrders
+    intent: Schedule an order for a future date
+    question: Can I schedule an order to be placed on a specific future date?
+  - id: postV2Orders
+    intent: Place an order immediately
+    question: How do I place an order for eSIMs right away?
+  - id: postV2OrdersAsync
+    intent: Submit an order asynchronously
+    question: Can I submit an order without waiting for a response?
+  phrasing_ops: 4
   slug: airalo-rest-api-endpoints-place-order-api
 - baseURL: https://partners-api.airalo.com
   baseurl_source: declared
   description: The REST API/Endpoints/Product Information API from Airalo — 1 operation(s) for rest api/endpoints/product information.
   name: Airalo REST API/Endpoints/Product Information API
+  phrasing_intents:
+  - id: getV2PackagesByPackageSlugProductInformation
+    intent: Get a package's product information
+    question: What services, data allowance and validity does an eSIM package include?
+  phrasing_ops: 1
   slug: airalo-rest-api-endpoints-product-information-api
 - baseURL: https://partners-api.airalo.com
   baseurl_source: declared
   description: The REST API/Endpoints/Request refund API from Airalo — 1 operation(s) for rest api/endpoints/request refund.
   name: Airalo REST API/Endpoints/Request refund API
+  phrasing_intents:
+  - id: postV2Refund
+    intent: Request refunds for eSIMs
+    question: How do I request a refund for eSIMs I sold?
+  phrasing_ops: 1
   slug: airalo-rest-api-endpoints-request-refund-api
 - baseURL: https://partners-api.airalo.com
   baseurl_source: declared
   description: The REST API/Endpoints/Top up eSIM API from Airalo — 2 operation(s) for rest api/endpoints/top up esim.
   name: Airalo REST API/Endpoints/Top up eSIM API
+  phrasing_intents:
+  - id: getV2SimsByIccidTopups
+    intent: List top-up packages for an eSIM
+    question: Which top-up packages can I buy for a specific eSIM?
+  - id: postV2OrdersTopups
+    intent: Buy a top-up package for an eSIM
+    question: How do I purchase a top-up for an eSIM?
+  phrasing_ops: 2
   slug: airalo-rest-api-endpoints-top-up-esim-api
 artifact_total: 29
 asyncapis:
@@ -396,7 +509,7 @@ plans:
 - name: Airalo Plans Pricing
   plan_count: 0
   slug: airalo-plans-pricing
-random_paper: 8
+random_paper: 16
 rate_limits:
 - limit_count: 9
   name: Airalo Rate Limits
@@ -416,7 +529,7 @@ rules:
   slug: airalo-rules
 score:
   band: strong
-  composite: 58.4
+  composite: 58.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -431,9 +544,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 57.95
+    base: 57.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.43
+    uncapped: 58.09
   coverage:
     artifact_dirs: 37
     catalog_earned: 53.5
@@ -441,12 +554,12 @@ score:
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 44.7
     contract_governance: 31.8
     contract_quality: 52.6
-    developer_ergonomics: 73.2
+    developer_ergonomics: 71.5
     discoverability: 75.0
     operational_transparency: 76.2
   jurisdiction:
@@ -472,8 +585,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 28.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

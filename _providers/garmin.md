@@ -10,13 +10,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -30,18 +31,19 @@ agent_readiness:
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: na
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
-    spec_presence: false
+    spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-28'
-api_count: 17
+  score: 16.9
+  scored_at: '2026-12-12'
+api_count: 18
 apis:
 - description: 'Connect IQ is Garmin''s open platform for building wearable apps that run on Garmin watches and cycling computers. Developers write apps in Monkey C — Garmin''s purpose-built object-oriented language — '
   name: Garmin Connect IQ Platform
@@ -94,8 +96,64 @@ apis:
 - description: Specification for creating KMZ-based custom maps that load on Garmin outdoor handhelds and fitness watches — used by parks, search-and-rescue teams, race organizers, and event operators to deliver pur
   name: Garmin Custom Maps API
   slug: garmin-custom-maps
-artifact_total: 40
+- baseURL: https://personal.connectapi.garmin.com
+  baseurl_source: declared
+  description: Garmin API as documented publicly. Contract generated from the documentation by API Evangelist (2026-12-09); not the provider's own document.
+  name: Garmin API
+  slug: garmin-api
+artifact_total: 42
 common:
+- group: design
+  href: https://artifacts.apis.io/garmin/rules/garmin-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/garmin-rules.yml
+- group: design
+  href: https://artifacts.apis.io/garmin/vocabulary/garmin-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/garmin-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/garmin/conformance/garmin-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/garmin-conformance.yml
+- group: build
+  href: https://artifacts.apis.io/garmin/packages/garmin-packages.yml
+  title: ''
+  type: Packages
+  url: packages/garmin-packages.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://support.garmin.com/en-US/
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.garmin.com/en-US/legal/terms-of-use
+- group: other
+  href: https://artifacts.apis.io/garmin/hosts/garmin-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/garmin-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/garmin/integrations/garmin-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/garmin-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/garmin/vendors/garmin-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/garmin-vendors.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.garmin.com/en-US/legal/security
+- group: start
+  title: ''
+  type: Login
+  url: https://dealers.garmin.com/drc/login
 - group: company
   title: ''
   type: Website
@@ -193,10 +251,6 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.garmin.com/en-US/privacy/connect/
-- group: commercial
-  title: ''
-  type: TermsOfService
-  url: https://www.garmin.com/en-US/legal/connect-terms-of-use/
 - group: company
   title: ''
   type: Blog
@@ -213,10 +267,14 @@ common:
   title: ''
   type: Twitter
   url: https://twitter.com/Garmin
-- group: learn
-  title: ''
-  type: YouTube
-  url: https://www.youtube.com/user/garmin
+coverage:
+  checked: '2026-12-09'
+  detail: Developer documentation pages are HTML without machine‑readable OpenAPI/AsyncAPI specs.
+  evidence:
+  - status: 200
+    url: https://developer.garmin.com/connect-iq/api-docs/
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-05-25T00:00:00.000Z'
 description: Garmin is the global leader in GPS-enabled wearables, cycling computers, outdoor handhelds, marine electronics, aviation avionics, and automotive navigation. Garmin's developer surface spans the Connect IQ wearable app platform (Monkey C, watch faces, data fields, widgets, device apps), the Garmin Connect Developer Program cloud APIs (Health, Activity, Women's Health, Training, Courses), the Health SDK for direct BLE streaming from wearables, the FIT SDK that defines the industry's de-facto endurance data interchange format, Navionics marine cartography, inReach satellite messaging, the ANT/ANT+ wireless protocol, and specialized APIs for golf, aviation flight data, fleet telematics, and custom outdoor maps.
 features:
@@ -248,51 +306,74 @@ modified: '2026-05-30'
 name: Garmin
 nav: Providers
 network: true
-overview: 'Garmin is listed with 17 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include GPS, Fitness, Wearables, Outdoor, and Connect IQ.
+overview: 'Garmin is listed with 18 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include GPS, Fitness, Wearables, Outdoor, and Connect IQ.
 
 
-  Garmin''s developer surface includes developer portal, documentation, signup flow, tooling, engineering blog, YouTube channel, and 24 more developer resources.'
-random_paper: 14
+  The Garmin catalog on APIs.io includes 1 Spectral governance ruleset.
+
+
+  Garmin''s developer surface includes support, developer portal, documentation, signup flow, tooling, engineering blog, and 33 more developer resources.'
+random_paper: 22
+rules:
+- authorship: generated
+  effective_rule_count: 76
+  extends:
+  - spectral:oas
+  name: Garmin API Rules
+  rule_count: 35
+  severity_counts:
+    error: 33
+    hint: 0
+    info: 1
+    warn: 1
+  slug: garmin-rules
 score:
-  band: emerging
-  composite: 20.0
+  band: thin
+  composite: 28.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.35
+      contribution: -0.06
       facet: regulatory
       mean: 12.1
-      score: 3.1
+      score: 11.7
       weight: 0.15
-    base: 21.3
+    base: 28.36
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 19.95
+    uncapped: 28.3
   coverage:
-    artifact_dirs: 6
-    catalog_earned: 35.0
+    artifact_dirs: 17
+    catalog_earned: 40.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 80.0
+    catalog_gap: 74.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 8.3
   facets:
     access_clarity: 19.1
-    contract_governance: 0.0
-    contract_quality: 0.0
-    developer_ergonomics: 42.9
+    contract_governance: 22.0
+    contract_quality: 13.5
+    developer_ergonomics: 41.9
     discoverability: 64.3
-    operational_transparency: 19.0
+    operational_transparency: 28.6
   previous_composite: 20.0
-  provenance: null
+  provenance:
+    conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 1
+      marker_coverage: 100.0
+      total: 1
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 3.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 11.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

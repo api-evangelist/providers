@@ -20,10 +20,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 48.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 24
   human_in_the_loop: 3
@@ -153,12 +155,17 @@ apis:
   description: The Top Up API from BlockVectra — 3 operation(s) for top up.
   name: BlockVectra Top Up API
   slug: blockvectra-top-up-api
-artifact_total: 62
+artifact_total: 61
 asyncapis:
 - description: ''
   name: Blockvectra Webhooks
   slug: blockvectra-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/blockvectra/capabilities/blockvectra-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/blockvectra-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/blockvectra/plans/blockvectra-plans-pricing.yml
   title: ''
@@ -375,6 +382,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/blockvectra-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/blockvectra/agent-quickstart
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/blockvectra/skills
 created: '2026-11-02'
 description: BlockVectra provides multi‑chain RPC and blockchain data APIs, offering a single API key for JSON‑RPC on every supported chain and a Data API for indexed blocks, transactions, addresses, tokens, NFTs and DEX activity. The platform delivers real‑time and historical blockchain data with flexible metering via Compute Units, a free tier of 30 million CU, and pay‑as‑you‑go pricing. It serves developers building crypto applications, analytics, and DeFi services.
 finops:
@@ -490,12 +505,12 @@ overview: 'BlockVectra publishes 5 API contracts, indexed on the [APIs.io](https
   The BlockVectra catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  BlockVectra''s developer surface includes authentication, sandbox, getting-started guide, documentation, API reference, pricing, support, and 39 more developer resources.'
+  BlockVectra''s developer surface includes authentication, sandbox, getting-started guide, documentation, API reference, pricing, support, and 42 more developer resources.'
 plans:
 - name: BlockVectra Plans Pricing
   plan_count: 1
   slug: blockvectra-plans-pricing
-random_paper: 24
+random_paper: 20
 rate_limits:
 - limit_count: 6
   name: BlockVectra Rate Limits
@@ -513,21 +528,16 @@ rules:
     info: 5
     warn: 12
   slug: blockvectra-rules
-scopes:
-- name: BlockVectra Scopes
-  scope_count: 0
-  slug: blockvectra-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: exemplar
-  composite: 68.7
+  composite: 66.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.77
+      contribution: 2.3
       facet: regulatory
       mean: 15.1
-      score: 40.2
+      score: 30.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -535,22 +545,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 65.68
+    base: 65.32
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 68.74
+    uncapped: 66.91
   coverage:
-    artifact_dirs: 42
+    artifact_dirs: 43
     catalog_earned: 83.8
     catalog_earned_first_party: 20.0
     catalog_gap: 31.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.8
   facets:
     access_clarity: 68.1
     contract_governance: 22.0
     contract_quality: 76.6
-    developer_ergonomics: 75.5
+    developer_ergonomics: 73.7
     discoverability: 86.7
     operational_transparency: 50.0
   previous_composite: 68.7
@@ -569,9 +579,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 30.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

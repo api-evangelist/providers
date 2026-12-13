@@ -16,13 +16,14 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.8
-  scored_at: '2026-11-28'
+  score: 29.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -78,11 +80,57 @@ apis:
   baseurl_source: declared
   description: Methods for querying account state, balances, and program ownership
   name: Solana Accounts API
+  phrasing_intents:
+  - id: getAccountInfo
+    intent: Get the account info for a public key
+    question: What does a given Solana account contain on chain?
+  - id: getBalance
+    intent: Get the lamport balance of an account
+    question: How many lamports does a specific account have?
+  - id: getLargestAccounts
+    intent: List the largest accounts by balance
+    question: Which accounts hold the most lamports on the network?
+  - id: getMinimumBalanceForRentExemption
+    intent: Get the rent-exempt balance for an account size
+    question: How much lamports does an account need to avoid rent?
+  - id: getMultipleAccounts
+    intent: Fetch several accounts in one call
+    question: Can I fetch information for many accounts at once?
+  - id: getProgramAccounts
+    intent: List accounts owned by a program
+    question: Which accounts belong to a specific program?
+  phrasing_ops: 6
   slug: solana-accounts-api
 - baseURL: https://api.mainnet.solana.com
   baseurl_source: declared
   description: Methods for querying blocks, slots, and ledger information
   name: Solana Blocks API
+  phrasing_intents:
+  - id: getBlock
+    intent: Get a confirmed ledger block
+    question: How do I see the transactions in a confirmed block?
+  - id: getBlockCommitment
+    intent: Get commitment for a block
+    question: How committed is a particular block?
+  - id: getBlockHeight
+    intent: Get the current block height
+    question: What block height is the current Solana node on?
+  - id: getBlockProduction
+    intent: Get recent block production
+    question: How many blocks has each validator produced recently?
+  - id: getBlocks
+    intent: List confirmed blocks between slots
+    question: Which blocks were confirmed between two slots?
+  - id: getBlocksWithLimit
+    intent: List confirmed blocks from a slot
+    question: Can I get the next N confirmed blocks starting at a slot?
+  - id: getBlockTime
+    intent: Estimate when a block was produced
+    question: When was a confirmed block actually produced?
+  - id: getFirstAvailableBlock
+    intent: Find the lowest unpurged block slot
+    question: Which slot is the first confirmed block my node still has on disk?
+  phrasing_ops: 10
   slug: solana-blocks-api
 - baseURL: https://api.mainnet.solana.com
   baseurl_source: declared
@@ -93,16 +141,76 @@ apis:
   baseurl_source: declared
   description: Methods for querying inflation, staking, and supply information
   name: Solana Economics API
+  phrasing_intents:
+  - id: getInflationGovernor
+    intent: Get the inflation governor settings
+    question: Which inflation governor parameters are in effect on Solana?
+  - id: getInflationRate
+    intent: Get inflation rates for the current epoch
+    question: What inflation rate is the network paying in the current epoch?
+  - id: getInflationReward
+    intent: Get staking rewards for a list of addresses
+    question: How much staking reward did my addresses earn in a given epoch?
+  - id: getStakeMinimumDelegation
+    intent: Get the minimum stake delegation
+    question: What is the smallest amount of lamports I can delegate to a stake account?
+  - id: getSupply
+    intent: Get the current SOL supply
+    question: What is the current total and circulating SOL supply?
+  phrasing_ops: 5
   slug: solana-economics-api
 - baseURL: https://api.mainnet.solana.com
   baseurl_source: declared
   description: Methods for querying SPL Token accounts, balances, and supply
   name: Solana Tokens API
+  phrasing_intents:
+  - id: getTokenAccountBalance
+    intent: Get the balance of an SPL Token account
+    question: How much of a token does a particular SPL Token account hold?
+  - id: getTokenAccountsByDelegate
+    intent: List SPL Token accounts delegated to a delegate
+    question: Which SPL Token accounts have a given delegate approved?
+  - id: getTokenAccountsByOwner
+    intent: List SPL Token accounts owned by an address
+    question: What SPL Token accounts belong to a particular owner?
+  - id: getTokenLargestAccounts
+    intent: List the largest SPL Token accounts
+    question: Which accounts hold the most of a given SPL Token?
+  - id: getTokenSupply
+    intent: Get the total supply of an SPL Token mint
+    question: What is the total supply of an SPL Token?
+  phrasing_ops: 5
   slug: solana-tokens-api
 - baseURL: https://api.mainnet.solana.com
   baseurl_source: declared
   description: Methods for sending, simulating, and querying transactions
   name: Solana Transactions API
+  phrasing_intents:
+  - id: sendTransaction
+    intent: Send a signed transaction to the cluster
+    question: How do I broadcast a signed transaction to the Solana network?
+  - id: simulateTransaction
+    intent: Simulate a transaction without broadcasting
+    question: Can I preview the outcome of a transaction before sending it?
+  - id: getTransaction
+    intent: Get details of a confirmed transaction
+    question: How do I see the outcome of a transaction that's already confirmed?
+  - id: getSignaturesForAddress
+    intent: List transaction signatures involving an address
+    question: Which transactions have involved a particular public key?
+  - id: getSignatureStatuses
+    intent: Check statuses of transaction signatures
+    question: Have my recent transaction signatures already been confirmed?
+  - id: getFeeForMessage
+    intent: Estimate the fee a message will cost
+    question: What fee will the network charge for a particular message?
+  - id: getLatestBlockhash
+    intent: Get the latest blockhash and valid height
+    question: What is the latest blockhash and last valid block height for a transaction?
+  - id: isBlockhashValid
+    intent: Check whether a blockhash is still valid
+    question: Has the blockhash I built my transaction on expired?
+  phrasing_ops: 11
   slug: solana-transactions-api
 arazzos:
 - description: Read an account's size and lamports, then look up the rent-exempt minimum for that size.
@@ -534,6 +642,26 @@ common:
   title: ''
   type: DataLicense
   url: data-license/solana-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/solana-foundation/solana-dev-skill
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/solana-foundation/eth-to-sol-skill
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/solana-foundation/pay
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/solana-foundation/solana-mcp
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/solana-foundation/pay-kit
 created: '2026-06-13'
 description: Solana is a high-performance blockchain platform designed for fast, secure, and scalable decentralized applications and marketplaces. It exposes a JSON-RPC 2.0 API over HTTP and WebSocket for querying accounts, transactions, programs, token balances, blocks, and cluster state, as well as submitting and simulating transactions. Three public clusters are available — Mainnet, Devnet, and Testnet — with dedicated API nodes for each environment.
 examples:
@@ -586,12 +714,12 @@ overview: 'Solana publishes 1 API contract, indexed on the [APIs.io](https://api
   The Solana catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Solana''s developer surface includes developer portal, documentation, getting-started guide, authentication, changelog, engineering blog, sandbox, and 66 more developer resources.'
+  Solana''s developer surface includes developer portal, documentation, getting-started guide, authentication, changelog, engineering blog, sandbox, and 71 more developer resources.'
 plans:
 - name: Solana Plans
   plan_count: 3
   slug: solana-plans
-random_paper: 14
+random_paper: 22
 rate_limits:
 - limit_count: 5
   name: Solana Rpc Rate Limits
@@ -610,7 +738,7 @@ rules:
   slug: solana-jsonschema-spectral-rules
 score:
   band: strong
-  composite: 62.1
+  composite: 63.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -620,9 +748,9 @@ score:
       score: 24.5
       weight: 0.15
     - against: base
-      contribution: 2.62
+      contribution: 2.98
       facet: open_source
-      score: 85.0
+      score: 89.9
       weight: 0.1
     - against: peer mean
       contribution: -0.71
@@ -630,27 +758,27 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 58.8
+    base: 60.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.12
+    uncapped: 63.82
   coverage:
-    artifact_dirs: 42
+    artifact_dirs: 43
     catalog_earned: 64.8
     catalog_earned_first_party: 0.0
     catalog_gap: 50.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.7
   facets:
     access_clarity: 44.7
     contract_governance: 28.0
     contract_quality: 63.1
-    developer_ergonomics: 84.5
+    developer_ergonomics: 91.2
     discoverability: 73.2
     operational_transparency: 50.0
   open_source:
     applies: true
-    score: 85.0
+    score: 89.9
   previous_composite: 62.1
   provenance:
     agentic_access: derived
@@ -667,8 +795,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

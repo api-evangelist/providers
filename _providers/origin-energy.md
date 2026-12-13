@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.2
-  scored_at: '2026-11-28'
+  score: 41.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -66,111 +68,317 @@ apis:
   baseurl_source: declared
   description: APIs for importing accounts.
   name: Origin Energy Account Import API
+  phrasing_intents:
+  - id: V1CreateOrUpdateAccountImportProcess
+    intent: Stage account data for import
+    question: How do I stage a customer's account data before creating it in Kraken?
+  - id: V1ProcessAccountImportProcess
+    intent: Process staged account data into a Kraken account
+    question: How do I turn staged account data into a real account in Kraken?
+  - id: V1GetAccountTransferStatus
+    intent: Check the status of one account import
+    question: Has a specific account import finished yet?
+  - id: V1ValidateAccount
+    intent: Validate account data before staging
+    question: Can I check account data for errors before staging it?
+  - id: V2ScheduleAccountCreation
+    intent: Schedule an account to be created
+    question: How do I schedule a new account to be created in Kraken?
+  - id: V2AccountImportStatus
+    intent: Check an imported account's import status
+    question: Has the account I imported from my billing system finished importing?
+  - id: V2ValidateAccount
+    intent: Validate account creation data
+    question: Can I validate account data without creating the account?
+  phrasing_ops: 7
   slug: origin-energy-account-import-api
 - baseURL: https://api.origin-kraken.energy
   baseurl_source: declared
   description: APIs for importing businesses with business contracts
   name: Origin Energy Business Import API
+  phrasing_intents:
+  - id: V1CreateBusiness
+    intent: Import a business from an external system
+    question: How do I import a business into Kraken from my external system?
+  phrasing_ops: 1
   slug: origin-energy-business-import-api
 - baseURL: https://api.mydata.cdr.originenergy.com.au/cds-au/v1
   baseurl_source: declared
   description: Data Holder Customer endpoints
   name: Origin Energy Data Holder Customers API
+  phrasing_intents:
+  - id: getCustomer
+    intent: Get basic info on the authorised customer
+    question: Which customer authorised the current session with Origin Energy?
+  - id: getCustomerDetail
+    intent: Get detailed profile of the authorised customer
+    question: What detailed personal information can I pull for the customer in this session?
+  phrasing_ops: 2
   slug: origin-energy-data-holder-customers-api
 - baseURL: https://public.mydata.cdr.originenergy.com.au/cds-au/v1
   baseurl_source: declared
   description: Data Holder Operations endpoints
   name: Origin Energy Data Holder Operations API
+  phrasing_intents:
+  - id: getStatus
+    intent: Check the data holder's health
+    question: Is the data holder up and responding?
+  - id: getOutages
+    intent: List scheduled outages
+    question: When are the data holder's scheduled outages?
+  phrasing_ops: 2
   slug: origin-energy-data-holder-operations-api
 - baseURL: https://api.origin-kraken.energy
   baseurl_source: declared
   description: The data-import API from Origin Energy — 1 operation(s) for data-import.
   name: Origin Energy Data Import API
+  phrasing_intents:
+  - id: DataImportOpenApiSchema
+    intent: Get the data import schema
+    question: Where is the OpenAPI schema for the data import endpoint?
+  phrasing_ops: 1
   slug: origin-energy-data-import-api
 - baseURL: https://api.mydata.cdr.originenergy.com.au/cds-au/v1
   baseurl_source: declared
   description: Distributed Energy Resource endpoints
   name: Origin Energy Distributed Energy Resources API
+  phrasing_intents:
+  - id: getElectricityDERForServicePoint
+    intent: Get DER data for one service point
+    question: What distributed energy resources are connected to a single service point?
+  - id: listElectricityDERBulk
+    intent: Get DER data for all service points
+    question: How do I get distributed energy resource data for every service point a customer owns?
+  - id: listElectricityDERForSpecificServicePoints
+    intent: Get DER data for selected service points
+    question: Can I request DER data for a specific list of service points in one call?
+  phrasing_ops: 3
   slug: origin-energy-distributed-energy-resources-api
 - baseURL: https://api.mydata.cdr.originenergy.com.au/cds-au/v1
   baseurl_source: declared
   description: Electricity Service Point endpoints
   name: Origin Energy Electricity Service Points API
+  phrasing_intents:
+  - id: listElectricityServicePoints
+    intent: List electricity service points
+    question: Which electricity service points does Origin Energy hold for me?
+  - id: getElectricityServicePointDetail
+    intent: Get an electricity service point
+    question: What standing information is held for one electricity service point?
+  phrasing_ops: 2
   slug: origin-energy-electricity-service-points-api
 - baseURL: https://api.mydata.cdr.originenergy.com.au/cds-au/v1
   baseurl_source: declared
   description: Electricity Usage endpoints
   name: Origin Energy Electricity Usage API
+  phrasing_intents:
+  - id: getElectricityServicePointUsage
+    intent: Get electricity usage for one service point
+    question: How much electricity did I use at one service point last month?
+  - id: listElectricityUsageBulk
+    intent: Get electricity usage for all my service points
+    question: What is my total electricity usage across all meters?
+  - id: listElectricityUsageForServicePoints
+    intent: Get electricity usage for specific service points
+    question: Can I request usage for a list of service points in one request?
+  phrasing_ops: 3
   slug: origin-energy-electricity-usage-api
 - baseURL: https://api.mydata.cdr.originenergy.com.au/cds-au/v1
   baseurl_source: declared
   description: Energy Account Balance endpoints
   name: Origin Energy Account Balances API
+  phrasing_intents:
+  - id: getEnergyAccountBalance
+    intent: Get one energy account's balance
+    question: What is the current balance on a specific energy account?
+  - id: listEnergyAccountBalancesBulk
+    intent: Get the current balance for all energy accounts
+    question: What is the current balance across all energy accounts?
+  - id: listEnergyAccountBalancesSpecificAccounts
+    intent: Get balances for selected energy accounts
+    question: How do I get balances for a few specific energy accounts?
+  phrasing_ops: 3
   slug: origin-energy-energy-account-balances-api
 - baseURL: https://api.mydata.cdr.originenergy.com.au/cds-au/v1
   baseurl_source: declared
   description: Energy Account Billing endpoints
   name: Origin Energy Account Billing API
+  phrasing_intents:
+  - id: getEnergyAccountInvoices
+    intent: List invoices for an energy account
+    question: What invoices have been issued to a specific energy account?
+  - id: listEnergyAccountInvoicesBulk
+    intent: List invoices for all energy accounts
+    question: Can I get invoices for every energy account in one request?
+  - id: listEnergyInvoicesForSpecificAccounts
+    intent: List invoices for a set of energy accounts
+    question: Can I request invoices for several energy accounts at once?
+  - id: getBillingForEnergyAccount
+    intent: List billing transactions for an energy account
+    question: What billing transactions have been recorded for a specific energy account?
+  - id: listEnergyAccountBillingBulk
+    intent: List billing transactions for all energy accounts
+    question: Can I get the billing history for every energy account in one request?
+  - id: listEnergyAccountBillingForSpecificAccounts
+    intent: List billing transactions for a set of energy accounts
+    question: Can I request billing history for several energy accounts at once?
+  phrasing_ops: 6
   slug: origin-energy-energy-account-billing-api
 - baseURL: https://api.mydata.cdr.originenergy.com.au/cds-au/v1
   baseurl_source: declared
   description: Energy Account endpoints
   name: Origin Energy Accounts API
+  phrasing_intents:
+  - id: listEnergyAccounts
+    intent: List energy accounts
+    question: Which energy accounts does the customer have open?
+  - id: getEnergyAccountDetail
+    intent: Get an energy account's details
+    question: What are the details of a specific energy account?
+  - id: getEnergyAccountPaymentSchedule
+    intent: Get an energy account's payment schedule
+    question: What is the agreed payment schedule for an energy account?
+  - id: getEnergyAccountConcessions
+    intent: Get concessions on an energy account
+    question: What concessions or arrangements apply to an energy account?
+  phrasing_ops: 4
   slug: origin-energy-energy-accounts-api
 - baseURL: https://cdr.energymadeeasy.gov.au/origin/cds-au/v1
   baseurl_source: declared
   description: Energy Plan endpoints
   name: Origin Energy Plans API
+  phrasing_intents:
+  - id: listEnergyPlans
+    intent: List energy plans offered to the market
+    question: What energy plans are currently on offer to customers?
+  - id: getEnergyPlanDetail
+    intent: Get details of one energy plan
+    question: What does a specific energy plan include?
+  phrasing_ops: 2
   slug: origin-energy-energy-plans-api
 - baseURL: https://api.origin-kraken.energy
   baseurl_source: declared
   description: The external-client-healthcheck API from Origin Energy — 1 operation(s) for external-client-healthcheck.
   name: Origin Energy External Client Healthcheck API
+  phrasing_intents:
+  - id: ExternalClientHealthCheck
+    intent: Check the external client health endpoint
+    question: Is there a health check endpoint for external clients?
+  phrasing_ops: 1
   slug: origin-energy-external-client-healthcheck-api
 - baseURL: https://api.origin-kraken.energy
   baseurl_source: declared
   description: The external-events API from Origin Energy — 1 operation(s) for external-events.
   name: Origin Energy External Events API
+  phrasing_intents:
+  - id: OpenApiSchema
+    intent: Get the external events API schema
+    question: Where is the OpenAPI schema for the external events API?
+  phrasing_ops: 1
   slug: origin-energy-external-events-api
 - baseURL: https://api.origin-kraken.energy
   baseurl_source: declared
   description: APIs for placing and managing orders.
   name: Origin Energy Orders API
+  phrasing_intents:
+  - id: OrderManagementOpenApiSchema
+    intent: Get the order management schema
+    question: What does the order management schema look like?
+  - id: V2ScheduleOrder
+    intent: Schedule an order in Kraken
+    question: How do I schedule an order to be placed in Kraken?
+  - id: V2OrderStatus
+    intent: Check an order's status
+    question: Has my order been placed yet?
+  phrasing_ops: 3
   slug: origin-energy-orders-api
 - baseURL: https://api.origin-kraken.energy
   baseurl_source: declared
   description: APIs for importing additional data after an account has been imported.
   name: Origin Energy Post Account Import API
+  phrasing_intents:
+  - id: V1CreateHistoricalStatements
+    intent: Import historical PDF statements onto an account
+    question: How do I load past PDF statements onto an account imported from a supplier?
+  - id: V1CreateAccountNotes
+    intent: Add notes to an account
+    question: How do I attach notes or documents to an account?
+  - id: V1CreatePaymentInstruction
+    intent: Create a payment instruction
+    question: How do I set up a new payment instruction for an account?
+  - id: V1CreateTransactions
+    intent: Import financial transactions onto an account
+    question: How do I import financial transactions onto an account?
+  phrasing_ops: 4
   slug: origin-energy-post-account-import-api
 - baseURL: https://api.origin-kraken.energy
   baseurl_source: declared
   description: APIs for importing additional data after a business has been imported.
   name: Origin Energy Post Business Import API
+  phrasing_intents:
+  - id: V1CreateBusinessPaymentInstruction
+    intent: Create a payment instruction for a business
+    question: How do I set up a payment instruction for a business after it is imported?
+  phrasing_ops: 1
   slug: origin-energy-post-business-import-api
 - baseURL: https://api.origin-kraken.energy
   baseurl_source: declared
   description: APIs for querying import status and retrieving data
   name: Origin Energy Query API
+  phrasing_intents:
+  - id: V1GetAllAccountImportProcesses
+    intent: List all accounts for an import supplier
+    question: Which accounts have been staged for import with an import supplier?
+  - id: V1GetImportedAccounts
+    intent: List accounts already imported for a supplier
+    question: Which accounts have already been imported for an import supplier?
+  - id: V1GetPendingAccountImportProcesses
+    intent: List accounts pending import for a supplier
+    question: Which accounts are still pending import for an import supplier?
+  phrasing_ops: 3
   slug: origin-energy-query-api
 - baseURL: https://api.origin-kraken.energy
   baseurl_source: declared
   description: The Accounts API from Origin Energy — 1 operation(s) for accounts.
   name: Origin Energy Accounts API
+  phrasing_intents:
+  - id: AdHoc
+    intent: Pay an ad hoc card payment
+    question: How do I make a one-off card payment for an account?
+  phrasing_ops: 1
   slug: origin-energy-accounts-api
 - baseURL: https://api.origin-kraken.energy
   baseurl_source: declared
   description: The Energetiq Public Key API from Origin Energy — 1 operation(s) for energetiq public key.
   name: Origin Energy Energetiq Public Key API
+  phrasing_intents:
+  - id: GetEnergetiqPublicKey
+    intent: Get the Energetiq public key
+    question: Where do I get the public key for Energetiq?
+  phrasing_ops: 1
   slug: origin-energy-energetiq-public-key-api
 - baseURL: https://api.origin-kraken.energy
   baseurl_source: declared
   description: The Unbundled Network Charges API from Origin Energy — 1 operation(s) for unbundled network charges.
   name: Origin Energy Unbundled Network Charges API
+  phrasing_intents:
+  - id: GetEnergetiqPublicKey_2
+    intent: Get the Energetiq public key
+    question: Where do I get the Energetiq public key for verifying signatures?
+  phrasing_ops: 1
   slug: origin-energy-unbundled-network-charges-api
 - baseURL: https://api.origin-kraken.energy
   baseurl_source: declared
   description: The Voice API from Origin Energy — 2 operation(s) for voice.
   name: Origin Energy Voice API
+  phrasing_intents:
+  - id: TwilioEnqueueAudio
+    intent: Queue an audio file for a call
+    question: How do I queue an audio file for a caller on Twilio?
+  - id: VoiceAnnouncement
+    intent: Get TwiML that speaks a translated announcement
+    question: How can I get a caller to hear a spoken announcement in their own language?
+  phrasing_ops: 2
   slug: origin-energy-voice-api
 artifact_total: 96
 asyncapis:
@@ -610,7 +818,7 @@ plans:
 - name: Origin Energy Plans Pricing
   plan_count: 0
   slug: origin-energy-plans-pricing
-random_paper: 17
+random_paper: 27
 rate_limits:
 - limit_count: 7
   name: Origin Energy Rate Limits
@@ -635,7 +843,7 @@ scopes:
   summary_line: 113 scopes
 score:
   band: strong
-  composite: 61.6
+  composite: 61.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -650,9 +858,9 @@ score:
       mean: 7.06
       score: 50.0
       weight: 0.1
-    base: 53.36
+    base: 53.1
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.57
+    uncapped: 61.31
   coverage:
     artifact_dirs: 40
     catalog_earned: 77.8
@@ -660,12 +868,12 @@ score:
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 10.6
     contract_governance: 35.6
     contract_quality: 70.7
-    developer_ergonomics: 53.0
+    developer_ergonomics: 51.7
     discoverability: 78.6
     operational_transparency: 83.3
   jurisdiction:
@@ -692,8 +900,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 39.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

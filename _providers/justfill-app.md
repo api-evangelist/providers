@@ -23,6 +23,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: false
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.1
-  scored_at: '2026-11-28'
+  score: 40.8
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: JustFill PDF Automation API (MCP) for programmatic PDF form filling.
@@ -55,7 +57,7 @@ apis:
 - description: 'justfill-app API as documented publicly: 3 operations. Contract generated from the documentation by API Evangelist (2026-10-30); not the provider''s own document.'
   name: justfill-app API
   slug: justfill-app-api
-artifact_total: 12
+artifact_total: 11
 common:
 - group: agent
   href: https://artifacts.apis.io/justfill-app/mcp/justfill-app-hosted-mcp.yml
@@ -214,7 +216,7 @@ plans:
 - name: justfill-app Plans Pricing
   plan_count: 5
   slug: justfill-app-plans-pricing
-random_paper: 21
+random_paper: 11
 rate_limits:
 - limit_count: 0
   name: justfill-app Rate Limits
@@ -232,25 +234,20 @@ rules:
     info: 1
     warn: 1
   slug: justfill-app-rules
-scopes:
-- name: justfill-app Scopes
-  scope_count: 0
-  slug: justfill-app-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 37.6
+  composite: 36.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.33
+      contribution: 1.97
       facet: regulatory
       mean: 15.1
-      score: 37.3
+      score: 28.2
       weight: 0.15
-    base: 34.3
+    base: 34.2
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.63
+    uncapped: 36.17
   coverage:
     artifact_dirs: 33
     catalog_earned: 63.8
@@ -258,12 +255,12 @@ score:
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.4
   facets:
     access_clarity: 66.0
     contract_governance: 22.0
     contract_quality: 21.1
-    developer_ergonomics: 21.4
+    developer_ergonomics: 20.9
     discoverability: 76.7
     operational_transparency: 9.5
   needs_work:
@@ -286,9 +283,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 37.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 28.2
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

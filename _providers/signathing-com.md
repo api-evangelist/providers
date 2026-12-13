@@ -1,23 +1,31 @@
 ---
 access_model:
-  confidence: low
-  label: Freemium
-  onboarding: unknown
+  confidence: high
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Open access
+  onboarding: open
   pricing: freemium
-  public: false
+  public: true
   source:
   - plans
+  - authentication
+  - rate-limits
   - security
+  - sandbox
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
-    agentic_access: false
+    agent_skills: documented
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,28 +40,79 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
-    rate_limit_signal: false
-    reversibility_documented: false
+    rate_limit_signal: documented
+    reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.5
-  scored_at: '2026-11-28'
+  score: 44.5
+  scored_at: '2026-12-12'
+agentic_access:
+- acting_count: 10
+  human_in_the_loop: 0
+  name: Signathing Agentic Access
+  operation_count: 18
+  slug: signathing-com-agentic-access
+  summary_line: 18 operations · 10 acting
 api_count: 1
 apis:
-- description: Signathing API for e‑signature operations.
+- description: Signathing REST API (base https://signathing.com/api/v1) for sending PDFs for e-signature, tracking signers and retrieving certified PDFs and evidence, with HMAC-signed webhooks and a test mode. First
   name: Signathing API
   slug: signathing-api
+- description: Remote MCP server (Streamable HTTP) exposing Signathing sending, document status, evidence and signature-code verification as tools; sign in with OAuth or send an API key as a bearer header.
+  name: Signathing MCP Server
+  slug: signathing-mcp
 - baseURL: https://signathing.com/api/v1
   baseurl_source: declared
-  description: '100 documents a month are free. After that each document sent draws down a prepaid balance: $0.06 (101 to 500), $0.03 (501 to 3,000), $0.025 (3,001+). Amounts in responses are in tenths of a cent (100'
-  name: Signathing API V1 API
-  slug: signathing-api-v1-api
-artifact_total: 11
+  description: The Account API from Signathing, for account.
+  name: Signathing Account API
+  slug: signathing-com-account-api
+- baseURL: https://signathing.com/api/v1
+  baseurl_source: declared
+  description: The Documents API from Signathing, for documents.
+  name: Signathing Documents API
+  slug: signathing-com-documents-api
+- baseURL: https://signathing.com/api/v1
+  baseurl_source: declared
+  description: The Templates API from Signathing, for templates.
+  name: Signathing Templates API
+  slug: signathing-com-templates-api
+- baseURL: https://signathing.com/api/v1
+  baseurl_source: declared
+  description: The Usage API from Signathing, for usage.
+  name: Signathing Usage API
+  slug: signathing-com-usage-api
+artifact_total: 19
 common:
+- group: agent
+  href: https://artifacts.apis.io/signathing-com/agentic-access/signathing-com-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/signathing-com-agentic-access.yml
+- group: agent
+  href: https://artifacts.apis.io/signathing-com/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: auth
+  href: https://artifacts.apis.io/signathing-com/authentication/signathing-com-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/signathing-com-authentication.yml
+- group: operate
+  href: https://artifacts.apis.io/signathing-com/rate-limits/signathing-com-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/signathing-com-rate-limits.yml
+- group: build
+  href: https://artifacts.apis.io/signathing-com/integrations/signathing-com-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/signathing-com-integration-edges.yml
 - group: design
   href: https://artifacts.apis.io/signathing-com/rules/signathing-com-rules.yml
   title: ''
@@ -94,10 +153,6 @@ common:
   title: ''
   type: Plans
   url: plans/signathing-com-plans-pricing.yml
-- group: auth
-  title: ''
-  type: Compliance
-  url: https://signathing.com/security
 - group: agent
   href: https://artifacts.apis.io/signathing-com/llms/signathing-com-llms.txt
   title: ''
@@ -168,9 +223,9 @@ common:
 - group: operate
   title: ''
   type: Support
-  url: https://signathing.com/contact
+  url: https://signathing.com/support
 created: '2026-11-24'
-description: Signathing provides free e-signature services allowing unlimited documents to be signed electronically with a certified audit trail. Users can upload PDFs, place signature fields, and send signing links without needing accounts. The platform offers a REST API, webhooks, and MCP tools for integration, supporting unlimited free signatures per month and pay‑as‑you‑go pricing thereafter. It targets freelancers, contractors, landlords, and small businesses, emphasizing ease of use, legal compliance, and open access.
+description: Signathing is a free e-signature service. Upload a PDF, place the fields, and send private signing links by email or text; signers need no account. Each signed document comes back as a certified PDF with an audit trail, and every signing event is entered in a public hash-chained evidence log. Sending and signing in the web app is free with no document cap, up to 25 signers on each document. The REST API, webhooks and a remote MCP server are free for the first 100 documents a month and metered from a prepaid balance after that.
 image: https://signathing.com/opengraph-image
 json_schemas:
 - name: Billing
@@ -186,25 +241,29 @@ jsonld:
   slug: signathing-com-context
 layout: provider
 mcp_servers:
-- description: Remote MCP server at signathing.com.
+- description: Remote MCP server at signathing.com requiring OAuth.
   name: Signathing MCP Server
   slug: signathing-com-mcp-yml
-modified: '2026-11-24'
+modified: '2026-12-06'
 name: Signathing
 nav: Providers
 network: true
-overview: 'Signathing publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including API V1 API, and 1 more. Tagged areas include Company, E-Signature, Free, and Document Management.
+overview: 'Signathing publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Account API, Documents API, Templates API, and 3 more. Tagged areas include Company, E-Signature, Free, Document Management, and Webhook.
 
 
   The Signathing catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Signathing''s developer surface includes documentation, pricing, engineering blog, support, and 21 more developer resources.'
+  Signathing''s developer surface includes authentication, documentation, pricing, engineering blog, support, and 24 more developer resources.'
 plans:
 - name: Signathing Plans Pricing
-  plan_count: 3
+  plan_count: 6
   slug: signathing-com-plans-pricing
-random_paper: 2
+random_paper: 4
+rate_limits:
+- limit_count: 1
+  name: Signathing Rate Limits
+  slug: signathing-com-rate-limits
 rules:
 - authorship: generated
   effective_rule_count: 89
@@ -220,7 +279,7 @@ rules:
   slug: signathing-com-rules
 score:
   band: developing
-  composite: 47.3
+  composite: 54.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -235,44 +294,58 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 44.94
+    base: 51.67
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.26
+    uncapped: 53.99
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 66.8
-    catalog_earned_first_party: 12.0
-    catalog_gap: 48.3
+    artifact_dirs: 26
+    catalog_earned: 79.8
+    catalog_earned_first_party: 20.0
+    catalog_gap: 35.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 6.7
   facets:
-    access_clarity: 74.5
+    access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 60.6
-    developer_ergonomics: 16.7
-    discoverability: 76.7
-    operational_transparency: 9.5
+    contract_quality: 69.0
+    developer_ergonomics: 29.7
+    discoverability: 85.0
+    operational_transparency: 28.6
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 47.3
   provenance:
+    agentic_access: derived
     conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 0
+      marker_coverage: 0.0
+      total: 4
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
 security:
+- kind: authentication
+  name: Signathing Authentication
+  slug: signathing-com-authentication
+  summary_line: http · 1 scheme
 - kind: domain-security
   name: Signathing Domain Security
   slug: signathing-com-domain-security
@@ -284,12 +357,18 @@ security:
 - kind: trust-center
   name: Signathing Trust Center
   slug: signathing-com-trust-center
-  summary_line: SOC 2, ISO 27001, HIPAA
+  summary_line: trust center published
+skill_count: 1
+skills:
+- name: signathing-com-send-document
+  slug: signathing-com-send-document
 slug: signathing-com
 tags:
 - Company
 - E-Signature
 - Free
 - Document Management
+- Webhook
+- MCP
 website: https://signathing.com
 ---

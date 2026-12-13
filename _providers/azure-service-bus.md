@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: full
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.0
-  scored_at: '2026-11-28'
+  score: 37.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 44
   human_in_the_loop: 0
@@ -139,43 +141,180 @@ apis:
   baseurl_source: declared
   description: The ArmDisasterRecoveries API from Azure Service Bus — 4 operation(s) for armdisasterrecoveries.
   name: Azure Service Bus Arm Disaster Recoveries API
+  phrasing_intents:
+  - id: DisasterRecoveryConfigs_List
+    intent: List disaster recovery configurations
+    question: Which disaster recovery aliases exist for my Service Bus namespace?
+  - id: DisasterRecoveryConfigs_Get
+    intent: Get a disaster recovery configuration
+    question: What are the settings of one disaster recovery alias?
+  - id: DisasterRecoveryConfigs_CreateOrUpdate
+    intent: Create or update a disaster recovery alias
+    question: How do I set up a disaster recovery alias between two namespaces?
+  - id: DisasterRecoveryConfigs_Delete
+    intent: Delete a disaster recovery configuration
+    question: Can I remove a disaster recovery alias?
+  - id: DisasterRecoveryConfigs_BreakPairing
+    intent: Break the disaster recovery pairing
+    question: Can I stop replication between a primary and secondary namespace?
+  - id: DisasterRecoveryConfigs_FailOver
+    intent: Fail over to the secondary namespace
+    question: How do I switch to the secondary namespace in a disaster?
+  phrasing_ops: 6
   slug: azure-service-bus-armdisasterrecoveries-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The DisasterRecoveryConfigs API from Azure Service Bus — 3 operation(s) for disasterrecoveryconfigs.
   name: Azure Service Bus Disaster Recovery Configs API
+  phrasing_intents:
+  - id: DisasterRecoveryConfigs_ListAuthorizationRules
+    intent: List authorization rules for a DR alias
+    question: Which authorization rules exist on my Service Bus disaster recovery alias?
+  - id: DisasterRecoveryConfigs_GetAuthorizationRule
+    intent: Get one authorization rule on a DR alias
+    question: What are the permissions of a single SAS rule on my DR alias?
+  - id: DisasterRecoveryConfigs_ListKeys
+    intent: Get connection strings for a DR alias rule
+    question: How do I get the primary and secondary connection strings for a DR alias rule?
+  phrasing_ops: 3
   slug: azure-service-bus-disasterrecoveryconfigs-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The MigrationConfigs API from Azure Service Bus — 4 operation(s) for migrationconfigs.
   name: Azure Service Bus Migration Configs API
+  phrasing_intents:
+  - id: MigrationConfigs_List
+    intent: List migration configurations
+    question: Which migration configurations exist for my Service Bus namespace?
+  - id: MigrationConfigs_Get
+    intent: Get a migration configuration
+    question: What are the settings of a specific migration configuration?
+  - id: MigrationConfigs_CreateAndStartMigration
+    intent: Create and start a migration config
+    question: How do I migrate my Service Bus entities from Standard to Premium?
+  - id: MigrationConfigs_Delete
+    intent: Delete a migration configuration
+    question: Can I remove a migration configuration I no longer need?
+  - id: MigrationConfigs_Revert
+    intent: Revert a migration
+    question: Can I undo a migration and go back to the original namespace?
+  - id: MigrationConfigs_CompleteMigration
+    intent: Complete a migration
+    question: How do I finish a migration and point everything to the Premium namespace?
+  phrasing_ops: 6
   slug: azure-service-bus-migrationconfigs-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Namespaces AuthorizationRule API from Azure Service Bus — 4 operation(s) for namespaces authorizationrule.
   name: Azure Service Bus Namespaces AuthorizationRule API
+  phrasing_intents:
+  - id: Namespaces_ListAuthorizationRules
+    intent: List authorization rules on a namespace
+    question: Which authorization rules exist on my Service Bus namespace?
+  - id: Namespaces_GetAuthorizationRule
+    intent: Get an authorization rule on a namespace
+    question: What permissions does one authorization rule on my namespace grant?
+  - id: Namespaces_CreateOrUpdateAuthorizationRule
+    intent: Create or update an authorization rule on a namespace
+    question: How do I create a new shared access policy on a namespace?
+  - id: Namespaces_DeleteAuthorizationRule
+    intent: Delete an authorization rule from a namespace
+    question: Can I remove a shared access policy from my namespace?
+  - id: Namespaces_ListKeys
+    intent: Get connection strings for a namespace authorization rule
+    question: Where do I find the primary and secondary connection strings for a namespace rule?
+  - id: Namespaces_RegenerateKeys
+    intent: Regenerate a namespace authorization rule's keys
+    question: How do I rotate the primary or secondary key of a namespace rule?
+  phrasing_ops: 6
   slug: azure-service-bus-namespaces-authorizationrule-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The NetworkSecurityPerimeterConfigurations API from Azure Service Bus — 3 operation(s) for networksecurityperimeterconfigurations.
   name: Azure Service Bus Network Security Perimeter Configurations API
+  phrasing_intents:
+  - id: NetworkSecurityPerimeterConfiguration_List
+    intent: List network security perimeter configurations
+    question: Which network security perimeter configurations exist for my Service Bus namespace?
+  - id: NetworkSecurityPerimeterConfigurations_GetResourceAssociationName
+    intent: Get a network security perimeter configuration
+    question: What does a specific network security perimeter configuration contain?
+  - id: NetworkSecurityPerimeterConfigurations_Reconcile
+    intent: Refresh a network security perimeter configuration
+    question: How do I refresh the information about a network security perimeter association?
+  phrasing_ops: 3
   slug: azure-service-bus-networksecurityperimeterconfigurations-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Operations API from Azure Service Bus — 1 operation(s) for operations.
   name: Azure Service Bus Operations API
+  phrasing_intents:
+  - id: Operations_List
+    intent: List Service Bus provider operations
+    question: Which operations does the Service Bus resource provider support?
+  phrasing_ops: 1
   slug: azure-service-bus-operations-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Rules API from Azure Service Bus — 2 operation(s) for rules.
   name: Azure Service Bus Rules API
+  phrasing_intents:
+  - id: Rules_ListBySubscriptions
+    intent: List a topic subscription's rules
+    question: What filter rules are set on a Service Bus topic subscription?
+  - id: Rules_Get
+    intent: Get a topic subscription rule
+    question: How do I read one rule on a subscription?
+  - id: Rules_CreateOrUpdate
+    intent: Create or update a topic subscription rule
+    question: How do I add a filter rule to a subscription?
+  - id: Rules_Delete
+    intent: Delete a topic subscription rule
+    question: How do I remove a rule from a subscription?
+  phrasing_ops: 4
   slug: azure-service-bus-rules-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Private Endpoint Connections API from Azure Service Bus — 2 operation(s) for private endpoint connections.
   name: Azure Service Bus Private Endpoint Connections API
+  phrasing_intents:
+  - id: PrivateEndpointConnections_List
+    intent: List private endpoint connections on a namespace
+    question: Which private endpoint connections are attached to my Service Bus namespace?
+  - id: PrivateEndpointConnections_Get
+    intent: Get a private endpoint connection
+    question: What is the approval state of one private endpoint connection?
+  - id: PrivateEndpointConnections_CreateOrUpdate
+    intent: Approve or reject a private endpoint connection
+    question: How do I approve a private endpoint connection on my namespace?
+  - id: PrivateEndpointConnections_Delete
+    intent: Delete a private endpoint connection
+    question: Can I remove a private endpoint connection from my namespace?
+  phrasing_ops: 4
   slug: azure-service-bus-private-endpoint-connections-api
-artifact_total: 93
+- baseURL: https://management.azure.com/
+  baseurl_source: declared
+  description: The Messages API from Azure Service Bus, for messages.
+  name: Azure Service Bus Messages API
+  phrasing_intents:
+  - id: sendMessage
+    intent: Send a message to a queue or topic
+    question: How do I post a message onto an Azure Service Bus queue over REST?
+  - id: receiveAndDelete
+    intent: Receive and delete the next queued message
+    question: How do I pull the next message off a queue and remove it in one step?
+  - id: peekLockMessage
+    intent: Peek and lock the next message for processing
+    question: How do I read the next message but keep it on the queue until I finish processing it?
+  - id: completeMessage
+    intent: Complete a peek-locked message
+    question: How do I mark a locked message as successfully processed so it leaves the queue?
+  - id: renewLock
+    intent: Renew the lock on a locked message
+    question: How do I extend the lock on a message that is taking a long time to process?
+  phrasing_ops: 5
+  slug: azure-service-bus-messages-api
+artifact_total: 94
 asyncapis:
 - description: 'Azure Service Bus is a fully managed enterprise message broker with message queues and publish-subscribe topics. This AsyncAPI spec describes the messaging patterns for sending and receiving messages '
   name: Azure Service Bus Messaging
@@ -669,7 +808,7 @@ modified: '2026-05-19'
 name: Azure Service Bus
 nav: Providers
 network: true
-overview: 'Azure Service Bus publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Namespaces API, Queues API, Subscriptions API, and 10 more. Tagged areas include Microsoft Azure, Cloud, Enterprise, Message Broker, and Messaging.
+overview: 'Azure Service Bus publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Namespaces API, Queues API, Subscriptions API, and 11 more. Tagged areas include Microsoft Azure, Cloud, Enterprise, Message Broker, and Messaging.
 
 
   The Azure Service Bus catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 4 Spectral governance rulesets.
@@ -680,7 +819,7 @@ plans:
 - name: Azure Service Bus Plans Pricing
   plan_count: 8
   slug: azure-service-bus-plans-pricing
-random_paper: 8
+random_paper: 16
 rate_limits:
 - limit_count: 3
   name: Azure Service Bus Rate Limits
@@ -740,7 +879,7 @@ scopes:
   summary_line: 1 scope · implicit
 score:
   band: exemplar
-  composite: 77.0
+  composite: 77.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -750,7 +889,7 @@ score:
       score: 45.1
       weight: 0.15
     - against: base
-      contribution: 3.22
+      contribution: 3.21
       facet: open_source
       score: 100.0
       weight: 0.1
@@ -760,9 +899,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 67.81
+    base: 67.93
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 77.04
+    uncapped: 77.15
   coverage:
     artifact_dirs: 46
     catalog_earned: 82.0
@@ -770,12 +909,12 @@ score:
     catalog_gap: 33.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 80.9
     contract_governance: 31.8
     contract_quality: 64.6
-    developer_ergonomics: 74.4
+    developer_ergonomics: 75.0
     discoverability: 75.0
     operational_transparency: 71.4
   open_source:
@@ -789,7 +928,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 31
+      total: 13
     mcp: first-party
     skills: derived
   regulatory:
@@ -798,8 +937,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

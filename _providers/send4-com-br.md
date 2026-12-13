@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 11.6
-  scored_at: '2026-11-28'
+  score: 9.7
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 2
 common:
@@ -146,9 +148,9 @@ score:
       mean: 20.4
       score: 6.3
       weight: 0.15
-    base: 19.45
+    base: 19.43
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 17.34
+    uncapped: 17.32
   coverage:
     artifact_dirs: 14
     catalog_earned: 39.0
@@ -161,7 +163,7 @@ score:
     access_clarity: 61.7
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 6.4
+    developer_ergonomics: 6.3
     discoverability: 58.3
     operational_transparency: 0.0
   needs_work:
@@ -180,8 +182,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 6.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

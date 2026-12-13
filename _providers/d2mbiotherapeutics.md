@@ -12,6 +12,6 @@ layout: provider
 name: d2mbiotherapeutics
 nav: Providers
 network: true
-random_paper: 24
+random_paper: 22
 slug: d2mbiotherapeutics
 ---

@@ -17,10 +17,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: derived
@@ -44,7 +46,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 62.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 111
   human_in_the_loop: 0
@@ -1035,6 +1037,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/mirakl-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/mirakl/salesforce-b2c-helper
 created: '2026-07-17'
 description: Mirakl is the global leader in platform business innovation, providing an operating system for commerce that lets retailers, brands, and B2B distributors launch and scale online marketplaces and dropship programs without holding inventory. The platform spans the Mirakl Marketplace Platform (MMP), Mirakl Platform for Services (MPS), the Mirakl Catalog Platform, Mirakl Connect for multichannel selling, Mirakl Ads retail media, and Mirakl Payout. Mirakl exposes extensive REST APIs (OpenAPI 3.1) for sellers/shops and operators covering orders, offers, products, catalog, invoicing, messaging, returns, and shipments, plus a Connect Channel Platform with push webhooks for offer, price/stock, product, order-action, and store events.
 finops:
@@ -1061,7 +1067,7 @@ overview: 'Mirakl publishes 14 API contracts, indexed on the [APIs.io](https://a
   The Mirakl catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Mirakl''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, authentication, and 46 more developer resources.'
+  Mirakl''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, authentication, and 47 more developer resources.'
 plans:
 - name: Mirakl Plans Pricing
   plan_count: 7
@@ -1069,7 +1075,7 @@ plans:
 - name: Mirakl Price Estimates
   plan_count: 0
   slug: mirakl-price-estimates
-random_paper: 16
+random_paper: 24
 rate_limits:
 - limit_count: 478
   name: Mirakl Rate Limits
@@ -1094,7 +1100,7 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: exemplar
-  composite: 76.1
+  composite: 73.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1109,9 +1115,9 @@ score:
       mean: 7.06
       score: 61.1
       weight: 0.1
-    base: 67.94
+    base: 65.28
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 76.08
+    uncapped: 73.42
   coverage:
     artifact_dirs: 42
     catalog_earned: 62.5
@@ -1119,12 +1125,12 @@ score:
     catalog_gap: 52.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.7
   facets:
     access_clarity: 100.0
     contract_governance: 31.8
     contract_quality: 61.2
-    developer_ergonomics: 73.2
+    developer_ergonomics: 59.9
     discoverability: 80.0
     operational_transparency: 47.6
   jurisdiction:
@@ -1155,8 +1161,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 33.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

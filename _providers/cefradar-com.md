@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 50.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -81,6 +83,11 @@ apis:
   slug: cefradar-com-search-api
 artifact_total: 10
 common:
+- group: other
+  href: https://artifacts.apis.io/cefradar-com/capabilities/cefradar-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/cefradar-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/cefradar-com/agentic-access/cefradar-com-agentic-access.yml
   title: ''
@@ -204,7 +211,7 @@ overview: 'CEF Radar publishes 1 API contract, indexed on the [APIs.io](https://
 
 
   The CEF Radar catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.'
-random_paper: 18
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 96
@@ -233,7 +240,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 37.08
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 26
     catalog_earned: 47.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
@@ -263,8 +270,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 23.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

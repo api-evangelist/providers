@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.8
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - baseURL: https://api.attestari.ai/v1
@@ -68,7 +70,7 @@ apis:
   description: The Verdict API from Attestari — 3 operation(s) for verdict.
   name: Attestari Verdict API
   slug: attestari-ai-verdict-api
-artifact_total: 9
+artifact_total: 8
 common:
 - group: commercial
   href: https://artifacts.apis.io/attestari-ai/plans/attestari-ai-plans-pricing.yml
@@ -160,38 +162,33 @@ plans:
 - name: Attestari Plans Pricing
   plan_count: 13
   slug: attestari-ai-plans-pricing
-random_paper: 2
+random_paper: 20
 rate_limits:
 - limit_count: 0
   name: Attestari Rate Limits
   slug: attestari-ai-rate-limits
-scopes:
-- name: Attestari Scopes
-  scope_count: 0
-  slug: attestari-ai-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 34.0
+  composite: 32.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.87
+      contribution: -0.49
       facet: regulatory
       mean: 15.1
-      score: 20.9
+      score: 11.8
       weight: 0.15
     base: 33.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.01
+    uncapped: 32.65
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 24
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.4
   facets:
     access_clarity: 76.6
     contract_governance: 4.5
@@ -219,14 +216,15 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 11.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
     reason: read_only
+screenshot: https://apis.io/screenshots/attestari-ai/attestari-ai-2026-12-08T193217.png
 security:
 - kind: authentication
   name: Attestari Authentication

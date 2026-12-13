@@ -1,7 +1,7 @@
 ---
 access_model:
   confidence: high
-  label: Freemium · Requires approval
+  label: Freemium (free trial) · Requires approval
   onboarding: approval
   pricing: freemium
   public: false
@@ -11,17 +11,18 @@ access_model:
   - scopes
   - rate-limits
   - security
-  trial: false
+  trial: true
   try_now: false
 agent_readiness:
   band: agent-ready
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: true
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 44.6
-  scored_at: '2026-11-28'
+  score: 44.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -320,6 +322,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/linktree-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://linktr.ee/.well-known/agent-skills/index.json
 created: '2026-07-17'
 description: Linktree is the link-in-bio platform used by 70M+ creators, brands, and businesses to share everything they create, curate, and sell from a single URL. Operated by Linktree Pty Ltd from Collingwood, Victoria, Australia, the product builds a mobile-friendly landing page that aggregates social profiles, content, products, and services behind one link, with paid Starter, Pro, and Premium plans adding customization, analytics, commerce, scheduling, and AI features. Linktree publishes no general-purpose public REST API — its developer program is an expression-of-interest waitlist for forthcoming APIs and SDKs. It documents a LinkApp SDK for building custom LinkApps at docs.linktr.ee, and it does, however, run a live, fully documented OAuth 2.0-protected Model Context Protocol server at mcp.linktr.ee exposing 30 tools for managing profiles, links, collections, appearance, social icons, workspaces, and analytics, discoverable from an RFC 9727 api-catalog on the apex domain. Alongside
   it Linktree operates Arbor, a public unauthenticated component registry at arbor.linktr.ee serving a versioned JSON manifest of 51 React components plus a health endpoint and an llms.txt, and it ships first-party developer tooling on npm under the @linktr.ee scope — the LinkApps scaffold/build/deploy CLIs and a stdio Arbor MCP server.
@@ -344,12 +350,12 @@ network: true
 overview: 'Linktree is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Media, Link-in-bio, Creator Economy, and Social Media.
 
 
-  Linktree''s developer surface includes changelog, documentation, API reference, authentication, CLI, getting-started guide, support, and 49 more developer resources.'
+  Linktree''s developer surface includes changelog, documentation, API reference, authentication, CLI, getting-started guide, support, and 50 more developer resources.'
 plans:
 - name: Linktree Plans Pricing
   plan_count: 5
   slug: linktree-plans-pricing
-random_paper: 4
+random_paper: 22
 rate_limits:
 - limit_count: 0
   name: Linktree Rate Limits
@@ -361,7 +367,7 @@ scopes:
   summary_line: 30 scopes · authorizationCode/clientCredentials/deviceCode
 score:
   band: developing
-  composite: 54.1
+  composite: 54.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -370,9 +376,9 @@ score:
       mean: 15.1
       score: 45.1
       weight: 0.15
-    base: 49.56
+    base: 49.68
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.06
+    uncapped: 54.18
   coverage:
     artifact_dirs: 37
     catalog_earned: 50.0
@@ -380,12 +386,12 @@ score:
     catalog_gap: 65.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 95.7
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 73.2
+    developer_ergonomics: 73.8
     discoverability: 83.3
     operational_transparency: 40.5
   jurisdiction:
@@ -407,8 +413,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

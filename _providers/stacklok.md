@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: flavored
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.8
-  scored_at: '2026-11-28'
+  score: 29.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 38
   human_in_the_loop: 2
@@ -178,6 +180,14 @@ common:
   title: ''
   type: Website
   url: https://www.stacklok.com/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.stacklok.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://stacklok.com/.well-known/agent-skills/index.json
 created: '2026-07-17'
 description: 'Stacklok is a company surfaced as a portfolio company of accel, bain-capital-ventures and added to the API Evangelist network as a stub for enrichment. Sector: open-source. This profile is a lead awaiting the enrichment pipeline.'
 layout: provider
@@ -191,8 +201,8 @@ overview: 'Stacklok publishes 1 API contract, indexed on the [APIs.io](https://a
   The Stacklok catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Stacklok''s developer surface includes engineering blog and 7 more developer resources.'
-random_paper: 2
+  Stacklok''s developer surface includes engineering blog and 9 more developer resources.'
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -208,7 +218,7 @@ rules:
   slug: stacklok-rules
 score:
   band: emerging
-  composite: 19.7
+  composite: 21.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -223,9 +233,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 20.46
+    base: 22.3
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 19.71
+    uncapped: 21.55
   coverage:
     artifact_dirs: 28
     catalog_earned: 24.5
@@ -233,12 +243,12 @@ score:
     catalog_gap: 90.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.9
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
     contract_quality: 52.6
-    developer_ergonomics: 4.2
+    developer_ergonomics: 13.4
     discoverability: 42.9
     operational_transparency: 0.0
   previous_composite: 19.7
@@ -258,8 +268,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

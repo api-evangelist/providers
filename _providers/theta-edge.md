@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: true
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.5
-  scored_at: '2026-11-28'
+  score: 23.6
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 1
 common:
@@ -233,6 +235,14 @@ common:
   title: ''
   type: CommunityFAQ
   url: https://docs.thetatoken.org/docs/community-faq
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/thetatoken/theta-edge-cloud-ai-characters-public
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.thetaedgecloud.com/.well-known/agent-skills/index.json
 created: '2026-05-25'
 description: Theta EdgeCloud is a distributed, hybrid AI and video cloud built on the Theta Network blockchain, offering on-demand GPU compute for AI model training, fine-tuning, inference, video transcoding, and live streaming. EdgeCloud aggregates GPU capacity from data-center hyperscaler partners and a global community of Edge Nodes (consumer and enterprise GPUs) into a single dispatchable compute layer addressable via REST, JSON-RPC, and SDK clients. Core services include EdgeCloud AI Services (on-demand model inference APIs for LLMs, image, audio, and multimodal models such as Llama, Stable Diffusion, FLUX, and Whisper; agentic RAG chatbots; GPU-backed Jupyter notebooks; dedicated GPU pod deployments; and AI training with GPU clusters), EdgeCloud Video Services (the Theta Video API for upload, transcoding, livestream ingestion, DRM, NFT-gated playback, and webhooks), EdgeStore (decentralized object storage), and the EdgeCloud Client (an installable node that earns TFUEL for contributing
   GPU and bandwidth). Developers authenticate with x-api-key tokens issued from the EdgeCloud dashboard, manage deployments programmatically through api.thetaedgecloud.com and the Node.js SDK @thetalabs/theta-edgecloud, and access on-demand model endpoints (also distributed through RapidAPI). The Theta blockchain layer is EVM-compatible with an Ethereum RPC adaptor, supports TNT-20 tokens and NFTs, and underwrites EdgeCloud's payment, rewards, and staking economy through the THETA governance token and TFUEL gas token. Theta operates as Theta Labs, headquartered in San Jose, California.
@@ -245,11 +255,11 @@ network: true
 overview: 'Theta EdgeCloud is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Distributed Computing, GPU Compute, AI Compute, Inference, and AI Training.
 
 
-  Theta EdgeCloud''s developer surface includes documentation, GitHub presence, engineering blog, YouTube channel, and 43 more developer resources.'
-random_paper: 22
+  Theta EdgeCloud''s developer surface includes documentation, GitHub presence, engineering blog, YouTube channel, and 45 more developer resources.'
+random_paper: 4
 score:
   band: minimal
-  composite: 5.9
+  composite: 7.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -258,9 +268,9 @@ score:
       mean: 17.9
       score: 0.0
       weight: 0.15
-    base: 8.54
+    base: 9.74
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 5.86
+    uncapped: 7.06
   coverage:
     artifact_dirs: 7
     catalog_earned: 27.0
@@ -268,12 +278,12 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.2
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 11.9
+    developer_ergonomics: 17.9
     discoverability: 55.4
     operational_transparency: 4.8
   jurisdiction:
@@ -291,8 +301,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

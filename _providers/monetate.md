@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.5
-  scored_at: '2026-11-28'
+  score: 49.0
+  scored_at: '2026-12-12'
 api_count: 4
 apis:
 - baseURL: https://api.monetate.net/api/data/v1/{retailerShortname}/production
@@ -311,7 +313,7 @@ plans:
 - name: Monetate Plans Pricing
   plan_count: 0
   slug: monetate-plans-pricing
-random_paper: 3
+random_paper: 21
 rate_limits:
 - limit_count: 0
   name: Monetate Rate Limits
@@ -330,15 +332,15 @@ rules:
     warn: 9
   slug: monetate-rules
 score:
-  band: strong
-  composite: 55.5
+  band: developing
+  composite: 53.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.26
+      contribution: 0.53
       facet: regulatory
       mean: 15.1
-      score: 23.5
+      score: 18.6
       weight: 0.15
     - against: peer mean
       contribution: 2.07
@@ -346,9 +348,9 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 52.17
+    base: 50.57
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.51
+    uncapped: 53.17
   coverage:
     artifact_dirs: 34
     catalog_earned: 44.5
@@ -356,12 +358,12 @@ score:
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.3
   facets:
-    access_clarity: 53.2
+    access_clarity: 46.8
     contract_governance: 18.2
     contract_quality: 55.2
-    developer_ergonomics: 66.1
+    developer_ergonomics: 64.5
     discoverability: 80.0
     operational_transparency: 33.3
   needs_work:
@@ -385,9 +387,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

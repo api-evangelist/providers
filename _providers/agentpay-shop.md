@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 3
 common:
@@ -81,7 +83,7 @@ name: agentpay-shop
 nav: Providers
 network: true
 overview: agentpay-shop is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Payments, Cryptocurrency, Artificial Intelligence, Non-custodial, and AgentPay.
-random_paper: 18
+random_paper: 0
 rate_limits:
 - limit_count: 1
   name: agentpay-shop Rate Limits
@@ -101,7 +103,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 4.73
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 13
     catalog_earned: 33.0
     catalog_earned_first_party: 8.0
     catalog_gap: 82.0
@@ -130,13 +132,14 @@ score:
     regime: Payments
     regime_id: payments
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/agentpay-shop/agentpay-shop-2026-12-08T091800.png
 security:
 - kind: authentication
   name: agentpay-shop Authentication

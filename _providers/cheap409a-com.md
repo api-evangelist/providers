@@ -40,6 +40,11 @@ apis:
   slug: cheap409a-com-mcp-api
 artifact_total: 12
 common:
+- group: other
+  href: https://artifacts.apis.io/cheap409a-com/capabilities/cheap409a-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/cheap409a-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/cheap409a-com/agentic-access/cheap409a-com-agentic-access.yml
   title: ''
@@ -179,8 +184,8 @@ overview: 'Cheap 409A publishes 1 API contract, indexed on the [APIs.io](https:/
   The Cheap 409A catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Cheap 409A''s developer surface includes authentication and 24 more developer resources.'
-random_paper: 13
+  Cheap 409A''s developer surface includes authentication and 25 more developer resources.'
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 90
@@ -194,6 +199,7 @@ rules:
     info: 5
     warn: 1
   slug: cheap409a-com-rules
+screenshot: https://apis.io/screenshots/cheap409a-com/cheap409a-com-2026-12-08T195847.png
 security:
 - kind: authentication
   name: Cheap 409A Authentication

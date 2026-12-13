@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 34.9
-  scored_at: '2026-11-28'
+  score: 37.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -58,6 +60,11 @@ apis:
   slug: chalet-montagne-com-public-front-api
 artifact_total: 7
 common:
+- group: other
+  href: https://artifacts.apis.io/chalet-montagne-com/capabilities/chalet-montagne-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/chalet-montagne-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/chalet-montagne-com/agentic-access/chalet-montagne-com-agentic-access.yml
   title: ''
@@ -133,6 +140,14 @@ common:
   title: ''
   type: Blog
   url: https://www.chalet-montagne.com/blog
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://chalet-montagne.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://mcp.chalet-montagne.com/.well-known/agent-skills/index.json
 created: '2026-11-03'
 description: Chalet Montagne is a French vacation rental platform offering seasonal mountain accommodations across the Alps, Pyrenees, Jura, Vosges, and Massif Central. It connects travelers directly with property owners or agencies, providing thousands of listings in hundreds of stations, available in six languages, with detailed descriptions, capacities, pricing, and availability calendars.
 image: https://www.chalet-montagne.com/images/hero/chalet-automne-1.jpg?v=1782497310
@@ -159,8 +174,8 @@ overview: 'Chalet Montagne publishes 1 API contract indexed on the [APIs.io](htt
   The Chalet Montagne catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Chalet Montagne''s developer surface includes documentation, API reference, engineering blog, and 13 more developer resources.'
-random_paper: 19
+  Chalet Montagne''s developer surface includes documentation, API reference, engineering blog, and 16 more developer resources.'
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 83
@@ -176,7 +191,7 @@ rules:
   slug: chalet-montagne-com-rules
 score:
   band: thin
-  composite: 29.3
+  composite: 28.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -185,22 +200,22 @@ score:
       mean: 15.1
       score: 4.9
       weight: 0.15
-    base: 30.85
+    base: 30.11
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.32
+    uncapped: 28.58
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 23
     catalog_earned: 56.8
     catalog_earned_first_party: 0.0
     catalog_gap: 43.3
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.7
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
     contract_quality: 56.4
-    developer_ergonomics: 28.6
+    developer_ergonomics: 24.9
     discoverability: 83.9
     operational_transparency: 0.0
   jurisdiction:
@@ -233,13 +248,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 4.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
     reason: read_only
+screenshot: https://apis.io/screenshots/chalet-montagne-com/chalet-montagne-com-2026-12-08T195802.png
 security:
 - kind: domain-security
   name: Chalet Montagne Domain Security

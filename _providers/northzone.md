@@ -1,7 +1,7 @@
 ---
 access_model:
   confidence: low
-  generated: '2026-11-28'
+  generated: '2026-07-22'
   label: Unknown
   method: derived
   onboarding: unknown
@@ -17,11 +17,11 @@ description: Northzone is a multi-stage venture capital firm founded in 1996 in 
   and a network of 500+ operators drawn from companies such as OpenAI, Anthropic and Stripe.
 image: https://northzone.com/favicon.ico
 layout: provider
-modified: '2026-07-17'
+modified: '2026-12-06'
 name: Northzone
 nav: Providers
 network: true
-random_paper: 11
+random_paper: 19
 slug: northzone
 tags:
 - Venture Capital

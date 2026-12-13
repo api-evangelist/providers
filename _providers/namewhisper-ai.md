@@ -18,10 +18,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: true
+    agent_skills: partial
     agentic_access: true
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: deployed
     delegated_identity: false
     dns_aid_index: true
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 45.2
-  scored_at: '2026-11-28'
+  score: 43.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 25
   human_in_the_loop: 18
@@ -239,6 +241,14 @@ common:
   title: ''
   type: AIPreferences
   url: ai-preferences/namewhisper-ai-ai-preferences.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://namewhisper.ai/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://namewhisper.ai/.well-known/skills/index.json
 created: '2026-09-19'
 description: 'Name Whisper is an ENS (Ethereum Name Service) intelligence layer built for AI agents: natural-language search across 3.5M indexed .eth names, three-track valuation, live market data, wallet portfolios, and non-custodial transaction building for registration, renewal, Seaport listings and offers, resolver records, NameWrapper operations and ERC-8004 / ENSIP-25 agent identity. Everything is exposed as a public, anonymous remote MCP server at https://namewhisper.ai/mcp (44 tools, streamable-http, on the MCP Registry as ai.namewhisper/ens-tools) and an A2A 0.3.0 agent at https://namewhisper.ai/a2a, described by an agent card, an MCP server card, RFC 8414 / 9728 auth metadata, an RFC 9727 api-catalog, an llms.txt and provider-published Agent Skills. Identity is opt-in ERC-8128 signed requests; x402 and MPP payments are wired but dormant. The service never holds keys - every mutating tool returns unsigned calldata for the caller''s wallet. No OpenAPI is published for the REST twins.'
 finops:
@@ -262,12 +272,12 @@ network: true
 overview: 'NameWhisper is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include ENS, Ethereum, Web3, Domain Names, and AI Agents.
 
 
-  NameWhisper''s developer surface includes documentation, getting-started guide, API reference, pricing, support, authentication, changelog, and 30 more developer resources.'
+  NameWhisper''s developer surface includes documentation, getting-started guide, API reference, pricing, support, authentication, changelog, and 32 more developer resources.'
 plans:
 - name: NameWhisper Plans Pricing
   plan_count: 1
   slug: namewhisper-ai-plans-pricing
-random_paper: 4
+random_paper: 6
 rate_limits:
 - limit_count: 2
   name: NameWhisper Rate Limits
@@ -279,7 +289,7 @@ scopes:
   summary_line: 2 scopes · erc8128_signed_request
 score:
   band: developing
-  composite: 42.3
+  composite: 42.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -288,9 +298,9 @@ score:
       mean: 15.1
       score: 40.2
       weight: 0.15
-    base: 38.49
+    base: 38.25
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.26
+    uncapped: 42.02
   coverage:
     artifact_dirs: 29
     catalog_earned: 56.0
@@ -298,12 +308,12 @@ score:
     catalog_gap: 59.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 53.2
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 52.4
+    developer_ergonomics: 51.2
     discoverability: 90.0
     operational_transparency: 47.6
   previous_composite: 42.3
@@ -318,8 +328,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

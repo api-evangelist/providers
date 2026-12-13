@@ -20,6 +20,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -43,7 +45,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: easyJet's hosted client-side widget platform for partner and white-label sites. Each widget is a script tag on brand.easyjet.com whose behaviour is driven by query-string parameters and scoped to a pa
@@ -51,6 +53,21 @@ apis:
   slug: brand-widgets
 artifact_total: 2
 common:
+- group: other
+  href: https://artifacts.apis.io/easyjet/hosts/easyjet-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/easyjet-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/easyjet/integrations/easyjet-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/easyjet-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/easyjet/vendors/easyjet-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/easyjet-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/easyjet/security/easyjet-domain-security.yml
   title: ''
@@ -154,6 +171,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/easyjet-data-license.yml
+coverage:
+  checked: '2026-12-08'
+  detail: API hosts api.easyjet.com and brand.easyjet.com return HTTP 403 Access Denied, indicating partner‑gated access.
+  evidence:
+  - status: 403
+    url: https://api.easyjet.com/graphql
+  reason: auth-required
+  state: gated
 created: '2026-07-28'
 description: 'easyJet Airline Company Limited is a British low-cost short-haul carrier registered in England (company number 03034606, registered office Hangar 89, London Luton Airport, Luton, Bedfordshire, LU2 9PF), flying a point-to-point network that its own trade pages describe as connecting more than 155 airports across 35 countries. Its home market is the United Kingdom and its commercial centre of gravity is intra-European leisure and short-haul business traffic, extended by the easyJet holidays package business and by ancillary products (seat selection, hold and large cabin bags, Flex, Pass Extra, Smart+, Inclusive and Inclusive Plus fare bundles). easyJet sits at the direct end of the airline distribution chain. It was built without a GDS dependency and still sells the overwhelming majority of its seats through its own website and app; agency and OTA access exists but is a controlled secondary channel rather than the primary rail. That channel is governed by a published Distribution
   Charter (version March 2026) which permits a Reseller to access easyJet Data in exactly two ways — "via an easyJet Approved Channel which has entered into an API agreement with easyJet" or "directly via the easyJet API, if the Reseller has a Direct API Agreement with easyJet" — and which explicitly forbids screen scraping and any other automated extraction. easyJet publishes the list of Approved Channels and a per-partner functionality matrix current to the end of May 2026: Amadeus, Anaxys, Bewotec, Duffel, JFA Systems, Kyte, Paxport, Peakwork, Sabre, Travelfusion, Travelport, Traveltek, Viaxoft and Ypsilon. Its API posture, stated honestly, is commercial-agreement-gated and undocumented. There is no developer portal — developer, developers, docs, apis, ndc, partner, partners, trade, agent, sandbox, dev, portal, connect and xml subdomains of easyjet.com all fail to resolve — and no machine-readable contract of any kind is published: no OpenAPI, no Swagger, no AsyncAPI, no GraphQL schema,
@@ -168,8 +193,8 @@ network: true
 overview: 'easyJet is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Travel, United Kingdom, Aviation, Airlines, and Low Cost Carrier.
 
 
-  easyJet''s developer surface includes support, signup flow, and 22 more developer resources.'
-random_paper: 3
+  easyJet''s developer surface includes support, signup flow, and 25 more developer resources.'
+random_paper: 1
 score:
   band: emerging
   composite: 13.4
@@ -181,11 +206,11 @@ score:
       mean: 20.4
       score: 10.8
       weight: 0.15
-    base: 14.81
+    base: 14.79
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 13.37
+    uncapped: 13.35
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 15
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -196,7 +221,7 @@ score:
     access_clarity: 36.2
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 4.8
+    developer_ergonomics: 4.7
     discoverability: 66.1
     operational_transparency: 0.0
   jurisdiction:
@@ -210,14 +235,15 @@ score:
   previous_composite: 13.4
   provenance:
     conformance: first-party
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
     score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

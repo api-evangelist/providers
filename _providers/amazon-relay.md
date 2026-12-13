@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 16.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://agcod-v2-gamma.amazon.com
@@ -50,6 +52,11 @@ apis:
   slug: amazon-relay-api
 artifact_total: 11
 common:
+- group: other
+  href: https://artifacts.apis.io/amazon-relay/capabilities/amazon-relay-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/amazon-relay-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/amazon-relay/rules/amazon-relay-rules.yml
   title: ''
@@ -184,8 +191,8 @@ overview: 'Amazon Relay is listed with 1 API on the [APIs.io](https://apis.io/) 
   The Amazon Relay catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Amazon Relay''s developer surface includes getting-started guide, documentation, engineering blog, and 16 more developer resources.'
-random_paper: 10
+  Amazon Relay''s developer surface includes getting-started guide, documentation, engineering blog, and 17 more developer resources.'
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 86
@@ -201,7 +208,7 @@ rules:
   slug: amazon-relay-rules
 score:
   band: thin
-  composite: 28.5
+  composite: 28.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -210,22 +217,22 @@ score:
       mean: 20.4
       score: 22.5
       weight: 0.15
-    base: 28.21
+    base: 28.11
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.52
+    uncapped: 28.42
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 18
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 8.5
     contract_governance: 35.6
     contract_quality: 28.9
-    developer_ergonomics: 23.8
+    developer_ergonomics: 23.3
     discoverability: 83.9
     operational_transparency: 14.3
   needs_work:
@@ -249,13 +256,14 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 22.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/amazon-relay/amazon-relay-2026-12-08T192103.png
 security:
 - kind: domain-security
   name: Amazon Relay Domain Security

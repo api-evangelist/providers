@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,7 +38,8 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
-    pagination_ratio: false
+    oss_agent_tooling: na
+    pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.8
-  scored_at: '2026-11-28'
+  score: 40.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 29
   human_in_the_loop: 1
@@ -134,7 +136,7 @@ arazzos:
 - description: Create an OBIE account-access consent, confirm it is authorised, then read the customer's accounts, balances and transactions through Algbra's UK Open Banking (AIS) dedicated interface. All operationI
   name: Algbra OBIE account-access and read
   slug: algbra-account-access-flow
-artifact_total: 26
+artifact_total: 67
 asyncapis:
 - description: ''
   name: Algbra Partner Banking Webhooks
@@ -144,6 +146,45 @@ collections:
   name: Account and Transaction API Specification
   slug: open-algbra-account-transaction-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/algbra/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/algbra/rules/algbra-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/algbra-rules.yml
+- group: design
+  href: https://artifacts.apis.io/algbra/json-ld/algbra-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/algbra-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/algbra/vocabulary/algbra-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/algbra-vocabulary.yml
+- group: auth
+  href: https://artifacts.apis.io/algbra/security/algbra-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/algbra-vulnerability-disclosure.yml
+- group: other
+  href: https://artifacts.apis.io/algbra/hosts/algbra-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/algbra-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/algbra/vendors/algbra-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/algbra-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.algbra.com/news/category/press/
 - group: other
   href: https://artifacts.apis.io/algbra/capabilities/algbra-capability-edges.yml
   title: ''
@@ -214,11 +255,6 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/algbra-llms.txt
-- group: agent
-  href: https://artifacts.apis.io/algbra/skills/_index.yml
-  title: ''
-  type: AgentSkill
-  url: skills/_index.yml
 - group: auth
   title: ''
   type: Security
@@ -286,10 +322,144 @@ common:
   title: ''
   type: DataLicense
   url: data-license/algbra-data-license.yml
+coverage:
+  checked: '2026-12-07'
+  detail: Documentation is provided as markdown via GitBook but no OpenAPI or other machine‑readable contract was found.
+  evidence:
+  - status: 200
+    url: https://developer.algbralabs.com/open-banking-uk/api-reference
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-07-23'
 description: Algbra is a UK values-based, sustainability-focused fintech operated by Algbra FS UK Limited (company number 12629086), an electronic money institution authorised by the Financial Conduct Authority under the Electronic Money Regulations 2011 (FRN 952360); its parent, Algbra Group Limited, is a certified B Corporation. Rather than a licensed clearing bank or building society, Algbra is a challenger provider of ethical multi-currency accounts, cards, savings and Banking-as-a-Service infrastructure. Through the Algbra Labs developer platform it exposes two API surfaces - a first-party Partner Banking (BaaS) API for onboarding, accounts, cards, payments and transactions, and a UK Open Banking dedicated interface conformant to the Open Banking Implementation Entity (OBIE) Read/Write Standard v3.1.8 covering Account & Transaction Information (AIS), Payment Initiation (PIS) and Confirmation of Funds (CBPII), delivered via the Tell Money (Tell Connect) platform. As a non-CMA9 ASPSP
   it meets PSD2 access-to-account obligations, securing the interface with FAPI-grade OAuth2/OIDC, mutual-TLS using OBIE OBWAC/OBSEAL eIDAS certificates, PS256 request-object signing, Dynamic Client Registration (DCR v3.2) and PSD2 strong customer authentication.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/apis-json-logo.jpg
+json_schemas:
+- name: Pagination
+  property_count: 0
+  slug: algbra-pagination
+- name: PartnerAccountBalanceResponse
+  property_count: 4
+  slug: algbra-partner-account-balance-response
+- name: PartnerAutomatedPaymentResponse
+  property_count: 13
+  slug: algbra-partner-automated-payment-response
+- name: PartnerAutomatedPaymentStateResponse
+  property_count: 5
+  slug: algbra-partner-automated-payment-state-response
+- name: PartnerBusinessProspectDetailedResponse
+  property_count: 12
+  slug: algbra-partner-business-prospect-detailed-response
+- name: PartnerBusinessProspectResponse
+  property_count: 9
+  slug: algbra-partner-business-prospect-response
+- name: PartnerCardFundingInitiatePayload
+  property_count: 20
+  slug: algbra-partner-card-funding-initiate-payload
+- name: PartnerCardFundingResponse
+  property_count: 6
+  slug: algbra-partner-card-funding-response
+- name: PartnerCreateBusinessProspectRequest
+  property_count: 9
+  slug: algbra-partner-create-business-prospect-request
+- name: PartnerCreatePersonalProspectRequest
+  property_count: 10
+  slug: algbra-partner-create-personal-prospect-request
+- name: PartnerCreatePrimaryAccountRequest
+  property_count: 4
+  slug: algbra-partner-create-primary-account-request
+- name: PartnerCreateSubscriptionRequest
+  property_count: 6
+  slug: algbra-partner-create-subscription-request
+- name: PartnerCreateVirtualAccountRequest
+  property_count: 6
+  slug: algbra-partner-create-virtual-account-request
+- name: PartnerPaymentExternalPayload
+  property_count: 12
+  slug: algbra-partner-payment-external-payload
+- name: PartnerPaymentFundingInitiatePayload
+  property_count: 6
+  slug: algbra-partner-payment-funding-initiate-payload
+- name: PartnerPaymentInternalPayload
+  property_count: 8
+  slug: algbra-partner-payment-internal-payload
+- name: PartnerPaymentResponse
+  property_count: 6
+  slug: algbra-partner-payment-response
+- name: PartnerPersonalProspectDetailedResponse
+  property_count: 13
+  slug: algbra-partner-personal-prospect-detailed-response
+- name: PartnerPersonalProspectDueDiligenceInfo
+  property_count: 2
+  slug: algbra-partner-personal-prospect-due-diligence-info
+- name: PartnerPersonalProspectResponse
+  property_count: 11
+  slug: algbra-partner-personal-prospect-response
+- name: PartnerPrimaryAccountResponse
+  property_count: 11
+  slug: algbra-partner-primary-account-response
+- name: PartnerProductVariantResponse
+  property_count: 36
+  slug: algbra-partner-product-variant-response
+- name: PartnerProductVariantReturnsResponse
+  property_count: 8
+  slug: algbra-partner-product-variant-returns-response
+- name: PartnerProgramAccountResponse
+  property_count: 10
+  slug: algbra-partner-program-account-response
+- name: PartnerQuestionnaireQuestionAnswerRequest
+  property_count: 4
+  slug: algbra-partner-questionnaire-question-answer-request
+- name: PartnerQuestionnaireResponse
+  property_count: 2
+  slug: algbra-partner-questionnaire-response
+- name: PartnerRevokeAutomatedPaymentRequest
+  property_count: 2
+  slug: algbra-partner-revoke-automated-payment-request
+- name: PartnerSimulateDirectCreditPaymentRequest
+  property_count: 7
+  slug: algbra-partner-simulate-direct-credit-payment-request
+- name: PartnerSimulateDirectDebitMandateRequest
+  property_count: 4
+  slug: algbra-partner-simulate-direct-debit-mandate-request
+- name: PartnerSimulateDirectDebitPaymentRequest
+  property_count: 4
+  slug: algbra-partner-simulate-direct-debit-payment-request
+- name: PartnerSimulateInboundPaymentPayload
+  property_count: 2
+  slug: algbra-partner-simulate-inbound-payment-payload
+- name: PartnerStartPersonalComplianceChecksRequest
+  property_count: 1
+  slug: algbra-partner-start-personal-compliance-checks-request
+- name: PartnerSubscriptionResponse
+  property_count: 20
+  slug: algbra-partner-subscription-response
+- name: PartnerTestRequest
+  property_count: 1
+  slug: algbra-partner-test-request
+- name: PartnerTransactionResponse
+  property_count: 22
+  slug: algbra-partner-transaction-response
+- name: PartnerUpdateBusinessProspectRequest
+  property_count: 7
+  slug: algbra-partner-update-business-prospect-request
+- name: PartnerUpdatePersonalProspectRequest
+  property_count: 8
+  slug: algbra-partner-update-personal-prospect-request
+- name: PartnerValidateCounterpartyPayload
+  property_count: 8
+  slug: algbra-partner-validate-counterparty-payload
+- name: PartnerValidateCounterpartyPayloadV2
+  property_count: 16
+  slug: algbra-partner-validate-counterparty-payload-v2
+- name: PartnerVirtualAccountResponse
+  property_count: 12
+  slug: algbra-partner-virtual-account-response
+jsonld:
+- class_count: 112
+  name: Algbra Context
+  property_count: 299
+  slug: algbra-context
 layout: provider
 modified: '2026-07-23'
 name: Algbra
@@ -298,11 +468,11 @@ network: true
 overview: 'Algbra publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Accounts API, Transactions API, Automated Payments API, and 13 more. Tagged areas include Financial Services, Banking, Open Banking, PSD2, and OBIE.
 
 
-  The Algbra catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Algbra catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Algbra''s developer surface includes authentication, sandbox, getting-started guide, documentation, signup flow, engineering blog, pricing, and 24 more developer resources.'
-random_paper: 19
+  Algbra''s developer surface includes authentication, sandbox, getting-started guide, documentation, signup flow, engineering blog, pricing, and 31 more developer resources.'
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -323,14 +493,14 @@ scopes:
   summary_line: 4 scopes · authorizationCode/clientCredentials
 score:
   band: developing
-  composite: 51.3
+  composite: 54.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 5.21
+      contribution: 4.26
       facet: regulatory
       mean: 20.4
-      score: 55.1
+      score: 48.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -338,23 +508,23 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 46.76
+    base: 50.5
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.26
+    uncapped: 54.06
   coverage:
-    artifact_dirs: 32
-    catalog_earned: 41.5
+    artifact_dirs: 38
+    catalog_earned: 62.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 73.5
+    catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.8
   facets:
     access_clarity: 44.7
-    contract_governance: 18.2
-    contract_quality: 51.7
-    developer_ergonomics: 66.1
-    discoverability: 73.2
+    contract_governance: 22.0
+    contract_quality: 65.4
+    developer_ergonomics: 64.5
+    discoverability: 75.0
     operational_transparency: 16.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -369,10 +539,11 @@ score:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 31.6
+      callable: 0.0
       derived: 0
-      marker_coverage: 68.4
-      total: 19
+      marker_coverage: 100.0
+      total: 13
+    mcp: derived
     skills: derived
   regulatory:
     applies: true
@@ -383,9 +554,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 55.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 48.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -406,7 +577,7 @@ security:
   summary_line: Hackerone · contact published
 skill_count: 1
 skills:
-- name: Access Algbra account & transaction data (OBIE AIS)
+- name: access-algbra-account-transaction-data-obie-ais
   slug: algbra-account-access
 slug: algbra
 tags:

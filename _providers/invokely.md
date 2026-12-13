@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -42,20 +44,15 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 42.9
-  scored_at: '2026-11-28'
-api_count: 2
+  scored_at: '2026-12-12'
+api_count: 1
 apis:
-- baseURL: https://invokely.ai/api/v1
-  baseurl_source: declared
-  description: Official statistics REST API and MCP server providing data endpoints as described in the documentation.
-  name: Invokely API
-  slug: invokely-api
 - baseURL: https://invokely.ai/api/v1
   baseurl_source: declared
   description: The Rank API from Invokely — 1 operation(s) for rank.
   name: Invokely Rank API
   slug: invokely-rank-api
-artifact_total: 6
+artifact_total: 5
 common:
 - group: commercial
   href: https://artifacts.apis.io/invokely/plans/invokely-plans-pricing.yml
@@ -173,7 +170,7 @@ modified: '2026-10-12'
 name: Invokely
 nav: Providers
 network: true
-overview: 'Invokely is listed with 2 APIs on the [APIs.io](https://apis.io/) network, including Rank API, and 1 more. Tagged areas include Statistics, Economic Data, Public Data, and Data API.
+overview: 'Invokely is listed with 1 API on the [APIs.io](https://apis.io/) network: Rank API. Tagged areas include Statistics, Economic Data, Public Data, and Data API.
 
 
   The Invokely catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -184,7 +181,7 @@ plans:
 - name: Invokely Plans Pricing
   plan_count: 4
   slug: invokely-plans-pricing
-random_paper: 23
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -209,9 +206,9 @@ score:
       mean: 13.3
       score: 18.6
       weight: 0.15
-    base: 30.59
+    base: 30.63
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.38
+    uncapped: 31.43
   coverage:
     artifact_dirs: 19
     catalog_earned: 48.5
@@ -223,8 +220,8 @@ score:
   facets:
     access_clarity: 76.6
     contract_governance: 18.2
-    contract_quality: 12.3
-    developer_ergonomics: 16.7
+    contract_quality: 12.8
+    developer_ergonomics: 16.3
     discoverability: 66.7
     operational_transparency: 0.0
   previous_composite: 31.4
@@ -242,8 +239,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

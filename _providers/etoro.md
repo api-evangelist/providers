@@ -7,6 +7,8 @@ access_model:
   public: false
   source:
   - plans
+  - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
@@ -14,11 +16,12 @@ agent_readiness:
   band: agent-ready
   band_gated_from: agent-native
   dimensions:
-    agent_card: false
-    agent_skills: false
+    agent_card: conformant
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,16 +36,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: served
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 49.0
-  scored_at: '2026-11-28'
+  score: 60.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 89
   human_in_the_loop: 3
@@ -203,12 +207,12 @@ apis:
   description: The User Stats API from eToro — 4 operation(s) for user stats.
   name: eToro User Stats API
   slug: etoro-user-stats-api
-- baseURL: https://public-api.etoro.com/api/v1
+- baseURL: https://public-api.etoro.com
   baseurl_source: declared
   description: The Subaccounts API from eToro — 1 operation(s) for subaccounts.
   name: eToro Subaccounts API
   slug: etoro-subaccounts-api
-artifact_total: 391
+artifact_total: 484
 collections:
 - collection_type: open
   name: Deprecated eToro Public API operations Agent Portfolios API
@@ -277,6 +281,120 @@ collections:
   name: Deprecated eToro Public API operations Agent Portfolios Watchlists API
   slug: open-etoro-watchlists-api
 common:
+- group: operate
+  href: https://artifacts.apis.io/etoro/rate-limits/etoro-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/etoro-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/etoro/rules/etoro-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/etoro-rules.yml
+- group: design
+  href: https://artifacts.apis.io/etoro/rules/etoro-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/etoro-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/etoro/json-ld/etoro-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/etoro-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/etoro/vocabulary/etoro-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/etoro-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/etoro/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/etoro/data-model/etoro-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/etoro-data-model.yml
+- group: auth
+  href: https://artifacts.apis.io/etoro/authentication/etoro-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/etoro-authentication.yml
+- group: design
+  href: https://artifacts.apis.io/etoro/errors/etoro-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/etoro-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/etoro/conformance/etoro-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/etoro-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/etoro/llms/etoro-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/etoro-llms.txt
+- group: other
+  href: https://artifacts.apis.io/etoro/a2a/etoro-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/etoro-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/etoro/well-known/etoro-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/etoro-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/etoro/hosts/etoro-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/etoro-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/etoro/integrations/etoro-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/etoro-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/etoro/vendors/etoro-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/etoro-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.etoro.com/customer-service/terms-conditions/
+- group: operate
+  title: ''
+  type: Support
+  url: https://help.etoro.com/s/?language=en_GB
+- group: start
+  title: ''
+  type: Login
+  url: https://www.etoro.com/login
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.etoro.com/about/team/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://api-portal.etoro.com/
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/eToro
+- group: auth
+  href: https://artifacts.apis.io/etoro/scopes/etoro-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/etoro-scopes.yml
+- group: docs
+  href: https://artifacts.apis.io/etoro/openapi/etoro-openapi.json
+  title: ''
+  type: OpenAPI
+  url: openapi/etoro-openapi.json
 - group: other
   href: https://artifacts.apis.io/etoro/capabilities/etoro-capability-edges.yml
   title: ''
@@ -1341,6 +1459,258 @@ json_schemas:
 - name: closingPricesResponse
   property_count: 0
   slug: closingPricesResponse
+- name: AgentPortfolioApi_CreateUserTokenResponse
+  property_count: 8
+  slug: etoro-agent-portfolio-api-create-user-token-response
+- name: AggregatedPortfolioDemoPostRequest
+  property_count: 8
+  slug: etoro-aggregated-portfolio-demo-post-request
+- name: AggregatedPortfolioRealPostRequest
+  property_count: 8
+  slug: etoro-aggregated-portfolio-real-post-request
+- name: AssetScore
+  property_count: 3
+  slug: etoro-asset-score
+- name: AssetsHistoryResponse
+  property_count: 2
+  slug: etoro-assets-history-response
+- name: BetaTestKeydataResponse
+  property_count: 2
+  slug: etoro-beta-test-keydata-response
+- name: BffFacadeRequest
+  property_count: 3
+  slug: etoro-bff-facade-request
+- name: candlesResponse
+  property_count: 2
+  slug: etoro-candles-response
+- name: CashAccountTransactionsResponse
+  property_count: 2
+  slug: etoro-cash-account-transactions-response
+- name: ClosedPositionEventsHistoryPage
+  property_count: 2
+  slug: etoro-closed-position-events-history-page
+- name: closingPricesResponse
+  property_count: 0
+  slug: etoro-closing-prices-response
+- name: ClubDashboardDataResponse
+  property_count: 5
+  slug: etoro-club-dashboard-data-response
+- name: Comment
+  property_count: 5
+  slug: etoro-comment
+- name: CopiersCurrentResponse
+  property_count: 3
+  slug: etoro-copiers-current-response
+- name: CopyTradingCloseRequest
+  property_count: 3
+  slug: etoro-copy-trading-close-request
+- name: CopyTradingEligibilityRequest
+  property_count: 2
+  slug: etoro-copy-trading-eligibility-request
+- name: CopyTradingEligibilityResponse
+  property_count: 5
+  slug: etoro-copy-trading-eligibility-response
+- name: CopyTradingRegisterRequest
+  property_count: 3
+  slug: etoro-copy-trading-register-request
+- name: CopyTradingStatusResponse
+  property_count: 7
+  slug: etoro-copy-trading-status-response
+- name: CreateAgentPortfolioPartialResponse
+  property_count: 6
+  slug: etoro-create-agent-portfolio-partial-response
+- name: CreateAgentPortfolioV2Request
+  property_count: 7
+  slug: etoro-create-agent-portfolio-v2-request
+- name: CreateAgentPortfolioV2Response
+  property_count: 6
+  slug: etoro-create-agent-portfolio-v2-response
+- name: CreateApplicationBody
+  property_count: 5
+  slug: etoro-create-application-body
+- name: CreateApplicationResponse
+  property_count: 2
+  slug: etoro-create-application-response
+- name: CreatePriceAlertRequest
+  property_count: 2
+  slug: etoro-create-price-alert-request
+- name: CreateSubAccountUserTokenRequest
+  property_count: 4
+  slug: etoro-create-sub-account-user-token-request
+- name: CreateUserTokenV2Request
+  property_count: 4
+  slug: etoro-create-user-token-v2-request
+- name: CustomerRankingResponse
+  property_count: 1
+  slug: etoro-customer-ranking-response
+- name: DeletePriceAlertResponse
+  property_count: 2
+  slug: etoro-delete-price-alert-response
+- name: EtoroTradingSubAccountsMoneyTransferRequest
+  property_count: 2
+  slug: etoro-etoro-trading-sub-accounts-money-transfer-request
+- name: EtoroTradingSubAccountsOperationsApi_CreateUserTokenResponse
+  property_count: 8
+  slug: etoro-etoro-trading-sub-accounts-operations-api-create-user-token-response
+- name: EtoroTradingSubAccountsOperationsApi_GetAllowedScopesResponse
+  property_count: 1
+  slug: etoro-etoro-trading-sub-accounts-operations-api-get-allowed-scopes-response
+- name: ExposureHistoryResponse
+  property_count: 2
+  slug: etoro-exposure-history-response
+- name: GainHistoryResponse
+  property_count: 4
+  slug: etoro-gain-history-response
+- name: GeCopiersResponse
+  property_count: 1
+  slug: etoro-ge-copiers-response
+- name: GetApplicationsResponse
+  property_count: 1
+  slug: etoro-get-applications-response
+- name: GetBalancesResponse
+  property_count: 4
+  slug: etoro-get-balances-response
+- name: GetHistoricalBalancesResponse
+  property_count: 5
+  slug: etoro-get-historical-balances-response
+- name: GetOrderInfoResponse
+  property_count: 26
+  slug: etoro-get-order-info-response
+- name: GetScopesResponse
+  property_count: 1
+  slug: etoro-get-scopes-response
+- name: getUserDailyGainResponse
+  property_count: 0
+  slug: etoro-get-user-daily-gain-response
+- name: getUserGainResponse
+  property_count: 2
+  slug: etoro-get-user-gain-response
+- name: InAppNotificationsResult
+  property_count: 2
+  slug: etoro-in-app-notifications-result
+- name: InstrumentSearchResponse
+  property_count: 4
+  slug: etoro-instrument-search-response
+- name: InstrumentsResponse
+  property_count: 1
+  slug: etoro-instruments-response
+- name: ListUserTokensResponse
+  property_count: 1
+  slug: etoro-list-user-tokens-response
+- name: LiveRatesResponse
+  property_count: 1
+  slug: etoro-live-rates-response
+- name: MarketRecommendationsResponse
+  property_count: 2
+  slug: etoro-market-recommendations-response
+- name: meResponse
+  property_count: 13
+  slug: etoro-me-response
+- name: MoneyTransferRequest
+  property_count: 6
+  slug: etoro-money-transfer-request
+- name: MoneyTransferResponse
+  property_count: 2
+  slug: etoro-money-transfer-response
+- name: OrderForCloseInfoResponse
+  property_count: 18
+  slug: etoro-order-for-close-info-response
+- name: OrderForOpenInfoResponse
+  property_count: 14
+  slug: etoro-order-for-open-info-response
+- name: PortfolioResponse
+  property_count: 1
+  slug: etoro-portfolio-response
+- name: PortfolioSearchResponse
+  property_count: 1
+  slug: etoro-portfolio-search-response
+- name: Post
+  property_count: 14
+  slug: etoro-post
+- name: PriceAlertCollectionResponse
+  property_count: 1
+  slug: etoro-price-alert-collection-response
+- name: PriceAlertMutationResponse
+  property_count: 2
+  slug: etoro-price-alert-mutation-response
+- name: PriceCandleCoverage
+  property_count: 3
+  slug: etoro-price-candle-coverage
+- name: PriceCandlesPage
+  property_count: 7
+  slug: etoro-price-candles-page
+- name: PublicAggregatedInfoResponse
+  property_count: 1
+  slug: etoro-public-aggregated-info-response
+- name: RankingSummaryResponse
+  property_count: 2
+  slug: etoro-ranking-summary-response
+- name: RankingTagsResponse
+  property_count: 1
+  slug: etoro-ranking-tags-response
+- name: RankingsListResponse
+  property_count: 2
+  slug: etoro-rankings-list-response
+- name: RankingsMultipleResponse
+  property_count: 1
+  slug: etoro-rankings-multiple-response
+- name: RotateClientSecretResponse
+  property_count: 2
+  slug: etoro-rotate-client-secret-response
+- name: searchInstrumentsResponse
+  property_count: 1
+  slug: etoro-search-instruments-response
+- name: StockbackPromoStatus
+  property_count: 10
+  slug: etoro-stockback-promo-status
+- name: TokenedResponse
+  property_count: 1
+  slug: etoro-tokened-response
+- name: TradingDemoAdminApi_UnifiedOrderRequest
+  property_count: 18
+  slug: etoro-trading-demo-admin-api-unified-order-request
+- name: TradingRealAdminApi_UnifiedOrderRequest
+  property_count: 18
+  slug: etoro-trading-real-admin-api-unified-order-request
+- name: TransferFeeConfigurationRow
+  property_count: 5
+  slug: etoro-transfer-fee-configuration-row
+- name: TransferLimitRow
+  property_count: 4
+  slug: etoro-transfer-limit-row
+- name: TransferLookupResult
+  property_count: 1
+  slug: etoro-transfer-lookup-result
+- name: TransferableBalanceResponse
+  property_count: 6
+  slug: etoro-transferable-balance-response
+- name: UpdateApplicationBody
+  property_count: 5
+  slug: etoro-update-application-body
+- name: UpdateApplicationResponse
+  property_count: 1
+  slug: etoro-update-application-response
+- name: UpdatePriceAlertRequest
+  property_count: 1
+  slug: etoro-update-price-alert-request
+- name: UpdateSubAccountUserTokenRequest
+  property_count: 3
+  slug: etoro-update-sub-account-user-token-request
+- name: UpdateUserTokenV2Request
+  property_count: 3
+  slug: etoro-update-user-token-v2-request
+- name: WatchlistComponentResponse
+  property_count: 7
+  slug: etoro-watchlist-component-response
+- name: WatchlistItemDto
+  property_count: 6
+  slug: etoro-watchlist-item-dto
+- name: WatchlistResponse
+  property_count: 11
+  slug: etoro-watchlist-response
+- name: WatchlistsResponse
+  property_count: 5
+  slug: etoro-watchlists-response
 - name: gainEntry
   property_count: 2
   slug: gainEntry
@@ -1353,6 +1723,11 @@ json_schemas:
 - name: meResponse
   property_count: 13
   slug: meResponse
+jsonld:
+- class_count: 120
+  name: Etoro Context
+  property_count: 389
+  slug: etoro-context
 layout: provider
 mcp_servers:
 - description: ''
@@ -1368,17 +1743,20 @@ network: true
 overview: 'eToro publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 34 APIs, including Agent Portfolios API, Balances API, Cash Accounts API, and 31 more. Tagged areas include Social Trading, Copy Trading, Investing, Market Data, and Portfolio Management.
 
 
-  The eToro catalog on APIs.io includes 1 Spectral governance ruleset.
+  The eToro catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  eToro''s developer surface includes developer portal, documentation, getting-started guide, engineering blog, and 14 more developer resources.'
+  eToro''s developer surface includes authentication, support, API reference, developer portal, documentation, getting-started guide, engineering blog, and 35 more developer resources.'
 plans:
 - name: Plans
   plan_count: 1
   slug: plans
-random_paper: 7
+random_paper: 21
 rate_limits:
-- limit_count: 0
+- limit_count: 2
+  name: eToro Rate Limits
+  slug: etoro-rate-limits
+- limit_count: 3
   name: Rate Limits
   slug: rate-limits
 rules:
@@ -1393,16 +1771,33 @@ rules:
     info: 2
     warn: 3
   slug: etoro-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 109
+  extends:
+  - spectral:oas
+  name: eToro API Rules
+  rule_count: 68
+  severity_counts:
+    error: 46
+    hint: 0
+    info: 3
+    warn: 19
+  slug: etoro-rules
+scopes:
+- name: eToro Scopes
+  scope_count: 33
+  slug: etoro-scopes
+  summary_line: 33 scopes · authorizationCode
 score:
-  band: thin
-  composite: 30.3
+  band: developing
+  composite: 52.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.56
+      contribution: 1.21
       facet: regulatory
       mean: 20.6
-      score: 10.2
+      score: 28.7
       weight: 0.15
     - against: peer mean
       contribution: 0.4
@@ -1410,51 +1805,67 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 31.45
+    base: 51.19
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.29
+    uncapped: 52.81
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 46.8
-    catalog_earned_first_party: 0.0
-    catalog_gap: 68.3
+    artifact_dirs: 33
+    catalog_earned: 76.8
+    catalog_earned_first_party: 12.0
+    catalog_gap: 38.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 22.5
   facets:
-    access_clarity: 4.3
-    contract_governance: 23.5
-    contract_quality: 57.1
-    developer_ergonomics: 33.3
-    discoverability: 68.3
-    operational_transparency: 0.0
+    access_clarity: 23.4
+    contract_governance: 22.0
+    contract_quality: 77.4
+    developer_ergonomics: 57.6
+    discoverability: 86.7
+    operational_transparency: 33.3
   previous_composite: 30.3
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
-      callable: 0.0
+      callable: 92.6
       derived: 0
-      marker_coverage: 50.0
-      total: 50
+      marker_coverage: 92.6
+      total: 27
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 10.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 28.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 11.1
 screenshot: https://apis.io/screenshots/etoro/etoro-2026-06-20T180841.png
 security:
+- kind: authentication
+  name: eToro Authentication
+  slug: etoro-authentication
+  summary_line: 1 scheme
 - kind: domain-security
   name: eToro Domain Security
   slug: etoro-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 4
+skills:
+- name: etoro-create-and-list-subaccounts
+  slug: etoro-create-and-list-subaccounts
+- name: etoro-manage-sub-account-user-token
+  slug: etoro-manage-sub-account-user-token
+- name: etoro-open-market-position-and-close
+  slug: etoro-open-market-position-and-close
+- name: etoro-open-market-position-demo
+  slug: etoro-open-market-position-demo
 slug: etoro
 tags:
 - Social Trading

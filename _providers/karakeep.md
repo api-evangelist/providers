@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 19.7
-  scored_at: '2026-11-28'
+  score: 22.8
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Karakeep API allows programmatic management of bookmarks, lists, tags, highlights, assets, and backups. All endpoints require a Bearer token. Supports cursor‑based pagination.
@@ -192,6 +194,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/karakeep-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/karakeep-app/karakeep
 coverage:
   detail: the company publishes developer documentation but serves no machine-readable contract from it
   evidence:
@@ -237,12 +243,12 @@ overview: 'Karakeep is listed with 2 APIs on the [APIs.io](https://apis.io/) net
   The Karakeep catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Karakeep''s developer surface includes getting-started guide, documentation, API reference, pricing, engineering blog, and 25 more developer resources.'
+  Karakeep''s developer surface includes getting-started guide, documentation, API reference, pricing, engineering blog, and 26 more developer resources.'
 plans:
 - name: Karakeep Plans Pricing
   plan_count: 4
   slug: karakeep-plans-pricing
-random_paper: 4
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -258,7 +264,7 @@ rules:
   slug: karakeep-rules
 score:
   band: developing
-  composite: 40.7
+  composite: 41.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -267,9 +273,9 @@ score:
       mean: 15.1
       score: 22.7
       weight: 0.15
-    base: 39.56
+    base: 40.66
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.7
+    uncapped: 41.8
   coverage:
     artifact_dirs: 26
     catalog_earned: 66.8
@@ -277,12 +283,12 @@ score:
     catalog_gap: 48.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 66.0
     contract_governance: 22.0
     contract_quality: 25.2
-    developer_ergonomics: 31.0
+    developer_ergonomics: 36.5
     discoverability: 75.0
     operational_transparency: 28.6
   previous_composite: 40.7
@@ -300,8 +306,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

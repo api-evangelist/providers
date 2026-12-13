@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.8
-  scored_at: '2026-11-28'
+  score: 33.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 51
   human_in_the_loop: 0
@@ -56,16 +58,76 @@ apis:
   baseurl_source: declared
   description: The Portals API from Amazon WorkSpaces Web — 15 operation(s) for portals.
   name: Amazon WorkSpaces Web Portals API
+  phrasing_intents:
+  - id: CreatePortal
+    intent: Create a web portal
+    question: How do I create a new web portal for my users?
+  - id: ListPortals
+    intent: List web portals
+    question: Which web portals have I set up in WorkSpaces Web?
+  - id: GetPortal
+    intent: Get a web portal's details
+    question: What authentication type and instance type does a WorkSpaces Web portal use?
+  - id: UpdatePortal
+    intent: Update a web portal's settings
+    question: Can I change the display name or maximum concurrent sessions of an existing web portal?
+  - id: DeletePortal
+    intent: Delete a web portal
+    question: How do I permanently remove a web portal?
+  - id: AssociateBrowserSettings
+    intent: Attach browser settings to a portal
+    question: How do I attach browser settings so users get a specific browser configuration?
+  - id: DisassociateBrowserSettings
+    intent: Detach browser settings from a portal
+    question: What happens if I unassign browser settings from a portal?
+  - id: ListIdentityProviders
+    intent: List a portal's identity providers
+    question: Which identity providers are configured for a web portal?
+  phrasing_ops: 18
   slug: amazon-workspaces-web-portals-api
 - baseURL: https://workspaces-web.amazonaws.com
   baseurl_source: declared
   description: The Tags API from Amazon WorkSpaces Web — 2 operation(s) for tags.
   name: Amazon WorkSpaces Web Tags API
+  phrasing_intents:
+  - id: ListTagsForResource
+    intent: List tags on a WorkSpaces Web resource
+    question: What tags are attached to my WorkSpaces Web portal or other resource?
+  - id: TagResource
+    intent: Add tags to a WorkSpaces Web resource
+    question: Can I attach new tags to a WorkSpaces Web resource?
+  - id: UntagResource
+    intent: Remove tags from a WorkSpaces Web resource
+    question: Can I remove specific tags from a WorkSpaces Web resource?
+  phrasing_ops: 3
   slug: amazon-workspaces-web-tags-api
 - baseURL: https://workspaces-web.amazonaws.com
   baseurl_source: declared
   description: The Browser Settings API from Amazon WorkSpaces Web — 2 operation(s) for browser settings.
   name: Amazon WorkSpaces Web Browser Settings API
+  phrasing_intents:
+  - id: CreateBrowserSettings
+    intent: Create browser settings for a web portal
+    question: How do I set Chrome Enterprise policies for users streaming a web portal?
+  - id: ListBrowserSettings
+    intent: List browser settings for web portals
+    question: Which browser settings are configured for my web portals?
+  - id: GetBrowserSettings
+    intent: Get a browser settings resource
+    question: What Chrome policies are set in one particular browser settings resource?
+  - id: UpdateBrowserSettings
+    intent: Update an existing browser settings resource
+    question: How do I push a new Chrome policy to browser settings I already created?
+  - id: DeleteBrowserSettings
+    intent: Delete a browser settings resource
+    question: Can I delete a browser settings resource I no longer need?
+  - id: AssociateBrowserSettings
+    intent: Link browser settings to a web portal
+    question: How do I make a web portal use a specific browser settings resource?
+  - id: DisassociateBrowserSettings
+    intent: Unlink browser settings from a web portal
+    question: How do I stop a web portal from using its linked browser settings?
+  phrasing_ops: 7
   slug: amazon-workspaces-web-browser-settings-api
 - baseURL: https://workspaces-web.amazonaws.com
   baseurl_source: declared
@@ -81,6 +143,29 @@ apis:
   baseurl_source: declared
   description: The Network Settings API from Amazon WorkSpaces Web — 2 operation(s) for network settings.
   name: Amazon WorkSpaces Web Network Settings API
+  phrasing_intents:
+  - id: CreateNetworkSettings
+    intent: Create WorkSpaces Web network settings
+    question: How do I let streaming instances connect to my VPC for WorkSpaces Web?
+  - id: ListNetworkSettings
+    intent: List WorkSpaces Web network settings
+    question: Which network settings are configured for my WorkSpaces Web portals?
+  - id: GetNetworkSettings
+    intent: Get details of one network settings resource
+    question: Which VPC, subnets and security groups does a specific network settings resource use?
+  - id: UpdateNetworkSettings
+    intent: Update a web portal's network settings
+    question: Can I change the VPC or subnets on existing network settings?
+  - id: DeleteNetworkSettings
+    intent: Delete a network settings resource
+    question: How do I permanently delete a network settings resource?
+  - id: AssociateNetworkSettings
+    intent: Associate network settings with a portal
+    question: How do I attach network settings to a web portal so it can reach my VPC?
+  - id: DisassociateNetworkSettings
+    intent: Remove network settings from a portal
+    question: Can I detach network settings from a web portal?
+  phrasing_ops: 7
   slug: amazon-workspaces-web-network-settings-api
 - baseURL: https://workspaces-web.amazonaws.com
   baseurl_source: declared
@@ -91,36 +176,179 @@ apis:
   baseurl_source: declared
   description: The Trust Stores API from Amazon WorkSpaces Web — 4 operation(s) for trust stores.
   name: Amazon WorkSpaces Web Trust Stores API
+  phrasing_intents:
+  - id: AssociateTrustStore
+    intent: Associate a trust store with a web portal
+    question: How do I make a web portal use my own trust store?
+  - id: DisassociateTrustStore
+    intent: Disassociate a trust store from a web portal
+    question: How do I stop a web portal from using its trust store?
+  - id: CreateTrustStore
+    intent: Create a trust store
+    question: How do I create a trust store for internal certificates?
+  - id: ListTrustStores
+    intent: List trust stores
+    question: Which trust stores have I created?
+  - id: GetTrustStore
+    intent: Get a trust store's details
+    question: What are the details of a particular trust store?
+  - id: UpdateTrustStore
+    intent: Add or remove certificates in a trust store
+    question: How do I add CA certificates to an existing trust store?
+  - id: DeleteTrustStore
+    intent: Delete a trust store
+    question: Can I delete a trust store I no longer need?
+  - id: GetTrustStoreCertificate
+    intent: Get a trust store certificate by thumbprint
+    question: Can I retrieve one certificate from a trust store by its thumbprint?
+  phrasing_ops: 9
   slug: amazon-workspaces-web-trust-stores-api
 - baseURL: https://workspaces-web.amazonaws.com
   baseurl_source: declared
   description: The User Access Logging Settings API from Amazon WorkSpaces Web — 2 operation(s) for user access logging settings.
   name: Amazon WorkSpaces Web User Access Logging Settings API
+  phrasing_intents:
+  - id: AssociateUserAccessLoggingSettings
+    intent: Associate logging settings with a portal
+    question: How do I start recording user access logs for my web portal?
+  - id: DisassociateUserAccessLoggingSettings
+    intent: Remove logging settings from a portal
+    question: How do I stop recording user access logs for a portal?
+  - id: CreateUserAccessLoggingSettings
+    intent: Create user access logging settings
+    question: How do I create user access logging settings that send logs to a Kinesis stream?
+  - id: ListUserAccessLoggingSettings
+    intent: List user access logging settings
+    question: Which user access logging settings have I created?
+  - id: GetUserAccessLoggingSettings
+    intent: Get user access logging settings
+    question: How do I view the details of one user access logging settings resource?
+  - id: UpdateUserAccessLoggingSettings
+    intent: Update user access logging settings
+    question: How do I send user access logs to a different Kinesis stream?
+  - id: DeleteUserAccessLoggingSettings
+    intent: Delete user access logging settings
+    question: How do I delete user access logging settings I no longer need?
+  phrasing_ops: 7
   slug: amazon-workspaces-web-user-access-logging-settings-api
 - baseURL: https://workspaces-web.amazonaws.com
   baseurl_source: declared
   description: The User Settings API from Amazon WorkSpaces Web — 2 operation(s) for user settings.
   name: Amazon WorkSpaces Web User Settings API
+  phrasing_intents:
+  - id: AssociateUserSettings
+    intent: Associate user settings with a web portal
+    question: How do I make a web portal use a particular user setting bundle?
+  - id: DisassociateUserSettings
+    intent: Disassociate user settings from a web portal
+    question: How do I stop a web portal from using a user setting bundle?
+  - id: CreateUserSettings
+    intent: Create user settings for a portal
+    question: How do I create user settings that control what users can copy or paste?
+  - id: ListUserSettings
+    intent: List user settings
+    question: Which user settings have I created?
+  - id: GetUserSettings
+    intent: Get a web portal's user settings
+    question: What copy and paste settings does a web portal's user settings bundle have?
+  - id: UpdateUserSettings
+    intent: Update user settings
+    question: How do I let web portal users copy text into their local clipboard?
+  - id: DeleteUserSettings
+    intent: Delete user settings
+    question: How do I remove a user settings bundle I no longer use?
+  phrasing_ops: 7
   slug: amazon-workspaces-web-user-settings-api
 - baseURL: https://workspaces-web.amazonaws.com
   baseurl_source: declared
   description: The Workspaces Web Dataprotectionsettings API from Amazon WorkSpaces Web — 3 operation(s) for workspaces web dataprotectionsettings.
   name: Amazon WorkSpaces Web Workspaces Web Dataprotectionsettings API
+  phrasing_intents:
+  - id: CreateDataProtectionSettings
+    intent: Create data protection settings
+    question: How do I create a new data protection settings resource for a portal?
+  - id: ListDataProtectionSettings
+    intent: List data protection settings
+    question: What data protection settings are available for my WorkSpaces Web portals?
+  - id: GetDataProtectionSettings
+    intent: Get a data protection settings resource
+    question: What inline redaction and data protection settings are applied to my web portal?
+  - id: UpdateDataProtectionSettings
+    intent: Update data protection settings
+    question: How do I change the inline redaction configuration on existing data protection settings?
+  - id: DeleteDataProtectionSettings
+    intent: Delete data protection settings
+    question: How do I permanently remove a data protection settings resource?
+  - id: AssociateDataProtectionSettings
+    intent: Apply data protection settings to a portal
+    question: How do I turn on inline redaction for users of a web portal?
+  - id: DisassociateDataProtectionSettings
+    intent: Remove data protection settings from a portal
+    question: How do I stop inline redaction on a portal?
+  phrasing_ops: 7
   slug: amazon-workspaces-web-dataprotectionsettings-api
 - baseURL: https://workspaces-web.amazonaws.com
   baseurl_source: declared
   description: The Workspaces Web Operations API from Amazon WorkSpaces Web — 3 operation(s) for workspaces web operations.
   name: Amazon WorkSpaces Web Workspaces Web Operations API
+  phrasing_intents:
+  - id: AssociateSessionLogger
+    intent: Attach a session logger to a portal
+    question: How do I start logging sessions for my web portal?
+  - id: DisassociateSessionLogger
+    intent: Stop logging sessions on a portal
+    question: Can I stop recording browser sessions on a web portal?
+  - id: GetTrustStoreCertificate
+    intent: Get one certificate from a trust store
+    question: What does one certificate in a web portal trust store look like?
+  - id: ListTrustStoreCertificates
+    intent: List certificates in a trust store
+    question: Which certificates are trusted in a web portal's trust store?
+  phrasing_ops: 4
   slug: amazon-workspaces-web-operations-api
 - baseURL: https://workspaces-web.amazonaws.com
   baseurl_source: declared
   description: The Workspaces Web Sessionloggers API from Amazon WorkSpaces Web — 2 operation(s) for workspaces web sessionloggers.
   name: Amazon WorkSpaces Web Workspaces Web Sessionloggers API
+  phrasing_intents:
+  - id: AssociateSessionLogger
+    intent: Attach a session logger to a portal
+    question: How do I record user sessions in a web portal?
+  - id: DisassociateSessionLogger
+    intent: Detach a session logger from a portal
+    question: Can I stop a portal from sending sessions to a logger?
+  - id: CreateSessionLogger
+    intent: Create a session logger
+    question: How do I start recording sessions with a new session logger?
+  - id: ListSessionLoggers
+    intent: List session logger resources
+    question: Which session logger resources are available?
+  - id: GetSessionLogger
+    intent: Get a session logger's details
+    question: What are the configuration settings of a session logger?
+  - id: UpdateSessionLogger
+    intent: Update a session logger
+    question: Can I change the log configuration of a session logger?
+  - id: DeleteSessionLogger
+    intent: Delete a session logger
+    question: Is it possible to permanently remove a session logger?
+  phrasing_ops: 7
   slug: amazon-workspaces-web-sessionloggers-api
 - baseURL: https://workspaces-web.amazonaws.com
   baseurl_source: declared
   description: The Workspaces Web Sessions API from Amazon WorkSpaces Web — 2 operation(s) for workspaces web sessions.
   name: Amazon WorkSpaces Web Workspaces Web Sessions API
+  phrasing_intents:
+  - id: ExpireSession
+    intent: End a secure browser session
+    question: How do I end a user's active secure browser session?
+  - id: GetSession
+    intent: Get a secure browser session
+    question: What are the details of one secure browser session?
+  - id: ListSessions
+    intent: List secure browser sessions
+    question: Which secure browser sessions are active on a portal?
+  phrasing_ops: 3
   slug: amazon-workspaces-web-sessions-api
 artifact_total: 600
 collections:
@@ -2102,7 +2330,7 @@ plans:
 - name: Amazon WorkSpaces Web Price Estimates
   plan_count: 0
   slug: amazon-workspaces-web-price-estimates
-random_paper: 12
+random_paper: 16
 rate_limits:
 - limit_count: 5
   name: Amazon WorkSpaces Web Rate Limits
@@ -2145,7 +2373,7 @@ rules:
   slug: amazon-workspaces-web-spectral-rules
 score:
   band: exemplar
-  composite: 77.8
+  composite: 78.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -2160,22 +2388,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 75.46
+    base: 75.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 77.79
+    uncapped: 77.97
   coverage:
-    artifact_dirs: 45
+    artifact_dirs: 46
     catalog_earned: 87.0
     catalog_earned_first_party: 12.0
     catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 89.4
     contract_governance: 31.8
-    contract_quality: 85.1
-    developer_ergonomics: 79.8
+    contract_quality: 85.5
+    developer_ergonomics: 80.2
     discoverability: 91.1
     operational_transparency: 57.1
   jurisdiction:
@@ -2190,8 +2418,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 93.3
-      total: 15
+      marker_coverage: 100.0
+      total: 14
     mcp: derived
   regulatory:
     applies: true
@@ -2199,8 +2427,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

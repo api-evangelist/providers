@@ -15,38 +15,39 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: documented
-    event_surface_described: false
-    idempotency: false
+    error_semantics: verified
+    event_surface_described: verified
+    idempotency: verified
     markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
-    pagination_ratio: false
+    oss_agent_tooling: na
+    pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.4
-  scored_at: '2026-11-28'
+  score: 67.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -54,7 +55,7 @@ agentic_access:
   operation_count: 12
   slug: openrouter-agentic-access
   summary_line: 12 operations · 5 acting
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://openrouter.ai/api/v1
   baseurl_source: declared
@@ -135,6 +136,191 @@ apis:
   slug: openrouter-providers-api
 - baseURL: https://openrouter.ai/api/v1
   baseurl_source: declared
+  description: Alpha feature endpoints for Decisions requests
+  name: OpenRouter Alpha.decisions API
+  slug: openrouter-alpha-decisions-api
+- baseURL: https://openrouter.ai/api/v1
+  baseurl_source: declared
+  description: Alpha feature endpoints for Extractions requests
+  name: OpenRouter Alpha.extractions API
+  slug: openrouter-alpha-extractions-api
+- baseURL: https://openrouter.ai/api/v1
+  baseurl_source: declared
+  description: Analytics and usage endpoints
+  name: OpenRouter Analytics API
+  slug: openrouter-analytics-api
+- baseURL: https://openrouter.ai/api/v1
+  baseurl_source: declared
+  description: Anthropic Messages endpoints
+  name: OpenRouter Anthropic Messages API
+  slug: openrouter-anthropic-messages-api
+- baseURL: https://openrouter.ai/api/v1
+  baseurl_source: declared
+  description: API key management endpoints
+  name: OpenRouter API Keys API
+  slug: openrouter-api-keys-api
+- baseURL: https://openrouter.ai/api/v1
+  baseurl_source: declared
+  description: Submit, list, poll, cancel, and delete asynchronous batches of inference requests. See https://openrouter.ai/docs/batch-quickstart.
+  name: OpenRouter Batch API
+  slug: openrouter-batch-api
+- baseURL: https://openrouter.ai/api/v1
+  baseurl_source: declared
+  description: Benchmarks endpoints
+  name: OpenRouter Benchmarks API
+  slug: openrouter-benchmarks-api
+- baseURL: https://openrouter.ai/api/v1
+  baseurl_source: declared
+  description: Deprecated alias of responses. Use responses instead; scheduled for removal (sunset date TBD).
+  name: OpenRouter Beta.responses API
+  slug: openrouter-beta-responses-api
+- baseURL: https://openrouter.ai/api/v1
+  baseurl_source: declared
+  description: BYOK endpoints
+  name: OpenRouter BYOK API
+  slug: openrouter-byok-api
+- baseURL: https://openrouter.ai/api/v1
+  baseurl_source: declared
+  description: Task classification market-share endpoints
+  name: OpenRouter Classifications API
+  slug: openrouter-classifications-api
+- baseURL: https://openrouter.ai/api/v1
+  baseurl_source: declared
+  description: Containers endpoints
+  name: OpenRouter Containers API
+  slug: openrouter-containers-api
+- baseURL: https://openrouter.ai/api/v1
+  baseurl_source: declared
+  description: 'Public OpenRouter usage datasets. Data returned by these endpoints is licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/): reuse and republish it, including commercially, with attr'
+  name: OpenRouter Datasets API
+  slug: openrouter-datasets-api
+- baseURL: https://openrouter.ai/api/v1
+  baseurl_source: declared
+  description: Text embedding endpoints
+  name: OpenRouter Embeddings API
+  slug: openrouter-embeddings-api
+- baseURL: https://openrouter.ai/api/v1
+  baseurl_source: declared
+  description: Deprecated alias of externalUsers. Use externalUsers instead; scheduled for removal (sunset date TBD).
+  name: OpenRouter End Users API
+  slug: openrouter-end-users-api
+- baseURL: https://openrouter.ai/api/v1
+  baseurl_source: declared
+  description: Endpoint information
+  name: OpenRouter Endpoints API
+  slug: openrouter-endpoints-api
+- baseURL: https://openrouter.ai/api/v1
+  baseurl_source: declared
+  description: External Users endpoints
+  name: OpenRouter External Users API
+  slug: openrouter-external-users-api
+- baseURL: https://openrouter.ai/api/v1
+  baseurl_source: declared
+  description: Files endpoints
+  name: OpenRouter Files API
+  slug: openrouter-files-api
+- baseURL: https://openrouter.ai/api/v1
+  baseurl_source: declared
+  description: Generation history endpoints
+  name: OpenRouter Generations API
+  slug: openrouter-generations-api
+- baseURL: https://openrouter.ai/api/v1
+  baseurl_source: declared
+  description: Guardrail Policies endpoints
+  name: OpenRouter Guardrail Policies API
+  slug: openrouter-guardrail-policies-api
+- baseURL: https://openrouter.ai/api/v1
+  baseurl_source: declared
+  description: Guardrails endpoints
+  name: OpenRouter Guardrails API
+  slug: openrouter-guardrails-api
+- baseURL: https://openrouter.ai/api/v1
+  baseurl_source: declared
+  description: Images endpoints
+  name: OpenRouter Images API
+  slug: openrouter-images-api
+- baseURL: https://openrouter.ai/api/v1
+  baseurl_source: declared
+  description: OAuth authentication endpoints
+  name: OpenRouter OAuth API
+  slug: openrouter-oauth-api
+- baseURL: https://openrouter.ai/api/v1
+  baseurl_source: declared
+  description: Observability endpoints
+  name: OpenRouter Observability API
+  slug: openrouter-observability-api
+- baseURL: https://openrouter.ai/api/v1
+  baseurl_source: declared
+  description: Organization endpoints
+  name: OpenRouter Organization API
+  slug: openrouter-organization-api
+- baseURL: https://openrouter.ai/api/v1
+  baseurl_source: declared
+  description: Presets endpoints
+  name: OpenRouter Presets API
+  slug: openrouter-presets-api
+- baseURL: https://openrouter.ai/api/v1
+  baseurl_source: declared
+  description: Private Endpoints endpoints
+  name: OpenRouter Private Endpoints API
+  slug: openrouter-private-endpoints-api
+- baseURL: https://openrouter.ai/api/v1
+  baseurl_source: declared
+  description: Private Providers endpoints
+  name: OpenRouter Private Providers API
+  slug: openrouter-private-providers-api
+- baseURL: https://openrouter.ai/api/v1
+  baseurl_source: declared
+  description: Rerank endpoints
+  name: OpenRouter Rerank API
+  slug: openrouter-rerank-api
+- baseURL: https://openrouter.ai/api/v1
+  baseurl_source: declared
+  description: OpenAI-compatible Responses API endpoints
+  name: OpenRouter Responses API
+  slug: openrouter-responses-api
+- baseURL: https://openrouter.ai/api/v1
+  baseurl_source: declared
+  description: Management endpoints for SCIM group-to-workspace mappings, authenticated with a management key. These are not the SCIM 2.0 connector endpoints for your identity provider. In your identity provider, en
+  name: OpenRouter SCIM API
+  slug: openrouter-scim-api
+- baseURL: https://openrouter.ai/api/v1
+  baseurl_source: declared
+  description: Speech-to-text endpoints
+  name: OpenRouter STT API
+  slug: openrouter-stt-api
+- baseURL: https://openrouter.ai/api/v1
+  baseurl_source: declared
+  description: System One endpoints for models such as Jev, compatible with the TypeSafe SDKs. See https://openrouter.ai/docs/guides/community/typesafe-sdk.
+  name: OpenRouter System One API
+  slug: openrouter-systemone-api
+- baseURL: https://openrouter.ai/api/v1
+  baseurl_source: declared
+  description: 'The catalog of server tools OpenRouter runs on behalf of a model: accepted `tools[].type` spellings per API format, engines and pricing, and which endpoints run each tool natively. See https://openrou'
+  name: OpenRouter Tools API
+  slug: openrouter-tools-api
+- baseURL: https://openrouter.ai/api/v1
+  baseurl_source: declared
+  description: Text-to-speech endpoints
+  name: OpenRouter TTS API
+  slug: openrouter-tts-api
+- baseURL: https://openrouter.ai/api/v1
+  baseurl_source: declared
+  description: Store host-bound secrets for a workspace or for one intern. Scope is selected by the API key. Responses return metadata only, never secret values. See https://openrouter.ai/docs/guides/ori/vault.
+  name: OpenRouter Vault API
+  slug: openrouter-vault-api
+- baseURL: https://openrouter.ai/api/v1
+  baseurl_source: declared
+  description: Video Generation endpoints
+  name: OpenRouter Video Generation API
+  slug: openrouter-video-generation-api
+- baseURL: https://openrouter.ai/api/v1
+  baseurl_source: declared
+  description: Workspaces endpoints
+  name: OpenRouter Workspaces API
+  slug: openrouter-workspaces-api
+- baseURL: https://openrouter.ai/api/v1
+  baseurl_source: declared
   description: Chat completion endpoints (OpenAI-compatible).
   name: OpenRouter Chat Completions API
   phrasing_intents:
@@ -143,7 +329,11 @@ apis:
     question: How do I get a model to reply to a chat conversation?
   phrasing_ops: 1
   slug: openrouter-chat-completions-api
-artifact_total: 55
+artifact_total: 98
+asyncapis:
+- description: ''
+  name: Openrouter Webhooks
+  slug: openrouter-webhooks
 collections:
 - collection_type: postman
   name: OpenRouter Chat API
@@ -191,6 +381,151 @@ collections:
   name: OpenRouter API
   slug: open-openrouter
 common:
+- group: operate
+  href: https://artifacts.apis.io/openrouter/rate-limits/openrouter-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/openrouter-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/openrouter/rules/openrouter-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/openrouter-rules.yml
+- group: design
+  href: https://artifacts.apis.io/openrouter/rules/openrouter-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/openrouter-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/openrouter/json-ld/openrouter-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/openrouter-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/openrouter/vocabulary/openrouter-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/openrouter-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/openrouter/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/openrouter/asyncapi/openrouter-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/openrouter-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/openrouter/data-model/openrouter-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/openrouter-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/openrouter/changelog/openrouter-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/openrouter-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/openrouter/conventions/openrouter-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/openrouter-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/openrouter/conventions/openrouter-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/openrouter-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://trust.openrouter.ai/
+- group: auth
+  href: https://artifacts.apis.io/openrouter/security/openrouter-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/openrouter-vulnerability-disclosure.yml
+- group: operate
+  href: https://artifacts.apis.io/openrouter/lifecycle/openrouter-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/openrouter-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/openrouter/lifecycle/openrouter-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/openrouter-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/openrouter/errors/openrouter-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/openrouter-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/openrouter/conformance/openrouter-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/openrouter-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/openrouter/overlays/openrouter-chat-completions-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/openrouter-chat-completions-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/openrouter/llms/openrouter-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/openrouter-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/openrouter/mcp/openrouter-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/openrouter-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/openrouter/well-known/openrouter-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/openrouter-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/openrouter/hosts/openrouter-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/openrouter-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/openrouter/integrations/openrouter-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/openrouter-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/openrouter/vendors/openrouter-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/openrouter-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/openrouter/packages/openrouter-packages.yml
+  title: ''
+  type: Packages
+  url: packages/openrouter-packages.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://openrouter.ai/benchmarks/media/memes
+- group: start
+  title: ''
+  type: Login
+  url: https://openrouter.ai/sign-in
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://openrouter.ai/docs/guides/ori/changelog
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://openrouter.ai/docs/api_reference/overview
+- group: auth
+  href: https://artifacts.apis.io/openrouter/security/openrouter-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/openrouter-vulnerability-disclosure.yml
 - group: other
   href: https://artifacts.apis.io/openrouter/capabilities/openrouter-capability-edges.yml
   title: ''
@@ -411,6 +746,26 @@ common:
   title: ''
   type: DataLicense
   url: data-license/openrouter-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/openrouterteam/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/openrouterteam/typescript-agent
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/openrouterteam/go-agent
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/openrouterteam/python-agent
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/openrouterteam/benchmark-harness
 created: '2025-08-19T00:00:00.000Z'
 description: OpenRouter is an API platform that provides unified access to multiple AI language models through a single interface. OpenRouter acts as a "router" or gateway that lets developers and applications access dozens of different AI models from various providers through one standardized API, rather than having to integrate with each provider separately.
 features:
@@ -476,13 +831,13 @@ modified: '2026-05-19'
 name: OpenRouter
 nav: Providers
 network: true
-overview: 'OpenRouter publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Completions API, Credits API, Generation API, and 4 more. Tagged areas include Artificial Intelligence, Gateways, LLM, and Router.
+overview: 'OpenRouter publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 44 APIs, including Completions API, Credits API, Generation API, and 41 more. Tagged areas include Artificial Intelligence, Gateways, LLM, Router, and AI Platform.
 
 
-  The OpenRouter catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The OpenRouter catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  OpenRouter''s developer surface includes authentication, getting-started guide, FAQ, pricing, developer portal, documentation, support, and 45 more developer resources.'
+  OpenRouter''s developer surface includes changelog, API reference, authentication, getting-started guide, FAQ, pricing, developer portal, and 80 more developer resources.'
 plans:
 - name: OpenRouter Plans Pricing
   plan_count: 15
@@ -504,62 +859,76 @@ rules:
     info: 1
     warn: 4
   slug: openrouter-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 117
+  extends:
+  - spectral:oas
+  name: OpenRouter API Rules
+  rule_count: 76
+  severity_counts:
+    error: 50
+    hint: 0
+    info: 7
+    warn: 19
+  slug: openrouter-rules
 score:
-  band: strong
-  composite: 56.7
+  band: exemplar
+  composite: 75.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.01
+      contribution: 2.64
       facet: regulatory
       mean: 15.1
-      score: 21.8
+      score: 32.7
       weight: 0.15
     - against: peer mean
-      contribution: -0.71
+      contribution: 1.51
       facet: upsert
       mean: 7.06
-      score: 0.0
+      score: 22.2
       weight: 0.1
-    base: 56.38
+    base: 71.69
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.68
+    uncapped: 75.84
   coverage:
-    artifact_dirs: 36
-    catalog_earned: 66.7
+    artifact_dirs: 49
+    catalog_earned: 77.4
     catalog_earned_first_party: 12.0
-    catalog_gap: 48.4
+    catalog_gap: 37.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 19.1
   facets:
-    access_clarity: 78.7
-    contract_governance: 9.8
-    contract_quality: 68.4
-    developer_ergonomics: 58.3
-    discoverability: 66.7
-    operational_transparency: 31.0
+    access_clarity: 95.7
+    contract_governance: 31.8
+    contract_quality: 75.8
+    developer_ergonomics: 65.7
+    discoverability: 76.7
+    operational_transparency: 69.0
   previous_composite: 56.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 7
+      total: 44
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 32.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
-    score: 0.0
+    score: 22.2
 screenshot: https://apis.io/screenshots/openrouter/openrouter-2026-06-20T191028.png
 security:
 - kind: authentication
@@ -570,15 +939,31 @@ security:
   name: OpenRouter Domain Security
   slug: openrouter-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: OpenRouter Vulnerability Disclosure
+  slug: openrouter-vulnerability-disclosure
+  summary_line: security.txt · contact published
 - kind: trust-center
   name: OpenRouter Trust Center
   slug: openrouter-trust-center
   summary_line: SOC 2
+skill_count: 3
+skills:
+- name: openrouter-analytics-query
+  slug: openrouter-analytics-query
+- name: openrouter-files-manage
+  slug: openrouter-files-manage
+- name: openrouter-generations-feedback
+  slug: openrouter-generations-feedback
 slug: openrouter
 tags:
 - Artificial Intelligence
 - Gateways
 - LLM
 - Router
+- AI Platform
+- Multi‑Model API
+- Developer Tools
+- Data Guardrails - Artificial Intelligence - Gateways - LLM - Router
 website: https://openrouter.ai/
 ---

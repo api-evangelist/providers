@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 30.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -218,7 +220,7 @@ plans:
 - name: Fumadocs Plans Pricing
   plan_count: 1
   slug: fumadocs-plans-pricing
-random_paper: 18
+random_paper: 10
 rate_limits:
 - limit_count: 1
   name: Fumadocs Rate Limits
@@ -252,9 +254,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 27.29
+    base: 27.23
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.05
+    uncapped: 24.99
   coverage:
     artifact_dirs: 17
     catalog_earned: 44.7
@@ -267,7 +269,7 @@ score:
     access_clarity: 6.4
     contract_governance: 9.8
     contract_quality: 62.7
-    developer_ergonomics: 11.9
+    developer_ergonomics: 11.6
     discoverability: 55.4
     operational_transparency: 9.5
   previous_composite: 25.0
@@ -284,8 +286,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 4.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

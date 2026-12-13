@@ -4,6 +4,6 @@ layout: provider
 name: standard-operating-procedures
 nav: Providers
 network: true
-random_paper: 2
+random_paper: 24
 slug: standard-operating-procedures
 ---

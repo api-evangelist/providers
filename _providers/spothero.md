@@ -19,12 +19,13 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
-    agentic_commerce: false
-    auth_clarity: bearer
+    agentic_commerce: self
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
@@ -37,16 +38,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
-    unattended_agent_grants: na
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.8
-  scored_at: '2026-11-28'
+  score: 57.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -118,7 +120,7 @@ apis:
     question: Where is parking available near a given address or coordinates?
   phrasing_ops: 1
   slug: spothero-search-api
-artifact_total: 33
+artifact_total: 39
 collections:
 - collection_type: postman
   name: SpotHero Parking Availability API
@@ -154,6 +156,78 @@ collections:
   name: SpotHero Parking Availability Search API
   slug: open-spothero-search-api
 common:
+- group: design
+  href: https://artifacts.apis.io/spothero/rules/spothero-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/spothero-rules.yml
+- group: design
+  href: https://artifacts.apis.io/spothero/rules/spothero-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/spothero-jsonschema-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/spothero/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/spothero/data-model/spothero-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/spothero-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/spothero/errors/spothero-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/spothero-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/spothero/conformance/spothero-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/spothero-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/spothero/overlays/spothero-availability-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/spothero-availability-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/spothero/mcp/spothero-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/spothero-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/spothero/well-known/spothero-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/spothero-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/spothero/hosts/spothero-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/spothero-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/spothero/integrations/spothero-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/spothero-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/spothero/vendors/spothero-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/spothero-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://spothero.com/press
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://api.spothero.com/v2/docs/api/overview
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/spothero
 - group: commercial
   href: https://artifacts.apis.io/spothero/plans/spothero-plans-pricing.yml
   title: ''
@@ -201,22 +275,10 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/spothero
-- group: docs
-  title: ''
-  type: Documentation
-  url: https://spothero.com/developers
 - group: start
   title: ''
   type: DeveloperPortal
   url: https://api.spothero.com/v2/docs
-- group: commercial
-  title: ''
-  type: TermsOfService
-  url: https://spothero.com/terms
-- group: commercial
-  title: ''
-  type: PrivacyPolicy
-  url: https://spothero.com/privacy
 - group: company
   title: ''
   type: Website
@@ -283,12 +345,27 @@ finops:
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/spothero.png
 json_schemas:
+- name: Availability
+  property_count: 5
+  slug: spothero-availability
 - name: SpotHero Facility
   property_count: 15
   slug: spothero-facility
+- name: RateList
+  property_count: 2
+  slug: spothero-rate-list
+- name: ReservationList
+  property_count: 4
+  slug: spothero-reservation-list
+- name: ReservationRequest
+  property_count: 7
+  slug: spothero-reservation-request
 - name: SpotHero Reservation
   property_count: 15
   slug: spothero-reservation
+- name: SearchResults
+  property_count: 4
+  slug: spothero-search-results
 json_structures:
 - name: SpotHero Facility Structure
   property_count: 0
@@ -316,12 +393,12 @@ overview: 'SpotHero publishes 1 API contract, indexed on the [APIs.io](https://a
   The SpotHero catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  SpotHero''s developer surface includes authentication, documentation, engineering blog, and 21 more developer resources.'
+  SpotHero''s developer surface includes getting-started guide, authentication, engineering blog, and 33 more developer resources.'
 plans:
 - name: SpotHero Plans Pricing
   plan_count: 3
   slug: spothero-plans-pricing
-random_paper: 0
+random_paper: 16
 rate_limits:
 - limit_count: 5
   name: SpotHero Rate Limits
@@ -352,7 +429,7 @@ rules:
   slug: spothero-rules
 score:
   band: thin
-  composite: 32.7
+  composite: 35.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -367,41 +444,43 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 34.01
+    base: 36.63
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.66
+    uncapped: 35.28
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 60.0
+    artifact_dirs: 33
+    catalog_earned: 69.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 55.0
+    catalog_gap: 46.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.6
   facets:
     access_clarity: 6.4
-    contract_governance: 27.3
-    contract_quality: 64.3
-    developer_ergonomics: 25.0
-    discoverability: 68.3
+    contract_governance: 31.8
+    contract_quality: 71.0
+    developer_ergonomics: 26.2
+    discoverability: 70.0
     operational_transparency: 11.9
   previous_composite: 32.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 5
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -416,6 +495,10 @@ security:
   name: SpotHero Domain Security
   slug: spothero-domain-security
   summary_line: TLSv1.3 · DMARC
+skill_count: 1
+skills:
+- name: spothero-create-reservation
+  slug: spothero-create-reservation
 slug: spothero
 tags:
 - Parking

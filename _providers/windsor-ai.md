@@ -1,0 +1,227 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: served
+    cli: na
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: true
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: true
+  schema_version: '0.2'
+  score: 18.7
+  scored_at: '2026-12-12'
+api_count: 1
+apis:
+- description: API for Windsor.ai data integration platform, documented at the reference page.
+  name: Windsor.ai API
+  slug: windsorai-api
+artifact_total: 3
+common:
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://windsor.ai/security
+- group: agent
+  href: https://artifacts.apis.io/windsor-ai/llms/windsor-ai-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/windsor-ai-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/windsor-ai/well-known/windsor-ai-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/windsor-ai-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/windsor-ai/hosts/windsor-ai-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/windsor-ai-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/windsor-ai/vendors/windsor-ai-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/windsor-ai-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/windsor-ai/packages/windsor-ai-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/windsor-ai-packages.yml
+- group: build
+  href: https://artifacts.apis.io/windsor-ai/packages/windsor-ai-packages.yml
+  title: ''
+  type: Packages
+  url: packages/windsor-ai-packages.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.windsor.ai/
+- group: start
+  title: ''
+  type: Login
+  url: https://onboard.windsor.ai/login
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/windsor-ai
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.windsor.ai/getting-started/quickstart
+- group: auth
+  href: https://artifacts.apis.io/windsor-ai/security/windsor-ai-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/windsor-ai-trust-center.yml
+- group: auth
+  href: https://artifacts.apis.io/windsor-ai/security/windsor-ai-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/windsor-ai-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://windsor.ai/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://windsor.ai/documentation/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://windsor.ai/api-documentation/
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://windsor.ai/pricing/
+- group: company
+  title: ''
+  type: Blog
+  url: https://windsor.ai/blog/
+- group: operate
+  title: ''
+  type: Support
+  url: https://windsor.ai/contact-us/
+coverage:
+  checked: '2026-11-28'
+  detail: Documentation is HTML only and no OpenAPI/GraphQL/AsyncAPI spec was found.
+  evidence:
+  - status: 200
+    url: https://docs.windsor.ai/reference/
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-11-28'
+description: Windsor.ai provides a no‑code data integration platform that connects over 375 business applications to BI tools, data warehouses, spreadsheets and AI chat interfaces. Users can automate ETL pipelines, schedule refreshes, and leverage AI‑driven insights without writing code. The service offers free and paid plans, supports destinations like Google Data Studio, BigQuery, Google Sheets, and AI models such as Claude and ChatGPT, and emphasizes secure, reliable connectors for marketing, sales and analytics data.
+image: https://windsor.ai/wp-content/uploads/2025/10/windsor-homepage-cover-2.jpg
+layout: provider
+modified: '2026-11-28'
+name: Windsor.ai
+nav: Providers
+network: true
+overview: 'Windsor.ai is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Data Integration, ETL, Analytics, AI Insights, and Marketing Data.
+
+
+  Windsor.ai''s developer surface includes getting-started guide, documentation, API reference, pricing, engineering blog, support, and 13 more developer resources.'
+random_paper: 13
+score:
+  band: emerging
+  composite: 16.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    base: 17.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.5
+  coverage:
+    artifact_dirs: 10
+    catalog_earned: 32.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 83.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: -6.7
+  facets:
+    access_clarity: 17.0
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 27.9
+    discoverability: 64.3
+    operational_transparency: 19.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 23.2
+  provenance:
+    mcp: unknown
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 5.9
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Windsor.ai Domain Security
+  slug: windsor-ai-domain-security
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+- kind: trust-center
+  name: Windsor.ai Trust Center
+  slug: windsor-ai-trust-center
+  summary_line: SOC 2, GDPR
+slug: windsor-ai
+tags:
+- Data Integration
+- ETL
+- Analytics
+- AI Insights
+- Marketing Data
+- No-Code
+website: https://windsor.ai/
+---

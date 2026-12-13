@@ -1,0 +1,158 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    cli: na
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 0.0
+  scored_at: '2026-12-12'
+api_count: 0
+artifact_total: 1
+common:
+- group: other
+  href: https://artifacts.apis.io/hysata/hosts/hysata-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/hysata-hosts.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://hysata.com/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://hysata.com/privacy-policy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://hysata.com/news/monique-conheady-joins-hysata-board/
+- group: auth
+  href: https://artifacts.apis.io/hysata/security/hysata-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/hysata-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://hysata.com
+coverage:
+  checked: '2026-12-04'
+  detail: No machine‑readable API specification (OpenAPI/AsyncAPI/GraphQL) was found on the provider's site.
+  evidence:
+  - status: 200
+    url: https://hysata.com
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-12-04'
+description: Hysata manufactures high‑efficiency electrolysers for green hydrogen production, targeting a 95% system efficiency to dramatically lower the levelised cost of hydrogen. Based in Port Kembla, Australia, the company delivers turn‑key, modular solutions that simplify balance‑of‑plant and enable mass‑manufacturing at gigawatt scale. Backed by global investors and strategic partners, Hysata aims to accelerate the world’s shift away from fossil fuels by providing reliable, low‑cost green hydrogen for hard‑to‑abate sectors such as steel, chemicals, heavy transport and high‑grade heat.
+layout: provider
+modified: '2026-12-04'
+name: Hysata
+nav: Providers
+network: true
+overview: Hysata is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Energy, Green Hydrogen, Electrolysers, Manufacturing, and Australia.
+random_paper: 6
+score:
+  band: minimal
+  composite: 7.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.99
+      facet: regulatory
+      mean: 13.2
+      score: 6.6
+      weight: 0.15
+    base: 8.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 7.05
+  coverage:
+    artifact_dirs: 9
+    catalog_earned: 25.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 90.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 17.0
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 0.0
+    discoverability: 46.4
+    operational_transparency: 0.0
+  jurisdiction:
+    basis: provider tags (build_countries.py / build_regions.py)
+    countries:
+    - australia
+    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+    regions:
+    - anz
+  previous_composite: 7.0
+  provenance:
+    mcp: unknown
+  regulatory:
+    applies: true
+    matched_via: tags
+    regime: Energy & Utilities
+    regime_id: energy_utilities
+    score: 6.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+screenshot: https://apis.io/screenshots/hysata/hysata-2026-12-08T215705.png
+security:
+- kind: domain-security
+  name: Hysata Domain Security
+  slug: hysata-domain-security
+  summary_line: DMARC
+slug: hysata
+tags:
+- Energy
+- Green Hydrogen
+- Electrolysers
+- Manufacturing
+- Australia
+website: https://hysata.com
+---

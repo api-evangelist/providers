@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 21.4
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'MEKU API as documented publicly: 3 operations. Contract generated from the documentation by API Evangelist (2026-11-18); not the provider''s own document.'
@@ -50,6 +52,11 @@ apis:
   slug: meku-farm-api
 artifact_total: 8
 common:
+- group: other
+  href: https://artifacts.apis.io/meku-farm/capabilities/meku-farm-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/meku-farm-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/meku-farm/plans/meku-farm-plans-pricing.yml
   title: ''
@@ -170,12 +177,12 @@ overview: 'MEKU is listed with 1 API on the [APIs.io](https://apis.io/) network.
   The MEKU catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  MEKU''s developer surface includes authentication, documentation, getting-started guide, and 17 more developer resources.'
+  MEKU''s developer surface includes authentication, documentation, getting-started guide, and 18 more developer resources.'
 plans:
 - name: MEKU Plans Pricing
   plan_count: 4
   slug: meku-farm-plans-pricing
-random_paper: 17
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 76
@@ -191,7 +198,7 @@ rules:
   slug: meku-farm-rules
 score:
   band: thin
-  composite: 31.4
+  composite: 31.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -200,22 +207,22 @@ score:
       mean: 19.5
       score: 21.4
       weight: 0.15
-    base: 31.11
+    base: 30.97
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.4
+    uncapped: 31.26
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 23
     catalog_earned: 63.8
     catalog_earned_first_party: 12.0
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: -0.1
   facets:
     access_clarity: 48.9
     contract_governance: 22.0
     contract_quality: 22.4
-    developer_ergonomics: 33.3
+    developer_ergonomics: 32.6
     discoverability: 64.3
     operational_transparency: 0.0
   needs_work:
@@ -224,7 +231,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 32.4
+  previous_composite: 31.4
   provenance:
     conformance: derived
     contracts:
@@ -239,13 +246,14 @@ score:
     regime: Payments
     regime_id: payments
     score: 21.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/meku-farm/meku-farm-2026-12-08T230654.png
 security:
 - kind: authentication
   name: MEKU Authentication

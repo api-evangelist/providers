@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.2
-  scored_at: '2026-11-28'
+  score: 34.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 22
   human_in_the_loop: 0
@@ -57,46 +59,199 @@ apis:
   baseurl_source: spec
   description: The Auth API from OpenADR Alliance — 2 operation(s) for auth.
   name: OpenADR Alliance Auth API
+  phrasing_intents:
+  - id: fetchToken
+    intent: Get an access token from headers
+    question: How do I exchange a client ID and secret for an access token in a header request?
+  - id: postAuthToken
+    intent: Get an access token from a POST body
+    question: Can I post client credentials and a grant type to get an OAuth2 access token?
+  - id: getAuthServerInfo
+    intent: Get the token endpoint URL
+    question: Where is the token endpoint for the OpenADR authorization server?
+  phrasing_ops: 3
   slug: openadr-alliance-auth-api
 - baseURL: http://localhost:8081/openadr3
   baseurl_source: spec
   description: The events API from OpenADR Alliance — 2 operation(s) for events.
   name: OpenADR Alliance Events API
+  phrasing_intents:
+  - id: searchAllEvents
+    intent: List all events
+    question: What events are known to the OpenADR server?
+  - id: createEvent
+    intent: Create an OADR event
+    question: How do I send an OADR notification event with an interval?
+  - id: searchEventsByID
+    intent: Get an event
+    question: How do I fetch one event by its ID?
+  - id: updateEvent
+    intent: Update an event
+    question: How do I change the intervals on an existing event?
+  - id: deleteEvent
+    intent: Delete an event
+    question: How do I delete an event?
+  phrasing_ops: 5
   slug: openadr-alliance-events-api
 - baseURL: https://virtserver.swaggerhub.com/OPENADR3_1/openADR3.1.0/1.0.0
   baseurl_source: spec
   description: The MQTT_notifier API from OpenADR Alliance — 12 operation(s) for mqtt_notifier.
   name: OpenADR Alliance MQTT Notifier API
+  phrasing_intents:
+  - id: listAllMqttNotifierTopicsPrograms
+    intent: List MQTT topics for program operations
+    question: Which MQTT topics does the notifier use to publish program operations?
+  - id: listAllMqttNotifierTopicsProgram
+    intent: List MQTT topics for one program
+    question: What MQTT topics does the notifier use for a specific program?
+  - id: listAllMqttNotifierTopicsEvents
+    intent: List MQTT topics for all events
+    question: Which MQTT topics does the notifier use to publish events?
+  - id: listAllMqttNotifierTopicsProgramEvents
+    intent: List MQTT topics for events of one program
+    question: What MQTT topics does the notifier use for events of a single program?
+  - id: listAllMqttNotifierTopicsReports
+    intent: List MQTT topics for all reports
+    question: Which MQTT topics does the notifier use to publish reports?
+  - id: listAllMqttNotifierTopicsSubscriptions
+    intent: List MQTT topics for all subscriptions
+    question: Which MQTT topics does the notifier use to publish subscriptions?
+  - id: listAllMqttNotifierTopicsVens
+    intent: List MQTT topics for all VENs
+    question: Which MQTT topics does the notifier use to publish VEN operations?
+  - id: listAllMqttNotifierTopicsVen
+    intent: List MQTT topics for one VEN
+    question: What MQTT topics does the notifier use for a specific VEN?
+  phrasing_ops: 12
   slug: openadr-alliance-mqtt-notifier-api
 - baseURL: https://virtserver.swaggerhub.com/OPENADR3_1/openADR3.1.0/1.0.0
   baseurl_source: spec
   description: The notifiers API from OpenADR Alliance — 1 operation(s) for notifiers.
   name: OpenADR Alliance Notifiers API
+  phrasing_intents:
+  - id: listAllNotifiers
+    intent: List all notifier bindings
+    question: Which notifier bindings does the OpenADR server support?
+  phrasing_ops: 1
   slug: openadr-alliance-notifiers-api
 - baseURL: http://localhost:8081/openadr3
   baseurl_source: spec
   description: The programs API from OpenADR Alliance — 2 operation(s) for programs.
   name: OpenADR Alliance Programs API
+  phrasing_intents:
+  - id: searchAllPrograms
+    intent: List all programs
+    question: Which demand response programs are available on the server?
+  - id: createProgram
+    intent: Create a program
+    question: How do I add a new demand response program?
+  - id: searchProgramByProgramId
+    intent: Get a program
+    question: What are the details of one program?
+  - id: updateProgram
+    intent: Update a program
+    question: How do I change an existing program's details?
+  - id: deleteProgram
+    intent: Delete a program
+    question: How do I remove a program?
+  phrasing_ops: 5
   slug: openadr-alliance-programs-api
 - baseURL: http://localhost:8081/openadr3
   baseurl_source: spec
   description: The reports API from OpenADR Alliance — 2 operation(s) for reports.
   name: OpenADR Alliance Reports API
+  phrasing_intents:
+  - id: searchAllReports
+    intent: List all reports
+    question: Which reports exist in the OpenADR server?
+  - id: createReport
+    intent: Add a report
+    question: How do I submit a new report for an event?
+  - id: searchReportsByReportID
+    intent: Get a report by ID
+    question: How do I fetch one report by its ID?
+  - id: updateReport
+    intent: Update a report
+    question: How do I change an existing report?
+  - id: deleteReport
+    intent: Delete a report
+    question: How do I delete a report?
+  phrasing_ops: 5
   slug: openadr-alliance-reports-api
 - baseURL: https://virtserver.swaggerhub.com/OPENADR3_1/openADR3.1.0/1.0.0
   baseurl_source: spec
   description: The resources API from OpenADR Alliance — 2 operation(s) for resources.
   name: OpenADR Alliance Resources API
+  phrasing_intents:
+  - id: searchVenResources
+    intent: List a vendor's resources
+    question: Which resources are registered to a vendor?
+  - id: createResource
+    intent: Create a resource
+    question: How do I register a new resource with a vendor?
+  - id: searchVenResourceByID
+    intent: Get a vendor resource by ID
+    question: What are the details of one resource a vendor registered?
+  - id: updateVenResource
+    intent: Update a vendor resource
+    question: How do I change a resource a vendor already registered?
+  - id: deleteVenResource
+    intent: Delete a vendor resource
+    question: How do I remove a resource a vendor registered?
+  phrasing_ops: 5
   slug: openadr-alliance-resources-api
 - baseURL: http://localhost:8081/openadr3
   baseurl_source: spec
   description: The subscriptions API from OpenADR Alliance — 2 operation(s) for subscriptions.
   name: OpenADR Alliance Subscriptions API
+  phrasing_intents:
+  - id: searchSubscriptions
+    intent: List subscriptions
+    question: Which VENs are subscribed to a program?
+  - id: createSubscription
+    intent: Subscribe a client to program objects
+    question: How do I subscribe a VEN to notifications for a program?
+  - id: searchSubscriptionByID
+    intent: Get a subscription
+    question: What objects and operations is a given subscription watching?
+  - id: updateSubscription
+    intent: Change a subscription's objects or operations
+    question: Can I change which objects a subscription watches?
+  - id: deleteSubscription
+    intent: Delete a subscription
+    question: How do I stop a subscription I no longer need?
+  phrasing_ops: 5
   slug: openadr-alliance-subscriptions-api
 - baseURL: http://localhost:8081/openadr3
   baseurl_source: spec
   description: The vens API from OpenADR Alliance — 4 operation(s) for vens.
   name: OpenADR Alliance Vens API
+  phrasing_intents:
+  - id: searchVens
+    intent: List virtual energy nodes
+    question: Which virtual energy nodes (VENs) are registered in the OpenADR system?
+  - id: createVen
+    intent: Register a virtual energy node
+    question: How do I register a new VEN for demand response?
+  - id: searchVenByID
+    intent: Get a virtual energy node
+    question: What name and attributes does a particular VEN have?
+  - id: updateVen
+    intent: Update a virtual energy node
+    question: How do I rename an existing VEN or change its attributes?
+  - id: deleteVen
+    intent: Delete a virtual energy node
+    question: How do I remove a VEN from the system?
+  - id: searchVenResources
+    intent: List resources of a VEN
+    question: What devices or systems are attached to a VEN?
+  - id: createResource
+    intent: Add a resource to a VEN
+    question: How do I add a device or system as a resource to a VEN?
+  - id: searchVenResourceByID
+    intent: Get a resource of a VEN
+    question: What attributes does one resource of a VEN have?
+  phrasing_ops: 10
   slug: openadr-alliance-vens-api
 arazzos:
 - description: 'BL/VTN-side flow against an OpenADR 3.1.1 VTN: authenticate with the client-credentials grant, create (or reuse) a program, publish an event carrying priced intervals against it, then read the event b'
@@ -380,7 +535,7 @@ plans:
 - name: OpenADR Alliance Price Estimates
   plan_count: 0
   slug: openadr-alliance-price-estimates
-random_paper: 3
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -401,7 +556,7 @@ scopes:
   summary_line: 9 scopes · clientCredentials
 score:
   band: strong
-  composite: 56.1
+  composite: 55.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -411,7 +566,7 @@ score:
       score: 33.6
       weight: 0.15
     - against: base
-      contribution: -5.97
+      contribution: -5.93
       facet: open_source
       score: 0.0
       weight: 0.1
@@ -421,9 +576,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 59.67
+    base: 59.33
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.06
+    uncapped: 55.75
   coverage:
     artifact_dirs: 38
     catalog_earned: 61.8
@@ -431,12 +586,12 @@ score:
     catalog_gap: 53.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 72.3
     contract_governance: 35.6
     contract_quality: 68.1
-    developer_ergonomics: 70.4
+    developer_ergonomics: 68.7
     discoverability: 64.3
     operational_transparency: 26.2
   jurisdiction:
@@ -466,8 +621,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 33.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

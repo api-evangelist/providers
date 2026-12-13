@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   label: Paid
   onboarding: unknown
   pricing: paid
@@ -9,17 +9,18 @@ access_model:
   - plans
   - authentication
   - security
+  - sandbox
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -27,13 +28,14 @@ agent_readiness:
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: verified
-    idempotency: false
-    markdown_negotiation: true
+    idempotency: verified
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: partial
-    operation_distinctiveness: distinct
+    openapi_examples: verified
+    operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 53.8
-  scored_at: '2026-11-28'
+  score: 61.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -51,7 +53,7 @@ agentic_access:
   operation_count: 11
   slug: fal-ai-agentic-access
   summary_line: 11 operations · 5 acting
-api_count: 3
+api_count: 4
 apis:
 - baseURL: wss://realtime.fal.run
   baseurl_source: declared
@@ -75,29 +77,6 @@ apis:
 - description: Programmatic access to usage metrics, per-model spend, GPU-second consumption, and invoicing history. Surfaces the same data shown on the fal dashboard so platform teams can pipe inference cost into i
   name: fal Usage and Billing API
   slug: fal-usage-billing-api
-- baseURL: https://rest.alpha.fal.ai
-  baseurl_source: contract
-  description: List and inspect deployed Serverless apps.
-  name: fal Apps API
-  phrasing_intents:
-  - id: listApps
-    intent: List the organization's serverless apps
-    question: Which serverless apps has my organization deployed on fal?
-  - id: getApp
-    intent: Get a serverless app's details and scaling
-    question: What endpoint URL does one of my deployed serverless apps use?
-  phrasing_ops: 2
-  slug: fal-ai-apps-api
-- baseURL: https://rest.alpha.fal.ai
-  baseurl_source: contract
-  description: Manage files on persistent Serverless `/data` volumes.
-  name: fal Files API
-  phrasing_intents:
-  - id: listFiles
-    intent: List files on the persistent data volume
-    question: What files are stored on the /data volume my serverless runs mount?
-  phrasing_ops: 1
-  slug: fal-ai-files-api
 - baseURL: https://queue.fal.run
   baseurl_source: declared
   description: Submit, inspect, and cancel model inference jobs.
@@ -130,16 +109,6 @@ apis:
     question: Can I add an API token as an environment variable for my serverless runs?
   phrasing_ops: 2
   slug: fal-ai-secrets-api
-- baseURL: https://rest.alpha.fal.ai
-  baseurl_source: contract
-  description: Upload binary assets to the fal CDN.
-  name: fal Storage API
-  phrasing_intents:
-  - id: initiateUpload
-    intent: Start an asset upload to the CDN
-    question: Can I upload a local image so I can pass it to a model by URL?
-  phrasing_ops: 1
-  slug: fal-ai-storage-api
 - baseURL: https://queue.fal.run
   baseurl_source: declared
   description: Server-sent streaming of incremental model output.
@@ -150,6 +119,124 @@ apis:
     question: Can I watch intermediate frames or diffusion steps arrive live instead of waiting for the final result?
   phrasing_ops: 1
   slug: fal-ai-streaming-api
+- baseURL: https://api.fal.ai/v1
+  baseurl_source: declared
+  description: The Account API from fal, for account.
+  name: fal Account API
+  slug: fal-ai-account-api
+- baseURL: https://api.fal.ai/v1
+  baseurl_source: declared
+  description: The Analytics API from fal, for analytics.
+  name: fal Analytics API
+  slug: fal-ai-analytics-api
+- baseURL: https://api.fal.ai/v1
+  baseurl_source: declared
+  description: The Assets API from fal, for assets.
+  name: fal Assets API
+  slug: fal-ai-assets-api
+- baseURL: https://api.fal.ai/v1
+  baseurl_source: declared
+  description: The Compute API from fal, for compute.
+  name: fal Compute API
+  slug: fal-ai-compute-api
+- baseURL: https://api.fal.ai/v1
+  baseurl_source: declared
+  description: The Keys API from fal, for keys.
+  name: fal Keys API
+  slug: fal-ai-keys-api
+- baseURL: https://api.fal.ai/v1
+  baseurl_source: declared
+  description: The Logs API from fal, for logs.
+  name: fal Logs API
+  slug: fal-ai-logs-api
+- baseURL: https://api.fal.ai/v1
+  baseurl_source: declared
+  description: The Meta API from fal, for meta.
+  name: fal Meta API
+  slug: fal-ai-meta-api
+- baseURL: https://api.fal.ai/v1
+  baseurl_source: declared
+  description: The Metrics API from fal, for metrics.
+  name: fal Metrics API
+  slug: fal-ai-metrics-api
+- baseURL: https://api.fal.ai/v1
+  baseurl_source: declared
+  description: The Models API from fal, for models.
+  name: fal Models API
+  slug: fal-ai-models-api
+- baseURL: https://api.fal.ai/v1
+  baseurl_source: declared
+  description: The Observability API from fal, for observability.
+  name: fal Observability API
+  slug: fal-ai-observability-api
+- baseURL: https://api.fal.ai/v1
+  baseurl_source: declared
+  description: The Organization API from fal, for organization.
+  name: fal Organization API
+  slug: fal-ai-organization-api
+- baseURL: https://api.fal.ai/v1
+  baseurl_source: declared
+  description: The Pricing API from fal, for pricing.
+  name: fal Pricing API
+  slug: fal-ai-pricing-api
+- baseURL: https://api.fal.ai/v1
+  baseurl_source: declared
+  description: The Requests API from fal, for requests.
+  name: fal Requests API
+  slug: fal-ai-requests-api
+- baseURL: https://api.fal.ai/v1
+  baseurl_source: declared
+  description: The Runners API from fal, for runners.
+  name: fal Runners API
+  slug: fal-ai-runners-api
+- baseURL: https://api.fal.ai/v1
+  baseurl_source: declared
+  description: The Serverless API from fal, for serverless.
+  name: fal Serverless API
+  slug: fal-ai-serverless-api
+- baseURL: https://api.fal.ai/v1
+  baseurl_source: declared
+  description: The Usage API from fal, for usage.
+  name: fal Usage API
+  slug: fal-ai-usage-api
+- baseURL: https://api.fal.ai/v1
+  baseurl_source: declared
+  description: The Workflows API from fal, for workflows.
+  name: fal Workflows API
+  slug: fal-ai-workflows-api
+- baseURL: https://rest.alpha.fal.ai
+  baseurl_source: declared
+  description: The Apps API from fal — 6 operation(s) for apps.
+  name: fal Apps API
+  phrasing_intents:
+  - id: listApps
+    intent: List the organization's serverless apps
+    question: Which serverless apps has my organization deployed on fal?
+  - id: getApp
+    intent: Get a serverless app's details and scaling
+    question: What endpoint URL does one of my deployed serverless apps use?
+  phrasing_ops: 2
+  slug: fal-ai-apps-api
+- baseURL: https://rest.alpha.fal.ai
+  baseurl_source: declared
+  description: The Files API from fal — 6 operation(s) for files.
+  name: fal Files API
+  phrasing_intents:
+  - id: listFiles
+    intent: List files on the persistent data volume
+    question: What files are stored on the /data volume my serverless runs mount?
+  phrasing_ops: 1
+  slug: fal-ai-files-api
+- baseURL: https://rest.alpha.fal.ai
+  baseurl_source: declared
+  description: The Storage API from fal — 4 operation(s) for storage.
+  name: fal Storage API
+  phrasing_intents:
+  - id: initiateUpload
+    intent: Start an asset upload to the CDN
+    question: Can I upload a local image so I can pass it to a model by URL?
+  phrasing_ops: 1
+  slug: fal-ai-storage-api
 arazzos:
 - description: Upload a reference image, submit an image-to-image job with a webhook, and confirm queue acceptance.
   name: fal Upload, Run Image-To-Image With Webhook
@@ -178,7 +265,7 @@ arazzos:
 - description: Submit an inference job with a webhook callback and confirm it was accepted into the queue.
   name: fal Webhook-Backed Submission
   slug: fal-ai-webhook-submission-workflow
-artifact_total: 71
+artifact_total: 89
 asyncapis:
 - description: 'AsyncAPI description of fal''s event-driven inference surfaces. fal exposes two real-time channels in addition to its REST queue: (1) a Server-Sent Events stream that pushes incremental status updates '
   name: fal Event-Driven APIs
@@ -221,6 +308,73 @@ collections:
   name: fal Storage API
   slug: open-fal-storage-api
 common:
+- group: start
+  href: https://artifacts.apis.io/fal-ai/sandbox/fal-ai-sandbox.yml
+  title: ''
+  type: Sandbox
+  url: sandbox/fal-ai-sandbox.yml
+- group: build
+  href: https://artifacts.apis.io/fal-ai/mcp/fal-ai-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/fal-ai-tool-crosswalk.yml
+- group: design
+  href: https://artifacts.apis.io/fal-ai/rules/fal-ai-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/fal-ai-rules.yml
+- group: design
+  href: https://artifacts.apis.io/fal-ai/rules/fal-ai-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/fal-ai-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/fal-ai/rules/fal-ai-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/fal-ai-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/fal-ai/vocabulary/fal-ai-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/fal-ai-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/fal-ai/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/fal-ai/conventions/fal-ai-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/fal-ai-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://trust.fal.ai
+- group: other
+  href: https://artifacts.apis.io/fal-ai/hosts/fal-ai-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/fal-ai-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/fal-ai/integrations/fal-ai-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/fal-ai-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/fal-ai/vendors/fal-ai-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/fal-ai-vendors.yml
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://fal.ai/sandbox
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://fal.ai/models/kling/v4/reference-to-video
 - group: company
   title: ''
   type: Website
@@ -552,6 +706,14 @@ common:
   title: ''
   type: AIPreferences
   url: ai-preferences/fal-ai-ai-preferences.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.fal.ai/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://fal.ai/.well-known/agent-skills/index.json
 created: '2026-05-25'
 description: fal (Features and Labels, Inc.) is a generative media platform providing the world's fastest API for running image, video, audio, and multimodal generative AI models. Through a unified queue-based REST API at https://queue.fal.run, plus realtime WebSocket and SSE streaming surfaces, fal serves 1,000+ production models — including FLUX, Veo 3, Kling, Wan, Seedream, Nano Banana, and Stable Diffusion — on autoscaling GPU infrastructure. fal Serverless lets developers ship custom models with `@fal.function` / `fal.App` / BYO containers, while fal Compute provides dedicated H100/H200/A100/B200 instances. Trusted by Canva, Perplexity, Poe, and 1.5M+ developers; Series D funded ($140M, Sequoia-led, December 2025); SOC 2 with 99.99% uptime.
 examples:
@@ -620,18 +782,18 @@ modified: '2026-06-20'
 name: fal
 nav: Providers
 network: true
-overview: 'fal publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Realtime API, Streaming API, Apps API, and 9 more. Tagged areas include Artificial Intelligence, Generative AI, Generative Media, Image Generation, and Video Generation.
+overview: 'fal publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 29 APIs, including Realtime API, Streaming API, Queue API, and 26 more. Tagged areas include Artificial Intelligence, Generative AI, Generative Media, Image Generation, and Video Generation.
 
 
   The fal catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  fal''s developer surface includes authentication, changelog, CLI, developer portal, documentation, getting-started guide, engineering blog, and 67 more developer resources.'
+  fal''s developer surface includes sandbox, API reference, authentication, changelog, CLI, developer portal, documentation, and 83 more developer resources.'
 plans:
 - name: fal Plans Pricing
   plan_count: 17
   slug: fal-ai-plans-pricing
-random_paper: 8
+random_paper: 22
 rate_limits:
 - limit_count: 5
   name: fal Rate Limits
@@ -673,8 +835,8 @@ rules:
     warn: 5
   slug: fal-ai-rules
 score:
-  band: strong
-  composite: 65.6
+  band: exemplar
+  composite: 72.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -689,22 +851,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 65.68
+    base: 72.38
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.56
+    uncapped: 72.26
   coverage:
-    artifact_dirs: 46
-    catalog_earned: 71.5
+    artifact_dirs: 52
+    catalog_earned: 76.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 43.5
+    catalog_gap: 39.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 6.7
   facets:
-    access_clarity: 91.5
-    contract_governance: 18.2
-    contract_quality: 72.3
-    developer_ergonomics: 75.0
+    access_clarity: 97.9
+    contract_governance: 31.8
+    contract_quality: 74.4
+    developer_ergonomics: 91.3
     discoverability: 71.7
     operational_transparency: 38.1
   needs_work:
@@ -721,17 +883,18 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 6
+      total: 23
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 21.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -749,6 +912,10 @@ security:
   name: fal Trust Center
   slug: fal-ai-trust-center
   summary_line: SOC 2 Type II
+skill_count: 1
+skills:
+- name: model-insights
+  slug: fal-ai-model-insights
 slug: fal-ai
 tags:
 - Artificial Intelligence

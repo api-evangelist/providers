@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   label: Paid
   onboarding: unknown
   pricing: paid
@@ -9,6 +9,7 @@ access_model:
   - plans
   - authentication
   - security
+  - sandbox
   trial: false
   try_now: false
 agent_readiness:
@@ -16,24 +17,26 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: false
-    event_surface_described: false
+    error_semantics: derived
+    event_surface_described: verified
     idempotency: false
-    markdown_negotiation: true
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: derived
@@ -42,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 51.5
-  scored_at: '2026-11-28'
+  score: 56.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 32
   human_in_the_loop: 0
@@ -51,7 +54,7 @@ agentic_access:
   operation_count: 68
   slug: abacatepay-agentic-access
   summary_line: 68 operations · 32 acting
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://api.abacatepay.com/v2
   baseurl_source: declared
@@ -148,7 +151,16 @@ apis:
   description: The Transparents API from AbacatePay — 6 operation(s) for transparents.
   name: AbacatePay Transparents API
   slug: abacatepay-transparents-api
-artifact_total: 33
+- baseURL: https://api.abacatepay.com/v2
+  baseurl_source: declared
+  description: The Subaccounts API from AbacatePay, for subaccounts.
+  name: AbacatePay Subaccounts API
+  slug: abacatepay-subaccounts-api
+artifact_total: 75
+asyncapis:
+- description: ''
+  name: Abacatepay Webhooks
+  slug: abacatepay-webhooks
 collections:
 - collection_type: open
   name: AbacatePay Billing API
@@ -169,6 +181,111 @@ collections:
   name: AbacatePay API
   slug: open-abacatepay
 common:
+- group: start
+  href: https://artifacts.apis.io/abacatepay/sandbox/abacatepay-sandbox.yml
+  title: ''
+  type: Sandbox
+  url: sandbox/abacatepay-sandbox.yml
+- group: design
+  href: https://artifacts.apis.io/abacatepay/rules/abacatepay-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/abacatepay-rules.yml
+- group: design
+  href: https://artifacts.apis.io/abacatepay/json-ld/abacatepay-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/abacatepay-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/abacatepay/vocabulary/abacatepay-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/abacatepay-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/abacatepay/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/abacatepay/asyncapi/abacatepay-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/abacatepay-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/abacatepay/data-model/abacatepay-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/abacatepay-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/abacatepay/cli/abacatepay-cli.yml
+  title: ''
+  type: CLI
+  url: cli/abacatepay-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/abacatepay/changelog/abacatepay-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/abacatepay-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/abacatepay/errors/abacatepay-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/abacatepay-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/abacatepay/conformance/abacatepay-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/abacatepay-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/abacatepay/llms/abacatepay-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/abacatepay-llms.txt
+- group: other
+  href: https://artifacts.apis.io/abacatepay/a2a/abacatepay-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/abacatepay-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/abacatepay/mcp/abacatepay-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/abacatepay-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/abacatepay/well-known/abacatepay-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/abacatepay-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/abacatepay/hosts/abacatepay-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/abacatepay-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/abacatepay/vendors/abacatepay-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/abacatepay-vendors.yml
+- group: design
+  title: ''
+  type: Webhooks
+  url: https://www.abacatepay.com/api/webhooks
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.abacatepay.com/pricing
+- group: start
+  title: ''
+  type: Login
+  url: https://app.abacatepay.com/login
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://docs.abacatepay.com/pages/changelog
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://docs.abacatepay.com\
 - group: company
   title: ''
   type: Blog
@@ -224,6 +341,10 @@ common:
   title: ''
   type: FinOps
   url: finops/abacatepay-finops.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/abacatepay/skills
 created: '2026-06-21'
 description: AbacatePay is a Brazilian payment gateway built for developers and indie hackers, focused on instant Pix payments. Its REST API lets you create billings and charges, generate and check Pix QR Codes, manage customers and coupons, request withdrawals, and receive webhooks - charging a flat per-transaction Pix fee with funds available immediately.
 finops:
@@ -235,6 +356,117 @@ finops:
   slug: abacatepay-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/abacatepay.png
+json_schemas:
+- name: BankStatementItem
+  property_count: 8
+  slug: abacatepay-bank-statement-item
+- name: BillingResponse
+  property_count: 2
+  slug: abacatepay-billing-response
+- name: Billing
+  property_count: 8
+  slug: abacatepay-billing
+- name: BoletoFine
+  property_count: 2
+  slug: abacatepay-boleto-fine
+- name: BoletoInterest
+  property_count: 1
+  slug: abacatepay-boleto-interest
+- name: CouponResponse
+  property_count: 2
+  slug: abacatepay-coupon-response
+- name: Coupon
+  property_count: 9
+  slug: abacatepay-coupon
+- name: CreateBillingRequest
+  property_count: 11
+  slug: abacatepay-create-billing-request
+- name: CreateCouponRequest
+  property_count: 6
+  slug: abacatepay-create-coupon-request
+- name: CreateCustomerRequest
+  property_count: 4
+  slug: abacatepay-create-customer-request
+- name: CreatePixQrCodeRequest
+  property_count: 5
+  slug: abacatepay-create-pix-qr-code-request
+- name: CreateWithdrawRequest
+  property_count: 5
+  slug: abacatepay-create-withdraw-request
+- name: CustomerResponse
+  property_count: 2
+  slug: abacatepay-customer-response
+- name: Customer
+  property_count: 2
+  slug: abacatepay-customer
+- name: PaginationCursor
+  property_count: 3
+  slug: abacatepay-pagination-cursor
+- name: PixQrCodeResponse
+  property_count: 2
+  slug: abacatepay-pix-qr-code-response
+- name: PixQRCode
+  property_count: 12
+  slug: abacatepay-pix-qrcode
+- name: PixStatus
+  property_count: 0
+  slug: abacatepay-pix-status
+- name: PixTransaction
+  property_count: 9
+  slug: abacatepay-pix-transaction
+- name: Product
+  property_count: 13
+  slug: abacatepay-product
+- name: RefundRequestPaymentLink
+  property_count: 2
+  slug: abacatepay-refund-request-payment-link
+- name: RefundRequest
+  property_count: 2
+  slug: abacatepay-refund-request
+- name: RefundResponse
+  property_count: 3
+  slug: abacatepay-refund-response
+- name: Store
+  property_count: 3
+  slug: abacatepay-store
+- name: SubAccount
+  property_count: 9
+  slug: abacatepay-sub-account
+- name: Subscription
+  property_count: 13
+  slug: abacatepay-subscription
+- name: SubscriptionUpdate
+  property_count: 7
+  slug: abacatepay-subscription-update
+- name: SubscriptionUsageRecord
+  property_count: 8
+  slug: abacatepay-subscription-usage-record
+- name: Success
+  property_count: 0
+  slug: abacatepay-success
+- name: Transaction
+  property_count: 6
+  slug: abacatepay-transaction
+- name: TransparentCharge
+  property_count: 23
+  slug: abacatepay-transparent-charge
+- name: TransparentCreateUtm
+  property_count: 5
+  slug: abacatepay-transparent-create-utm
+- name: WebhookCreateInput
+  property_count: 4
+  slug: abacatepay-webhook-create-input
+- name: WebhookResponse
+  property_count: 8
+  slug: abacatepay-webhook-response
+- name: WithdrawResponse
+  property_count: 2
+  slug: abacatepay-withdraw-response
+jsonld:
+- class_count: 42
+  name: Abacatepay Context
+  property_count: 88
+  slug: abacatepay-context
 layout: provider
 mcp_servers:
 - description: Remote MCP server at mcp.abacatepay.com over HTTP.
@@ -244,45 +476,45 @@ modified: '2026-10-06'
 name: AbacatePay
 nav: Providers
 network: true
-overview: 'AbacatePay publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Webhooks, Billing API, Coupon API, and 16 more. Tagged areas include Payments, Pix, Brazil, Fintech, and Developers.
+overview: 'AbacatePay publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Webhooks, Billing API, Coupon API, and 17 more. Tagged areas include Payments, Pix, Brazil, Fintech, and Developers.
 
 
-  The AbacatePay catalog on APIs.io includes 1 Spectral governance ruleset.
+  The AbacatePay catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  AbacatePay''s developer surface includes engineering blog, authentication, documentation, and 9 more developer resources.'
+  AbacatePay''s developer surface includes sandbox, CLI, changelog, pricing, engineering blog, authentication, documentation, and 28 more developer resources.'
 plans:
 - name: AbacatePay Plans Pricing
   plan_count: 2
   slug: abacatepay-plans-pricing
-random_paper: 21
+random_paper: 27
 rate_limits:
 - limit_count: 2
   name: AbacatePay Rate Limits
   slug: abacatepay-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 107
+  effective_rule_count: 103
   extends:
   - spectral:oas
   name: AbacatePay API Rules
-  rule_count: 66
+  rule_count: 62
   severity_counts:
-    error: 56
+    error: 50
     hint: 0
-    info: 3
-    warn: 7
+    info: 1
+    warn: 11
   slug: abacatepay-rules
 score:
-  band: thin
-  composite: 31.4
+  band: developing
+  composite: 51.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.11
+      contribution: -1.45
       facet: regulatory
       mean: 19.5
-      score: 5.4
+      score: 9.8
       weight: 0.15
     - against: peer mean
       contribution: 2.07
@@ -290,24 +522,24 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 31.45
+    base: 50.69
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.41
+    uncapped: 51.31
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 45.5
+    artifact_dirs: 36
+    catalog_earned: 66.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 69.5
+    catalog_gap: 48.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 19.6
   facets:
-    access_clarity: 4.3
-    contract_governance: 13.6
-    contract_quality: 55.2
-    developer_ergonomics: 32.1
+    access_clarity: 23.4
+    contract_governance: 22.0
+    contract_quality: 80.4
+    developer_ergonomics: 58.7
     discoverability: 75.0
-    operational_transparency: 9.5
+    operational_transparency: 31.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -321,24 +553,26 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 31.4
+  previous_composite: 31.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 25
+      marker_coverage: 100.0
+      total: 20
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 5.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 9.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 27.8
@@ -352,6 +586,16 @@ security:
   name: AbacatePay Domain Security
   slug: abacatepay-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 4
+skills:
+- name: abacatepay-create-and-retrieve-payment-link
+  slug: abacatepay-create-and-retrieve-payment-link
+- name: abacatepay-create-retrieve-customer
+  slug: abacatepay-create-retrieve-customer
+- name: abacatepay-payouts-create-get-list
+  slug: abacatepay-payouts-create-get-list
+- name: abacatepay-webhook-management
+  slug: abacatepay-webhook-management
 slug: abacatepay
 tags:
 - Payments

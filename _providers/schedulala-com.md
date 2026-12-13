@@ -20,6 +20,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -43,7 +45,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://storage.schedulala.com
@@ -57,6 +59,11 @@ asyncapis:
   name: Schedulala Com Webhooks
   slug: schedulala-com-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/schedulala-com/capabilities/schedulala-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/schedulala-com-capability-edges.yml
 - group: commercial
   title: ''
   type: TermsOfService
@@ -234,12 +241,12 @@ overview: 'Schedulala is listed with 1 API on the [APIs.io](https://apis.io/) ne
   The Schedulala catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Schedulala''s developer surface includes changelog, authentication, pricing, documentation, getting-started guide, engineering blog, and 22 more developer resources.'
+  Schedulala''s developer surface includes changelog, authentication, pricing, documentation, getting-started guide, engineering blog, and 23 more developer resources.'
 plans:
 - name: Schedulala Plans Pricing
   plan_count: 3
   slug: schedulala-com-plans-pricing
-random_paper: 6
+random_paper: 10
 rate_limits:
 - limit_count: 5
   name: Schedulala Rate Limits
@@ -259,7 +266,7 @@ rules:
   slug: schedulala-com-rules
 score:
   band: developing
-  composite: 48.6
+  composite: 48.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -268,21 +275,22 @@ score:
       mean: 15.1
       score: 18.6
       weight: 0.15
-    base: 48.03
+    base: 47.79
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.55
+    uncapped: 48.31
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 25
     catalog_earned: 81.8
     catalog_earned_first_party: 24.0
     catalog_gap: 33.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: -0.3
   facets:
     access_clarity: 51.1
     contract_governance: 35.6
     contract_quality: 36.8
-    developer_ergonomics: 52.4
+    developer_ergonomics: 51.2
     discoverability: 64.3
     operational_transparency: 57.1
   needs_work:
@@ -291,6 +299,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 48.6
   provenance:
     conformance: first-party
     contracts:
@@ -311,8 +320,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

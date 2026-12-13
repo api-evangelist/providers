@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: false
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: true
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -42,27 +44,27 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 62.3
-  scored_at: '2026-11-28'
+  score: 57.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: AlphaAI Agentic Access
+  name: AlphAI Agentic Access
   operation_count: 26
   slug: alphaai-agentic-access
   summary_line: 26 operations
 api_count: 3
 apis:
 - description: Hosted MCP server over Streamable HTTP exposing fifteen tools for news search, ticker news, trending, actionable-now, macro, economic calendar, insider news, pair analysis, article retrieval, ticker d
-  name: AlphaAI MCP Server
+  name: AlphAI MCP Server
   slug: alphaai-mcp-server
 - description: 'Provider-published open-source pack of five Claude Code agent skills wrapping the MCP tools into ready-made workflows: one-ticker brief, market pulse, insider-activity scan, two-ticker read-across, an'
-  name: AlphaAI Claude Code Skills
+  name: AlphAI Claude Code Skills
   slug: alphaai-claude-code-skills
 - baseURL: https://api.alphai.io
   baseurl_source: declared
   description: Scheduled US macro releases (FOMC, CPI, jobs, GDP, PCE…).
-  name: AlphaAI Calendar API
+  name: AlphAI Calendar API
   phrasing_intents:
   - id: getApiCalendar
     intent: Get the US economic calendar
@@ -72,7 +74,7 @@ apis:
 - baseURL: https://api.alphai.io
   baseurl_source: declared
   description: Relevance-scored, ticker-linked news.
-  name: AlphaAI News API
+  name: AlphAI News API
   phrasing_intents:
   - id: getApiNews
     intent: List enriched financial news
@@ -103,7 +105,7 @@ apis:
 - baseURL: https://api.alphai.io
   baseurl_source: declared
   description: Active equity, crypto, and foreign symbols (tickers).
-  name: AlphaAI Symbols API
+  name: AlphAI Symbols API
   phrasing_intents:
   - id: getApiSymbols
     intent: List active tickers
@@ -134,7 +136,7 @@ apis:
 - baseURL: https://mcp.alphai.io/mcp
   baseurl_source: declared
   description: What each data source holds — from when, how dense, with which caveats.
-  name: AlphaAI Coverage API
+  name: AlphAI Coverage API
   phrasing_intents:
   - id: getApiCoverage
     intent: Read the coverage passport
@@ -144,7 +146,7 @@ apis:
 - baseURL: https://mcp.alphai.io/mcp
   baseurl_source: declared
   description: Descriptive news activity and supporting headlines.
-  name: AlphaAI Radar API
+  name: AlphAI Radar API
   phrasing_intents:
   - id: getRadarSnapshot
     intent: Rank news activity for a watchlist or market
@@ -154,7 +156,7 @@ apis:
 - baseURL: https://mcp.alphai.io/mcp
   baseurl_source: declared
   description: Market events covered by two or more publishers, summarised from their sources.
-  name: AlphaAI Stories API
+  name: AlphAI Stories API
   phrasing_intents:
   - id: getApiStoriesTop
     intent: Get the top stories of the last 48 hours
@@ -172,15 +174,15 @@ apis:
   slug: alphaai-stories-api
 - baseURL: https://mcp.alphai.io/mcp
   baseurl_source: declared
-  description: The Oauth API from AlphaAI — 8 operation(s) for oauth.
-  name: AlphaAI OAuth API
+  description: The Oauth API from AlphAI — 8 operation(s) for oauth.
+  name: AlphAI OAuth API
   slug: alphaai-oauth-api
 - baseURL: https://mcp.alphai.io/mcp
   baseurl_source: declared
-  description: The .well Known API from AlphaAI — 4 operation(s) for .well known.
-  name: AlphaAI .well Known API
+  description: The .well Known API from AlphAI — 4 operation(s) for .well known.
+  name: AlphAI .well Known API
   slug: alphaai-well-known-api
-artifact_total: 47
+artifact_total: 51
 asyncapis:
 - description: ''
   name: Alphaai Webhooks
@@ -190,6 +192,10 @@ collections:
   name: alphai REST API
   slug: open-alphaai-rest-api
 common:
+- group: company
+  title: ''
+  type: Website
+  url: https://alphai.io
 - group: commercial
   href: https://artifacts.apis.io/alphaai/finops/alphaai-finops.yml
   title: ''
@@ -476,13 +482,25 @@ description: A REST API and agent-native platform for relevance-scored, ticker-l
 finops:
 - has_sources: true
   method: derived
-  name: AlphaAI Finops
+  name: AlphAI Finops
   primary_unit: subscription
   service_category: ''
   slug: alphaai-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/alphaai.png
 json_schemas:
+- name: Body_oauth_authorize_consent_oauth_authorize_consent_post
+  property_count: 3
+  slug: alphaai-body-oauth-authorize-consent-oauth-authorize-consent-post
+- name: Body_oauth_introspect_oauth_introspect_post
+  property_count: 1
+  slug: alphaai-body-oauth-introspect-oauth-introspect-post
+- name: Body_oauth_revoke_oauth_revoke_post
+  property_count: 2
+  slug: alphaai-body-oauth-revoke-oauth-revoke-post
+- name: Body_oauth_token_oauth_token_post
+  property_count: 6
+  slug: alphaai-body-oauth-token-oauth-token-post
 - name: CalendarEvents
   property_count: 1
   slug: alphaai-calendar-events
@@ -545,59 +563,59 @@ jsonld:
 layout: provider
 mcp_servers:
 - description: ''
-  name: AlphaAI MCP Server
+  name: AlphAI MCP Server
   slug: mcp
 modified: '2026-08-11'
-name: AlphaAI
+name: AlphAI
 nav: Providers
 network: true
-overview: 'AlphaAI publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Calendar API, News API, Symbols API, and 7 more. Tagged areas include Financial News, Stock Market, SEC Filings, Insider Trading, and Fintech.
+overview: 'AlphAI publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Calendar API, News API, Symbols API, and 7 more. Tagged areas include Financial News, Stock Market, SEC Filings, Insider Trading, and Fintech.
 
 
-  The AlphaAI catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
+  The AlphAI catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  AlphaAI''s developer surface includes signup flow, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 55 more developer resources.'
+  AlphAI''s developer surface includes signup flow, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 56 more developer resources.'
 plans:
-- name: AlphaAI Plans Pricing
+- name: AlphAI Plans Pricing
   plan_count: 4
   slug: alphaai-plans-pricing
-- name: AlphaAI Price Estimates
+- name: AlphAI Price Estimates
   plan_count: 0
   slug: alphaai-price-estimates
-random_paper: 18
+random_paper: 20
 rate_limits:
 - limit_count: 6
-  name: AlphaAI Rate Limits
+  name: AlphAI Rate Limits
   slug: alphaai-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 108
+  effective_rule_count: 100
   extends:
   - spectral:oas
-  name: AlphaAI API Rules
-  rule_count: 67
+  name: AlphAI API Rules
+  rule_count: 59
   severity_counts:
-    error: 42
+    error: 46
     hint: 0
-    info: 14
-    warn: 11
+    info: 4
+    warn: 9
   slug: alphaai-rules
 scopes:
-- name: AlphaAI Scopes
+- name: AlphAI Scopes
   scope_count: 2
   slug: alphaai-scopes
   summary_line: 2 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 73.7
+  composite: 77.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.48
+      contribution: 2.99
       facet: regulatory
       mean: 20.6
-      score: 37.1
+      score: 40.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -605,9 +623,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 71.94
+    base: 75.2
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 73.71
+    uncapped: 77.48
   coverage:
     artifact_dirs: 47
     catalog_earned: 92.8
@@ -615,28 +633,28 @@ score:
     catalog_gap: 22.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.6
+  delta: 3.0
   facets:
-    access_clarity: 69.1
+    access_clarity: 83.0
     contract_governance: 22.0
-    contract_quality: 75.3
-    developer_ergonomics: 81.0
+    contract_quality: 80.0
+    developer_ergonomics: 79.1
     discoverability: 90.0
-    operational_transparency: 88.1
+    operational_transparency: 85.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - bulgaria
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 71.1
+  previous_composite: 74.5
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 83.3
+      callable: 75.0
       derived: 0
-      marker_coverage: 0.0
-      total: 12
+      marker_coverage: 87.5
+      total: 8
     mcp: first-party
     skills: first-party
   regulatory:
@@ -644,9 +662,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 37.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 40.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -654,15 +672,15 @@ score:
 screenshot: https://apis.io/screenshots/alphaai/alphaai-2026-08-17T080047.png
 security:
 - kind: authentication
-  name: AlphaAI Authentication
+  name: AlphAI Authentication
   slug: alphaai-authentication
   summary_line: http/oauth2 · 3 schemes
 - kind: domain-security
-  name: AlphaAI Domain Security
+  name: AlphAI Domain Security
   slug: alphaai-domain-security
   summary_line: TLSv1.3
 - kind: vulnerability-disclosure
-  name: AlphaAI Vulnerability Disclosure
+  name: AlphAI Vulnerability Disclosure
   slug: alphaai-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 5
@@ -690,5 +708,5 @@ tags:
 - MCP
 - LLM
 - Trading
-website: https://alphai.io/developers
+website: https://alphai.io
 ---

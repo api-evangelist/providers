@@ -17,12 +17,14 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -45,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.8
-  scored_at: '2026-11-28'
+  score: 40.0
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Layerz provides a REST API for finance data, models, items, lists, sources, and computations as documented in the API reference.
@@ -171,6 +174,18 @@ common:
   title: ''
   type: Blog
   url: https://layerz.cc/blog
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/layerzlabs/slides-for-claude
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/layerzlabs/cookbook
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/layerzlabs/layerz-mcp
 coverage:
   checked: '2026-11-15'
   detail: Documentation is public HTML but no OpenAPI, GraphQL, AsyncAPI, gRPC or WSDL contract could be found.
@@ -227,12 +242,12 @@ overview: 'Layerz is listed with 2 APIs on the [APIs.io](https://apis.io/) netwo
   The Layerz catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Layerz''s developer surface includes authentication, API reference, getting-started guide, documentation, pricing, engineering blog, and 19 more developer resources.'
+  Layerz''s developer surface includes authentication, API reference, getting-started guide, documentation, pricing, engineering blog, and 22 more developer resources.'
 plans:
 - name: Layerz Plans Pricing
   plan_count: 3
   slug: layerz-cc-plans-pricing
-random_paper: 22
+random_paper: 10
 rate_limits:
 - limit_count: 1
   name: Layerz Rate Limits
@@ -252,7 +267,7 @@ rules:
   slug: layerz-cc-rules
 score:
   band: developing
-  composite: 42.8
+  composite: 43.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -261,22 +276,22 @@ score:
       mean: 15.1
       score: 21.8
       weight: 0.15
-    base: 41.83
+    base: 42.87
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.83
+    uncapped: 43.87
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 77.8
     catalog_earned_first_party: 20.0
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 68.1
     contract_governance: 22.0
     contract_quality: 28.9
-    developer_ergonomics: 42.9
+    developer_ergonomics: 48.1
     discoverability: 66.7
     operational_transparency: 23.8
   previous_composite: 42.8
@@ -294,13 +309,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 21.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/layerz-cc/layerz-cc-2026-12-08T224051.png
 security:
 - kind: authentication
   name: Layerz Authentication

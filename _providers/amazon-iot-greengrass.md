@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.6
-  scored_at: '2026-11-28'
+  score: 31.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 58
   human_in_the_loop: 2
@@ -61,26 +63,123 @@ apis:
   baseurl_source: declared
   description: The Tags API from Amazon IoT Greengrass — 2 operation(s) for tags.
   name: Amazon IoT Greengrass Tags API
+  phrasing_intents:
+  - id: ListTagsForResource
+    intent: List tags on a Greengrass resource
+    question: Which tags are attached to my Greengrass core device?
+  - id: TagResource
+    intent: Add or update tags on a Greengrass resource
+    question: How do I add a new tag to a Greengrass core?
+  - id: UntagResource
+    intent: Remove tags from a Greengrass resource
+    question: Can I remove a tag from a Greengrass core device?
+  - id: ListTagsForResource
+    intent: List tags on a Greengrass resource
+    question: Which tags are on my Greengrass core or group?
+  - id: TagResource
+    intent: Add tags to a Greengrass resource
+    question: How do I add tags to a Greengrass group or device definition?
+  - id: UntagResource
+    intent: Remove tags from a Greengrass resource
+    question: How do I remove a tag from a Greengrass core?
+  phrasing_ops: 6
   slug: amazon-iot-greengrass-tags-api
 - baseURL: https://greengrass.{region}.amazonaws.com
   baseurl_source: declared
   description: The Iot Greengrass Certificateauthorities API from Amazon IoT Greengrass — 3 operation(s) for iot greengrass certificateauthorities.
   name: Amazon IoT Greengrass Iot Greengrass Certificateauthorities API
+  phrasing_intents:
+  - id: CreateGroupCertificateAuthority
+    intent: Create or rotate a group certificate authority
+    question: How do I create a certificate authority for a Greengrass group?
+  - id: ListGroupCertificateAuthorities
+    intent: List a group's certificate authorities
+    question: Which certificate authorities are configured for my Greengrass group?
+  - id: GetGroupCertificateAuthority
+    intent: Get a group certificate authority
+    question: What public key does a group's certificate authority have?
+  - id: GetGroupCertificateConfiguration
+    intent: Get a group's certificate expiry configuration
+    question: How long until the group's certificate expires?
+  - id: UpdateGroupCertificateConfiguration
+    intent: Change a group's certificate expiry time
+    question: How do I extend the expiry of a Greengrass group's certificate?
+  phrasing_ops: 5
   slug: amazon-iot-greengrass-certificateauthorities-api
 - baseURL: https://greengrass.{region}.amazonaws.com
   baseurl_source: declared
   description: The Iot Greengrass Operations API from Amazon IoT Greengrass — 6 operation(s) for iot greengrass operations.
   name: Amazon IoT Greengrass Iot Greengrass Operations API
+  phrasing_intents:
+  - id: ResetDeployments
+    intent: Reset a group's deployments
+    question: How do I reset all deployments on a Greengrass group?
+  - id: GetBulkDeploymentStatus
+    intent: Get the status of a bulk deployment
+    question: Has my bulk deployment finished?
+  - id: GetDeploymentStatus
+    intent: Get the status of a deployment
+    question: Has a specific deployment on my group finished?
+  - id: GetThingRuntimeConfiguration
+    intent: Get a thing's runtime configuration
+    question: What runtime configuration is a Greengrass core thing running with?
+  - id: UpdateThingRuntimeConfiguration
+    intent: Update a thing's runtime configuration
+    question: How do I change the runtime configuration of a thing?
+  - id: ListBulkDeploymentDetailedReports
+    intent: List detailed reports for a bulk deployment
+    question: Which devices started a bulk deployment and what are their statuses?
+  - id: StopBulkDeployment
+    intent: Stop a bulk deployment
+    question: How do I stop a bulk deployment that is still running?
+  phrasing_ops: 7
   slug: amazon-iot-greengrass-operations-api
 - baseURL: https://greengrass.{region}.amazonaws.com
   baseurl_source: declared
   description: The Iot Greengrass Role API from Amazon IoT Greengrass — 1 operation(s) for iot greengrass role.
   name: Amazon IoT Greengrass Iot Greengrass Role API
+  phrasing_intents:
+  - id: AssociateRoleToGroup
+    intent: Attach an IAM role to a group
+    question: How does a Greengrass core call AWS services?
+  - id: DisassociateRoleFromGroup
+    intent: Detach the role from a group
+    question: How do I stop a group from using a role?
+  - id: GetAssociatedRole
+    intent: Get the role attached to a group
+    question: Which IAM role is my Greengrass group currently using?
+  phrasing_ops: 3
   slug: amazon-iot-greengrass-role-api
 - baseURL: https://greengrass.{region}.amazonaws.com
   baseurl_source: declared
   description: The Iot Greengrass Versions API from Amazon IoT Greengrass — 16 operation(s) for iot greengrass versions.
   name: Amazon IoT Greengrass Iot Greengrass Versions API
+  phrasing_intents:
+  - id: ListComponentVersions
+    intent: List versions of a Greengrass component
+    question: What versions exist for a Greengrass component?
+  - id: CreateConnectorDefinitionVersion
+    intent: Create a connector definition version
+    question: How do I add new connectors to a connector definition?
+  - id: ListConnectorDefinitionVersions
+    intent: List versions of a connector definition
+    question: Which versions of a connector definition are available?
+  - id: CreateCoreDefinitionVersion
+    intent: Create a core definition version
+    question: How do I add a core to a core definition?
+  - id: ListCoreDefinitionVersions
+    intent: List versions of a core definition
+    question: What core definition versions exist?
+  - id: CreateDeviceDefinitionVersion
+    intent: Create a device definition version
+    question: How do I add devices to a device definition?
+  - id: ListDeviceDefinitionVersions
+    intent: List versions of a device definition
+    question: Which device definition versions are available?
+  - id: CreateFunctionDefinitionVersion
+    intent: Create a Lambda function definition version
+    question: How do I add Lambda functions to a function definition?
+  phrasing_ops: 25
   slug: amazon-iot-greengrass-versions-api
 artifact_total: 485
 collections:
@@ -97,6 +196,11 @@ collections:
   name: AWS IoT V2 Greengrass Tags API
   slug: open-amazon-iot-greengrass-tags-api
 common:
+- group: other
+  href: https://artifacts.apis.io/amazon-iot-greengrass/capabilities/amazon-iot-greengrass-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/amazon-iot-greengrass-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/amazon-iot-greengrass/rules/amazon-iot-greengrass-spectral-rules.yml
   title: ''
@@ -1749,12 +1853,12 @@ overview: 'Amazon IoT Greengrass is listed with 6 APIs on the [APIs.io](https://
   The Amazon IoT Greengrass catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon IoT Greengrass'' developer surface includes CLI, pricing, authentication, developer portal, documentation, support, engineering blog, and 46 more developer resources.'
+  Amazon IoT Greengrass'' developer surface includes CLI, pricing, authentication, developer portal, documentation, support, engineering blog, and 47 more developer resources.'
 plans:
 - name: Amazon IoT Greengrass Plans Pricing
   plan_count: 2
   slug: amazon-iot-greengrass-plans-pricing
-random_paper: 9
+random_paper: 13
 rate_limits:
 - limit_count: 5
   name: Amazon IoT Greengrass Rate Limits
@@ -1797,7 +1901,7 @@ rules:
   slug: amazon-iot-greengrass-spectral-rules
 score:
   band: exemplar
-  composite: 74.8
+  composite: 75.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1812,22 +1916,22 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 71.73
+    base: 72.09
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 74.77
+    uncapped: 75.14
   coverage:
-    artifact_dirs: 44
+    artifact_dirs: 46
     catalog_earned: 83.0
     catalog_earned_first_party: 8.0
     catalog_gap: 32.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.3
   facets:
     access_clarity: 89.4
     contract_governance: 31.8
-    contract_quality: 83.3
-    developer_ergonomics: 72.6
+    contract_quality: 84.2
+    developer_ergonomics: 73.3
     discoverability: 91.1
     operational_transparency: 42.9
   jurisdiction:
@@ -1842,8 +1946,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 85.7
-      total: 7
+      marker_coverage: 100.0
+      total: 6
     mcp: derived
   regulatory:
     applies: true
@@ -1851,8 +1955,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

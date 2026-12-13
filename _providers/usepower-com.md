@@ -12,6 +12,6 @@ layout: provider
 name: usepower-com
 nav: Providers
 network: true
-random_paper: 6
+random_paper: 22
 slug: usepower-com
 ---

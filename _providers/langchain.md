@@ -20,10 +20,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -47,7 +49,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 48.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 298
   human_in_the_loop: 8
@@ -678,6 +680,74 @@ common:
   title: ''
   type: LlmsText
   url: https://docs.langchain.com/llms.txt
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/langchain-ai/langchain-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/langchain-ai/langsmith-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/langchain-ai/skills-benchmarks
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/langchain-ai/lca-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/langchain-ai/deepagents
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/langchain-ai/open-swe
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/langchain-ai/deepagentsjs
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/langchain-ai/design-agent
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/langchain-ai/paid-media-agent
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/langchain-ai/langsmith-agent-lifecycle-workshop
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/langchain-ai/lca-deepagents
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/langchain-ai/lca-managed-agents
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/langchain-ai/openwiki
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/langchain-ai/langchain-litellm
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/langchain-ai/lca-tutors
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/langchain-ai/modular-workshops
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/langchain-ai/lca_dcode
 created: '2026-01-02'
 description: 'LangChain is a comprehensive ecosystem for building and deploying AI agents, consisting of open-source frameworks and an agent engineering platform called LangSmith. The company offers two main frameworks: LangChain, which enables rapid development with pre-built agent architectures and model integrations, and LangGraph, which provides low-level primitives for building custom agent workflows with greater control.'
 finops:
@@ -707,7 +777,7 @@ overview: 'LangChain publishes 1 API contract, indexed on the [APIs.io](https://
   The LangChain catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  LangChain''s developer surface includes pricing, authentication, engineering blog, documentation, changelog, support, GitHub presence, and 13 more developer resources.'
+  LangChain''s developer surface includes pricing, authentication, engineering blog, documentation, changelog, support, GitHub presence, and 30 more developer resources.'
 plans:
 - name: LangChain Plans Pricing
   plan_count: 5
@@ -715,7 +785,7 @@ plans:
 - name: LangChain Price Estimates
   plan_count: 0
   slug: langchain-price-estimates
-random_paper: 23
+random_paper: 9
 rate_limits:
 - limit_count: 0
   name: LangChain Rate Limits
@@ -735,7 +805,7 @@ rules:
   slug: langchain-rules
 score:
   band: developing
-  composite: 42.8
+  composite: 42.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -750,9 +820,9 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 41.62
+    base: 41.46
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.81
+    uncapped: 42.65
   coverage:
     artifact_dirs: 23
     catalog_earned: 56.5
@@ -760,12 +830,12 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 51.1
     contract_governance: 13.6
     contract_quality: 51.2
-    developer_ergonomics: 35.0
+    developer_ergonomics: 34.2
     discoverability: 75.0
     operational_transparency: 19.0
   previous_composite: 42.8
@@ -783,8 +853,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 5.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

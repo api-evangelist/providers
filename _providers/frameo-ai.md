@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.2
-  scored_at: '2026-11-28'
+  score: 33.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -49,40 +51,50 @@ agentic_access:
   operation_count: 18
   slug: frameo-ai-agentic-access
   summary_line: 18 operations · 6 acting
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://api.frameo.ai
   baseurl_source: declared
-  description: The Account API from Frameo — 2 operation(s) for account.
+  description: The Account API from Frameo, for retrieving the authenticated key identity and credit balance.
   name: Frameo Account API
   slug: frameo-ai-account-api
 - baseURL: https://api.frameo.ai
   baseurl_source: declared
-  description: The Events API from Frameo — 2 operation(s) for events.
+  description: The Events API from Frameo, for reading generation events.
   name: Frameo Events API
   slug: frameo-ai-events-api
 - baseURL: https://api.frameo.ai
   baseurl_source: declared
-  description: The Generations API from Frameo — 3 operation(s) for generations.
+  description: The Generations API from Frameo, for creating and retrieving media generations.
   name: Frameo Generations API
   slug: frameo-ai-generations-api
 - baseURL: https://api.frameo.ai
   baseurl_source: declared
-  description: The Models API from Frameo — 2 operation(s) for models.
+  description: The Models API from Frameo, for listing available generation models.
   name: Frameo Models API
   slug: frameo-ai-models-api
 - baseURL: https://api.frameo.ai
   baseurl_source: declared
-  description: The Uploads API from Frameo — 1 operation(s) for uploads.
+  description: The Uploads API from Frameo, for uploading reference media for generations.
   name: Frameo Uploads API
   slug: frameo-ai-uploads-api
 - baseURL: https://api.frameo.ai
   baseurl_source: declared
-  description: The Webhooks API from Frameo — 4 operation(s) for webhooks.
+  description: The Webhooks API from Frameo, for managing webhook endpoints for generation events.
   name: Frameo Webhooks API
   slug: frameo-ai-webhooks-api
 artifact_total: 24
 common:
+- group: other
+  href: https://artifacts.apis.io/frameo-ai/capabilities/frameo-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/frameo-ai-capability-edges.yml
+- group: build
+  href: https://artifacts.apis.io/frameo-ai/integrations/frameo-ai-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/frameo-ai-integration-edges.yml
 - group: agent
   href: https://artifacts.apis.io/frameo-ai/agentic-access/frameo-ai-agentic-access.yml
   title: ''
@@ -167,7 +179,7 @@ common:
 - group: docs
   title: ''
   type: Documentation
-  url: https://dev.frameo.ai/
+  url: https://frameo.ai/user-guide
 - group: docs
   title: ''
   type: APIReference
@@ -186,16 +198,12 @@ common:
   title: ''
   type: Website
   url: https://frameo.ai/
-- group: company
-  title: ''
-  type: Blog
-  url: https://frameo.ai/blog/
 - group: commercial
   title: ''
   type: Pricing
-  url: https://frameo.ai/pricing/
+  url: https://frameo.ai/pricing
 created: '2026-11-08'
-description: Frameo AI provides AI-powered video production tools that let users create films, ads, and social videos using AI agents. The platform enables development of characters, scenes, voice, and effects within a unified workspace, turning ideas into polished video content for creators and teams.
+description: Frameo (frameo.ai, a Dashverse company; its site now announces "Frameo is now Manto") provides AI-powered video production tools that let users create films, ads, micro-dramas and social videos with AI agents, developing characters, scenes, voice and effects in one workspace. It offers a public REST API at api.frameo.ai for models, generations, uploads, webhooks and account balance, a user guide at frameo.ai/user-guide, and a Frameo MCP preview that connects Claude, ChatGPT and Cursor to its media tools.
 image: https://content.dashtoon.ai/assets/frameo-share-1.jpg
 json_schemas:
 - name: Balance
@@ -237,34 +245,34 @@ jsonld:
   property_count: 82
   slug: frameo-ai-context
 layout: provider
-modified: '2026-11-08'
+modified: '2026-12-02'
 name: Frameo
 nav: Providers
 network: true
-overview: 'Frameo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Account API, Events API, Generations API, and 3 more. Tagged areas include Artificial Intelligence, Video, Production, Platform, and Creative.
+overview: 'Frameo publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Account API, Events API, Generations API, and 3 more. Tagged areas include Artificial Intelligence, Video, Production, Platform, and Creative.
 
 
   The Frameo catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Frameo''s developer surface includes support, documentation, API reference, authentication, engineering blog, pricing, and 18 more developer resources.'
-random_paper: 23
+  Frameo''s developer surface includes support, documentation, API reference, authentication, pricing, and 20 more developer resources.'
+random_paper: 13
 rules:
 - authorship: generated
-  effective_rule_count: 93
+  effective_rule_count: 97
   extends:
   - spectral:oas
   name: Frameo API Rules
-  rule_count: 52
+  rule_count: 56
   severity_counts:
     error: 48
     hint: 0
     info: 1
-    warn: 3
+    warn: 7
   slug: frameo-ai-rules
 score:
   band: developing
-  composite: 40.5
+  composite: 41.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -279,32 +287,32 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 40.92
+    base: 41.8
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.54
+    uncapped: 41.42
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 24
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 25.5
     contract_governance: 22.0
-    contract_quality: 72.7
-    developer_ergonomics: 37.5
+    contract_quality: 78.8
+    developer_ergonomics: 34.3
     discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 40.5
+  previous_composite: 41.6
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 100.0
       total: 6
     mcp: unknown
     skills: derived
@@ -314,12 +322,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/frameo-ai/frameo-ai-2026-12-08T210702.png
 security:
 - kind: authentication
   name: Frameo Authentication

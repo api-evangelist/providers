@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 36.2
-  scored_at: '2026-11-28'
+  score: 38.1
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: The Amply SDK reaches the backend over a small, signed HTTPS API. Your app never calls these endpoints itself — the SDK handles the request shape, authentication and retries.
@@ -181,6 +183,14 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/amply-tools-eligibility.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/amply-tools/sdk-skill
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://amply.tools/.well-known/agent-skills/index.json
 coverage:
   checked: '2026-11-01'
   detail: Docs provide an API reference but no OpenAPI, AsyncAPI, GraphQL, or other machine‑readable spec is published.
@@ -224,8 +234,8 @@ overview: 'Amply is listed with 2 APIs on the [APIs.io](https://apis.io/) networ
   The Amply catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Amply''s developer surface includes changelog, API reference, getting-started guide, documentation, engineering blog, pricing, and 21 more developer resources.'
-random_paper: 9
+  Amply''s developer surface includes changelog, API reference, getting-started guide, documentation, engineering blog, pricing, and 23 more developer resources.'
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -241,31 +251,31 @@ rules:
   slug: amply-tools-rules
 score:
   band: thin
-  composite: 35.8
+  composite: 30.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.53
+      contribution: -0.64
       facet: regulatory
       mean: 15.1
-      score: 18.6
+      score: 10.8
       weight: 0.15
-    base: 35.28
+    base: 30.66
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.8
+    uncapped: 30.01
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 25
     catalog_earned: 62.0
     catalog_earned_first_party: 0.0
     catalog_gap: 53.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -5.8
   facets:
-    access_clarity: 31.9
+    access_clarity: 10.6
     contract_governance: 19.7
     contract_quality: 28.9
-    developer_ergonomics: 47.6
+    developer_ergonomics: 45.8
     discoverability: 73.2
     operational_transparency: 19.0
   needs_work:
@@ -288,14 +298,15 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 10.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/amply-tools/amply-tools-2026-12-08T192151.png
 security:
 - kind: authentication
   name: Amply Authentication

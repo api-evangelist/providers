@@ -19,7 +19,7 @@ name: Growth Networks
 nav: Providers
 network: true
 overview: Growth Networks is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Networking, Semiconductors, Switching Silicon, and Networking Hardware.
-random_paper: 19
+random_paper: 9
 slug: growth-networks
 tags:
 - Company

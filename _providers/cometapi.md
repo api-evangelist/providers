@@ -15,37 +15,39 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
-    agent_card: false
-    agent_skills: false
+    agent_card: conformant
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
-    dry_run_mode: na
+    dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
-    idempotency: na
+    idempotency: false
     markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: verified
-    operation_distinctiveness: na
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
-    reversibility_documented: na
+    reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 25.5
-  scored_at: '2026-11-28'
+  score: 35.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -53,14 +55,39 @@ agentic_access:
   operation_count: 1
   slug: cometapi-agentic-access
   summary_line: 1 operation
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://api.cometapi.com/v1
   baseurl_source: declared
   description: List of supported models routable by CometAPI.
   name: CometAPI Models API
   slug: cometapi-models-api
-artifact_total: 19
+- baseURL: https://api.cometapi.com/v1
+  baseurl_source: declared
+  description: Speech synthesis, transcription, and translation.
+  name: CometAPI Audio API
+  slug: cometapi-audio-api
+- baseURL: https://api.cometapi.com/v1
+  baseurl_source: declared
+  description: Vector embeddings for retrieval and similarity.
+  name: CometAPI Embeddings API
+  slug: cometapi-embeddings-api
+- baseURL: https://api.cometapi.com/v1
+  baseurl_source: declared
+  description: Text-to-image and image-to-image generation.
+  name: CometAPI Images API
+  slug: cometapi-images-api
+- baseURL: https://api.cometapi.com/v1
+  baseurl_source: declared
+  description: Text-to-video, image-to-video, and video extension.
+  name: CometAPI Video API
+  slug: cometapi-video-api
+- baseURL: https://api.cometapi.com/v1
+  baseurl_source: declared
+  description: Chat completions across LLM providers.
+  name: CometAPI Chat Completions API
+  slug: cometapi-chat-completions-api
+artifact_total: 25
 collections:
 - collection_type: open
   name: CometAPI Unified Audio API
@@ -84,6 +111,107 @@ collections:
   name: CometAPI Unified Audio Video API
   slug: open-cometapi-video-api
 common:
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.cometapi.com/terms
+- group: operate
+  title: ''
+  type: Support
+  url: https://www.cometapi.com/support/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.cometapi.com/privacy-policy/
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.cometapi.com/pricing/
+- group: agent
+  href: https://artifacts.apis.io/cometapi/well-known/cometapi-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/cometapi-well-known.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://apidoc.cometapi.com/overview/quick-start
+- group: design
+  href: https://artifacts.apis.io/cometapi/rules/cometapi-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/cometapi-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/cometapi/vocabulary/cometapi-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/cometapi-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/cometapi/data-model/cometapi-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/cometapi-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/cometapi/cli/cometapi-cli.yml
+  title: ''
+  type: CLI
+  url: cli/cometapi-cli.yml
+- group: design
+  href: https://artifacts.apis.io/cometapi/conformance/cometapi-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/cometapi-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/cometapi/llms/cometapi-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/cometapi-llms.txt
+- group: other
+  href: https://artifacts.apis.io/cometapi/a2a/cometapi-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/cometapi-a2a.yml
+- group: other
+  href: https://artifacts.apis.io/cometapi/hosts/cometapi-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/cometapi-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/cometapi/integrations/cometapi-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/cometapi-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/cometapi/vendors/cometapi-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/cometapi-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/cometapi/packages/cometapi-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/cometapi-packages.yml
+- group: build
+  href: https://artifacts.apis.io/cometapi/packages/cometapi-packages.yml
+  title: ''
+  type: Packages
+  url: packages/cometapi-packages.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.cometapi.com/status/models
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://www.cometapi.com/console
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://api.cometapi.com`
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://apidoc.cometapi.com
 - group: other
   href: https://artifacts.apis.io/cometapi/capabilities/cometapi-capability-edges.yml
   title: ''
@@ -140,14 +268,6 @@ common:
   title: ''
   type: Documentation
   url: https://apidoc.cometapi.com/
-- group: operate
-  title: ''
-  type: HelpCenter
-  url: https://apidoc.cometapi.com/help-center
-- group: start
-  title: ''
-  type: GettingStarted
-  url: https://apidoc.cometapi.com/how-to-use-cometapi-1792005m0
 - group: design
   href: https://artifacts.apis.io/cometapi/json-ld/cometapi-context.jsonld
   title: ''
@@ -171,6 +291,10 @@ common:
   title: ''
   type: Blog
   url: https://www.cometapi.com/blog
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/cometapi-dev/integrations
 created: '2026-03-16'
 description: CometAPI is an AI API aggregator that consolidates access to 500+ models from multiple providers (OpenAI, Anthropic, Google, xAI, DeepSeek, Alibaba, and more) behind a single OpenAI-compatible REST surface. It supports chat completions, embeddings, image generation, text-to-video and image-to-video, speech synthesis, and audio transcription. CometAPI positions itself as a drop-in replacement for the OpenAI SDK (changing only the base URL and key), with pay-as-you-go pricing reportedly 20-40% cheaper than direct vendor rates, sub-400ms median latency, and 99.9% service availability.
 finops:
@@ -186,6 +310,9 @@ json_schemas:
 - name: CometAPI Chat Completion Response
   property_count: 6
   slug: cometapi-chat-completion
+- name: Pricing
+  property_count: 5
+  slug: cometapi-pricing
 jsonld:
 - class_count: 0
   name: Cometapi Context
@@ -196,18 +323,18 @@ modified: '2026-05-19'
 name: CometAPI
 nav: Providers
 network: true
-overview: 'CometAPI publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Models API. Tagged areas include Artificial Intelligence, Aggregator, Audio, Chat, and Embeddings.
+overview: 'CometAPI publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Models API, Audio API, Embeddings API, and 3 more. Tagged areas include Artificial Intelligence, Aggregator, Audio, Chat, and Embeddings.
 
 
   The CometAPI catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  CometAPI''s developer surface includes authentication, documentation, getting-started guide, engineering blog, and 15 more developer resources.'
+  CometAPI''s developer surface includes support, pricing, getting-started guide, CLI, sandbox, API reference, authentication, and 33 more developer resources.'
 plans:
 - name: CometAPI Plans Pricing
   plan_count: 3
   slug: cometapi-plans-pricing
-random_paper: 18
+random_paper: 10
 rate_limits:
 - limit_count: 5
   name: CometAPI Rate Limits
@@ -237,61 +364,68 @@ rules:
     warn: 3
   slug: cometapi-rules
 score:
-  band: thin
-  composite: 30.9
+  band: developing
+  composite: 49.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.51
+      contribution: 0.59
       facet: regulatory
       mean: 17.9
-      score: 14.5
+      score: 21.8
       weight: 0.15
-    base: 31.42
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.77
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.91
+    uncapped: 49.65
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 52.5
+    artifact_dirs: 31
+    catalog_earned: 59.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 62.5
+    catalog_gap: 55.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 18.6
   facets:
-    access_clarity: 12.8
-    contract_governance: 13.6
-    contract_quality: 54.4
-    developer_ergonomics: 23.8
+    access_clarity: 38.3
+    contract_governance: 22.0
+    contract_quality: 59.7
+    developer_ergonomics: 69.1
     discoverability: 73.2
-    operational_transparency: 11.9
+    operational_transparency: 26.2
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 30.9
+  previous_composite: 31.1
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 8
+      total: 6
+    mcp: derived
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 14.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 21.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
-    applies: false
-    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
-    reason: read_only
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/cometapi/cometapi-2026-06-20T174808.png
 security:
 - kind: authentication
@@ -301,7 +435,7 @@ security:
 - kind: domain-security
   name: CometAPI Domain Security
   slug: cometapi-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
   name: CometAPI Trust Center
   slug: cometapi-trust-center

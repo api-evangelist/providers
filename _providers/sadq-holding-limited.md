@@ -17,10 +17,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 48.6
-  scored_at: '2026-11-28'
+  score: 48.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 42
   human_in_the_loop: 0
@@ -328,6 +330,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/sadq-holding-limited-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://sadq.sa/.well-known/agent-skills/index.json
 created: '2026-07-17'
 description: Sadq (صادق) is a Saudi Arabian electronic-signature and digital-trust platform that lets businesses send, sign, and manage legally binding documents online. Its Integration API covers signing envelopes and document packages, signing invitations (email/SMS/link), direct and template-based signing, PKI/e-signing via Saudi Arabia's Nafath national digital identity, document download, reusable templates, users and permissions, signing workflows, webhooks, KYB business verification (commercial-registration checks, Absher OTP, delegacy and national-address lookups), archiving, delegations, and consumption reporting. The platform is fully agent-native — it publishes an OpenAPI schema, an RFC 9727 API catalog, OAuth 2.0 / OIDC discovery metadata, an llms.txt, an auth.md agent-registration guide, and a hosted MCP server. Sadq is a 500 Global portfolio company.
 image: https://sadq.sa/favicon.ico
@@ -346,8 +352,8 @@ overview: 'Sadq publishes 1 API contract, indexed on the [APIs.io](https://apis.
   The Sadq catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Sadq''s developer surface includes engineering blog, documentation, API reference, quickstart, signup flow, support, authentication, and 26 more developer resources.'
-random_paper: 24
+  Sadq''s developer surface includes engineering blog, documentation, API reference, quickstart, signup flow, support, authentication, and 27 more developer resources.'
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 101
@@ -368,7 +374,7 @@ scopes:
   summary_line: 4 scopes
 score:
   band: developing
-  composite: 39.7
+  composite: 39.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -383,9 +389,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 39.54
+    base: 39.22
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.66
+    uncapped: 39.34
   coverage:
     artifact_dirs: 28
     catalog_earned: 41.5
@@ -393,12 +399,12 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.4
   facets:
     access_clarity: 10.6
     contract_governance: 18.2
     contract_quality: 55.7
-    developer_ergonomics: 66.1
+    developer_ergonomics: 64.5
     discoverability: 71.7
     operational_transparency: 7.1
   jurisdiction:
@@ -426,8 +432,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 20.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -11,13 +11,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,18 +32,19 @@ agent_readiness:
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: na
+    operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
-    spec_presence: false
+    spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 1.3
-  scored_at: '2026-11-28'
-api_count: 4
+  score: 20.1
+  scored_at: '2026-12-12'
+api_count: 6
 apis:
 - description: Coralogix AI Guardrails is the post-acquisition continuation of Aporia's guardrails product, intercepting prompts and responses between applications and LLMs to enforce policies covering hallucination
   name: Coralogix AI Guardrails
@@ -56,8 +58,101 @@ apis:
 - description: Aporia ML Observability provided monitoring for classical ML models including drift detection, data quality checks, performance tracking, and custom monitors. Now consolidated into the Coralogix obser
   name: Aporia ML Observability (Legacy)
   slug: aporia-ml-observability-legacy
-artifact_total: 26
+- baseURL: https://api.eu2.coralogix.com
+  baseurl_source: declared
+  description: Aporia api reference API as documented publicly. Contract generated from the documentation by API Evangelist (2026-12-07); not the provider's own document.
+  name: Aporia api reference API
+  slug: api-reference-api
+- baseURL: https://api.eu2.coralogix.com
+  baseurl_source: declared
+  description: Aporia dataprime API as documented publicly. Contract generated from the documentation by API Evangelist (2026-12-07); not the provider's own document.
+  name: Aporia dataprime API
+  slug: dataprime-api
+artifact_total: 45
 common:
+- group: agent
+  href: https://artifacts.apis.io/aporia/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/aporia/rules/aporia-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/aporia-rules.yml
+- group: design
+  href: https://artifacts.apis.io/aporia/json-ld/aporia-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/aporia-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/aporia/vocabulary/aporia-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/aporia-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/aporia/data-model/aporia-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/aporia-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/aporia/changelog/aporia-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/aporia-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/aporia/conformance/aporia-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/aporia-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/aporia/llms/aporia-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/aporia-llms.txt
+- group: other
+  href: https://artifacts.apis.io/aporia/a2a/aporia-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/aporia-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/aporia/well-known/aporia-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/aporia-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/aporia/hosts/aporia-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/aporia-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/aporia/integrations/aporia-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/aporia-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/aporia/vendors/aporia-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/aporia-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/aporia/packages/aporia-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/aporia-packages.yml
+- group: build
+  href: https://artifacts.apis.io/aporia/packages/aporia-packages.yml
+  title: ''
+  type: Packages
+  url: packages/aporia-packages.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://gr-docs.aporia.com/get-started/quickstart
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://coralogix.com/llms.txt
 - group: commercial
   href: https://artifacts.apis.io/aporia/plans/aporia-plans-pricing.yml
   title: ''
@@ -82,10 +177,6 @@ common:
   title: ''
   type: Website
   url: https://www.aporia.com/
-- group: other
-  title: ''
-  type: CoralogixProduct
-  url: https://coralogix.com/ai-observability-and-security/
 - group: other
   title: ''
   type: AcquiredBy
@@ -114,6 +205,14 @@ common:
   title: ''
   type: LlmsText
   url: https://gr-docs.aporia.com/llms.txt
+coverage:
+  checked: '2026-12-07'
+  detail: Aporia's documentation site (https://docs.aporia.com) serves markdown pages and does not provide any OpenAPI, GraphQL, AsyncAPI, gRPC, or WSDL files; all spec URL probes returned 404.
+  evidence:
+  - status: 200
+    url: https://docs.aporia.com/openapi.json
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-05-23'
 description: Aporia was an AI guardrails and observability platform for production LLM and ML applications, known for low-latency guardrails covering hallucination, prompt injection, PII, toxicity, off-topic responses, and custom policies, alongside full ML monitoring for drift and data quality. Coralogix acquired Aporia in late 2024 and the Aporia guardrails technology is now offered as part of the Coralogix AI Observability and AI Guardrails product line, with the standalone Aporia.com experience consolidated into Coralogix's portfolio.
 features:
@@ -155,64 +254,131 @@ integrations:
   name: LlamaIndex
 - description: Native integration with Coralogix logging, tracing, and observability backend.
   name: Coralogix
+json_schemas:
+- name: DeleteMgmtOpenapi5ActionsActionsV2IdResponse
+  property_count: 4
+  slug: aporia-delete-mgmt-openapi5-actions-actions-v2-id-response
+- name: GetMgmtOpenapi5DashboardsDashboardsV1DashboardidResponse
+  property_count: 15
+  slug: aporia-get-mgmt-openapi5-dashboards-dashboards-v1-dashboardid-response
+- name: PostApiV1DataprimeBackgroundQueryCancelRequest
+  property_count: 1
+  slug: aporia-post-api-v1-dataprime-background-query-cancel-request
+- name: PostApiV1DataprimeBackgroundQueryDataRequest
+  property_count: 1
+  slug: aporia-post-api-v1-dataprime-background-query-data-request
+- name: PostApiV1DataprimeBackgroundQueryRequest
+  property_count: 5
+  slug: aporia-post-api-v1-dataprime-background-query-request
+- name: PostApiV1DataprimeBackgroundQueryStatusRequest
+  property_count: 1
+  slug: aporia-post-api-v1-dataprime-background-query-status-request
+- name: PostApiV1DataprimeQueryRequest
+  property_count: 1
+  slug: aporia-post-api-v1-dataprime-query-request
+- name: PostMgmtOpenapi5AaaApiKeysV3Request
+  property_count: 5
+  slug: aporia-post-mgmt-openapi5-aaa-api-keys-v3-request
+- name: PostMgmtOpenapi5ActionsActionsV2Request
+  property_count: 9
+  slug: aporia-post-mgmt-openapi5-actions-actions-v2-request
+- name: PutMgmtOpenapi5AaaApiKeysV3KeyidRequest
+  property_count: 5
+  slug: aporia-put-mgmt-openapi5-aaa-api-keys-v3-keyid-request
+- name: PutMgmtOpenapi5AaaApiKeysV3KeyidResponse
+  property_count: 4
+  slug: aporia-put-mgmt-openapi5-aaa-api-keys-v3-keyid-response
+jsonld:
+- class_count: 24
+  name: Aporia Context
+  property_count: 48
+  slug: aporia-context
 layout: provider
 modified: '2026-05-23'
 name: Aporia
 nav: Providers
 network: true
-overview: 'Aporia is listed with 4 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include AI Guardrails, ML Observability, LLM Monitoring, Coralogix, and Acquired.
+overview: 'Aporia is listed with 6 APIs on the [APIs.io](https://apis.io/) network, including api reference API, dataprime API, and 4 more. Tagged areas include AI Guardrails, ML Observability, LLM Monitoring, Coralogix, and Acquired.
 
 
-  Aporia''s developer surface includes engineering blog, documentation, and 10 more developer resources.'
+  The Aporia catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+
+
+  Aporia''s developer surface includes changelog, getting-started guide, API reference, engineering blog, documentation, and 23 more developer resources.'
 plans:
 - name: Aporia Plans Pricing
   plan_count: 1
   slug: aporia-plans-pricing
-random_paper: 12
+random_paper: 20
 rate_limits:
 - limit_count: 2
   name: Aporia Rate Limits
   slug: aporia-rate-limits
+rules:
+- authorship: generated
+  effective_rule_count: 84
+  extends:
+  - spectral:oas
+  name: Aporia API Rules
+  rule_count: 43
+  severity_counts:
+    error: 39
+    hint: 0
+    info: 2
+    warn: 2
+  slug: aporia-rules
 score:
-  band: minimal
-  composite: 9.2
+  band: thin
+  composite: 28.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: -1.53
       facet: regulatory
       mean: 15.1
-      score: 0.0
+      score: 4.9
       weight: 0.15
-    base: 11.44
+    base: 30.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 9.17
+    uncapped: 28.68
   coverage:
-    artifact_dirs: 10
-    catalog_earned: 39.0
+    artifact_dirs: 27
+    catalog_earned: 64.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 76.0
+    catalog_gap: 50.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 19.5
   facets:
     access_clarity: 4.3
-    contract_governance: 0.0
-    contract_quality: 0.0
-    developer_ergonomics: 11.9
+    contract_governance: 35.6
+    contract_quality: 28.9
+    developer_ergonomics: 39.0
     discoverability: 69.6
-    operational_transparency: 9.5
+    operational_transparency: 23.8
   previous_composite: 9.2
-  provenance: null
+  provenance:
+    conformance: first-party
+    contracts:
+      callable: 100.0
+      derived: 3
+      marker_coverage: 100.0
+      total: 3
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: US
+      standard: hipaa
+    jurisdictions_satisfied: 1
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 4.9
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -223,6 +389,16 @@ security:
   name: Aporia Domain Security
   slug: aporia-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 4
+skills:
+- name: aporia-create-dashboard
+  slug: aporia-create-dashboard
+- name: aporia-manage-team-members
+  slug: aporia-manage-team-members
+- name: aporia-mgmt-create-api-key
+  slug: aporia-mgmt-create-api-key
+- name: aporia-run-dataprime-query
+  slug: aporia-run-dataprime-query
 slug: aporia
 tags:
 - AI Guardrails

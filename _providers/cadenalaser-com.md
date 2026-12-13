@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 27.4
-  scored_at: '2026-11-28'
+  score: 26.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -64,6 +66,11 @@ apis:
   slug: cadenalaser-com-radios-api
 artifact_total: 7
 common:
+- group: other
+  href: https://artifacts.apis.io/cadenalaser-com/capabilities/cadenalaser-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/cadenalaser-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/cadenalaser-com/agentic-access/cadenalaser-com-agentic-access.yml
   title: ''
@@ -134,7 +141,7 @@ overview: 'Cadena Láser publishes 1 API contract, indexed on the [APIs.io](http
 
 
   The Cadena Láser catalog on APIs.io includes 1 Spectral governance ruleset.'
-random_paper: 21
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 72
@@ -159,11 +166,11 @@ score:
       mean: 15.1
       score: 4.9
       weight: 0.15
-    base: 23.04
+    base: 23.02
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 21.51
+    uncapped: 21.49
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 58.5
@@ -174,7 +181,7 @@ score:
     access_clarity: 0.0
     contract_governance: 18.2
     contract_quality: 48.0
-    developer_ergonomics: 1.8
+    developer_ergonomics: 1.7
     discoverability: 85.0
     operational_transparency: 0.0
   jurisdiction:
@@ -207,8 +214,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 4.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -18,10 +18,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: unknown
+    agent_skills: platform
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: false
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 45.5
-  scored_at: '2026-11-28'
+  score: 41.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 90
   human_in_the_loop: 5
@@ -102,7 +104,7 @@ apis:
   description: The Stats API from AI Benchmark Index — 1 operation(s) for stats.
   name: AI Benchmark Index Stats API
   slug: aibenchmarkindex-com-stats-api
-artifact_total: 34
+artifact_total: 33
 common:
 - group: agent
   href: https://artifacts.apis.io/aibenchmarkindex-com/agentic-access/aibenchmarkindex-com-agentic-access.yml
@@ -314,7 +316,7 @@ plans:
 - name: AI Benchmark Index Plans Pricing
   plan_count: 0
   slug: aibenchmarkindex-com-plans-pricing
-random_paper: 13
+random_paper: 25
 rate_limits:
 - limit_count: 0
   name: AI Benchmark Index Rate Limits
@@ -332,21 +334,16 @@ rules:
     info: 1
     warn: 2
   slug: aibenchmarkindex-com-rules
-scopes:
-- name: AI Benchmark Index Scopes
-  scope_count: 0
-  slug: aibenchmarkindex-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 53.7
+  composite: 52.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.51
+      contribution: 1.14
       facet: regulatory
       mean: 15.1
-      score: 31.8
+      score: 22.7
       weight: 0.15
     - against: peer mean
       contribution: 5.4
@@ -354,22 +351,22 @@ score:
       mean: 7.06
       score: 61.1
       weight: 0.1
-    base: 45.75
+    base: 45.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.65
+    uncapped: 52.05
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 36
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.7
   facets:
     access_clarity: 38.3
     contract_governance: 22.0
     contract_quality: 63.4
-    developer_ergonomics: 49.3
+    developer_ergonomics: 48.1
     discoverability: 85.0
     operational_transparency: 9.5
   needs_work:
@@ -394,13 +391,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 22.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 61.1
+screenshot: https://apis.io/screenshots/aibenchmarkindex-com/aibenchmarkindex-com-2026-12-08T092055.png
 security:
 - kind: authentication
   name: AI Benchmark Index Authentication

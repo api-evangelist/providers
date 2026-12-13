@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -12,22 +12,24 @@ access_model:
   - plans
   - authentication
   - security
+  - sandbox
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
-    agent_card: false
-    agent_skills: false
+    agent_card: conformant
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
@@ -36,16 +38,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 19.8
-  scored_at: '2026-11-28'
+  score: 29.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 2
@@ -80,7 +83,7 @@ apis:
   description: Read vehicle signals and status data
   name: Smartcar Vehicle Data API
   slug: smartcar-vehicle-data-api
-artifact_total: 27
+artifact_total: 40
 collections:
 - collection_type: open
   name: Smartcar Vehicles Charging API
@@ -101,6 +104,137 @@ collections:
   name: Smartcar Vehicles API
   slug: open-smartcar-vehicles
 common:
+- group: design
+  href: https://artifacts.apis.io/smartcar/rules/smartcar-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/smartcar-jsonschema-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/smartcar/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/smartcar/data-model/smartcar-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/smartcar-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/smartcar/changelog/smartcar-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/smartcar-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/smartcar/conventions/smartcar-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/smartcar-conventions.yml
+- group: start
+  href: https://artifacts.apis.io/smartcar/sandbox/smartcar-sandbox.yml
+  title: ''
+  type: Sandbox
+  url: sandbox/smartcar-sandbox.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://trust.smartcar.com/
+- group: auth
+  title: ''
+  type: Security
+  url: https://smartcar.com/vdp
+- group: design
+  href: https://artifacts.apis.io/smartcar/errors/smartcar-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/smartcar-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/smartcar/conformance/smartcar-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/smartcar-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/smartcar/llms/smartcar-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/smartcar-llms.txt
+- group: other
+  href: https://artifacts.apis.io/smartcar/a2a/smartcar-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/smartcar-a2a.yml
+- group: auth
+  href: https://artifacts.apis.io/smartcar/well-known/smartcar-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/smartcar-security.txt
+- group: auth
+  href: https://artifacts.apis.io/smartcar/well-known/smartcar-brandreliability-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/smartcar-brandreliability-security.txt
+- group: agent
+  href: https://artifacts.apis.io/smartcar/well-known/smartcar-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/smartcar-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/smartcar/hosts/smartcar-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/smartcar-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/smartcar/integrations/smartcar-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/smartcar-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/smartcar/vendors/smartcar-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/smartcar-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/smartcar/packages/smartcar-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/smartcar-packages.yml
+- group: build
+  href: https://artifacts.apis.io/smartcar/packages/smartcar-packages.yml
+  title: ''
+  type: Packages
+  url: packages/smartcar-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://smartcar.com/legal/terms
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.smartcar.com
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://smartcar.com/privacy/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://smartcar.com/press
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://smartcar.com/docs/changelog/latest
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://smartcar.com/docs/api-reference/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://smartcar.com/docs/getting-started/introduction
+- group: auth
+  href: https://artifacts.apis.io/smartcar/security/smartcar-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/smartcar-vulnerability-disclosure.yml
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -213,6 +347,14 @@ common:
   title: ''
   type: Attestations
   url: compliance/smartcar-compliance.yml
+coverage:
+  checked: '2026-12-11'
+  detail: No OpenAPI or other machine‑readable contract was found despite public HTML documentation.
+  evidence:
+  - status: 200
+    url: https://smartcar.com/docs/api/
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-03-16'
 description: Smartcar is a connected vehicle platform that provides a standardized REST API for accessing vehicle data and sending commands to connected cars. The API enables developers to retrieve battery levels, odometer readings, location, lock/unlock doors, start/stop charging, and access vehicle attributes across multiple vehicle brands through a single integration. Smartcar supports OAuth 2.0 authorization and covers EVs and ICE vehicles from dozens of OEMs including Tesla, Ford, BMW, Honda, and more.
 examples:
@@ -238,6 +380,33 @@ json_schemas:
 - name: Smartcar Battery
   property_count: 2
   slug: smartcar-battery
+- name: ChargeLimit
+  property_count: 1
+  slug: smartcar-charge-limit
+- name: ChargeStatus
+  property_count: 2
+  slug: smartcar-charge-status
+- name: CommandResult
+  property_count: 2
+  slug: smartcar-command-result
+- name: Connection
+  property_count: 5
+  slug: smartcar-connection
+- name: DiagnosticCodes
+  property_count: 1
+  slug: smartcar-diagnostic-codes
+- name: FuelTank
+  property_count: 3
+  slug: smartcar-fuel-tank
+- name: Location
+  property_count: 2
+  slug: smartcar-location
+- name: SecurityStatus
+  property_count: 2
+  slug: smartcar-security-status
+- name: Signals
+  property_count: 5
+  slug: smartcar-signals
 - name: Smartcar Vehicle
   property_count: 5
   slug: smartcar-vehicle
@@ -261,12 +430,12 @@ overview: 'Smartcar publishes 1 API contract, indexed on the [APIs.io](https://a
   The Smartcar catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Smartcar''s developer surface includes engineering blog, authentication, developer portal, documentation, pricing, and 19 more developer resources.'
+  Smartcar''s developer surface includes changelog, sandbox, API reference, getting-started guide, engineering blog, authentication, developer portal, and 45 more developer resources.'
 plans:
 - name: Smartcar Plans Pricing
   plan_count: 3
   slug: smartcar-plans-pricing
-random_paper: 3
+random_paper: 21
 rate_limits:
 - limit_count: 5
   name: Smartcar Rate Limits
@@ -296,15 +465,15 @@ rules:
     warn: 4
   slug: smartcar-rules
 score:
-  band: thin
-  composite: 38.9
+  band: strong
+  composite: 60.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.09
+      contribution: 3.03
       facet: regulatory
       mean: 15.1
-      score: 15.7
+      score: 35.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -312,41 +481,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 39.49
+    base: 58.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.87
+    uncapped: 60.87
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 58.0
+    artifact_dirs: 38
+    catalog_earned: 67.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 57.0
+    catalog_gap: 48.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 22.0
   facets:
-    access_clarity: 25.5
-    contract_governance: 27.3
-    contract_quality: 61.1
-    developer_ergonomics: 42.9
-    discoverability: 57.1
-    operational_transparency: 11.9
+    access_clarity: 48.9
+    contract_governance: 31.8
+    contract_quality: 67.7
+    developer_ergonomics: 69.2
+    discoverability: 76.8
+    operational_transparency: 50.0
   previous_composite: 38.9
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 5
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 35.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -360,10 +532,22 @@ security:
   name: Smartcar Domain Security
   slug: smartcar-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: Smartcar Vulnerability Disclosure
+  slug: smartcar-vulnerability-disclosure
+  summary_line: security.txt · contact published
 - kind: trust-center
   name: Smartcar Trust Center
   slug: smartcar-trust-center
   summary_line: SOC 2, ISO 27001, GDPR
+skill_count: 3
+skills:
+- name: smartcar-security-manage
+  slug: smartcar-security-manage
+- name: smartcar-start-or-stop-charging
+  slug: smartcar-start-or-stop-charging
+- name: smartcar-vehicle-data-fetch
+  slug: smartcar-vehicle-data-fetch
 slug: smartcar
 tags:
 - Automotive

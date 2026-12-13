@@ -1,7 +1,7 @@
 ---
 access_model:
   confidence: low
-  generated: '2026-11-28'
+  generated: '2026-07-22'
   label: Unknown
   method: derived
   onboarding: unknown
@@ -17,7 +17,7 @@ description: Felicis Ventures is an early-stage venture capital firm founded in 
   and exits include Shopify, Adyen, Canva, Notion, Credit Karma, Fitbit, Guardant Health, Docker, PagerDuty, Twitch, Supabase, and Runway.
 image: https://www.felicis.com/favicon.ico
 layout: provider
-modified: '2026-07-17'
+modified: '2026-12-06'
 name: Felicis Ventures
 nav: Providers
 network: true

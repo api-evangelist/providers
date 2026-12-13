@@ -35,6 +35,11 @@ apis:
   slug: disclovo-com-mcp-api
 artifact_total: 10
 common:
+- group: other
+  href: https://artifacts.apis.io/disclovo-com/capabilities/disclovo-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/disclovo-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/disclovo-com/agentic-access/disclovo-com-agentic-access.yml
   title: ''
@@ -166,12 +171,12 @@ overview: 'Disclovo publishes 1 API contract, indexed on the [APIs.io](https://a
   The Disclovo catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Disclovo''s developer surface includes support, authentication, pricing, and 21 more developer resources.'
+  Disclovo''s developer surface includes support, authentication, pricing, and 22 more developer resources.'
 plans:
 - name: Disclovo Plans Pricing
   plan_count: 2
   slug: disclovo-com-plans-pricing
-random_paper: 9
+random_paper: 27
 rules:
 - authorship: generated
   effective_rule_count: 90

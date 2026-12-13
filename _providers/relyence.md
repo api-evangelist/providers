@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Relyence provides reliability and quality software tools; API documentation is hosted at help.relyence.com but no machine-readable contract was found.
@@ -124,10 +126,10 @@ overview: 'Relyence is listed with 1 API on the [APIs.io](https://apis.io/) netw
 
 
   Relyence''s developer surface includes signup flow, documentation, engineering blog, support, pricing, and 8 more developer resources.'
-random_paper: 23
+random_paper: 15
 score:
   band: emerging
-  composite: 17.5
+  composite: 17.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -136,9 +138,9 @@ score:
       mean: 15.1
       score: 12.7
       weight: 0.15
-    base: 17.85
+    base: 17.77
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 17.49
+    uncapped: 17.41
   coverage:
     artifact_dirs: 9
     catalog_earned: 32.0
@@ -146,12 +148,12 @@ score:
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 16.7
+    developer_ergonomics: 16.3
     discoverability: 64.3
     operational_transparency: 0.0
   needs_work:
@@ -169,8 +171,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 12.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

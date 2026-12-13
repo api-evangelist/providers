@@ -20,10 +20,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 66.0
-  scored_at: '2026-11-28'
+  score: 62.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -522,6 +524,18 @@ common:
   title: ''
   type: DataLicense
   url: data-license/nordic-financial-news-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/nordic-financial-news/nfn-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.nordicfinancialnews.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.nordicfinancialnews.com/.well-known/skills/index.json
 created: '2026-10-09'
 description: Nordic Financial News delivers structured, English-translated financial news from 70+ Nordic-language sources across Sweden, Norway, Denmark, Finland and Iceland, with synthesized stories, company and exchange reference data, and a financial calendar of earnings, dividends and AGMs, through a REST API, a remote OAuth MCP server and the nfn CLI.
 finops:
@@ -608,7 +622,7 @@ overview: 'Nordic Financial News publishes 1 API contract, indexed on the [APIs.
   The Nordic Financial News catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Nordic Financial News'' developer surface includes CLI, changelog, authentication, documentation, developer console, code examples, API reference, and 50 more developer resources.'
+  Nordic Financial News'' developer surface includes CLI, changelog, authentication, documentation, developer console, code examples, API reference, and 53 more developer resources.'
 plans:
 - name: Nordic Financial News Plans Pricing
   plan_count: 3
@@ -616,7 +630,7 @@ plans:
 - name: Nordic Financial News Price Estimates
   plan_count: 0
   slug: nordic-financial-news-price-estimates
-random_paper: 1
+random_paper: 7
 rate_limits:
 - limit_count: 3
   name: Nordic Financial News Rate Limits
@@ -641,7 +655,7 @@ scopes:
   summary_line: 2 scopes
 score:
   band: exemplar
-  composite: 75.6
+  composite: 76.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -650,9 +664,9 @@ score:
       mean: 20.6
       score: 43.5
       weight: 0.15
-    base: 72.12
+    base: 72.86
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 75.56
+    uncapped: 76.3
   coverage:
     artifact_dirs: 46
     catalog_earned: 89.8
@@ -660,28 +674,28 @@ score:
     catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.8
   facets:
     access_clarity: 83.0
     contract_governance: 22.0
-    contract_quality: 74.9
-    developer_ergonomics: 77.9
+    contract_quality: 81.2
+    developer_ergonomics: 78.4
     discoverability: 86.7
-    operational_transparency: 76.2
+    operational_transparency: 69.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - europe
     - nordics
-  previous_composite: 75.6
+  previous_composite: 77.1
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 100.0
       total: 15
     mcp: first-party
     skills: unknown
@@ -691,8 +705,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 43.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -22,10 +22,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -40,6 +41,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -48,8 +50,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 53.8
-  scored_at: '2026-11-28'
+  score: 54.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -63,32 +65,149 @@ apis:
   baseurl_source: declared
   description: The Instagram API from Openhandle — 43 operation(s) for instagram.
   name: Openhandle Instagram API
+  phrasing_intents:
+  - id: Instagram_comment_likers_list
+    intent: List who liked an Instagram comment
+    question: Who liked a specific Instagram comment?
+  - id: instagramHashtagGet
+    intent: Get an Instagram hashtag
+    question: What does a specific Instagram hashtag contain?
+  - id: instagramHashtagPostsList
+    intent: List posts for an Instagram hashtag
+    question: Which Instagram posts use a given hashtag?
+  - id: instagramHashtagReelsList
+    intent: List reels for an Instagram hashtag
+    question: Which Instagram reels use a given hashtag?
+  - id: Instagram_highlight_get
+    intent: Get an Instagram highlight
+    question: What does a particular Instagram highlight contain?
+  - id: instagramLocationGet
+    intent: Get an Instagram location
+    question: What does a specific Instagram location contain?
+  - id: instagramLocationPostsList
+    intent: List posts for an Instagram location
+    question: Which Instagram posts are posted from a given location?
+  - id: instagramMusicGet
+    intent: Get an Instagram music track
+    question: What does a specific Instagram music track contain?
+  phrasing_ops: 43
   slug: openhandle-instagram-api
 - baseURL: https://api.openhandle.dev
   baseurl_source: declared
   description: The Reddit API from Openhandle — 20 operation(s) for reddit.
   name: Openhandle Reddit API
+  phrasing_intents:
+  - id: Reddit_domain_posts_list
+    intent: List posts from a subreddit
+    question: How do I see the posts from a subreddit?
+  - id: Reddit_post_get
+    intent: Get a Reddit post
+    question: How do I read the full text of a Reddit post?
+  - id: Reddit_post_comments_list
+    intent: List comments on a post
+    question: How do I read the comments on a Reddit post?
+  - id: Reddit_post_duplicates_list
+    intent: Find duplicate posts
+    question: How do I find posts that were cross-posted to other subreddits?
+  - id: Reddit_profile_get
+    intent: Get a Reddit profile
+    question: How do I look up a Reddit user's profile?
+  - id: Reddit_profile_comments_list
+    intent: List a user's comments
+    question: How do I see what a Reddit user has commented on?
+  - id: Reddit_profile_moderated_list
+    intent: List subreddits a user moderates
+    question: Which subreddits does a given Reddit user moderate?
+  - id: Reddit_profile_posts_list
+    intent: List a Reddit user's posts
+    question: What has a specific Redditor posted?
+  phrasing_ops: 20
   slug: openhandle-reddit-api
 - baseURL: https://api.openhandle.dev
   baseurl_source: declared
   conformant_ops: 0
   description: The Test Data API from Openhandle — 2 operation(s) for test data.
   name: Openhandle Test Data API
+  phrasing_intents:
+  - id: listTestData
+    intent: Search the synthetic test data catalog
+    question: What synthetic test data entries exist for a given platform or resource?
+  - id: getTestData
+    intent: Get one synthetic test data entry
+    question: How do I fetch a single synthetic test data entry by id?
+  phrasing_ops: 2
   slug: openhandle-test-data-api
 - baseURL: https://api.openhandle.dev
   baseurl_source: declared
   description: The Tiktok API from Openhandle — 28 operation(s) for tiktok.
   name: Openhandle Tiktok API
+  phrasing_intents:
+  - id: Tiktok_effects_list
+    intent: Look up TikTok effects by ID
+    question: Can I fetch several TikTok effects in one call by their native IDs?
+  - id: Tiktok_effect_get
+    intent: Get one TikTok effect
+    question: How do I look up a single TikTok effect by its native ID?
+  - id: tiktokEffectPostsList
+    intent: List posts using a TikTok effect
+    question: Which TikTok videos use a particular effect?
+  - id: tiktokHashtagGet
+    intent: Get one TikTok hashtag
+    question: How do I look up a single hashtag by its native ID?
+  - id: tiktokHashtagPostsList
+    intent: List posts for a hashtag
+    question: Which TikTok videos carry a given hashtag?
+  - id: tiktokLocationGet
+    intent: Get one TikTok location
+    question: How do I look up a single location by its native ID?
+  - id: tiktokLocationPostsList
+    intent: List posts from a location
+    question: Which TikTok videos were posted from a particular location?
+  - id: tiktokMusicGet
+    intent: Get one TikTok music track
+    question: How do I look up a single music track by its native ID?
+  phrasing_ops: 28
   slug: openhandle-tiktok-api
 - baseURL: https://api.openhandle.dev
   baseurl_source: declared
   description: The Twitter API from Openhandle — 15 operation(s) for twitter.
   name: Openhandle Twitter API
+  phrasing_intents:
+  - id: twitterListPostsList
+    intent: List posts in a Twitter list
+    question: What does a Twitter list's timeline look like?
+  - id: twitterPostGet
+    intent: Get a Twitter post
+    question: How do I fetch one post by its canonical ID?
+  - id: twitterPostCommentsList
+    intent: List comments on a post
+    question: Who commented on a particular post?
+  - id: twitterCommentRepliesList
+    intent: List replies to a comment
+    question: What replies did a comment on a post get?
+  - id: twitterPostRepostersList
+    intent: List who reposted a post
+    question: Which public profiles have reposted a given post?
+  - id: twitterProfileGet
+    intent: Get a Twitter profile
+    question: How do I look up a public profile by username or ID?
+  - id: twitterProfileFollowersList
+    intent: List a profile's followers
+    question: Who follows a given Twitter profile?
+  - id: twitterProfileFollowingList
+    intent: List who a profile follows
+    question: Which profiles does a given user follow?
+  phrasing_ops: 15
   slug: openhandle-twitter-api
 - baseURL: https://api.openhandle.dev
   baseurl_source: declared
   description: The Utilities API from Openhandle — 1 operation(s) for utilities.
   name: Openhandle Utilities API
+  phrasing_intents:
+  - id: fetchSocialURL
+    intent: Fetch the resource behind a social URL
+    question: How do I get the canonical resource behind a TikTok short link?
+  phrasing_ops: 1
   slug: openhandle-utilities-api
 artifact_total: 37
 common:
@@ -269,6 +388,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/openhandle-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/openhandlehq/openhandle-claude
 created: '2026-09-21'
 description: Openhandle is a public social data API for Instagram, TikTok, X (Twitter), and Reddit. Public profiles, posts, comments, followers, and search come back in one normalized schema, with a capture time and a source on every answer and nulls where a platform hides a value. Pricing is per answered request with cheaper cached tiers (free at 30 days), caps per account and per key, and a full Test environment on synthetic data at $0.000. The API is read-only over OpenAPI 3.1, three first-party SDKs (TypeScript, Python, Go), and a remote OAuth-protected MCP server. Operated as a Netherlands sole proprietorship (KvK 89247647).
 finops:
@@ -349,7 +472,7 @@ overview: 'Openhandle publishes 1 API contract, indexed on the [APIs.io](https:/
   The Openhandle catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Openhandle''s developer surface includes sandbox, authentication, documentation, pricing, signup flow, support, and 31 more developer resources.'
+  Openhandle''s developer surface includes sandbox, authentication, documentation, pricing, signup flow, support, and 32 more developer resources.'
 plans:
 - name: Openhandle Plans Pricing
   plan_count: 3
@@ -357,7 +480,7 @@ plans:
 - name: Openhandle Price Estimates
   plan_count: 0
   slug: openhandle-price-estimates
-random_paper: 14
+random_paper: 18
 rate_limits:
 - limit_count: 2
   name: Openhandle Rate Limits
@@ -382,7 +505,7 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: strong
-  composite: 64.9
+  composite: 62.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -397,22 +520,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 63.35
+    base: 60.95
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.91
+    uncapped: 62.51
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 41
     catalog_earned: 82.8
     catalog_earned_first_party: 20.0
     catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.4
   facets:
-    access_clarity: 76.6
+    access_clarity: 66.0
     contract_governance: 35.6
     contract_quality: 83.6
-    developer_ergonomics: 61.3
+    developer_ergonomics: 59.9
     discoverability: 75.0
     operational_transparency: 23.8
   previous_composite: 64.9
@@ -432,8 +555,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

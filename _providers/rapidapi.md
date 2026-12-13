@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.6
-  scored_at: '2026-11-28'
+  score: 32.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 48
   human_in_the_loop: 0
@@ -522,7 +524,107 @@ apis:
     question: How do I list the APIs in my Enterprise Hub?
   phrasing_ops: 1
   slug: rapidapi-graph-ql-api
-artifact_total: 152
+- description: Generates Brazilian invoice and receipt PDFs that carry CPF and CNPJ taxpayer identifiers.
+  name: Brazilian Invoice & Receipt PDF by leosanchees2014
+  provenance: marketplace-listing
+  publisher: leosanchees2014
+  slug: leosanchees2014-brazilian-invoice-receipt-pdf-api-cpf-cnpj
+- description: Extracts the fields of a certificate of insurance (ACORD 25) from a file URL or base64 image or PDF and checks them against compliance requirements.
+  name: COI / ACORD 25 Verification by Aervik Labs
+  provenance: marketplace-listing
+  publisher: Aervik Labs
+  slug: aervik-labs-certificate-of-insurance-verification-compliance-check-api
+- description: Compares live flight prices across online travel agencies including Expedia, Travelocity, Orbitz, Kayak and Priceline.
+  name: Compare Flight Prices by O'Bryan Software
+  provenance: marketplace-listing
+  publisher: O'Bryan Software
+  slug: o-bryan-software-compare-flight-prices
+- description: 'Football data covering more than 315 competitions: fixtures, results, standings and live scores, updated continuously.'
+  name: Football98 by GiulianoCrescimbeni
+  provenance: marketplace-listing
+  publisher: GiulianoCrescimbeni
+  slug: giulianocrescimbeni-football98
+- description: Standings, fixtures, results and live scores for sixteen competitions in Europe and the Americas.
+  name: Football Leagues by Yuvron
+  provenance: marketplace-listing
+  publisher: Yuvron
+  slug: yuvron-football-leagues1
+- description: Normalized hardware specifications for more than 12,000 mobile devices, parsed from GSMArena. Not provided by GSMArena.
+  name: GSMArena Parser by controller2042000
+  provenance: marketplace-listing
+  publisher: controller2042000
+  slug: controller2042000-gsmarenaparser
+- description: Job postings, job search and job listings collected directly from applicant tracking systems.
+  name: HiringIndex by starnikovoleg
+  provenance: marketplace-listing
+  publisher: starnikovoleg
+  slug: starnikovoleg-hiringindex
+- description: Unofficial data on Humble Bundle bundles and their contents.
+  name: Humble Bundle by Ziggoto
+  provenance: marketplace-listing
+  publisher: Ziggoto
+  slug: ziggoto-humble-bundle
+- description: Translates manga pages from one language to another, for example English to German.
+  name: Mangapi by pierre.carcellermeunier
+  provenance: marketplace-listing
+  publisher: pierre.carcellermeunier
+  slug: pierre-carcellermeunier-mangapi3
+- description: Unofficial access to recipe, meal plan and ingredient data as shown on the Tasty site.
+  name: Tasty by apidojo
+  provenance: marketplace-listing
+  publisher: apidojo
+  slug: apidojo-tasty
+- description: Reads public Telegram channels, groups and users through REST endpoints backed by MTProto. Not provided by Telegram.
+  name: tgAtlas Telegram by tgAtlas
+  provenance: marketplace-listing
+  publisher: tgAtlas
+  slug: tgatlas-telegram155
+- description: Searches US trademark records by keyword, owner and attorney, and checks whether a trademark keyword is available. A third-party wrapper over USPTO data, not the USPTO.
+  name: USPTO Trademark Search by pentium10
+  provenance: marketplace-listing
+  publisher: pentium10
+  slug: pentium10-uspto-trademark
+- description: Unofficial access to WhatsApp identity and profile information for a phone number. Not provided by WhatsApp or Meta.
+  name: WhatsApp Data by ConvAPI
+  provenance: marketplace-listing
+  publisher: ConvAPI
+  slug: convapi-whatsapp-data10
+- description: 'Rwanda''s administrative divisions: provinces, Kigali city, districts, sectors, cells and villages.'
+  name: Rwanda Locations by victorkarangwa4
+  provenance: marketplace-listing
+  publisher: victorkarangwa4
+  slug: victorkarangwa4-rwanda
+- description: Access File Extractor exports supported local scalar MDB/ACCDB tables to CSV ZIP or typed JSON.
+  name: Access File Extractor by Flamingo APIs
+  provenance: marketplace-listing
+  publisher: Flamingo APIs
+  slug: flamingo-apis-access-file-extractor
+- description: CreativePack optimizes PNG/JPEG assets inside an HTML5 advertising ZIP and reports the resulting archive size and budget outcome.
+  name: CreativePack by Flamingo APIs
+  provenance: marketplace-listing
+  publisher: Flamingo APIs
+  slug: flamingo-apis-creativepack
+- description: PatternCopy PDF inspects supported PDFs and adds visible buyer-specific text while retaining supported original page geometry and PDF size layers.
+  name: PatternCopy PDF by Flamingo APIs
+  provenance: marketplace-listing
+  publisher: Flamingo APIs
+  slug: flamingo-apis-patterncopy-pdf
+- description: ShelfRelay ONIX interprets authorized ONIX 3.0/3.1 feeds for physical-book WooCommerce catalog updates, including preview, selected price/availability and prior-state block updates.
+  name: ShelfRelay ONIX by Flamingo APIs
+  provenance: marketplace-listing
+  publisher: Flamingo APIs
+  slug: flamingo-apis-shelfrelay-onix
+- description: CalcReceipt recalculates supported XLSX formula-cell caches with LibreOffice and returns a source-preserving workbook plus a typed calculation/preservation report.
+  name: CalcReceipt by Flamingo APIs
+  provenance: marketplace-listing
+  publisher: Flamingo APIs
+  slug: flamingo-apis-calcreceipt
+- description: ArchiveProof validates authorized PDFs against an explicit PDF/A profile with veraPDF and compares rule-level findings before and after transformations.
+  name: ArchiveProof by Flamingo APIs
+  provenance: marketplace-listing
+  publisher: Flamingo APIs
+  slug: flamingo-apis-archiveproof
+artifact_total: 172
 collections:
 - collection_type: open
   name: RapidAPI Gateway Alerts API
@@ -1003,7 +1105,7 @@ modified: '2026-05-19'
 name: RapidAPI
 nav: Providers
 network: true
-overview: 'RapidAPI publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 29 APIs, including Alerts API, Analytics API, Applications API, and 26 more. Tagged areas include API Marketplace, API Management, API Testing, API Gateway, and API Design.
+overview: 'RapidAPI publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 49 APIs, including Alerts API, Analytics API, Applications API, and 46 more. Tagged areas include API Marketplace, API Management, API Testing, API Gateway, and API Design.
 
 
   The RapidAPI catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -1014,7 +1116,7 @@ plans:
 - name: RapidAPI Plans Pricing
   plan_count: 1
   slug: rapidapi-plans-pricing
-random_paper: 10
+random_paper: 2
 rate_limits:
 - limit_count: 2
   name: RapidAPI Rate Limits
@@ -1045,7 +1147,7 @@ rules:
   slug: rapidapi-rules
 score:
   band: developing
-  composite: 41.5
+  composite: 41.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1060,22 +1162,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 42.29
+    base: 42.15
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.53
+    uncapped: 41.39
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 38
     catalog_earned: 65.0
     catalog_earned_first_party: 0.0
     catalog_gap: 50.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 23.4
     contract_governance: 31.8
     contract_quality: 75.4
-    developer_ergonomics: 32.7
+    developer_ergonomics: 32.0
     discoverability: 71.7
     operational_transparency: 9.5
   previous_composite: 41.5
@@ -1095,8 +1197,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 14.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

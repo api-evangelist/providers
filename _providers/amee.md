@@ -5,7 +5,8 @@ access_model:
   onboarding: unknown
   pricing: unknown
   public: false
-  source: []
+  source:
+  - security
   trial: false
   try_now: false
 agent_readiness:
@@ -16,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -30,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,14 +42,34 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
-artifact_total: 0
+artifact_total: 1
 common:
-- group: company
+- group: other
+  href: https://artifacts.apis.io/amee/hosts/amee-hosts.yml
   title: ''
-  type: Website
-  url: https://amee.com
+  type: Hosts
+  url: hosts/amee-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/amee/packages/amee-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amee-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amee/packages/amee-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amee-packages.yml
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/AMEE
+- group: auth
+  href: https://artifacts.apis.io/amee/security/amee-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/amee-domain-security.yml
 - group: other
   title: ''
   type: Wikipedia
@@ -55,6 +78,13 @@ common:
   title: ''
   type: Crunchbase
   url: https://www.crunchbase.com/organization/amee
+coverage:
+  detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
+  evidence:
+  - status: null
+    url: https://amee.com
+  reason: no-developer-program
+  state: none
 created: '2026-07-17'
 description: AMEE (Avoiding Mass Extinctions Engine, also styled Avoidance of Mass Extinctions Engine) was a London-based environmental-intelligence company founded around 2005 by Gavin Starks out of UK firm Dgen. It ran an open web-service API and cloud database that standardized carbon-emissions and energy-consumption data across 150+ countries, letting applications apply government emission factors to tracked activities. AMEE powered carbon calculators and footprinting for clients including Google, Morgan Stanley, Radiohead, Sun Microsystems, and UK and Irish government programs (notably the Act on CO2 campaign). It raised roughly $7.5M from Union Square Ventures, OATV (O'Reilly AlphaTech Ventures), The Accelerator Group, and Amadeus Capital Partners. AMEE was acquired by Pi (PredictX) in late 2015 / early 2016 and no longer operates as an independent company; the amee.com domain currently returns HTTP 502 with no live API or developer surface.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amee.png
@@ -64,12 +94,12 @@ name: AMEE
 nav: Providers
 network: true
 overview: AMEE is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Carbon, Emissions, Energy Data, and Sustainability.
-random_paper: 18
+random_paper: 16
 score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 2
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -97,7 +127,7 @@ score:
     owner: catalog
     reasons:
     - owner: catalog
-      reason: never_enriched
+      reason: no_resolvable_host
   previous_composite: 0.0
   provenance: null
   regulatory:
@@ -106,13 +136,19 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/amee/amee-2026-12-08T192119.png
+security:
+- kind: domain-security
+  name: AMEE Domain Security
+  slug: amee-domain-security
+  summary_line: no transport/DNS hardening detected
 slug: amee
 tags:
 - Company
@@ -123,5 +159,4 @@ tags:
 - Open Data
 - Environmental Intelligence
 - Defunct
-website: https://amee.com
 ---

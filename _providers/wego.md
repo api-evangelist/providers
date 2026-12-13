@@ -17,10 +17,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 57.7
-  scored_at: '2026-11-28'
+  score: 57.3
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'The affiliate metasearch API: partners add Wego flight and hotel comparison to their own site or app. Client-credentials OAuth2, create a search, poll for results, then hand travelers off to Wego part'
@@ -60,37 +62,117 @@ apis:
   baseurl_source: declared
   description: Country-keyed reference data an agent can call before any search, and combine. `getCountryHolidays` returns a market's public holidays for spotting long weekends; `getVisaFreeDestinations` returns whe
   name: Wego Countries API
+  phrasing_intents:
+  - id: getCountryHolidays
+    intent: List public holidays in a market
+    question: Which public holidays fall in the next 90 days in a destination country?
+  - id: getVisaFreeDestinations
+    intent: List visa-free destinations for a passport
+    question: Which countries can my passport holder visit without a visa?
+  phrasing_ops: 2
   slug: wego-countries-api
 - baseURL: https://api.wego.com
   baseurl_source: declared
   description: 'Send feedback about the Wego CLI/API experience. `submitFeedback` records an optional category plus at least one of a rating (1-5) or a free-text message (the CLI''s `wego feedback`); a category alone '
   name: Wego Feedback API
+  phrasing_intents:
+  - id: submitFeedback
+    intent: Submit feedback about the CLI or API
+    question: How do I rate the Wego CLI experience?
+  phrasing_ops: 1
   slug: wego-feedback-api
 - baseURL: https://api.wego.com
   baseurl_source: declared
   description: 'The flight funnel: `createFlightSearch` starts an async search, `getFlightSearchResults` reads ranked snapshots while providers answer, `getFlightTrip` opens one trip with every fare. Fares with `kind'
   name: Wego Flights API
+  phrasing_intents:
+  - id: createFlightSearch
+    intent: Start a flight metasearch
+    question: How do I find the cheapest flights between two cities for a date?
+  - id: getFlightSchedules
+    intent: List published flights on a route
+    question: Which airlines actually fly a route and what times do they depart?
+  - id: getFlightSearchResults
+    intent: Read ranked flight results for a search
+    question: Which flights beat my price and stopover filters?
+  - id: getFlightTrip
+    intent: Open one flight trip's details
+    question: What does a specific flight itinerary include, and what are its fares?
+  - id: getTripExperience
+    intent: Read a trip's journey experience signals
+    question: Is a flight overnight or does it arrive late?
+  - id: getFareOptions
+    intent: List bookable options for a fare
+    question: What baggage and refund options come with a fare?
+  - id: getFareBookingLink
+    intent: Build a booking link for a fare
+    question: Can I build a wego.com link to book a fare?
+  - id: getFlightSearchLink
+    intent: Build a shareable flight search link
+    question: Can I generate a link that opens a flight search live?
+  phrasing_ops: 8
   slug: wego-flights-api
 - baseURL: https://api.wego.com
   baseurl_source: declared
   conformant_ops: 1
   description: The Health API from Wego — 1 operation(s) for health.
   name: Wego Health API
+  phrasing_intents:
+  - id: getHealth
+    intent: Check the API is up
+    question: Is the Wego API up right now?
+  phrasing_ops: 1
   slug: wego-health-api
 - baseURL: https://api.wego.com
   baseurl_source: declared
   description: 'The hotel funnel, same shape as flights: `createHotelSearch`, `getHotelSearchResults` for ranked hotels, `getHotel` for static detail, `getHotelRates` for bookable rooms and rates (cheapest first, wit'
   name: Wego Hotels API
+  phrasing_intents:
+  - id: createHotelSearch
+    intent: Search hotels for a city or hotel
+    question: How do I find hotels in a city for my dates?
+  - id: getHotelSearchResults
+    intent: Read results of a hotel search
+    question: Is my hotel search finished yet?
+  - id: getHotelRateBookingLink
+    intent: Build a link to book a hotel rate
+    question: Where does a guest land to book a chosen hotel rate?
+  - id: getHotelSearchLink
+    intent: Build a shareable hotel search link
+    question: How do I share a hotel search with a link?
+  - id: getHotelRates
+    intent: List a hotel's rooms and rates
+    question: What room types and prices does a hotel offer?
+  - id: getHotelReviews
+    intent: Read a hotel's guest reviews
+    question: What do guests say about a hotel?
+  - id: getHotel
+    intent: Get a hotel's detail
+    question: What are the name, address and stars of a hotel?
+  phrasing_ops: 7
   slug: wego-hotels-api
 - baseURL: https://api.wego.com
   baseurl_source: declared
   description: Turn free text into typed travel locations. `getPlaces` resolves a city, airport, district or hotel name to results carrying the codes the flight and hotel searches take as input. `getNearbyPlaces` an
   name: Wego Places API
+  phrasing_intents:
+  - id: getNearbyPlaces
+    intent: Find nearby airports and cities
+    question: Which airports are closest to a city or coordinate?
+  - id: getPlaces
+    intent: Resolve a place name to a code
+    question: How do I turn a city name into a Wego place code?
+  phrasing_ops: 2
   slug: wego-places-api
 - baseURL: https://api.wego.com
   baseurl_source: declared
   description: The authenticated caller. `getCurrentUser` returns the identity behind the bearer token (the CLI's `wego whoami`).
   name: Wego User API
+  phrasing_intents:
+  - id: getCurrentUser
+    intent: Get the authenticated user
+    question: Who am I logged in as on Wego?
+  phrasing_ops: 1
   slug: wego-user-api
 artifact_total: 21
 common:
@@ -278,6 +360,22 @@ common:
   title: ''
   type: DataLicense
   url: data-license/wego-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/wego/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/wego/cli
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.wego.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://wego.com/.well-known/agent-skills/index.json
 created: '2026-09-04'
 description: 'Wego (Wego Pte Ltd, Singapore, with a regional base in Dubai) is a travel metasearch engine and online travel agency serving travelers across the Middle East, North Africa, Southeast Asia and beyond. It compares flights and hotels across airlines, hotels and online travel agencies, and sells Book-on-Wego inventory directly. Wego exposes that same search core through four public API surfaces: the OAuth2-protected Wego API (an agent-native REST contract over places, flights, hotels, fares and rates, published as OpenAPI 3.1 at api.wego.com/openapi, plus a remote MCP server, a wego CLI and a published Agent Skill), a Marketplace/Affiliate metasearch API for partners who embed Wego comparison into their own sites, and Flight and Hotel B2B Distribution APIs for partners syndicating Book-on-Wego inventory.'
 finops:
@@ -304,12 +402,12 @@ overview: 'Wego publishes 1 API contract, indexed on the [APIs.io](https://apis.
   The Wego catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Wego''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, CLI, sandbox, and 32 more developer resources.'
+  Wego''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, CLI, sandbox, and 36 more developer resources.'
 plans:
 - name: Wego Plans Pricing
   plan_count: 0
   slug: wego-plans-pricing
-random_paper: 18
+random_paper: 14
 rate_limits:
 - limit_count: 6
   name: Wego Rate Limits
@@ -334,7 +432,7 @@ scopes:
   summary_line: 3 scopes · authorizationCode
 score:
   band: strong
-  composite: 60.8
+  composite: 60.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -349,9 +447,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 58.78
+    base: 58.84
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.8
+    uncapped: 60.86
   coverage:
     artifact_dirs: 38
     catalog_earned: 53.5
@@ -359,12 +457,12 @@ score:
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 59.6
     contract_governance: 31.8
     contract_quality: 56.3
-    developer_ergonomics: 85.7
+    developer_ergonomics: 86.0
     discoverability: 75.0
     operational_transparency: 33.3
   previous_composite: 60.8
@@ -387,8 +485,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 33.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

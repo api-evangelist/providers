@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: conformant
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 15.2
-  scored_at: '2026-11-28'
+  score: 18.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -151,6 +153,10 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/FrankNFT-labs
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://frankponcelet.com/.well-known/agent-skills/index.json
 created: '2026-11-08'
 description: Frank Poncelet is an aircraft engineer turned fintech builder turned blockchain architect with 30 years of experience in emerging technologies. He builds innovative solutions from Alpha Jets to agentic AI, focusing on blockchain, NFTs, smart contracts, and financial services. His work spans fintech, mobile banking, Web3, and AI-driven platforms, aiming to bring cutting‑edge tech to market quickly.
 image: https://frankponcelet.com/og-image.png
@@ -174,8 +180,8 @@ overview: 'Frank Poncelet is listed with 1 API on the [APIs.io](https://apis.io/
   The Frank Poncelet catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Frank Poncelet''s developer surface includes engineering blog and 19 more developer resources.'
-random_paper: 10
+  Frank Poncelet''s developer surface includes engineering blog and 20 more developer resources.'
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 81
@@ -191,7 +197,7 @@ rules:
   slug: frankponcelet-com-rules
 score:
   band: emerging
-  composite: 17.8
+  composite: 19.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -200,22 +206,22 @@ score:
       mean: 15.1
       score: 19.1
       weight: 0.15
-    base: 17.15
+    base: 18.39
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 17.75
+    uncapped: 18.99
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 47.8
     catalog_earned_first_party: 0.0
     catalog_gap: 67.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.2
   facets:
     access_clarity: 8.5
     contract_governance: 22.0
     contract_quality: 7.9
-    developer_ergonomics: 2.4
+    developer_ergonomics: 8.6
     discoverability: 85.0
     operational_transparency: 14.3
   previous_composite: 17.8
@@ -229,13 +235,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/frankponcelet-com/frankponcelet-com-2026-12-08T210715.png
 security:
 - kind: domain-security
   name: Frank Poncelet Domain Security

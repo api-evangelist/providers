@@ -18,10 +18,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.0
-  scored_at: '2026-11-28'
+  score: 40.1
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://app.mintmcp.com
@@ -215,6 +217,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/mintmcp-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/mintmcp/mintmcp-claude-code
 coverage:
   checked: '2026-10-18'
   detail: No OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL spec found at known endpoints.
@@ -252,8 +258,8 @@ overview: 'MintMCP is listed with 1 API on the [APIs.io](https://apis.io/) netwo
   The MintMCP catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  MintMCP''s developer surface includes getting-started guide, CLI, authentication, documentation, API reference, support, engineering blog, and 28 more developer resources.'
-random_paper: 6
+  MintMCP''s developer surface includes getting-started guide, CLI, authentication, documentation, API reference, support, engineering blog, and 29 more developer resources.'
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -269,7 +275,7 @@ rules:
   slug: mintmcp-rules
 score:
   band: developing
-  composite: 48.5
+  composite: 49.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -278,9 +284,9 @@ score:
       mean: 15.1
       score: 27.3
       weight: 0.15
-    base: 46.62
+    base: 48.04
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.45
+    uncapped: 49.87
   coverage:
     artifact_dirs: 27
     catalog_earned: 56.8
@@ -288,12 +294,12 @@ score:
     catalog_gap: 58.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.4
   facets:
     access_clarity: 63.8
     contract_governance: 22.0
     contract_quality: 23.9
-    developer_ergonomics: 64.3
+    developer_ergonomics: 71.4
     discoverability: 86.7
     operational_transparency: 28.6
   previous_composite: 48.5
@@ -311,8 +317,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

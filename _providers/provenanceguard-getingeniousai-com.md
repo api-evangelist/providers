@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.2
-  scored_at: '2026-11-28'
+  score: 25.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 25
   human_in_the_loop: 2
@@ -55,135 +57,132 @@ agentic_access:
   summary_line: 59 operations · 25 acting · 2 human-in-the-loop
 api_count: 2
 apis:
-- description: Automated Decision-Making Notice Kit API.
-  name: ADMT API
-  slug: admt-api
-- baseURL: https://admt.getingeniousai.com
+- baseURL: https://provenanceguard.getingeniousai.com
   baseurl_source: declared
-  description: The Assets API from ProvenanceGuard — 4 operation(s) for assets.
+  description: The Assets API from ProvenanceGuard for assets.
   name: ProvenanceGuard Assets API
   slug: provenanceguard-getingeniousai-com-assets-api
-- baseURL: https://admt.getingeniousai.com
+- baseURL: https://provenanceguard.getingeniousai.com
   baseurl_source: declared
-  description: The Bulk Verify API from ProvenanceGuard — 1 operation(s) for bulk verify.
+  description: The Bulk Verify API from ProvenanceGuard for bulk verify.
   name: ProvenanceGuard Bulk Verify API
   slug: provenanceguard-getingeniousai-com-bulk-verify-api
-- baseURL: https://admt.getingeniousai.com
+- baseURL: https://provenanceguard.getingeniousai.com
   baseurl_source: declared
-  description: The C0ce97bcb117f87d1277cc2ee3af47ef.txt API from ProvenanceGuard — 1 operation(s) for c0ce97bcb117f87d1277cc2ee3af47ef.txt.
+  description: The C0ce97bcb117f87d1277cc2ee3af47ef.txt API from ProvenanceGuard for c0ce97bcb117f87d1277cc2ee3af47ef.txt.
   name: ProvenanceGuard C0ce97bcb117f87d1277cc2ee3af47ef.txt API
   slug: provenanceguard-getingeniousai-com-c0ce97bcb117f87d1277cc2ee3af47ef-txt-api
-- baseURL: https://admt.getingeniousai.com
+- baseURL: https://provenanceguard.getingeniousai.com
   baseurl_source: declared
-  description: The Contact API from ProvenanceGuard — 1 operation(s) for contact.
+  description: The Contact API from ProvenanceGuard for contact.
   name: ProvenanceGuard Contact API
   slug: provenanceguard-getingeniousai-com-contact-api
-- baseURL: https://admt.getingeniousai.com
+- baseURL: https://provenanceguard.getingeniousai.com
   baseurl_source: declared
-  description: The Crypto Checkout API from ProvenanceGuard — 1 operation(s) for crypto checkout.
+  description: The Crypto Checkout API from ProvenanceGuard for crypto checkout.
   name: ProvenanceGuard Crypto Checkout API
   slug: provenanceguard-getingeniousai-com-crypto-checkout-api
-- baseURL: https://admt.getingeniousai.com
+- baseURL: https://provenanceguard.getingeniousai.com
   baseurl_source: declared
-  description: The Guides API from ProvenanceGuard — 2 operation(s) for guides.
+  description: The Guides API from ProvenanceGuard for guides.
   name: ProvenanceGuard Guides API
   slug: provenanceguard-getingeniousai-com-guides-api
-- baseURL: https://admt.getingeniousai.com
+- baseURL: https://provenanceguard.getingeniousai.com
   baseurl_source: declared
-  description: The Healthz API from ProvenanceGuard — 1 operation(s) for healthz.
+  description: The Healthz API from ProvenanceGuard for healthz.
   name: ProvenanceGuard Healthz API
   slug: provenanceguard-getingeniousai-com-healthz-api
-- baseURL: https://admt.getingeniousai.com
+- baseURL: https://provenanceguard.getingeniousai.com
   baseurl_source: declared
-  description: The Lineage API from ProvenanceGuard — 5 operation(s) for lineage.
+  description: The Lineage API from ProvenanceGuard for lineage.
   name: ProvenanceGuard Lineage API
   slug: provenanceguard-getingeniousai-com-lineage-api
-- baseURL: https://admt.getingeniousai.com
+- baseURL: https://provenanceguard.getingeniousai.com
   baseurl_source: declared
-  description: The Llms.txt API from ProvenanceGuard — 1 operation(s) for llms.txt.
+  description: The Llms.txt API from ProvenanceGuard for llms.txt.
   name: ProvenanceGuard Llms.txt API
   slug: provenanceguard-getingeniousai-com-llms-txt-api
-- baseURL: https://admt.getingeniousai.com
+- baseURL: https://provenanceguard.getingeniousai.com
   baseurl_source: declared
-  description: The Owner API from ProvenanceGuard — 12 operation(s) for owner.
+  description: The Owner API from ProvenanceGuard for owner.
   name: ProvenanceGuard Owner API
   slug: provenanceguard-getingeniousai-com-owner-api
-- baseURL: https://admt.getingeniousai.com
+- baseURL: https://provenanceguard.getingeniousai.com
   baseurl_source: declared
-  description: The Paypal Manual Confirm API from ProvenanceGuard — 1 operation(s) for paypal manual confirm.
+  description: The Paypal Manual Confirm API from ProvenanceGuard for paypal manual confirm.
   name: ProvenanceGuard Paypal Manual Confirm API
   slug: provenanceguard-getingeniousai-com-paypal-manual-confirm-api
-- baseURL: https://admt.getingeniousai.com
+- baseURL: https://provenanceguard.getingeniousai.com
   baseurl_source: declared
-  description: The Paypal Manual Info API from ProvenanceGuard — 1 operation(s) for paypal manual info.
+  description: The Paypal Manual Info API from ProvenanceGuard for paypal manual info.
   name: ProvenanceGuard Paypal Manual Info API
   slug: provenanceguard-getingeniousai-com-paypal-manual-info-api
-- baseURL: https://admt.getingeniousai.com
+- baseURL: https://provenanceguard.getingeniousai.com
   baseurl_source: declared
-  description: The Pricing API from ProvenanceGuard — 1 operation(s) for pricing.
+  description: The Pricing API from ProvenanceGuard for pricing.
   name: ProvenanceGuard Pricing API
   slug: provenanceguard-getingeniousai-com-pricing-api
-- baseURL: https://admt.getingeniousai.com
+- baseURL: https://provenanceguard.getingeniousai.com
   baseurl_source: declared
-  description: The Pro Interest API from ProvenanceGuard — 1 operation(s) for pro interest.
+  description: The Pro Interest API from ProvenanceGuard for pro interest.
   name: ProvenanceGuard Pro Interest API
   slug: provenanceguard-getingeniousai-com-pro-interest-api
-- baseURL: https://admt.getingeniousai.com
+- baseURL: https://provenanceguard.getingeniousai.com
   baseurl_source: declared
-  description: The ProvenanceGuard API from ProvenanceGuard — 1 operation(s) for provenanceguard.
+  description: The ProvenanceGuard API from ProvenanceGuard for provenanceguard.
   name: ProvenanceGuard Provenance Guard API
   slug: provenanceguard-getingeniousai-com-provenanceguard-api
-- baseURL: https://admt.getingeniousai.com
+- baseURL: https://provenanceguard.getingeniousai.com
   baseurl_source: declared
-  description: The Rail Webhook API from ProvenanceGuard — 1 operation(s) for rail webhook.
+  description: The Rail Webhook API from ProvenanceGuard for rail webhook.
   name: ProvenanceGuard Rail Webhook API
   slug: provenanceguard-getingeniousai-com-rail-webhook-api
-- baseURL: https://admt.getingeniousai.com
+- baseURL: https://provenanceguard.getingeniousai.com
   baseurl_source: declared
-  description: The Recover API from ProvenanceGuard — 2 operation(s) for recover.
+  description: The Recover API from ProvenanceGuard for recover.
   name: ProvenanceGuard Recover API
   slug: provenanceguard-getingeniousai-com-recover-api
-- baseURL: https://admt.getingeniousai.com
+- baseURL: https://provenanceguard.getingeniousai.com
   baseurl_source: declared
-  description: The Robots.txt API from ProvenanceGuard — 1 operation(s) for robots.txt.
+  description: The Robots.txt API from ProvenanceGuard for robots.txt.
   name: ProvenanceGuard Robots.txt API
   slug: provenanceguard-getingeniousai-com-robots-txt-api
-- baseURL: https://admt.getingeniousai.com
+- baseURL: https://provenanceguard.getingeniousai.com
   baseurl_source: declared
-  description: The Second Visit API from ProvenanceGuard — 1 operation(s) for second visit.
+  description: The Second Visit API from ProvenanceGuard for second visit.
   name: ProvenanceGuard Second Visit API
   slug: provenanceguard-getingeniousai-com-second-visit-api
-- baseURL: https://admt.getingeniousai.com
+- baseURL: https://provenanceguard.getingeniousai.com
   baseurl_source: declared
-  description: The Sitemap.xml API from ProvenanceGuard — 1 operation(s) for sitemap.xml.
+  description: The Sitemap.xml API from ProvenanceGuard for sitemap.xml.
   name: ProvenanceGuard Sitemap.xml API
   slug: provenanceguard-getingeniousai-com-sitemap-xml-api
-- baseURL: https://admt.getingeniousai.com
+- baseURL: https://provenanceguard.getingeniousai.com
   baseurl_source: declared
-  description: The Static API from ProvenanceGuard — 1 operation(s) for static.
+  description: The Static API from ProvenanceGuard for static.
   name: ProvenanceGuard Static API
   slug: provenanceguard-getingeniousai-com-static-api
-- baseURL: https://admt.getingeniousai.com
+- baseURL: https://provenanceguard.getingeniousai.com
   baseurl_source: declared
-  description: The Terms API from ProvenanceGuard — 1 operation(s) for terms.
+  description: The Terms API from ProvenanceGuard for terms.
   name: ProvenanceGuard Terms API
   slug: provenanceguard-getingeniousai-com-terms-api
-- baseURL: https://admt.getingeniousai.com
+- baseURL: https://provenanceguard.getingeniousai.com
   baseurl_source: declared
-  description: The Usage API from ProvenanceGuard — 1 operation(s) for usage.
+  description: The Usage API from ProvenanceGuard for usage.
   name: ProvenanceGuard Usage API
   slug: provenanceguard-getingeniousai-com-usage-api
-- baseURL: https://admt.getingeniousai.com
+- baseURL: https://provenanceguard.getingeniousai.com
   baseurl_source: declared
-  description: The Vault API from ProvenanceGuard — 6 operation(s) for vault.
+  description: The Vault API from ProvenanceGuard for vault.
   name: ProvenanceGuard Vault API
   slug: provenanceguard-getingeniousai-com-vault-api
-- baseURL: https://admt.getingeniousai.com
+- baseURL: https://provenanceguard.getingeniousai.com
   baseurl_source: declared
-  description: The Verify API from ProvenanceGuard — 3 operation(s) for verify.
+  description: The Verify API from ProvenanceGuard for verify.
   name: ProvenanceGuard Verify API
   slug: provenanceguard-getingeniousai-com-verify-api
-artifact_total: 44
+artifact_total: 43
 common:
 - group: agent
   href: https://artifacts.apis.io/provenanceguard-getingeniousai-com/agentic-access/provenanceguard-getingeniousai-com-agentic-access.yml
@@ -341,11 +340,11 @@ jsonld:
   property_count: 23
   slug: provenanceguard-getingeniousai-com-context
 layout: provider
-modified: '2026-11-17'
+modified: '2026-12-04'
 name: ProvenanceGuard
 nav: Providers
 network: true
-overview: 'ProvenanceGuard publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including Assets API, Bulk Verify API, C0ce97bcb117f87d1277cc2ee3af47ef.txt API, and 23 more. Tagged areas include Company, Artificial Intelligence, Provenance, Media, and Compliance.
+overview: 'ProvenanceGuard publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 25 APIs, including Assets API, Bulk Verify API, C0ce97bcb117f87d1277cc2ee3af47ef.txt API, and 22 more. Tagged areas include Company, Artificial Intelligence, Provenance, Media, and Compliance.
 
 
   The ProvenanceGuard catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -356,23 +355,23 @@ plans:
 - name: ProvenanceGuard Plans Pricing
   plan_count: 3
   slug: provenanceguard-getingeniousai-com-plans-pricing
-random_paper: 2
+random_paper: 12
 rules:
 - authorship: generated
-  effective_rule_count: 93
+  effective_rule_count: 103
   extends:
   - spectral:oas
   name: ProvenanceGuard API Rules
-  rule_count: 52
+  rule_count: 62
   severity_counts:
-    error: 47
+    error: 57
     hint: 0
     info: 1
     warn: 4
   slug: provenanceguard-getingeniousai-com-rules
 score:
   band: developing
-  composite: 47.5
+  composite: 49.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -387,9 +386,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 47.61
+    base: 49.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.5
+    uncapped: 49.4
   coverage:
     artifact_dirs: 21
     catalog_earned: 74.8
@@ -397,12 +396,12 @@ score:
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 53.2
     contract_governance: 22.0
-    contract_quality: 63.2
-    developer_ergonomics: 44.5
+    contract_quality: 71.6
+    developer_ergonomics: 43.5
     discoverability: 83.9
     operational_transparency: 9.5
   needs_work:
@@ -411,14 +410,14 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 47.5
+  previous_composite: 49.6
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 100.0
       total: 25
     mcp: derived
     skills: unknown
@@ -428,8 +427,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

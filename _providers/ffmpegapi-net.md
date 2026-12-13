@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.8
-  scored_at: '2026-11-28'
+  score: 35.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 22
   human_in_the_loop: 0
@@ -59,88 +61,197 @@ apis:
   baseurl_source: declared
   description: The Add API from ffmpegapi-net — 2 operation(s) for add.
   name: ffmpegapi-net Add API
+  phrasing_intents:
+  - id: addWatermark
+    intent: Overlay a watermark image on a video
+    question: How do I put a logo watermark on a video without installing FFmpeg?
+  - id: addSubtitles
+    intent: Burn ASS subtitles into a video
+    question: How do I burn ASS subtitles into a video?
+  phrasing_ops: 2
   slug: ffmpegapi-net-add-api
 - baseURL: https://ffmpegapi.net
   baseurl_source: declared
   description: The AI API from ffmpegapi-net — 1 operation(s) for ai.
   name: ffmpegapi-net AI API
+  phrasing_intents:
+  - id: addTiktokCaptions
+    intent: Add TikTok-style captions to a video
+    question: How do I get TikTok-style captions with word timestamps on a video?
+  phrasing_ops: 1
   slug: ffmpegapi-net-ai-api
 - baseURL: https://ffmpegapi.net
   baseurl_source: declared
   description: The Compress API from ffmpegapi-net — 1 operation(s) for compress.
   name: ffmpegapi-net Compress API
+  phrasing_intents:
+  - id: compressVideo
+    intent: Compress a video to H.264 MP4
+    question: How do I shrink a large video file to a smaller MP4?
+  phrasing_ops: 1
   slug: ffmpegapi-net-compress-api
 - baseURL: https://ffmpegapi.net
   baseurl_source: declared
   description: The Convert API from ffmpegapi-net — 2 operation(s) for convert.
   name: ffmpegapi-net Convert API
+  phrasing_intents:
+  - id: convertToVertical
+    intent: Convert a horizontal video to vertical
+    question: How do I turn a landscape video into a vertical one for mobile?
+  - id: convertVideoToGif
+    intent: Encode a video as an animated GIF
+    question: How do I turn a video into an animated GIF?
+  phrasing_ops: 2
   slug: ffmpegapi-net-convert-api
 - baseURL: https://ffmpegapi.net
   baseurl_source: declared
   description: The Endless API from ffmpegapi-net — 1 operation(s) for endless.
   name: ffmpegapi-net Endless API
+  phrasing_intents:
+  - id: endlessLoop
+    intent: Loop a video to a target duration
+    question: How do I stretch a short video to a specific length by repeating it?
+  phrasing_ops: 1
   slug: ffmpegapi-net-endless-api
 - baseURL: https://ffmpegapi.net
   baseurl_source: declared
   description: The Extract API from ffmpegapi-net — 1 operation(s) for extract.
   name: ffmpegapi-net Extract API
+  phrasing_intents:
+  - id: extractAudioMp3
+    intent: Extract a video's audio as MP3
+    question: How do I pull the audio track out of a video and get an MP3 file?
+  phrasing_ops: 1
   slug: ffmpegapi-net-extract-api
 - baseURL: https://ffmpegapi.net
   baseurl_source: declared
   description: The Get API from ffmpegapi-net — 2 operation(s) for get.
   name: ffmpegapi-net Get API
+  phrasing_intents:
+  - id: getFirstFrameImage
+    intent: Extract the first frame of a video as a JPEG
+    question: How do I get a still image of the very first frame of a video?
+  - id: getLastFrameImage
+    intent: Extract the last frame of a video as JPEG
+    question: How do I grab a still image of a video's final frame without installing FFmpeg?
+  phrasing_ops: 2
   slug: ffmpegapi-net-get-api
 - baseURL: https://ffmpegapi.net
   baseurl_source: declared
   description: The Image API from ffmpegapi-net — 1 operation(s) for image.
   name: ffmpegapi-net Image API
+  phrasing_intents:
+  - id: mergeImageAudio
+    intent: Create an MP4 video from image and audio pairs
+    question: How do I turn a series of images and matching audio clips into a video?
+  phrasing_ops: 1
   slug: ffmpegapi-net-image-api
 - baseURL: https://ffmpegapi.net
   baseurl_source: declared
   description: The Jobs API from ffmpegapi-net — 1 operation(s) for jobs.
   name: ffmpegapi-net Jobs API
+  phrasing_intents:
+  - id: getJobStatus
+    intent: Check a queued media job's status
+    question: Has my queued media job finished processing?
+  phrasing_ops: 1
   slug: ffmpegapi-net-jobs-api
 - baseURL: https://ffmpegapi.net
   baseurl_source: declared
   description: The Neonvideo API from ffmpegapi-net — 1 operation(s) for neonvideo.
   name: ffmpegapi-net Neonvideo API
+  phrasing_intents:
+  - id: neonvideoMergeVideos
+    intent: Concatenate videos with an optional outro
+    question: How do I join several videos together into one?
+  phrasing_ops: 1
   slug: ffmpegapi-net-neonvideo-api
 - baseURL: https://ffmpegapi.net
   baseurl_source: declared
   description: The Picture API from ffmpegapi-net — 1 operation(s) for picture.
   name: ffmpegapi-net Picture API
+  phrasing_intents:
+  - id: pictureInPicture
+    intent: Overlay one video on another
+    question: How do I put a small video in the corner of a main video?
+  phrasing_ops: 1
   slug: ffmpegapi-net-picture-api
 - baseURL: https://ffmpegapi.net
   baseurl_source: declared
   description: The Split API from ffmpegapi-net — 4 operation(s) for split.
   name: ffmpegapi-net Split API
+  phrasing_intents:
+  - id: splitAudio
+    intent: Split an audio file into equal parts
+    question: How do I split an audio file into a fixed number of equal-length parts?
+  - id: splitAudioSegments
+    intent: Create fixed-duration audio segments
+    question: How do I chop an audio file into 30-second chunks?
+  - id: splitAudioTime
+    intent: Extract an audio range by millisecond timestamps
+    question: How do I extract the audio between two timestamps in milliseconds?
+  - id: splitVideo
+    intent: Split a video at a given time
+    question: How do I split a video at a specific second?
+  phrasing_ops: 4
   slug: ffmpegapi-net-split-api
 - baseURL: https://ffmpegapi.net
   baseurl_source: declared
   description: The Text API from ffmpegapi-net — 1 operation(s) for text.
   name: ffmpegapi-net Text API
+  phrasing_intents:
+  - id: addTextOverlayCaptions
+    intent: Render text lines as timed captions on a video
+    question: How do I add captions to a video so each line appears for a set number of seconds?
+  phrasing_ops: 1
   slug: ffmpegapi-net-text-api
 - baseURL: https://ffmpegapi.net
   baseurl_source: declared
   description: The TikTok API from ffmpegapi-net — 1 operation(s) for tiktok.
   name: ffmpegapi-net Tik Tok API
+  phrasing_intents:
+  - id: convertToTiktokPortrait
+    intent: Convert a video to 9:16 TikTok portrait
+    question: How do I turn a landscape video into full-bleed 1080x1920 TikTok portrait?
+  phrasing_ops: 1
   slug: ffmpegapi-net-tiktok-api
 - baseURL: https://ffmpegapi.net
   baseurl_source: declared
   description: The Trim API from ffmpegapi-net — 2 operation(s) for trim.
   name: ffmpegapi-net Trim API
+  phrasing_intents:
+  - id: trimAudio
+    intent: Trim an audio clip to a length
+    question: How do I shorten a long audio file to a specific number of seconds?
+  - id: trimVideo
+    intent: Extract a video segment by start and end time
+    question: How do I pull a clip out of a long video by start and end times?
+  phrasing_ops: 2
   slug: ffmpegapi-net-trim-api
 - baseURL: https://ffmpegapi.net
   baseurl_source: declared
   description: The Video API from ffmpegapi-net — 2 operation(s) for video.
   name: ffmpegapi-net Video API
+  phrasing_intents:
+  - id: mergeVideos
+    intent: Concatenate videos into one MP4
+    question: How do I join several videos into a single MP4?
+  - id: videoLoop
+    intent: Loop a video a set number of times
+    question: How do I repeat a video over and over?
+  phrasing_ops: 2
   slug: ffmpegapi-net-video-api
 - baseURL: https://ffmpegapi.net
   baseurl_source: declared
   description: The YouTube API from ffmpegapi-net — 1 operation(s) for youtube.
   name: ffmpegapi-net YouTube API
+  phrasing_intents:
+  - id: youtubeToMp4
+    intent: Get an MP4 download link for a YouTube video
+    question: How do I turn a YouTube video into a downloadable MP4?
+  phrasing_ops: 1
   slug: ffmpegapi-net-youtube-api
-artifact_total: 35
+artifact_total: 34
 common:
 - group: agent
   href: https://artifacts.apis.io/ffmpegapi-net/agentic-access/ffmpegapi-net-agentic-access.yml
@@ -329,7 +440,7 @@ plans:
 - name: ffmpegapi-net Plans Pricing
   plan_count: 4
   slug: ffmpegapi-net-plans-pricing
-random_paper: 15
+random_paper: 27
 rate_limits:
 - limit_count: 0
   name: ffmpegapi-net Rate Limits
@@ -347,21 +458,16 @@ rules:
     info: 1
     warn: 1
   slug: ffmpegapi-net-rules
-scopes:
-- name: ffmpegapi-net Scopes
-  scope_count: 0
-  slug: ffmpegapi-net-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 57.1
+  composite: 55.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 0.53
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 18.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -369,9 +475,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 55.78
+    base: 55.54
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.07
+    uncapped: 55.36
   coverage:
     artifact_dirs: 39
     catalog_earned: 77.8
@@ -379,12 +485,12 @@ score:
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: -1.7
   facets:
     access_clarity: 76.6
     contract_governance: 22.0
     contract_quality: 75.6
-    developer_ergonomics: 54.0
+    developer_ergonomics: 52.8
     discoverability: 75.0
     operational_transparency: 4.8
   needs_work:
@@ -393,7 +499,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 55.8
+  previous_composite: 57.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -409,9 +515,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

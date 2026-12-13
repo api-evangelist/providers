@@ -17,10 +17,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: true
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 67.0
-  scored_at: '2026-11-28'
+  score: 66.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 111
   human_in_the_loop: 2
@@ -762,6 +764,11 @@ apis:
   slug: sitegpt-ai-whitelabel-api
 artifact_total: 92
 common:
+- group: other
+  href: https://artifacts.apis.io/sitegpt-ai/capabilities/sitegpt-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/sitegpt-ai-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/sitegpt-ai/mcp/sitegpt-ai-hosted-mcp.yml
   title: ''
@@ -972,6 +979,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/sitegpt-ai-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/sitegpt/agent-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://sitegpt.ai/.well-known/agent-skills/index.json
 created: '2026-10-30'
 description: SiteGPT is an AI-powered customer support chatbot platform founded in 2023. It enables businesses to turn website content, help docs, and files into a personalized chatbot that answers visitor questions instantly. The service offers customizable plans, automatic content syncing, and integrates with popular channels, helping reduce support workload and improve user experience.
 finops:
@@ -1144,12 +1159,12 @@ overview: 'sitegpt-ai publishes 2 API contracts, indexed on the [APIs.io](https:
   The sitegpt-ai catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  sitegpt-ai''s developer surface includes CLI, changelog, authentication, documentation, API reference, getting-started guide, support, and 38 more developer resources.'
+  sitegpt-ai''s developer surface includes CLI, changelog, authentication, documentation, API reference, getting-started guide, support, and 41 more developer resources.'
 plans:
 - name: sitegpt-ai Plans Pricing
   plan_count: 4
   slug: sitegpt-ai-plans-pricing
-random_paper: 1
+random_paper: 7
 rate_limits:
 - limit_count: 0
   name: sitegpt-ai Rate Limits
@@ -1174,7 +1189,7 @@ scopes:
   summary_line: 37 scopes
 score:
   band: exemplar
-  composite: 71.1
+  composite: 70.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1189,22 +1204,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 69.06
+    base: 68.72
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 71.12
+    uncapped: 70.78
   coverage:
-    artifact_dirs: 46
+    artifact_dirs: 47
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 93.6
     contract_governance: 35.6
     contract_quality: 76.9
-    developer_ergonomics: 73.1
+    developer_ergonomics: 71.4
     discoverability: 85.0
     operational_transparency: 28.6
   needs_work:
@@ -1230,8 +1245,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 36.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

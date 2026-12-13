@@ -12,12 +12,14 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.6
-  scored_at: '2026-11-28'
+  score: 38.9
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Contexel provides AI memory APIs for storing and retrieving shared context across AI assistants. Documentation is at https://contexel.ai/docs.
@@ -52,6 +55,11 @@ apis:
   slug: contexel-ai-api
 artifact_total: 8
 common:
+- group: other
+  href: https://artifacts.apis.io/contexel-ai/capabilities/contexel-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/contexel-ai-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/contexel-ai/plans/contexel-ai-plans-pricing.yml
   title: ''
@@ -167,6 +175,10 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://contexel.ai/privacy
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/contexel/contexel-plugin
 coverage:
   checked: '2026-11-04'
   detail: Documentation pages are rendered via JavaScript, preventing machine‑readable contract discovery.
@@ -193,7 +205,7 @@ overview: 'Contexel is listed with 2 APIs on the [APIs.io](https://apis.io/) net
   The Contexel catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Contexel''s developer surface includes CLI, changelog, sandbox, documentation, pricing, and 20 more developer resources.'
+  Contexel''s developer surface includes CLI, changelog, sandbox, documentation, pricing, and 22 more developer resources.'
 plans:
 - name: Contexel Plans Pricing
   plan_count: 4
@@ -214,7 +226,7 @@ rules:
   slug: contexel-ai-rules
 score:
   band: thin
-  composite: 37.3
+  composite: 38.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -223,22 +235,22 @@ score:
       mean: 15.1
       score: 35.3
       weight: 0.15
-    base: 34.22
+    base: 35.84
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.25
+    uncapped: 38.87
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 49.8
     catalog_earned_first_party: 12.0
     catalog_gap: 65.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.6
   facets:
     access_clarity: 63.8
     contract_governance: 22.0
     contract_quality: 10.7
-    developer_ergonomics: 23.8
+    developer_ergonomics: 31.9
     discoverability: 76.7
     operational_transparency: 28.6
   needs_work:
@@ -262,8 +274,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

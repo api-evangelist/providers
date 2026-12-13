@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: false
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.4
-  scored_at: '2026-11-28'
+  score: 24.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -60,29 +62,116 @@ apis:
   baseurl_source: declared
   description: Sun and moon rise, set, transit, twilight and phase.
   name: thirdtrail-life Ephemerides API
+  phrasing_intents:
+  - id: ephemerides_retrieve
+    intent: Get sunrise, sunset and twilight for a location
+    question: How much earlier does the sun rise at 2000 m elevation?
+  - id: ephemerides_bulk_create
+    intent: Get ephemerides for many locations
+    question: Can I request sunrise and sunset for a list of cities in one call?
+  - id: ephemerides_feed.ics_retrieve
+    intent: Get ephemerides as an iCalendar feed
+    question: Can I subscribe to sunrise and sunset times in my calendar app?
+  - id: ephemerides_prayer_times_retrieve
+    intent: Get five daily prayer times
+    question: What are the five daily prayer times for a mosque?
+  - id: ephemerides_webhooks_retrieve
+    intent: List ephemerides webhooks
+    question: Which webhooks are set up for ephemerides?
+  - id: ephemerides_webhooks_create
+    intent: Create an ephemerides webhook
+    question: How do I get ephemerides events pushed to my server?
+  - id: ephemerides_webhooks_retrieve_2
+    intent: Get one ephemerides webhook
+    question: What URL and events does a specific ephemerides webhook subscribe to?
+  - id: ephemerides_webhooks_destroy
+    intent: Delete an ephemerides webhook
+    question: How do I stop ephemerides events being pushed to my server?
+  phrasing_ops: 8
   slug: thirdtrail-life-ephemerides-api
 - baseURL: https://thirdtrail.life
   baseurl_source: declared
   description: The mcp API from thirdtrail-life — 1 operation(s) for mcp.
   name: thirdtrail-life MCP API
+  phrasing_intents:
+  - id: mcp_create
+    intent: Get sunrise, sunset and moonrise for a location
+    question: Can I get moonrise and moonset times for a place?
+  phrasing_ops: 1
   slug: thirdtrail-life-mcp-api
 - baseURL: https://thirdtrail.life
   baseurl_source: declared
   description: Solar position and clear-sky irradiance (NREL SPA-equivalent, Bird model).
   name: thirdtrail-life Solar API
+  phrasing_intents:
+  - id: solar_retrieve
+    intent: Get sun position and clear-sky irradiance
+    question: Where is the sun in the sky at a specific place and moment, and how strong is the sunlight?
+  - id: solar_bulk_create
+    intent: Calculate solar values for many locations
+    question: Can I compute solar position for a large number of sites in one request?
+  - id: solar_dli_retrieve
+    intent: Get daily light integral for a date range
+    question: How much photosynthetically active radiation does a greenhouse get each day?
+  - id: solar_feed.ics_retrieve
+    intent: Get solar events as an iCalendar feed
+    question: Can I subscribe to sunrise and sunset times as an iCalendar feed?
+  - id: solar_path_retrieve
+    intent: Get the sun's path across a day
+    question: What is the sun's track across the sky for a single day?
+  - id: solar_range_retrieve
+    intent: Get solar values over a date range
+    question: Can I get solar position and irradiance for a whole month?
+  - id: solar_webhooks_retrieve
+    intent: List solar webhooks
+    question: Which webhooks are set up for solar events?
+  - id: solar_webhooks_create
+    intent: Create a solar webhook
+    question: How do I get solar events pushed to my server?
+  phrasing_ops: 10
   slug: thirdtrail-life-solar-api
 - baseURL: https://thirdtrail.life
   baseurl_source: declared
   description: Astronomical tides from the FES2022 global atlas.
   name: thirdtrail-life Tides API
+  phrasing_intents:
+  - id: tides_bulk_create
+    intent: Batch request tide extremes for many locations
+    question: Can I get high and low tide times for a whole list of coastal points in one request?
+  - id: tides_constituents_retrieve
+    intent: Get harmonic tide constituents at a point
+    question: What harmonic constants does FES2022 hold at a given latitude and longitude?
+  - id: tides_extremes_retrieve
+    intent: Get high and low water times and heights
+    question: When are the high and low tides at a coastal point over the next few days?
+  - id: tides_heights_retrieve
+    intent: Get a water height time series
+    question: Can I get a predicted water height time series for a coastal point?
+  - id: tides_window_retrieve
+    intent: Get tides with sunrise, sunset and moon phase
+    question: Can I get high and low tides together with sunrise, sunset and moon phase in one call?
+  phrasing_ops: 5
   slug: thirdtrail-life-tides-api
 - baseURL: https://thirdtrail.life
   baseurl_source: declared
   description: Connectivity and key-verification helpers.
   name: thirdtrail-life Utility API
+  phrasing_intents:
+  - id: echo_retrieve
+    intent: Echo a request back unchanged
+    question: Can I send a request back exactly as I sent it, to test my key?
+  - id: hash_retrieve
+    intent: Hash a string deterministically
+    question: Can I hash a string deterministically to test rate limiting?
+  phrasing_ops: 2
   slug: thirdtrail-life-utility-api
-artifact_total: 15
+artifact_total: 14
 common:
+- group: other
+  href: https://artifacts.apis.io/thirdtrail-life/capabilities/thirdtrail-life-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/thirdtrail-life-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/thirdtrail-life/agentic-access/thirdtrail-life-agentic-access.yml
   title: ''
@@ -237,12 +326,12 @@ overview: 'thirdtrail-life publishes 1 API contract, indexed on the [APIs.io](ht
   The thirdtrail-life catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  thirdtrail-life''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 21 more developer resources.'
+  thirdtrail-life''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 22 more developer resources.'
 plans:
 - name: thirdtrail-life Plans Pricing
   plan_count: 4
   slug: thirdtrail-life-plans-pricing
-random_paper: 6
+random_paper: 0
 rate_limits:
 - limit_count: 6
   name: thirdtrail-life Rate Limits
@@ -260,21 +349,16 @@ rules:
     info: 1
     warn: 1
   slug: thirdtrail-life-rules
-scopes:
-- name: thirdtrail-life Scopes
-  scope_count: 0
-  slug: thirdtrail-life-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 54.1
+  composite: 52.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 0.53
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 18.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -282,22 +366,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 52.82
+    base: 52.52
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.11
+    uncapped: 52.34
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 40
     catalog_earned: 59.8
     catalog_earned_first_party: 24.0
     catalog_gap: 55.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.8
   facets:
     access_clarity: 74.5
     contract_governance: 22.0
     contract_quality: 52.7
-    developer_ergonomics: 63.6
+    developer_ergonomics: 62.1
     discoverability: 56.7
     operational_transparency: 28.6
   needs_work:
@@ -322,9 +406,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

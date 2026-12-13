@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.3
-  scored_at: '2026-11-28'
+  score: 9.5
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Infura's managed Web3 API surface — JSON-RPC 2.0 access to Ethereum and 40+ EVM networks (Base, Arbitrum, Optimism, Polygon, Linea, and more), plus IPFS and a Gas API. Authenticated with an API key em
@@ -219,6 +221,22 @@ common:
   title: ''
   type: DataLicense
   url: data-license/consensys-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/consensys/ask-o11y-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/consensys/c0
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/consensys/repo-security-review
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/consensys/datahub
 created: '2026-07-17'
 description: Consensys is a blockchain and Web3 software company founded by Ethereum co-founder Joseph Lubin that builds core Ethereum infrastructure and developer tooling for the decentralized web. Its product suite includes MetaMask (the self-custodial wallet and MetaMask Developer / Connect SDK), Infura (managed, high-availability JSON-RPC blockchain node APIs, IPFS, and a Gas API across Ethereum and 40+ EVM networks), Linea (a zkEVM Layer 2 network), Besu and Teku (execution and consensus clients), and Diligence/MythX smart-contract security tooling. Developers use Infura's API-key-authenticated JSON-RPC 2.0 endpoints to read and broadcast to Ethereum, Base, Arbitrum, Optimism, Polygon, Linea and more without operating their own nodes.
 finops:
@@ -238,7 +256,7 @@ network: true
 overview: 'Consensys is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Infrastructure, Blockchain, Ethereum, and Web3.
 
 
-  Consensys'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 29 more developer resources.'
+  Consensys'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 33 more developer resources.'
 plans:
 - name: Consensys Plans Pricing
   plan_count: 5
@@ -246,10 +264,10 @@ plans:
 - name: Consensys Price Estimates
   plan_count: 0
   slug: consensys-price-estimates
-random_paper: 9
+random_paper: 17
 score:
   band: developing
-  composite: 47.6
+  composite: 48.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -258,9 +276,9 @@ score:
       mean: 19.5
       score: 32.1
       weight: 0.15
-    base: 45.67
+    base: 46.63
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.56
+    uncapped: 48.52
   coverage:
     artifact_dirs: 25
     catalog_earned: 52.0
@@ -268,12 +286,12 @@ score:
     catalog_gap: 63.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.9
   facets:
     access_clarity: 95.7
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 61.9
+    developer_ergonomics: 66.7
     discoverability: 73.2
     operational_transparency: 35.7
   previous_composite: 47.6
@@ -285,8 +303,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 32.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: open
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 15.7
-  scored_at: '2026-11-28'
+  score: 18.9
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: 'Free, keyless, read-only remote MCP server (stateless Streamable HTTP) exposing seven tools to search the 500-recipe catalogue, fetch full recipes, find drinks by ingredient or by film/TV appearance, '
@@ -178,6 +180,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/cocktail-glass-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://cocktail.glass/.well-known/agent-skills/index.json
 created: '2026-11-04'
 description: Cocktail Glass (cocktail.glass, styled Cocktail.glass) is a free cocktail recipe site with 500 recipes browsable by ingredient, glass and category, built to be read by people and AI agents alike. It runs a remote, stateless Streamable HTTP Model Context Protocol (MCP) server at https://cocktail.glass/mcp exposing seven read-only tools (search, list, full recipe, by ingredient, by film/TV appearance, makeable from your bar, random) plus a guided prompt, and also publishes the full catalogue as JSON (/cocktails.json), an llms.txt map, Markdown content negotiation, WebMCP, an RFC 9727 api-catalog and an MCP server card. No API key, no sign-up and no rate limits, per its For AI agents page.
 image: https://cocktail.glass/og/home.jpg
@@ -193,19 +199,19 @@ network: true
 overview: 'Cocktail Glass is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cocktails, Recipes, Food and Beverage, and MCP.
 
 
-  Cocktail Glass'' developer surface includes authentication, documentation, and 23 more developer resources.'
+  Cocktail Glass'' developer surface includes authentication, documentation, and 24 more developer resources.'
 plans:
 - name: Cocktail Glass Plans Pricing
   plan_count: 1
   slug: cocktail-glass-plans-pricing
-random_paper: 21
+random_paper: 25
 rate_limits:
 - limit_count: 0
   name: Cocktail Glass Rate Limits
   slug: cocktail-glass-rate-limits
 score:
   band: thin
-  composite: 30.9
+  composite: 30.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -214,9 +220,9 @@ score:
       mean: 13.3
       score: 30.4
       weight: 0.15
-    base: 28.36
+    base: 28.22
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 30.92
+    uncapped: 30.78
   coverage:
     artifact_dirs: 21
     catalog_earned: 45.0
@@ -224,12 +230,12 @@ score:
     catalog_gap: 70.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 48.9
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 28.6
+    developer_ergonomics: 27.9
     discoverability: 85.0
     operational_transparency: 16.7
   needs_work:
@@ -249,8 +255,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

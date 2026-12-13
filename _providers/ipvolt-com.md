@@ -1,13 +1,10 @@
 ---
 access_model:
   confidence: medium
-  gated: none
-  gated_source:
-  - onboarding
-  label: Open access
-  onboarding: open
-  pricing: unknown
-  public: true
+  label: Paid
+  onboarding: unknown
+  pricing: paid
+  public: false
   source:
   - plans
   - authentication
@@ -15,48 +12,123 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
-    agent_card: false
-    agent_skills: false
-    agentic_access: false
-    agentic_commerce: false
+    agent_card: conformant
+    agent_skills: verified
+    agentic_access: derived
+    agentic_commerce: self
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: true
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: verified
     markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: false
-    operation_distinctiveness: distinct
+    openapi_examples: verified
+    operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
-    rate_limit_signal: documented
+    rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 40.4
-  scored_at: '2026-11-28'
-api_count: 2
+  score: 74.2
+  scored_at: '2026-12-12'
+agentic_access:
+- acting_count: 13
+  human_in_the_loop: 1
+  name: ipvolt Agentic Access
+  operation_count: 34
+  slug: ipvolt-com-agentic-access
+  summary_line: 34 operations · 13 acting · 1 human-in-the-loop
+api_count: 1
 apis:
-- description: Proxy infrastructure API (no public machine-readable spec)
-  name: ipvolt Proxy API
-  slug: ipvolt-proxy-api
-- description: 'ipvolt-com API as documented publicly: 23 operations. Contract generated from the documentation by API Evangelist (2026-10-30); not the provider''s own document.'
-  name: ipvolt-com API
-  slug: ipvolt-com-api
-artifact_total: 11
+- description: Free hosted MCP server with proxy setup guides, configuration templates and error diagnostics for HTTP proxies; no API key.
+  name: ipvolt Proxy Toolkit MCP
+  slug: ipvolt-proxy-toolkit-mcp
+- description: Hosted MCP server for buying and managing ipvolt proxies; stock, how-to-buy and guest purchase tools need no credential, account tools take an ipvolt API key or agent access token as a Bearer token.
+  name: ipvolt account MCP
+  slug: ipvolt-account-mcp
+- description: A2A agent advertised by the provider's agent card, served over JSON-RPC.
+  name: ipvolt A2A agent
+  slug: ipvolt-a2a
+- baseURL: https://ipvolt.com
+  baseurl_source: declared
+  description: The Beta API from ipvolt, for beta.
+  name: ipvolt Beta API
+  slug: ipvolt-com-beta-api
+artifact_total: 18
 common:
+- group: build
+  href: https://artifacts.apis.io/ipvolt-com/mcp/ipvolt-com-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/ipvolt-com-tool-crosswalk.yml
+- group: agent
+  href: https://artifacts.apis.io/ipvolt-com/agentic-access/ipvolt-com-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/ipvolt-com-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/ipvolt-com/conventions/ipvolt-com-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/ipvolt-com-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/ipvolt-com/conventions/ipvolt-com-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/ipvolt-com-conventions.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://ipvolt.com/abuse
+- group: design
+  href: https://artifacts.apis.io/ipvolt-com/errors/ipvolt-com-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/ipvolt-com-problem-types.yml
+- group: other
+  href: https://artifacts.apis.io/ipvolt-com/a2a/ipvolt-com-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/ipvolt-com-a2a.yml
+- group: auth
+  href: https://artifacts.apis.io/ipvolt-com/well-known/ipvolt-com-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/ipvolt-com-security.txt
+- group: agent
+  href: https://artifacts.apis.io/ipvolt-com/well-known/ipvolt-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/ipvolt-com-well-known.yml
+- group: build
+  href: https://artifacts.apis.io/ipvolt-com/integrations/ipvolt-com-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/ipvolt-com-integration-edges.yml
+- group: auth
+  href: https://artifacts.apis.io/ipvolt-com/authentication/ipvolt-com-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/ipvolt-com-authentication.yml
+- group: auth
+  href: https://artifacts.apis.io/ipvolt-com/security/ipvolt-com-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/ipvolt-com-vulnerability-disclosure.yml
 - group: commercial
   href: https://artifacts.apis.io/ipvolt-com/plans/ipvolt-com-plans-pricing.yml
   title: ''
@@ -157,15 +229,23 @@ common:
 - group: commercial
   title: ''
   type: Pricing
-  url: https://ipvolt.com/#pricing
+  url: https://ipvolt.com/pricing
 - group: start
   title: ''
   type: SignUp
-  url: https://ipvolt.com/#waitlist-closing
+  url: https://ipvolt.com/signup
 - group: build
   title: ''
   type: Tools
   url: https://ipvolt.com/tools
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://ipvolt.com/docs/api
+- group: other
+  title: ''
+  type: APICatalog
+  url: https://ipvolt.com/.well-known/api-catalog
 - group: commercial
   href: https://artifacts.apis.io/ipvolt-com/terms/ipvolt-com-terms-of-service.yml
   title: ''
@@ -181,16 +261,16 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/ipvolt-com-eligibility.yml
-coverage:
-  checked: '2026-10-31'
-  detail: The provider's documentation is public but no OpenAPI/AsyncAPI/GraphQL spec is published; attempts to fetch common spec URLs returned 404.
-  evidence:
-  - status: 404
-    url: https://ipvolt.com/openapi.json
-  reason: no-machine-readable-spec
-  state: unreadable
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://ipvolt.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://ipvolt.com/.well-known/skills/index.json
 created: '2026-10-30'
-description: ipvolt provides a proxy infrastructure platform tailored for developers and data teams. It offers residential, datacenter, ISP (static residential) and mobile proxies that enable reliable web research, site monitoring, and application testing. The service emphasizes easy integration, transparent pricing starting at $3.50 per GB, and supports payment by card and major cryptocurrencies. ipvolt also publishes guides, free tools, and a blog to help users get started and optimize their proxy usage.
+description: ipvolt sells mobile and residential proxies for developers and data teams. Dedicated mobile proxies are one device on a carrier network, rented for 1 day, 7 days or 30 days from $9, and residential proxies are rotating or sticky IPs in prepaid per-GB packs from $0.60/GB. Payment is in crypto, API clients and AI agents can add balance with USDC on Base, and nothing renews automatically. ipvolt publishes an OpenAPI 3.1 customer API, two hosted MCP servers, an A2A agent card, Agent Skills and proxy setup guides.
 image: https://ipvolt.com/brand/ipvolt.svg
 json_schemas:
 - name: GetDownloadsAcceptEncodingDefaultsHarnessSnippetsCurlVerifyS
@@ -203,114 +283,129 @@ jsonld:
   slug: ipvolt-com-context
 layout: provider
 mcp_servers:
-- description: Remote MCP server at mcp.ipvolt.com.
-  name: ipvolt-com MCP Server
-  slug: ipvolt-com-mcp-yml
-modified: '2026-10-30'
-name: ipvolt-com
+- description: Remote MCP server at mcp.ipvolt.com over streamable HTTP; 9 tools listed.
+  name: ipvolt MCP Server
+  slug: io-github-ipvolt-proxy-toolkit
+modified: '2026-12-02'
+name: ipvolt
 nav: Providers
 network: true
-overview: 'ipvolt-com is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Proxy, Developer Tools, Infrastructure, Networking, and Data.
+overview: 'ipvolt publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Beta API, and 3 more. Tagged areas include Proxy, Developer Tools, Infrastructure, Networking, and Data.
 
 
-  The ipvolt-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The ipvolt catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ipvolt-com''s developer surface includes support, getting-started guide, documentation, engineering blog, pricing, signup flow, tooling, and 20 more developer resources.'
+  ipvolt''s developer surface includes authentication, support, getting-started guide, documentation, engineering blog, pricing, signup flow, and 36 more developer resources.'
 plans:
-- name: ipvolt-com Plans Pricing
-  plan_count: 1
+- name: ipvolt Plans Pricing
+  plan_count: 3
   slug: ipvolt-com-plans-pricing
-random_paper: 20
+random_paper: 26
 rate_limits:
 - limit_count: 0
-  name: ipvolt-com Rate Limits
+  name: ipvolt Rate Limits
   slug: ipvolt-com-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 48
+  effective_rule_count: 104
   extends:
   - spectral:oas
-  name: ipvolt-com API Rules
-  rule_count: 7
+  name: ipvolt API Rules
+  rule_count: 63
   severity_counts:
-    error: 5
+    error: 51
     hint: 0
-    info: 1
-    warn: 1
+    info: 3
+    warn: 9
   slug: ipvolt-com-rules
-scopes:
-- name: ipvolt-com Scopes
-  scope_count: 0
-  slug: ipvolt-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 33.6
+  band: developing
+  composite: 54.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.11
+      contribution: 2.3
       facet: regulatory
       mean: 15.1
-      score: 22.5
+      score: 30.4
       weight: 0.15
-    base: 32.53
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.64
+    uncapped: 54.23
   coverage:
-    artifact_dirs: 33
-    catalog_earned: 56.2
-    catalog_earned_first_party: 8.0
-    catalog_gap: 58.9
+    artifact_dirs: 37
+    catalog_earned: 59.8
+    catalog_earned_first_party: 12.0
+    catalog_gap: 55.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 4.4
   facets:
-    access_clarity: 54.3
+    access_clarity: 72.3
     contract_governance: 22.0
-    contract_quality: 18.4
-    developer_ergonomics: 35.7
-    discoverability: 66.7
-    operational_transparency: 4.8
+    contract_quality: 52.9
+    developer_ergonomics: 59.8
+    discoverability: 85.0
+    operational_transparency: 14.3
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 33.6
+  previous_composite: 49.8
   provenance:
+    agentic_access: derived
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 66.7
       derived: 1
       marker_coverage: 100.0
-      total: 1
+      total: 3
     mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 30.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/ipvolt-com/ipvolt-com-2026-11-03T134032.png
 security:
 - kind: authentication
-  name: ipvolt-com Authentication
+  name: ipvolt Authentication
   slug: ipvolt-com-authentication
-  summary_line: 0 schemes
+  summary_line: http · 1 scheme
 - kind: domain-security
-  name: ipvolt-com Domain Security
+  name: ipvolt Domain Security
   slug: ipvolt-com-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+- kind: vulnerability-disclosure
+  name: ipvolt Vulnerability Disclosure
+  slug: ipvolt-com-vulnerability-disclosure
+  summary_line: security.txt · contact published
+skill_count: 4
+skills:
+- name: ipvolt-customer-api
+  slug: ipvolt-com-ipvolt-customer-api
+- name: ipvolt-docs-markdown
+  slug: ipvolt-com-ipvolt-docs-markdown
+- name: ipvolt-proxy-toolkit-mcp
+  slug: ipvolt-com-ipvolt-proxy-toolkit-mcp
+- name: proxy-client-setup
+  slug: ipvolt-com-proxy-client-setup
 slug: ipvolt-com
 tags:
 - Proxy

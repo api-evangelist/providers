@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.2
-  scored_at: '2026-11-28'
+  score: 31.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 1
@@ -60,61 +62,157 @@ apis:
   baseurl_source: declared
   description: The Announce API from Logius — 1 operation(s) for announce.
   name: Logius Announce API
+  phrasing_intents:
+  - id: announce
+    intent: Announce a Peer's Manager address
+    question: How does a Peer tell the Manager its address changed?
+  phrasing_ops: 1
   slug: logius-announce-api
 - baseURL: https://dgp.procesinfrastructuur.nl/wus/2.0
   baseurl_source: declared
   description: The Contracts API from Logius — 2 operation(s) for contracts.
   name: Logius Contracts API
+  phrasing_intents:
+  - id: submitContract
+    intent: Submit a contract
+    question: How do I submit a new contract to the FSC Manager?
+  - id: getContracts
+    intent: List contracts
+    question: Which contracts have been submitted to the FSC Manager?
+  - id: acceptContract
+    intent: Accept a contract
+    question: How do I accept a contract I received?
+  phrasing_ops: 3
   slug: logius-contracts-api
 - baseURL: https://dgp.procesinfrastructuur.nl/wus/2.0
   baseurl_source: declared
   description: The domains API from Logius — 2 operation(s) for domains.
   name: Logius Domains API
+  phrasing_intents:
+  - id: domains_list
+    intent: List notification domains
+    question: Which notification domains are defined in Logius?
+  - id: domains_post
+    intent: Define a notification domain
+    question: How do I define a new domain for notifications?
+  - id: domains_get
+    intent: Get a notification domain
+    question: What are the details of one notification domain?
+  phrasing_ops: 3
   slug: logius-domains-api
 - baseURL: https://dgp.procesinfrastructuur.nl/wus/2.0
   baseurl_source: declared
   description: The events API from Logius — 1 operation(s) for events.
   name: Logius Events API
+  phrasing_intents:
+  - id: events_post
+    intent: Publish an event to the notification service
+    question: How do I publish an event so subscribers get it when their subscription criteria are met?
+  phrasing_ops: 1
   slug: logius-events-api
 - baseURL: https://dgp.procesinfrastructuur.nl/wus/2.0
   baseurl_source: declared
   description: The manager API from Logius — 3 operation(s) for manager.
   name: Logius Manager API
+  phrasing_intents:
+  - id: rejectContract
+    intent: Reject a contract
+    question: How do I reject a contract I signed?
+  - id: revokeContract
+    intent: Revoke a contract
+    question: How do I revoke a contract I no longer want?
+  - id: getPeerInfo
+    intent: Get the peer providing the manager
+    question: Who is the peer that provides the manager?
+  phrasing_ops: 3
   slug: logius-manager-api
 - baseURL: https://dgp.procesinfrastructuur.nl/wus/2.0
   baseurl_source: declared
   description: The Peers API from Logius — 1 operation(s) for peers.
   name: Logius Peers API
+  phrasing_intents:
+  - id: getPeers
+    intent: List known peers
+    question: Which peers are known to the manager?
+  phrasing_ops: 1
   slug: logius-peers-api
 - baseURL: https://dgp.procesinfrastructuur.nl/wus/2.0
   baseurl_source: declared
   description: The Services API from Logius — 1 operation(s) for services.
   name: Logius Services API
+  phrasing_intents:
+  - id: getServices
+    intent: List services the manager contracts with
+    question: Which services does the manager have a contract with?
+  phrasing_ops: 1
   slug: logius-services-api
 - baseURL: https://dgp.procesinfrastructuur.nl/wus/2.0
   baseurl_source: declared
   description: The subscriptions API from Logius — 2 operation(s) for subscriptions.
   name: Logius Subscriptions API
+  phrasing_intents:
+  - id: subscriptions_list
+    intent: List event delivery subscriptions
+    question: Which event delivery subscriptions have I set up?
+  - id: subscriptions_post
+    intent: Subscribe to events
+    question: How do I start receiving events at my own endpoint?
+  - id: subscription_get
+    intent: Get an event subscription
+    question: What protocol and sink does a particular subscription use?
+  - id: subscription_put
+    intent: Replace an event subscription
+    question: How do I overwrite an entire subscription with new settings?
+  - id: subscription_patch
+    intent: Patch an event subscription
+    question: Can I change just the sink of an existing subscription?
+  - id: subscription_delete
+    intent: Delete an event subscription
+    question: How do I stop receiving events by removing a subscription?
+  phrasing_ops: 6
   slug: logius-subscriptions-api
 - baseURL: https://dgp.procesinfrastructuur.nl/wus/2.0
   baseurl_source: declared
   description: The Terugmelding API from Logius — 1 operation(s) for terugmelding.
   name: Logius Terugmelding API
+  phrasing_intents:
+  - id: getTerugmelding
+    intent: List back-meldingen
+    question: Which back-meldingen have been submitted?
+  - id: postTerugmelding
+    intent: Submit a back-melding
+    question: How do I report a back-melding on a registry record?
+  phrasing_ops: 2
   slug: logius-terugmelding-api
 - baseURL: https://dgp.procesinfrastructuur.nl/wus/2.0
   baseurl_source: declared
   description: The TerugmeldingStatus API from Logius — 1 operation(s) for terugmeldingstatus.
   name: Logius Terugmelding Status API
+  phrasing_intents:
+  - id: getTerugmeldingStatus
+    intent: Get the status of a back-report
+    question: Has my back-report been processed yet?
+  phrasing_ops: 1
   slug: logius-terugmeldingstatus-api
 - baseURL: https://dgp.procesinfrastructuur.nl/wus/2.0
   baseurl_source: declared
   description: The Token API from Logius — 1 operation(s) for token.
   name: Logius Token API
+  phrasing_intents:
+  - id: getToken
+    intent: Get a JWT to connect to a service
+    question: How do I get a JWT to authorize a connection to a service?
+  phrasing_ops: 1
   slug: logius-token-api
 - baseURL: https://dgp.procesinfrastructuur.nl/wus/2.0
   baseurl_source: declared
   description: The .well Known API from Logius — 1 operation(s) for .well known.
   name: Logius .well Known API
+  phrasing_intents:
+  - id: getJSONWebKeySet
+    intent: Get the JWKS for verifying tokens
+    question: Where do I get the public keys to verify JWTs issued by the service?
+  phrasing_ops: 1
   slug: logius-well-known-api
 - baseURL: https://oinregister.logius.nl/api/v1
   baseurl_source: declared
@@ -143,6 +241,11 @@ apis:
   slug: logius-organisaties-api
 artifact_total: 45
 common:
+- group: other
+  href: https://artifacts.apis.io/logius/capabilities/logius-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/logius-capability-edges.yml
 - group: auth
   href: https://artifacts.apis.io/logius/well-known/logius-www-security.txt
   title: ''
@@ -430,12 +533,12 @@ overview: 'Logius publishes 4 API contracts, indexed on the [APIs.io](https://ap
   The Logius catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Logius'' developer surface includes signup flow, changelog, sandbox, authentication, documentation, engineering blog, support, and 39 more developer resources.'
+  Logius'' developer surface includes signup flow, changelog, sandbox, authentication, documentation, engineering blog, support, and 40 more developer resources.'
 plans:
 - name: Logius Plans Pricing
   plan_count: 4
   slug: logius-plans-pricing
-random_paper: 9
+random_paper: 15
 rate_limits:
 - limit_count: 0
   name: Logius Rate Limits
@@ -448,7 +551,7 @@ rules:
   name: Logius — api design rules rules
   rule_count: 24
   severity_counts:
-    error: 24
+    error: 32
     hint: 0
     info: 0
     warn: 0
@@ -467,7 +570,7 @@ rules:
   slug: logius-rules
 score:
   band: strong
-  composite: 56.5
+  composite: 56.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -482,22 +585,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 54.66
+    base: 54.86
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.52
+    uncapped: 56.72
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 40
     catalog_earned: 77.8
     catalog_earned_first_party: 12.0
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 66.0
     contract_governance: 35.6
-    contract_quality: 64.2
-    developer_ergonomics: 37.5
+    contract_quality: 65.7
+    developer_ergonomics: 36.6
     discoverability: 71.4
     operational_transparency: 50.0
   jurisdiction:
@@ -514,14 +617,14 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 56.5
+  previous_composite: 56.9
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 50.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 29.4
       total: 17
     mcp: derived
     skills: derived
@@ -531,8 +634,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

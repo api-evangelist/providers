@@ -37,6 +37,11 @@ apis:
   slug: comparehvacsoftware-com-mcp-api
 artifact_total: 13
 common:
+- group: other
+  href: https://artifacts.apis.io/comparehvacsoftware-com/capabilities/comparehvacsoftware-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/comparehvacsoftware-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/comparehvacsoftware-com/agentic-access/comparehvacsoftware-com-agentic-access.yml
   title: ''
@@ -204,12 +209,12 @@ overview: 'Compare HVAC Software publishes 1 API contract, indexed on the [APIs.
   The Compare HVAC Software catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Compare HVAC Software''s developer surface includes changelog, authentication, support, and 28 more developer resources.'
+  Compare HVAC Software''s developer surface includes changelog, authentication, support, and 29 more developer resources.'
 plans:
 - name: Compare HVAC Software Plans Pricing
   plan_count: 0
   slug: comparehvacsoftware-com-plans-pricing
-random_paper: 8
+random_paper: 20
 rate_limits:
 - limit_count: 0
   name: Compare HVAC Software Rate Limits

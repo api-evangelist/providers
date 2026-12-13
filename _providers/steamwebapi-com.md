@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-28'
+  score: 22.2
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Complete Steam API documentation with live examples. Access Steam Market prices, player inventories, game data and more.
@@ -50,7 +52,7 @@ apis:
 - description: 'steamwebapi-com API as documented publicly: 73 operations. Contract generated from the documentation by API Evangelist (2026-10-31); not the provider''s own document.'
   name: steamwebapi-com API
   slug: steamwebapi-com-api
-artifact_total: 13
+artifact_total: 12
 common:
 - group: design
   href: https://artifacts.apis.io/steamwebapi-com/rules/steamwebapi-com-rules.yml
@@ -177,6 +179,18 @@ common:
   title: ''
   type: AIPreferences
   url: ai-preferences/steamwebapi-com-ai-preferences.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/steamwebapi/steam-skill
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://steamwebapi.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.steamwebapi.com/.well-known/agent-skills/index.json
 coverage:
   checked: '2026-10-31'
   detail: Documentation is publicly readable but provides no OpenAPI, AsyncAPI, GraphQL SDL, or other machine‑readable specification.
@@ -223,8 +237,8 @@ overview: 'steamwebapi-com is listed with 2 APIs on the [APIs.io](https://apis.i
   The steamwebapi-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  steamwebapi-com''s developer surface includes authentication, engineering blog, API reference, documentation, pricing, and 22 more developer resources.'
-random_paper: 0
+  steamwebapi-com''s developer surface includes authentication, engineering blog, API reference, documentation, pricing, and 25 more developer resources.'
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -238,25 +252,20 @@ rules:
     info: 1
     warn: 1
   slug: steamwebapi-com-rules
-scopes:
-- name: steamwebapi-com Scopes
-  scope_count: 0
-  slug: steamwebapi-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 38.9
+  composite: 38.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.73
+      contribution: 1.26
       facet: regulatory
       mean: 15.1
-      score: 33.3
+      score: 23.5
       weight: 0.15
-    base: 36.13
+    base: 37.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.86
+    uncapped: 38.47
   coverage:
     artifact_dirs: 32
     catalog_earned: 52.8
@@ -264,12 +273,12 @@ score:
     catalog_gap: 62.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.4
   facets:
     access_clarity: 44.7
     contract_governance: 22.0
     contract_quality: 28.9
-    developer_ergonomics: 38.1
+    developer_ergonomics: 43.5
     discoverability: 66.1
     operational_transparency: 23.8
   needs_work:
@@ -292,9 +301,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 33.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 23.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

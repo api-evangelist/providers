@@ -20,10 +20,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 66.1
-  scored_at: '2026-11-28'
+  score: 65.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -668,6 +670,54 @@ common:
   title: ''
   type: DataLicense
   url: data-license/zapier-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/zapier/mcp
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/zapier/gtm-cheat-codes
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/zapier/connectors
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/zapier/wade-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/zapier/agent-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/zapier/awesome-zaps
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/zapier/community-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/zapier/featured-customer-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/zapier/sdk
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://zapier.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.zapier.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.zapier.com/.well-known/skills/index.json
 created: '2025-06-06T00:00:00.000Z'
 description: Zapier is an automation platform that connects different apps and services to automate workflows without requiring coding knowledge. It acts as a bridge between thousands of popular applications like Gmail, Slack, Salesforce, Google Sheets, Trello, and many others.
 examples:
@@ -1687,7 +1737,7 @@ overview: 'Zapier publishes 1 API contract, indexed on the [APIs.io](https://api
   The Zapier catalog on APIs.io includes 1 event-driven AsyncAPI specification, 3 JSON-LD contexts, and 2 Spectral governance rulesets.
 
 
-  Zapier''s developer surface includes authentication, changelog, CLI, sandbox, engineering blog, support, documentation, and 78 more developer resources.'
+  Zapier''s developer surface includes authentication, changelog, CLI, sandbox, engineering blog, support, documentation, and 90 more developer resources.'
 plans:
 - name: Zapier Plans Pricing
   plan_count: 11
@@ -1695,7 +1745,7 @@ plans:
 - name: Zapier Price Estimates
   plan_count: 0
   slug: zapier-price-estimates
-random_paper: 1
+random_paper: 7
 rate_limits:
 - limit_count: 5
   name: Zapier Rate Limits
@@ -1730,14 +1780,14 @@ scopes:
   summary_line: 10 scopes · authorizationCode/implicit
 score:
   band: exemplar
-  composite: 73.4
+  composite: 71.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.73
+      contribution: 1.99
       facet: regulatory
       mean: 15.1
-      score: 33.3
+      score: 28.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1745,9 +1795,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 71.33
+    base: 70.17
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 73.36
+    uncapped: 71.46
   coverage:
     artifact_dirs: 56
     catalog_earned: 74.2
@@ -1755,12 +1805,12 @@ score:
     catalog_gap: 40.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.9
   facets:
-    access_clarity: 97.9
+    access_clarity: 91.5
     contract_governance: 28.0
     contract_quality: 73.3
-    developer_ergonomics: 74.4
+    developer_ergonomics: 75.0
     discoverability: 68.3
     operational_transparency: 64.3
   jurisdiction:
@@ -1788,9 +1838,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 33.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 28.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

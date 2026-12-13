@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.6
-  scored_at: '2026-11-28'
+  score: 29.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -60,29 +62,104 @@ apis:
   baseurl_source: declared
   description: The Basic lookup API from endzoneapi-com — 5 operation(s) for basic lookup.
   name: endzoneapi-com Basic lookup API
+  phrasing_intents:
+  - id: get_standings
+    intent: Get regular-season standings and playoff seeding
+    question: What is the current NFL standings record and win percentage for each team?
+  - id: get_schedule
+    intent: Get upcoming games and lines
+    question: Which games are coming up in the next week?
+  - id: search_players
+    intent: Find a player by name
+    question: How do I find a player's GSIS id by typing part of their name?
+  - id: get_injuries
+    intent: Get the official injury report
+    question: Who is out, doubtful or questionable this week?
+  - id: get_depth_chart
+    intent: Get a team's depth chart
+    question: Who is the starting quarterback and backup for a team this week?
+  phrasing_ops: 5
   slug: endzoneapi-com-basic-lookup-api
 - baseURL: https://mcp.endzoneapi.com
   baseurl_source: declared
   description: The Multi-table API from endzoneapi-com — 7 operation(s) for multi-table.
   name: endzoneapi-com Multi Table API
+  phrasing_intents:
+  - id: get_game_detail
+    intent: Get full game detail
+    question: How do I get both teams, box scores, odds and weather for one game?
+  - id: get_head_to_head
+    intent: Compare two teams' history
+    question: What is the head-to-head record between two teams?
+  - id: get_plays
+    intent: Get play-by-play with advanced metrics
+    question: How do I get every play from a game with EPA and win probability?
+  - id: get_odds
+    intent: Get betting lines for a game
+    question: What is the closing spread and total for a game?
+  - id: get_player_props
+    intent: Get player prop lines
+    question: What are the player prop lines for a game?
+  - id: get_prop_history
+    intent: See a player's prop history
+    question: How has a player performed against his prop line over time?
+  - id: get_alt_lines
+    intent: Get alternate spreads and totals
+    question: What alternate lines and prices does each book offer for a game?
+  phrasing_ops: 7
   slug: endzoneapi-com-multi-table-api
 - baseURL: https://mcp.endzoneapi.com
   baseurl_source: declared
   description: The Static reference API from endzoneapi-com — 1 operation(s) for static reference.
   name: endzoneapi-com Static reference API
+  phrasing_intents:
+  - id: list_teams
+    intent: List NFL teams
+    question: What are the 32 current NFL team codes?
+  phrasing_ops: 1
   slug: endzoneapi-com-static-reference-api
 - baseURL: https://mcp.endzoneapi.com
   baseurl_source: declared
   description: The Stats + aggregation API from endzoneapi-com — 6 operation(s) for stats + aggregation.
   name: endzoneapi-com Stats + aggregation API
+  phrasing_intents:
+  - id: get_team_stats
+    intent: Get a team's season stats
+    question: How many passing yards did a team have this season?
+  - id: get_games
+    intent: Look up past or future games
+    question: What is the closing spread and total for a game?
+  - id: get_player_stats
+    intent: Get a player's season stats
+    question: How many fantasy points did a player score this season?
+  - id: get_player_leaders
+    intent: Rank players by a stat
+    question: Who leads the league in receiving yards this season?
+  - id: get_snap_counts
+    intent: Get offensive, defensive and special teams snaps
+    question: How many snaps did a player get on offense, defense and special teams?
+  - id: get_advanced_stats
+    intent: Get advanced player stats for tracking
+    question: How far ahead of the box score are next-gen stats?
+  phrasing_ops: 6
   slug: endzoneapi-com-stats-aggregation-api
 - baseURL: https://mcp.endzoneapi.com
   baseurl_source: declared
   description: The Time-series API from endzoneapi-com — 1 operation(s) for time-series.
   name: endzoneapi-com Time Series API
+  phrasing_intents:
+  - id: get_line_movement
+    intent: Get a game's line movement over time
+    question: How did the spread move hour by hour in a game?
+  phrasing_ops: 1
   slug: endzoneapi-com-time-series-api
-artifact_total: 15
+artifact_total: 14
 common:
+- group: other
+  href: https://artifacts.apis.io/endzoneapi-com/capabilities/endzoneapi-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/endzoneapi-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/endzoneapi-com/agentic-access/endzoneapi-com-agentic-access.yml
   title: ''
@@ -268,12 +345,12 @@ overview: 'endzoneapi-com publishes 1 API contract, indexed on the [APIs.io](htt
   The endzoneapi-com catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  endzoneapi-com''s developer surface includes changelog, authentication, support, sandbox, documentation, API reference, pricing, and 27 more developer resources.'
+  endzoneapi-com''s developer surface includes changelog, authentication, support, sandbox, documentation, API reference, pricing, and 28 more developer resources.'
 plans:
 - name: endzoneapi-com Plans Pricing
   plan_count: 4
   slug: endzoneapi-com-plans-pricing
-random_paper: 3
+random_paper: 5
 rate_limits:
 - limit_count: 2
   name: endzoneapi-com Rate Limits
@@ -291,21 +368,16 @@ rules:
     info: 1
     warn: 1
   slug: endzoneapi-com-rules
-scopes:
-- name: endzoneapi-com Scopes
-  scope_count: 0
-  slug: endzoneapi-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 59.2
+  composite: 57.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 0.53
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 18.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -313,22 +385,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 57.91
+    base: 57.63
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.2
+    uncapped: 57.45
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 38
     catalog_earned: 62.8
     catalog_earned_first_party: 20.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.8
   facets:
     access_clarity: 76.6
     contract_governance: 22.0
     contract_quality: 58.0
-    developer_ergonomics: 58.8
+    developer_ergonomics: 57.4
     discoverability: 75.0
     operational_transparency: 47.6
   needs_work:
@@ -353,9 +425,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

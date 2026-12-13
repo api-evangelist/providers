@@ -1,23 +1,28 @@
 ---
 access_model:
-  confidence: low
-  label: Unknown
-  onboarding: unknown
-  pricing: unknown
-  public: false
+  confidence: medium
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Open access
+  onboarding: open
+  pricing: freemium
+  public: true
   source:
+  - plans
   - authentication
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -25,13 +30,14 @@ agent_readiness:
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: verified
-    idempotency: false
+    idempotency: documented
     markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,56 +46,244 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.4
-  scored_at: '2026-11-28'
+  score: 36.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 36
   human_in_the_loop: 1
-  name: LaminarForge API Agentic Access
+  name: LaminarForge Agentic Access
   operation_count: 212
   slug: laminarforge-dev-agentic-access
   summary_line: 212 operations · 36 acting · 1 human-in-the-loop
-api_count: 1
+api_count: 3
 apis:
-- description: lf-format-utils — JSON/CSV/XML/YAML converters, case, slug, base64, date, color, roman, cron
-  name: LaminarForge API Format Utils API
+- baseURL: https://lf-format-utils.laminarforge.dev
+  baseurl_source: declared
+  description: LaminarForge Format Utils is a production-ready utility API for data and text format conversion. Convert between JSON, CSV, XML and YAML; reformat strings between camelCase, snake_case, kebab-case, Pa
+  name: LaminarForge Format Utils API
   slug: laminarforge-dev-format-utils-api
-- description: Shared platform endpoints — health, keys, usage, billing (available on both workers)
-  name: LaminarForge API Platform API
+- baseURL: https://lf-format-utils.laminarforge.dev
+  baseurl_source: declared
+  description: The LaminarForge Platform API exposes the shared platform endpoints available on every LaminarForge worker. Check service health; create, list, revoke and manage API keys; read usage and daily limits;
+  name: LaminarForge Platform API
   slug: laminarforge-dev-platform-api
-- description: lf-agent-tools — Web content extraction, link verification, schema generation, tool validation, structured parsing, geo utilities, safety checks
-  name: LaminarForge API Agent Tools API
+- baseURL: https://lf-agent-tools.laminarforge.dev
+  baseurl_source: declared
+  description: LaminarForge Agent Tools is a suite of AI-agent utilities. Extract structured data from unstructured text; generate OpenAI-compatible tool schemas from a description; classify content safety across ca
+  name: LaminarForge Agent Tools API
   slug: laminarforge-dev-agent-tools-api
-- description: lf-business-utils — Country info, timezone, calendar, sales tax, VAT, loan, holiday, currency, salary
-  name: LaminarForge API Business Utils API
+- baseURL: https://lf-business-utils.laminarforge.dev
+  baseurl_source: declared
+  description: 'LaminarForge Business Utils is a business data and finance utility API. Get detailed country information including ISO codes, currencies, languages and phone prefixes; list all countries with filters '
+  name: LaminarForge Business Utils API
   slug: laminarforge-dev-business-utils-api
-- description: lf-image-utils — QR/barcode generation, EXIF, color analysis, image info, format detection, ASCII art, grayscale, compression
-  name: LaminarForge API Image Utils API
+- baseURL: https://lf-image-utils.laminarforge.dev
+  baseurl_source: declared
+  description: LaminarForge Image Utils is an image processing utility API. Generate QR codes and code128-style barcodes as SVG; read EXIF metadata and GPS from JPEG and TIFF images; extract dominant colors and colo
+  name: LaminarForge Image Utils API
   slug: laminarforge-dev-image-utils-api
-- description: Per-call pricing for the x402 pay-per-call rail.
-  name: LaminarForge API Pricing API
+- baseURL: https://lf-format-utils.laminarforge.dev
+  baseurl_source: declared
+  description: The LaminarForge Pricing API describes the per-call cost of using the LaminarForge marketplace over the x402 pay-per-call rail. It lists every endpoint and its exact price in USDC base units plus a hu
+  name: LaminarForge Pricing API
   slug: laminarforge-dev-pricing-api
-- description: lf-security-utils — hash, HMAC, JWT, token gen, OTP, password, AES, RSA
-  name: LaminarForge API Security Utils API
+- baseURL: https://lf-security-utils.laminarforge.dev
+  baseurl_source: declared
+  description: LaminarForge Security Utils is a cryptography and security utility API. Compute hashes with MD5, SHA-1, SHA-256, SHA-384, SHA-512, BLAKE2 and CRC32; create and verify HMAC signatures; encode and decod
+  name: LaminarForge Security Utils API
   slug: laminarforge-dev-security-utils-api
-- description: lf-text-utils — word count, language detect, UUID, password, names, lorem ipsum
-  name: LaminarForge API Text Utils API
+- baseURL: https://lf-text-utils.laminarforge.dev
+  baseurl_source: declared
+  description: LaminarForge Text Utils is a utility API for text analysis and generation. Count words, characters, sentences, lines and paragraphs; detect the language of a block of text across many languages; gener
+  name: LaminarForge Text Utils API
   slug: laminarforge-dev-text-utils-api
-- description: lf-validation-utils — email, phone, URL, UUID, BIN, IBAN, VAT validation
-  name: LaminarForge API Validation Utils API
+- baseURL: https://lf-validation-utils.laminarforge.dev
+  baseurl_source: declared
+  description: LaminarForge Validation Utils is a comprehensive validation utility API covering email address syntax, phone numbers, URLs, UUIDs, IPv4 and IPv6 addresses, bank identification numbers (BIN), IBAN, VAT
+  name: LaminarForge Validation Utils API
   slug: laminarforge-dev-validation-utils-api
-- description: 'lf-vps-browser — Browser-based: screenshots, PDF from HTML, content extraction, LLM safety, cache keys, tool orchestration, knowledge base Q&A'
-  name: LaminarForge API VPS Browser API
+- baseURL: https://lf-vps-browser.laminarforge.dev
+  baseurl_source: declared
+  description: LaminarForge VPS Browser is a browser-automation and rendering utility API. Capture web screenshots of any URL; convert HTML to PDF; extract readable text and content from web pages; generate determin
+  name: LaminarForge VPS Browser API
   slug: laminarforge-dev-vps-browser-api
-- description: lf-web-intel — WHOIS, DNS, SSL, geoip, HTTP headers, redirects, user-agent, URL tools
-  name: LaminarForge API Web Intel API
+- baseURL: https://lf-web-intel.laminarforge.dev
+  baseurl_source: declared
+  description: LaminarForge Web Intel is a web intelligence and OSINT utility API. Look up WHOIS registration data for domains; resolve A, AAAA, MX, CNAME, NS, TXT, SPF and CAA DNS records; check SSL certificate det
+  name: LaminarForge Web Intel API
   slug: laminarforge-dev-web-intel-api
-artifact_total: 22
+artifact_total: 25
 asyncapis:
 - description: ''
   name: Laminarforge Dev Webhooks
   slug: laminarforge-dev-webhooks
 common:
+- group: commercial
+  href: https://artifacts.apis.io/laminarforge-dev/plans/laminarforge-dev-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/laminarforge-dev-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/laminarforge-dev/conventions/laminarforge-dev-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/laminarforge-dev-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/laminarforge-dev/conventions/laminarforge-dev-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/laminarforge-dev-conventions.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://laminarforge.dev/register
+- group: auth
+  title: ''
+  type: TrustCenter
+  url: https://laminarforge.dev/trust
+- group: other
+  title: ''
+  type: Eligibility
+  url: https://laminarforge.dev/eligibility
+- group: docs
+  title: ''
+  type: AIPreferences
+  url: https://laminarforge.dev/ai-preferences
+- group: commercial
+  title: ''
+  type: DataLicense
+  url: https://laminarforge.dev/data-license
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://laminarforge.dev/changelog
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://laminarforge.dev/status
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://laminarforge.dev/deprecation
+- group: auth
+  title: ''
+  type: Security
+  url: https://laminarforge.dev/security
+- group: design
+  title: ''
+  type: Webhooks
+  url: https://laminarforge.dev/webhooks
+- group: operate
+  title: ''
+  type: RoadMap
+  url: https://laminarforge.dev/roadmap
+- group: operate
+  title: ''
+  type: DeprecationSchedule
+  url: https://laminarforge.dev/deprecation-schedule
+- group: operate
+  title: ''
+  type: SLA
+  url: https://laminarforge.dev/sla.yml
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://laminarforge.dev/docs/developer-portal
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://laminarforge.dev/docs/api-reference
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://laminarforge.dev/docs/quickstart
+- group: auth
+  title: ''
+  type: Authentication
+  url: https://laminarforge.dev/docs/authentication
+- group: build
+  title: ''
+  type: SDK
+  url: https://laminarforge.dev/sdks
+- group: build
+  title: ''
+  type: SDK
+  url: https://laminarforge.dev/sdks/typescript
+- group: build
+  title: ''
+  type: SDK
+  url: https://laminarforge.dev/sdks/python
+- group: build
+  title: ''
+  type: SDK
+  url: https://laminarforge.dev/sdks/node
+- group: build
+  title: ''
+  type: CLI
+  url: https://laminarforge.dev/cli
+- group: start
+  title: ''
+  type: Console
+  url: https://laminarforge.dev/console
+- group: build
+  title: ''
+  type: Postman
+  url: https://laminarforge.dev/postman.json
+- group: agent
+  title: ''
+  type: AgentSkill
+  url: https://laminarforge.dev/docs/agent-skill
+- group: agent
+  title: ''
+  type: MCP
+  url: https://laminarforge.dev/.well-known/mcp.json
+- group: other
+  title: ''
+  type: AgentCard
+  url: https://laminarforge.dev/.well-known/agent.json
+- group: start
+  title: ''
+  type: OnboardingDescriptor
+  url: https://laminarforge.dev/docs/agent-onboarding.json
+- group: other
+  title: ''
+  type: DryRun
+  url: https://laminarforge.dev/docs/dry-run
+- group: other
+  title: ''
+  type: ApiCatalog
+  url: https://laminarforge.dev/.well-known/api-catalog
+- group: operate
+  title: ''
+  type: RateLimitSignal
+  url: https://laminarforge.dev/docs/rate-limits
+- group: other
+  title: ''
+  type: Reversibility
+  url: https://laminarforge.dev/reversibility.json
+- group: design
+  title: ''
+  type: Pagination
+  url: https://laminarforge.dev/docs/pagination
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://laminarforge.dev/compliance
+- group: auth
+  href: https://artifacts.apis.io/laminarforge-dev/security/laminarforge-dev-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/laminarforge-dev-vulnerability-disclosure.yml
+- group: auth
+  href: https://artifacts.apis.io/laminarforge-dev/security/laminarforge-dev-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/laminarforge-dev-trust-center.yml
+- group: auth
+  href: https://artifacts.apis.io/laminarforge-dev/security/laminarforge-dev-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/laminarforge-dev-vulnerability-disclosure.yml
 - group: design
   href: https://artifacts.apis.io/laminarforge-dev/json-ld/laminarforge-dev-context.jsonld
   title: ''
@@ -209,8 +403,28 @@ common:
   title: ''
   type: SignUp
   url: https://laminarforge.dev/signup
+- group: other
+  title: ''
+  type: APIsJSON
+  url: https://laminarforge.dev/apis.json
+- group: other
+  title: ''
+  type: APIsJSON
+  url: https://laminarforge.dev/apis.yml
+- group: other
+  title: ''
+  type: Overlay
+  url: https://laminarforge.dev/overlay.json
+- group: design
+  title: ''
+  type: Conformance
+  url: https://laminarforge.dev/conformance/declaration.json
+- group: design
+  title: ''
+  type: Vocabulary
+  url: https://laminarforge.dev/vocabulary.json
 created: '2026-11-05'
-description: LaminarForge provides a unified API marketplace offering over 175 production‑ready utility APIs across categories such as format conversion, validation, security, and web intelligence. Developers can access all services with a single API key under a pay‑per‑request pricing model. The platform aims to simplify integration by consolidating diverse functionalities into one endpoint, supporting rapid development and scaling.
+description: LaminarForge runs an API marketplace of production-ready utility APIs, each served from its own Cloudflare Worker, covering format conversion, text processing, validation, security, web intelligence and OSINT, business data, image utilities, agent tools and a headless VPS browser, plus a shared platform API for keys, usage, balance and pricing. Access is either a free API key (100 calls per day, onboarding at /v1/register) or anonymous x402 pay-per-call settled in USDC on Base, with no account. LaminarForge publishes its own APIs.json, per-worker and consolidated OpenAPI, an OpenAPI Overlay, a conformance declaration and a vocabulary.
 image: https://laminarforge.dev/images/og-image.jpg
 json_schemas:
 - name: X402PriceTable
@@ -222,41 +436,45 @@ jsonld:
   property_count: 23
   slug: laminarforge-dev-context
 layout: provider
-modified: '2026-11-05'
-name: LaminarForge API
+modified: '2026-12-06'
+name: LaminarForge
 nav: Providers
 network: true
-overview: 'LaminarForge API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Format Utils API, Platform API, Agent Tools API, and 8 more. Tagged areas include API Marketplace, Utilities, Developer Tools, Integration, and Cloud Services.
+overview: 'LaminarForge publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Format Utils API, Platform API, Agent Tools API, and 8 more. Tagged areas include API Marketplace, Utilities, Developer Tools, Integration, and Cloud Services.
 
 
-  The LaminarForge API catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
+  The LaminarForge catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  LaminarForge API''s developer surface includes authentication, getting-started guide, API reference, documentation, pricing, engineering blog, support, and 19 more developer resources.'
-random_paper: 23
+  LaminarForge''s developer surface includes signup flow, changelog, API reference, getting-started guide, authentication, SDKs, CLI, and 64 more developer resources.'
+plans:
+- name: LaminarForge Plans Pricing
+  plan_count: 6
+  slug: laminarforge-dev-plans-pricing
+random_paper: 11
 rules:
 - authorship: generated
-  effective_rule_count: 91
+  effective_rule_count: 98
   extends:
   - spectral:oas
-  name: LaminarForge API API Rules
-  rule_count: 50
+  name: LaminarForge API Rules
+  rule_count: 57
   severity_counts:
-    error: 41
+    error: 48
     hint: 0
-    info: 1
-    warn: 8
+    info: 3
+    warn: 6
   slug: laminarforge-dev-rules
 score:
-  band: developing
-  composite: 42.9
+  band: exemplar
+  composite: 75.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.36
+      contribution: 2.45
       facet: regulatory
       mean: 13.2
-      score: 15.6
+      score: 29.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -264,38 +482,38 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 43.21
+    base: 73.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.87
+    uncapped: 75.5
   coverage:
-    artifact_dirs: 26
-    catalog_earned: 54.2
-    catalog_earned_first_party: 0.0
-    catalog_gap: 60.9
+    artifact_dirs: 31
+    catalog_earned: 78.2
+    catalog_earned_first_party: 12.0
+    catalog_gap: 36.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 24.7
   facets:
-    access_clarity: 36.2
-    contract_governance: 22.0
-    contract_quality: 61.9
-    developer_ergonomics: 49.4
-    discoverability: 64.3
-    operational_transparency: 11.9
+    access_clarity: 80.9
+    contract_governance: 34.1
+    contract_quality: 72.0
+    developer_ergonomics: 94.8
+    discoverability: 78.6
+    operational_transparency: 66.7
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 42.9
+  previous_composite: 50.8
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 100.0
       total: 11
     mcp: derived
     skills: derived
@@ -304,22 +522,31 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 15.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 29.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/laminarforge-dev/laminarforge-dev-2026-12-08T223855.png
 security:
 - kind: authentication
-  name: LaminarForge API Authentication
+  name: LaminarForge Authentication
   slug: laminarforge-dev-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: LaminarForge API Domain Security
+  name: LaminarForge Domain Security
   slug: laminarforge-dev-domain-security
   summary_line: TLSv1.3
+- kind: vulnerability-disclosure
+  name: LaminarForge Vulnerability Disclosure
+  slug: laminarforge-dev-vulnerability-disclosure
+  summary_line: no policy recorded
+- kind: trust-center
+  name: LaminarForge Trust Center
+  slug: laminarforge-dev-trust-center
+  summary_line: SOC 2, GDPR
 skill_count: 4
 skills:
 - name: laminarforge-dev-calculate-business-days

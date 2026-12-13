@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 54.8
-  scored_at: '2026-11-28'
+  score: 54.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -252,6 +254,14 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.linkedmash.com/privacy
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://linkedmash.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.linkedmash.com/.well-known/agent-skills/index.json
 created: '2026-11-17'
 description: LinkedMash offers a platform that imports a user’s saved LinkedIn posts into a searchable library, allowing organization with labels and full‑text search. Users can export the library to Notion, Google Sheets, CSV or PDF and connect the data to AI agents such as Claude and ChatGPT. The service is used by creators, marketers, engineers and other professionals who need to manage and reuse LinkedIn content.
 image: https://www.linkedmash.com/assets/og-image.png
@@ -271,12 +281,12 @@ overview: 'LinkedMash publishes 1 API contract, indexed on the [APIs.io](https:/
   The LinkedMash catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  LinkedMash''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, support, engineering blog, and 27 more developer resources.'
+  LinkedMash''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, support, engineering blog, and 29 more developer resources.'
 plans:
 - name: LinkedMash Plans Pricing
   plan_count: 1
   slug: linkedmash-com-plans-pricing
-random_paper: 16
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 113
@@ -297,7 +307,7 @@ scopes:
   summary_line: 7 scopes · clientCredentials
 score:
   band: strong
-  composite: 55.4
+  composite: 55.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -312,22 +322,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 54.07
+    base: 53.81
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.36
+    uncapped: 55.1
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 26
     catalog_earned: 55.8
     catalog_earned_first_party: 8.0
     catalog_gap: 59.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 53.2
     contract_governance: 22.0
     contract_quality: 67.6
-    developer_ergonomics: 58.9
+    developer_ergonomics: 57.6
     discoverability: 83.9
     operational_transparency: 28.6
   needs_work:
@@ -353,12 +363,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/linkedmash-com/linkedmash-com-2026-12-08T224824.png
 security:
 - kind: authentication
   name: LinkedMash Authentication

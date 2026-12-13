@@ -4,9 +4,9 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Free · Open access
+  label: Freemium · Open access
   onboarding: open
-  pricing: free
+  pricing: freemium
   public: true
   source:
   - plans
@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.7
-  scored_at: '2026-11-28'
+  score: 27.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -111,19 +113,19 @@ apis:
   slug: aeso-poolparticipantlist-api
 - baseURL: https://apimgw.aeso.ca/public/poolprice-api/v1.1
   baseurl_source: declared
-  description: The Price API from AESO — 3 operation(s) for price.
-  name: AESO Price API
-  slug: aeso-price-api
-- baseURL: https://apimgw.aeso.ca/public/poolprice-api/v1.1
-  baseurl_source: declared
   description: The UnitCommitment API from AESO — 1 operation(s) for unitcommitment.
   name: AESO Unit Commitment API
   slug: aeso-unitcommitment-api
-- baseURL: http://ets.aeso.ca/ets_web/ip/Market/Reports
+- baseURL: https://apimgw.aeso.ca/public/assetlist-api
   baseurl_source: declared
-  description: The Asset List API from AESO — 1 operation(s) for asset list.
+  description: The Asset List API from AESO, for asset list.
   name: AESO Asset List API
   slug: aeso-asset-list-api
+- baseURL: https://apimgw.aeso.ca/public/poolprice-api
+  baseurl_source: declared
+  description: The Price API from AESO, for price.
+  name: AESO Price API
+  slug: aeso-price-api
 arazzos:
 - description: Resolve a pool participant into its fleet, read what those assets are generating right now, and pull their settlement-grade metered volumes.
   name: AESO asset drilldown
@@ -134,7 +136,7 @@ arazzos:
 - description: Reconstruct why Alberta's price cleared where it did — the offer stack, the units directed online, the outages that removed supply, and the resulting system marginal and pool prices.
   name: AESO price formation trace
   slug: aeso-price-formation
-artifact_total: 41
+artifact_total: 58
 collections:
 - collection_type: open
   name: Actual Forecast Report
@@ -180,9 +182,47 @@ collections:
   slug: open-aeso-unitcommitmentdata-api-v2
 common:
 - group: commercial
+  href: https://artifacts.apis.io/aeso/finops/aeso-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/aeso-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/aeso/plans/aeso-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/aeso-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/aeso/rules/aeso-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/aeso-rules.yml
+- group: design
+  href: https://artifacts.apis.io/aeso/json-ld/aeso-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/aeso-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/aeso/vocabulary/aeso-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/aeso-vocabulary.yml
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://www.aeso.ca/market/market-updates
+- group: other
+  href: https://artifacts.apis.io/aeso/hosts/aeso-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/aeso-hosts.yml
+- group: commercial
   title: ''
   type: Pricing
   url: https://developer-apim.aeso.ca/developer/products?api-version=2022-04-01-preview
+- group: company
+  title: ''
+  type: Website
+  url: https://www.aeso.ca/
 - group: other
   href: https://artifacts.apis.io/aeso/overlays/aeso-poolprice-api-v1-1-overlay.yaml
   title: ''
@@ -373,26 +413,11 @@ common:
   title: ''
   type: Examples
   url: examples/aeso-examples.yml
-- group: build
-  href: https://artifacts.apis.io/aeso/packages/aeso-packages.yml
-  title: ''
-  type: Packages
-  url: packages/aeso-packages.yml
 - group: start
   href: https://artifacts.apis.io/aeso/sandbox/aeso-sandbox.yml
   title: ''
   type: Sandbox
   url: sandbox/aeso-sandbox.yml
-- group: build
-  href: https://artifacts.apis.io/aeso/mcp/aeso-tool-crosswalk.yml
-  title: ''
-  type: ToolCrosswalk
-  url: mcp/aeso-tool-crosswalk.yml
-- group: agent
-  href: https://artifacts.apis.io/aeso/llms/aeso-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/aeso-llms.txt
 - group: agent
   href: https://artifacts.apis.io/aeso/skills/_index.yml
   title: ''
@@ -428,6 +453,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/aeso-data-license.yml
+coverage:
+  checked: '2026-12-07'
+  detail: Provider's developer portal only serves HTML pages without machine‑readable OpenAPI or other contract files.
+  evidence:
+  - status: 200
+    url: https://developer-apim.aeso.ca/apis
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-07-27'
 description: 'The Alberta Electric System Operator (AESO) is the independent, not-for-profit system and market operator for Alberta''s electricity system — a statutory body created under Alberta''s Electric Utilities Act that dispatches generation and operates the Alberta Interconnected Electric System twenty-four hours a day for roughly five million Albertans, plans the transmission system, administers grid connections, and runs Alberta''s energy-only wholesale market including price settlement and market rules. It sits in the middle of the value chain: it does not own generation, wires or retail customers, it clears the pool, publishes the Pool Price, and holds the market-wide operational data every generator, retailer and trader in Alberta depends on. Its API posture is unusually clean for the sector and is the exact opposite of a compliance story — there is no mandate on AESO at all. Alberta has no Consumer Data Right, no Green Button regulation (that is Ontario''s, by regulation, and
   Nova Scotia''s), and no consumer energy-data obligation of any kind, and AESO holds no retail customer usage or billing data, so the consumer-data half of this sector simply does not exist here. What AESO publishes voluntarily is a genuinely open market-data surface in two layers: the legacy Energy Trading System report servlets at ets.aeso.ca, which return real CSV and HTML market reports — current supply and demand, pool price, system marginal price, daily averages, outages — anonymously with no key, no account and no licence click-through; and a modern Azure API Management gateway at apimgw.aeso.ca fronting fourteen documented JSON APIs whose full reference, operations, schemas and OpenAPI export can be read anonymously from the public developer portal, and whose keys are issued self-serve — email confirmation, subscribe to the single "AESO Public API" product, keys generated instantly, no approval step. Authentication is a single API-KEY request header (or a subscription-key query
@@ -441,6 +474,57 @@ finops:
   slug: aeso-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/aeso.png
+json_schemas:
+- name: ActualForecastAILReport
+  property_count: 1
+  slug: aeso-actual-forecast-ailreport
+- name: AIESReportVO
+  property_count: 3
+  slug: aeso-aiesreport-vo
+- name: AssetListVO
+  property_count: 8
+  slug: aeso-asset-list-vo
+- name: CSDAssetGenerationReport
+  property_count: 3
+  slug: aeso-csdasset-generation-report
+- name: CSDSummaryDataVOv2
+  property_count: 16
+  slug: aeso-csdsummary-data-vov2
+- name: EnergyMeritOrderReport
+  property_count: 1
+  slug: aeso-energy-merit-order-report
+- name: InterchangeReport
+  property_count: 5
+  slug: aeso-interchange-report
+- name: LoadOutageVO
+  property_count: 1
+  slug: aeso-load-outage-vo
+- name: MarketPriceDemandDataReport
+  property_count: 1
+  slug: aeso-market-price-demand-data-report
+- name: MeteredVolumeReport
+  property_count: 2
+  slug: aeso-metered-volume-report
+- name: OperatingReserveOfferControlReport
+  property_count: 1
+  slug: aeso-operating-reserve-offer-control-report
+- name: OutagesReport
+  property_count: 1
+  slug: aeso-outages-report
+- name: PoolParticipantVO
+  property_count: 4
+  slug: aeso-pool-participant-vo
+- name: SystemMarginalPriceDataReport
+  property_count: 1
+  slug: aeso-system-marginal-price-data-report
+- name: UnitCommitmentDataV2Report
+  property_count: 1
+  slug: aeso-unit-commitment-data-v2-report
+jsonld:
+- class_count: 47
+  name: Aeso Context
+  property_count: 127
+  slug: aeso-context
 layout: provider
 modified: '2026-07-27'
 name: AESO
@@ -449,15 +533,18 @@ network: true
 overview: 'AESO publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including AIES Gen Capacity API, Csd API, Interchange API, and 11 more. Tagged areas include Energy, Canada, Alberta, Electricity, and Energy Markets.
 
 
-  The AESO catalog on APIs.io includes 1 Spectral governance ruleset.
+  The AESO catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AESO''s developer surface includes pricing, authentication, documentation, signup flow, support, engineering blog, API reference, and 46 more developer resources.'
+  AESO''s developer surface includes pricing, authentication, documentation, signup flow, support, engineering blog, API reference, and 51 more developer resources.'
 plans:
+- name: AESO Plans Pricing
+  plan_count: 8
+  slug: aeso-plans-pricing
 - name: AESO Plans
   plan_count: 1
   slug: aeso-plans
-random_paper: 8
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -473,7 +560,7 @@ rules:
   slug: aeso-rules
 score:
   band: developing
-  composite: 43.6
+  composite: 50.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -482,24 +569,24 @@ score:
       mean: 13.2
       score: 22.1
       weight: 0.15
-    base: 42.31
+    base: 48.77
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.64
+    uncapped: 50.1
   coverage:
-    artifact_dirs: 37
-    catalog_earned: 52.5
-    catalog_earned_first_party: 8.0
-    catalog_gap: 62.5
+    artifact_dirs: 43
+    catalog_earned: 77.8
+    catalog_earned_first_party: 12.0
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 6.5
   facets:
-    access_clarity: 63.8
-    contract_governance: 18.2
-    contract_quality: 17.7
-    developer_ergonomics: 66.1
+    access_clarity: 72.3
+    contract_governance: 22.0
+    contract_quality: 32.5
+    developer_ergonomics: 64.5
     discoverability: 78.6
-    operational_transparency: 14.3
+    operational_transparency: 21.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -524,9 +611,9 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 22.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

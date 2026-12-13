@@ -11,6 +11,6 @@ layout: provider
 name: kupler
 nav: Providers
 network: true
-random_paper: 9
+random_paper: 15
 slug: kupler
 ---

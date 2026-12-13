@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 35.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 59
   human_in_the_loop: 6
@@ -60,85 +62,314 @@ apis:
   baseurl_source: declared
   description: The admin API from lumify-ai — 57 operation(s) for admin.
   name: lumify-ai Admin API
+  phrasing_intents:
+  - id: admin_users_admin_users_get
+    intent: List admin users
+    question: Who are the users in my admin account?
+  - id: admin_user_detail_admin_users__user_id__detail_get
+    intent: Get an admin user's details
+    question: What role and status does a particular admin user have?
+  - id: admin_user_revoke_sessions_admin_users__user_id__revoke_sessions_post
+    intent: Revoke an admin user's sessions
+    question: How do I force an admin user to log out everywhere?
+  - id: admin_user_password_reset_admin_users__user_id__password_reset_post
+    intent: Send an admin user a password reset email
+    question: Can I send a password reset email to an admin user regardless of their status?
+  - id: admin_user_resend_verification_admin_users__user_id__resend_verification_post
+    intent: Resend an admin user's signup verification email
+    question: Can I resend the verification email to an admin user who never got it?
+  - id: admin_user_delete_admin_users__user_id__delete_post
+    intent: Permanently delete an admin user
+    question: How do I permanently delete an admin user and their API keys?
+  - id: admin_user_staff_role_admin_users__user_id__staff_role_post
+    intent: Set an admin user's staff access tier
+    question: Can I give an admin user full staff access or revoke it?
+  - id: admin_user_rate_limit_admin_users__user_id__rate_limit_post
+    intent: Override an admin user's rate limit
+    question: Can I raise or clear the rate limit for an admin user?
+  phrasing_ops: 57
   slug: lumify-ai-admin-api
 - baseURL: https://lumify.ai
   baseurl_source: declared
   description: 'Programmatic onboarding: key provisioning and credit balance.'
   name: lumify-ai Agent API
+  phrasing_intents:
+  - id: get_keys_api_agent_keys_get
+    intent: List my agent API keys
+    question: Which API keys have I issued for my agent?
+  - id: create_key_api_agent_keys_post
+    intent: Create an agent API key
+    question: How do I generate a new API key for my agent?
+  - id: delete_key_api_agent_keys__key_id__delete
+    intent: Revoke an agent API key
+    question: How do I revoke an agent API key I no longer trust?
+  - id: get_credits_api_agent_credits_get
+    intent: Check my agent credit balance
+    question: How many credits does my agent have left?
+  - id: get_credit_packs_api_agent_credit_packs_get
+    intent: List purchasable credit packs
+    question: Which credit packs can I buy for my agent?
+  - id: topup_credits_api_agent_credits_topup_post
+    intent: Buy a credit pack for my agent
+    question: How do I buy more credits for my agent?
+  phrasing_ops: 6
   slug: lumify-ai-agent-api
 - baseURL: https://lumify.ai
   baseurl_source: declared
   description: The app API from lumify-ai — 22 operation(s) for app.
   name: lumify-ai App API
+  phrasing_intents:
+  - id: dashboard_dashboard_get
+    intent: Open the Lumify dashboard
+    question: Where is my Lumify dashboard?
+  - id: account_page_account_get
+    intent: Open my account page
+    question: How do I see my account details?
+  - id: account_profile_update_account_profile_post
+    intent: Update my account name
+    question: How do I change my first and last name?
+  - id: account_organization_update_account_organization_post
+    intent: Update my organization name
+    question: How do I change the name of my organization?
+  - id: account_password_change_account_password_post
+    intent: Change my account password
+    question: How do I change my Lumify password?
+  - id: api_keys_page_api_keys_get
+    intent: List my API keys
+    question: Which API keys have I created?
+  - id: api_key_create_api_keys_post
+    intent: Create an API key
+    question: How do I generate a new API key?
+  - id: api_key_reveal_api_keys__key_id__reveal_get
+    intent: Reveal an API key
+    question: How do I see the actual value of an API key?
+  phrasing_ops: 23
   slug: lumify-ai-app-api
 - baseURL: https://lumify.ai
   baseurl_source: declared
   description: The auth API from lumify-ai — 7 operation(s) for auth.
   name: lumify-ai Auth API
+  phrasing_intents:
+  - id: login_page_login_get
+    intent: Open the login page
+    question: Where do I sign in to my Lumify account?
+  - id: login_submit_login_post
+    intent: Sign in to my account
+    question: How do I log in to Lumify with my email and password?
+  - id: logout_logout_get
+    intent: Sign out of my account
+    question: How do I log myself out of Lumify?
+  - id: register_page_register_get
+    intent: Open the registration page
+    question: How do I sign up for a Lumify account?
+  - id: register_submit_register_post
+    intent: Register a new account
+    question: How do I create a Lumify account with my name and email?
+  - id: forgot_password_page_forgot_password_get
+    intent: Open the forgot password page
+    question: What do I do if I forget my Lumify password?
+  - id: forgot_password_submit_forgot_password_post
+    intent: Request a password reset email
+    question: How do I get a reset link sent to my email?
+  - id: reset_password_page_reset_password_get
+    intent: Open the reset password page
+    question: How do I change my password after receiving a reset link?
+  phrasing_ops: 11
   slug: lumify-ai-auth-api
 - baseURL: https://lumify.ai
   baseurl_source: declared
   description: Schedules, live scores, odds, splits, and bet intelligence.
   name: lumify-ai Events API
+  phrasing_intents:
+  - id: list_events_v1_events_get
+    intent: List sports events
+    question: Which NFL games are scheduled for today?
+  - id: get_event_v1_events__event_id__get
+    intent: Get a single event
+    question: What are the participants and status of one event?
+  - id: batch_get_events_v1_events_batch_post
+    intent: Fetch several events in one call
+    question: Can I fetch full details for a list of events in a single request?
+  - id: query_events_v1_query_post
+    intent: Search events with natural language
+    question: How do I find live games today with a natural-language query?
+  - id: get_event_score_v1_events__event_id__score_get
+    intent: Get an event's live score
+    question: What is the current score of a game?
+  - id: list_intelligence_ev_v1_intelligence_ev_get
+    intent: List main-line EV opportunities
+    question: Which main-line bets have the highest expected value for a sport?
+  - id: list_intelligence_forecasts_v1_intelligence_forecasts_get
+    intent: List forecasted wagers
+    question: What player props or main-line wagers are forecasted for a date?
+  - id: get_event_intelligence_v1_events__event_id__intelligence_get
+    intent: Get bet intelligence for an event
+    question: What signals and narratives support the betting lines for an event?
+  phrasing_ops: 23
   slug: lumify-ai-events-api
 - baseURL: https://lumify.ai
   baseurl_source: declared
   description: The grade API from lumify-ai — 1 operation(s) for grade.
   name: lumify-ai Grade API
+  phrasing_intents:
+  - id: grade_slip_route_v1_grade_slip_post
+    intent: Grade a player-prop or game-market bet slip
+    question: How do I grade a player prop or game market bet slip?
+  phrasing_ops: 1
   slug: lumify-ai-grade-api
 - baseURL: https://lumify.ai
   baseurl_source: declared
   conformant_ops: 0
   description: Service health checks.
   name: lumify-ai Health API
+  phrasing_intents:
+  - id: health_v1_health_get
+    intent: Check the service health
+    question: Is the Lumify AI service up and responding?
+  phrasing_ops: 1
   slug: lumify-ai-health-api
 - baseURL: https://lumify.ai
   baseurl_source: declared
   description: Model Context Protocol server endpoint for AI agents.
   name: lumify-ai MCP API
+  phrasing_intents:
+  - id: mcp_rpc_mcp_post
+    intent: Send an MCP JSON-RPC request over HTTP
+    question: How do I call the MCP JSON-RPC endpoint over HTTP?
+  phrasing_ops: 1
   slug: lumify-ai-mcp-api
 - baseURL: https://lumify.ai
   baseurl_source: declared
   description: The oauth API from lumify-ai — 2 operation(s) for oauth.
   name: lumify-ai OAuth API
+  phrasing_intents:
+  - id: github_oauth_start_oauth_github_start_get
+    intent: Start GitHub star verification
+    question: How do I begin the GitHub star verification flow?
+  - id: github_oauth_callback_oauth_github_callback_get
+    intent: Finish GitHub star verification and grant reward
+    question: How do I finish GitHub star verification and get the reward?
+  phrasing_ops: 2
   slug: lumify-ai-oauth-api
 - baseURL: https://lumify.ai
   baseurl_source: declared
   description: Player profiles and participation history.
   name: lumify-ai Players API
+  phrasing_intents:
+  - id: list_players_v1_players_get
+    intent: List players
+    question: Which tennis players are ranked in ATP or WTA?
+  - id: get_player_v1_players__player_id__get
+    intent: Get a player
+    question: What are the details of one player?
+  - id: get_player_events_v1_players__player_id__events_get
+    intent: List a player's events
+    question: What events has a player competed in?
+  phrasing_ops: 3
   slug: lumify-ai-players-api
 - baseURL: https://lumify.ai
   baseurl_source: declared
   description: The public API from lumify-ai — 42 operation(s) for public.
   name: lumify-ai Public API
+  phrasing_intents:
+  - id: home__get
+    intent: Open the Lumify AI home page
+    question: Where is the Lumify AI landing page?
+  - id: pricing_pricing_get
+    intent: View Lumify AI pricing
+    question: How much does Lumify AI cost?
+  - id: docs_quickstart_quickstart_get
+    intent: Get the Lumify AI quick start guide
+    question: How do I get started with Lumify AI?
+  - id: docs_docs_get
+    intent: Open the Lumify AI documentation index
+    question: Where is the main Lumify AI documentation page?
+  - id: docs_guides_docs_guides_get
+    intent: Open the Lumify AI guides
+    question: Where are the Lumify AI guides?
+  - id: docs_ai_docs_ai_get
+    intent: Open the Lumify AI concepts page
+    question: What does the Lumify AI concepts page explain?
+  - id: docs_cheat_sheet_docs_cheat_sheet_get
+    intent: Open the Lumify AI cheat sheet
+    question: Where is the Lumify AI cheat sheet?
+  - id: docs_glossary_docs_glossary_get
+    intent: Open the Lumify AI glossary
+    question: What do the terms on the Lumify glossary mean?
+  phrasing_ops: 43
   slug: lumify-ai-public-api
 - baseURL: https://lumify.ai
   baseurl_source: declared
   description: The resolve API from lumify-ai — 3 operation(s) for resolve.
   name: lumify-ai Resolve API
+  phrasing_intents:
+  - id: resolve_player_route_v1_resolve_player_post
+    intent: Resolve a messy player name to a player id
+    question: How do I turn a messy player name like J. Chase into a player id?
+  - id: resolve_team_route_v1_resolve_team_post
+    intent: Resolve a messy team name to a team id
+    question: How do I turn a team nickname like Niners into a team id?
+  - id: resolve_event_route_v1_resolve_event_post
+    intent: Resolve an event from a player or team clue
+    question: How do I find an event id from a player or team and a date window?
+  phrasing_ops: 3
   slug: lumify-ai-resolve-api
 - baseURL: https://lumify.ai
   baseurl_source: declared
   description: Supported sports, leagues, and season calendars.
   name: lumify-ai Sports API
+  phrasing_intents:
+  - id: list_sports_v1_sports_get
+    intent: List sports
+    question: Which sports are available?
+  - id: list_seasons_v1_seasons_get
+    intent: List seasons for a sport
+    question: What seasons exist for a given sport?
+  phrasing_ops: 2
   slug: lumify-ai-sports-api
 - baseURL: https://lumify.ai
   baseurl_source: declared
   description: First-class team resources.
   name: lumify-ai Teams API
+  phrasing_intents:
+  - id: list_teams_v1_teams_get
+    intent: List sports teams
+    question: Which NBA teams are in the Eastern Conference?
+  - id: get_team_v1_teams__team_id__get
+    intent: Get a team
+    question: How do I look up one team by ID?
+  phrasing_ops: 2
   slug: lumify-ai-teams-api
 - baseURL: https://lumify.ai
   baseurl_source: declared
   description: The trial API from lumify-ai — 1 operation(s) for trial.
   name: lumify-ai Trial API
+  phrasing_intents:
+  - id: create_trial_key_v1_trial_key_post
+    intent: Get an instant trial API key
+    question: How do I get a free trial API key without signing up?
+  phrasing_ops: 1
   slug: lumify-ai-trial-api
 - baseURL: https://lumify.ai
   baseurl_source: declared
   description: The webhooks API from lumify-ai — 2 operation(s) for webhooks.
   name: lumify-ai Webhooks API
+  phrasing_intents:
+  - id: stripe_webhook_api_webhooks_stripe_post
+    intent: Receive Stripe webhook events
+    question: How does Lumify receive Stripe payment events over webhook?
+  - id: gcp_job_alert_api_webhooks_gcp_job_alert_post
+    intent: Send GCP job alert webhooks
+    question: How do I push GCP job completion alerts to Lumify?
+  phrasing_ops: 2
   slug: lumify-ai-webhooks-api
 artifact_total: 65
 common:
+- group: other
+  href: https://artifacts.apis.io/lumify-ai/capabilities/lumify-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/lumify-ai-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/lumify-ai/agentic-access/lumify-ai-agentic-access.yml
   title: ''
@@ -317,6 +548,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/lumify-ai-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/lumifyai/sports-intelligence-skills
 created: '2026-10-30'
 description: Lumify AI provides a real-time sports intelligence API designed for autonomous AI agents. It delivers live scores, schedules, multi‑book odds, and explainable betting intelligence across major leagues such as NFL, NBA, MLB, NHL, and more. The platform offers REST and MCP endpoints, free credits for developers, and tools for seamless integration into autonomous decision‑making systems.
 finops:
@@ -454,12 +689,12 @@ overview: 'lumify-ai publishes 1 API contract, indexed on the [APIs.io](https://
   The lumify-ai catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  lumify-ai''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, pricing, and 32 more developer resources.'
+  lumify-ai''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, pricing, and 34 more developer resources.'
 plans:
 - name: lumify-ai Plans Pricing
   plan_count: 4
   slug: lumify-ai-plans-pricing
-random_paper: 25
+random_paper: 13
 rate_limits:
 - limit_count: 5
   name: lumify-ai Rate Limits
@@ -479,7 +714,7 @@ rules:
   slug: lumify-ai-rules
 score:
   band: strong
-  composite: 63.4
+  composite: 63.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -494,22 +729,22 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 61.04
+    base: 60.82
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.41
+    uncapped: 63.19
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 38
     catalog_earned: 86.8
     catalog_earned_first_party: 24.0
     catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 76.6
     contract_governance: 22.0
     contract_quality: 69.1
-    developer_ergonomics: 49.4
+    developer_ergonomics: 48.3
     discoverability: 85.0
     operational_transparency: 57.1
   previous_composite: 63.4
@@ -529,8 +764,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -18,10 +18,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 54.6
-  scored_at: '2026-11-28'
+  score: 53.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 93
   human_in_the_loop: 1
@@ -1381,6 +1383,18 @@ common:
   title: ''
   type: DataLicense
   url: data-license/getresponse-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/getresponse/public-api-agent-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.getresponse.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://getresponse.com/.well-known/agent-skills/index.json
 created: '2026-05-11'
 description: GetResponse is an all-in-one marketing platform for email marketing, marketing automation, landing pages, websites, webinars, SMS, web push, ecommerce and content monetization, used by small businesses, marketers and enterprises. The GetResponse API v3 is a JSON REST API authenticated with an X-Auth-Token header carrying an API key prefixed with "api-key ", or with OAuth 2.0. The provider publishes a machine-readable OpenAPI 3.0.0 describing 220 operations across 141 paths and 42 product areas — contacts, campaigns, newsletters, autoresponders, transactional email, SMS, forms and popups, landing pages, websites, webinars, workflows, imports, suppressions and a full ecommerce tree of shops, products, variants, categories, carts, orders and taxes. The spec is discoverable through an RFC 9727 API catalog at /.well-known/api-catalog, and GetResponse also publishes an llms.txt and its own Agent Skill for the public API. Enterprise customers run on the separate GetResponse MAX platform,
   which requires an additional X-Domain header.
@@ -1404,7 +1418,7 @@ overview: 'GetResponse publishes 50 API contracts, indexed on the [APIs.io](http
   The GetResponse catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  GetResponse''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 40 more developer resources.'
+  GetResponse''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 43 more developer resources.'
 plans:
 - name: GetResponse Plans Pricing
   plan_count: 4
@@ -1412,7 +1426,7 @@ plans:
 - name: GetResponse Price Estimates
   plan_count: 0
   slug: getresponse-price-estimates
-random_paper: 3
+random_paper: 23
 rate_limits:
 - limit_count: 3
   name: GetResponse Rate Limits
@@ -1437,7 +1451,7 @@ scopes:
   summary_line: 1 scope · implicit/authorizationCode/clientCredentials
 score:
   band: exemplar
-  composite: 74.7
+  composite: 74.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1452,9 +1466,9 @@ score:
       mean: 7.06
       score: 50.0
       weight: 0.1
-    base: 67.71
+    base: 67.35
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 74.69
+    uncapped: 74.33
   coverage:
     artifact_dirs: 40
     catalog_earned: 71.5
@@ -1462,12 +1476,12 @@ score:
     catalog_gap: 43.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.4
   facets:
     access_clarity: 89.4
     contract_governance: 18.2
     contract_quality: 65.4
-    developer_ergonomics: 76.2
+    developer_ergonomics: 74.4
     discoverability: 89.3
     operational_transparency: 54.8
   jurisdiction:
@@ -1496,8 +1510,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 38.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

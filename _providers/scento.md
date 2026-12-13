@@ -1,88 +1,146 @@
 ---
 access_model:
-  confidence: low
-  label: Unknown
+  confidence: high
+  label: Free
   onboarding: unknown
-  pricing: unknown
+  pricing: free
   public: false
   source:
+  - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-native
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: self
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: true
-    dry_run_mode: na
+    dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
-    idempotency: na
-    markdown_negotiation: true
-    mcp_server: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: documented
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
-    rate_limit_signal: false
-    reversibility_documented: na
+    rate_limit_signal: documented
+    reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 62.4
-  scored_at: '2026-11-28'
+  score: 61.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Scento Compendium API Agentic Access
+  name: Scento Perfume API Agentic Access
   operation_count: 5
   slug: scento-agentic-access
   summary_line: 5 operations
-api_count: 2
+api_count: 3
 apis:
+- baseURL: https://www.scento.com/api/perfume/v1
+  baseurl_source: declared
+  description: Free, read-only perfume and fragrance API from Scento with no key and no account. Search the perfume database, read a perfume's notes, scent family and profile, find scent neighbours and contrasts, lo
+  name: Scento Perfume API
+  slug: scento-perfume-api
+- baseURL: https://www.scento.com/api
+  baseurl_source: declared
+  description: Agent checkout for Scento perfumes. An agent builds a bag as a checkout session using the Universal Commerce Protocol (UCP) or the Agentic Commerce Protocol (ACP), then either hands the buyer to Scent
+  name: Scento Agent Checkout API
+  slug: scento-agent-checkout-api
+- description: Remote, read-only Model Context Protocol server exposing the same perfume answers as the Scento Perfume API as tools, with no authentication. Server card published at /.well-known/mcp.json.
+  name: Scento Perfume MCP Server
+  slug: scento-perfume-mcp-server
 - baseURL: https://www.scento.com/api/compendium/v1
   baseurl_source: declared
-  description: The Contrast API from Scento Compendium API — 1 operation(s) for contrast.
-  name: Scento Compendium API Contrast API
+  description: The Contrast API from Scento Perfume API, for contrast.
+  name: Scento Perfume API Contrast API
   slug: scento-contrast-api
-- baseURL: https://www.scento.com/api/compendium/v1
-  baseurl_source: declared
-  description: The Perfume portrait API from Scento Compendium API — 1 operation(s) for perfume portrait.
-  name: Scento Compendium API Perfume portrait API
-  slug: scento-perfume-portrait-api
-- baseURL: https://www.scento.com/api/compendium/v1
-  baseurl_source: declared
-  description: The Scent neighbours API from Scento Compendium API — 1 operation(s) for scent neighbours.
-  name: Scento Compendium API Scent neighbours API
-  slug: scento-scent-neighbours-api
-- baseURL: https://www.scento.com/api/compendium/v1
-  baseurl_source: declared
-  description: The Search the Compendium API from Scento Compendium API — 2 operation(s) for search the compendium.
-  name: Scento Compendium API Search the Compendium API
-  slug: scento-search-the-compendium-api
 - baseURL: https://www.scento.com
   baseurl_source: declared
   description: 'Perfume and fragrance API route: get a perfume''s notes and profile. Same answer as the MCP tool `perfume-portrait`.'
-  name: Scento Compendium API Get a perfume's notes and profile API
+  name: Scento Perfume API Get a perfume's notes and profile API
   slug: scento-get-a-perfume-s-notes-and-profile-api
+- baseURL: https://www.scento.com/api/compendium/v1
+  baseurl_source: declared
+  description: The Perfume portrait API from Scento Perfume API, for perfume portrait.
+  name: Scento Perfume API Perfume portrait API
+  slug: scento-perfume-portrait-api
+- baseURL: https://www.scento.com/api/compendium/v1
+  baseurl_source: declared
+  description: The Scent neighbours API from Scento Perfume API, for scent neighbours.
+  name: Scento Perfume API Scent neighbours API
+  slug: scento-scent-neighbours-api
 - baseURL: https://www.scento.com
   baseurl_source: declared
   description: 'Perfume and fragrance API route: search perfumes, houses and notes. Same answer as the MCP tool `perfume-search`.'
-  name: Scento Compendium API Search perfumes, houses and notes API
+  name: Scento Perfume API Search perfumes, houses and notes API
   slug: scento-search-perfumes-houses-and-notes-api
-artifact_total: 13
+- baseURL: https://www.scento.com/api/compendium/v1
+  baseurl_source: declared
+  description: The Search the Compendium API from Scento Perfume API, for search the compendium.
+  name: Scento Perfume API Search the Compendium API
+  slug: scento-search-the-compendium-api
+artifact_total: 21
 common:
+- group: other
+  href: https://artifacts.apis.io/scento/capabilities/scento-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/scento-capability-edges.yml
+- group: commercial
+  href: https://artifacts.apis.io/scento/plans/scento-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/scento-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/scento/json-ld/scento-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/scento-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/scento/conventions/scento-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/scento-conventions.yml
+- group: build
+  href: https://artifacts.apis.io/scento/mcp/scento-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/scento-tool-crosswalk.yml
+- group: agent
+  href: https://artifacts.apis.io/scento/mcp/scento-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/scento-mcp.yml
+- group: build
+  href: https://artifacts.apis.io/scento/packages/scento-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/scento-packages.yml
+- group: build
+  href: https://artifacts.apis.io/scento/packages/scento-packages.yml
+  title: ''
+  type: Packages
+  url: packages/scento-packages.yml
 - group: agent
   href: https://artifacts.apis.io/scento/skills/_index.yml
   title: ''
@@ -253,42 +311,70 @@ common:
   title: ''
   type: DataLicense
   url: data-license/scento-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://scento.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.scento.com/.well-known/agent-skills/index.json
 created: '2026-10-20'
-description: Europe's leading online perfume retailer for authentic designer and niche fragrances — 1,000+ scents sourced from a 200‑brand roster, offered as 2 ml, 5 ml, 8 ml decant vials and 30 ml bottles, hand‑decanted from original bottles, serving 27 European markets with tracked shipping to 26 EU countries. Founded in 2024, Scento International LTD operates from Paris, France, providing a curated fragrance experience and a subscription‑style sampling model.
+description: Scento is a Paris-based online perfume retailer (Scento International LTD) selling authentic designer and niche fragrances as hand-decanted 2 ml, 5 ml and 8 ml vials and 30 ml bottles across Europe. It publishes the Scento Perfume API, a free, keyless, read-only perfume and fragrance database API (notes, scent families, similar perfumes, raw materials and houses) described by OpenAPI 3.1 and mirrored by a remote MCP server, plus an agent checkout that supports UCP, ACP and the Machine Payments Protocol.
 image: https://www.scento.com/images/scento-luxury-niche-perfume-decants.webp
 json_schemas:
 - name: Folio
   property_count: 0
   slug: scento-folio
+- name: PaidOrder
+  property_count: 4
+  slug: scento-paid-order
+jsonld:
+- class_count: 4
+  name: Scento Context
+  property_count: 15
+  slug: scento-context
 layout: provider
-modified: '2026-10-20'
-name: Scento Compendium API
+mcp_servers:
+- description: Remote MCP server at www.scento.com; 12 tools listed.
+  name: Scento Perfume MCP Server
+  slug: scento-perfume-mcp-server
+modified: '2026-12-03'
+name: Scento Perfume API
 nav: Providers
 network: true
-overview: 'Scento Compendium API publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Contrast API, Perfume portrait API, Scent neighbours API, and 3 more. Tagged areas include Company, E-Commerce, Fragrance, and Decant.
+overview: 'Scento Perfume API publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Scento Perfume API, Scento Agent Checkout API, Contrast API, and 6 more. Tagged areas include Company, E-Commerce, Fragrance, and Decant.
 
 
-  The Scento Compendium API catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Scento Perfume API catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Scento Compendium API''s developer surface includes authentication, API reference, support, engineering blog, documentation, and 31 more developer resources.'
-random_paper: 2
+  Scento Perfume API''s developer surface includes authentication, API reference, support, engineering blog, documentation, and 41 more developer resources.'
+plans:
+- name: Scento Perfume API Plans Pricing
+  plan_count: 1
+  slug: scento-plans-pricing
+random_paper: 8
+rate_limits:
+- limit_count: 0
+  name: Scento Perfume API Rate Limits
+  slug: scento-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 101
+  effective_rule_count: 109
   extends:
   - spectral:oas
-  name: Scento Compendium API API Rules
-  rule_count: 60
+  name: Scento Perfume API API Rules
+  rule_count: 68
   severity_counts:
-    error: 53
+    error: 62
     hint: 0
-    info: 6
-    warn: 1
+    info: 1
+    warn: 5
   slug: scento-rules
 score:
   band: developing
-  composite: 49.1
+  composite: 50.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -297,31 +383,45 @@ score:
       mean: 15.1
       score: 30.4
       weight: 0.15
-    base: 46.77
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.22
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.06
+    uncapped: 50.81
   coverage:
-    artifact_dirs: 29
-    catalog_earned: 43.2
-    catalog_earned_first_party: 0.0
-    catalog_gap: 56.9
-    catalog_max: 100.0
+    artifact_dirs: 35
+    catalog_earned: 62.2
+    catalog_earned_first_party: 8.0
+    catalog_gap: 52.9
+    catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.7
   facets:
-    access_clarity: 65.2
+    access_clarity: 59.6
     contract_governance: 22.0
-    contract_quality: 55.0
-    developer_ergonomics: 42.1
-    discoverability: 76.8
+    contract_quality: 61.9
+    developer_ergonomics: 48.1
+    discoverability: 83.3
     operational_transparency: 9.5
+  jurisdiction:
+    basis: provider tags (build_countries.py / build_regions.py)
+    countries:
+    - france
+    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+    regions:
+    - europe
+    - france-iberia
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 49.1
+  previous_composite: 53.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -329,8 +429,8 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 6
-    mcp: derived
+      total: 8
+    mcp: first-party
     skills: unknown
   regulatory:
     applies: true
@@ -338,25 +438,24 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
-    reason: read_only
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/scento/scento-2026-11-03T142811.png
 security:
 - kind: authentication
-  name: Scento Compendium API Authentication
+  name: Scento Perfume API Authentication
   slug: scento-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Scento Compendium API Domain Security
+  name: Scento Perfume API Domain Security
   slug: scento-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Scento Compendium API Vulnerability Disclosure
+  name: Scento Perfume API Vulnerability Disclosure
   slug: scento-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

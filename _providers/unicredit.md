@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,16 +43,13 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 19.4
-  scored_at: '2026-11-28'
-api_count: 2
+  scored_at: '2026-12-12'
+api_count: 1
 apis:
-- description: Public API catalog for UniCredit developers
-  name: UniCredit API
-  slug: unicredit-api
 - description: The Hydrogen API from UniCredit — 2 operation(s) for hydrogen.
   name: UniCredit Hydrogen API
   slug: unicredit-hydrogen-api
-artifact_total: 8
+artifact_total: 7
 common:
 - group: agent
   href: https://artifacts.apis.io/unicredit/llms/unicredit-llms.txt
@@ -150,14 +149,14 @@ modified: '2026-10-14'
 name: UniCredit
 nav: Providers
 network: true
-overview: 'UniCredit is listed with 2 APIs on the [APIs.io](https://apis.io/) network, including Hydrogen API, and 1 more. Tagged areas include Company, Banking, Financial Services, Europe, and Corporate Banking.
+overview: 'UniCredit is listed with 1 API on the [APIs.io](https://apis.io/) network: Hydrogen API. Tagged areas include Company, Banking, Financial Services, Europe, and Corporate Banking.
 
 
   The UniCredit catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   UniCredit''s developer surface includes authentication, getting-started guide, documentation, and 12 more developer resources.'
-random_paper: 5
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -173,7 +172,7 @@ rules:
   slug: unicredit-rules
 score:
   band: emerging
-  composite: 24.7
+  composite: 22.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -182,9 +181,9 @@ score:
       mean: 20.4
       score: 11.8
       weight: 0.15
-    base: 25.99
+    base: 23.85
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 24.7
+    uncapped: 22.56
   coverage:
     artifact_dirs: 18
     catalog_earned: 49.8
@@ -192,12 +191,12 @@ score:
     catalog_gap: 50.3
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.1
   facets:
     access_clarity: 26.1
     contract_governance: 22.0
-    contract_quality: 21.6
-    developer_ergonomics: 33.3
+    contract_quality: 22.0
+    developer_ergonomics: 22.1
     discoverability: 60.7
     operational_transparency: 0.0
   jurisdiction:
@@ -220,8 +219,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 11.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

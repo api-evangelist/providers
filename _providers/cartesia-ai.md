@@ -16,17 +16,19 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: verified
     idempotency: false
@@ -36,16 +38,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.6
-  scored_at: '2026-11-28'
+  score: 52.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 49
   human_in_the_loop: 0
@@ -165,11 +168,14 @@ apis:
   description: The STT API from Cartesia — 1 operation(s) for stt.
   name: Cartesia STT API
   slug: cartesia-ai-stt-api
-artifact_total: 54
+artifact_total: 82
 asyncapis:
 - description: 'AsyncAPI 2.6 description of Cartesia''s **documented public WebSocket API**. Unlike most providers in this catalog, Cartesia publishes a real, bidirectional WebSocket protocol - not Server-Sent Events '
   name: Cartesia Realtime WebSocket API (TTS + STT)
   slug: cartesia-ai-asyncapi
+- description: ''
+  name: Cartesia Ai Webhooks
+  slug: cartesia-ai-webhooks
 collections:
 - collection_type: open
   name: Cartesia Agents API
@@ -241,6 +247,131 @@ collections:
   name: Cartesia API
   slug: open-cartesia
 common:
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.cartesia.ai/legal/terms
+- group: design
+  href: https://artifacts.apis.io/cartesia-ai/rules/cartesia-ai-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/cartesia-ai-rules.yml
+- group: design
+  href: https://artifacts.apis.io/cartesia-ai/rules/cartesia-ai-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/cartesia-ai-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/cartesia-ai/json-ld/cartesia-ai-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/cartesia-ai-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/cartesia-ai/vocabulary/cartesia-ai-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/cartesia-ai-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/cartesia-ai/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/cartesia-ai/asyncapi/cartesia-ai-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/cartesia-ai-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/cartesia-ai/data-model/cartesia-ai-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/cartesia-ai-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/cartesia-ai/changelog/cartesia-ai-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/cartesia-ai-changelog.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://trust.cartesia.ai
+- group: design
+  href: https://artifacts.apis.io/cartesia-ai/errors/cartesia-ai-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/cartesia-ai-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/cartesia-ai/conformance/cartesia-ai-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/cartesia-ai-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/cartesia-ai/llms/cartesia-ai-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/cartesia-ai-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/cartesia-ai/mcp/cartesia-ai-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/cartesia-ai-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/cartesia-ai/well-known/cartesia-ai-www-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/cartesia-ai-www-security.txt
+- group: auth
+  href: https://artifacts.apis.io/cartesia-ai/well-known/cartesia-ai-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/cartesia-ai-security.txt
+- group: agent
+  href: https://artifacts.apis.io/cartesia-ai/well-known/cartesia-ai-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/cartesia-ai-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/cartesia-ai/hosts/cartesia-ai-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/cartesia-ai-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/cartesia-ai/integrations/cartesia-ai-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/cartesia-ai-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/cartesia-ai/vendors/cartesia-ai-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/cartesia-ai-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/cartesia-ai/packages/cartesia-ai-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/cartesia-ai-packages.yml
+- group: build
+  href: https://artifacts.apis.io/cartesia-ai/packages/cartesia-ai-packages.yml
+  title: ''
+  type: Packages
+  url: packages/cartesia-ai-packages.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.cartesia.ai/
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://docs.cartesia.ai/changelog/2026
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.cartesia.ai/get-started/realtime-text-to-speech-quickstart
+- group: auth
+  href: https://artifacts.apis.io/cartesia-ai/security/cartesia-ai-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/cartesia-ai-vulnerability-disclosure.yml
 - group: other
   href: https://artifacts.apis.io/cartesia-ai/capabilities/cartesia-ai-capability-edges.yml
   title: ''
@@ -302,20 +433,12 @@ common:
   url: https://cartesia.ai/pricing
 - group: commercial
   title: ''
-  type: TermsOfService
-  url: https://cartesia.ai/legal/terms-of-service
-- group: commercial
-  title: ''
   type: PrivacyPolicy
   url: https://cartesia.ai/legal/privacy-policy
 - group: operate
   title: ''
   type: Discord
   url: https://discord.gg/cartesia
-- group: other
-  title: ''
-  type: X
-  url: https://x.com/cartesia_ai
 - group: agent
   title: ''
   type: LlmsText
@@ -325,6 +448,22 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/cartesia-ai-privacy-policy.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/cartesia-ai/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/cartesia-ai/cookbook
+coverage:
+  checked: '2026-12-08'
+  detail: OpenAPI spec URLs redirect to a sign‑in page, requiring authentication to view the contract.
+  evidence:
+  - status: 200
+    url: https://docs.cartesia.ai/openapi.json
+  reason: auth-required
+  state: gated
 created: '2026-07-02'
 description: Cartesia builds real-time voice AI - the Sonic family of text-to-speech models, Ink speech-to-text models, and a Voice Agents platform for building and deploying telephone and web voice agents. The core generation surface is exposed both as REST (bytes and Server-Sent Events) and as a low-latency, bidirectional WebSocket protocol at wss://api.cartesia.ai for streaming TTS and STT with multiplexed contexts, word/phoneme timestamps, and mid-stream flush and cancel.
 finops:
@@ -336,6 +475,72 @@ finops:
   slug: cartesia-ai-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/cartesia-ai.png
+json_schemas:
+- name: Agent
+  property_count: 7
+  slug: cartesia-ai-agent
+- name: ApiKey
+  property_count: 5
+  slug: cartesia-ai-api-key
+- name: CallBatch
+  property_count: 7
+  slug: cartesia-ai-call-batch
+- name: Call
+  property_count: 7
+  slug: cartesia-ai-call
+- name: DatasetFile
+  property_count: 5
+  slug: cartesia-ai-dataset-file
+- name: Dataset
+  property_count: 4
+  slug: cartesia-ai-dataset
+- name: DeleteResponse
+  property_count: 2
+  slug: cartesia-ai-delete-response
+- name: Deployment
+  property_count: 4
+  slug: cartesia-ai-deployment
+- name: Document
+  property_count: 5
+  slug: cartesia-ai-document
+- name: Folder
+  property_count: 4
+  slug: cartesia-ai-folder
+- name: GetVoicesResponse
+  property_count: 3
+  slug: cartesia-ai-get-voices-response
+- name: Metric
+  property_count: 4
+  slug: cartesia-ai-metric
+- name: PhoneNumber
+  property_count: 5
+  slug: cartesia-ai-phone-number
+- name: PronunciationDictionary
+  property_count: 4
+  slug: cartesia-ai-pronunciation-dictionary
+- name: Provider
+  property_count: 3
+  slug: cartesia-ai-provider
+- name: TranscriptResponse
+  property_count: 6
+  slug: cartesia-ai-transcript-response
+- name: TtsRequest
+  property_count: 7
+  slug: cartesia-ai-tts-request
+- name: VoiceChangerRequest
+  property_count: 6
+  slug: cartesia-ai-voice-changer-request
+- name: VoiceMetadata
+  property_count: 11
+  slug: cartesia-ai-voice-metadata
+- name: Webhook
+  property_count: 4
+  slug: cartesia-ai-webhook
+jsonld:
+- class_count: 25
+  name: Cartesia Ai Context
+  property_count: 67
+  slug: cartesia-ai-context
 layout: provider
 mcp_servers:
 - description: Remote MCP server at docs.cartesia.ai over HTTP; 3 tools listed.
@@ -348,15 +553,15 @@ network: true
 overview: 'Cartesia publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including TTS WebSocket API, STT WebSocket API, Agents API, and 19 more. Tagged areas include Artificial Intelligence, Voice AI, Text-to-Speech, Speech-to-Text, and Real-Time.
 
 
-  The Cartesia catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Cartesia catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Cartesia''s developer surface includes authentication, engineering blog, documentation, pricing, and 15 more developer resources.'
+  Cartesia''s developer surface includes changelog, getting-started guide, authentication, engineering blog, documentation, pricing, and 39 more developer resources.'
 plans:
 - name: Cartesia Plans Pricing
   plan_count: 5
   slug: cartesia-ai-plans-pricing
-random_paper: 25
+random_paper: 27
 rate_limits:
 - limit_count: 15
   name: Cartesia Rate Limits
@@ -374,16 +579,28 @@ rules:
     info: 0
     warn: 8
   slug: cartesia-ai-asyncapi-spectral-rules
+- authorship: generated
+  effective_rule_count: 108
+  extends:
+  - spectral:oas
+  name: Cartesia API Rules
+  rule_count: 67
+  severity_counts:
+    error: 48
+    hint: 0
+    info: 1
+    warn: 18
+  slug: cartesia-ai-rules
 score:
-  band: thin
-  composite: 37.0
+  band: strong
+  composite: 56.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.89
+      contribution: 0.87
       facet: regulatory
       mean: 17.9
-      score: 5.3
+      score: 23.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -391,42 +608,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 39.59
+    base: 56.31
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.99
+    uncapped: 56.48
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 55.8
+    artifact_dirs: 34
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 59.3
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 19.5
   facets:
-    access_clarity: 38.3
-    contract_governance: 11.4
-    contract_quality: 57.5
-    developer_ergonomics: 35.7
-    discoverability: 75.0
-    operational_transparency: 11.9
+    access_clarity: 46.8
+    contract_governance: 22.0
+    contract_quality: 69.4
+    developer_ergonomics: 55.2
+    discoverability: 85.0
+    operational_transparency: 57.1
   previous_composite: 37.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 20
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 5.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 23.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -440,6 +659,20 @@ security:
   name: Cartesia Domain Security
   slug: cartesia-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: Cartesia Vulnerability Disclosure
+  slug: cartesia-ai-vulnerability-disclosure
+  summary_line: security.txt · contact published
+skill_count: 4
+skills:
+- name: cartesia-ai-add-metric-to-agent
+  slug: cartesia-ai-add-metric-to-agent
+- name: cartesia-ai-create-and-manage-call
+  slug: cartesia-ai-create-and-manage-call
+- name: cartesia-ai-create-dataset-with-file
+  slug: cartesia-ai-create-dataset-with-file
+- name: cartesia-ai-manage-webhooks
+  slug: cartesia-ai-manage-webhooks
 slug: cartesia-ai
 tags:
 - Artificial Intelligence

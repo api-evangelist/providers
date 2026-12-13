@@ -16,12 +16,14 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -44,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 37.6
-  scored_at: '2026-11-28'
+  score: 39.9
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Heard is a macOS voice layer for coding agents.
@@ -56,7 +59,7 @@ apis:
   description: 'heard-dev API as documented publicly: 1 operations. Contract generated from the documentation by API Evangelist (2026-10-30); not the provider''s own document.'
   name: heard-dev API
   slug: heard-dev-api
-artifact_total: 10
+artifact_total: 9
 common:
 - group: commercial
   href: https://artifacts.apis.io/heard-dev/plans/heard-dev-plans-pricing.yml
@@ -196,6 +199,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/heard-dev-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/heardlabs/claude-code-tts
 coverage:
   checked: '2026-10-30'
   detail: Heard provides public markdown documentation but no OpenAPI, AsyncAPI, GraphQL, or other machine-readable spec.
@@ -231,12 +238,12 @@ overview: 'heard-dev is listed with 2 APIs on the [APIs.io](https://apis.io/) ne
   The heard-dev catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  heard-dev''s developer surface includes CLI, changelog, documentation, API reference, getting-started guide, support, engineering blog, and 23 more developer resources.'
+  heard-dev''s developer surface includes CLI, changelog, documentation, API reference, getting-started guide, support, engineering blog, and 24 more developer resources.'
 plans:
 - name: heard-dev Plans Pricing
   plan_count: 2
   slug: heard-dev-plans-pricing
-random_paper: 22
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -250,25 +257,20 @@ rules:
     info: 1
     warn: 1
   slug: heard-dev-rules
-scopes:
-- name: heard-dev Scopes
-  scope_count: 0
-  slug: heard-dev-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 41.1
+  composite: 41.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.51
+      contribution: 1.14
       facet: regulatory
       mean: 15.1
-      score: 31.8
+      score: 22.7
       weight: 0.15
-    base: 38.64
+    base: 40.16
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.15
+    uncapped: 41.3
   coverage:
     artifact_dirs: 35
     catalog_earned: 56.2
@@ -276,12 +278,12 @@ score:
     catalog_gap: 58.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 55.3
     contract_governance: 22.0
     contract_quality: 19.9
-    developer_ergonomics: 42.9
+    developer_ergonomics: 50.5
     discoverability: 76.7
     operational_transparency: 28.6
   needs_work:
@@ -304,9 +306,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 22.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

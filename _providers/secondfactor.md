@@ -6,7 +6,9 @@ access_model:
   pricing: unknown
   public: false
   source:
+  - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
@@ -14,10 +16,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,32 +35,45 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: false
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.4
-  scored_at: '2026-11-28'
-api_count: 2
+  score: 27.3
+  scored_at: '2026-12-12'
+api_count: 1
 apis:
-- description: SecondFactor provides an OTP Delivery & Verification API for sending one‑time passwords via SMS, WhatsApp, Viber, and RCS.
-  name: SecondFactor API
-  slug: secondfactor-api-2
 - baseURL: https://api.secondfactor.ai
   baseurl_source: declared
-  description: 'SecondFactor API as documented publicly: 7 operations. Contract generated from the documentation by API Evangelist (2026-11-10); not the provider''s own document.'
+  description: 'SecondFactor OTP Delivery & Verification API: create verification services, send one-time codes by SMS, WhatsApp, Viber or RCS, verify the code a user typed, read verification status, and run hosted v'
   name: SecondFactor API
   slug: secondfactor-api
-artifact_total: 14
+artifact_total: 15
 asyncapis:
 - description: ''
   name: Secondfactor Webhooks
   slug: secondfactor-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/secondfactor/capabilities/secondfactor-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/secondfactor-capability-edges.yml
+- group: operate
+  href: https://artifacts.apis.io/secondfactor/rate-limits/secondfactor-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/secondfactor-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/secondfactor/plans/secondfactor-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/secondfactor-plans-pricing.yml
 - group: agent
   href: https://artifacts.apis.io/secondfactor/skills/_index.yml
   title: ''
@@ -212,14 +228,6 @@ common:
   title: ''
   type: DataLicense
   url: data-license/secondfactor-data-license.yml
-coverage:
-  checked: '2026-11-10'
-  detail: Documentation is provided but no public OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contract is available.
-  evidence:
-  - status: 200
-    url: https://docs.secondfactor.ai/
-  reason: no-machine-readable-spec
-  state: unreadable
 created: '2026-10-27'
 description: SecondFactor provides an OTP Delivery & Verification API that enables developers to send one‑time passwords via SMS, WhatsApp, Viber, and RCS. The platform intelligently routes messages to the lowest‑cost channel, offers automatic fallback, delivery logs, template management, and a pricing calculator. It aims to reduce authentication costs and improve user experience with a single, multi‑channel API. Documentation, pricing, and support are available online, and the service is trusted by global companies for secure, fast, and affordable OTP delivery.
 image: https://secondfactor.ai/assets/og-default.png
@@ -248,34 +256,42 @@ jsonld:
   property_count: 19
   slug: secondfactor-context
 layout: provider
-modified: '2026-10-27'
+modified: '2026-12-03'
 name: SecondFactor
 nav: Providers
 network: true
-overview: 'SecondFactor is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, OTP, Authentication, Multi-Channel, and Messaging.
+overview: 'SecondFactor is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, OTP, Authentication, Multi-Channel, and Messaging.
 
 
   The SecondFactor catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  SecondFactor''s developer surface includes getting-started guide, authentication, documentation, support, engineering blog, pricing, signup flow, and 26 more developer resources.'
-random_paper: 1
+  SecondFactor''s developer surface includes getting-started guide, authentication, documentation, support, engineering blog, pricing, signup flow, and 29 more developer resources.'
+plans:
+- name: SecondFactor Plans Pricing
+  plan_count: 2
+  slug: secondfactor-plans-pricing
+random_paper: 15
+rate_limits:
+- limit_count: 3
+  name: SecondFactor Rate Limits
+  slug: secondfactor-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 83
+  effective_rule_count: 84
   extends:
   - spectral:oas
   name: SecondFactor API Rules
-  rule_count: 42
+  rule_count: 43
   severity_counts:
-    error: 40
+    error: 41
     hint: 0
     info: 1
     warn: 1
   slug: secondfactor-rules
 score:
   band: developing
-  composite: 42.1
+  composite: 47.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -284,31 +300,31 @@ score:
       mean: 15.1
       score: 18.6
       weight: 0.15
-    base: 41.54
+    base: 47.11
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.07
+    uncapped: 47.64
   coverage:
-    artifact_dirs: 29
-    catalog_earned: 57.8
-    catalog_earned_first_party: 0.0
-    catalog_gap: 57.3
+    artifact_dirs: 33
+    catalog_earned: 82.8
+    catalog_earned_first_party: 20.0
+    catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.5
   facets:
-    access_clarity: 48.9
+    access_clarity: 55.3
     contract_governance: 22.0
     contract_quality: 34.2
-    developer_ergonomics: 66.1
-    discoverability: 64.3
-    operational_transparency: 7.1
+    developer_ergonomics: 64.5
+    discoverability: 73.2
+    operational_transparency: 35.7
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 42.1
+  previous_composite: 50.1
   provenance:
     conformance: derived
     contracts:
@@ -324,8 +340,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

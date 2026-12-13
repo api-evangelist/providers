@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.4
-  scored_at: '2026-11-28'
+  score: 25.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 229
   human_in_the_loop: 4
@@ -836,7 +838,7 @@ plans:
 - name: Oracle Essbase Plans Pricing
   plan_count: 2
   slug: oracle-essbase-plans-pricing
-random_paper: 13
+random_paper: 17
 rate_limits:
 - limit_count: 2
   name: Oracle Essbase Rate Limits
@@ -867,7 +869,7 @@ rules:
   slug: oracle-essbase-rules
 score:
   band: strong
-  composite: 55.2
+  composite: 55.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -882,9 +884,9 @@ score:
       mean: 7.06
       score: 50.0
       weight: 0.1
-    base: 50.42
+    base: 50.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.24
+    uncapped: 54.96
   coverage:
     artifact_dirs: 39
     catalog_earned: 58.8
@@ -897,10 +899,10 @@ score:
     access_clarity: 42.6
     contract_governance: 22.0
     contract_quality: 66.3
-    developer_ergonomics: 60.1
+    developer_ergonomics: 58.7
     discoverability: 57.1
     operational_transparency: 38.1
-  previous_composite: 55.4
+  previous_composite: 55.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -917,8 +919,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

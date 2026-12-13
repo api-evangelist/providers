@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.9
-  scored_at: '2026-11-28'
+  score: 24.5
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: The Forta GraphQL API exposes the network's alerts and blockchain project threat-intelligence data. A single GraphQL endpoint accepts POST queries authenticated with a Bearer API key; the primary root
@@ -178,6 +180,10 @@ common:
   title: ''
   type: AIPreferences
   url: ai-preferences/forta-ai-preferences.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/forta-network/forta-risk-skills
 created: '2026-07-17'
 description: Forta is a decentralized, real-time detection network for monitoring the security and operational health of Web3 systems. Spun out of OpenZeppelin and backed by a16z crypto, Forta runs thousands of community-built detection bots across independent scan nodes that inspect every transaction and block on chains such as Ethereum, Polygon, BNB Chain, Avalanche, Arbitrum and Optimism, emitting alerts that DeFi protocols and security teams subscribe to via email, Slack, Telegram, Discord and webhooks. Developers query alerts and threat intelligence through a GraphQL API, build and deploy detection bots with the Forta Bot SDK and CLI (JavaScript/TypeScript and Python), and the Forta Firewall product uses the Forta Chain (a Layer 3 network) to block smart-contract exploits before they execute.
 image: https://avatars.githubusercontent.com/u/87823599?v=4
@@ -192,11 +198,11 @@ overview: 'Forta is listed with 1 API on the [APIs.io](https://apis.io/) network
   The Forta catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Forta''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, authentication, and 20 more developer resources.'
-random_paper: 20
+  Forta''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, authentication, and 21 more developer resources.'
+random_paper: 8
 score:
   band: developing
-  composite: 43.5
+  composite: 44.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -205,9 +211,9 @@ score:
       mean: 15.1
       score: 18.6
       weight: 0.15
-    base: 42.96
+    base: 44.3
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.48
+    uncapped: 44.82
   coverage:
     artifact_dirs: 23
     catalog_earned: 37.0
@@ -215,12 +221,12 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.3
   facets:
     access_clarity: 40.4
     contract_governance: 4.5
     contract_quality: 39.0
-    developer_ergonomics: 78.6
+    developer_ergonomics: 85.3
     discoverability: 73.2
     operational_transparency: 11.9
   previous_composite: 43.5
@@ -232,8 +238,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

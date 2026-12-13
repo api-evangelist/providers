@@ -12,6 +12,6 @@ layout: provider
 name: crowdcast2
 nav: Providers
 network: true
-random_paper: 6
+random_paper: 12
 slug: crowdcast2
 ---

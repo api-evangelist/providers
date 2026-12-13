@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.6
-  scored_at: '2026-11-28'
+  score: 28.5
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: S3-compatible object storage REST API implementing Amazon S3 bucket and object operations (put/get/list/delete objects, multipart uploads, versioning, object locking, lifecycle, replication), authenti
@@ -237,6 +239,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/minio-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/minio/skills
 created: '2026-07-17'
 description: MinIO is a high-performance, S3-compatible object storage system built for large-scale AI, analytics, and cloud-native data infrastructure. Its API is a drop-in implementation of the Amazon S3 REST API (bucket and object operations, multipart uploads, versioning, object locking / WORM retention, lifecycle policies, replication, and encryption), authenticated with AWS Signature Version 4 using access-key/secret-key pairs. Alongside the S3 data API, MinIO ships an Admin API (madmin) for cluster, user, policy, and service management. It is distributed as open-source software and as the commercial AIStor product, deployed on Kubernetes via an operator and Helm charts, and driven through first-party SDKs for Go, Python, Java, JavaScript, .NET, C++, and Rust plus the `mc` command-line client.
 finops:
@@ -263,15 +269,15 @@ overview: 'MinIO is listed with 2 APIs on the [APIs.io](https://apis.io/) networ
   The MinIO catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  MinIO''s developer surface includes engineering blog, documentation, API reference, getting-started guide, pricing, support, signup flow, and 31 more developer resources.'
+  MinIO''s developer surface includes engineering blog, documentation, API reference, getting-started guide, pricing, support, signup flow, and 32 more developer resources.'
 plans:
 - name: MinIO Plans Pricing
   plan_count: 4
   slug: minio-plans-pricing
-random_paper: 20
+random_paper: 8
 score:
   band: strong
-  composite: 56.7
+  composite: 58.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -280,9 +286,9 @@ score:
       mean: 15.1
       score: 35.3
       weight: 0.15
-    base: 53.68
+    base: 55.08
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.71
+    uncapped: 58.11
   coverage:
     artifact_dirs: 29
     catalog_earned: 49.0
@@ -290,12 +296,12 @@ score:
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.4
   facets:
     access_clarity: 76.6
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 71.4
+    developer_ergonomics: 78.4
     discoverability: 75.0
     operational_transparency: 35.7
   previous_composite: 56.7
@@ -308,8 +314,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

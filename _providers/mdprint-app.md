@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 28.7
-  scored_at: '2026-11-28'
+  score: 33.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -75,6 +77,11 @@ apis:
   slug: mdprint-app-info-api
 artifact_total: 14
 common:
+- group: other
+  href: https://artifacts.apis.io/mdprint-app/capabilities/mdprint-app-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/mdprint-app-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/mdprint-app/agentic-access/mdprint-app-agentic-access.yml
   title: ''
@@ -169,6 +176,10 @@ common:
   title: ''
   type: DeveloperPortal
   url: https://mdprint.app/developers/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://mdprint.app/.well-known/agent-skills/index.json
 created: '2026-11-18'
 description: mdprint is a free, privacy‑first tool for converting Markdown to PDF, built by the Belgian web studio Fokuus. It runs entirely in the browser with no uploads, no accounts, and no tracking, supporting 18 languages and offering features like live preview, tables, math, diagrams, and export options. The service is hosted on Netlify and aims to provide a secure, offline‑capable conversion experience for users worldwide.
 image: https://mdprint.app/og-default.png
@@ -207,8 +218,8 @@ overview: 'mdprint publishes 1 API contract, indexed on the [APIs.io](https://ap
   The mdprint catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  mdprint''s developer surface includes CLI, pricing, documentation, and 17 more developer resources.'
-random_paper: 14
+  mdprint''s developer surface includes CLI, pricing, documentation, and 19 more developer resources.'
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 91
@@ -224,7 +235,7 @@ rules:
   slug: mdprint-app-rules
 score:
   band: thin
-  composite: 35.8
+  composite: 37.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -233,22 +244,22 @@ score:
       mean: 15.1
       score: 8.8
       weight: 0.15
-    base: 36.7
+    base: 38.3
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.75
+    uncapped: 37.35
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 23
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.6
   facets:
     access_clarity: 17.0
     contract_governance: 22.0
     contract_quality: 68.1
-    developer_ergonomics: 26.2
+    developer_ergonomics: 34.2
     discoverability: 83.9
     operational_transparency: 0.0
   previous_composite: 35.8
@@ -267,13 +278,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 8.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
     reason: read_only
+screenshot: https://apis.io/screenshots/mdprint-app/mdprint-app-2026-12-08T230511.png
 security:
 - kind: domain-security
   name: mdprint Domain Security

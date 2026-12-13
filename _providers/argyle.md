@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: low
+  confidence: medium
   label: Enterprise
   onboarding: unknown
   pricing: enterprise
@@ -8,40 +8,44 @@ access_model:
   source:
   - authentication
   - security
+  - sandbox
   trial: false
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: documented
+    error_semantics: derived
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
-    mcp_server: false
+    mcp_server: documented
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: verified
-    operation_distinctiveness: distinct
+    operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 29.6
-  scored_at: '2026-11-28'
+  score: 41.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 34
   human_in_the_loop: 2
@@ -49,7 +53,7 @@ agentic_access:
   operation_count: 82
   slug: argyle-agentic-access
   summary_line: 82 operations · 34 acting · 2 human-in-the-loop
-api_count: 1
+api_count: 3
 apis:
 - baseURL: https://api.argyle.com/v2
   baseurl_source: declared
@@ -184,7 +188,16 @@ apis:
 - description: Open-finance surface that pulls direct-from-bank account, balance, transaction, and institution metadata for verification of assets (VOA) and verification of assets and income (VOAI). Includes Connect
   name: Argyle Banking API
   slug: argyle-banking-api
-artifact_total: 251
+- baseURL: https://api.argyle.com/v2
+  baseurl_source: declared
+  description: The Webhook management API from Argyle, for webhook management.
+  name: Argyle Webhook management API
+  slug: argyle-webhook-management-api
+artifact_total: 271
+asyncapis:
+- description: ''
+  name: Argyle Webhooks
+  slug: argyle-webhooks
 collections:
 - collection_type: open
   name: Argyle Accounts API
@@ -265,6 +278,142 @@ collections:
   name: Argyle Accounts Webhooks API
   slug: open-argyle-webhooks-api
 common:
+- group: operate
+  href: https://artifacts.apis.io/argyle/changelog/argyle-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/argyle-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/argyle/errors/argyle-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/argyle-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/argyle/rules/argyle-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/argyle-rules.yml
+- group: design
+  href: https://artifacts.apis.io/argyle/rules/argyle-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/argyle-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/argyle/json-ld/argyle-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/argyle-context.jsonld
+- group: agent
+  href: https://artifacts.apis.io/argyle/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/argyle/asyncapi/argyle-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/argyle-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/argyle/data-model/argyle-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/argyle-data-model.yml
+- group: start
+  href: https://artifacts.apis.io/argyle/sandbox/argyle-sandbox.yml
+  title: ''
+  type: Sandbox
+  url: sandbox/argyle-sandbox.yml
+- group: auth
+  href: https://artifacts.apis.io/argyle/security/argyle-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/argyle-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/argyle/conformance/argyle-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/argyle-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/argyle/llms/argyle-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/argyle-llms.txt
+- group: other
+  href: https://artifacts.apis.io/argyle/a2a/argyle-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/argyle-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/argyle/mcp/argyle-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/argyle-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/argyle/well-known/argyle-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/argyle-security.txt
+- group: auth
+  href: https://artifacts.apis.io/argyle/well-known/argyle-argyle-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/argyle-argyle-security.txt
+- group: agent
+  href: https://artifacts.apis.io/argyle/well-known/argyle-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/argyle-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/argyle/hosts/argyle-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/argyle-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/argyle/integrations/argyle-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/argyle-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/argyle/vendors/argyle-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/argyle-vendors.yml
+- group: auth
+  title: ''
+  type: TrustCenter
+  url: https://trust.argyle.com
+- group: operate
+  title: ''
+  type: Support
+  url: https://support.argyle.com/hc/en-us
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://www.argyle.com/platform-overview/console
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.argyle.com/legal/consumers/privacy-notice
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.argyle.com/resources/press/integration-los-byte
+- group: start
+  title: ''
+  type: Login
+  url: https://console.argyle.com/sign-in
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.argyle.com/verifications/quickstart
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://docs.argyle.com\
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.argyle.com/llms.txt
 - group: other
   href: https://artifacts.apis.io/argyle/capabilities/argyle-capability-edges.yml
   title: ''
@@ -350,7 +499,7 @@ common:
   type: Documentation
   url: https://docs.argyle.com/api-guide/overview
 created: '2026-06-13'
-description: Argyle is an employment data connectivity platform offering a REST API for accessing payroll records, employment history, income verification, and gig platform earnings via user-consented direct-source connections. The API provides real-time access to standardized payroll data across traditional employers, gig platforms, and government payroll systems, with webhook alerts for employment and income changes.
+description: Argyle provides a platform that automates income, employment, and asset verifications through a REST API. By connecting directly to payroll providers, gig platforms, and government systems with user consent, Argyle enables real‑time access to standardized payroll data, employment history, and earnings. The service supports webhook notifications for changes, helping businesses reduce risk, lower costs, and eliminate manual data uploads while ensuring privacy and compliance.
 examples:
 - key_count: 3
   name: Get Partners V2 Accounts Response 200
@@ -638,6 +787,39 @@ json_schemas:
 - name: Address
   property_count: 6
   slug: address
+- name: Account
+  property_count: 12
+  slug: argyle-account
+- name: ConsolidatedWebhookSubscriptionRequest
+  property_count: 5
+  slug: argyle-consolidated-webhook-subscription-request
+- name: ConsolidatedWebhookSubscriptionResponse
+  property_count: 9
+  slug: argyle-consolidated-webhook-subscription-response
+- name: Gig
+  property_count: 24
+  slug: argyle-gig
+- name: PartnerPaystub
+  property_count: 31
+  slug: argyle-partner-paystub
+- name: PayrollDocument
+  property_count: 14
+  slug: argyle-payroll-document
+- name: PayrollDocument_verifications-partners
+  property_count: 14
+  slug: argyle-payroll-document-verifications-partners
+- name: Paystub
+  property_count: 31
+  slug: argyle-paystub
+- name: WebhookCreateRequest
+  property_count: 5
+  slug: argyle-webhook-create-request
+- name: WebhookListResponse
+  property_count: 3
+  slug: argyle-webhook-list-response
+- name: Webhook
+  property_count: 9
+  slug: argyle-webhook
 - name: AvailabilityItem
   property_count: 7
   slug: availabilityitem
@@ -935,22 +1117,26 @@ jsonld:
   property_count: 66
   slug: argyle-context
 layout: provider
+mcp_servers:
+- description: Remote MCP server at docs.argyle.com.
+  name: Argyle MCP Server
+  slug: argyle-mcp-yml
 modified: '2026-06-13'
 name: Argyle
 nav: Providers
 network: true
-overview: 'Argyle publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 27 APIs, including Accounts API, Deposit Destinations API, Employer Search API, and 24 more. Tagged areas include Employment Data, Payroll, Income Verification, Gig Economy, and Financial Data.
+overview: 'Argyle publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 28 APIs, including Accounts API, Deposit Destinations API, Employer Search API, and 25 more. Tagged areas include Employment Data, Payroll, Income Verification, Gig Economy, and Financial Data.
 
 
-  The Argyle catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Argyle catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Argyle''s developer surface includes authentication, documentation, engineering blog, pricing, changelog, and 14 more developer resources.'
+  Argyle''s developer surface includes changelog, sandbox, support, getting-started guide, API reference, authentication, documentation, and 41 more developer resources.'
 plans:
 - name: Argyle Plans Pricing
   plan_count: 0
   slug: argyle-plans-pricing
-random_paper: 20
+random_paper: 0
 rate_limits:
 - limit_count: 2
   name: Argyle Rate Limits
@@ -967,16 +1153,28 @@ rules:
     info: 1
     warn: 4
   slug: argyle-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 102
+  extends:
+  - spectral:oas
+  name: Argyle API Rules
+  rule_count: 61
+  severity_counts:
+    error: 45
+    hint: 0
+    info: 2
+    warn: 14
+  slug: argyle-rules
 score:
-  band: developing
-  composite: 41.3
+  band: strong
+  composite: 59.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.55
+      contribution: 1.89
       facet: regulatory
       mean: 18.8
-      score: 22.5
+      score: 31.4
       weight: 0.15
     - against: peer mean
       contribution: 2.07
@@ -984,41 +1182,44 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 38.72
+    base: 55.6
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.34
+    uncapped: 59.57
   coverage:
-    artifact_dirs: 25
-    catalog_earned: 60.2
+    artifact_dirs: 41
+    catalog_earned: 68.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 54.9
+    catalog_gap: 47.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 18.3
   facets:
-    access_clarity: 0.0
-    contract_governance: 23.5
-    contract_quality: 62.4
-    developer_ergonomics: 26.2
-    discoverability: 73.2
+    access_clarity: 25.5
+    contract_governance: 31.8
+    contract_quality: 71.2
+    developer_ergonomics: 59.9
+    discoverability: 91.7
     operational_transparency: 59.5
   previous_composite: 41.3
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 26
+      total: 27
+    mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 22.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 31.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 27.8
@@ -1036,6 +1237,18 @@ security:
   name: Argyle Vulnerability Disclosure
   slug: argyle-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 5
+skills:
+- name: argyle-create-and-retrieve-user
+  slug: argyle-create-and-retrieve-user
+- name: argyle-create-user-and-verify
+  slug: argyle-create-user-and-verify
+- name: argyle-disable-account-refresh
+  slug: argyle-disable-account-refresh
+- name: argyle-invite-management
+  slug: argyle-invite-management
+- name: argyle-open-banking-connect-and-list-accounts
+  slug: argyle-open-banking-connect-and-list-accounts
 slug: argyle
 tags:
 - Employment Data
@@ -1046,5 +1259,7 @@ tags:
 - Employment History
 - Earned Wage Access
 - Direct Deposit
+- Fintech
+- Verification
 website: https://www.argyle.com/
 ---

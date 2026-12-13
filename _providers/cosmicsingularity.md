@@ -12,6 +12,6 @@ layout: provider
 name: cosmicsingularity
 nav: Providers
 network: true
-random_paper: 3
+random_paper: 1
 slug: cosmicsingularity
 ---

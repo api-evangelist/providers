@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.9
-  scored_at: '2026-11-28'
+  score: 26.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -71,7 +73,7 @@ apis:
   description: The Runway API from AviationHS — 1 operation(s) for runway.
   name: AviationHS Runway API
   slug: aviationhs-org-runway-api
-artifact_total: 10
+artifact_total: 9
 common:
 - group: design
   href: https://artifacts.apis.io/aviationhs-org/vocabulary/aviationhs-org-vocabulary.yml
@@ -176,6 +178,10 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/aviationhs-org-privacy-policy.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://aviationhs.org/.well-known/agent-skills/index.json
 created: '2026-11-02'
 description: AviationHS is a US charter brokerage offering an open quote engine that displays pricing, runway limits, and aircraft suitability across 3,418 routes and 847 airports. It integrates with ChatGPT and Claude via its MCP streamable API, providing real-time charter estimates and operational data for private jet travelers.
 image: https://aviationhs.org/icon-512.png
@@ -194,8 +200,8 @@ overview: 'AviationHS publishes 1 API contract, indexed on the [APIs.io](https:/
   The AviationHS catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  AviationHS''s developer surface includes authentication, documentation, API reference, getting-started guide, support, and 17 more developer resources.'
-random_paper: 21
+  AviationHS''s developer surface includes authentication, documentation, API reference, getting-started guide, support, and 18 more developer resources.'
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 85
@@ -209,38 +215,33 @@ rules:
     info: 1
     warn: 1
   slug: aviationhs-org-rules
-scopes:
-- name: AviationHS Scopes
-  scope_count: 0
-  slug: aviationhs-org-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 42.1
+  composite: 40.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.41
+      contribution: -0.06
       facet: regulatory
       mean: 15.1
-      score: 24.5
+      score: 14.7
       weight: 0.15
-    base: 40.7
+    base: 40.42
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.11
+    uncapped: 40.36
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 25
     catalog_earned: 42.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.7
   facets:
     access_clarity: 26.1
     contract_governance: 22.0
     contract_quality: 52.4
-    developer_ergonomics: 61.2
+    developer_ergonomics: 59.8
     discoverability: 75.0
     operational_transparency: 0.0
   needs_work:
@@ -265,14 +266,15 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 14.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
     reason: read_only
+screenshot: https://apis.io/screenshots/aviationhs-org/aviationhs-org-2026-12-08T193458.png
 security:
 - kind: authentication
   name: AviationHS Authentication

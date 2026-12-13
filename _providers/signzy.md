@@ -16,17 +16,18 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
     mcp_server: false
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.3
-  scored_at: '2026-11-28'
+  score: 24.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -99,7 +101,11 @@ apis:
     question: Can I read a US driver's license image and check its authenticity?
   phrasing_ops: 1
   slug: signzy-identity-us-api
-artifact_total: 24
+artifact_total: 34
+asyncapis:
+- description: ''
+  name: Signzy Webhooks
+  slug: signzy-webhooks
 collections:
 - collection_type: postman
   name: Signzy Verification Authentication API
@@ -126,6 +132,50 @@ collections:
   name: Signzy Verification Authentication Identity (US) API
   slug: open-signzy-identity-us-api
 common:
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.signzy.com/contract360/esign-sdk-setup-guide
+- group: design
+  href: https://artifacts.apis.io/signzy/rules/signzy-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/signzy-rules.yml
+- group: design
+  href: https://artifacts.apis.io/signzy/json-ld/signzy-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/signzy-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/signzy/vocabulary/signzy-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/signzy-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/signzy/asyncapi/signzy-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/signzy-webhooks.yml
+- group: auth
+  href: https://artifacts.apis.io/signzy/security/signzy-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/signzy-vulnerability-disclosure.yml
+- group: other
+  href: https://artifacts.apis.io/signzy/hosts/signzy-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/signzy-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/signzy/integrations/signzy-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/signzy-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/signzy/vendors/signzy-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/signzy-vendors.yml
 - group: other
   href: https://artifacts.apis.io/signzy/capabilities/signzy-capability-edges.yml
   title: ''
@@ -277,10 +327,6 @@ common:
   title: ''
   type: APIReference
   url: https://www.signzy.com/us/verification-api-marketplace/
-- group: start
-  title: ''
-  type: GettingStarted
-  url: https://docs.signzy.com/getting-started
 - group: operate
   title: ''
   type: Support
@@ -332,6 +378,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/signzy-data-license.yml
+coverage:
+  checked: '2026-12-11'
+  detail: OpenAPI spec endpoints return 401 Unauthorized requiring an API key.
+  evidence:
+  - status: 401
+    url: https://api.signzy.app/openapi.json
+  reason: auth-required
+  state: gated
 created: '2026-07-17'
 description: Signzy is a global identity verification, KYC, KYB and AML compliance platform founded in Bengaluru, India in 2015. Its API marketplace exposes 240+ bespoke verification building blocks - document OCR, liveness and face match, deepfake detection, Aadhaar/PAN and other India checks, US ID and business verification, AML/sanctions/PEP screening, bank verification, Video KYC and Aadhaar eSign - behind a single token-authenticated REST API across India, the US, the Middle East and APAC.
 finops:
@@ -343,6 +397,36 @@ finops:
   slug: signzy-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/signzy.png
+json_schemas:
+- name: AadhaarRequest
+  property_count: 2
+  slug: signzy-aadhaar-request
+- name: LoginRequest
+  property_count: 2
+  slug: signzy-login-request
+- name: LoginResponse
+  property_count: 4
+  slug: signzy-login-response
+- name: PanRequest
+  property_count: 2
+  slug: signzy-pan-request
+- name: PassbookOtpRequest
+  property_count: 3
+  slug: signzy-passbook-otp-request
+- name: UsDocumentRequest
+  property_count: 4
+  slug: signzy-us-document-request
+- name: UsDocumentResult
+  property_count: 7
+  slug: signzy-us-document-result
+- name: VerificationResult
+  property_count: 3
+  slug: signzy-verification-result
+jsonld:
+- class_count: 8
+  name: Signzy Context
+  property_count: 26
+  slug: signzy-context
 layout: provider
 modified: '2026-07-17'
 name: Signzy
@@ -351,15 +435,15 @@ network: true
 overview: 'Signzy publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Authentication API, Banking API, Identity (India) API, and 1 more. Tagged areas include Identity Verification, KYC, KYB, AML, and Onboarding.
 
 
-  The Signzy catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Signzy catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Signzy''s developer surface includes authentication, documentation, engineering blog, sandbox, API reference, getting-started guide, support, and 37 more developer resources.'
+  Signzy''s developer surface includes getting-started guide, authentication, documentation, engineering blog, sandbox, API reference, support, and 45 more developer resources.'
 plans:
 - name: Signzy Plans Pricing
   plan_count: 2
   slug: signzy-plans-pricing
-random_paper: 0
+random_paper: 4
 rate_limits:
 - limit_count: 3
   name: Signzy Rate Limits
@@ -379,7 +463,7 @@ rules:
   slug: signzy-rules
 score:
   band: strong
-  composite: 57.6
+  composite: 62.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -394,24 +478,24 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 52.52
+    base: 57.71
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.62
+    uncapped: 62.81
   coverage:
-    artifact_dirs: 40
-    catalog_earned: 46.5
+    artifact_dirs: 47
+    catalog_earned: 67.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 68.5
+    catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 5.2
   facets:
     access_clarity: 63.8
-    contract_governance: 18.2
-    contract_quality: 53.7
-    developer_ergonomics: 62.5
+    contract_governance: 22.0
+    contract_quality: 70.1
+    developer_ergonomics: 61.0
     discoverability: 73.2
-    operational_transparency: 33.3
+    operational_transparency: 40.5
   previous_composite: 57.6
   provenance:
     agentic_access: derived
@@ -433,9 +517,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 27.8
@@ -448,22 +532,22 @@ security:
 - kind: domain-security
   name: Signzy Domain Security
   slug: signzy-domain-security
-  summary_line: HSTS
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Signzy Vulnerability Disclosure
   slug: signzy-vulnerability-disclosure
-  summary_line: security.txt · contact published
+  summary_line: no policy recorded
 - kind: trust-center
   name: Signzy Trust Center
   slug: signzy-trust-center
   summary_line: ISO 27001, SOC 2, GDPR, FATF-aligned
 skill_count: 3
 skills:
-- name: Authenticate with Signzy
+- name: authenticate-with-signzy
   slug: signzy-authenticate
-- name: Verify an Indian identity (Aadhaar / PAN)
+- name: verify-an-indian-identity-aadhaar-pan
   slug: signzy-verify-india-identity
-- name: Verify a US identity document
+- name: verify-a-us-identity-document
   slug: signzy-verify-us-document
 slug: signzy
 tags:

@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,20 +42,43 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
-api_count: 0
-artifact_total: 1
+  scored_at: '2026-12-12'
+api_count: 1
+apis:
+- description: APIs for merchants, delivery/logistics, and local services integration, documented on the Meituan Technical Service Cooperation Center.
+  name: Meituan Partner API
+  slug: meituan-partner-api
+artifact_total: 2
 common:
+- group: other
+  href: https://artifacts.apis.io/meituan/hosts/meituan-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/meituan-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/meituan/integrations/meituan-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/meituan-integration-edges.yml
+- group: build
+  href: https://artifacts.apis.io/meituan/packages/meituan-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/meituan-packages.yml
+- group: build
+  href: https://artifacts.apis.io/meituan/packages/meituan-packages.yml
+  title: ''
+  type: Packages
+  url: packages/meituan-packages.yml
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/meituan
 - group: auth
   href: https://artifacts.apis.io/meituan/security/meituan-domain-security.yml
   title: ''
   type: DomainSecurity
   url: security/meituan-domain-security.yml
-- group: agent
-  href: https://artifacts.apis.io/meituan/llms/meituan-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/meituan-llms.txt
 - group: start
   title: ''
   type: DeveloperPortal
@@ -62,6 +87,13 @@ common:
   title: ''
   type: Website
   url: https://meituan.com
+coverage:
+  detail: APIs are partner‑gated; documentation requires a business partnership and no public OpenAPI spec is available.
+  evidence:
+  - status: 200
+    url: https://developer.meituan.com
+  reason: auth-required
+  state: gated
 created: '2026-07-17'
 description: Meituan (美团) is a Chinese technology-retail company operating one of the world's largest on-demand local-services and food-delivery super-apps. Its platform spans restaurant food delivery, in-store dining and group buying (Dianping), grocery and instant retail, hotel and travel booking, bike and moped sharing, and payments. Meituan runs a partner/developer cooperation center exposing merchant, delivery/logistics, and local-services integration APIs to business partners; these are partner-gated and documented in Chinese, with no public OpenAPI specification, SDK registry, or self-serve developer signup surfaced at this time.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/meituan.png
@@ -70,11 +102,11 @@ modified: '2026-07-20'
 name: Meituan
 nav: Providers
 network: true
-overview: Meituan is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Technology, Food Delivery, Local Services, and E-Commerce.
-random_paper: 1
+overview: Meituan is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Technology, Food Delivery, Local Services, and E-Commerce.
+random_paper: 27
 score:
   band: minimal
-  composite: 5.2
+  composite: 8.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -83,24 +115,24 @@ score:
       mean: 15.1
       score: 0.0
       weight: 0.15
-    base: 7.44
+    base: 10.31
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 5.18
+    uncapped: 8.05
   coverage:
-    artifact_dirs: 5
-    catalog_earned: 27.0
+    artifact_dirs: 10
+    catalog_earned: 32.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 88.0
+    catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.8
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 9.5
-    discoverability: 55.4
-    operational_transparency: 0.0
+    developer_ergonomics: 16.3
+    discoverability: 64.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -109,15 +141,16 @@ score:
     regions:
     - greater-china
   previous_composite: 5.2
-  provenance: null
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
@@ -128,7 +161,7 @@ security:
 - kind: domain-security
   name: Meituan Domain Security
   slug: meituan-domain-security
-  summary_line: TLSv1.2 · DMARC
+  summary_line: DMARC
 slug: meituan
 tags:
 - Company

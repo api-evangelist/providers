@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.6
-  scored_at: '2026-11-28'
+  score: 33.1
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'Legacy India API (PMXClients service). Twelve JSON-over-POST methods let a business add vendors and customers as contacts, book and approve vendor payments, raise collection requests, generate hosted '
@@ -54,31 +56,115 @@ apis:
   baseurl_source: declared
   description: Business (KYB) onboarding, maintenance, charges and collection account setup
   name: PayMate Businesses API
+  phrasing_intents:
+  - id: BusinessBoarding
+    intent: On-board a new business to PayMate
+    question: How do I onboard a new business to the PayMate platform?
+  - id: ModifyBusiness
+    intent: Update an on-boarded business's details
+    question: Can I change a business's name or contact person after it's on-boarded?
+  - id: SetTransactionCharges
+    intent: Set transaction charges for payments and collections
+    question: How do I set the credit card, debit card and net banking charges for a business?
+  - id: DeleteBusiness
+    intent: Permanently delete a business
+    question: Can a business be deleted permanently, and what happens to its subscription?
+  - id: SetCollectionAccount
+    intent: Add a bank account for receiving funds
+    question: Where does a business receive the money from its customers?
+  - id: ManageBusiness
+    intent: List or filter registered businesses
+    question: Which businesses have been registered in a date range?
+  - id: TermsCondition
+    intent: Show and accept the terms of service
+    question: Can I show the terms and conditions to a business partner before they board?
+  - id: Buyersupplierkyc
+    intent: Process buyer or supplier KYC
+    question: How do I process KYC for a supplier or buyer?
+  phrasing_ops: 9
   slug: paymate-businesses-api
 - baseURL: https://api.paymate.my
   baseurl_source: declared
   description: Commercial credit card enrolment and management
   name: PayMate Cards API
+  phrasing_intents:
+  - id: AddCard
+    intent: Add a credit card for tokenization
+    question: How do I tokenize a business credit card for payments?
+  - id: ManageCards
+    intent: Get a registered card's details
+    question: What details are stored for a card I already added?
+  - id: DeleteCard
+    intent: Delete a registered card
+    question: How do I remove a card from a contact's account?
+  phrasing_ops: 3
   slug: paymate-cards-api
 - baseURL: https://api.paymate.my
   baseurl_source: declared
   description: Payment collection requests, status and reporting
   name: PayMate Collections API
+  phrasing_intents:
+  - id: CollectPayment
+    intent: Collect a payment from a buyer
+    question: How do I collect a payment from a buyer who owes my business?
+  - id: CollectionStatus
+    intent: Check the status of a collection request
+    question: Has the buyer paid the collection request yet?
+  - id: CollectionReport
+    intent: Report on collection requests
+    question: Which of my collection requests have been paid or are still awaiting payment?
+  phrasing_ops: 3
   slug: paymate-collections-api
 - baseURL: https://api.paymate.my
   baseurl_source: declared
   description: Buyer / supplier contact onboarding and maintenance
   name: PayMate Contacts API
+  phrasing_intents:
+  - id: ContactBoarding
+    intent: Add a vendor or customer as a contact
+    question: How do I add a vendor to my PayMate account?
+  - id: ModifyContact
+    intent: Update an existing contact
+    question: How do I change a contact's bank account details?
+  - id: DeleteContact
+    intent: Delete a contact permanently
+    question: How do I permanently remove a vendor from my account?
+  - id: ManageContacts
+    intent: List and filter contacts
+    question: Which of my contacts were onboarded in a date range?
+  phrasing_ops: 4
   slug: paymate-contacts-api
 - baseURL: https://api.paymate.my
   baseurl_source: declared
   description: Vendor payment initiation, status and reporting
   name: PayMate Payments API
+  phrasing_intents:
+  - id: MakePayments
+    intent: Pay a vendor on the PayMate platform
+    question: How do I pay a vendor I registered on PayMate?
+  - id: GetPaymentStatus
+    intent: Check a payment request's status
+    question: Has my payment request been paid, refunded or is it still awaiting settlement?
+  - id: PaymentReport
+    intent: Report on payment requests
+    question: Which payment requests were made to a vendor?
+  - id: PaymentType
+    intent: List payment types available
+    question: What payment types can I use for payments?
+  - id: VendorPayments
+    intent: Pay a vendor registered on DuNoMo
+    question: How do I pay a vendor on the DuNoMo platform?
+  phrasing_ops: 5
   slug: paymate-payments-api
 - baseURL: https://api.paymate.my
   baseurl_source: declared
   description: Reference data
   name: PayMate Reference API
+  phrasing_intents:
+  - id: Countrylist
+    intent: List countries for onboarding
+    question: Which countries can I onboard a business in?
+  phrasing_ops: 1
   slug: paymate-reference-api
 artifact_total: 17
 common:
@@ -277,7 +363,7 @@ rules:
   slug: paymate-rules
 score:
   band: strong
-  composite: 58.4
+  composite: 58.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -292,9 +378,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 58.04
+    base: 57.78
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.43
+    uncapped: 58.17
   coverage:
     artifact_dirs: 35
     catalog_earned: 68.5
@@ -302,12 +388,12 @@ score:
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 89.4
     contract_governance: 31.8
     contract_quality: 60.7
-    developer_ergonomics: 54.2
+    developer_ergonomics: 52.9
     discoverability: 66.1
     operational_transparency: 28.6
   jurisdiction:
@@ -333,8 +419,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 26.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -16,6 +16,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -30,6 +31,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,7 +41,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Historical RESTful API for the Ninja Blocks IoT platform, used to read device/sensor data and actuate devices. No longer operational; documented here from surviving first-party client libraries.
@@ -99,7 +101,7 @@ overview: 'NinjaBlocks is listed with 1 API on the [APIs.io](https://apis.io/) n
 
 
   NinjaBlocks'' developer surface includes CLI and 8 more developer resources.'
-random_paper: 22
+random_paper: 18
 score:
   band: minimal
   composite: 0.0
@@ -130,6 +132,9 @@ score:
     reasons:
     - owner: catalog
       reason: never_enriched
+  open_source:
+    applies: true
+    score: 0.0
   previous_composite: 0.0
   provenance: null
   regulatory:
@@ -138,8 +143,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

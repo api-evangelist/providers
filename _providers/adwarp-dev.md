@@ -14,13 +14,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,14 +45,14 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.9
-  scored_at: '2026-11-28'
+  score: 9.0
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Open-source ad agent for LinkedIn and Google Ads.
   name: Adwarp API
   slug: adwarp-api
-artifact_total: 6
+artifact_total: 5
 common:
 - group: build
   href: https://artifacts.apis.io/adwarp-dev/cli/adwarp-dev-cli.yml
@@ -148,6 +150,14 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/adwarp-dev-eligibility.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/adwarp-dev/adwarp
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/adwarp-dev/paid-ads-skills
 coverage:
   checked: '2026-11-01'
   detail: The public documentation is readable HTML but provides no machine‑readable OpenAPI, GraphQL, AsyncAPI, or other contract.
@@ -167,37 +177,32 @@ network: true
 overview: 'Adwarp is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Advertising, Open Source, CLI, LinkedIn, and Google Ads.
 
 
-  Adwarp''s developer surface includes CLI, changelog, authentication, pricing, documentation, API reference, getting-started guide, and 14 more developer resources.'
+  Adwarp''s developer surface includes CLI, changelog, authentication, pricing, documentation, API reference, getting-started guide, and 16 more developer resources.'
 plans:
 - name: Adwarp Plans Pricing
   plan_count: 0
   slug: adwarp-dev-plans-pricing
-random_paper: 15
+random_paper: 23
 rate_limits:
 - limit_count: 0
   name: Adwarp Rate Limits
   slug: adwarp-dev-rate-limits
-scopes:
-- name: Adwarp Scopes
-  scope_count: 0
-  slug: adwarp-dev-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
   composite: 28.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.26
+      contribution: -0.21
       facet: regulatory
       mean: 15.1
-      score: 23.5
+      score: 13.7
       weight: 0.15
-    base: 27.1
+    base: 28.56
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.36
+    uncapped: 28.35
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 26
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -208,7 +213,7 @@ score:
     access_clarity: 36.2
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 54.8
+    developer_ergonomics: 62.1
     discoverability: 64.3
     operational_transparency: 19.0
   needs_work:
@@ -226,14 +231,15 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 13.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/adwarp-dev/adwarp-dev-2026-12-08T091313.png
 security:
 - kind: authentication
   name: Adwarp Authentication

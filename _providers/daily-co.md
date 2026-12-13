@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,16 +34,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 29.7
-  scored_at: '2026-11-28'
+  score: 35.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 44
   human_in_the_loop: 4
@@ -50,11 +52,8 @@ agentic_access:
   operation_count: 73
   slug: daily-co-agentic-access
   summary_line: 73 operations · 44 acting · 4 human-in-the-loop
-api_count: 1
+api_count: 2
 apis:
-- description: REST API for managing Daily domains, rooms, meeting tokens, recordings, transcripts, meetings, participants, presence, batch operations, dial-in/dial-out (PSTN/SIP), webhooks, live streaming and Daily
-  name: Daily REST API
-  slug: rest-api
 - description: REST API and SDKs for deploying and managing voice AI agents built with the open-source Pipecat framework on Daily's infrastructure.
   name: Pipecat Cloud (Daily Bots) API
   slug: pipecat-cloud
@@ -302,8 +301,11 @@ apis:
     question: What SIP URI does a registered SIP client have?
   phrasing_ops: 11
   slug: daily-co-dial-in-api
-artifact_total: 38
+artifact_total: 63
 asyncapis:
+- description: ''
+  name: Daily Co Webhooks
+  slug: daily-co-webhooks
 - description: ''
   name: Review
   slug: review
@@ -351,6 +353,113 @@ collections:
   name: Daily REST API
   slug: open-daily-co
 common:
+- group: design
+  href: https://artifacts.apis.io/daily-co/rules/daily-co-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/daily-co-rules.yml
+- group: design
+  href: https://artifacts.apis.io/daily-co/json-ld/daily-co-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/daily-co-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/daily-co/vocabulary/daily-co-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/daily-co-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/daily-co/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/daily-co/asyncapi/daily-co-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/daily-co-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/daily-co/data-model/daily-co-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/daily-co-data-model.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://www.daily.co/products/security-at-daily/
+- group: design
+  href: https://artifacts.apis.io/daily-co/errors/daily-co-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/daily-co-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/daily-co/conformance/daily-co-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/daily-co-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/daily-co/overlays/daily-co-batch-rooms-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/daily-co-batch-rooms-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/daily-co/llms/daily-co-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/daily-co-llms.txt
+- group: other
+  href: https://artifacts.apis.io/daily-co/a2a/daily-co-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/daily-co-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/daily-co/well-known/daily-co-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/daily-co-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/daily-co/hosts/daily-co-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/daily-co-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/daily-co/integrations/daily-co-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/daily-co-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/daily-co/vendors/daily-co-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/daily-co-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.daily.co/legal/terms-of-service
+- group: operate
+  title: ''
+  type: Support
+  url: https://www.daily.co/company/contact/support/
+- group: start
+  title: ''
+  type: SignUp
+  url: https://dashboard.daily.co/u/signup
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.daily.co/legal/privacy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.daily.co/news/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.daily.co/docs/daily-js/quickstart
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.daily.co/llms.txt
 - group: other
   href: https://artifacts.apis.io/daily-co/capabilities/daily-co-capability-edges.yml
   title: ''
@@ -445,7 +554,7 @@ common:
   type: Attestations
   url: compliance/daily-co-compliance.yml
 created: '2026-05-08'
-description: Daily provides WebRTC video and audio infrastructure for developers — REST APIs for rooms, recordings, transcripts, meetings, dial-out and Daily Bots / Pipecat Cloud (voice AI agents), plus client SDKs for Web, iOS, Android, React Native and Flutter.
+description: Daily offers a comprehensive WebRTC platform that enables developers to embed real‑time video, audio, and AI‑powered voice interactions into their applications. Through a suite of REST APIs and client SDKs for Web, iOS, Android, React Native, and Flutter, Daily supports creating and managing rooms, recordings, transcripts, live streaming, dial‑out/in, and Daily Bots powered by Pipecat Cloud. The service emphasizes scalability, security, and easy integration for developers building communication‑rich experiences.
 finops:
 - has_sources: true
   method: derived
@@ -455,53 +564,119 @@ finops:
   slug: daily-co-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/daily-co.png
+json_schemas:
+- name: DailyLiveStreamingOptions
+  property_count: 14
+  slug: daily-co-daily-live-streaming-options
+- name: DailyStreamingOptions
+  property_count: 11
+  slug: daily-co-daily-streaming-options
+- name: dialout-properties
+  property_count: 10
+  slug: daily-co-dialout-properties
+- name: domain_dialin_config_create_req
+  property_count: 8
+  slug: daily-co-domain-dialin-config-create-req
+- name: domain_dialin_config_info_res
+  property_count: 3
+  slug: daily-co-domain-dialin-config-info-res
+- name: domain_dialin_config_update_req
+  property_count: 7
+  slug: daily-co-domain-dialin-config-update-req
+- name: domain
+  property_count: 1
+  slug: daily-co-domain
+- name: meeting_participants-get-res
+  property_count: 1
+  slug: daily-co-meeting-participants-get-res
+- name: meetings_meeting-get-res
+  property_count: 6
+  slug: daily-co-meetings-meeting-get-res
+- name: post_webhook
+  property_count: 5
+  slug: daily-co-post-webhook
+- name: properties
+  property_count: 24
+  slug: daily-co-properties
+- name: DailyStreamingOptions
+  property_count: 12
+  slug: daily-co-recording-streaming-options
+- name: recordings_bucket
+  property_count: 7
+  slug: daily-co-recordings-bucket
+- name: room-properties
+  property_count: 49
+  slug: daily-co-room-properties
+- name: rooms-room_name-get-res
+  property_count: 7
+  slug: daily-co-rooms-room-name-get-res
+- name: signed_recording_link
+  property_count: 0
+  slug: daily-co-signed-recording-link
+- name: signed_transcript_link
+  property_count: 0
+  slug: daily-co-signed-transcript-link
+- name: transcription_bucket
+  property_count: 6
+  slug: daily-co-transcription-bucket
+- name: update_webhook
+  property_count: 5
+  slug: daily-co-update-webhook
+- name: webhook
+  property_count: 12
+  slug: daily-co-webhook
+jsonld:
+- class_count: 27
+  name: Daily Co Context
+  property_count: 128
+  slug: daily-co-context
 layout: provider
 modified: '2026-05-08'
 name: Daily
 nav: Providers
 network: true
-overview: 'Daily publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Domain API, Meetings API, Presence API, and 12 more. Tagged areas include Daily, Real-Time, WebRTC, Video, and Audio.
+overview: 'Daily publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Domain API, Meetings API, Presence API, and 11 more. Tagged areas include Daily, Real-Time, WebRTC, Video, and Audio.
 
 
-  The Daily catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Daily catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Daily''s developer surface includes authentication, documentation, pricing, engineering blog, GitHub presence, and 16 more developer resources.'
+  Daily''s developer surface includes support, signup flow, getting-started guide, API reference, authentication, documentation, pricing, and 37 more developer resources.'
 plans:
 - name: Daily Plans Pricing
   plan_count: 2
   slug: daily-co-plans-pricing
-random_paper: 6
+random_paper: 2
 rate_limits:
 - limit_count: 3
   name: Daily Rate Limits
   slug: daily-co-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 104
+  effective_rule_count: 105
   extends:
   - spectral:oas
   name: Daily API Rules
-  rule_count: 63
+  rule_count: 64
   severity_counts:
     error: 46
     hint: 0
-    info: 5
+    info: 6
     warn: 12
   slug: daily-co-rules
 score:
-  band: developing
-  composite: 48.6
+  band: strong
+  composite: 65.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.18
+      contribution: 1.73
       facet: regulatory
       mean: 17.9
-      score: 16.7
+      score: 29.4
       weight: 0.15
     - against: base
-      contribution: 3.94
+      contribution: 2.25
       facet: open_source
       score: 85.0
       weight: 0.1
@@ -511,23 +686,23 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 45.56
+    base: 62.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.61
+    uncapped: 65.77
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 52.5
+    artifact_dirs: 40
+    catalog_earned: 73.8
     catalog_earned_first_party: 8.0
-    catalog_gap: 62.5
+    catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 17.2
   facets:
-    access_clarity: 36.2
-    contract_governance: 13.6
-    contract_quality: 65.8
-    developer_ergonomics: 31.0
-    discoverability: 66.1
+    access_clarity: 70.2
+    contract_governance: 35.6
+    contract_quality: 82.2
+    developer_ergonomics: 43.6
+    discoverability: 75.0
     operational_transparency: 57.1
   open_source:
     applies: true
@@ -535,20 +710,27 @@ score:
   previous_composite: 48.6
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 48.1
-      total: 27
+      marker_coverage: 100.0
+      total: 13
+    mcp: unknown
+    skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: US
+      standard: hipaa
+    jurisdictions_satisfied: 1
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 16.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 29.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -566,6 +748,16 @@ security:
   name: Daily Trust Center
   slug: daily-co-trust-center
   summary_line: SOC 2, ISO 27001, HIPAA, GDPR
+skill_count: 4
+skills:
+- name: daily-co-buy-phone-number
+  slug: daily-co-buy-phone-number
+- name: daily-co-create-room-and-start-recording
+  slug: daily-co-create-room-and-start-recording
+- name: daily-co-manage-webhooks
+  slug: daily-co-manage-webhooks
+- name: daily-co-meeting-token-workflow
+  slug: daily-co-meeting-token-workflow
 slug: daily-co
 tags:
 - Daily

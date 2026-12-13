@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: The SevenRooms API is a RESTful interface for hospitality data and operations. It exposes reservations, guest profiles, and feedback scores, and supports retrieving venue info, searching shift-level a
@@ -49,6 +51,43 @@ apis:
   slug: rest-api
 artifact_total: 27
 common:
+- group: agent
+  href: https://artifacts.apis.io/sevenrooms/llms/sevenrooms-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/sevenrooms-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/sevenrooms/well-known/sevenrooms-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/sevenrooms-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/sevenrooms/hosts/sevenrooms-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/sevenrooms-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/sevenrooms/integrations/sevenrooms-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/sevenrooms-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/sevenrooms/vendors/sevenrooms-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/sevenrooms-vendors.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.sevenrooms.com/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://sevenrooms.com/press/
+- group: other
+  title: ''
+  type: Leadership
+  url: https://sevenrooms.com/team/
 - group: auth
   href: https://artifacts.apis.io/sevenrooms/security/sevenrooms-trust-center.yml
   title: ''
@@ -160,6 +199,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/sevenrooms-data-license.yml
+coverage:
+  checked: '2026-12-11'
+  detail: The provider's documentation site (api-docs.sevenrooms.com) offers only HTML pages without a downloadable OpenAPI/Swagger spec.
+  evidence:
+  - status: 404
+    url: https://api-docs.sevenrooms.com/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-06-02'
 description: SevenRooms is a guest experience, reservations, and retention platform for the hospitality industry, helping restaurants, hotels, nightlife, and entertainment venues manage reservations, waitlists, CRM, and marketing. Founded in 2011 and serving clients in more than 1,000 cities worldwide, the platform unifies a restaurant tech stack with 100-plus integrations across POS, payments, booking channels, delivery, and marketing tools, plus a flexible RESTful API. The API exposes reservation, guest profile, and feedback data and supports searching availability and creating bookings. Access to the partner-facing developer documentation is gated to approved venue operators and integration partners via individually provisioned accounts (as of February 26, SevenRooms moved to individually provisioned documentation accounts).
 features:
@@ -215,7 +262,7 @@ network: true
 overview: 'SevenRooms is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Restaurant, Reservations, Waitlist, CRM, and Marketing.
 
 
-  SevenRooms'' developer surface includes documentation, API reference, signup flow, support, engineering blog, pricing, and 19 more developer resources.'
+  SevenRooms'' developer surface includes documentation, API reference, signup flow, support, engineering blog, pricing, and 27 more developer resources.'
 plans:
 - name: SevenRooms Plans Pricing
   plan_count: 2
@@ -227,7 +274,7 @@ rate_limits:
   slug: sevenrooms-rate-limits
 score:
   band: thin
-  composite: 28.1
+  composite: 30.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -236,34 +283,35 @@ score:
       mean: 15.1
       score: 18.6
       weight: 0.15
-    base: 27.57
+    base: 29.62
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.09
+    uncapped: 30.15
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 22
     catalog_earned: 36.0
     catalog_earned_first_party: 0.0
     catalog_gap: 79.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.0
   facets:
     access_clarity: 63.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 35.7
-    discoverability: 64.3
-    operational_transparency: 9.5
+    developer_ergonomics: 34.9
+    discoverability: 67.9
+    operational_transparency: 23.8
   previous_composite: 28.1
-  provenance: null
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 37.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://foliofact.com
@@ -138,7 +140,7 @@ plans:
 - name: FolioFact Plans Pricing
   plan_count: 2
   slug: foliofact-com-plans-pricing
-random_paper: 15
+random_paper: 27
 score:
   band: thin
   composite: 31.3
@@ -150,11 +152,11 @@ score:
       mean: 20.6
       score: 23.1
       weight: 0.15
-    base: 30.97
+    base: 30.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.34
+    uncapped: 31.26
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 15
     catalog_earned: 40.0
     catalog_earned_first_party: 8.0
     catalog_gap: 75.0
@@ -165,7 +167,7 @@ score:
     access_clarity: 42.6
     contract_governance: 4.5
     contract_quality: 41.1
-    developer_ergonomics: 19.0
+    developer_ergonomics: 18.6
     discoverability: 78.3
     operational_transparency: 0.0
   previous_composite: 31.3
@@ -183,13 +185,14 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 23.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
     reason: read_only
+screenshot: https://apis.io/screenshots/foliofact-com/foliofact-com-2026-12-08T210327.png
 security:
 - kind: domain-security
   name: FolioFact Domain Security

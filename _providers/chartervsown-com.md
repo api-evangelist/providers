@@ -171,7 +171,7 @@ overview: 'Charter vs Own publishes 1 API contract, indexed on the [APIs.io](htt
 
 
   Charter vs Own''s developer surface includes authentication and 23 more developer resources.'
-random_paper: 18
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 94
@@ -185,6 +185,7 @@ rules:
     info: 5
     warn: 1
   slug: chartervsown-com-rules
+screenshot: https://apis.io/screenshots/chartervsown-com/chartervsown-com-2026-12-08T195828.png
 security:
 - kind: authentication
   name: Charter vs Own Authentication

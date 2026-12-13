@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.7
-  scored_at: '2026-11-28'
+  score: 34.1
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'Legacy HL7 FHIR DSTU2 (1.0.2) endpoint operated by Select Medical on the same Epic platform, registered as "Select Medical" in Epic''s public DSTU2 endpoint directory since 2020-06-01 and still listed '
@@ -482,7 +484,7 @@ press:
 - date: ''
   title: Select Medical Holdings Corporation Announces ...
   url: https://www.prnewswire.com/news-releases/select-medical-holdings-corporation-announces-expiration-of-hart-scott-rodino-waiting-period-302756311.html
-random_paper: 17
+random_paper: 9
 rate_limits:
 - limit_count: 0
   name: Select Medical Holdings Rate Limits
@@ -522,9 +524,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 30.04
+    base: 29.98
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.43
+    uncapped: 32.38
   coverage:
     artifact_dirs: 27
     catalog_earned: 41.5
@@ -537,7 +539,7 @@ score:
     access_clarity: 10.6
     contract_governance: 31.8
     contract_quality: 59.0
-    developer_ergonomics: 13.7
+    developer_ergonomics: 13.4
     discoverability: 66.1
     operational_transparency: 0.0
   previous_composite: 32.4
@@ -556,8 +558,8 @@ score:
     regime: Health
     regime_id: health
     score: 32.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

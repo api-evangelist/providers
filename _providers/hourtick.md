@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 52.5
-  scored_at: '2026-11-28'
+  score: 55.5
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: The Hourtick REST API provides task, time tracking, and AI agent operations. Auth via personal API token.
@@ -267,6 +269,10 @@ common:
   title: ''
   type: AIPreferences
   url: ai-preferences/hourtick-ai-preferences.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/hourtick/hourtick-plugin
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -314,7 +320,7 @@ overview: 'Hourtick publishes 1 API contract, indexed on the [APIs.io](https://a
   The Hourtick catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Hourtick''s developer surface includes authentication, pricing, getting-started guide, API reference, documentation, and 28 more developer resources.'
+  Hourtick''s developer surface includes authentication, pricing, getting-started guide, API reference, documentation, and 29 more developer resources.'
 plans:
 - name: Hourtick Plans Pricing
   plan_count: 2
@@ -322,7 +328,7 @@ plans:
 - name: Hourtick Price Estimates
   plan_count: 0
   slug: hourtick-price-estimates
-random_paper: 15
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -338,7 +344,7 @@ rules:
   slug: hourtick-rules
 score:
   band: strong
-  composite: 54.4
+  composite: 55.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -353,9 +359,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 52.49
+    base: 53.55
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 54.43
+    uncapped: 55.49
   coverage:
     artifact_dirs: 33
     catalog_earned: 62.8
@@ -363,12 +369,12 @@ score:
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 78.7
     contract_governance: 35.6
     contract_quality: 63.4
-    developer_ergonomics: 40.5
+    developer_ergonomics: 45.8
     discoverability: 66.7
     operational_transparency: 14.3
   previous_composite: 54.4
@@ -386,8 +392,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

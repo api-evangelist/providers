@@ -14,10 +14,11 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 33
   human_in_the_loop: 0
@@ -118,8 +120,8 @@ apis:
   slug: abound-w-9-api
 - baseURL: https://production-api.withabound.com
   baseurl_source: declared
-  description: The Abound API V4 API from Abound — 0 operation(s) for abound api v4.
-  name: Abound API V4 API
+  description: The Abound API V4 API from Abound, for abound api v4.
+  name: Abound Abound API V4 API
   slug: abound-abound-api-v4-api
 arazzos:
 - description: Create a user, collect their Form W-9, then run and read back a real-time TIN verification against the IRS.
@@ -131,7 +133,7 @@ arazzos:
 - description: Run the full 1099-NEC lifecycle - create the document, file it with federal and state authorities, then mail the payee copy.
   name: Create, file and mail a Form 1099-NEC
   slug: abound-file-1099-nec.arazzo
-artifact_total: 39
+artifact_total: 68
 asyncapis:
 - description: 'The Abound webhook event surface: 44 HMAC-signed events covering Users, TIN Verifications, Mailings, Form 1099-INT/K/MISC/NEC and Forms W-9, W-8BEN and W-8BEN-E. Derived from the first-party Fern API '
   name: Abound API v4 - Webhooks
@@ -177,6 +179,40 @@ collections:
   name: Abound API - v4 1099-INT W-9 API
   slug: open-abound-w-9-api
 common:
+- group: design
+  href: https://artifacts.apis.io/abound/rules/abound-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/abound-rules.yml
+- group: design
+  href: https://artifacts.apis.io/abound/json-ld/abound-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/abound-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/abound/vocabulary/abound-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/abound-vocabulary.yml
+- group: operate
+  href: https://artifacts.apis.io/abound/lifecycle/abound-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/abound-lifecycle.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.withabound.com/
+- group: other
+  href: https://artifacts.apis.io/abound/hosts/abound-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/abound-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/abound/integrations/abound-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/abound-integration-edges.yml
 - group: other
   href: https://artifacts.apis.io/abound/capabilities/abound-capability-edges.yml
   title: ''
@@ -187,10 +223,6 @@ common:
   title: ''
   type: Overlay
   url: overlays/abound-v4-overlay.yaml
-- group: company
-  title: ''
-  type: Website
-  url: https://withabound.com
 - group: build
   href: https://artifacts.apis.io/abound/packages/abound-packages.yml
   title: ''
@@ -261,11 +293,6 @@ common:
   title: ''
   type: X-MCPServerCandidate
   url: mcp/abound-mcp.yml
-- group: agent
-  href: https://artifacts.apis.io/abound/llms/abound-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/abound-llms.txt
 - group: auth
   href: https://artifacts.apis.io/abound/security/abound-domain-security.yml
   title: ''
@@ -291,9 +318,107 @@ common:
   title: ''
   type: Arazzo
   url: arazzo/abound-correct-or-void-1099.arazzo.yml
+coverage:
+  checked: '2026-12-07'
+  detail: The Abound API hosts (production-api.withabound.com, api.withabound.com, sandbox-api.withabound.com) are unreachable and no documentation or spec is available.
+  evidence:
+  - status: 0
+    url: https://production-api.withabound.com/openapi.json
+  reason: defunct
+  state: none
 created: '2026-07-17'
 description: 'Abound was a US tax-compliance API company for platforms, marketplaces and fintechs serving the 1099 economy. Its v4 REST API covered the full information-return lifecycle: collecting Form W-9, W-8BEN and W-8BEN-E from payees, running real-time TIN verification against the IRS, then generating, filing, correcting, voiding and physically mailing Form 1099-NEC, 1099-MISC, 1099-K and 1099-INT to federal and state tax authorities. It also shipped drop-in UI components for payee onboarding, a 44-event webhook surface, and an official TypeScript SDK. Abound was acquired (announced November 2024) and the service has since been retired: the withabound.com DNS zone is fully de-delegated, the API and docs hosts no longer resolve, and the GitHub organization has been removed. This profile preserves the API surface, recovered from the first-party Fern API Definition shipped inside the official npm package.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/abound.png
+json_schemas:
+- name: AccessTokenSchema
+  property_count: 5
+  slug: abound-access-token-schema
+- name: EDeliveryConsentSchema
+  property_count: 5
+  slug: abound-edelivery-consent-schema
+- name: Form1099IntCorrectRequestSchema
+  property_count: 3
+  slug: abound-form1099-int-correct-request-schema
+- name: Form1099IntRequestSchema
+  property_count: 5
+  slug: abound-form1099-int-request-schema
+- name: Form1099IntSchema
+  property_count: 14
+  slug: abound-form1099-int-schema
+- name: Form1099KCorrectRequestSchema
+  property_count: 3
+  slug: abound-form1099-kcorrect-request-schema
+- name: Form1099KRequestSchema
+  property_count: 5
+  slug: abound-form1099-krequest-schema
+- name: Form1099KSchema
+  property_count: 14
+  slug: abound-form1099-kschema
+- name: Form1099MiscCorrectRequestSchema
+  property_count: 3
+  slug: abound-form1099-misc-correct-request-schema
+- name: Form1099MiscRequestSchema
+  property_count: 5
+  slug: abound-form1099-misc-request-schema
+- name: Form1099MiscSchema
+  property_count: 14
+  slug: abound-form1099-misc-schema
+- name: Form1099NecCorrectRequestSchema
+  property_count: 3
+  slug: abound-form1099-nec-correct-request-schema
+- name: Form1099NecRequestSchema
+  property_count: 5
+  slug: abound-form1099-nec-request-schema
+- name: Form1099NecSchema
+  property_count: 14
+  slug: abound-form1099-nec-schema
+- name: MailingRequestSchema
+  property_count: 2
+  slug: abound-mailing-request-schema
+- name: MailingSchema
+  property_count: 8
+  slug: abound-mailing-schema
+- name: OkSchema
+  property_count: 0
+  slug: abound-ok-schema
+- name: TaxTreatySchema
+  property_count: 4
+  slug: abound-tax-treaty-schema
+- name: TinVerificationRequestSchema
+  property_count: 3
+  slug: abound-tin-verification-request-schema
+- name: TinVerificationSchema
+  property_count: 8
+  slug: abound-tin-verification-schema
+- name: UserRequestSchema
+  property_count: 3
+  slug: abound-user-request-schema
+- name: UserSchema
+  property_count: 5
+  slug: abound-user-schema
+- name: W8BenERequestSchema
+  property_count: 3
+  slug: abound-w8-ben-erequest-schema
+- name: W8BenESchema
+  property_count: 7
+  slug: abound-w8-ben-eschema
+- name: W8BenRequestSchema
+  property_count: 3
+  slug: abound-w8-ben-request-schema
+- name: W8BenSchema
+  property_count: 7
+  slug: abound-w8-ben-schema
+- name: W9RequestSchema
+  property_count: 4
+  slug: abound-w9-request-schema
+- name: W9Schema
+  property_count: 7
+  slug: abound-w9-schema
+jsonld:
+- class_count: 56
+  name: Abound Context
+  property_count: 138
+  slug: abound-context
 layout: provider
 modified: '2026-09-16'
 name: Abound
@@ -302,11 +427,11 @@ network: true
 overview: 'Abound publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including 1099-INT API, 1099-K API, 1099-MISC API, and 11 more. Tagged areas include Company, Tax, Tax Compliance, Regulatory Compliance, and Financial Services.
 
 
-  The Abound catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Abound catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Abound''s developer surface includes authentication, sandbox, and 21 more developer resources.'
-random_paper: 9
+  Abound''s developer surface includes authentication, sandbox, and 26 more developer resources.'
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 98
@@ -324,10 +449,10 @@ score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 26
-    catalog_earned: 41.5
+    artifact_dirs: 32
+    catalog_earned: 62.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 73.5
+    catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
@@ -356,8 +481,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -373,13 +498,13 @@ security:
   summary_line: TLSv1.3 · DNSSEC · DMARC
 skill_count: 4
 skills:
-- name: Collect a W-9 and verify the payee TIN
+- name: collect-a-w-9-and-verify-the-payee-tin
   slug: abound-collect-w9-and-verify-tin
-- name: Consume Abound webhooks
+- name: consume-abound-webhooks
   slug: abound-consume-webhooks
-- name: Correct or void a filed 1099
+- name: correct-or-void-a-filed-1099
   slug: abound-correct-or-void-1099
-- name: Create, file and mail a Form 1099-NEC
+- name: create-file-and-mail-a-form-1099-nec
   slug: abound-file-1099-nec
 slug: abound
 tags:
@@ -393,5 +518,4 @@ tags:
 - Documents
 - Webhook
 - Retired
-website: https://withabound.com
 ---

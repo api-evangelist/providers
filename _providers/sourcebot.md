@@ -17,10 +17,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.9
-  scored_at: '2026-11-28'
+  score: 45.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -58,26 +60,87 @@ apis:
   baseurl_source: declared
   description: Enterprise endpoints for user management and audit logging.
   name: Sourcebot Enterprise (EE) API
+  phrasing_intents:
+  - id: getUser
+    intent: Get an organization member
+    question: How do I look up one user's details by ID?
+  - id: deleteUser
+    intent: Remove a user from the organization
+    question: How do I revoke a user's access and sessions?
+  - id: listUsers
+    intent: List all organization members
+    question: Who are the members of my organization?
+  - id: listAuditRecords
+    intent: List audit log entries
+    question: How do I see who changed what in my organization?
+  phrasing_ops: 4
   slug: sourcebot-enterprise-ee-api
 - baseURL: https://app.sourcebot.dev
   baseurl_source: declared
   description: Git history, diff, and file content endpoints.
   name: Sourcebot Git API
+  phrasing_intents:
+  - id: getFileSource
+    intent: Get the raw source of a file
+    question: How do I read the raw content of a file in a repository at a specific revision?
+  - id: getFileBlame
+    intent: Show blame for a file
+    question: Who committed each line of a file, and when?
+  - id: getFileTree
+    intent: Get a repository file tree
+    question: What files are in a repository at a given revision?
+  - id: getDiff
+    intent: Get a diff between two commits
+    question: What changed between two commits in a repository?
+  - id: listCommits
+    intent: List commits in a repository
+    question: Who committed what in a repository over a date range?
+  - id: getCommit
+    intent: Get details of one commit
+    question: What are the parent commits of a given commit?
+  - id: listCommitAuthors
+    intent: List authors who committed in a repo
+    question: Which authors have committed in a repository, ranked by commit count?
+  phrasing_ops: 7
   slug: sourcebot-git-api
 - baseURL: https://app.sourcebot.dev
   baseurl_source: declared
   description: Repository listing and metadata endpoints.
   name: Sourcebot Repositories API
+  phrasing_intents:
+  - id: listRepositories
+    intent: Search and list repositories
+    question: How do I find repositories matching a keyword?
+  phrasing_ops: 1
   slug: sourcebot-repositories-api
 - baseURL: https://app.sourcebot.dev
   baseurl_source: declared
   description: Code search and symbol navigation endpoints.
   name: Sourcebot Search & Navigation API
+  phrasing_intents:
+  - id: search
+    intent: Search code across repositories
+    question: Can I search for a string across all my repositories and get matching file chunks?
+  - id: findDefinitions
+    intent: Find where a symbol is defined
+    question: Where is a given function or variable defined in the codebase?
+  - id: findReferences
+    intent: Find where a symbol is referenced
+    question: Which lines in the codebase reference a particular function?
+  phrasing_ops: 3
   slug: sourcebot-search-navigation-api
 - baseURL: https://app.sourcebot.dev
   baseurl_source: declared
   description: System health and version endpoints.
   name: Sourcebot System API
+  phrasing_intents:
+  - id: getVersion
+    intent: Get the running Sourcebot version
+    question: Which version of Sourcebot is my instance running?
+  - id: getHealth
+    intent: Check the Sourcebot instance health
+    question: Is my Sourcebot instance up and responding?
+  phrasing_ops: 2
   slug: sourcebot-system-api
 artifact_total: 21
 collections:
@@ -266,6 +329,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/sourcebot-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/sourcebot-dev/sourcebot-cursor-plugin
 created: '2026-07-17'
 description: Sourcebot is a self-hosted code understanding platform built by Taqla Inc. that helps developers and AI agents search, navigate, and understand large enterprise codebases. It indexes every repository across GitHub, GitLab, Bitbucket, Azure DevOps, Gerrit, and Gitea and runs entirely inside your own infrastructure, so source code never leaves your deployment. Alongside a fast regex- and symbol-aware code search UI with file explorer and git history/blame, Sourcebot ships "Ask Sourcebot" natural-language codebase Q&A and an agent code context layer (an MCP server) that gives coding agents like Cursor and Claude Code grounded context across every repo. Its public REST API exposes search, symbol navigation, repository listing, git history/blame/diff, and enterprise user/audit endpoints, secured with API keys (and EE OAuth for agent clients). Free self-hosted Basic tier, paid Pro tier for AI and enterprise security.
 finops:
@@ -292,7 +359,7 @@ overview: 'Sourcebot publishes 1 API contract, indexed on the [APIs.io](https://
   The Sourcebot catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Sourcebot''s developer surface includes documentation, API reference, getting-started guide, quickstart, engineering blog, pricing, signup flow, and 30 more developer resources.'
+  Sourcebot''s developer surface includes documentation, API reference, getting-started guide, quickstart, engineering blog, pricing, signup flow, and 31 more developer resources.'
 plans:
 - name: Sourcebot Plans Pricing
   plan_count: 3
@@ -300,7 +367,7 @@ plans:
 - name: Sourcebot Price Estimates
   plan_count: 0
   slug: sourcebot-price-estimates
-random_paper: 20
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -316,7 +383,7 @@ rules:
   slug: sourcebot-rules
 score:
   band: strong
-  composite: 57.9
+  composite: 58.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -331,9 +398,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 58.13
+    base: 58.25
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 57.95
+    uncapped: 58.07
   coverage:
     artifact_dirs: 41
     catalog_earned: 56.5
@@ -341,12 +408,12 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 83.0
     contract_governance: 18.2
     contract_quality: 46.5
-    developer_ergonomics: 73.2
+    developer_ergonomics: 73.8
     discoverability: 75.0
     operational_transparency: 42.9
   previous_composite: 57.9
@@ -366,8 +433,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

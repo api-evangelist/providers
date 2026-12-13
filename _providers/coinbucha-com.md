@@ -15,8 +15,9 @@ agent_readiness:
     agent_card: false
     agent_skills: false
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.8
-  scored_at: '2026-11-28'
+  score: 32.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -57,6 +59,11 @@ apis:
   slug: coinbucha-com-bitcoin-api
 artifact_total: 6
 common:
+- group: other
+  href: https://artifacts.apis.io/coinbucha-com/capabilities/coinbucha-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/coinbucha-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/coinbucha-com/agentic-access/coinbucha-com-agentic-access.yml
   title: ''
@@ -137,12 +144,12 @@ overview: 'CoinBucha publishes 1 API contract indexed on the [APIs.io](https://a
   The CoinBucha catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  CoinBucha''s developer surface includes pricing and 12 more developer resources.'
+  CoinBucha''s developer surface includes pricing and 13 more developer resources.'
 plans:
 - name: CoinBucha Plans Pricing
   plan_count: 0
   slug: coinbucha-com-plans-pricing
-random_paper: 4
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 74
@@ -171,7 +178,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 25.77
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 16
     catalog_earned: 37.8
     catalog_earned_first_party: 0.0
     catalog_gap: 77.3
@@ -201,8 +208,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 8.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

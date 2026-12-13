@@ -15,10 +15,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: deployed
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 63.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 56
   human_in_the_loop: 4
@@ -180,6 +182,11 @@ asyncapis:
   name: Inite Ai Webhooks
   slug: inite-ai-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/inite-ai/capabilities/inite-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/inite-ai-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/inite-ai/agentic-access/inite-ai-agentic-access.yml
   title: ''
@@ -372,6 +379,42 @@ common:
   title: ''
   type: DataLicense
   url: data-license/inite-ai-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/inite-ai/inite-brain-service
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/inite-ai/inite-billing-service
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/inite-ai/inite-triad
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/inite-ai/inite-auth-service
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/inite-ai/inite-visibility
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/inite-ai/inite-diagnostic
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/inite-ai/ideaudit-mcp
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/inite-ai/inite-club-mcp
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://inite.ai/.well-known/agent-skills/index.json
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -412,8 +455,8 @@ overview: 'inite-ai publishes 2 API contracts, indexed on the [APIs.io](https://
   The inite-ai catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  inite-ai''s developer surface includes authentication, engineering blog, documentation, API reference, pricing, support, and 35 more developer resources.'
-random_paper: 4
+  inite-ai''s developer surface includes authentication, engineering blog, documentation, API reference, pricing, support, and 45 more developer resources.'
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 59
@@ -429,7 +472,7 @@ rules:
   slug: inite-ai-rules
 score:
   band: strong
-  composite: 62.8
+  composite: 62.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -444,22 +487,22 @@ score:
       mean: 7.06
       score: 100.0
       weight: 0.1
-    base: 51.53
+    base: 51.29
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.79
+    uncapped: 62.55
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 33
     catalog_earned: 53.8
     catalog_earned_first_party: 0.0
     catalog_gap: 61.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
     contract_quality: 67.5
-    developer_ergonomics: 51.7
+    developer_ergonomics: 50.5
     discoverability: 86.7
     operational_transparency: 21.4
   needs_work:
@@ -485,8 +528,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

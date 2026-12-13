@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,16 +37,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 30.6
-  scored_at: '2026-11-28'
+  score: 37.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 88
   human_in_the_loop: 4
@@ -53,7 +55,7 @@ agentic_access:
   operation_count: 159
   slug: docker-hub-agentic-access
   summary_line: 159 operations · 88 acting · 4 human-in-the-loop
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://hub.docker.com/v2
   baseurl_source: declared
@@ -512,16 +514,6 @@ apis:
   slug: docker-hub-service-api
 - baseURL: https://hub.docker.com/v2
   baseurl_source: declared
-  description: The Session (experimental) API from Docker Hub — 1 operation(s) for session (experimental).
-  name: Docker Hub Session (experimental) API
-  phrasing_intents:
-  - id: Session
-    intent: Start an interactive session with the server
-    question: How do I start an interactive session with the Docker daemon?
-  phrasing_ops: 1
-  slug: docker-hub-session-experimental-api
-- baseURL: https://hub.docker.com/v2
-  baseurl_source: declared
   description: Engines can be clustered together in a swarm. See the swarm mode documentation for more information.
   name: Docker Hub Swarm API
   phrasing_intents:
@@ -588,16 +580,6 @@ apis:
   slug: docker-hub-task-api
 - baseURL: https://hub.docker.com/v2
   baseurl_source: declared
-  description: The Tasks API from Docker Hub — 1 operation(s) for tasks.
-  name: Docker Hub Tasks API
-  phrasing_intents:
-  - id: TaskLogs
-    intent: Get logs for a Swarm task
-    question: How do I read the stdout and stderr logs of a Swarm task?
-  phrasing_ops: 1
-  slug: docker-hub-tasks-api
-- baseURL: https://hub.docker.com/v2
-  baseurl_source: declared
   description: Create and manage persistent storage that can be attached to containers.
   name: Docker Hub Volume API
   phrasing_intents:
@@ -618,7 +600,32 @@ apis:
     question: Can I clean up all unused volumes at once?
   phrasing_ops: 5
   slug: docker-hub-volume-api
-artifact_total: 46
+- baseURL: https://hub.docker.com/v2
+  baseurl_source: declared
+  description: The Session API from Docker Hub, for session.
+  name: Docker Hub Session API
+  slug: docker-hub-session-api
+- baseURL: https://hub.docker.com/v2
+  baseurl_source: declared
+  description: The Session (experimental) API from Docker Hub, for session (experimental).
+  name: Docker Hub Session (experimental) API
+  phrasing_intents:
+  - id: Session
+    intent: Start an interactive session with the server
+    question: How do I start an interactive session with the Docker daemon?
+  phrasing_ops: 1
+  slug: docker-hub-session-experimental-api
+- baseURL: https://hub.docker.com/v2
+  baseurl_source: declared
+  description: The Tasks API from Docker Hub, for tasks.
+  name: Docker Hub Tasks API
+  phrasing_intents:
+  - id: TaskLogs
+    intent: Get logs for a Swarm task
+    question: How do I read the stdout and stderr logs of a Swarm task?
+  phrasing_ops: 1
+  slug: docker-hub-tasks-api
+artifact_total: 111
 collections:
 - collection_type: open
   name: Docker HUB access-tokens API
@@ -654,6 +661,104 @@ collections:
   name: Docker HUB API
   slug: open-docker-hub
 common:
+- group: design
+  href: https://artifacts.apis.io/docker-hub/rules/docker-hub-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/docker-hub-rules.yml
+- group: design
+  href: https://artifacts.apis.io/docker-hub/json-ld/docker-hub-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/docker-hub-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/docker-hub/vocabulary/docker-hub-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/docker-hub-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/docker-hub/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/docker-hub/data-model/docker-hub-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/docker-hub-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/docker-hub/errors/docker-hub-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/docker-hub-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/docker-hub/conformance/docker-hub-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/docker-hub-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/docker-hub/overlays/docker-hub-access-tokens-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/docker-hub-access-tokens-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/docker-hub/llms/docker-hub-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/docker-hub-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/docker-hub/well-known/docker-hub-www-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/docker-hub-www-security.txt
+- group: agent
+  href: https://artifacts.apis.io/docker-hub/well-known/docker-hub-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/docker-hub-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/docker-hub/hosts/docker-hub-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/docker-hub-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/docker-hub/integrations/docker-hub-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/docker-hub-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/docker-hub/vendors/docker-hub-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/docker-hub-vendors.yml
+- group: auth
+  title: ''
+  type: TrustCenter
+  url: https://www.docker.com/trust/
+- group: start
+  title: ''
+  type: SignUp
+  url: https://app.docker.com/signup
+- group: auth
+  title: ''
+  type: Security
+  url: https://hub.docker.com/categories/security
+- group: operate
+  title: ''
+  type: Roadmap
+  url: https://github.com/docker/roadmap
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.docker.com/company/newsroom
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.docker.com/get-started
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://www.docker.com/developers/sdk/
 - group: commercial
   href: https://artifacts.apis.io/docker-hub/plans/docker-hub-plans-pricing.yml
   title: ''
@@ -787,8 +892,16 @@ common:
   title: ''
   type: DataLicense
   url: data-license/docker-hub-data-license.yml
+coverage:
+  checked: '2026-12-08'
+  detail: Documentation pages for Docker Hub API are rendered via JavaScript and do not expose a machine‑readable OpenAPI spec.
+  evidence:
+  - status: 200
+    url: https://docs.docker.com/docker-hub/api/latest/
+  reason: js-rendered-docs
+  state: unreadable
 created: '2024-01-01'
-description: Docker Hub is the world's largest container image registry, providing a cloud-based service for finding, storing, sharing, and managing container images. It offers public and private repositories, automated builds, webhooks, and integrations with Docker tooling and CI/CD pipelines.
+description: Docker Hub is the world’s largest container image registry, offering a cloud‑based platform for developers and organizations to find, store, share, and manage container images. It supports public and private repositories, automated builds, webhooks, and deep integrations with Docker CLI, Docker Desktop, and CI/CD pipelines, enabling seamless image lifecycle management across development, testing, and production environments.
 finops:
 - has_sources: true
   method: derived
@@ -798,18 +911,207 @@ finops:
   slug: docker-hub-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/docker-hub.png
+json_schemas:
+- name: accessToken
+  property_count: 12
+  slug: docker-hub-access-token
+- name: AuthConfig
+  property_count: 4
+  slug: docker-hub-auth-config
+- name: AuthCreateTokenResponse
+  property_count: 1
+  slug: docker-hub-auth-create-token-response
+- name: bulk_invite
+  property_count: 1
+  slug: docker-hub-bulk-invite
+- name: Config
+  property_count: 5
+  slug: docker-hub-config
+- name: ConfigSpec
+  property_count: 3
+  slug: docker-hub-config-spec
+- name: ContainerConfig
+  property_count: 25
+  slug: docker-hub-container-config
+- name: ContainerSummary
+  property_count: 0
+  slug: docker-hub-container-summary
+- name: createAccessTokenRequest
+  property_count: 3
+  slug: docker-hub-create-access-token-request
+- name: createAccessTokensResponse
+  property_count: 12
+  slug: docker-hub-create-access-tokens-response
+- name: createOrgAccessTokenRequest
+  property_count: 4
+  slug: docker-hub-create-org-access-token-request
+- name: createOrgAccessTokenResponse
+  property_count: 8
+  slug: docker-hub-create-org-access-token-response
+- name: DistributionInspectResponse
+  property_count: 2
+  slug: docker-hub-distribution-inspect
+- name: EndpointSettings
+  property_count: 13
+  slug: docker-hub-endpoint-settings
+- name: getAccessTokensResponse
+  property_count: 5
+  slug: docker-hub-get-access-tokens-response
+- name: GetAuditActionsResponse
+  property_count: 1
+  slug: docker-hub-get-audit-actions-response
+- name: GetAuditLogsResponse
+  property_count: 1
+  slug: docker-hub-get-audit-logs-response
+- name: getOrgAccessTokenResponse
+  property_count: 8
+  slug: docker-hub-get-org-access-token-response
+- name: getOrgAccessTokensResponse
+  property_count: 4
+  slug: docker-hub-get-org-access-tokens-response
+- name: group_member
+  property_count: 11
+  slug: docker-hub-group-member
+- name: HostConfig
+  property_count: 65
+  slug: docker-hub-host-config
+- name: IdResponse
+  property_count: 1
+  slug: docker-hub-id-response
+- name: ImageDeleteResponseItem
+  property_count: 2
+  slug: docker-hub-image-delete-response-item
+- name: Image
+  property_count: 19
+  slug: docker-hub-image
+- name: ImageSummary
+  property_count: 10
+  slug: docker-hub-image-summary
+- name: invite
+  property_count: 6
+  slug: docker-hub-invite
+- name: IPAM
+  property_count: 3
+  slug: docker-hub-ipam
+- name: list_repositories_response
+  property_count: 4
+  slug: docker-hub-list-repositories-response
+- name: Network
+  property_count: 13
+  slug: docker-hub-network
+- name: NetworkSettings
+  property_count: 18
+  slug: docker-hub-network-settings
+- name: Node
+  property_count: 8
+  slug: docker-hub-node
+- name: NodeSpec
+  property_count: 4
+  slug: docker-hub-node-spec
+- name: org_group
+  property_count: 5
+  slug: docker-hub-org-group
+- name: org_member_paginated
+  property_count: 4
+  slug: docker-hub-org-member-paginated
+- name: org_member
+  property_count: 18
+  slug: docker-hub-org-member
+- name: orgSettings
+  property_count: 1
+  slug: docker-hub-org-settings
+- name: patchAccessTokenRequest
+  property_count: 2
+  slug: docker-hub-patch-access-token-request
+- name: patchAccessTokenResponse
+  property_count: 12
+  slug: docker-hub-patch-access-token-response
+- name: Plugin
+  property_count: 6
+  slug: docker-hub-plugin
+- name: PostUsersLoginSuccessResponse
+  property_count: 1
+  slug: docker-hub-post-users-login-success-response
+- name: ProcessConfig
+  property_count: 5
+  slug: docker-hub-process-config
+- name: repo_creation_request
+  property_count: 6
+  slug: docker-hub-repo-creation-request
+- name: RepositoryGroupCreationRequest
+  property_count: 2
+  slug: docker-hub-repository-group-creation-request
+- name: RepositoryGroup
+  property_count: 3
+  slug: docker-hub-repository-group
+- name: repository_info
+  property_count: 26
+  slug: docker-hub-repository-info
+- name: Resources
+  property_count: 30
+  slug: docker-hub-resources
+- name: restricted_images
+  property_count: 3
+  slug: docker-hub-restricted-images
+- name: Secret
+  property_count: 5
+  slug: docker-hub-secret
+- name: SecretSpec
+  property_count: 4
+  slug: docker-hub-secret-spec
+- name: Service
+  property_count: 7
+  slug: docker-hub-service
+- name: ServiceSpec
+  property_count: 8
+  slug: docker-hub-service-spec
+- name: ServiceUpdateResponse
+  property_count: 1
+  slug: docker-hub-service-update-response
+- name: Swarm
+  property_count: 8
+  slug: docker-hub-swarm
+- name: SwarmSpec
+  property_count: 8
+  slug: docker-hub-swarm-spec
+- name: SystemInfo
+  property_count: 57
+  slug: docker-hub-system-info
+- name: Task
+  property_count: 13
+  slug: docker-hub-task
+- name: updateOrgAccessTokenRequest
+  property_count: 4
+  slug: docker-hub-update-org-access-token-request
+- name: updateOrgAccessTokenResponse
+  property_count: 8
+  slug: docker-hub-update-org-access-token-response
+- name: UsersLoginRequest
+  property_count: 2
+  slug: docker-hub-users-login-request
+- name: Users2FALoginRequest
+  property_count: 2
+  slug: docker-hub-users2-falogin-request
+- name: Volume
+  property_count: 9
+  slug: docker-hub-volume
+jsonld:
+- class_count: 120
+  name: Docker Hub Context
+  property_count: 319
+  slug: docker-hub-context
 layout: provider
 modified: '2026-09-16'
 name: Docker Hub
 nav: Providers
 network: true
-overview: 'Docker Hub publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including Access Tokens API, Audit Logs API, Authentication API, and 23 more. Tagged areas include Containers, DevOps, Docker, and Registry.
+overview: 'Docker Hub publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 27 APIs, including Access Tokens API, Audit Logs API, Authentication API, and 24 more. Tagged areas include Containers, DevOps, Docker, Registry, and CI/CD.
 
 
-  The Docker Hub catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Docker Hub catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Docker Hub''s developer surface includes authentication, documentation, signup flow, pricing, changelog, engineering blog, support, and 23 more developer resources.'
+  Docker Hub''s developer surface includes signup flow, getting-started guide, authentication, documentation, pricing, changelog, engineering blog, and 44 more developer resources.'
 plans:
 - name: Docker Hub Plans Pricing
   plan_count: 9
@@ -817,85 +1119,88 @@ plans:
 - name: Docker Hub Price Estimates
   plan_count: 0
   slug: docker-hub-price-estimates
-random_paper: 8
+random_paper: 16
 rate_limits:
 - limit_count: 5
   name: Docker Hub Rate Limits
   slug: docker-hub-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 87
+  effective_rule_count: 92
   extends:
   - spectral:oas
   name: Docker Hub API Rules
-  rule_count: 46
+  rule_count: 51
   severity_counts:
     error: 30
     hint: 0
-    info: 3
-    warn: 13
+    info: 4
+    warn: 17
   slug: docker-hub-rules
 score:
-  band: developing
-  composite: 49.7
+  band: exemplar
+  composite: 68.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.56
+      contribution: 3.03
       facet: regulatory
       mean: 15.1
-      score: 25.5
+      score: 35.3
       weight: 0.15
     - against: peer mean
-      contribution: -0.71
+      contribution: 0.4
       facet: upsert
       mean: 7.06
-      score: 0.0
+      score: 11.1
       weight: 0.1
-    base: 48.82
+    base: 65.03
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.67
+    uncapped: 68.46
   coverage:
-    artifact_dirs: 28
-    catalog_earned: 51.5
+    artifact_dirs: 40
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 63.5
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 18.5
   facets:
-    access_clarity: 83.0
-    contract_governance: 13.6
-    contract_quality: 49.9
-    developer_ergonomics: 28.6
-    discoverability: 58.9
-    operational_transparency: 50.0
+    access_clarity: 89.4
+    contract_governance: 22.0
+    contract_quality: 76.9
+    developer_ergonomics: 50.6
+    discoverability: 80.4
+    operational_transparency: 54.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 49.7
+  previous_composite: 50.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
-      callable: 56.8
+      callable: 37.0
       derived: 0
-      marker_coverage: 0.0
-      total: 37
+      marker_coverage: 100.0
+      total: 27
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 35.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
-    score: 0.0
+    score: 11.1
 screenshot: https://apis.io/screenshots/docker-hub/docker-hub-2026-06-20T180106.png
 security:
 - kind: authentication
@@ -910,11 +1215,18 @@ security:
   name: Docker Hub Vulnerability Disclosure
   slug: docker-hub-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 2
+skills:
+- name: docker-hub-manage-access-tokens
+  slug: docker-hub-manage-access-tokens
+- name: docker-hub-push-image
+  slug: docker-hub-push-image
 slug: docker-hub
 tags:
 - Containers
 - DevOps
 - Docker
 - Registry
+- CI/CD
 website: https://hub.docker.com/
 ---

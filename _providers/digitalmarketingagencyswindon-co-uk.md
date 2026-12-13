@@ -32,6 +32,11 @@ apis:
   slug: digitalmarketingagencyswindon-co-uk-mcp-api
 artifact_total: 11
 common:
+- group: other
+  href: https://artifacts.apis.io/digitalmarketingagencyswindon-co-uk/capabilities/digitalmarketingagencyswindon-co-uk-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/digitalmarketingagencyswindon-co-uk-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/digitalmarketingagencyswindon-co-uk/agentic-access/digitalmarketingagencyswindon-co-uk-agentic-access.yml
   title: ''
@@ -185,12 +190,12 @@ overview: 'Digital marketing agency Swindon publishes 1 API contract, indexed on
   The Digital marketing agency Swindon catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Digital marketing agency Swindon''s developer surface includes authentication, support, and 26 more developer resources.'
+  Digital marketing agency Swindon''s developer surface includes authentication, support, and 27 more developer resources.'
 plans:
 - name: Digital marketing agency Swindon Plans Pricing
   plan_count: 0
   slug: digitalmarketingagencyswindon-co-uk-plans-pricing
-random_paper: 7
+random_paper: 9
 rate_limits:
 - limit_count: 0
   name: Digital marketing agency Swindon Rate Limits

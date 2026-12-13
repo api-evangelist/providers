@@ -1,34 +1,34 @@
 {
- "total": 31,
- "shown": 31,
+ "total": 34,
+ "shown": 34,
  "limit": 1000,
  "bands": [
   {
-   "band": "developing",
-   "label": "Developing",
-   "range": "39.3 – 54.2",
-   "blurb": "Real signal across most facets with visible, nameable gaps.",
-   "count": 7,
-   "shown": 7,
+   "band": "strong",
+   "label": "Strong",
+   "range": "54.3 – 66.4",
+   "blurb": "Solid contracts, transparent operations, and an easy start.",
+   "count": 1,
+   "shown": 1,
    "providers": [
     {
      "name": "KolayIK",
      "slug": "kolayik",
      "description": "Kolay İK (Kolay Yazılım A.Ş.) is an Istanbul-based cloud human-resources and human-capital-management SaaS platform serving more than 4,500 companies and 300,000+ employees, predominantly in Türkiye. The product covers employee/personnel records (özlük), payroll (bordro), performance evaluation, shift management (vardiya), compensation review, applicant tracking, HR analytics, time and attendance (PDKS), leave management, expense and asset tracking, and training. Kolay publishes an official public REST API — the \"Kolay Public API\" (v2, https://api.kolayik.com) — documented as a public Postman collection at apidocs.kolayik.com, covering person, unit, leave, timelog, transaction, approval, calendar, training, expense and payroll resources, authenticated with a bearer API token created from the in-product developer settings.",
      "screenshot": "https://artifacts.apis.io/kolayik/screenshots/kolayik-2026-07-25T224126.png",
-     "score": 52.3,
-     "band": "developing",
-     "band_label": "Developing",
+     "score": 56.6,
+     "band": "strong",
+     "band_label": "Strong",
      "facets": {
       "discoverability": 73.2,
-      "contract_quality": 55.3,
-      "contract_governance": 31.8,
-      "operational_transparency": 35.7,
-      "developer_ergonomics": 51.8,
-      "access_clarity": 57.4
+      "contract_quality": 63.1,
+      "contract_governance": 35.6,
+      "operational_transparency": 42.9,
+      "developer_ergonomics": 66.9,
+      "access_clarity": 46.8
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Employment & Payroll",
@@ -36,8 +36,8 @@
       "score": 29.4,
       "matched_via": "tags"
      },
-     "agent_score": 27.8,
-     "agent_band": "agent-aware",
+     "agent_score": 29.1,
+     "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
       "agentic_access": "derived",
@@ -45,11 +45,11 @@
       "mcp_server": false,
       "auth_clarity": "bearer",
       "idempotency": false,
-      "error_semantics": "derived",
+      "error_semantics": false,
       "openapi_examples": "verified",
       "rate_limit_signal": false,
       "event_surface_described": false,
-      "agent_skills": "derived",
+      "agent_skills": "documented",
       "well_known_catalog": true,
       "consent_identity": false,
       "agent_card": false,
@@ -64,16 +64,29 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "three_quarters"
      },
      "rank": 1
-    },
+    }
+   ],
+   "open": true
+  },
+  {
+   "band": "developing",
+   "label": "Developing",
+   "range": "39.3 – 54.2",
+   "blurb": "Real signal across most facets with visible, nameable gaps.",
+   "count": 5,
+   "shown": 5,
+   "providers": [
     {
      "name": "Paraşüt",
      "slug": "para-t",
      "description": "Paraşüt is a Turkish cloud pre-accounting (ön muhasebe) and e-invoicing SaaS for small businesses, freelancers and accountants. Its REST API V4 exposes nearly everything the Paraşüt web app can do — contacts, products, inventory and warehouses, sales invoices and offers, purchase bills, bank and cash accounts and transactions, employees, salaries and taxes — plus Turkey's official electronic document flows (e-Fatura, e-Arşiv and e-SMM). The API follows JSON:API conventions, is authenticated with OAuth2, and handles e-document creation asynchronously via trackable jobs. Backed by 500 Global.",
      "screenshot": "https://artifacts.apis.io/para-t/screenshots/para-t-2026-08-07T191400.png",
-     "score": 52.0,
+     "score": 51.7,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -81,11 +94,11 @@
       "contract_quality": 44.7,
       "contract_governance": 18.2,
       "operational_transparency": 19.0,
-      "developer_ergonomics": 58.9,
+      "developer_ergonomics": 57.6,
       "access_clarity": 78.7
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -93,7 +106,7 @@
       "score": 28.4,
       "matched_via": "fallback"
      },
-     "agent_score": 26.8,
+     "agent_score": 26.3,
      "agent_band": "agent-aware",
      "agent_dims": {
       "spec_presence": true,
@@ -106,7 +119,7 @@
       "openapi_examples": false,
       "rate_limit_signal": false,
       "event_surface_described": false,
-      "agent_skills": "derived",
+      "agent_skills": "documented",
       "well_known_catalog": false,
       "consent_identity": "signal",
       "agent_card": false,
@@ -121,7 +134,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 2
     },
@@ -129,7 +144,8 @@
      "name": "Chatinbox",
      "slug": "chatinbox-net",
      "description": "Chatinbox (legal entity: Chatinbox Yazılım Arge ve Teknoloji Limited Şirketi) is a Turkish customer communication and CRM platform that lets businesses manage WhatsApp Business API, Instagram DM and cloud PBX (bulut santral) calls from a single shared inbox. It targets clinics (dental, aesthetic, hair transplant) and e-commerce sellers, offering team visibility and role-based access, customer records kept with conversations, a flow builder and bots for automated replies, an AI reply assistant and knowledge base, and integrations with Shopify, Trendyol, Hepsiburada, Zoho CRM, Zapier and Ticimax.",
-     "score": 51.0,
+     "screenshot": "https://artifacts.apis.io/chatinbox-net/screenshots/chatinbox-net-2026-12-08T195840.png",
+     "score": 49.5,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -137,11 +153,11 @@
       "contract_quality": 61.0,
       "contract_governance": 22.0,
       "operational_transparency": 19.0,
-      "developer_ergonomics": 26.2,
+      "developer_ergonomics": 18.6,
       "access_clarity": 66.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Health",
@@ -177,73 +193,18 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 3
-    },
-    {
-     "name": "lovefengis-com",
-     "slug": "lovefengis-com",
-     "description": "lovefengis provides digital advertising management and SEO services for businesses across Turkey. The company offers campaign creation and management on Google, Meta, and emerging ChatGPT Ads platforms, as well as technical SEO audits, on‑page optimization, and AI‑assisted content creation. Services are delivered remotely with free 15‑minute consultations, transparent pricing, and ongoing performance reporting. The platform also exposes a public OpenAPI specification at /openapi.json for programmatic access to its service catalog.",
-     "screenshot": "https://artifacts.apis.io/lovefengis-com/screenshots/lovefengis-com-2026-11-03T135056.png",
-     "score": 48.6,
-     "band": "developing",
-     "band_label": "Developing",
-     "facets": {
-      "discoverability": 85.0,
-      "contract_quality": 71.0,
-      "contract_governance": 22.0,
-      "operational_transparency": 33.3,
-      "developer_ergonomics": 58.8,
-      "access_clarity": 8.5
-     },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 32.4,
-      "matched_via": "fallback"
-     },
-     "agent_score": 65.2,
-     "agent_band": "agent-native",
-     "agent_dims": {
-      "spec_presence": true,
-      "agentic_access": "derived",
-      "reversibility_documented": false,
-      "mcp_server": "documented",
-      "auth_clarity": "served",
-      "idempotency": "verified",
-      "error_semantics": "verified",
-      "openapi_examples": "verified",
-      "rate_limit_signal": "verified",
-      "event_surface_described": false,
-      "agent_skills": "unknown",
-      "well_known_catalog": true,
-      "consent_identity": "deployed",
-      "agent_card": "conformant",
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": "verified",
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "paginated",
-      "operation_distinctiveness": "distinct",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
-     },
-     "rank": 4
     },
     {
      "name": "Iyzico",
      "slug": "iyzico",
      "description": "iyzico is a Turkish payment service provider (part of PayU / Prosus) that gives online businesses a single API and hosted payment surface to accept cards and alternative payment methods across Turkey and cross-border. Its developer platform (docs.iyzico.com, api.iyzipay.com) covers NON-3DS and 3D Secure card payments, the hosted CheckoutForm and Pay with iyzico flows, iyzico Link, subscriptions/recurring billing, a marketplace/submerchant model with payouts, card storage/tokenization, installment and BIN services, reporting, and server-to-server webhooks. Authentication uses an HMACSHA256-signed IYZWSv2 scheme with an apiKey/secretKey pair, and a full sandbox (sandbox-api.iyzipay.com) with published test cards mirrors production. First party SDKs are published for PHP, Python, Node.js, Java, Ruby and .NET plus e-commerce plugins (WooCommerce, Magento 2, PrestaShop, OpenCart).",
      "screenshot": "https://artifacts.apis.io/iyzico/screenshots/iyzico-2026-07-25T223026.png",
-     "score": 48.3,
+     "score": 47.9,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -251,11 +212,11 @@
       "contract_quality": 39.0,
       "contract_governance": 4.5,
       "operational_transparency": 61.9,
-      "developer_ergonomics": 72.6,
+      "developer_ergonomics": 70.9,
       "access_clarity": 38.3
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Payments",
@@ -291,27 +252,30 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 5
+     "rank": 4
     },
     {
-     "name": "AntalyaTransfers.co",
-     "slug": "antalyatransfers-co",
-     "description": "AntalyaTransfers.co is an online booking platform for private airport, hotel and medical transfers in Antalya, Turkey. Operated by Dmitry Kulish, an individual entrepreneur in Georgia, the service offers fixed-price rides in over 20 languages, flight tracking, 24/7 WhatsApp support, and coverage across Antalya and nearby resort areas such as Belek, Side, Alanya, Kemer, Kaş, Lara Beach and Konyaaltı. Customers can book via voice or text, pay the driver on arrival, and choose from a fleet of vetted drivers. The platform also provides a blog with travel guides and a 2026 price list.",
-     "score": 41.5,
+     "name": "lovefengis-com",
+     "slug": "lovefengis-com",
+     "description": "lovefengis provides digital advertising management and SEO services for businesses across Turkey. The company offers campaign creation and management on Google, Meta, and emerging ChatGPT Ads platforms, as well as technical SEO audits, on‑page optimization, and AI‑assisted content creation. Services are delivered remotely with free 15‑minute consultations, transparent pricing, and ongoing performance reporting. The platform also exposes a public OpenAPI specification at /openapi.json for programmatic access to its service catalog.",
+     "screenshot": "https://artifacts.apis.io/lovefengis-com/screenshots/lovefengis-com-2026-11-03T135056.png",
+     "score": 47.3,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
       "discoverability": 85.0,
-      "contract_quality": 62.7,
+      "contract_quality": 71.0,
       "contract_governance": 22.0,
-      "operational_transparency": 0.0,
-      "developer_ergonomics": 35.0,
-      "access_clarity": 36.2
+      "operational_transparency": 33.3,
+      "developer_ergonomics": 59.8,
+      "access_clarity": 8.5
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -319,44 +283,46 @@
       "score": 22.5,
       "matched_via": "fallback"
      },
-     "agent_score": 33.3,
-     "agent_band": "agent-ready",
+     "agent_score": 64.4,
+     "agent_band": "agent-native",
      "agent_dims": {
       "spec_presence": true,
       "agentic_access": "derived",
       "reversibility_documented": false,
       "mcp_server": "documented",
-      "auth_clarity": false,
-      "idempotency": false,
-      "error_semantics": "derived",
+      "auth_clarity": "served",
+      "idempotency": "verified",
+      "error_semantics": "verified",
       "openapi_examples": "verified",
-      "rate_limit_signal": "documented",
+      "rate_limit_signal": "verified",
       "event_surface_described": false,
-      "agent_skills": "unknown",
+      "agent_skills": "verified",
       "well_known_catalog": true,
-      "consent_identity": false,
-      "agent_card": false,
+      "consent_identity": "deployed",
+      "agent_card": "conformant",
       "dry_run_mode": false,
       "delegated_identity": false,
-      "protected_resource_metadata": false,
+      "protected_resource_metadata": "verified",
       "dynamic_client_registration": false,
       "agentic_commerce": false,
-      "pagination_ratio": "na",
+      "pagination_ratio": "paginated",
       "operation_distinctiveness": "distinct",
       "mcp_tool_quality": "na",
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "half"
      },
-     "rank": 6
+     "rank": 5
     },
     {
      "name": "Adgager",
      "slug": "adgager",
      "description": "Adgager is an Istanbul-based market research platform founded in 2016 with support from Istanbul Technical University (ITU). It runs end-to-end research studies for brands over a verified member community (\"Gagers\"), combining survey, mobile-community (ADTEAMS), neuroscience and ethnographic methods with an AI-assisted analysis stack. Its AdQ product scores advertising effectiveness across traditional and digital channels and benchmarks a brand against category, competitor and market averages. Clients run projects, target groups, question groups and reports through the dashboard at dash.adgager.com, which is backed by a single first-party GraphQL API at api.adgager.com/graphql (Laravel Lighthouse, Sanctum bearer auth). Adgager reports serving 200+ brands including L'Oreal, Nestle, Bioderma, ING Bank, Reckitt Benckiser and Oriflame.",
      "screenshot": "https://artifacts.apis.io/adgager/screenshots/adgager-2026-10-11T092756.png",
-     "score": 40.4,
+     "score": 40.3,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
@@ -364,11 +330,11 @@
       "contract_quality": 40.2,
       "contract_governance": 4.5,
       "operational_transparency": 19.0,
-      "developer_ergonomics": 20.8,
+      "developer_ergonomics": 20.3,
       "access_clarity": 76.6
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -376,7 +342,7 @@
       "score": 18.6,
       "matched_via": "fallback"
      },
-     "agent_score": 22.9,
+     "agent_score": 22.4,
      "agent_band": "agent-aware",
      "agent_dims": {
       "spec_presence": true,
@@ -389,7 +355,7 @@
       "openapi_examples": false,
       "rate_limit_signal": "documented",
       "event_surface_described": false,
-      "agent_skills": "derived",
+      "agent_skills": "documented",
       "well_known_catalog": false,
       "consent_identity": "signal",
       "agent_card": false,
@@ -404,9 +370,11 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": true,
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 7
+     "rank": 6
     }
    ],
    "open": true
@@ -416,15 +384,15 @@
    "label": "Thin",
    "range": "26.2 – 39.2",
    "blurb": "Limited machine-readable signal beyond documentation a human can read.",
-   "count": 5,
-   "shown": 5,
+   "count": 6,
+   "shown": 6,
    "providers": [
     {
      "name": "Trendyol",
      "slug": "trendyol",
      "description": "Trendyol is Turkey's largest e-commerce marketplace and a leading fashion and retail platform operating across Türkiye, the Gulf, Azerbaijan, and Central & Eastern Europe. Its Marketplace (Partner) API lets sellers and integrators manage the full commerce lifecycle: product catalog with category/brand/ attribute data, price and stock updates, order and shipment-package fulfillment, returns and claims, invoicing, settlements and financial reconciliation, the Export Center, customer questions, and order webhooks. Authentication is HTTP Basic (API key/secret) with a mandatory User-Agent header, plus an OAuth 2.0 authorization-code flow for multi-supplier integrators. Bulk writes are asynchronous and confirmed via a batchRequestId.",
      "screenshot": "https://artifacts.apis.io/trendyol/screenshots/trendyol-2026-08-17T082435.png",
-     "score": 39.2,
+     "score": 38.8,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -432,11 +400,11 @@
       "contract_quality": 39.0,
       "contract_governance": 4.5,
       "operational_transparency": 69.0,
-      "developer_ergonomics": 66.1,
+      "developer_ergonomics": 64.5,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -457,7 +425,7 @@
       "openapi_examples": false,
       "rate_limit_signal": "documented",
       "event_surface_described": "verified",
-      "agent_skills": "derived",
+      "agent_skills": "verified",
       "well_known_catalog": false,
       "consent_identity": false,
       "agent_card": false,
@@ -472,16 +440,18 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 8
+     "rank": 7
     },
     {
      "name": "Ikas",
      "slug": "ikas-ikas-teknoloji-as",
      "description": "ikas (IKAS Teknoloji AS) is an all-in-one e-commerce platform, headquartered in Turkey and backed by 500 Global, that lets merchants build online stores, manage products, inventory, orders, customers, and campaigns, and sell across multiple sales channels. For developers and partners, ikas exposes a public GraphQL Admin API at api.myikas.com that covers products, variants, orders, transactions, customers, price lists, campaigns, coupons, stock locations, sales channels, storefronts, and webhooks. Apps authenticate with OAuth 2.0 (client_credentials for private/store apps and authorization_code for public admin apps) using scoped permissions such as read_products/write_products and read_orders/write_orders. ikas also ships a TypeScript SDK, an ikas CLI, an App Bridge for embedded dashboard apps, a theme development kit, and an official MCP server for its code components.",
      "screenshot": "https://artifacts.apis.io/ikas-ikas-teknoloji-as/screenshots/ikas-ikas-teknoloji-as-2026-07-25T222057.png",
-     "score": 37.1,
+     "score": 37.2,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -489,11 +459,11 @@
       "contract_quality": 39.0,
       "contract_governance": 4.5,
       "operational_transparency": 19.0,
-      "developer_ergonomics": 73.2,
+      "developer_ergonomics": 73.8,
       "access_clarity": 8.5
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -514,7 +484,7 @@
       "openapi_examples": false,
       "rate_limit_signal": false,
       "event_surface_described": "verified",
-      "agent_skills": "derived",
+      "agent_skills": "verified",
       "well_known_catalog": false,
       "consent_identity": false,
       "agent_card": false,
@@ -529,7 +499,67 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "quarter"
+     },
+     "rank": 8
+    },
+    {
+     "name": "AntalyaTransfers.co",
+     "slug": "antalyatransfers-co",
+     "description": "AntalyaTransfers.co is an online booking platform for private airport, hotel and medical transfers in Antalya, Turkey. Operated by Dmitry Kulish, an individual entrepreneur in Georgia, the service offers fixed-price rides in over 20 languages, flight tracking, 24/7 WhatsApp support, and coverage across Antalya and nearby resort areas such as Belek, Side, Alanya, Kemer, Kaş, Lara Beach and Konyaaltı. Customers can book via voice or text, pay the driver on arrival, and choose from a fleet of vetted drivers. The platform also provides a blog with travel guides and a 2026 price list.",
+     "score": 34.4,
+     "band": "thin",
+     "band_label": "Thin",
+     "facets": {
+      "discoverability": 85.0,
+      "contract_quality": 62.7,
+      "contract_governance": 22.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 22.6,
+      "access_clarity": 23.4
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 8.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 31.4,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": false,
+      "mcp_server": "documented",
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": "derived",
+      "openapi_examples": "verified",
+      "rate_limit_signal": "documented",
+      "event_surface_described": false,
+      "agent_skills": "documented",
+      "well_known_catalog": true,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 9
     },
@@ -538,7 +568,7 @@
      "slug": "getir",
      "description": "Getir is an Istanbul-based on-demand delivery company, founded in 2015, that pioneered the ultrafast \"groceries in minutes\" model and grew into a super-app spanning rapid grocery (Getir), large-basket grocery (GetirBüyük), water (GetirSu), restaurant food delivery (GetirYemek / GetirFood) and local-merchant commerce (GetirÇarşı / GetirLocals). Its developer-facing surface is a partner-integration platform rather than a public product API: Getir publishes the GetirFood API — a Swagger 2.0 contract at food-external-api-gateway.getirapi.com covering restaurant onboarding, menu and product status, working hours, delivery zones, payment methods and the full food-order lifecycle (verify, prepare, handover, deliver, cancel, transfer) — for POS and integrator companies that connect restaurant point-of-sale systems to GetirFood. Orders are pushed to partners over webhooks, with a documented rate limiter, a 99-entry service error registry, published test cards and a dedicated test environment. In February 2026 Uber agreed to acquire Getir's Türkiye delivery business, cleared by the Turkish Competition Authority in June 2026.",
      "screenshot": "https://artifacts.apis.io/getir/screenshots/getir-2026-08-07T165703.png",
-     "score": 34.0,
+     "score": 33.8,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -546,11 +576,11 @@
       "contract_quality": 43.3,
       "contract_governance": 18.2,
       "operational_transparency": 59.5,
-      "developer_ergonomics": 25.6,
+      "developer_ergonomics": 25.0,
       "access_clarity": 8.5
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -558,7 +588,7 @@
       "score": 14.7,
       "matched_via": "fallback"
      },
-     "agent_score": 32.8,
+     "agent_score": 32.3,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -571,7 +601,7 @@
       "openapi_examples": "partial",
       "rate_limit_signal": "documented",
       "event_surface_described": "verified",
-      "agent_skills": "derived",
+      "agent_skills": "documented",
       "well_known_catalog": false,
       "consent_identity": false,
       "agent_card": false,
@@ -586,71 +616,18 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 10
-    },
-    {
-     "name": "Kamp Yeri",
-     "slug": "kampyeri-org",
-     "description": "Kamp Yeri is a Turkish online platform that aggregates and showcases the best camping sites, caravan parks, glamping locations, and tiny houses across Turkey. Users can browse camps by region, city, or type, view detailed information, photos, prices, and amenities, and search for accommodations that suit their outdoor adventure needs.",
-     "score": 29.4,
-     "band": "thin",
-     "band_label": "Thin",
-     "facets": {
-      "discoverability": 75.0,
-      "contract_quality": 63.9,
-      "contract_governance": 22.0,
-      "operational_transparency": 4.8,
-      "developer_ergonomics": 20.8,
-      "access_clarity": 0.0
-     },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 4.9,
-      "matched_via": "fallback"
-     },
-     "agent_score": 35.4,
-     "agent_band": "agent-ready",
-     "agent_dims": {
-      "spec_presence": true,
-      "agentic_access": "derived",
-      "reversibility_documented": "na",
-      "mcp_server": "documented",
-      "auth_clarity": false,
-      "idempotency": "na",
-      "error_semantics": "verified",
-      "openapi_examples": false,
-      "rate_limit_signal": false,
-      "event_surface_described": false,
-      "agent_skills": "derived",
-      "well_known_catalog": true,
-      "consent_identity": false,
-      "agent_card": "near-conformant",
-      "dry_run_mode": "na",
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": false,
-      "operation_distinctiveness": "distinct",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
-     },
-     "rank": 11
     },
     {
      "name": "Kahve Tabela",
      "slug": "kahvetabela-com",
      "description": "Kahve Tabela is a Turkish cultural heritage platform that aggregates and presents over 30,000 historical sites, landmarks, and regional culinary spots across all 81 provinces. Users can explore maps, track visits, earn badges, and contribute to open data sourced from OpenStreetMap and Wikidata. The service offers multilingual support (Turkish and English) and integrates open licenses for its media content.",
-     "score": 28.8,
+     "screenshot": "https://artifacts.apis.io/kahvetabela-com/screenshots/kahvetabela-com-2026-12-08T222321.png",
+     "score": 30.0,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
@@ -658,11 +635,11 @@
       "contract_quality": 62.5,
       "contract_governance": 22.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 11.9,
+      "developer_ergonomics": 17.9,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Government & Public Sector",
@@ -670,7 +647,7 @@
       "score": 10.8,
       "matched_via": "tags"
      },
-     "agent_score": 37.1,
+     "agent_score": 39.1,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -683,7 +660,7 @@
       "openapi_examples": false,
       "rate_limit_signal": false,
       "event_surface_described": false,
-      "agent_skills": false,
+      "agent_skills": "partial",
       "well_known_catalog": true,
       "consent_identity": false,
       "agent_card": "conformant",
@@ -698,12 +675,72 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": true,
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 11
+    },
+    {
+     "name": "Kamp Yeri",
+     "slug": "kampyeri-org",
+     "description": "Kamp Yeri is a Turkish online platform that aggregates and showcases the best camping sites, caravan parks, glamping locations, and tiny houses across Turkey. Users can browse camps by region, city, or type, view detailed information, photos, prices, and amenities, and search for accommodations that suit their outdoor adventure needs.",
+     "screenshot": "https://artifacts.apis.io/kampyeri-org/screenshots/kampyeri-org-2026-12-08T222405.png",
+     "score": 29.3,
+     "band": "thin",
+     "band_label": "Thin",
+     "facets": {
+      "discoverability": 75.0,
+      "contract_quality": 63.9,
+      "contract_governance": 22.0,
+      "operational_transparency": 4.8,
+      "developer_ergonomics": 20.3,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 4.9,
+      "matched_via": "fallback"
+     },
+     "agent_score": 34.8,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": "na",
+      "mcp_server": "documented",
+      "auth_clarity": false,
+      "idempotency": "na",
+      "error_semantics": "verified",
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": "documented",
+      "well_known_catalog": true,
+      "consent_identity": false,
+      "agent_card": "near-conformant",
+      "dry_run_mode": "na",
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": false,
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 12
     }
-   ],
-   "open": true
+   ]
   },
   {
    "band": "emerging",
@@ -714,68 +751,11 @@
    "shown": 6,
    "providers": [
     {
-     "name": "RuhAN",
-     "slug": "ruhan",
-     "description": "RuhAN (ruhan.co) is a Turkish mining and underground-sciences platform covering mining licence workflows, MAPEG and Turkish mining legislation, tender and field reports, geology and mineral exploration, geophysics data processing, GIS and remote sensing, and the YTK, CED (EIA), technical-supervisor, drilling and field-service market, plus a marketplace for sites, ore, equipment, jobs and expert services. It is a Next.js application on Vercel and is pre-launch: its own /api/health endpoint reports that the Supabase and Gemini backends are not configured, the iyzico payment integration is not live, and all seven commerce and privacy documents under /legal are labelled draft text. RuhAN publishes no OpenAPI, AsyncAPI, GraphQL SDL, MCP server or agent card. Its only machine-readable document is an llms.txt, and its only reachable HTTP surface is two undocumented endpoints -- GET /api/health and POST /api/lead.",
-     "screenshot": "https://artifacts.apis.io/ruhan/screenshots/ruhan-2026-09-02T154200.png",
-     "score": 24.7,
-     "band": "emerging",
-     "band_label": "Emerging",
-     "facets": {
-      "discoverability": 73.2,
-      "contract_quality": 0.0,
-      "contract_governance": 18.2,
-      "operational_transparency": 0.0,
-      "developer_ergonomics": 11.9,
-      "access_clarity": 61.7
-     },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 18.6,
-      "matched_via": "fallback"
-     },
-     "agent_score": 4.9,
-     "agent_band": "human-only",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": "bearer",
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": "documented",
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
-     },
-     "rank": 13
-    },
-    {
      "name": "servicebox-io",
      "slug": "servicebox-io",
      "description": "ServiceBox.io provides a suite of APIs delivering global and local data for Europe and Turkey, covering markets, weather, geography, and more. The platform offers developers easy access to real-time and historical datasets, with comprehensive documentation, sandbox environments, and flexible pricing plans, enabling integration into applications across industries.",
      "screenshot": "https://artifacts.apis.io/servicebox-io/screenshots/servicebox-io-2026-11-03T143048.png",
-     "score": 20.9,
+     "score": 20.8,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -783,11 +763,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 14.3,
-      "developer_ergonomics": 14.3,
+      "developer_ergonomics": 14.0,
       "access_clarity": 61.7
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -823,16 +803,18 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 14
+     "rank": 13
     },
     {
      "name": "Midas",
      "slug": "getmidas-com",
      "description": "Midas, kullanıcıların Borsa İstanbul, Amerikan borsaları, Avrupa borsaları, yatırım fonları, kripto varlıklar, VİOP, opsiyon piyasası, varantlar ve emtialar gibi farklı yatırım araçlarına tek bir uygulama üzerinden erişmesini sağlayan bir yatırım platformudur. 2020 yılında kurulmuş ve İstanbul, Türkiye merkezli bir fintech şirketidir. Platform, hem bireysel hem kurumsal yatırımcılara kapsamlı piyasa verileri, alım satım hizmetleri ve eğitim içerikleri sunar.",
      "screenshot": "https://artifacts.apis.io/getmidas-com/screenshots/getmidas-com-2026-11-03T132729.png",
-     "score": 17.9,
+     "score": 16.4,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -840,19 +822,19 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 4.8,
-      "developer_ergonomics": 16.7,
+      "developer_ergonomics": 16.3,
       "access_clarity": 36.2
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Securities & Market Data",
       "regime_id": "securities_market_data",
-      "score": 22.2,
+      "score": 13.0,
       "matched_via": "weak_tags"
      },
-     "agent_score": 3.1,
+     "agent_score": 3.0,
      "agent_band": "human-only",
      "agent_dims": {
       "spec_presence": false,
@@ -880,7 +862,68 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": true,
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": false
+     },
+     "rank": 14
+    },
+    {
+     "name": "RuhAN",
+     "slug": "ruhan",
+     "description": "RuhAN (ruhan.co) is a Turkish mining and underground-sciences platform covering mining licence workflows, MAPEG and Turkish mining legislation, tender and field reports, geology and mineral exploration, geophysics data processing, GIS and remote sensing, and the YTK, CED (EIA), technical-supervisor, drilling and field-service market, plus a marketplace for sites, ore, equipment, jobs and expert services. It is a Next.js application on Vercel and is pre-launch: its own /api/health endpoint reports that the Supabase and Gemini backends are not configured, the iyzico payment integration is not live, and all seven commerce and privacy documents under /legal are labelled draft text. RuhAN publishes no OpenAPI, AsyncAPI, GraphQL SDL, MCP server or agent card. Its only machine-readable document is an llms.txt, and its only reachable HTTP surface is two undocumented endpoints -- GET /api/health and POST /api/lead.",
+     "screenshot": "https://artifacts.apis.io/ruhan/screenshots/ruhan-2026-09-02T154200.png",
+     "score": 16.3,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 73.2,
+      "contract_quality": 0.0,
+      "contract_governance": 18.2,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 11.6,
+      "access_clarity": 25.5
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 10.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 4.9,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "bearer",
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": "documented",
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 15
     },
@@ -889,7 +932,7 @@
      "slug": "butterball",
      "description": "Butterball is a leading turkey producer in the United States, offering a wide range of turkey products for holidays and everyday meals. The company provides recipes, cooking guides, and product information through its website, helping consumers prepare delicious turkey dishes. Butterball emphasizes quality, sustainability, and community involvement, with resources for food safety, cooking tips, and charitable initiatives.",
      "screenshot": "https://artifacts.apis.io/butterball/screenshots/butterball-2026-11-03T122822.png",
-     "score": 14.0,
+     "score": 13.9,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -897,11 +940,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 21.4,
+      "developer_ergonomics": 20.9,
       "access_clarity": 31.9
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -937,7 +980,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 16
     },
@@ -953,11 +998,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 9.5,
-      "developer_ergonomics": 2.4,
+      "developer_ergonomics": 2.3,
       "access_clarity": 17.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Health",
@@ -993,7 +1038,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": true,
       "markdown_negotiation": true,
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 17
     },
@@ -1001,7 +1048,8 @@
      "name": "AHM Transfer",
      "slug": "ahmtransfer-com",
      "description": "AHM Transfer provides VIP airport transfer services in Alanya, Antalya, and Gazipaşa, offering fixed per‑vehicle pricing for routes such as Gazipaşa Airport to Alanya Center (€45) and Antalya Airport to Side (€45). Customers can quickly reserve via WhatsApp, with 24/7 service and a fleet of comfortable vehicles. The company emphasizes reliable, door‑to‑door transportation for travelers seeking convenient, premium transfers between major Turkish airports and resort destinations.",
-     "score": 11.7,
+     "screenshot": "https://artifacts.apis.io/ahmtransfer-com/screenshots/ahmtransfer-com-2026-12-08T091958.png",
+     "score": 11.6,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
@@ -1009,11 +1057,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 4.8,
+      "developer_ergonomics": 4.7,
       "access_clarity": 29.8
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1049,7 +1097,9 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
      "rank": 18
     }
@@ -1060,9 +1110,68 @@
    "label": "Minimal",
    "range": "0 – 10.9",
    "blurb": "Index entry only; little beyond a description and a link.",
-   "count": 13,
-   "shown": 13,
+   "count": 16,
+   "shown": 16,
    "providers": [
+    {
+     "name": "Garajyeri",
+     "slug": "garajyeri",
+     "description": "Garajyeri is a Turkish vehicle‑sharing platform that connects car owners with renters, offering hourly, daily and monthly rentals across Turkey. The service includes insurance, valet delivery, and a mobile app for easy booking and management. It aims to make car usage more flexible and affordable while reducing idle vehicle time.",
+     "screenshot": "https://artifacts.apis.io/garajyeri/screenshots/garajyeri-2026-12-08T211413.png",
+     "score": 9.7,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 46.4,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 14.0,
+      "access_clarity": 17.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 7.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 19
+    },
     {
      "name": "Fazla Gida",
      "slug": "fazla-gida",
@@ -1076,11 +1185,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 7.1,
+      "developer_ergonomics": 7.0,
       "access_clarity": 12.8
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1116,16 +1225,77 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 19
+     "rank": 20
+    },
+    {
+     "name": "KAMI",
+     "slug": "kami",
+     "description": "KAMI (Çizgi Studio) is a next-generation transmedia entertainment platform out of Turkey that lets a community read, write, and live inside stories. The mobile app and web platform offer thousands of original webtoons, comics (çizgi roman), novels, and AI-character chat across genres like romance, thriller, fantasy, and horror, plus vertical drama viewing. Community-validated narratives are measured through read rates, micro-transactions, and engagement, then graduate into vertical-drama production and licensable intellectual property — a \"story IP engine.\" KAMI is a consumer product (2.5M+ users) with no public developer API; it is part of the wearekami.com ecosystem and a 500 Global Creators Ventures portfolio company, added to the API Evangelist network for enrichment.",
+     "screenshot": "https://artifacts.apis.io/kami/screenshots/kami-2026-07-25T223440.png",
+     "score": 6.2,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 2.3,
+      "access_clarity": 12.8
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 3.9,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 21
     },
     {
      "name": "Boruspanprecision",
      "slug": "boruspanprecision",
      "description": "Boruspanprecision is a precision engineering subsidiary of Borusan Holding, specializing in high‑accuracy pipe and component manufacturing for industrial and automotive sectors. The company offers advanced machining services, custom‑made precision profiles, and engineering consultancy, leveraging Borusan’s extensive manufacturing network and sustainability initiatives. It serves global clients with a focus on quality, innovation, and environmental responsibility.",
      "screenshot": "https://artifacts.apis.io/boruspanprecision/screenshots/boruspanprecision-2026-11-03T122330.png",
-     "score": 6.2,
+     "score": 6.1,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -1133,11 +1303,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 9.5,
-      "developer_ergonomics": 4.8,
+      "developer_ergonomics": 4.7,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1173,71 +1343,17 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 20
-    },
-    {
-     "name": "KAMI",
-     "slug": "kami",
-     "description": "KAMI (Çizgi Studio) is a next-generation transmedia entertainment platform out of Turkey that lets a community read, write, and live inside stories. The mobile app and web platform offer thousands of original webtoons, comics (çizgi roman), novels, and AI-character chat across genres like romance, thriller, fantasy, and horror, plus vertical drama viewing. Community-validated narratives are measured through read rates, micro-transactions, and engagement, then graduate into vertical-drama production and licensable intellectual property — a \"story IP engine.\" KAMI is a consumer product (2.5M+ users) with no public developer API; it is part of the wearekami.com ecosystem and a 500 Global Creators Ventures portfolio company, added to the API Evangelist network for enrichment.",
-     "screenshot": "https://artifacts.apis.io/kami/screenshots/kami-2026-07-25T223440.png",
-     "score": 6.2,
-     "band": "minimal",
-     "band_label": "Minimal",
-     "facets": {
-      "discoverability": 48.2,
-      "contract_quality": 0.0,
-      "contract_governance": 0.0,
-      "operational_transparency": 0.0,
-      "developer_ergonomics": 2.4,
-      "access_clarity": 12.8
-     },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 3.9,
-      "matched_via": "fallback"
-     },
-     "agent_score": 0.0,
-     "agent_band": "human-only",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": false,
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": false,
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
-     },
-     "rank": 21
+     "rank": 22
     },
     {
      "name": "Kariwood",
      "slug": "kariwood-com-tr",
      "description": "Kariwood, a brand of Altay Resource Kereste ve Tarım Ticaret A.Ş., supplies a wide range of wood products in Turkey, serving dealers, distributors and corporate buyers. The company offers hardwood plywood, softwood lumber, CLT panels, laminated beams, lignosulfonate, pellets and oil paper, with detailed technical specifications and request‑for‑quote functionality via its website. It provides a public read‑only MCP endpoint for product tools and publishes its own llms.txt documentation.",
+     "screenshot": "https://artifacts.apis.io/kariwood-com-tr/screenshots/kariwood-com-tr-2026-12-08T222444.png",
      "score": 5.9,
      "band": "minimal",
      "band_label": "Minimal",
@@ -1246,11 +1362,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 11.9,
+      "developer_ergonomics": 11.6,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1286,9 +1402,11 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 22
+     "rank": 23
     },
     {
      "name": "Peoplise",
@@ -1303,11 +1421,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 7.1,
+      "developer_ergonomics": 7.0,
       "access_clarity": 8.5
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Employment & Payroll",
@@ -1343,9 +1461,11 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 23
+     "rank": 24
     },
     {
      "name": "BOZFIX",
@@ -1359,11 +1479,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 2.4,
+      "developer_ergonomics": 2.3,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1399,14 +1519,17 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 24
+     "rank": 25
     },
     {
      "name": "MetalTakip",
      "slug": "metaltakip-com",
      "description": "MetalTakip provides historical financial data and current price information for metals, currencies, stock indices, cryptocurrencies, and oil, covering data from 1871 to present. The platform offers free access in multiple languages, delivering daily updates on gold, silver, exchange rates, and market indices, along with analytical tools and reports. It is operated by KOLAXA, a product of Balıkesir University Teknokent, and aims to serve investors, analysts, and the general public with reliable, publicly sourced market data.",
+     "screenshot": "https://artifacts.apis.io/metaltakip-com/screenshots/metaltakip-com-2026-12-08T230914.png",
      "score": 5.4,
      "band": "minimal",
      "band_label": "Minimal",
@@ -1418,8 +1541,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 8.5
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1455,9 +1578,11 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 25
+     "rank": 26
     },
     {
      "name": "Nöbetçi Eczane",
@@ -1474,8 +1599,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Health",
@@ -1511,14 +1636,17 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 26
+     "rank": 27
     },
     {
      "name": "Mehmet Sarıtaş",
      "slug": "mehmetsaritas-com",
      "description": "Mehmet Sarıtaş is an independent iOS developer, educator, and photographer based in Istanbul, Turkey. He builds iPhone apps such as Remcast, WiPals, and GhostCheck, and shares his photography and teaching experience. His work focuses on personal productivity tools and AI-driven creative applications, while also maintaining a background in science education spanning over two decades.",
+     "screenshot": "https://artifacts.apis.io/mehmetsaritas-com/screenshots/mehmetsaritas-com-2026-12-08T230644.png",
      "score": 3.3,
      "band": "minimal",
      "band_label": "Minimal",
@@ -1530,8 +1658,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1567,9 +1695,11 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 27
+     "rank": 28
     },
     {
      "name": "Vahada",
@@ -1586,8 +1716,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1623,9 +1753,11 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 28
+     "rank": 29
     },
     {
      "name": "Rasyonet",
@@ -1640,11 +1772,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 2.4,
+      "developer_ergonomics": 2.3,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1680,9 +1812,11 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 29
+     "rank": 30
     },
     {
      "name": "Meteoroloji Genel Mudurlugu",
@@ -1700,8 +1834,8 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
@@ -1737,16 +1871,18 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 30
+     "rank": 31
     },
     {
      "name": "MNT-Halan",
      "slug": "mnt-halan",
      "description": "MNT-Halan is a Cairo, Egypt-headquartered fintech holding company and Egypt's first private fintech unicorn, founded in 2017 by Mounir Nakhla (CEO) and Ahmed Mohsen (CTO). MNT-Halan operates a financial super app (\"Halan\") and a vertically integrated digital ecosystem covering micro-finance and SME lending, consumer credit, e-payments and money transfers, an e-wallet, prepaid and installment cards, payroll advances, investment and gold-installment products, and e-commerce (electronics, appliances, FMCG, e-grocer). Lending products span nano loans up to EGP 2,000, microloans, consumer loans up to EGP 500,000 over 36 installments, SME loans from EGP 200,000 up to EGP 15 million, education and home financing up to EGP 4 million, light-vehicle financing, and buy-now-pay-later. The Halan app and its supporting agent network reportedly serve 5–7 million customers, have disbursed in excess of USD 4 billion in loans across 3 million borrowers, and process 100+ million USD in monthly payments and 50+ million USD in monthly e-commerce sales. After raising USD 400 million in 2023 to cross unicorn status and an additional USD 157.5 million in 2024 (including an IFC investment), MNT-Halan expanded beyond Egypt into Turkey (via the August 2024 acquisition of Tam Finans), the UAE (December 2024 launch), and Pakistan. MNT-Halan's revenue model is interest and fees on lending, merchant and payment fees, e-commerce gross margin, and card interchange; the company markets directly to consumers and SMEs through its Halan app and physical outlets, and does not publish a public developer API, SDK, partner sandbox, or open-source code repository.",
      "screenshot": "https://artifacts.apis.io/mnt-halan/screenshots/mnt-halan-2026-06-20T185648.png",
-     "score": 2.5,
+     "score": 2.4,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -1754,11 +1890,11 @@
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
-      "developer_ergonomics": 2.4,
+      "developer_ergonomics": 2.3,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
       "regime": "Payments",
@@ -1794,9 +1930,127 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
      },
-     "rank": 31
+     "rank": 32
+    },
+    {
+     "name": "Argela",
+     "slug": "argela",
+     "description": "Argela is a technology company delivering next‑generation broadband access solutions and AI‑driven telecom analytics. Based in Turkey, Argela provides a suite of software‑defined broadband products, network performance monitoring, customer experience management, and energy management systems for telecom operators worldwide. Their platform leverages artificial intelligence to transform network operations, improve service quality, and enable advanced analytics across fiber, DSL, and wireless access networks.",
+     "score": 2.2,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 44.6,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 33
+    },
+    {
+     "name": "Web Tasarım",
+     "slug": "web-tasarimci-com",
+     "description": "Web Tasarım is a professional web design agency offering modern corporate website design services in Turkey. They provide customized web design solutions for businesses, focusing on responsive design, SEO-friendly structures, and brand-aligned visuals. The agency emphasizes quality, creativity, and client collaboration to deliver tailored web presence that enhances online visibility and supports business growth.",
+     "score": 2.2,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 44.6,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 34
     }
    ]
   }

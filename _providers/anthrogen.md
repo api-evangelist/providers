@@ -1,0 +1,170 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    cli: na
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 0.0
+  scored_at: '2026-12-12'
+api_count: 0
+artifact_total: 2
+common:
+- group: other
+  href: https://artifacts.apis.io/anthrogen/hosts/anthrogen-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/anthrogen-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/anthrogen/vendors/anthrogen-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/anthrogen-vendors.yml
+- group: auth
+  href: https://artifacts.apis.io/anthrogen/security/anthrogen-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/anthrogen-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://www.anthrogen.com/
+- group: company
+  title: ''
+  type: Blog
+  url: https://www.anthrogen.com/research
+- group: company
+  title: ''
+  type: BlogRSS
+  url: https://www.anthrogen.com/rss.xml
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/Anthrogen
+- group: company
+  title: ''
+  type: Careers
+  url: https://www.anthrogen.com/join
+coverage:
+  checked: '2026-12-09'
+  detail: Anthrogen's site (anthrogen.com -> www.anthrogen.com) carries only Home, Research and Join pages about its protein-model research; it serves no docs, llms.txt or API host (api.anthrogen.com does not resolve), and its GitHub org holds only an Odyssey training recipe, not an API.
+  evidence:
+  - status: 200
+    url: https://www.anthrogen.com/
+  - status: 404
+    url: https://www.anthrogen.com/docs
+  - status: 404
+    url: https://www.anthrogen.com/llms.txt
+  - status: 200
+    url: https://github.com/Anthrogen
+  reason: no-developer-program
+  state: none
+created: '2026-12-09'
+description: Anthrogen is a San Francisco AI research lab for the biological sciences that trains large protein models on data generated internally to create new, programmable molecular tools. Its published research includes Odyssey, a protein model family built on local consensus and joint sequence-structure diffusion, and Consensus, a token-mixing mechanism that makes transformer training less fragile. The company publishes research and an open training recipe on GitHub but does not offer a public API or developer program.
+image: https://www.anthrogen.com/ribosome/v1/poster.webp
+layout: provider
+modified: '2026-12-09'
+name: Anthrogen
+nav: Providers
+network: true
+overview: 'Anthrogen is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Biotechnology, Protein Design, and Machine Learning.
+
+
+  Anthrogen''s developer surface includes engineering blog and 7 more developer resources.'
+plans:
+- name: Anthrogen Plans Pricing
+  plan_count: 0
+  slug: anthrogen-plans-pricing
+random_paper: 14
+score:
+  band: minimal
+  composite: 3.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 5.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 3.64
+  coverage:
+    artifact_dirs: 6
+    catalog_earned: 27.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 88.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 0.0
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 2.3
+    discoverability: 48.2
+    operational_transparency: 4.8
+  provenance: null
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 0.0
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Anthrogen Domain Security
+  slug: anthrogen-domain-security
+  summary_line: TLSv1.3 · HSTS
+slug: anthrogen
+tags:
+- Company
+- Artificial Intelligence
+- Biotechnology
+- Protein Design
+- Machine Learning
+- Research
+website: https://www.anthrogen.com/
+---

@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 68.2
-  scored_at: '2026-11-28'
+  score: 67.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 98
   human_in_the_loop: 1
@@ -199,6 +201,11 @@ apis:
   slug: frase-io-rulesets-api
 artifact_total: 75
 common:
+- group: other
+  href: https://artifacts.apis.io/frase-io/capabilities/frase-io-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/frase-io-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/frase-io/agentic-access/frase-io-agentic-access.yml
   title: ''
@@ -333,6 +340,10 @@ common:
   title: ''
   type: Website
   url: https://frase.io/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://frase.io/.well-known/agent-skills/index.json
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -474,12 +485,12 @@ overview: 'Frase publishes 1 API contract, indexed on the [APIs.io](https://apis
   The Frase catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Frase''s developer surface includes changelog, signup flow, pricing, engineering blog, getting-started guide, documentation, API reference, and 22 more developer resources.'
+  Frase''s developer surface includes changelog, signup flow, pricing, engineering blog, getting-started guide, documentation, API reference, and 24 more developer resources.'
 plans:
 - name: Frase Plans Pricing
   plan_count: 4
   slug: frase-io-plans-pricing
-random_paper: 10
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 107
@@ -495,7 +506,7 @@ rules:
   slug: frase-io-rules
 score:
   band: strong
-  composite: 59.1
+  composite: 58.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -510,22 +521,22 @@ score:
       mean: 7.06
       score: 38.9
       weight: 0.1
-    base: 54.46
+    base: 54.26
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.05
+    uncapped: 58.85
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 27
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
     contract_quality: 76.3
-    developer_ergonomics: 44.6
+    developer_ergonomics: 43.6
     discoverability: 83.9
     operational_transparency: 23.8
   previous_composite: 59.1
@@ -545,12 +556,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 38.9
+screenshot: https://apis.io/screenshots/frase-io/frase-io-2026-12-08T210721.png
 security:
 - kind: authentication
   name: Frase Authentication

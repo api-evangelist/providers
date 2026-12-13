@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 20.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: API for scheduling, payment, and notification management for children activities.
@@ -191,34 +193,34 @@ overview: 'ActiKidz is listed with 1 API on the [APIs.io](https://apis.io/) netw
 
 
   ActiKidz''s developer surface includes changelog, documentation, getting-started guide, support, engineering blog, pricing, and 21 more developer resources.'
-random_paper: 19
+random_paper: 11
 score:
-  band: thin
-  composite: 31.8
+  band: emerging
+  composite: 19.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.8
+      contribution: 0.62
       facet: regulatory
       mean: 18.4
-      score: 30.4
+      score: 22.5
       weight: 0.15
-    base: 29.99
+    base: 18.47
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.79
+    uncapped: 19.09
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 16
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -12.7
   facets:
-    access_clarity: 53.2
+    access_clarity: 36.2
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 42.9
+    developer_ergonomics: 2.3
     discoverability: 76.8
     operational_transparency: 23.8
   needs_work:
@@ -235,14 +237,15 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 22.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/actikidz-com/actikidz-com-2026-12-08T090932.png
 security:
 - kind: domain-security
   name: ActiKidz Domain Security

@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 4
 common:
@@ -178,7 +180,7 @@ plans:
 - name: Clean Energy Fuels Plans Pricing
   plan_count: 1
   slug: clean-energy-fuels-plans-pricing
-random_paper: 4
+random_paper: 6
 rate_limits:
 - limit_count: 1
   name: Clean Energy Fuels Rate Limits
@@ -194,9 +196,9 @@ score:
       mean: 13.2
       score: 6.6
       weight: 0.15
-    base: 14.13
+    base: 14.11
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 13.14
+    uncapped: 13.12
   coverage:
     artifact_dirs: 14
     catalog_earned: 31.0
@@ -209,7 +211,7 @@ score:
     access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 57.1
     operational_transparency: 4.8
   previous_composite: 13.1
@@ -220,8 +222,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 6.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

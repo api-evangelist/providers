@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: flavored
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: false
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 51.4
-  scored_at: '2026-11-28'
+  score: 46.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -55,24 +57,64 @@ apis:
   baseurl_source: declared
   description: The Capital Flow API from twmarketdata-com — 1 operation(s) for capital flow.
   name: twmarketdata-com Capital Flow API
+  phrasing_intents:
+  - id: get_institutional_flow
+    intent: Get institutional flow data
+    question: How much are the three institutional investors buying or selling for a stock?
+  phrasing_ops: 1
   slug: twmarketdata-com-capital-flow-api
 - baseURL: https://api.twmarketdata.com
   baseurl_source: declared
   description: The Datasets API from twmarketdata-com — 4 operation(s) for datasets.
   name: twmarketdata-com Datasets API
+  phrasing_intents:
+  - id: get_tpex_daily_price
+    intent: Get daily prices for over-the-counter stocks
+    question: Where can I get daily prices and volume for TPEX-listed stocks?
+  - id: get_technical_indicators
+    intent: Get technical indicators from price data
+    question: What technical indicators can I compute from price data?
+  - id: get_valuation_data
+    intent: Get valuation metrics for a stock
+    question: What P/E, P/B and dividend yield are available for a stock?
+  - id: get_issuer_profile
+    intent: Get issuer profile and listing information
+    question: What industry and listing type is a company in?
+  phrasing_ops: 4
   slug: twmarketdata-com-datasets-api
 - baseURL: https://api.twmarketdata.com
   baseurl_source: declared
   description: The Fundamentals API from twmarketdata-com — 3 operation(s) for fundamentals.
   name: twmarketdata-com Fundamentals API
+  phrasing_intents:
+  - id: get_monthly_revenue
+    intent: Get a company's monthly revenue
+    question: How much revenue has a company made each month?
+  - id: get_income_statement
+    intent: Get a company's quarterly income statement
+    question: What are a company's quarterly earnings and expenses?
+  - id: get_balance_sheet
+    intent: Get a company's quarterly balance sheet
+    question: What does a company's balance sheet look like each quarter?
+  phrasing_ops: 3
   slug: twmarketdata-com-fundamentals-api
 - baseURL: https://api.twmarketdata.com
   baseurl_source: declared
   description: The Market Prices API from twmarketdata-com — 1 operation(s) for market prices.
   name: twmarketdata-com Market Prices API
+  phrasing_intents:
+  - id: get_twse_daily_price
+    intent: Get daily prices for a listed stock
+    question: Can I get daily closing prices for a TWSE stock to chart its price trend?
+  phrasing_ops: 1
   slug: twmarketdata-com-market-prices-api
-artifact_total: 20
+artifact_total: 19
 common:
+- group: other
+  href: https://artifacts.apis.io/twmarketdata-com/capabilities/twmarketdata-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/twmarketdata-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/twmarketdata-com/agentic-access/twmarketdata-com-agentic-access.yml
   title: ''
@@ -272,12 +314,12 @@ overview: 'twmarketdata-com publishes 1 API contract, indexed on the [APIs.io](h
   The twmarketdata-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  twmarketdata-com''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, engineering blog, support, and 27 more developer resources.'
+  twmarketdata-com''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, engineering blog, support, and 28 more developer resources.'
 plans:
 - name: twmarketdata-com Plans Pricing
   plan_count: 0
   slug: twmarketdata-com-plans-pricing
-random_paper: 15
+random_paper: 1
 rate_limits:
 - limit_count: 0
   name: twmarketdata-com Rate Limits
@@ -295,38 +337,33 @@ rules:
     info: 1
     warn: 1
   slug: twmarketdata-com-rules
-scopes:
-- name: twmarketdata-com Scopes
-  scope_count: 0
-  slug: twmarketdata-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: strong
-  composite: 55.9
+  band: developing
+  composite: 54.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.77
+      contribution: 0.38
       facet: regulatory
       mean: 20.6
-      score: 32.4
+      score: 23.1
       weight: 0.15
-    base: 54.12
+    base: 53.82
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.89
+    uncapped: 54.2
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 43
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.7
   facets:
     access_clarity: 46.8
     contract_governance: 22.0
     contract_quality: 74.8
-    developer_ergonomics: 63.6
+    developer_ergonomics: 62.1
     discoverability: 66.7
     operational_transparency: 31.0
   jurisdiction:
@@ -358,9 +395,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 32.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 23.1
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

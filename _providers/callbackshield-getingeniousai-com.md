@@ -15,13 +15,14 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,17 +36,18 @@ agent_readiness:
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: na
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
-    spec_presence: false
+    spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.9
-  scored_at: '2026-11-28'
+  score: 19.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 1
@@ -55,11 +57,17 @@ agentic_access:
   summary_line: 7 operations · 3 acting · 1 human-in-the-loop
 api_count: 1
 apis:
-- description: Programmatic verification cases and vendor registry lookups. Authentication via API key or Bearer token.
+- baseURL: https://callbackshield.getingeniousai.com
+  baseurl_source: declared
+  description: Programmatic verification cases and vendor registry lookups. Authentication via API key or Bearer token.
   name: CallbackShield API
   slug: callbackshield-api
 artifact_total: 6
 common:
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://callbackshield.getingeniousai.com/guides/fake-cfo-wire-request
 - group: agent
   href: https://artifacts.apis.io/callbackshield-getingeniousai-com/agentic-access/callbackshield-getingeniousai-com-agentic-access.yml
   title: ''
@@ -133,10 +141,6 @@ common:
   title: ''
   type: Website
   url: https://callbackshield.getingeniousai.com
-- group: docs
-  title: ''
-  type: Documentation
-  url: https://callbackshield.getingeniousai.com/openapi.json
 - group: commercial
   title: ''
   type: TermsOfService
@@ -157,22 +161,22 @@ created: '2026-11-17'
 description: CallbackShield, powered by Ingenious AI, offers a robust defense against voice‑clone and business‑email‑compromise (BEC) payment fraud. By requiring a callback verification step that includes a rotating code phrase known only to staff, the service ensures that critical financial changes are authenticated through a real‑world phone interaction. Organizations can use the free tier to create verification cases via the API, integrate the workflow into existing systems, and benefit from a vendor registry and usage monitoring. Authentication is handled via API keys or Bearer tokens, and the platform provides comprehensive documentation and support for developers.
 image: https://callbackshield.getingeniousai.com/static/hub-master.jpg
 layout: provider
-modified: '2026-11-17'
+modified: '2026-12-04'
 name: CallbackShield (Ingenious AI)
 nav: Providers
 network: true
-overview: 'CallbackShield (Ingenious AI) is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Finance, Fraud Prevention, and Payments.
+overview: 'CallbackShield (Ingenious AI) publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: CallbackShield API. Tagged areas include Company, Finance, Fraud Prevention, Payments, and Security.
 
 
   The CallbackShield (Ingenious AI) catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  CallbackShield (Ingenious AI)''s developer surface includes authentication, documentation, pricing, getting-started guide, and 16 more developer resources.'
+  CallbackShield (Ingenious AI)''s developer surface includes documentation, authentication, pricing, getting-started guide, and 16 more developer resources.'
 plans:
 - name: CallbackShield (Ingenious AI) Plans Pricing
   plan_count: 2
   slug: callbackshield-getingeniousai-com-plans-pricing
-random_paper: 0
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 83
@@ -187,8 +191,8 @@ rules:
     warn: 1
   slug: callbackshield-getingeniousai-com-rules
 score:
-  band: thin
-  composite: 28.6
+  band: developing
+  composite: 41.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -197,23 +201,29 @@ score:
       mean: 19.5
       score: 22.3
       weight: 0.15
-    base: 28.22
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.57
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.64
+    uncapped: 41.28
   coverage:
-    artifact_dirs: 15
-    catalog_earned: 44.5
+    artifact_dirs: 16
+    catalog_earned: 49.5
     catalog_earned_first_party: 8.0
-    catalog_gap: 70.5
+    catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.7
+  delta: -0.8
   facets:
     access_clarity: 53.2
     contract_governance: 18.2
-    contract_quality: 0.0
-    developer_ergonomics: 33.3
-    discoverability: 75.0
+    contract_quality: 50.4
+    developer_ergonomics: 32.6
+    discoverability: 83.9
     operational_transparency: 9.5
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -221,10 +231,15 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 30.3
+  previous_composite: 42.1
   provenance:
     agentic_access: derived
     conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 0
+      marker_coverage: 100.0
+      total: 1
     mcp: derived
   regulatory:
     applies: true
@@ -232,13 +247,12 @@ score:
     regime: Payments
     regime_id: payments
     score: 22.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
   name: CallbackShield (Ingenious AI) Authentication
@@ -254,5 +268,7 @@ tags:
 - Finance
 - Fraud Prevention
 - Payments
+- Security
+- Business Email Compromise
 website: https://callbackshield.getingeniousai.com
 ---

@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 42.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: 'Native GraphQL API that auto-generates queries, mutations, and real-time subscriptions from the project content schema. Supports content federation, multi-environment delivery, and a high-performance '
@@ -125,7 +127,7 @@ overview: 'Hygraph is listed with 2 APIs on the [APIs.io](https://apis.io/) netw
 
 
   Hygraph''s developer surface includes documentation, engineering blog, pricing, changelog, and 9 more developer resources.'
-random_paper: 1
+random_paper: 27
 score:
   band: emerging
   composite: 23.1
@@ -137,9 +139,9 @@ score:
       mean: 15.1
       score: 5.9
       weight: 0.15
-    base: 24.49
+    base: 24.44
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 23.12
+    uncapped: 23.06
   coverage:
     artifact_dirs: 12
     catalog_earned: 32.0
@@ -152,7 +154,7 @@ score:
     access_clarity: 8.5
     contract_governance: 0.0
     contract_quality: 45.1
-    developer_ergonomics: 11.9
+    developer_ergonomics: 11.6
     discoverability: 66.7
     operational_transparency: 19.0
   previous_composite: 23.1
@@ -164,8 +166,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 5.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

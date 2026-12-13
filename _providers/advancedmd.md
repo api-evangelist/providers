@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.4
-  scored_at: '2026-11-28'
+  score: 37.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 0
@@ -68,151 +70,433 @@ apis:
   baseurl_source: contract
   description: The Authentication API from AdvancedMD — 1 operation(s) for authentication.
   name: AdvancedMD Authentication API
+  phrasing_intents:
+  - id: postAuthenticate
+    intent: Log in to AdvancedMD
+    question: How do I authenticate a user against AdvancedMD?
+  phrasing_ops: 1
   slug: advancedmd-authentication-api
 - baseURL: https://providerapi.advancedmd.com
   baseurl_source: contract
   description: The Cancel Bulk Data Export API from AdvancedMD — 1 operation(s) for cancel bulk data export.
   name: AdvancedMD Cancel Bulk Data Export API
+  phrasing_intents:
+  - id: deleteV1FhirBulkStatus
+    intent: Cancel a bulk FHIR data export
+    question: How do I cancel a bulk FHIR data export that is still running?
+  phrasing_ops: 1
   slug: advancedmd-cancel-bulk-data-export-api
 - baseURL: https://providerapi.advancedmd.com/v1/r4
   baseurl_source: declared
   description: The CareTeam API from AdvancedMD — 3 operation(s) for careteam.
   name: AdvancedMD Care Team API
+  phrasing_intents:
+  - id: getCareTeam
+    intent: Search care teams for a patient
+    question: Who is on a patient's care team?
+  - id: getCareTeamById
+    intent: Get a care team
+    question: How do I look up one care team by id?
+  - id: CareTeamSearchUsingPOST
+    intent: Search care teams with a POST body
+    question: Can I search care teams using a POST body?
+  phrasing_ops: 3
   slug: advancedmd-careteam-api
 - baseURL: https://providerapi.advancedmd.com
   baseurl_source: contract
   description: The Check Data Export Status API from AdvancedMD — 1 operation(s) for check data export status.
   name: AdvancedMD Check Data Export Status API
+  phrasing_intents:
+  - id: getV1FhirBulkStatus
+    intent: Check a FHIR bulk export job
+    question: Has my FHIR data export finished?
+  phrasing_ops: 1
   slug: advancedmd-check-data-export-status-api
 - baseURL: https://ptapi.advancedmd.com/pt-api
   baseurl_source: contract
   description: The Clinical API from AdvancedMD — 15 operation(s) for clinical.
   name: AdvancedMD Clinical API
+  phrasing_intents:
+  - id: getClinicalAllergies
+    intent: Get a patient's allergies
+    question: What allergies does a patient have on file?
+  - id: getClinicalAssessments
+    intent: Get a patient's clinical assessments
+    question: What assessments were made for a patient?
+  - id: getClinicalGoals
+    intent: Get a patient's clinical goals
+    question: What clinical goals are set for a patient?
+  - id: getClinicalHealthconcerns
+    intent: Get a patient's health concerns
+    question: What health concerns does a patient have?
+  - id: getClinicalImmunizations
+    intent: Get a patient's immunizations
+    question: What vaccines has a patient received?
+  - id: getClinicalImplanteddevices
+    intent: Get a patient's implanted devices
+    question: What implanted devices does a patient have?
+  - id: getClinicalMedications
+    intent: Get a patient's medications
+    question: What medications is a patient on?
+  - id: getClinicalOrders
+    intent: Get a patient's clinical orders
+    question: What orders have been placed for a patient?
+  phrasing_ops: 15
   slug: advancedmd-clinical-api
 - baseURL: https://providerapi.advancedmd.com/v1/r4
   baseurl_source: declared
   description: The Condition API from AdvancedMD — 3 operation(s) for condition.
   name: AdvancedMD Condition API
+  phrasing_intents:
+  - id: getCondition
+    intent: Search a patient's conditions
+    question: How do I find a patient's problem list items?
+  - id: getConditionById
+    intent: Get a condition by id
+    question: How do I look up one condition by its id?
+  - id: ConditionsSearchUsingPOST
+    intent: Search conditions with a POST body
+    question: Can I search conditions using a POST body instead of query parameters?
+  phrasing_ops: 3
   slug: advancedmd-condition-api
 - baseURL: https://providerapi.advancedmd.com/v1/r4
   baseurl_source: declared
   description: The Coverage API from AdvancedMD — 3 operation(s) for coverage.
   name: AdvancedMD Coverage API
+  phrasing_intents:
+  - id: getCoverage
+    intent: Search coverage resources
+    question: How do I find a patient's insurance coverage?
+  - id: getCoverageById
+    intent: Get a coverage record
+    question: How do I look up one insurance coverage record by id?
+  - id: CoverageSearchUsingPOST
+    intent: Search coverage records with a POST body
+    question: Can I send a coverage search as a POST body instead of query parameters?
+  phrasing_ops: 3
   slug: advancedmd-coverage-api
 - baseURL: https://providerapi.advancedmd.com/v1/r4
   baseurl_source: declared
   description: The Device API from AdvancedMD — 3 operation(s) for device.
   name: AdvancedMD Device API
+  phrasing_intents:
+  - id: getDevice
+    intent: Search devices
+    question: How do I find devices used by a patient?
+  - id: getDeviceById
+    intent: Get a device
+    question: How do I look up one device by id?
+  - id: DeviceSearchUsingPOST
+    intent: Search devices with a POST body
+    question: Can I send device search criteria in a POST body?
+  phrasing_ops: 3
   slug: advancedmd-device-api
 - baseURL: https://providerapi.advancedmd.com/v1/r4
   baseurl_source: declared
   description: The DiagnosticReport API from AdvancedMD — 3 operation(s) for diagnosticreport.
   name: AdvancedMD Diagnostic Report API
+  phrasing_intents:
+  - id: getDiagnosticReport
+    intent: Search diagnostic reports
+    question: How do I find a patient's lab or imaging results?
+  - id: getDiagnosticReportById
+    intent: Get a diagnostic report
+    question: How do I fetch one lab result by its ID?
+  - id: DiagnosticReportsSearchUsingPOST
+    intent: Search diagnostic reports with a POST body
+    question: Can I search diagnostic reports using a POST body instead of query parameters?
+  phrasing_ops: 3
   slug: advancedmd-diagnosticreport-api
 - baseURL: https://providerapi.advancedmd.com/v1/r4
   baseurl_source: declared
   description: The Encounter API from AdvancedMD — 2 operation(s) for encounter.
   name: AdvancedMD Encounter API
+  phrasing_intents:
+  - id: getEncounter
+    intent: Search encounters
+    question: How do I find an encounter by date or status?
+  - id: getEncounterById
+    intent: Get an encounter
+    question: How do I fetch one encounter by its id?
+  phrasing_ops: 2
   slug: advancedmd-encounter-api
 - baseURL: https://providerapi.advancedmd.com
   baseurl_source: contract
   description: The Get FHIR Entity API from AdvancedMD — 1 operation(s) for get fhir entity.
   name: AdvancedMD Get FHIR Entity API
+  phrasing_intents:
+  - id: getV1FhirBulkFhirResourceByBatchIdByFhirEntity
+    intent: Get one FHIR entity from a bulk export batch
+    question: Can I fetch a single FHIR resource type from a bulk export batch?
+  phrasing_ops: 1
   slug: advancedmd-get-fhir-entity-api
 - baseURL: https://providerapi.advancedmd.com/v1/r4
   baseurl_source: declared
   description: The Goal API from AdvancedMD — 3 operation(s) for goal.
   name: AdvancedMD Goal API
+  phrasing_intents:
+  - id: getGoal
+    intent: Search a patient's care goals
+    question: How do I find the care goals set for a patient?
+  - id: getGoalById
+    intent: Get one care goal
+    question: How do I read a single goal by its id?
+  - id: GoalSearchUsingPOST
+    intent: Search goals with a POST body
+    question: Can I send a goal search in a POST body instead of query parameters?
+  phrasing_ops: 3
   slug: advancedmd-goal-api
 - baseURL: https://providerapi.advancedmd.com/v1/r4
   baseurl_source: declared
   description: The Immunization API from AdvancedMD — 3 operation(s) for immunization.
   name: AdvancedMD Immunization API
+  phrasing_intents:
+  - id: getImmunization
+    intent: List immunizations for a patient
+    question: Which vaccines has a patient received?
+  - id: getImmunizationById
+    intent: Get one immunization record
+    question: What details are on a single vaccine record?
+  - id: ImmunizationsSearchUsingPOST
+    intent: Search immunizations with a POST body
+    question: Can I search immunizations using a POST body instead of query parameters?
+  phrasing_ops: 3
   slug: advancedmd-immunization-api
 - baseURL: https://providerapi.advancedmd.com/v1/r4
   baseurl_source: declared
   description: The Location API from AdvancedMD — 2 operation(s) for location.
   name: AdvancedMD Location API
+  phrasing_intents:
+  - id: getLocation
+    intent: Find a clinic or provider location
+    question: How do I find a clinic by name or address?
+  - id: getLocationById
+    intent: Get a location by ID
+    question: How do I look up one location by its ID?
+  phrasing_ops: 2
   slug: advancedmd-location-api
 - baseURL: https://providerapi.advancedmd.com/v1/r4
   baseurl_source: declared
   description: The MedicationDispense API from AdvancedMD — 3 operation(s) for medicationdispense.
   name: AdvancedMD Medication Dispense API
+  phrasing_intents:
+  - id: getMedicationDispense
+    intent: Search medication dispenses
+    question: Which medications have I been dispensed?
+  - id: getMedicationDispenseById
+    intent: Get a medication dispense
+    question: What are the details of one medication dispense?
+  - id: MedicationDispenseSearchUsingPOST
+    intent: Search dispenses with a POST body
+    question: Can I search dispenses using a POST body instead of query parameters?
+  phrasing_ops: 3
   slug: advancedmd-medicationdispense-api
 - baseURL: https://providerapi.advancedmd.com/v1/r4
   baseurl_source: declared
   description: The Observation API from AdvancedMD — 3 operation(s) for observation.
   name: AdvancedMD Observation API
+  phrasing_intents:
+  - id: getObservation
+    intent: Search a patient's observations
+    question: How do I pull a patient's lab results or vitals from the FHIR server?
+  - id: getObservationById
+    intent: Get one observation by id
+    question: How do I fetch a single observation resource by its id?
+  - id: ObservationsSearchUsingPOST
+    intent: Search a patient's observations
+    question: How do I pull a patient's vital signs from a US Core server?
+  phrasing_ops: 3
   slug: advancedmd-observation-api
 - baseURL: https://providerapi.advancedmd.com
   baseurl_source: contract
   description: The Obtain Access Token API from AdvancedMD — 1 operation(s) for obtain access token.
   name: AdvancedMD Obtain Access Token API
+  phrasing_intents:
+  - id: postV1Oauth2Token
+    intent: Request a backend services access token
+    question: How does a trusted B2B partner get an access token for backend services?
+  phrasing_ops: 1
   slug: advancedmd-obtain-access-token-api
 - baseURL: https://providerapi.advancedmd.com/v1/r4
   baseurl_source: declared
   description: The Organization API from AdvancedMD — 2 operation(s) for organization.
   name: AdvancedMD Organization API
+  phrasing_intents:
+  - id: getOrganization
+    intent: Search organizations
+    question: How do I find a healthcare organization by name?
+  - id: getOrganizationById
+    intent: Get an organization
+    question: How do I look up one organization by id?
+  phrasing_ops: 2
   slug: advancedmd-organization-api
 - baseURL: https://providerapi.advancedmd.com/v1/r4
   baseurl_source: declared
   description: The Patient API from AdvancedMD — 3 operation(s) for patient.
   name: AdvancedMD Patient API
+  phrasing_intents:
+  - id: getPatient
+    intent: Search patients by name, birthdate or identifier
+    question: How do I find a patient by name and birthdate?
+  - id: getPatientById
+    intent: Get a patient by ID
+    question: How do I fetch one patient's record by its ID?
+  - id: PatientsSearchUsingPOST
+    intent: Search patients with a POST body
+    question: Can I search patients using a POST body instead of query parameters?
+  phrasing_ops: 3
   slug: advancedmd-patient-api
 - baseURL: https://ptapi.advancedmd.com/pt-api
   baseurl_source: contract
   description: The Patient Demographics API from AdvancedMD — 1 operation(s) for patient demographics.
   name: AdvancedMD Patient Demographics API
+  phrasing_intents:
+  - id: getDemographicsPatientsByPatientid
+    intent: Get a patient's demographics
+    question: What demographic details are stored for a patient?
+  phrasing_ops: 1
   slug: advancedmd-patient-demographics-api
 - baseURL: https://providerapi.advancedmd.com/v1/r4
   baseurl_source: declared
   description: The Practitioner API from AdvancedMD — 2 operation(s) for practitioner.
   name: AdvancedMD Practitioner API
+  phrasing_intents:
+  - id: getPractitioner
+    intent: Search practitioners
+    question: How do I look up a practitioner by NPI or name?
+  - id: getPractitionerById
+    intent: Get a practitioner
+    question: How do I fetch one practitioner by id?
+  phrasing_ops: 2
   slug: advancedmd-practitioner-api
 - baseURL: https://providerapi.advancedmd.com/v1/r4
   baseurl_source: declared
   description: The Procedure API from AdvancedMD — 3 operation(s) for procedure.
   name: AdvancedMD Procedure API
+  phrasing_intents:
+  - id: getProcedure
+    intent: Search procedures
+    question: Which procedures were performed on a patient?
+  - id: getProcedureById
+    intent: Get a procedure
+    question: How do I look up one procedure by its id?
+  - id: ProceduresSearchUsingPOST
+    intent: Search procedures with a POST body
+    question: Can I send a procedure search in a POST body instead of query parameters?
+  phrasing_ops: 3
   slug: advancedmd-procedure-api
 - baseURL: https://providerapi.advancedmd.com/v1/r4
   baseurl_source: declared
   description: The Provenance API from AdvancedMD — 1 operation(s) for provenance.
   name: AdvancedMD Provenance API
+  phrasing_intents:
+  - id: getProvenanceById
+    intent: Get a provenance record
+    question: How do I look up who changed a resource and when?
+  phrasing_ops: 1
   slug: advancedmd-provenance-api
 - baseURL: https://providerapi.advancedmd.com/v1/r4
   baseurl_source: declared
   description: The RelatedPerson API from AdvancedMD — 3 operation(s) for relatedperson.
   name: AdvancedMD Related Person API
+  phrasing_intents:
+  - id: getRelatedPerson
+    intent: Search related persons for a patient
+    question: How do I find the people related to a patient?
+  - id: getRelatedPersonById
+    intent: Get a related person
+    question: How do I look up one related person by id?
+  - id: RelatedPersonSearchUsingPOST
+    intent: Search related persons with a POST body
+    question: Can I POST a related person search body instead of query parameters?
+  phrasing_ops: 3
   slug: advancedmd-relatedperson-api
 - baseURL: https://providerapi.advancedmd.com
   baseurl_source: contract
   description: The Start Bulk Data Export API from AdvancedMD — 1 operation(s) for start bulk data export.
   name: AdvancedMD Start Bulk Data Export API
+  phrasing_intents:
+  - id: getV1R4GroupByGroupId$export
+    intent: Start a FHIR bulk data export
+    question: How do I export all FHIR resources for a group?
+  phrasing_ops: 1
   slug: advancedmd-start-bulk-data-export-api
 - baseURL: https://providerapi.advancedmd.com
   baseurl_source: declared
   description: The Allergy Intolerance API from AdvancedMD — 3 operation(s) for allergy intolerance.
   name: AdvancedMD Allergy Intolerance API
+  phrasing_intents:
+  - id: getAllergyIntolerance
+    intent: Search allergy intolerances
+    question: Which allergies and intolerances does a patient have?
+  - id: getAllergyIntoleranceById
+    intent: Get an allergy intolerance
+    question: How do I look up one allergy intolerance by ID?
+  - id: AllergyIntolerancesSearchUsingPOST
+    intent: Search allergies with a POST body
+    question: Can I search allergies using a POST body instead of query parameters?
+  phrasing_ops: 3
   slug: advancedmd-allergy-intolerance-api
 - baseURL: https://providerapi.advancedmd.com
   baseurl_source: declared
   description: The Care plan API from AdvancedMD — 3 operation(s) for care plan.
   name: AdvancedMD Care plan API
+  phrasing_intents:
+  - id: getCarePlan
+    intent: Search care plans
+    question: Which care plans exist for a patient?
+  - id: getCarePlanById
+    intent: Get a care plan by ID
+    question: How do I fetch one care plan by its ID?
+  - id: CarePlansSearchUsingPOST
+    intent: Search care plans with a POST body
+    question: Can I send care plan search criteria in a POST body?
+  phrasing_ops: 3
   slug: advancedmd-care-plan-api
 - baseURL: https://ptapi.advancedmd.com/pt-api
   baseurl_source: contract
   description: The CCDA API from AdvancedMD — 1 operation(s) for ccda.
   name: AdvancedMD CCDA API
+  phrasing_intents:
+  - id: getClinicalEpisodesummaries
+    intent: Get a patient's clinical episode summaries
+    question: Can I pull a patient's clinical summaries as C-CDA XML?
+  phrasing_ops: 1
   slug: advancedmd-ccda-api
 - baseURL: https://providerapi.advancedmd.com
   baseurl_source: declared
   description: The Document Reference API from AdvancedMD — 4 operation(s) for document reference.
   name: AdvancedMD Document Reference API
+  phrasing_intents:
+  - id: getDocumentReference
+    intent: Search a patient's document references
+    question: How do I find a patient's scanned documents and clinical notes?
+  - id: getDocumentReferenceById
+    intent: Get a document reference by id
+    question: How do I fetch one document reference by its id?
+  - id: DocumentReferenceFetchDocref
+    intent: Fetch document references for a patient
+    question: How do I get references to a patient's documents?
+  - id: DocumentReferencesSearchUsingPOST
+    intent: Search a patient's document references
+    question: How do I find a patient's medical records documents?
+  phrasing_ops: 4
   slug: advancedmd-document-reference-api
 - baseURL: https://providerapi.advancedmd.com
   baseurl_source: declared
   description: The Medication Request API from AdvancedMD — 3 operation(s) for medication request.
   name: AdvancedMD Medication Request API
+  phrasing_intents:
+  - id: getMedicationRequest
+    intent: Search a patient's medication orders
+    question: Which medications have been prescribed to a patient?
+  - id: getMedicationRequestById
+    intent: Get a medication order by id
+    question: How do I look up one medication order by its id?
+  - id: MedicationRequestSearchUsingPOST
+    intent: Search medication orders with a POST body
+    question: Can I search medication orders using a POST body instead of query parameters?
+  phrasing_ops: 3
   slug: advancedmd-medication-request-api
 artifact_total: 48
 collections:
@@ -501,7 +785,7 @@ plans:
 - name: AdvancedMD Price Estimates
   plan_count: 0
   slug: advancedmd-price-estimates
-random_paper: 17
+random_paper: 23
 rate_limits:
 - limit_count: 0
   name: AdvancedMD Rate Limits
@@ -526,7 +810,7 @@ scopes:
   summary_line: 128 scopes · authorizationCode/clientCredentials
 score:
   band: strong
-  composite: 56.3
+  composite: 56.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -541,9 +825,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 51.56
+    base: 51.42
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.3
+    uncapped: 56.16
   coverage:
     artifact_dirs: 39
     catalog_earned: 54.5
@@ -551,12 +835,12 @@ score:
     catalog_gap: 60.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 83.0
     contract_governance: 31.8
     contract_quality: 55.7
-    developer_ergonomics: 32.7
+    developer_ergonomics: 32.0
     discoverability: 69.6
     operational_transparency: 28.6
   jurisdiction:
@@ -593,8 +877,8 @@ score:
     regime: Health
     regime_id: health
     score: 48.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

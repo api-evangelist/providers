@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 45.5
-  scored_at: '2026-11-28'
+  score: 47.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 89
   human_in_the_loop: 3
@@ -153,6 +155,11 @@ asyncapis:
   name: Devtune Webhooks
   slug: devtune-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/devtune/capabilities/devtune-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/devtune-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/devtune/agentic-access/devtune-agentic-access.yml
   title: ''
@@ -302,6 +309,34 @@ common:
   title: ''
   type: Changelog
   url: https://devtune.ai/changelog
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/devtunehq/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/devtunehq/plgeek-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/devtunehq/codex-plugins
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/devtunehq/claude-plugins
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/devtunehq/vibetap-claude-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.devtune.ai/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.devtune.ai/.well-known/skills/index.json
 created: '2026-11-16'
 description: DevTune is an AI‑driven search experimentation platform that measures how AI agents such as ChatGPT, Claude, Perplexity and others recommend, cite, and drive traffic to your product. It provides dashboards of AI‑generated insights, leaderboards, and actionable recommendations to improve visibility and conversions. Users can run free trials without a credit card, explore AI‑powered search results, and integrate via its API or MCP to automate data collection and analysis.
 image: https://devtune.ai/api/og/default?v=2
@@ -340,12 +375,12 @@ overview: 'DevTune publishes 1 API contract, indexed on the [APIs.io](https://ap
   The DevTune catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  DevTune''s developer surface includes CLI, authentication, signup flow, documentation, API reference, getting-started guide, pricing, and 25 more developer resources.'
+  DevTune''s developer surface includes CLI, authentication, signup flow, documentation, API reference, getting-started guide, pricing, and 33 more developer resources.'
 plans:
 - name: DevTune Plans Pricing
   plan_count: 5
   slug: devtune-plans-pricing
-random_paper: 9
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -361,7 +396,7 @@ rules:
   slug: devtune-rules
 score:
   band: strong
-  composite: 60.0
+  composite: 60.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -376,22 +411,22 @@ score:
       mean: 7.06
       score: 38.9
       weight: 0.1
-    base: 54.81
+    base: 55.03
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.96
+    uncapped: 60.18
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 27
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
     contract_quality: 73.2
-    developer_ergonomics: 51.8
+    developer_ergonomics: 52.9
     discoverability: 83.9
     operational_transparency: 21.4
   needs_work:
@@ -417,8 +452,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

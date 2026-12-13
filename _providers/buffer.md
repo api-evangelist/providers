@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: full
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.2
-  scored_at: '2026-11-28'
+  score: 46.2
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: GraphQL API for scheduling and publishing posts, managing social media channels, handling content ideas and idea groups, post templates, and accessing normalized post metrics across 11 major social me
@@ -270,6 +272,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/buffer-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://buffer.com/.well-known/agent-skills/index.json
 created: '2026-06-13'
 description: Buffer is a social media scheduling, publishing and analytics platform with a GraphQL API for scheduling posts, managing content queues and ideas, working with post templates, accessing normalized engagement metrics, and publishing across eleven social channels including Instagram, LinkedIn, X, TikTok, Facebook, Threads, Pinterest, Bluesky, YouTube, Mastodon and Google Business Profiles. Access is by personal API key or OAuth 2.0 with PKCE, and Buffer also operates a hosted Model Context Protocol server plus a first-party CLI that ships installable agent skills. The legacy REST API is being retired on February 1, 2027.
 finops:
@@ -296,7 +302,7 @@ network: true
 overview: 'Buffer is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Social Media, Scheduling, Analytics, Publishing, and Content Management.
 
 
-  Buffer''s developer surface includes documentation, API reference, getting-started guide, authentication, engineering blog, support, pricing, and 41 more developer resources.'
+  Buffer''s developer surface includes documentation, API reference, getting-started guide, authentication, engineering blog, support, pricing, and 42 more developer resources.'
 plans:
 - name: Buffer Plans Pricing
   plan_count: 3
@@ -304,7 +310,7 @@ plans:
 - name: Buffer Price Estimates
   plan_count: 0
   slug: buffer-price-estimates
-random_paper: 10
+random_paper: 18
 rate_limits:
 - limit_count: 0
   name: Buffer Rate Limits
@@ -325,11 +331,11 @@ score:
       mean: 15.1
       score: 45.1
       weight: 0.15
-    base: 62.85
+    base: 62.91
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.35
+    uncapped: 67.41
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 35
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
@@ -340,7 +346,7 @@ score:
     access_clarity: 85.1
     contract_governance: 18.2
     contract_quality: 45.1
-    developer_ergonomics: 85.7
+    developer_ergonomics: 86.0
     discoverability: 75.0
     operational_transparency: 59.5
   previous_composite: 67.4
@@ -360,8 +366,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

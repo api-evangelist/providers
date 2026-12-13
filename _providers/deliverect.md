@@ -23,6 +23,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 36.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 70
   human_in_the_loop: 5
@@ -944,7 +946,7 @@ plans:
 - name: Deliverect Plans Pricing
   plan_count: 2
   slug: deliverect-plans-pricing
-random_paper: 23
+random_paper: 27
 rate_limits:
 - limit_count: 3
   name: Deliverect Rate Limits
@@ -980,7 +982,7 @@ scopes:
   summary_line: 7 scopes · clientCredentials
 score:
   band: thin
-  composite: 35.6
+  composite: 35.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -995,9 +997,9 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 30.9
+    base: 30.66
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.57
+    uncapped: 35.33
   coverage:
     artifact_dirs: 24
     catalog_earned: 65.0
@@ -1005,12 +1007,12 @@ score:
     catalog_gap: 50.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 4.3
     contract_governance: 27.3
     contract_quality: 22.0
-    developer_ergonomics: 52.4
+    developer_ergonomics: 51.2
     discoverability: 80.0
     operational_transparency: 21.4
   previous_composite: 35.6
@@ -1028,8 +1030,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

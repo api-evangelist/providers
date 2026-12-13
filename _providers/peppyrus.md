@@ -12,13 +12,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,18 +32,19 @@ agent_readiness:
     mcp_server: false
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: false
-    operation_distinctiveness: na
-    pagination_ratio: na
+    openapi_examples: verified
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
-    spec_presence: false
+    spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.2
-  scored_at: '2026-11-28'
+  score: 26.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -55,8 +57,70 @@ apis:
 - description: Peppyrus API provides access to Peppol e‑invoicing services via a free and paid plan.
   name: Peppyrus API
   slug: peppyrus-api
-artifact_total: 15
+- baseURL: https://api.peppyrus.be/v1
+  baseurl_source: declared
+  description: Operations on messages
+  name: Peppyrus Message API
+  phrasing_intents:
+  - id: postMessage
+    intent: Send a PEPPOL document
+    question: How do I send an e-invoice to a PEPPOL partner?
+  - id: getMessageList
+    intent: List sent or received messages
+    question: Which messages have I sent or received?
+  - id: getMessageById
+    intent: Get a message and its content
+    question: What does a specific message contain?
+  - id: deleteMessageById
+    intent: Delete a message
+    question: How do I delete a message I sent by mistake?
+  - id: patchMessageByIdConfirm
+    intent: Confirm a message was received
+    question: How do I confirm I received a PEPPOL message?
+  - id: getMessageByIdRender
+    intent: Render a message as PDF or HTML
+    question: Can I view an invoice as a PDF?
+  - id: getMessageByIdReport
+    intent: Get the delivery report for a message
+    question: Did my message get delivered?
+  phrasing_ops: 7
+  slug: peppyrus-message-api
+- baseURL: https://api.peppyrus.be/v1
+  baseurl_source: declared
+  description: Information linked to the organization
+  name: Peppyrus Organization API
+  phrasing_intents:
+  - id: getOrganizationInfo
+    intent: Get my organization's general info
+    question: What is my organization's name and details in Peppyrus?
+  - id: getOrganizationPeppol
+    intent: Get my organization's PEPPOL info
+    question: What is my organization's PEPPOL BIS Party Identifier and name?
+  phrasing_ops: 2
+  slug: peppyrus-organization-api
+- baseURL: https://api.peppyrus.be/v1
+  baseurl_source: declared
+  description: Lookup operations
+  name: Peppyrus Peppol API
+  phrasing_intents:
+  - id: getPeppolBestMatch
+    intent: Find the best Peppol participant for a VAT number
+    question: Which Peppol participant ID matches a VAT number in a country?
+  - id: getPeppolLookup
+    intent: Look up a participant's SMP capabilities
+    question: What can a participant do, as advertised in its SMP?
+  - id: getPeppolSearch
+    intent: Search the Peppol directory
+    question: How do I find a Peppol participant by name or country?
+  phrasing_ops: 3
+  slug: peppyrus-peppol-api
+artifact_total: 17
 common:
+- group: other
+  href: https://artifacts.apis.io/peppyrus/capabilities/peppyrus-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/peppyrus-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/peppyrus/conformance/peppyrus-conformance.yml
   title: ''
@@ -136,18 +200,18 @@ modified: '2026-10-27'
 name: Peppyrus
 nav: Providers
 network: true
-overview: 'Peppyrus publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Peppol, E-Invoicing, and Free.
+overview: 'Peppyrus publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Message API, Organization API, Peppol API, and 1 more. Tagged areas include Company, Peppol, E-Invoicing, and Free.
 
 
   The Peppyrus catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Peppyrus'' developer surface includes signup flow, documentation, API reference, getting-started guide, support, and 6 more developer resources.'
+  Peppyrus'' developer surface includes signup flow, documentation, API reference, getting-started guide, support, and 7 more developer resources.'
 plans:
 - name: Peppyrus Plans Pricing
   plan_count: 0
   slug: peppyrus-plans-pricing
-random_paper: 20
+random_paper: 8
 rate_limits:
 - limit_count: 0
   name: Peppyrus Rate Limits
@@ -165,21 +229,16 @@ rules:
     info: 1
     warn: 1
   slug: peppyrus-rules
-scopes:
-- name: Peppyrus Scopes
-  scope_count: 0
-  slug: peppyrus-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: emerging
-  composite: 21.9
+  band: thin
+  composite: 30.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.06
+      contribution: -1.53
       facet: regulatory
       mean: 15.1
-      score: 14.7
+      score: 4.9
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -187,22 +246,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 22.62
+    base: 32.32
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 21.85
+    uncapped: 30.08
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 28
     catalog_earned: 45.5
     catalog_earned_first_party: 0.0
     catalog_gap: 69.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 8.2
   facets:
     access_clarity: 10.6
     contract_governance: 18.2
-    contract_quality: 17.5
-    developer_ergonomics: 42.9
+    contract_quality: 57.1
+    developer_ergonomics: 41.9
     discoverability: 53.6
     operational_transparency: 0.0
   previous_composite: 21.9
@@ -221,10 +280,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 4.9
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0

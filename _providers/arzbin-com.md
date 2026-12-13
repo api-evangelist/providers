@@ -21,6 +21,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -44,7 +46,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Provides authenticated REST endpoints for current fiat rates, gold, crypto, history, and source context.
@@ -55,8 +57,13 @@ apis:
   description: 'Arzbin API as documented publicly: 6 operations. Contract generated from the documentation by API Evangelist (2026-11-01); not the provider''s own document.'
   name: Arzbin API
   slug: arzbin-com-api
-artifact_total: 14
+artifact_total: 13
 common:
+- group: other
+  href: https://artifacts.apis.io/arzbin-com/capabilities/arzbin-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/arzbin-com-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/arzbin-com/rules/arzbin-com-rules.yml
   title: ''
@@ -197,8 +204,8 @@ overview: 'Arzbin is listed with 2 APIs on the [APIs.io](https://apis.io/) netwo
   The Arzbin catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Arzbin''s developer surface includes engineering blog and 18 more developer resources.'
-random_paper: 22
+  Arzbin''s developer surface includes engineering blog and 19 more developer resources.'
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -212,38 +219,33 @@ rules:
     info: 1
     warn: 1
   slug: arzbin-com-rules
-scopes:
-- name: Arzbin Scopes
-  scope_count: 0
-  slug: arzbin-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 26.5
+  band: emerging
+  composite: 25.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.77
+      contribution: 0.38
       facet: regulatory
       mean: 20.6
-      score: 32.4
+      score: 23.1
       weight: 0.15
-    base: 24.74
+    base: 24.68
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.51
+    uncapped: 25.05
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 32
     catalog_earned: 59.8
     catalog_earned_first_party: 0.0
     catalog_gap: 55.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.5
   facets:
     access_clarity: 27.7
     contract_governance: 22.0
     contract_quality: 26.7
-    developer_ergonomics: 11.9
+    developer_ergonomics: 11.6
     discoverability: 75.0
     operational_transparency: 0.0
   jurisdiction:
@@ -271,14 +273,15 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 32.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 23.1
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/arzbin-com/arzbin-com-2026-12-08T192910.png
 security:
 - kind: authentication
   name: Arzbin Authentication

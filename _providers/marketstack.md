@@ -37,11 +37,10 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 api_count: 1
 apis:
 - baseURL: https://api.marketstack.com/v2
@@ -260,6 +259,14 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/marketstack-privacy-policy.yml
+coverage:
+  checked: '2026-12-10'
+  detail: OpenAPI spec requires an access_key query parameter, returning 401 when missing.
+  evidence:
+  - status: 401
+    url: https://api.marketstack.com/openapi.json
+  reason: auth-required
+  state: gated
 created: '2026-05-28'
 description: Marketstack is a real-time, intraday, and historical stock market data API from APILayer, delivering JSON data for tickers across 70+ global stock exchanges. The REST API covers end-of-day and intraday prices, real-time stock prices, splits, dividends, commodities, company ratings, market indexes, bonds, ETF holdings, currencies, timezones, and SEC EDGAR company filings and facts, all authenticated with a simple access_key query parameter.
 finops:
@@ -280,7 +287,7 @@ modified: '2026-07-22'
 name: Marketstack
 nav: Providers
 network: true
-overview: 'Marketstack publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Bonds API, Commodities API, Company Ratings API, and 12 more. Tagged areas include Finance, Stock Market, Market Data, End of Day, and Intraday Data.
+overview: 'Marketstack publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bonds API, Commodities API, Company Ratings API, and 12 more. Tagged areas include Finance, Stock Market, Market Data, End of Day, and Intraday Data.
 
 
   The Marketstack catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -294,7 +301,7 @@ plans:
 - name: Marketstack Price Estimates
   plan_count: 0
   slug: marketstack-price-estimates
-random_paper: 8
+random_paper: 2
 rate_limits:
 - limit_count: 5
   name: Marketstack Rate Limits
@@ -314,7 +321,7 @@ rules:
   slug: marketstack-rules
 score:
   band: developing
-  composite: 53.8
+  composite: 53.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -323,25 +330,25 @@ score:
       mean: 20.6
       score: 23.1
       weight: 0.15
-    base: 53.44
+    base: 53.12
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.81
+    uncapped: 53.5
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 26
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.7
   facets:
     access_clarity: 72.3
     contract_governance: 18.2
-    contract_quality: 48.1
+    contract_quality: 44.2
     developer_ergonomics: 60.1
-    discoverability: 71.7
+    discoverability: 78.3
     operational_transparency: 42.9
-  previous_composite: 53.8
+  previous_composite: 52.8
   provenance:
     conformance: derived
     contracts:
@@ -357,8 +364,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 23.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: false

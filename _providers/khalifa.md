@@ -17,21 +17,23 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: documented
-    operation_distinctiveness: na
-    pagination_ratio: na
+    openapi_examples: partial
+    operation_distinctiveness: mostly
+    oss_agent_tooling: na
+    pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.0
-  scored_at: '2026-11-28'
+  score: 25.3
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Khalifa University operates its own Microsoft Entra ID tenant for the ku.ac.ae namespace — tenant id 08fe1c0a-19f5-4f24-a662-fdd5dd460025, getuserrealm.srf reporting NameSpaceType=Managed, DomainName=
@@ -75,7 +77,192 @@ apis:
   description: OAI-PMH 2.0 verbs supported by the Khazna repository.
   name: Khalifa University Oai Pmh API
   slug: khalifa-oai-pmh-api
-artifact_total: 18
+- baseURL: https://khazna.ku.ac.ae/ws/oai
+  baseurl_source: declared
+  description: The Activity API from Khalifa University, for activity.
+  name: Khalifa University Activity API
+  slug: khalifa-activity-api
+- baseURL: https://khazna.ku.ac.ae/ws/oai
+  baseurl_source: declared
+  description: The Application API from Khalifa University, for application.
+  name: Khalifa University Application API
+  slug: khalifa-application-api
+- baseURL: https://khazna.ku.ac.ae/ws/oai
+  baseurl_source: declared
+  description: The authorCollaboration API from Khalifa University, for authorcollaboration.
+  name: Khalifa University Author Collaboration API
+  slug: khalifa-authorcollaboration-api
+- baseURL: https://khazna.ku.ac.ae/ws/oai
+  baseurl_source: declared
+  description: The award API from Khalifa University, for award.
+  name: Khalifa University Award API
+  slug: khalifa-award-api
+- baseURL: https://khazna.ku.ac.ae/ws/oai
+  baseurl_source: declared
+  description: The classificationScheme API from Khalifa University, for classificationscheme.
+  name: Khalifa University Classification Scheme API
+  slug: khalifa-classificationscheme-api
+- baseURL: https://khazna.ku.ac.ae/ws/oai
+  baseurl_source: declared
+  description: The concept API from Khalifa University, for concept.
+  name: Khalifa University Concept API
+  slug: khalifa-concept-api
+- baseURL: https://khazna.ku.ac.ae/ws/oai
+  baseurl_source: declared
+  description: The conferenceSeries API from Khalifa University, for conferenceseries.
+  name: Khalifa University Conference Series API
+  slug: khalifa-conferenceseries-api
+- baseURL: https://khazna.ku.ac.ae/ws/oai
+  baseurl_source: declared
+  description: The Contract API from Khalifa University, for contract.
+  name: Khalifa University Contract API
+  slug: khalifa-contract-api
+- baseURL: https://khazna.ku.ac.ae/ws/oai
+  baseurl_source: declared
+  description: The course API from Khalifa University, for course.
+  name: Khalifa University Course API
+  slug: khalifa-course-api
+- baseURL: https://khazna.ku.ac.ae/ws/oai
+  baseurl_source: declared
+  description: The dataSet API from Khalifa University, for dataset.
+  name: Khalifa University Data Set API
+  slug: khalifa-dataset-api
+- baseURL: https://khazna.ku.ac.ae/ws/oai
+  baseurl_source: declared
+  description: The Education API from Khalifa University, for education.
+  name: Khalifa University Education API
+  slug: khalifa-education-api
+- baseURL: https://khazna.ku.ac.ae/ws/oai
+  baseurl_source: declared
+  description: The Equipment API from Khalifa University, for equipment.
+  name: Khalifa University Equipment API
+  slug: khalifa-equipment-api
+- baseURL: https://khazna.ku.ac.ae/ws/oai
+  baseurl_source: declared
+  description: The ethicalReview API from Khalifa University, for ethicalreview.
+  name: Khalifa University Ethical Review API
+  slug: khalifa-ethicalreview-api
+- baseURL: https://khazna.ku.ac.ae/ws/oai
+  baseurl_source: declared
+  description: The Event API from Khalifa University, for event.
+  name: Khalifa University Event API
+  slug: khalifa-event-api
+- baseURL: https://khazna.ku.ac.ae/ws/oai
+  baseurl_source: declared
+  description: The externalOrganization API from Khalifa University, for externalorganization.
+  name: Khalifa University External Organization API
+  slug: khalifa-externalorganization-api
+- baseURL: https://khazna.ku.ac.ae/ws/oai
+  baseurl_source: declared
+  description: The externalPerson API from Khalifa University, for externalperson.
+  name: Khalifa University External Person API
+  slug: khalifa-externalperson-api
+- baseURL: https://khazna.ku.ac.ae/ws/oai
+  baseurl_source: declared
+  description: The fingerprint API from Khalifa University, for fingerprint.
+  name: Khalifa University Fingerprint API
+  slug: khalifa-fingerprint-api
+- baseURL: https://khazna.ku.ac.ae/ws/oai
+  baseurl_source: declared
+  description: The fundingOpportunity API from Khalifa University, for fundingopportunity.
+  name: Khalifa University Funding Opportunity API
+  slug: khalifa-fundingopportunity-api
+- baseURL: https://khazna.ku.ac.ae/ws/oai
+  baseurl_source: declared
+  description: The Impact API from Khalifa University, for impact.
+  name: Khalifa University Impact API
+  slug: khalifa-impact-api
+- baseURL: https://khazna.ku.ac.ae/ws/oai
+  baseurl_source: declared
+  description: The Journal API from Khalifa University, for journal.
+  name: Khalifa University Journal API
+  slug: khalifa-journal-api
+- baseURL: https://khazna.ku.ac.ae/ws/oai
+  baseurl_source: declared
+  description: The keywordGroupConfiguration API from Khalifa University, for keywordgroupconfiguration.
+  name: Khalifa University Keyword Group Configuration API
+  slug: khalifa-keywordgroupconfiguration-api
+- baseURL: https://khazna.ku.ac.ae/ws/oai
+  baseurl_source: declared
+  description: The Milestone API from Khalifa University, for milestone.
+  name: Khalifa University Milestone API
+  slug: khalifa-milestone-api
+- baseURL: https://khazna.ku.ac.ae/ws/oai
+  baseurl_source: declared
+  description: The Organization API from Khalifa University, for organization.
+  name: Khalifa University Organization API
+  slug: khalifa-organization-api
+- baseURL: https://khazna.ku.ac.ae/ws/oai
+  baseurl_source: declared
+  description: The Person API from Khalifa University, for person.
+  name: Khalifa University Person API
+  slug: khalifa-person-api
+- baseURL: https://khazna.ku.ac.ae/ws/oai
+  baseurl_source: declared
+  description: The personExpertise API from Khalifa University, for personexpertise.
+  name: Khalifa University Person Expertise API
+  slug: khalifa-personexpertise-api
+- baseURL: https://khazna.ku.ac.ae/ws/oai
+  baseurl_source: declared
+  description: The pressMedia API from Khalifa University, for pressmedia.
+  name: Khalifa University Press Media API
+  slug: khalifa-pressmedia-api
+- baseURL: https://khazna.ku.ac.ae/ws/oai
+  baseurl_source: declared
+  description: The prize API from Khalifa University, for prize.
+  name: Khalifa University Prize API
+  slug: khalifa-prize-api
+- baseURL: https://khazna.ku.ac.ae/ws/oai
+  baseurl_source: declared
+  description: The Project API from Khalifa University, for project.
+  name: Khalifa University Project API
+  slug: khalifa-project-api
+- baseURL: https://khazna.ku.ac.ae/ws/oai
+  baseurl_source: declared
+  description: The publisher API from Khalifa University, for publisher.
+  name: Khalifa University Publisher API
+  slug: khalifa-publisher-api
+- baseURL: https://khazna.ku.ac.ae/ws/oai
+  baseurl_source: declared
+  description: The researchOutput API from Khalifa University, for researchoutput.
+  name: Khalifa University Research Output API
+  slug: khalifa-researchoutput-api
+- baseURL: https://khazna.ku.ac.ae/ws/oai
+  baseurl_source: declared
+  description: The Role API from Khalifa University, for role.
+  name: Khalifa University Role API
+  slug: khalifa-role-api
+- baseURL: https://khazna.ku.ac.ae/ws/oai
+  baseurl_source: declared
+  description: The semester API from Khalifa University, for semester.
+  name: Khalifa University Semester API
+  slug: khalifa-semester-api
+- baseURL: https://khazna.ku.ac.ae/ws/oai
+  baseurl_source: declared
+  description: The specialization API from Khalifa University, for specialization.
+  name: Khalifa University Specialization API
+  slug: khalifa-specialization-api
+- baseURL: https://khazna.ku.ac.ae/ws/oai
+  baseurl_source: declared
+  description: The studentProject API from Khalifa University, for studentproject.
+  name: Khalifa University Student Project API
+  slug: khalifa-studentproject-api
+- baseURL: https://khazna.ku.ac.ae/ws/oai
+  baseurl_source: declared
+  description: The studentThesis API from Khalifa University, for studentthesis.
+  name: Khalifa University Student Thesis API
+  slug: khalifa-studentthesis-api
+- baseURL: https://khazna.ku.ac.ae/ws/oai
+  baseurl_source: declared
+  description: The thesaurus API from Khalifa University, for thesaurus.
+  name: Khalifa University Thesaurus API
+  slug: khalifa-thesaurus-api
+- baseURL: https://khazna.ku.ac.ae/ws/oai
+  baseurl_source: declared
+  description: The User API from Khalifa University, for user.
+  name: Khalifa University User API
+  slug: khalifa-user-api
+artifact_total: 55
 common:
 - group: company
   title: ''
@@ -196,7 +383,7 @@ modified: '2026-09-01'
 name: Khalifa University
 nav: Providers
 network: true
-overview: 'Khalifa University publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Oai Pmh API, and 9 more. Tagged areas include University, Higher Education, Education, Research, and Research Data.
+overview: 'Khalifa University publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 47 APIs, including Oai Pmh API, Activity API, Application API, and 44 more. Tagged areas include University, Higher Education, Education, Research, and Research Data.
 
 
   The Khalifa University catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -207,7 +394,7 @@ plans:
 - name: Khalifa University Plans Pricing
   plan_count: 2
   slug: khalifa-plans-pricing
-random_paper: 18
+random_paper: 20
 rate_limits:
 - limit_count: 1
   name: Khalifa University Rate Limits
@@ -227,7 +414,7 @@ rules:
   slug: khalifa-rules
 score:
   band: thin
-  composite: 33.4
+  composite: 35.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -242,9 +429,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 34.06
+    base: 36.48
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.39
+    uncapped: 35.8
   coverage:
     artifact_dirs: 18
     catalog_earned: 43.5
@@ -252,12 +439,12 @@ score:
     catalog_gap: 71.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.3
   facets:
     access_clarity: 29.8
     contract_governance: 13.6
-    contract_quality: 53.1
-    developer_ergonomics: 35.7
+    contract_quality: 63.4
+    developer_ergonomics: 34.9
     discoverability: 48.2
     operational_transparency: 9.5
   jurisdiction:
@@ -268,13 +455,13 @@ score:
     regions:
     - mena
     - middle-east
-  previous_composite: 33.4
+  previous_composite: 34.5
   provenance:
     conformance: first-party
     contracts:
       callable: 2.6
       derived: 1
-      marker_coverage: 2.6
+      marker_coverage: 100.0
       total: 38
   regulatory:
     applies: true
@@ -282,8 +469,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

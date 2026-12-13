@@ -19,16 +19,17 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.2
-  scored_at: '2026-11-28'
+  score: 47.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 126
   human_in_the_loop: 7
@@ -218,10 +220,10 @@ apis:
   slug: openobserve-rate-limit-api
 - baseURL: https://api.openobserve.ai
   baseurl_source: declared
-  description: The Service Accounts API from OpenObserve — 2 operation(s) for service accounts.
+  description: The Service Accounts API from OpenObserve, for service accounts.
   name: OpenObserve Service Accounts API
   slug: openobserve-service-accounts-api
-artifact_total: 76
+artifact_total: 138
 collections:
 - collection_type: open
   name: openobserve Actions API
@@ -326,6 +328,100 @@ collections:
   name: openobserve
   slug: open-openobserve
 common:
+- group: design
+  href: https://artifacts.apis.io/openobserve/rules/openobserve-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/openobserve-rules.yml
+- group: design
+  href: https://artifacts.apis.io/openobserve/json-ld/openobserve-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/openobserve-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/openobserve/vocabulary/openobserve-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/openobserve-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/openobserve/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/openobserve/data-model/openobserve-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/openobserve-data-model.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://security.openobserve.ai/
+- group: design
+  href: https://artifacts.apis.io/openobserve/errors/openobserve-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/openobserve-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/openobserve/conformance/openobserve-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/openobserve-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/openobserve/llms/openobserve-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/openobserve-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/openobserve/mcp/openobserve-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/openobserve-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/openobserve/well-known/openobserve-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/openobserve-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/openobserve/hosts/openobserve-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/openobserve-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/openobserve/integrations/openobserve-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/openobserve-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/openobserve/vendors/openobserve-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/openobserve-vendors.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.openobserve.ai/status/bwRvRRG31ZfBKj02x42ier
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://openobserve.ai/legal/privacy-policy/
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://openobserve.ai/pricing/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://openobserve.ai/docs/reference/api/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://openobserve.ai/docs/integration/cloud/aws/quick-setup/
+- group: auth
+  href: https://artifacts.apis.io/openobserve/security/openobserve-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/openobserve-vulnerability-disclosure.yml
 - group: commercial
   href: https://artifacts.apis.io/openobserve/plans/openobserve-plans-pricing.yml
   title: ''
@@ -415,8 +511,12 @@ common:
   title: ''
   type: Attestations
   url: compliance/openobserve-compliance.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/openobserve/claude-code-plugin
 created: '2026-03-25'
-description: OpenObserve is an open source petabyte-scale observability platform with unified logs, metrics, traces, and front-end telemetry in a single UI with SQL and PromQL querying. The HTTP API exposes ingestion, search, alerting, dashboards, pipelines, RUM, and administration endpoints.
+description: OpenObserve is an open‑source, cloud‑native observability platform that provides unified logs, metrics, traces and front‑end telemetry. It supports petabyte‑scale data, offers SQL and PromQL querying, and includes a web UI for dashboards, alerts, pipelines and real‑user monitoring. The platform can be self‑hosted under the AGPL‑3.0 license and integrates with various data sources via its HTTP API.
 finops:
 - has_sources: false
   method: generated
@@ -426,6 +526,180 @@ finops:
   slug: openobserve-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/openobserve.png
+json_schemas:
+- name: AlertHistoryEntry
+  property_count: 22
+  slug: openobserve-alert-history-entry
+- name: Alert
+  property_count: 23
+  slug: openobserve-alert
+- name: AnomalyAlertFields
+  property_count: 15
+  slug: openobserve-anomaly-alert-fields
+- name: AssumeServiceAccountRequest
+  property_count: 3
+  slug: openobserve-assume-service-account-request
+- name: AssumeServiceAccountResponse
+  property_count: 5
+  slug: openobserve-assume-service-account-response
+- name: BackfillJobStatus
+  property_count: 19
+  slug: openobserve-backfill-job-status
+- name: BackfillRequest
+  property_count: 5
+  slug: openobserve-backfill-request
+- name: BulkDeleteRequest
+  property_count: 1
+  slug: openobserve-bulk-delete-request
+- name: BulkDeleteResponse
+  property_count: 3
+  slug: openobserve-bulk-delete-response
+- name: CorrelationRequest
+  property_count: 3
+  slug: openobserve-correlation-request
+- name: CorrelationResponse
+  property_count: 6
+  slug: openobserve-correlation-response
+- name: CrossLink
+  property_count: 3
+  slug: openobserve-cross-link
+- name: Dashboard
+  property_count: 10
+  slug: openobserve-dashboard
+- name: DestinationType
+  property_count: 0
+  slug: openobserve-destination-type
+- name: DimensionAnalyticsSummary
+  property_count: 8
+  slug: openobserve-dimension-analytics-summary
+- name: Edge
+  property_count: 3
+  slug: openobserve-edge
+- name: EnrichmentTableUrlRequest
+  property_count: 2
+  slug: openobserve-enrichment-table-url-request
+- name: FieldAlias
+  property_count: 5
+  slug: openobserve-field-alias
+- name: Folder
+  property_count: 3
+  slug: openobserve-folder
+- name: GlobalDeduplicationConfig
+  property_count: 5
+  slug: openobserve-global-deduplication-config
+- name: Incident
+  property_count: 15
+  slug: openobserve-incident
+- name: IncidentStats
+  property_count: 8
+  slug: openobserve-incident-stats
+- name: IncidentWithAlerts
+  property_count: 17
+  slug: openobserve-incident-with-alerts
+- name: ListAlertsResponseBodyItem
+  property_count: 16
+  slug: openobserve-list-alerts-response-body-item
+- name: ListDashboardsResponseBodyItem
+  property_count: 19
+  slug: openobserve-list-dashboards-response-body-item
+- name: ListIncidentsResponse
+  property_count: 2
+  slug: openobserve-list-incidents-response
+- name: LokiStream
+  property_count: 2
+  slug: openobserve-loki-stream
+- name: Node
+  property_count: 6
+  slug: openobserve-node
+- name: O2EntityAuthorization
+  property_count: 2
+  slug: openobserve-o2-entity-authorization
+- name: OrgDetails
+  property_count: 9
+  slug: openobserve-org-details
+- name: Organization
+  property_count: 4
+  slug: openobserve-organization
+- name: Panel
+  property_count: 11
+  slug: openobserve-panel
+- name: Pipeline
+  property_count: 11
+  slug: openobserve-pipeline
+- name: PipelineSource
+  property_count: 0
+  slug: openobserve-pipeline-source
+- name: RcaResponse
+  property_count: 1
+  slug: openobserve-rca-response
+- name: ReportDashboard
+  property_count: 8
+  slug: openobserve-report-dashboard
+- name: ReportDestination
+  property_count: 0
+  slug: openobserve-report-destination
+- name: ReportFrequency
+  property_count: 4
+  slug: openobserve-report-frequency
+- name: RequestEncoding
+  property_count: 0
+  slug: openobserve-request-encoding
+- name: SearchEventContext
+  property_count: 8
+  slug: openobserve-search-event-context
+- name: SearchEventType
+  property_count: 0
+  slug: openobserve-search-event-type
+- name: SearchQuery
+  property_count: 17
+  slug: openobserve-search-query
+- name: SearchRequest
+  property_count: 10
+  slug: openobserve-search-request
+- name: StreamOrder
+  property_count: 5
+  slug: openobserve-stream-order
+- name: Stream
+  property_count: 11
+  slug: openobserve-stream
+- name: StreamSettings
+  property_count: 20
+  slug: openobserve-stream-settings
+- name: SystemSetting
+  property_count: 12
+  slug: openobserve-system-setting
+- name: TemplateType
+  property_count: 0
+  slug: openobserve-template-type
+- name: TimedAnnotation
+  property_count: 7
+  slug: openobserve-timed-annotation
+- name: Transform
+  property_count: 6
+  slug: openobserve-transform
+- name: UpdatePayload
+  property_count: 0
+  slug: openobserve-update-payload
+- name: UpdateSettingsWrapper_CrossLink
+  property_count: 2
+  slug: openobserve-update-settings-wrapper-cross-link
+- name: UpdateSettingsWrapper_PatternAssociation
+  property_count: 2
+  slug: openobserve-update-settings-wrapper-pattern-association
+- name: UpdateSettingsWrapper_StreamPartition
+  property_count: 2
+  slug: openobserve-update-settings-wrapper-stream-partition
+- name: UpdateSettingsWrapper_TimeRange
+  property_count: 2
+  slug: openobserve-update-settings-wrapper-time-range
+- name: UserRoleRequest
+  property_count: 2
+  slug: openobserve-user-role-request
+jsonld:
+- class_count: 120
+  name: Openobserve Context
+  property_count: 398
+  slug: openobserve-context
 layout: provider
 mcp_servers:
 - description: Remote MCP server at api.openobserve.ai over HTTP.
@@ -438,15 +712,15 @@ network: true
 overview: 'OpenObserve publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 33 APIs, including Actions API, Alerts API, Clusters API, and 30 more. Tagged areas include Observability, Logs, Metrics, Traces, and RUM.
 
 
-  The OpenObserve catalog on APIs.io includes 1 Spectral governance ruleset.
+  The OpenObserve catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  OpenObserve''s developer surface includes authentication, documentation, engineering blog, and 17 more developer resources.'
+  OpenObserve''s developer surface includes pricing, API reference, getting-started guide, authentication, documentation, engineering blog, and 35 more developer resources.'
 plans:
 - name: OpenObserve Plans Pricing
   plan_count: 3
   slug: openobserve-plans-pricing
-random_paper: 22
+random_paper: 16
 rate_limits:
 - limit_count: 5
   name: OpenObserve Rate Limits
@@ -465,18 +739,18 @@ rules:
     warn: 20
   slug: openobserve-rules
 score:
-  band: developing
-  composite: 43.0
+  band: strong
+  composite: 60.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.24
+      contribution: 2.44
       facet: regulatory
       mean: 15.1
-      score: 16.7
+      score: 31.4
       weight: 0.15
     - against: base
-      contribution: 4.99
+      contribution: 3.31
       facet: open_source
       score: 85.0
       weight: 0.1
@@ -486,45 +760,47 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 35.11
+    base: 51.95
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 42.96
+    uncapped: 60.32
   coverage:
-    artifact_dirs: 25
-    catalog_earned: 47.5
+    artifact_dirs: 36
+    catalog_earned: 68.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 67.5
+    catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 17.3
   facets:
-    access_clarity: 17.0
-    contract_governance: 13.6
-    contract_quality: 52.7
-    developer_ergonomics: 23.8
+    access_clarity: 40.4
+    contract_governance: 35.6
+    contract_quality: 67.5
+    developer_ergonomics: 43.6
     discoverability: 75.0
-    operational_transparency: 35.7
+    operational_transparency: 50.0
   open_source:
     applies: true
     score: 85.0
   previous_composite: 43.0
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 33
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 31.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 33.3
@@ -538,10 +814,24 @@ security:
   name: OpenObserve Domain Security
   slug: openobserve-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+- kind: vulnerability-disclosure
+  name: OpenObserve Vulnerability Disclosure
+  slug: openobserve-vulnerability-disclosure
+  summary_line: no policy recorded
 - kind: trust-center
   name: OpenObserve Trust Center
   slug: openobserve-trust-center
   summary_line: SOC 2, ISO 27001
+skill_count: 4
+skills:
+- name: openobserve-alerts-create-and-enable
+  slug: openobserve-alerts-create-and-enable
+- name: openobserve-create-and-enable-pipeline
+  slug: openobserve-create-and-enable-pipeline
+- name: openobserve-create-and-trigger-report
+  slug: openobserve-create-and-trigger-report
+- name: openobserve-service-streams-analytics-correlation
+  slug: openobserve-service-streams-analytics-correlation
 slug: openobserve
 tags:
 - Observability

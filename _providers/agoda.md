@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 25.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -219,7 +221,7 @@ overview: 'Agoda is listed with 1 API on the [APIs.io](https://apis.io/) network
 
 
   Agoda''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, and 18 more developer resources.'
-random_paper: 14
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 89
@@ -235,7 +237,7 @@ rules:
   slug: agoda-rules
 score:
   band: thin
-  composite: 29.7
+  composite: 26.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -250,9 +252,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 29.3
+    base: 26.3
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.7
+    uncapped: 26.7
   coverage:
     artifact_dirs: 23
     catalog_earned: 54.8
@@ -260,12 +262,12 @@ score:
     catalog_gap: 60.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -3.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
     contract_quality: 32.7
-    developer_ergonomics: 47.6
+    developer_ergonomics: 32.6
     discoverability: 67.9
     operational_transparency: 16.7
   previous_composite: 29.7
@@ -284,8 +286,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

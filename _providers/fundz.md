@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: true
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.2
-  scored_at: '2026-11-28'
+  score: 50.4
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Company profiles, funding rounds, SEC filings and fund formations, keyed to real-time business events.
@@ -54,31 +56,61 @@ apis:
   baseurl_source: declared
   description: Company acquisitions and M&A events, with acquirer and target organization records where disclosed.
   name: Fundz Acquisitions API
+  phrasing_intents:
+  - id: listAcquisitions
+    intent: Monitor mergers and acquisitions
+    question: Which companies were acquired in a given industry last quarter?
+  phrasing_ops: 1
   slug: fundz-acquisitions-api
 - baseURL: https://api.fundz.net
   baseurl_source: declared
   description: Business agreements and partnerships announced by companies — distribution, licensing, joint ventures and similar.
   name: Fundz Agreements API
+  phrasing_intents:
+  - id: listAgreements
+    intent: List business agreements between companies
+    question: What partnerships or distribution agreements have companies announced?
+  phrasing_ops: 1
   slug: fundz-agreements-api
 - baseURL: https://api.fundz.net
   baseurl_source: declared
   description: Regulation CF and Regulation A crowdfunding campaigns, sourced from SEC Form C and Form 1-A filings.
   name: Fundz Crowdfundings API
+  phrasing_intents:
+  - id: listCrowdfundings
+    intent: List crowdfunding campaigns
+    question: Which crowdfunding campaigns are live or completed?
+  phrasing_ops: 1
   slug: fundz-crowdfundings-api
 - baseURL: https://api.fundz.net
   baseurl_source: declared
   description: Executive hires and appointments — new C-level, VP and board appointments at private and public companies.
   name: Fundz Executives API
+  phrasing_intents:
+  - id: listExecutiveAppointments
+    intent: Track C-level executive appointments
+    question: Who has been hired as a C-level executive at a company recently?
+  phrasing_ops: 1
   slug: fundz-executives-api
 - baseURL: https://api.fundz.net
   baseurl_source: declared
   description: Funding rounds — seed through late-stage venture and private equity — with the investors on the round and the full organization record.
   name: Fundz Fundings API
+  phrasing_intents:
+  - id: listFundings
+    intent: List funding rounds
+    question: Which companies raised venture capital in the last quarter?
+  phrasing_ops: 1
   slug: fundz-fundings-api
 - baseURL: https://api.fundz.net
   baseurl_source: declared
   description: Product launches and major product announcements.
   name: Fundz Products API
+  phrasing_intents:
+  - id: listProductLaunches
+    intent: List product launches and feature releases
+    question: Which companies launched new products last quarter?
+  phrasing_ops: 1
   slug: fundz-products-api
 - description: 'The agent-facing Fundz surface, served on the same host under /v1/watch/*: AI-scored leads matched to an ICP, a raw business-event feed, a company watchlist, nightly market aggregates, and signed webh'
   name: FundzWatch API
@@ -333,7 +365,7 @@ plans:
 - name: Fundz Price Estimates
   plan_count: 0
   slug: fundz-price-estimates
-random_paper: 5
+random_paper: 19
 rate_limits:
 - limit_count: 5
   name: Fundz Rate Limits
@@ -353,7 +385,7 @@ rules:
   slug: fundz-rules
 score:
   band: strong
-  composite: 62.2
+  composite: 61.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -362,22 +394,22 @@ score:
       mean: 20.6
       score: 23.1
       weight: 0.15
-    base: 61.86
+    base: 61.52
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.23
+    uncapped: 61.89
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 39
     catalog_earned: 65.5
     catalog_earned_first_party: 24.0
     catalog_gap: 49.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 76.6
     contract_governance: 18.2
     contract_quality: 67.8
-    developer_ergonomics: 73.2
+    developer_ergonomics: 71.5
     discoverability: 75.0
     operational_transparency: 40.5
   previous_composite: 62.2
@@ -396,8 +428,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 23.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

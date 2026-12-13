@@ -1,14 +1,18 @@
 ---
 access_model:
   confidence: low
-  label: Unknown
-  onboarding: unknown
-  pricing: unknown
-  public: false
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium (free trial) · Open access
+  onboarding: open
+  pricing: freemium
+  public: true
   source:
+  - plans
   - security
-  trial: false
-  try_now: false
+  trial: true
+  try_now: true
 agent_readiness:
   band: human-only
   dimensions:
@@ -17,6 +21,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -26,11 +31,12 @@ agent_readiness:
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
-    mcp_server: false
+    mcp_server: documented
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,11 +45,25 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-28'
-api_count: 0
-artifact_total: 1
+  score: 3.4
+  scored_at: '2026-12-12'
+api_count: 1
+apis:
+- description: 'A public, read-only Model Context Protocol server over Streamable HTTP that builds a no-equipment bodyweight home workout the way the Upfit iPhone app does, returns the spoken form cues Upfit''s coach '
+  name: Upfit MCP Server
+  slug: upfit-mcp-server
+artifact_total: 4
 common:
+- group: commercial
+  href: https://artifacts.apis.io/upfit-mobile/plans/upfit-mobile-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/upfit-mobile-plans-pricing.yml
+- group: build
+  href: https://artifacts.apis.io/upfit-mobile/integrations/upfit-mobile-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/upfit-mobile-integration-edges.yml
 - group: agent
   href: https://artifacts.apis.io/upfit-mobile/llms/upfit-mobile-llms.txt
   title: ''
@@ -80,30 +100,38 @@ common:
   title: ''
   type: Website
   url: https://www.upfit.mobile/
-coverage:
-  checked: '2026-11-27'
-  detail: No OpenAPI, AsyncAPI, GraphQL, or other machine‑readable contract was found on the API host or documentation pages.
-  evidence:
-  - status: 404
-    url: https://api.upfit.mobile/openapi.json
-  reason: no-machine-readable-spec
-  state: unreadable
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.upfit.mobile/is-upfit-free
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://www.upfit.mobile/ai-assistants
 created: '2026-11-27'
-description: UpFit, Inc. offers an iPhone app that uses the front‑camera to count repetitions and provide spoken form‑correction cues during bodyweight home workouts. The app processes video locally, never uploading recordings, and includes AI‑driven coaching, free basic access with a three‑day trial, and optional premium plans. UpFit aims to improve workout safety and effectiveness for users training at home without equipment.
+description: UpFit, Inc. offers an iPhone app that uses the front camera to count reps and give spoken form cues during bodyweight home workouts. Pose tracking runs on the phone and video is never recorded or uploaded. The app is free to download; new accounts get 3 days of full access without a card, then a monthly or yearly subscription. UpFit also runs a public, read-only MCP server at https://www.upfit.mobile/mcp, with no account or API key, that AI assistants such as Claude and ChatGPT can call to build a bodyweight home workout and read the form cues the Upfit coach speaks.
 image: https://www.upfit.mobile/mockups/duo-iphone-17-pro-silver-mockup.png
 layout: provider
-modified: '2026-11-27'
+mcp_servers:
+- description: UpFit's public, read-only MCP server. It builds a no-equipment bodyweight home workout the way the Upfit iPhone app does, returns the form cues Upfit's coach speaks for an exercise, lists the exercise
+  name: Upfit MCP Server
+  slug: upfit
+modified: '2026-12-06'
 name: UpFit, Inc.
 nav: Providers
 network: true
-overview: 'UpFit, Inc. is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Fitness, Artificial Intelligence, Mobile App, Health, and iOS.
+overview: 'UpFit, Inc. is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Fitness, Artificial Intelligence, Mobile App, Health, and iOS.
 
 
-  UpFit, Inc.''s developer surface includes support and 7 more developer resources.'
-random_paper: 7
+  UpFit, Inc.''s developer surface includes support, pricing, documentation, and 9 more developer resources.'
+plans:
+- name: UpFit, Inc. Plans Pricing
+  plan_count: 3
+  slug: upfit-mobile-plans-pricing
+random_paper: 25
 score:
-  band: minimal
-  composite: 9.0
+  band: emerging
+  composite: 19.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -112,22 +140,23 @@ score:
       mean: 12.1
       score: 5.9
       weight: 0.15
-    base: 9.9
+    base: 20.52
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 8.97
+    uncapped: 19.59
   coverage:
-    artifact_dirs: 7
-    catalog_earned: 27.0
-    catalog_earned_first_party: 0.0
-    catalog_gap: 88.0
+    artifact_dirs: 9
+    catalog_earned: 49.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 3.8
   facets:
-    access_clarity: 17.0
+    access_clarity: 51.1
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 4.8
-    discoverability: 55.4
+    developer_ergonomics: 14.0
+    discoverability: 75.0
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -135,15 +164,18 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  provenance: null
+  previous_composite: 15.8
+  provenance:
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
     score: 5.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

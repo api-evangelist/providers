@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   label: Paid
   onboarding: unknown
   pricing: paid
@@ -8,24 +8,27 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: platform
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
     mcp_server: false
@@ -33,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 35.3
-  scored_at: '2026-11-28'
+  score: 39.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 46
   human_in_the_loop: 0
@@ -168,8 +172,36 @@ apis:
   description: The Tokens API from Pagar.me — 1 operation(s) for tokens.
   name: Pagar.me Tokens API
   slug: pagar-me-tokens-api
-artifact_total: 75
+artifact_total: 81
+asyncapis:
+- description: ''
+  name: Pagar Me Webhooks
+  slug: pagar-me-webhooks
 common:
+- group: agent
+  href: https://artifacts.apis.io/pagar-me/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/pagar-me/asyncapi/pagar-me-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/pagar-me-webhooks.yml
+- group: operate
+  href: https://artifacts.apis.io/pagar-me/rate-limits/pagar-me-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/pagar-me-rate-limits.yml
+- group: other
+  href: https://artifacts.apis.io/pagar-me/overlays/pagar-me-disputas-api-certification-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/pagar-me-disputas-api-certification-overlay.yaml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.pagar.me/documentos/termos-de-uso.pdf
 - group: other
   href: https://artifacts.apis.io/pagar-me/capabilities/pagar-me-capability-edges.yml
   title: ''
@@ -244,10 +276,6 @@ common:
   title: ''
   type: AgenticAccess
   url: agentic-access/pagar-me-agentic-access.yml
-- group: company
-  title: ''
-  type: LinkedIn
-  url: https://www.linkedin.com/company/pagarme
 - group: company
   title: ''
   type: Website
@@ -450,10 +478,10 @@ network: true
 overview: 'Pagar.me publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 30 APIs, including Contestations API, Customers API, Disputas API, and 27 more. Tagged areas include Payments, Financial Services, Fintech, Brazil, and Latin America.
 
 
-  The Pagar.me catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Pagar.me catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Pagar.me''s developer surface includes authentication, developer portal, documentation, API reference, getting-started guide, developer console, signup flow, and 39 more developer resources.'
+  Pagar.me''s developer surface includes authentication, developer portal, documentation, API reference, getting-started guide, developer console, signup flow, and 43 more developer resources.'
 plans:
 - name: Pagar.me Plans Pricing
   plan_count: 5
@@ -461,30 +489,34 @@ plans:
 - name: Pagar.me Price Estimates
   plan_count: 0
   slug: pagar-me-price-estimates
-random_paper: 24
+random_paper: 22
+rate_limits:
+- limit_count: 2
+  name: Pagar.me Rate Limits
+  slug: pagar-me-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 55
+  effective_rule_count: 92
   extends:
   - spectral:oas
   name: Pagar.me API Rules
-  rule_count: 14
+  rule_count: 51
   severity_counts:
-    error: 6
+    error: 31
     hint: 0
-    info: 2
-    warn: 6
+    info: 4
+    warn: 16
   slug: pagar-me-rules
 score:
   band: strong
-  composite: 55.8
+  composite: 61.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.45
+      contribution: -0.91
       facet: regulatory
       mean: 19.5
-      score: 9.8
+      score: 13.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -492,24 +524,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 57.94
+    base: 63.28
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.78
+    uncapped: 61.66
   coverage:
-    artifact_dirs: 31
-    catalog_earned: 77.2
-    catalog_earned_first_party: 12.0
-    catalog_gap: 37.9
+    artifact_dirs: 36
+    catalog_earned: 85.2
+    catalog_earned_first_party: 20.0
+    catalog_gap: 29.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 5.9
   facets:
-    access_clarity: 51.1
+    access_clarity: 59.6
     contract_governance: 22.0
-    contract_quality: 74.2
-    developer_ergonomics: 81.0
+    contract_quality: 75.3
+    developer_ergonomics: 80.8
     discoverability: 78.6
-    operational_transparency: 19.0
+    operational_transparency: 45.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -533,15 +565,16 @@ score:
       marker_coverage: 100.0
       total: 13
     mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 9.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 13.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -554,7 +587,17 @@ security:
 - kind: domain-security
   name: Pagar.me Domain Security
   slug: pagar-me-domain-security
-  summary_line: TLSv1.2 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 4
+skills:
+- name: pagar-me-create-and-retrieve-customer
+  slug: pagar-me-create-and-retrieve-customer
+- name: pagar-me-create-and-retrieve-paymentlink
+  slug: pagar-me-create-and-retrieve-paymentlink
+- name: pagar-me-manage-webhooks
+  slug: pagar-me-manage-webhooks
+- name: pagar-me-recipients-create-and-manage
+  slug: pagar-me-recipients-create-and-manage
 slug: pagar-me
 solutions:
 - description: Hosted Checkout, Payment Links, and pre-built platform modules for merchants who want to accept Brazilian payments without writing API code.

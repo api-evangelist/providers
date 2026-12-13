@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: true
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 48.2
-  scored_at: '2026-11-28'
+  score: 46.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -246,6 +248,10 @@ common:
   title: ''
   type: AIPreferences
   url: ai-preferences/mydentify-public-api-ai-preferences.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://mydentify.com/.well-known/agent-skills/index.json
 created: '2026-07-27'
 description: 'Public, keyless REST API for Mydentify — a permanent product directory with weekly community-signaled product leaderboards. The OpenAPI 3.1 contract covers intent-based product discovery, the curated startup/SaaS/AI directory catalog with Directory Score and link-type metadata, a portable product-category taxonomy mapped to G2/Capterra/Product Hunt, and a diagnostic-first product submission workflow: a non-destructive dry run, an idempotency-keyed durable import with a resumable SSE event stream, an AI-readiness rubric report, duplicate resolution, editorial manual review and backlink-verified publication. Mydentify also ships an unusually complete agent-native discovery surface — an APIs.json index, an RFC 9727 API Catalog, site-wide and per-resource llms.txt, an ai.txt usage policy, robots.txt Content Signals, and three published agentskills.io skills.'
 examples:
@@ -275,13 +281,13 @@ modified: '2026-08-09'
 name: Mydentify Public API
 nav: Providers
 network: true
-overview: 'Mydentify Public API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Directories API, Directories.json API, Imports API, and 3 more. Tagged areas include Product Discovery, startup directories, Leaderboards, Research, and Software-as-a-Service.
+overview: 'Mydentify Public API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Directories API, Directories.json API, Imports API, and 3 more. Tagged areas include Product Discovery, Startup Directories, Leaderboards, Research, and Software-as-a-Service.
 
 
   The Mydentify Public API catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Mydentify Public API''s developer surface includes documentation, getting-started guide, pricing, signup flow, support, engineering blog, and 24 more developer resources.'
+  Mydentify Public API''s developer surface includes documentation, getting-started guide, pricing, signup flow, support, engineering blog, and 25 more developer resources.'
 plans:
 - name: Mydentify Public API Plans Pricing
   plan_count: 6
@@ -289,7 +295,7 @@ plans:
 - name: Mydentify Public API Price Estimates
   plan_count: 0
   slug: mydentify-public-api-price-estimates
-random_paper: 0
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 80
@@ -305,7 +311,7 @@ rules:
   slug: mydentify-public-api-rules
 score:
   band: developing
-  composite: 53.3
+  composite: 53.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -320,9 +326,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 53.51
+    base: 53.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.33
+    uncapped: 53.03
   coverage:
     artifact_dirs: 34
     catalog_earned: 51.5
@@ -330,12 +336,12 @@ score:
     catalog_gap: 63.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 80.9
     contract_governance: 18.2
     contract_quality: 54.4
-    developer_ergonomics: 64.3
+    developer_ergonomics: 62.8
     discoverability: 71.4
     operational_transparency: 11.9
   previous_composite: 53.3
@@ -355,8 +361,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -384,7 +390,7 @@ skills:
 slug: mydentify-public-api
 tags:
 - Product Discovery
-- startup directories
+- Startup Directories
 - Leaderboards
 - Research
 - Software-as-a-Service

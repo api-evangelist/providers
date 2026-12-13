@@ -20,10 +20,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: three_quarters
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: true
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 50.6
-  scored_at: '2026-11-28'
+  score: 50.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 26
   human_in_the_loop: 2
@@ -60,7 +62,182 @@ apis:
 - description: Balances, transactions, blocks, mempool, prices and charts for Bitcoin, Litecoin, Dogecoin, Zcash and testnets.
   name: SoChain API
   slug: sochain-api
-artifact_total: 22
+- baseURL: https://sochain.com/api/v3
+  baseurl_source: declared
+  description: The Account API from sochain-com, for account.
+  name: sochain-com Account API
+  phrasing_intents:
+  - id: contact_support
+    intent: Contact SoChain support
+    question: How do I report a problem with my key's account?
+  - id: get_account_info
+    intent: Check my plan and usage
+    question: What plan is my account on and how much have I used?
+  phrasing_ops: 2
+  slug: sochain-com-account-api
+- baseURL: https://sochain.com/api/v3
+  baseurl_source: declared
+  description: The Addresses API from sochain-com, for addresses.
+  name: sochain-com Addresses API
+  phrasing_intents:
+  - id: get_balance
+    intent: Get an address's confirmed balance
+    question: How much of a cryptocurrency does an address hold right now?
+  - id: get_address_summary
+    intent: Summarize an address's sent, received and balance
+    question: How many transactions has an address sent and received, and what is its current balance?
+  - id: get_transactions
+    intent: List an address's transactions page by page
+    question: What transactions has an address received and sent, ten per page?
+  - id: get_transactions_page_1
+    intent: List an address's transactions with filters
+    question: Can I filter an address's transaction history by time or direction?
+  - id: get_transaction_counts
+    intent: Count an address's sent and received transactions
+    question: How many transactions has an address sent and received?
+  - id: get_unspent_outputs
+    intent: List an address's unspent outputs page by page
+    question: Which outputs of an address are still unspent, ten per page?
+  - id: get_unspent_outputs_page_1
+    intent: List an address's unspent outputs (page 1)
+    question: What are the first ten unspent outputs of an address?
+  - id: is_valid_address
+    intent: Check whether an address is valid on a network
+    question: Is a given Bitcoin address valid on testnet?
+  phrasing_ops: 12
+  slug: sochain-com-addresses-api
+- baseURL: https://sochain.com/api/v3
+  baseurl_source: declared
+  description: The Blocks API from sochain-com, for blocks.
+  name: sochain-com Blocks API
+  phrasing_intents:
+  - id: get_block
+    intent: Get a block by height or hash
+    question: Can I fetch a Bitcoin block's subsidy and fees by its height?
+  - id: get_latest_blocks
+    intent: List the last ten blocks
+    question: Who mined the ten most recent blocks on Bitcoin?
+  - id: get_best_block_hash
+    intent: Get the newest block hash
+    question: How do I detect a new block on Bitcoin without fetching it?
+  phrasing_ops: 3
+  slug: sochain-com-blocks-api
+- baseURL: https://sochain.com/api/v3
+  baseurl_source: declared
+  description: The Buckets API from sochain-com, for buckets.
+  name: sochain-com Buckets API
+  phrasing_intents:
+  - id: list_buckets
+    intent: List my address buckets
+    question: Which address buckets do I have set up?
+  - id: create_bucket
+    intent: Create an address bucket
+    question: How do I create a bucket to watch addresses on a network?
+  - id: get_bucket
+    intent: Get one address bucket
+    question: What network, size and version does a specific bucket have?
+  - id: delete_bucket
+    intent: Delete an address bucket
+    question: How do I delete a bucket I no longer watch?
+  - id: fill_bucket_from_xpub
+    intent: Add addresses from an extended public key
+    question: How do I import all addresses from a wallet's extended public key into a bucket?
+  - id: add_bucket_addresses
+    intent: Add addresses to a bucket
+    question: How do I add new addresses to a bucket I'm watching?
+  - id: remove_bucket_addresses
+    intent: Remove addresses from a bucket
+    question: How do I stop watching certain addresses in a bucket?
+  - id: list_bucket_addresses_page_1
+    intent: List addresses in a bucket (page 1)
+    question: Which addresses are in my bucket, and what are their balances?
+  phrasing_ops: 15
+  slug: sochain-com-buckets-api
+- baseURL: https://sochain.com/api/v3
+  baseurl_source: declared
+  description: The Charts API from sochain-com, for charts.
+  name: sochain-com Charts API
+  phrasing_intents:
+  - id: get_chart
+    intent: Get a price, fee or activity chart
+    question: Can I chart Bitcoin's price per block or per day?
+  phrasing_ops: 1
+  slug: sochain-com-charts-api
+- baseURL: https://sochain.com/api/v3
+  baseurl_source: declared
+  description: The Network & price API from sochain-com, for network & price.
+  name: sochain-com Network & price API
+  phrasing_intents:
+  - id: get_network_info
+    intent: Get network state and mempool
+    question: What is the latest block and hashrate for Bitcoin?
+  - id: get_price
+    intent: Get the latest price of a network
+    question: What is the current price of Bitcoin in dollars?
+  - id: get_price_at
+    intent: Get a network's price at a past time
+    question: What was the price of Ethereum at a specific past time?
+  - id: get_rich_list
+    intent: List the largest holders of a network
+    question: Who are the top 1,000 holders of Bitcoin by confirmed balance?
+  phrasing_ops: 4
+  slug: sochain-com-network-price-api
+- baseURL: https://sochain.com/api/v3
+  baseurl_source: declared
+  conformant_ops: 1
+  description: The SoChain API API from sochain-com, for sochain api.
+  name: sochain-com SoChain API
+  phrasing_intents:
+  - id: api_root
+    intent: Open the SoChain API docs
+    question: Where are the SoChain API docs?
+  phrasing_ops: 1
+  slug: sochain-com-sochain-api-api
+- baseURL: https://sochain.com/api/v3
+  baseurl_source: declared
+  description: The Transactions API from sochain-com, for transactions.
+  name: sochain-com Transactions API
+  phrasing_intents:
+  - id: get_transaction
+    intent: Get a transaction's details
+    question: How many confirmations does a transaction have and what is its fee?
+  - id: get_transaction_status
+    intent: Check a transaction's status
+    question: Is a transaction still pending or has it been dropped?
+  phrasing_ops: 2
+  slug: sochain-com-transactions-api
+- baseURL: https://sochain.com/api/v3
+  baseurl_source: declared
+  description: The Webhooks API from sochain-com, for webhooks.
+  name: sochain-com Webhooks API
+  phrasing_intents:
+  - id: list_webhooks
+    intent: List my webhooks
+    question: Which webhooks have I set up?
+  - id: create_webhook
+    intent: Create a webhook
+    question: How do I get notified when a transaction confirms on a network?
+  - id: get_webhook
+    intent: Get a webhook
+    question: What URL and addresses does a given webhook use?
+  - id: update_webhook
+    intent: Update a webhook
+    question: How do I pause a webhook without deleting it?
+  - id: delete_webhook
+    intent: Delete a webhook
+    question: How do I stop a webhook from sending notifications?
+  - id: add_webhook_addresses
+    intent: Watch more addresses with a webhook
+    question: How do I add more addresses to a webhook I already have?
+  - id: remove_webhook_addresses
+    intent: Stop watching addresses with a webhook
+    question: How do I stop a webhook from watching certain addresses?
+  - id: add_webhook_transactions
+    intent: Track more transactions with a webhook
+    question: How do I start tracking additional transaction IDs with a webhook?
+  phrasing_ops: 10
+  slug: sochain-com-webhooks-api
+artifact_total: 30
 asyncapis:
 - description: ''
   name: Sochain Com Webhooks
@@ -235,6 +412,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/sochain-com-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://sochain.com/.well-known/agent-skills/index.json
 created: '2026-10-31'
 description: SoChain provides a blockchain explorer and API for Bitcoin, Litecoin, Dogecoin, and Zcash. Users can look up addresses, transactions, and blocks in real time, and developers can integrate blockchain data into applications via the SoChain API. The service offers comprehensive data access across multiple cryptocurrencies, supporting both web interfaces and programmatic access for building financial tools, analytics, and AI agents.
 finops:
@@ -279,13 +460,13 @@ modified: '2026-10-31'
 name: sochain-com
 nav: Providers
 network: true
-overview: 'sochain-com publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 1 API. Tagged areas include Blockchain, Explorer, Bitcoin, Litecoin, and Dogecoin.
+overview: 'sochain-com publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Account API, Addresses API, Blocks API, and 7 more. Tagged areas include Blockchain, Explorer, Bitcoin, Litecoin, and Dogecoin.
 
 
   The sochain-com catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  sochain-com''s developer surface includes CLI, changelog, authentication, support, pricing, getting-started guide, documentation, and 29 more developer resources.'
+  sochain-com''s developer surface includes CLI, changelog, authentication, support, pricing, getting-started guide, documentation, and 30 more developer resources.'
 plans:
 - name: sochain-com Plans Pricing
   plan_count: 5
@@ -308,21 +489,16 @@ rules:
     info: 1
     warn: 4
   slug: sochain-com-rules
-scopes:
-- name: sochain-com Scopes
-  scope_count: 0
-  slug: sochain-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: exemplar
-  composite: 68.0
+  composite: 66.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.77
+      contribution: 2.3
       facet: regulatory
       mean: 15.1
-      score: 40.2
+      score: 30.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -330,9 +506,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 64.93
+    base: 65.13
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.99
+    uncapped: 66.72
   coverage:
     artifact_dirs: 43
     catalog_earned: 75.5
@@ -340,12 +516,12 @@ score:
     catalog_gap: 39.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: -1.3
   facets:
     access_clarity: 80.9
     contract_governance: 18.2
     contract_quality: 65.6
-    developer_ergonomics: 58.8
+    developer_ergonomics: 59.8
     discoverability: 85.0
     operational_transparency: 76.2
   needs_work:
@@ -354,7 +530,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 66.7
+  previous_composite: 68.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -370,9 +546,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 30.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

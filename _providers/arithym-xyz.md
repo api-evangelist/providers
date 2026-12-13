@@ -16,13 +16,14 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 26.4
-  scored_at: '2026-11-28'
+  score: 29.6
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Arithym provides a precision math engine accessible via an MCP endpoint. The API requires an API key and OAuth authentication.
@@ -134,6 +136,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/arithym-xyz-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/arithym-io/arithym-skill
 coverage:
   checked: '2026-11-02'
   detail: API requires authentication via OAuth to access the MCP endpoint, preventing contract discovery.
@@ -153,19 +159,19 @@ network: true
 overview: 'Arithym is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Math, Precision, Engineering, and Science.
 
 
-  Arithym''s developer surface includes authentication, documentation, and 15 more developer resources.'
+  Arithym''s developer surface includes authentication, documentation, and 16 more developer resources.'
 plans:
 - name: Arithym Plans Pricing
   plan_count: 4
   slug: arithym-xyz-plans-pricing
-random_paper: 4
+random_paper: 26
 rate_limits:
 - limit_count: 4
   name: Arithym Rate Limits
   slug: arithym-xyz-rate-limits
 score:
   band: thin
-  composite: 26.3
+  composite: 27.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -174,22 +180,22 @@ score:
       mean: 15.1
       score: 12.7
       weight: 0.15
-    base: 26.7
+    base: 27.86
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.34
+    uncapped: 27.5
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 61.0
     catalog_earned_first_party: 24.0
     catalog_gap: 54.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.2
   facets:
     access_clarity: 57.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 21.4
+    developer_ergonomics: 27.2
     discoverability: 66.1
     operational_transparency: 33.3
   needs_work:
@@ -207,13 +213,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 12.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/arithym-xyz/arithym-xyz-2026-12-08T192828.png
 security:
 - kind: authentication
   name: Arithym Authentication

@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 15.9
-  scored_at: '2026-11-28'
+  score: 17.7
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'Resource-oriented REST API to manage integrations, providers, sessions, portals, skills, identities and MCP access programmatically. Bearer API-key auth, cursor pagination, date-based versioning; 466 '
@@ -199,6 +201,10 @@ common:
   title: ''
   type: Attestations
   url: compliance/metorial-compliance.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/metorial/skills
 created: '2026-07-17'
 description: Metorial is agentic infrastructure for AI-native companies — "the Vercel for MCP." It hosts 1,200+ Model Context Protocol (MCP) servers serverlessly, giving AI agents and clients like Claude, ChatGPT, Cursor, Copilot and Codex one place to connect approved apps, tools and shared skills. Its hibernation technology makes every MCP server serverless (sub-second cold starts, pay-per-request), and it handles production OAuth, per-user isolation, tracing, access control (SSO/SAML) and ProtoGuard request safety. Developers integrate through a resource-oriented REST API (api.metorial.com) with official Node.js, Python and Go SDKs, a CLI, and standard MCP URLs. Founded 2025, San Francisco; backed by Y Combinator (F25).
 image: https://metorial.com/logo/logo.svg
@@ -210,15 +216,15 @@ network: true
 overview: 'Metorial is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, MCP, AI Agents, Agentic Infrastructure, and Integration.
 
 
-  Metorial''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, engineering blog, CLI, and 25 more developer resources.'
-random_paper: 3
+  Metorial''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, engineering blog, CLI, and 26 more developer resources.'
+random_paper: 21
 rate_limits:
 - limit_count: 3
   name: Metorial Rate Limits
   slug: metorial-rate-limits
 score:
   band: thin
-  composite: 34.6
+  composite: 34.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -227,9 +233,9 @@ score:
       mean: 15.1
       score: 15.7
       weight: 0.15
-    base: 34.49
+    base: 34.65
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.58
+    uncapped: 34.74
   coverage:
     artifact_dirs: 23
     catalog_earned: 49.0
@@ -237,12 +243,12 @@ score:
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 25.5
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 66.1
+    developer_ergonomics: 66.9
     discoverability: 71.7
     operational_transparency: 52.4
   previous_composite: 34.6
@@ -256,8 +262,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 15.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

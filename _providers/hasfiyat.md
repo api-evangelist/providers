@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 46.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -58,6 +60,11 @@ apis:
   slug: hasfiyat-fiyatlar-api
 artifact_total: 7
 common:
+- group: other
+  href: https://artifacts.apis.io/hasfiyat/capabilities/hasfiyat-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/hasfiyat-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/hasfiyat/mcp/hasfiyat-hosted-mcp.yml
   title: ''
@@ -152,6 +159,14 @@ common:
   title: ''
   type: Pricing
   url: https://hasfiyat.com/premium
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://altinapi.hasfiyat.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://hasfiyat.com/.well-known/agent-skills/index.json
 created: '2026-10-17'
 description: Hasfiyat provides a comprehensive software platform for jewelry businesses, offering real‑time gold and foreign‑exchange pricing, digital price boards, cash and ledger management, e‑invoice integration, KYC compliance, and customer portals across web, Windows and mobile. The solution streamlines operations, enhances pricing transparency, and supports regulatory requirements for Turkish jewelers.
 image: https://hasfiyat.com/hasfiyat-og-v4.png
@@ -171,8 +186,8 @@ overview: 'Hasfiyat publishes 1 API contract indexed on the [APIs.io](https://ap
   The Hasfiyat catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Hasfiyat''s developer surface includes engineering blog, authentication, API reference, getting-started guide, support, pricing, and 14 more developer resources.'
-random_paper: 25
+  Hasfiyat''s developer surface includes engineering blog, authentication, API reference, getting-started guide, support, pricing, and 17 more developer resources.'
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 59
@@ -188,7 +203,7 @@ rules:
   slug: hasfiyat-rules
 score:
   band: thin
-  composite: 36.1
+  composite: 35.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -197,22 +212,22 @@ score:
       mean: 15.1
       score: 10.8
       weight: 0.15
-    base: 36.72
+    base: 36.52
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.07
+    uncapped: 35.88
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 40.8
     catalog_earned_first_party: 0.0
     catalog_gap: 74.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 8.5
     contract_governance: 22.0
     contract_quality: 66.6
-    developer_ergonomics: 44.5
+    developer_ergonomics: 43.5
     discoverability: 68.3
     operational_transparency: 0.0
   previous_composite: 36.1
@@ -232,8 +247,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

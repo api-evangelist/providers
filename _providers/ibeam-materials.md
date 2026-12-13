@@ -1,0 +1,148 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    cli: na
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 0.0
+  scored_at: '2026-12-12'
+api_count: 1
+apis:
+- description: API for coating specifications, process monitoring, and data analytics as described on the company site.
+  name: iBeam Materials API
+  slug: ibeam-materials-api
+artifact_total: 2
+common:
+- group: other
+  href: https://artifacts.apis.io/ibeam-materials/hosts/ibeam-materials-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/ibeam-materials-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/ibeam-materials/vendors/ibeam-materials-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/ibeam-materials-vendors.yml
+- group: auth
+  href: https://artifacts.apis.io/ibeam-materials/security/ibeam-materials-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/ibeam-materials-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://www.ibeammaterials.com/
+coverage:
+  checked: '2026-12-04'
+  detail: The provider's website is a Squarespace site delivering only HTML/JS with no machine‑readable API specifications.
+  evidence:
+  - status: 200
+    url: https://www.ibeammaterials.com
+  reason: js-rendered-docs
+  state: unreadable
+created: '2026-12-04'
+description: iBeam Materials, Inc. (iBeam) is a new company focusing on technologies for crystal‑aligned coatings utilizing ion‑beam‑assisted deposition (IBAD). The company develops advanced material coating processes that enhance durability and performance for aerospace, automotive, and industrial applications. Their platform offers APIs for coating specifications, process monitoring, and data analytics, enabling manufacturers to integrate cutting‑edge surface engineering into their production lines.
+image: http://static1.squarespace.com/static/55c2833be4b0b0ac34a31e2e/t/5616b89ce4b054a9e9e4c164/1444329656314/logo.png?format=1500w
+layout: provider
+modified: '2026-12-04'
+name: iBeam Materials
+nav: Providers
+network: true
+overview: iBeam Materials is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Materials, Coatings, and Manufacturing.
+random_paper: 5
+score:
+  band: minimal
+  composite: 2.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 4.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 2.56
+  coverage:
+    artifact_dirs: 8
+    catalog_earned: 27.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 88.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 0.0
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 0.0
+    discoverability: 48.2
+    operational_transparency: 0.0
+  previous_composite: 2.6
+  provenance:
+    mcp: unknown
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 0.0
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+screenshot: https://apis.io/screenshots/ibeam-materials/ibeam-materials-2026-12-08T215736.png
+security:
+- kind: domain-security
+  name: iBeam Materials Domain Security
+  slug: ibeam-materials-domain-security
+  summary_line: TLSv1.3 · HSTS
+slug: ibeam-materials
+tags:
+- Company
+- Materials
+- Coatings
+- Manufacturing
+website: https://www.ibeammaterials.com/
+---

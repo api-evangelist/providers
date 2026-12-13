@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 62.4
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 50
   human_in_the_loop: 0
@@ -113,6 +115,11 @@ apis:
   slug: lexio-rent-v-nements-api
 artifact_total: 48
 common:
+- group: other
+  href: https://artifacts.apis.io/lexio-rent/capabilities/lexio-rent-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/lexio-rent-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/lexio-rent/agentic-access/lexio-rent-agentic-access.yml
   title: ''
@@ -236,6 +243,14 @@ common:
   title: ''
   type: Pricing
   url: https://lexio.rent/tarifs
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.lexio.rent/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.lexio.rent/.well-known/skills/index.json
 created: '2026-11-10'
 description: Lexio provides a cloud‑based car rental management platform for professional vehicle rental companies. It offers planning, contracts, photo‑based vehicle condition reports, invoicing, and a 14‑day free trial. The solution is hosted in Paris (AWS) with optional EU‑based providers, ensures data encryption in transit and at rest, and guarantees customers retain ownership of their data.
 image: https://lexio.rent/opengraph-image.png
@@ -331,8 +346,8 @@ overview: 'Lexio publishes 1 API contract, indexed on the [APIs.io](https://apis
   The Lexio catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Lexio''s developer surface includes API reference, authentication, documentation, engineering blog, pricing, and 21 more developer resources.'
-random_paper: 17
+  Lexio''s developer surface includes API reference, authentication, documentation, engineering blog, pricing, and 24 more developer resources.'
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 113
@@ -348,7 +363,7 @@ rules:
   slug: lexio-rent-rules
 score:
   band: developing
-  composite: 43.3
+  composite: 43.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -363,22 +378,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 42.93
+    base: 42.79
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.33
+    uncapped: 43.19
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 26
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 19.1
     contract_governance: 22.0
     contract_quality: 81.2
-    developer_ergonomics: 32.7
+    developer_ergonomics: 32.0
     discoverability: 83.9
     operational_transparency: 9.5
   needs_work:
@@ -404,12 +419,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/lexio-rent/lexio-rent-2026-12-08T224522.png
 security:
 - kind: authentication
   name: Lexio Authentication

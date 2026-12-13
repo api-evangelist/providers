@@ -160,6 +160,7 @@ rules:
     info: 4
     warn: 1
   slug: forklifttrainingquotes-co-uk-rules
+screenshot: https://apis.io/screenshots/forklifttrainingquotes-co-uk/forklifttrainingquotes-co-uk-2026-12-08T210448.png
 security:
 - kind: authentication
   name: Forklift Training Quotes Authentication

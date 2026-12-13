@@ -4,10 +4,10 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium · Self-serve signup
-  onboarding: self-serve
+  label: Freemium · Open access
+  onboarding: open
   pricing: freemium
-  public: false
+  public: true
   source:
   - plans
   - authentication
@@ -20,10 +20,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,7 +38,8 @@ agent_readiness:
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: verified
-    operation_distinctiveness: na
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: documented
     rate_limit_signal: false
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 44.2
-  scored_at: '2026-11-28'
+  score: 46.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -59,21 +61,29 @@ api_count: 2
 apis:
 - baseURL: https://awardsecrets.com
   baseurl_source: declared
-  description: The Api.php API from AwardSecrets — 1 operation(s) for api.php.
-  name: AwardSecrets Api.php API
-  slug: awardsecrets-com-api-php-api
-- baseURL: https://awardsecrets.com
-  baseurl_source: declared
-  description: The Points.php API from AwardSecrets — 1 operation(s) for points.php.
-  name: AwardSecrets Points.php API
-  slug: awardsecrets-com-points-php-api
-- baseURL: https://awardsecrets.com
-  baseurl_source: declared
-  description: The Points X402.php API from AwardSecrets — 1 operation(s) for points x402.php.
-  name: AwardSecrets Points X402.php API
-  slug: awardsecrets-com-points-x402-php-api
-artifact_total: 15
+  description: 'REST API that returns how to book a given flight with the points you hold: the best-value programme, miles one way, card and hotel transfer paths, taxes and surcharges, and where to check for seats, p'
+  name: AwardSecrets Points API
+  slug: awardsecrets-com-points-api
+- description: Remote MCP server (streamable HTTP) exposing the how_to_book_with_points tool, which answers how to book a flight with points from published award charts; usable without a key under per-address limits
+  name: AwardSecrets MCP Server
+  slug: awardsecrets-com-mcp
+artifact_total: 17
 common:
+- group: other
+  href: https://artifacts.apis.io/awardsecrets-com/capabilities/awardsecrets-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/awardsecrets-com-capability-edges.yml
+- group: commercial
+  href: https://artifacts.apis.io/awardsecrets-com/finops/awardsecrets-com-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/awardsecrets-com-finops.yml
+- group: build
+  href: https://artifacts.apis.io/awardsecrets-com/integrations/awardsecrets-com-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/awardsecrets-com-integration-edges.yml
 - group: design
   href: https://artifacts.apis.io/awardsecrets-com/json-ld/awardsecrets-com-context.jsonld
   title: ''
@@ -214,7 +224,7 @@ common:
   type: DataLicense
   url: data-license/awardsecrets-com-data-license.yml
 created: '2026-11-02'
-description: AwardSecrets is an AI‑powered award flight search engine and data service that helps travelers find business and first‑class award seats across 60+ airlines using points from major programs. Operated by MetroSpaces LLC, it offers a live GDS‑connected inventory, points pricing, and AI‑driven recommendations. The platform provides a REST API and MCP tool for developers and AI agents, with tiered subscription plans starting at $49/month. It delivers answers on how to book flights with points, ranking loyalty programmes by published award‑chart price, showing transfer paths, taxes, surcharges, and where to check seat availability. The service includes a free sandbox with limited queries and paid plans for higher usage, and supports integration with AI agents via MCP tools.
+description: 'AwardSecrets answers how to book a flight with points: name the flight and the points you hold, and it works out the best way to book it - which loyalty programme, how many credit card points or airline miles, how to transfer them, the taxes and carrier surcharges, and where to look for saver seats. Prices come from each programme''s published award chart; it does not check live seat availability and does not sell flights. Operated by MetroSpaces LLC (Austin, Texas), an ARC-accredited travel entity. Developers and agents reach it through a REST points API with Bearer API keys (Sandbox and Developer monthly plans), a pay-per-answer x402 endpoint settled in USDC on Base with no account, a remote MCP server exposing the how_to_book_with_points tool, and an A2A agent card.'
 finops:
 - has_sources: true
   method: derived
@@ -225,12 +235,21 @@ finops:
   template: true
 image: https://awardsecrets.com/og-image.png
 json_schemas:
+- name: PointsRequest
+  property_count: 19
+  slug: awardsecrets-com-points-request
+- name: PointsResponse
+  property_count: 7
+  slug: awardsecrets-com-points-response
 - name: SearchRequest
   property_count: 0
   slug: awardsecrets-com-search-request
 - name: SearchResponse
   property_count: 0
   slug: awardsecrets-com-search-response
+- name: X402PaidAnswer
+  property_count: 6
+  slug: awardsecrets-com-x402-paid-answer
 jsonld:
 - class_count: 8
   name: Awardsecrets Com Context
@@ -238,53 +257,48 @@ jsonld:
   slug: awardsecrets-com-context
 layout: provider
 mcp_servers:
-- description: Remote MCP server at awardsecrets.com requiring an API key.
+- description: Remote MCP server at awardsecrets.com requiring an API key; 1 tool listed.
   name: AwardSecrets MCP Server
-  slug: awardsecrets-com-mcp-yml
-modified: '2026-11-02'
+  slug: awardsecrets-mcp-server
+modified: '2026-12-02'
 name: AwardSecrets
 nav: Providers
 network: true
-overview: 'AwardSecrets publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Api.php API, Points.php API, and Points X402.php API. Tagged areas include Travel, Awards, Flights, Points, and Company.
+overview: 'AwardSecrets publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including Points API, and 1 more. Tagged areas include Travel, Awards, Flights, Points, and Company.
 
 
   The AwardSecrets catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AwardSecrets'' developer surface includes getting-started guide, changelog, authentication, documentation, pricing, and 24 more developer resources.'
+  AwardSecrets'' developer surface includes getting-started guide, changelog, authentication, documentation, pricing, and 27 more developer resources.'
 plans:
 - name: AwardSecrets Plans Pricing
-  plan_count: 3
+  plan_count: 4
   slug: awardsecrets-com-plans-pricing
-random_paper: 14
+random_paper: 0
 rules:
 - authorship: generated
-  effective_rule_count: 95
+  effective_rule_count: 96
   extends:
   - spectral:oas
   name: AwardSecrets API Rules
-  rule_count: 54
+  rule_count: 55
   severity_counts:
-    error: 52
+    error: 53
     hint: 0
     info: 1
     warn: 1
   slug: awardsecrets-com-rules
-scopes:
-- name: AwardSecrets Scopes
-  scope_count: 0
-  slug: awardsecrets-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 53.5
+  composite: 51.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 0.53
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 18.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -292,22 +306,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 52.2
+    base: 51.43
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.49
+    uncapped: 51.25
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 43
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.9
+  delta: -1.7
   facets:
     access_clarity: 66.0
     contract_governance: 22.0
-    contract_quality: 73.5
-    developer_ergonomics: 39.8
+    contract_quality: 74.8
+    developer_ergonomics: 34.3
     discoverability: 81.7
     operational_transparency: 14.3
   needs_work:
@@ -316,7 +330,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 47.6
+  previous_composite: 52.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -324,21 +338,22 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 3
+      total: 4
     mcp: first-party
-    skills: unknown
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: rising
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/awardsecrets-com/awardsecrets-com-2026-12-08T193518.png
 security:
 - kind: authentication
   name: AwardSecrets Authentication
@@ -348,8 +363,10 @@ security:
   name: AwardSecrets Domain Security
   slug: awardsecrets-com-domain-security
   summary_line: TLSv1.3 · DMARC
-skill_count: 1
+skill_count: 2
 skills:
+- name: how-to-book-with-points
+  slug: awardsecrets-com-how-to-book-with-points
 - name: search-award-availability
   slug: awardsecrets-com-search_award_availability
 slug: awardsecrets-com

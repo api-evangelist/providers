@@ -4,9 +4,9 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium (free trial) · Self-serve signup
+  label: Paid (free trial) · Self-serve signup
   onboarding: self-serve
-  pricing: freemium
+  pricing: paid
   public: false
   source:
   - plans
@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 1
@@ -59,36 +61,152 @@ apis:
   baseurl_source: declared
   description: Behavior graph management operations
   name: Amazon Detective Graph API
+  phrasing_intents:
+  - id: BatchGetGraphMemberDatasources
+    intent: Get data source package info for member accounts
+    question: Which data source packages are enabled for the accounts in my behavior graph?
+  - id: CreateGraph
+    intent: Create a new behavior graph
+    question: How do I enable Detective for my account by creating a behavior graph?
+  - id: CreateMembers
+    intent: Invite accounts as member accounts
+    question: How do I invite other accounts to join my behavior graph?
+  - id: DeleteGraph
+    intent: Delete a behavior graph
+    question: How do I delete a behavior graph I no longer use?
+  - id: DeleteMembers
+    intent: Remove member accounts from a graph
+    question: How do I stop certain accounts from contributing data to my behavior graph?
+  - id: GetMembers
+    intent: Get membership details for accounts
+    question: What is the status of specific member accounts in my behavior graph?
+  - id: ListDatasourcePackages
+    intent: List data source packages in a graph
+    question: Which data source packages are available in my behavior graph?
+  - id: ListGraphs
+    intent: List behavior graphs I administer
+    question: Which behavior graphs is my account the administrator of?
+  phrasing_ops: 11
   slug: amazon-detective-graph-api
 - baseURL: https://api.detective.amazonaws.com
   baseurl_source: declared
   description: Security investigation operations
   name: Amazon Detective Investigations API
+  phrasing_intents:
+  - id: GetInvestigation
+    intent: Get the results of an IAM investigation
+    question: What did Detective find in an investigation of a suspicious IAM user?
+  - id: ListIndicators
+    intent: List indicators from an investigation
+    question: Which indicators of compromise were found in an investigation?
+  - id: ListInvestigations
+    intent: List active IAM investigations
+    question: What active investigations are open on my behavior graph?
+  - id: StartInvestigation
+    intent: Start an investigation on an IAM entity
+    question: How do I start an investigation into a suspicious IAM user?
+  - id: UpdateInvestigationState
+    intent: Close or archive an investigation
+    question: How do I mark an investigation as completed?
+  phrasing_ops: 5
   slug: amazon-detective-investigations-api
 - baseURL: https://api.detective.amazonaws.com
   baseurl_source: declared
   description: Invitation management for member accounts
   name: Amazon Detective Invitations API
+  phrasing_intents:
+  - id: AcceptInvitation
+    intent: Accept a Detective invitation
+    question: How does a member account accept an invitation to contribute data to a behavior graph?
+  - id: ListInvitations
+    intent: List Detective invitations
+    question: Which Detective behavior graphs have invited my account?
+  - id: RejectInvitation
+    intent: Reject a Detective invitation
+    question: How do I decline an invitation to contribute to a Detective behavior graph?
+  - id: DisassociateMembership
+    intent: Remove a member from a Detective graph
+    question: How do I stop contributing my data to a Detective behavior graph?
+  phrasing_ops: 4
   slug: amazon-detective-invitations-api
 - baseURL: https://api.detective.amazonaws.com
   baseurl_source: declared
   description: Member account management operations
   name: Amazon Detective Members API
+  phrasing_intents:
+  - id: CreateMembers
+    intent: Invite accounts as member accounts
+    question: How do I invite other AWS accounts to join my Detective behavior graph?
+  - id: DeleteMembers
+    intent: Remove member accounts from a graph
+    question: How do I stop a member account from sending data to my Detective graph?
+  - id: GetMembers
+    intent: Get details of specific member accounts
+    question: What is the status of a particular member account in my graph?
+  - id: ListMembers
+    intent: List member accounts in a graph
+    question: Which accounts are currently members of my Detective behavior graph?
+  - id: StartMonitoringMember
+    intent: Enable data ingest for a disabled member
+    question: How do I start collecting data from a member account that's accepted but disabled?
+  phrasing_ops: 5
   slug: amazon-detective-members-api
 - baseURL: https://api.detective.amazonaws.com
   baseurl_source: declared
   description: AWS Organizations integration operations
   name: Amazon Detective Organizations API
+  phrasing_intents:
+  - id: DescribeOrganizationConfiguration
+    intent: Describe the organization behavior graph configuration
+    question: Is automatic member account enablement turned on for my organization graph?
+  - id: DisableOrganizationAdminAccount
+    intent: Remove the Detective administrator account
+    question: How do I remove the Detective administrator account for my organization?
+  - id: EnableOrganizationAdminAccount
+    intent: Designate a Detective administrator account
+    question: How do I make a specific account the Detective administrator for my organization?
+  - id: ListOrganizationAdminAccounts
+    intent: List Detective administrator accounts
+    question: Which accounts are currently Detective administrator accounts for my organization?
+  - id: UpdateOrganizationConfiguration
+    intent: Update the organization behavior graph configuration
+    question: How do I turn on automatic member account enablement for my organization graph?
+  phrasing_ops: 5
   slug: amazon-detective-organizations-api
 - baseURL: https://api.detective.amazonaws.com
   baseurl_source: declared
   description: Resource tagging operations
   name: Amazon Detective Tags API
+  phrasing_intents:
+  - id: ListTagsForResource
+    intent: List tags on a behavior graph
+    question: What tags are assigned to a Detective behavior graph?
+  - id: TagResource
+    intent: Tag a behavior graph
+    question: How do I tag a Detective behavior graph?
+  - id: UntagResource
+    intent: Untag a behavior graph
+    question: How do I remove tags from a Detective behavior graph?
+  phrasing_ops: 3
   slug: amazon-detective-tags-api
 - baseURL: https://api.detective.amazonaws.com
   baseurl_source: declared
   description: Data source package management operations
   name: Amazon Detective Data Sources API
+  phrasing_intents:
+  - id: BatchGetGraphMemberDatasources
+    intent: Get data source package info for accounts
+    question: How do I see which data source packages are enabled for each member account of a behavior graph?
+  - id: ListDatasourcePackages
+    intent: List data source packages in a graph
+    question: Which data source packages are available in my Detective behavior graph?
+  - id: UpdateDatasourcePackages
+    intent: Start data source packages in a graph
+    question: How do I turn on a data source package for a Detective behavior graph?
+  - id: BatchGetMembershipDatasources
+    intent: Get data source history for an account
+    question: How do I see the data source package history for an account that joined a graph?
+  phrasing_ops: 4
   slug: amazon-detective-data-sources-api
 arazzos:
 - description: Find a behavior graph's investigations, inspect one, and archive it when it has succeeded.
@@ -929,7 +1047,7 @@ plans:
 - name: Amazon Detective Price Estimates
   plan_count: 0
   slug: amazon-detective-price-estimates
-random_paper: 10
+random_paper: 24
 rate_limits:
 - limit_count: 5
   name: Amazon Detective Rate Limits
@@ -972,7 +1090,7 @@ rules:
   slug: amazon-detective-spectral-rules
 score:
   band: exemplar
-  composite: 71.0
+  composite: 72.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -987,22 +1105,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 68.63
+    base: 69.95
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 70.96
+    uncapped: 72.27
   coverage:
-    artifact_dirs: 42
+    artifact_dirs: 43
     catalog_earned: 82.0
     catalog_earned_first_party: 12.0
     catalog_gap: 33.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.3
   facets:
     access_clarity: 93.6
     contract_governance: 31.8
-    contract_quality: 78.9
-    developer_ergonomics: 58.3
+    contract_quality: 85.2
+    developer_ergonomics: 57.0
     discoverability: 82.1
     operational_transparency: 50.0
   previous_composite: 71.0
@@ -1011,9 +1129,9 @@ score:
     conformance: derived
     contracts:
       callable: 100.0
-      derived: 1
+      derived: 0
       marker_coverage: 100.0
-      total: 8
+      total: 7
     mcp: derived
   regulatory:
     applies: true
@@ -1021,8 +1139,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

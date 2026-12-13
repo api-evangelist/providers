@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.9
-  scored_at: '2026-11-28'
+  score: 28.7
+  scored_at: '2026-12-12'
 api_count: 3
 apis:
 - description: 'Order management across stocks, options, futures, crypto, and event contracts — place, preview, replace, cancel, batch (combo OTO/OCO/OTOCO), and algo (TWAP/VWAP/POV) orders, plus accounts, balances, '
@@ -177,6 +179,10 @@ common:
   title: ''
   type: WellKnown
   url: well-known/webull-well-known.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/webull-inc/webull-openapi-skills
 created: '2026-07-17'
 description: Webull is a commission-free online brokerage whose Webull OpenAPI platform gives quantitative and algorithmic traders programmatic access to trading and market data across US and Hong Kong regions. It exposes four API products — a Trading API (place/preview/replace/cancel orders for stocks, options, futures, crypto, and event contracts, including combo OTO/OCO/OTOCO and TWAP/VWAP/POV algo orders), a Market Data API (real-time and historical snapshots, ticks, quotes/depth, footprint and OHLCV bars), a Broker API (enterprise account opening, funding, and cash journals), and a Connect API (OAuth 2.0 third-party authorization). Requests are authenticated with an App Key / App Secret pair and HMAC-SHA1 request signing, with real-time streaming over gRPC (trading events) and MQTT (market data). Webull ships official Python and Java SDKs, a Go CLI, a published MCP server, and an Agent Skill.
 image: https://www.webull.com/favicon.ico
@@ -195,11 +201,11 @@ overview: 'Webull is listed with 3 APIs on the [APIs.io](https://apis.io/) netwo
   The Webull catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Webull''s developer surface includes engineering blog, documentation, API reference, getting-started guide, changelog, authentication, CLI, and 18 more developer resources.'
-random_paper: 1
+  Webull''s developer surface includes engineering blog, documentation, API reference, getting-started guide, changelog, authentication, CLI, and 19 more developer resources.'
+random_paper: 7
 score:
   band: thin
-  composite: 36.2
+  composite: 36.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -208,9 +214,9 @@ score:
       mean: 20.6
       score: 10.2
       weight: 0.15
-    base: 37.76
+    base: 37.84
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.2
+    uncapped: 36.28
   coverage:
     artifact_dirs: 21
     catalog_earned: 40.0
@@ -218,12 +224,12 @@ score:
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 0.0
     contract_governance: 4.5
     contract_quality: 39.0
-    developer_ergonomics: 81.0
+    developer_ergonomics: 81.4
     discoverability: 78.6
     operational_transparency: 26.2
   previous_composite: 36.2
@@ -237,8 +243,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 10.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

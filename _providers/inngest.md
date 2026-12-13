@@ -18,34 +18,36 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: quarter
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: verified
     markdown_negotiation: true
-    mcp_server: false
+    mcp_server: documented
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
-    unattended_agent_grants: na
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.9
-  scored_at: '2026-11-28'
+  score: 58.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 22
   human_in_the_loop: 0
@@ -249,7 +251,11 @@ apis:
     question: Which runs belong to a particular session?
   phrasing_ops: 3
   slug: inngest-sessions-api
-artifact_total: 58
+artifact_total: 85
+asyncapis:
+- description: ''
+  name: Inngest Webhooks
+  slug: inngest-webhooks
 collections:
 - collection_type: postman
   name: Inngest REST Account API
@@ -303,6 +309,108 @@ collections:
   name: Inngest REST API
   slug: open-inngest
 common:
+- group: design
+  href: https://artifacts.apis.io/inngest/asyncapi/inngest-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/inngest-webhooks.yml
+- group: build
+  href: https://artifacts.apis.io/inngest/mcp/inngest-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/inngest-tool-crosswalk.yml
+- group: agent
+  href: https://artifacts.apis.io/inngest/mcp/inngest-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/inngest-mcp.yml
+- group: design
+  href: https://artifacts.apis.io/inngest/rules/inngest-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/inngest-rules.yml
+- group: design
+  href: https://artifacts.apis.io/inngest/rules/inngest-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/inngest-jsonschema-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/inngest/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/inngest/data-model/inngest-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/inngest-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/inngest/conventions/inngest-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/inngest-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/inngest/conventions/inngest-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/inngest-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://www.inngest.com/security
+- group: design
+  href: https://artifacts.apis.io/inngest/errors/inngest-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/inngest-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/inngest/conformance/inngest-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/inngest-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/inngest/overlays/inngest-account-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/inngest-account-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/inngest/llms/inngest-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/inngest-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/inngest/well-known/inngest-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/inngest-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/inngest/hosts/inngest-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/inngest-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/inngest/integrations/inngest-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/inngest-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/inngest/vendors/inngest-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/inngest-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/inngest/packages/inngest-packages.yml
+  title: ''
+  type: Packages
+  url: packages/inngest-packages.yml
+- group: design
+  title: ''
+  type: Webhooks
+  url: https://www.inngest.com/uses/webhooks
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.inngest.com/press
 - group: commercial
   href: https://artifacts.apis.io/inngest/plans/inngest-plans-pricing.yml
   title: ''
@@ -614,6 +722,34 @@ common:
   title: ''
   type: DataLicense
   url: data-license/inngest-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/inngest/inngest-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/inngest/inngest-codex-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/inngest/inngest-claude-code-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/inngest/agents-sdk-demo
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/inngest/inngest-grok-plugin
+coverage:
+  checked: '2026-12-09'
+  detail: Inngest documentation pages are HTML rendered via Gitbook with no OpenAPI spec discovered.
+  evidence:
+  - status: 200
+    url: https://www.inngest.com/docs
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-03-03'
 description: Inngest is an event-driven durable execution platform for background jobs, step functions, scheduled workflows, and AI agent orchestration. It exposes a v1 event ingestion and run inspection API, a v2 management API (accounts, environments, apps, webhooks, keys, function invocation, runs, traces), official SDKs for TypeScript, Python, Go, and Kotlin, AgentKit for multi-agent systems, Connect for persistent worker connections, Realtime streaming, Signals, Durable Endpoints, Insights (SQL over events and runs), and a heavily-marketed local Dev Server CLI.
 examples:
@@ -648,6 +784,9 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/inngest.png
 json_schemas:
+- name: apiHttpBody
+  property_count: 3
+  slug: inngest-api-http-body
 - name: InngestEnvironment
   property_count: 4
   slug: inngest-environment
@@ -663,6 +802,63 @@ json_schemas:
 - name: InngestTraceSpan
   property_count: 9
   slug: inngest-trace-span
+- name: v2CreateAccountRequest
+  property_count: 2
+  slug: inngest-v2-create-account-request
+- name: v2CreateAccountResponse
+  property_count: 2
+  slug: inngest-v2-create-account-response
+- name: v2CreateSandboxRequest
+  property_count: 6
+  slug: inngest-v2-create-sandbox-request
+- name: V2ExecSandboxBody
+  property_count: 4
+  slug: inngest-v2-exec-sandbox-body
+- name: v2FetchAccountsResponse
+  property_count: 3
+  slug: inngest-v2-fetch-accounts-response
+- name: v2GetExperimentResponse
+  property_count: 2
+  slug: inngest-v2-get-experiment-response
+- name: v2ListExperimentsResponse
+  property_count: 3
+  slug: inngest-v2-list-experiments-response
+- name: v2ListInsightsEventSchemasResponse
+  property_count: 3
+  slug: inngest-v2-list-insights-event-schemas-response
+- name: v2ListInsightsTablesResponse
+  property_count: 2
+  slug: inngest-v2-list-insights-tables-response
+- name: v2ListSandboxProcessesResponse
+  property_count: 3
+  slug: inngest-v2-list-sandbox-processes-response
+- name: v2ListSandboxSnapshotsResponse
+  property_count: 3
+  slug: inngest-v2-list-sandbox-snapshots-response
+- name: v2ListSandboxesResponse
+  property_count: 3
+  slug: inngest-v2-list-sandboxes-response
+- name: v2ListSessionKeysResponse
+  property_count: 3
+  slug: inngest-v2-list-session-keys-response
+- name: v2ListSessionRunsResponse
+  property_count: 3
+  slug: inngest-v2-list-session-runs-response
+- name: v2ListSessionsResponse
+  property_count: 3
+  slug: inngest-v2-list-sessions-response
+- name: v2QueryInsightsPromptRequest
+  property_count: 1
+  slug: inngest-v2-query-insights-prompt-request
+- name: v2QueryInsightsPromptResponse
+  property_count: 2
+  slug: inngest-v2-query-insights-prompt-response
+- name: v2QueryInsightsRequest
+  property_count: 1
+  slug: inngest-v2-query-insights-request
+- name: v2QueryInsightsResponse
+  property_count: 2
+  slug: inngest-v2-query-insights-response
 - name: InngestWebhook
   property_count: 4
   slug: inngest-webhook
@@ -682,6 +878,10 @@ jsonld:
   property_count: 32
   slug: inngest-context
 layout: provider
+mcp_servers:
+- description: Remote MCP server at api.inngest.com requiring OAuth.
+  name: Inngest MCP Server
+  slug: inngest-mcp-yml
 modified: '2026-05-22'
 name: Inngest
 nav: Providers
@@ -689,10 +889,10 @@ network: true
 overview: 'Inngest publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Account API, Apps API, Environments API, and 10 more. Tagged areas include AI Agents, Agent Kit, Background Jobs, Connect, and Cron Jobs.
 
 
-  The Inngest catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Inngest catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Inngest''s developer surface includes authentication, developer portal, documentation, API reference, getting-started guide, engineering blog, changelog, and 67 more developer resources.'
+  Inngest''s developer surface includes authentication, developer portal, documentation, API reference, getting-started guide, engineering blog, changelog, and 93 more developer resources.'
 plans:
 - name: Inngest Plans Pricing
   plan_count: 7
@@ -700,7 +900,7 @@ plans:
 - name: Inngest Price Estimates
   plan_count: 0
   slug: inngest-price-estimates
-random_paper: 6
+random_paper: 4
 rate_limits:
 - limit_count: 8
   name: Inngest Rate Limits
@@ -730,7 +930,7 @@ rules:
   slug: inngest-rules
 score:
   band: exemplar
-  composite: 69.7
+  composite: 73.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -745,40 +945,43 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 68.09
+    base: 71.9
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.67
+    uncapped: 73.49
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 49
     catalog_earned: 82.8
     catalog_earned_first_party: 12.0
     catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.8
   facets:
-    access_clarity: 87.2
-    contract_governance: 23.5
-    contract_quality: 73.0
-    developer_ergonomics: 72.6
-    discoverability: 73.2
-    operational_transparency: 59.5
+    access_clarity: 93.6
+    contract_governance: 28.0
+    contract_quality: 76.4
+    developer_ergonomics: 75.0
+    discoverability: 76.7
+    operational_transparency: 61.9
   previous_composite: 69.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 59.1
-      total: 22
+      marker_coverage: 100.0
+      total: 13
+    mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -801,6 +1004,18 @@ security:
   name: Inngest Trust Center
   slug: inngest-trust-center
   summary_line: SOC 2
+skill_count: 5
+skills:
+- name: inngest-cancel-run
+  slug: inngest-cancel-run
+- name: inngest-create-exec-destroy-sandbox
+  slug: inngest-create-exec-destroy-sandbox
+- name: inngest-invoke-function
+  slug: inngest-invoke-function
+- name: inngest-sync-app
+  slug: inngest-sync-app
+- name: inngest-webhooks-create-and-list
+  slug: inngest-webhooks-create-and-list
 slug: inngest
 tags:
 - AI Agents

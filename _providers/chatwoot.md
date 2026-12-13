@@ -19,34 +19,36 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
     mcp_server: platform
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: partial
-    operation_distinctiveness: distinct
+    operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 30.5
-  scored_at: '2026-11-28'
+  score: 37.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 109
   human_in_the_loop: 0
@@ -54,7 +56,7 @@ agentic_access:
   operation_count: 187
   slug: chatwoot-agentic-access
   summary_line: 187 operations · 109 acting
-api_count: 3
+api_count: 4
 apis:
 - description: The Client API is designed for building custom messaging interfaces for end users. Authenticates using inbox identifiers and contact identifiers rather than user tokens. Supports conversation creation
   name: Chatwoot Client API
@@ -845,7 +847,11 @@ apis:
     question: How do I delete an email campaign I no longer need?
   phrasing_ops: 5
   slug: chatwoot-campaigns-api
-artifact_total: 111
+artifact_total: 198
+asyncapis:
+- description: ''
+  name: Chatwoot Webhooks
+  slug: chatwoot-webhooks
 collections:
 - collection_type: open
   name: Chatwoot Account AgentBots API
@@ -965,6 +971,152 @@ collections:
   name: Chatwoot Account AgentBots Webhooks API
   slug: open-chatwoot-webhooks-api
 common:
+- group: build
+  href: https://artifacts.apis.io/chatwoot/packages/chatwoot-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/chatwoot-packages.yml
+- group: build
+  href: https://artifacts.apis.io/chatwoot/packages/chatwoot-packages.yml
+  title: ''
+  type: Packages
+  url: packages/chatwoot-packages.yml
+- group: design
+  href: https://artifacts.apis.io/chatwoot/rules/chatwoot-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/chatwoot-rules.yml
+- group: design
+  href: https://artifacts.apis.io/chatwoot/rules/chatwoot-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/chatwoot-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/chatwoot/json-ld/chatwoot-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/chatwoot-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/chatwoot/vocabulary/chatwoot-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/chatwoot-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/chatwoot/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/chatwoot/asyncapi/chatwoot-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/chatwoot-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/chatwoot/data-model/chatwoot-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/chatwoot-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/chatwoot/cli/chatwoot-cli.yml
+  title: ''
+  type: CLI
+  url: cli/chatwoot-cli.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://www.chatwoot.com/security
+- group: design
+  href: https://artifacts.apis.io/chatwoot/errors/chatwoot-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/chatwoot-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/chatwoot/conformance/chatwoot-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/chatwoot-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/chatwoot/overlays/chatwoot-account-agentbots-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/chatwoot-account-agentbots-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/chatwoot/llms/chatwoot-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/chatwoot-llms.txt
+- group: other
+  href: https://artifacts.apis.io/chatwoot/a2a/chatwoot-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/chatwoot-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/chatwoot/mcp/chatwoot-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/chatwoot-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/chatwoot/well-known/chatwoot-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/chatwoot-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/chatwoot/hosts/chatwoot-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/chatwoot-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/chatwoot/integrations/chatwoot-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/chatwoot-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/chatwoot/vendors/chatwoot-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/chatwoot-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.chatwoot.com/terms-of-service
+- group: operate
+  title: ''
+  type: Support
+  url: https://www.chatwoot.com/help-center
+- group: start
+  href: https://app.chatwoot.com/app/auth/signup
+  title: ''
+  type: SignUp
+  url: https://app.chatwoot.com/app/auth/signup?utm_source=navbar-link
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.chatwoot.com/security
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.chatwoot.com/privacy-policy
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.chatwoot.com/team
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://www.chatwoot.com/changelog
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developers.chatwoot.com/self-hosted/configuration/multi-factor-authentication
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://developers.chatwoot.com\
+- group: auth
+  href: https://artifacts.apis.io/chatwoot/security/chatwoot-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/chatwoot-trust-center.yml
 - group: other
   href: https://artifacts.apis.io/chatwoot/capabilities/chatwoot-capability-edges.yml
   title: ''
@@ -1036,6 +1188,18 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/chatwoot
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/chatwoot/cli
+coverage:
+  checked: '2026-12-07'
+  detail: Chatwoot's developer docs are served as a Mintlify site with JavaScript rendering and no publicly available OpenAPI or other contract files.
+  evidence:
+  - status: 200
+    url: https://developers.chatwoot.com/api-reference/introduction
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-06-13'
 description: Chatwoot is an open-source customer support and omni-channel messaging platform that provides REST APIs for managing conversations, contacts, agents, teams, labels, and integrating customer communication workflows. It supports live chat, email, WhatsApp, Facebook, Instagram, Telegram, SMS, and more, with Application APIs for agent-level automation, Client APIs for custom chat interfaces, and Platform APIs for managing self-hosted installations at scale.
 examples:
@@ -1082,6 +1246,246 @@ json_schemas:
 - name: Category
   property_count: 10
   slug: category
+- name: account_branded_email_layout_payload
+  property_count: 1
+  slug: chatwoot-account-branded-email-layout-payload
+- name: account_create_update_payload
+  property_count: 7
+  slug: chatwoot-account-create-update-payload
+- name: account_detail
+  property_count: 11
+  slug: chatwoot-account-detail
+- name: account_show_response
+  property_count: 13
+  slug: chatwoot-account-show-response
+- name: account_update_payload
+  property_count: 10
+  slug: chatwoot-account-update-payload
+- name: account_user_create_update_payload
+  property_count: 2
+  slug: chatwoot-account-user-create-update-payload
+- name: account_user
+  property_count: 0
+  slug: chatwoot-account-user
+- name: agent_bot_create_update_payload
+  property_count: 7
+  slug: chatwoot-agent-bot-create-update-payload
+- name: agent_bot
+  property_count: 10
+  slug: chatwoot-agent-bot
+- name: agent_create_payload
+  property_count: 5
+  slug: chatwoot-agent-create-payload
+- name: agent
+  property_count: 11
+  slug: chatwoot-agent
+- name: agent_summary
+  property_count: 0
+  slug: chatwoot-agent-summary
+- name: agent_update_payload
+  property_count: 3
+  slug: chatwoot-agent-update-payload
+- name: article_create_update_payload
+  property_count: 11
+  slug: chatwoot-article-create-update-payload
+- name: article
+  property_count: 14
+  slug: chatwoot-article
+- name: audit_log
+  property_count: 16
+  slug: chatwoot-audit-log
+- name: automation_rule_create_update_payload
+  property_count: 6
+  slug: chatwoot-automation-rule-create-update-payload
+- name: automation_rule
+  property_count: 1
+  slug: chatwoot-automation-rule
+- name: campaign_create_payload
+  property_count: 1
+  slug: chatwoot-campaign-create-payload
+- name: campaign
+  property_count: 19
+  slug: chatwoot-campaign
+- name: campaign_update_payload
+  property_count: 1
+  slug: chatwoot-campaign-update-payload
+- name: canned_response_create_update_payload
+  property_count: 2
+  slug: chatwoot-canned-response-create-update-payload
+- name: canned_response
+  property_count: 6
+  slug: chatwoot-canned-response
+- name: category_create_update_payload
+  property_count: 8
+  slug: chatwoot-category-create-update-payload
+- name: category
+  property_count: 10
+  slug: chatwoot-category
+- name: channel_summary
+  property_count: 0
+  slug: chatwoot-channel-summary
+- name: contact_conversations_response
+  property_count: 1
+  slug: chatwoot-contact-conversations-response
+- name: contact_create_payload
+  property_count: 10
+  slug: chatwoot-contact-create-payload
+- name: contact_labels
+  property_count: 1
+  slug: chatwoot-contact-labels
+- name: contact
+  property_count: 1
+  slug: chatwoot-contact
+- name: contact_update_payload
+  property_count: 9
+  slug: chatwoot-contact-update-payload
+- name: contactable_inboxes_response
+  property_count: 1
+  slug: chatwoot-contactable-inboxes-response
+- name: contacts_list_response
+  property_count: 2
+  slug: chatwoot-contacts-list-response
+- name: conversation_create_payload
+  property_count: 10
+  slug: chatwoot-conversation-create-payload
+- name: conversation_labels
+  property_count: 1
+  slug: chatwoot-conversation-labels
+- name: conversation_list
+  property_count: 1
+  slug: chatwoot-conversation-list
+- name: conversation_message_create_payload
+  property_count: 7
+  slug: chatwoot-conversation-message-create-payload
+- name: conversation_messages
+  property_count: 2
+  slug: chatwoot-conversation-messages
+- name: conversation
+  property_count: 27
+  slug: chatwoot-conversation
+- name: conversation_show
+  property_count: 28
+  slug: chatwoot-conversation-show
+- name: custom_attribute_create_update_payload
+  property_count: 8
+  slug: chatwoot-custom-attribute-create-update-payload
+- name: custom_attribute
+  property_count: 12
+  slug: chatwoot-custom-attribute
+- name: custom_filter_create_update_payload
+  property_count: 3
+  slug: chatwoot-custom-filter-create-update-payload
+- name: custom_filter
+  property_count: 6
+  slug: chatwoot-custom-filter
+- name: extended_contact
+  property_count: 3
+  slug: chatwoot-extended-contact
+- name: first_response_time_distribution
+  property_count: 0
+  slug: chatwoot-first-response-time-distribution
+- name: generic_id
+  property_count: 1
+  slug: chatwoot-generic-id
+- name: inbox_create_payload
+  property_count: 17
+  slug: chatwoot-inbox-create-payload
+- name: inbox_label_matrix
+  property_count: 3
+  slug: chatwoot-inbox-label-matrix
+- name: inbox
+  property_count: 33
+  slug: chatwoot-inbox
+- name: inbox_summary
+  property_count: 0
+  slug: chatwoot-inbox-summary
+- name: inbox_update_payload
+  property_count: 17
+  slug: chatwoot-inbox-update-payload
+- name: integrations_app
+  property_count: 7
+  slug: chatwoot-integrations-app
+- name: integrations_hook_create_payload
+  property_count: 4
+  slug: chatwoot-integrations-hook-create-payload
+- name: integrations_hook
+  property_count: 7
+  slug: chatwoot-integrations-hook
+- name: integrations_hook_update_payload
+  property_count: 2
+  slug: chatwoot-integrations-hook-update-payload
+- name: label_create_update_payload
+  property_count: 4
+  slug: chatwoot-label-create-update-payload
+- name: label
+  property_count: 5
+  slug: chatwoot-label
+- name: message_2
+  property_count: 22
+  slug: chatwoot-message-2
+- name: message
+  property_count: 22
+  slug: chatwoot-message
+- name: platform_account
+  property_count: 2
+  slug: chatwoot-platform-account
+- name: platform_agent_bot_create_update_payload
+  property_count: 6
+  slug: chatwoot-platform-agent-bot-create-update-payload
+- name: PlatformUserCreate
+  property_count: 4
+  slug: chatwoot-platform-user-create
+- name: portal_create_update_payload
+  property_count: 9
+  slug: chatwoot-portal-create-update-payload
+- name: portal_item
+  property_count: 14
+  slug: chatwoot-portal-item
+- name: public_contact_create_update_payload
+  property_count: 7
+  slug: chatwoot-public-contact-create-update-payload
+- name: public_contact_record
+  property_count: 19
+  slug: chatwoot-public-contact-record
+- name: public_contact
+  property_count: 6
+  slug: chatwoot-public-contact
+- name: public_conversation_create_payload
+  property_count: 1
+  slug: chatwoot-public-conversation-create-payload
+- name: public_conversation
+  property_count: 8
+  slug: chatwoot-public-conversation
+- name: public_inbox
+  property_count: 8
+  slug: chatwoot-public-inbox
+- name: public_message
+  property_count: 9
+  slug: chatwoot-public-message
+- name: reporting_event
+  property_count: 12
+  slug: chatwoot-reporting-event
+- name: team_create_update_payload
+  property_count: 3
+  slug: chatwoot-team-create-update-payload
+- name: team
+  property_count: 6
+  slug: chatwoot-team
+- name: team_summary
+  property_count: 0
+  slug: chatwoot-team-summary
+- name: user_create_update_payload
+  property_count: 5
+  slug: chatwoot-user-create-update-payload
+- name: user
+  property_count: 20
+  slug: chatwoot-user
+- name: webhook_create_update_payload
+  property_count: 3
+  slug: chatwoot-webhook-create-update-payload
+- name: webhook
+  property_count: 6
+  slug: chatwoot-webhook
 - name: Contact
   property_count: 1
   slug: contact
@@ -1126,13 +1530,13 @@ modified: '2026-09-16'
 name: Chatwoot
 nav: Providers
 network: true
-overview: 'Chatwoot publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 41 APIs, including Platform API, Account AgentBots API, Account API, and 38 more. Tagged areas include Customer Service, Messaging, Live Chat, Omnichannel, and Conversations.
+overview: 'Chatwoot publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 41 APIs, including Platform API, Account AgentBots API, Account API, and 38 more. Tagged areas include Customer Service, Messaging, Live Chat, Omnichannel, and Conversations.
 
 
-  The Chatwoot catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Chatwoot catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Chatwoot''s developer surface includes authentication, documentation, engineering blog, pricing, and 12 more developer resources.'
+  Chatwoot''s developer surface includes CLI, support, signup flow, changelog, getting-started guide, authentication, documentation, and 41 more developer resources.'
 plans:
 - name: Chatwoot Plans Pricing
   plan_count: 5
@@ -1140,7 +1544,7 @@ plans:
 - name: Chatwoot Price Estimates
   plan_count: 0
   slug: chatwoot-price-estimates
-random_paper: 15
+random_paper: 5
 rate_limits:
 - limit_count: 8
   name: Chatwoot Rate Limits
@@ -1157,16 +1561,28 @@ rules:
     info: 1
     warn: 4
   slug: chatwoot-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 102
+  extends:
+  - spectral:oas
+  name: Chatwoot API Rules
+  rule_count: 61
+  severity_counts:
+    error: 47
+    hint: 0
+    info: 4
+    warn: 10
+  slug: chatwoot-rules
 score:
-  band: developing
-  composite: 44.6
+  band: exemplar
+  composite: 73.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.64
+      contribution: 2.14
       facet: regulatory
       mean: 15.1
-      score: 10.8
+      score: 29.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1174,48 +1590,50 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 45.98
+    base: 71.82
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.63
+    uncapped: 73.26
   coverage:
-    artifact_dirs: 27
-    catalog_earned: 78.3
+    artifact_dirs: 41
+    catalog_earned: 93.0
     catalog_earned_first_party: 24.0
-    catalog_gap: 36.8
+    catalog_gap: 22.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 28.2
   facets:
-    access_clarity: 40.4
-    contract_governance: 9.8
-    contract_quality: 68.5
-    developer_ergonomics: 28.6
-    discoverability: 80.0
-    operational_transparency: 45.2
+    access_clarity: 80.9
+    contract_governance: 31.8
+    contract_quality: 77.8
+    developer_ergonomics: 71.5
+    discoverability: 81.7
+    operational_transparency: 76.2
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 44.6
+  previous_composite: 45.1
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
-      derived: 0
-      marker_coverage: 0.0
-      total: 79
+      derived: 1
+      marker_coverage: 46.2
+      total: 39
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 29.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -1229,6 +1647,20 @@ security:
   name: Chatwoot Domain Security
   slug: chatwoot-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+- kind: trust-center
+  name: Chatwoot Trust Center
+  slug: chatwoot-trust-center
+  summary_line: SOC 2
+skill_count: 4
+skills:
+- name: chatwoot-create-and-assign-conversation
+  slug: chatwoot-create-and-assign-conversation
+- name: chatwoot-inbox-management
+  slug: chatwoot-inbox-management
+- name: chatwoot-manage-messages
+  slug: chatwoot-manage-messages
+- name: chatwoot-manage-webhooks
+  slug: chatwoot-manage-webhooks
 slug: chatwoot
 tags:
 - Customer Service

@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,16 +38,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
-    pagination_ratio: false
+    oss_agent_tooling: na
+    pagination_ratio: partial
     protected_resource_metadata: verified
-    rate_limit_signal: derived
+    rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.9
-  scored_at: '2026-11-28'
+  score: 56.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
@@ -54,7 +56,7 @@ agentic_access:
   operation_count: 32
   slug: skydropx-agentic-access
   summary_line: 32 operations · 13 acting
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://pro.skydropx.com/api/v1
   baseurl_source: declared
@@ -101,7 +103,67 @@ apis:
   description: Track shipments and report tracking events.
   name: Skydropx Tracking API
   slug: skydropx-tracking-api
-artifact_total: 27
+- baseURL: https://api-pro.skydropx.com
+  baseurl_source: declared
+  description: Accede y gestiona cotizaciones dentro del sistema. - [Códigos de paquetería (ID)](https://help.skydropx.com/subcategorias-cda/api)
+  name: Skydropx Cotizaciones API
+  slug: skydropx-cotizaciones-api
+- baseURL: https://api-pro.skydropx.com
+  baseurl_source: declared
+  description: Gestiona direcciones y verificaciones de paqueterías.
+  name: Skydropx Direcciones API
+  slug: skydropx-direcciones-api
+- baseURL: https://api-pro.skydropx.com
+  baseurl_source: declared
+  description: Accede y gestiona envíos dentro del sistema. - [Códigos de Carta Porte](https://help.skydropx.com/articulos-cda/codigos-carta-porte) - [Códigos de empaque](https://help.skydropx.com/articulos-cda/codi
+  name: Skydropx Envíos API
+  slug: skydropx-envios-api
+- baseURL: https://api-pro.skydropx.com
+  baseurl_source: declared
+  description: Registra y rastrea envíos creados fuera de la app.
+  name: Skydropx Envíos Externos API
+  slug: skydropx-envios-externos-api
+- baseURL: https://api-pro.skydropx.com
+  baseurl_source: declared
+  description: Endpoints de finanzas.
+  name: Skydropx Finanzas API
+  slug: skydropx-finanzas-api
+- baseURL: https://api-pro.skydropx.com
+  baseurl_source: declared
+  description: Consulta de movimientos y estadísticas de transacciones.
+  name: Skydropx Movimientos API
+  slug: skydropx-movimientos-api
+- baseURL: https://api-pro.skydropx.com
+  baseurl_source: declared
+  description: Gestiona la autenticación y autorización de usuarios utilizando el protocolo OAuth.
+  name: Skydropx OAuth API
+  slug: skydropx-oauth-api
+- baseURL: https://api-pro.skydropx.com
+  baseurl_source: declared
+  description: Modifica el formato de impresión
+  name: Skydropx Opciones de impresión API
+  slug: skydropx-opciones-de-impresion-api
+- baseURL: https://api-pro.skydropx.com
+  baseurl_source: declared
+  description: Accede y gestiona órdenes dentro del sistema.
+  name: Skydropx Ordenes API
+  slug: skydropx-ordenes-api
+- baseURL: https://api-pro.skydropx.com
+  baseurl_source: declared
+  description: Acceso y gestión de productos dentro del sistema.
+  name: Skydropx Productos API
+  slug: skydropx-productos-api
+- baseURL: https://api-pro.skydropx.com
+  baseurl_source: declared
+  description: Puntos de oficina del paquetero (sucursales) para envíos Ocurre, donde el destinatario recoge el paquete (delivery) o el remitente lo entrega (pickup).
+  name: Skydropx Puntos de oficina API
+  slug: skydropx-puntos-de-oficina-api
+- baseURL: https://api-pro.skydropx.com
+  baseurl_source: declared
+  description: Programa las recolecciones de tus paquetes
+  name: Skydropx Recolecciones API
+  slug: skydropx-recolecciones-api
+artifact_total: 57
 collections:
 - collection_type: open
   name: Skydropx Pro Address Templates API
@@ -134,6 +196,88 @@ collections:
   name: Skydropx Pro API
   slug: open-skydropx
 common:
+- group: design
+  href: https://artifacts.apis.io/skydropx/rules/skydropx-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/skydropx-rules.yml
+- group: design
+  href: https://artifacts.apis.io/skydropx/json-ld/skydropx-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/skydropx-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/skydropx/vocabulary/skydropx-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/skydropx-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/skydropx/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/skydropx/data-model/skydropx-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/skydropx-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/skydropx/errors/skydropx-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/skydropx-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/skydropx/conformance/skydropx-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/skydropx-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/skydropx/llms/skydropx-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/skydropx-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/skydropx/mcp/skydropx-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/skydropx-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/skydropx/well-known/skydropx-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/skydropx-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/skydropx/hosts/skydropx-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/skydropx-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/skydropx/integrations/skydropx-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/skydropx-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/skydropx/vendors/skydropx-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/skydropx-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.skydropx.com/terminos-y-condiciones
+- group: operate
+  title: ''
+  type: Support
+  url: https://help.skydropx.com/
+- group: company
+  href: https://blog.skydropx.com/
+  title: ''
+  type: Blog
+  url: https://blog.skydropx.com/?_gl=1*1vynib3*_gcl_au*NTA0NjMxOTQuMTc0NTMzOTU5Mg..
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/Skydropx
 - group: other
   href: https://artifacts.apis.io/skydropx/capabilities/skydropx-capability-edges.yml
   title: ''
@@ -192,6 +336,51 @@ finops:
   slug: skydropx-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/skydropx.png
+json_schemas:
+- name: AccessToken
+  property_count: 4
+  slug: skydropx-access-token
+- name: Address
+  property_count: 12
+  slug: skydropx-address
+- name: Credits
+  property_count: 2
+  slug: skydropx-credits
+- name: Label
+  property_count: 4
+  slug: skydropx-label
+- name: OrderInput
+  property_count: 3
+  slug: skydropx-order-input
+- name: Order
+  property_count: 6
+  slug: skydropx-order
+- name: PickupInput
+  property_count: 4
+  slug: skydropx-pickup-input
+- name: Pickup
+  property_count: 7
+  slug: skydropx-pickup
+- name: QuotationInput
+  property_count: 4
+  slug: skydropx-quotation-input
+- name: Quotation
+  property_count: 5
+  slug: skydropx-quotation
+- name: ShipmentInput
+  property_count: 7
+  slug: skydropx-shipment-input
+- name: Shipment
+  property_count: 8
+  slug: skydropx-shipment
+- name: Tracking
+  property_count: 3
+  slug: skydropx-tracking
+jsonld:
+- class_count: 14
+  name: Skydropx Context
+  property_count: 50
+  slug: skydropx-context
 layout: provider
 mcp_servers:
 - description: Remote MCP server at mcp.skydropx.com over HTTP.
@@ -201,18 +390,18 @@ modified: '2026-07-12'
 name: Skydropx
 nav: Providers
 network: true
-overview: 'Skydropx publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Address Templates API, Authentication API, Catalog API, and 6 more. Tagged areas include Shipping, Logistics, Multi-Carrier, Mexico, and Latin America.
+overview: 'Skydropx publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Address Templates API, Authentication API, Catalog API, and 18 more. Tagged areas include Shipping, Logistics, Multi-Carrier, Mexico, and Latin America.
 
 
-  The Skydropx catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Skydropx catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Skydropx''s developer surface includes authentication, documentation, and 8 more developer resources.'
+  Skydropx''s developer surface includes support, engineering blog, authentication, documentation, and 23 more developer resources.'
 plans:
 - name: Skydropx Plans Pricing
   plan_count: 2
   slug: skydropx-plans-pricing
-random_paper: 16
+random_paper: 4
 rate_limits:
 - limit_count: 3
   name: Skydropx Rate Limits
@@ -225,21 +414,26 @@ rules:
   name: Skydropx API Rules
   rule_count: 65
   severity_counts:
-    error: 57
+    error: 48
     hint: 0
     info: 1
-    warn: 7
+    warn: 16
   slug: skydropx-rules
+scopes:
+- name: Skydropx Scopes
+  scope_count: 0
+  slug: skydropx-scopes
+  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 27.2
+  composite: 37.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.31
+      contribution: 0.95
       facet: regulatory
       mean: 20.4
-      score: 5.0
+      score: 26.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -247,24 +441,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 30.26
+    base: 36.78
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.24
+    uncapped: 37.02
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 46.5
+    artifact_dirs: 29
+    catalog_earned: 67.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 68.5
+    catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 9.8
   facets:
-    access_clarity: 4.3
-    contract_governance: 13.6
-    contract_quality: 54.5
-    developer_ergonomics: 28.6
+    access_clarity: 12.8
+    contract_governance: 22.0
+    contract_quality: 68.3
+    developer_ergonomics: 27.3
     discoverability: 75.0
-    operational_transparency: 7.1
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -275,21 +469,23 @@ score:
   previous_composite: 27.2
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 9
+      total: 21
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 5.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 26.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -303,6 +499,14 @@ security:
   name: Skydropx Domain Security
   slug: skydropx-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 3
+skills:
+- name: skydropx-create-order-and-get-label
+  slug: skydropx-create-order-and-get-label
+- name: skydropx-quotations-create-and-retrieve
+  slug: skydropx-quotations-create-and-retrieve
+- name: skydropx-tracking-workflow
+  slug: skydropx-tracking-workflow
 slug: skydropx
 tags:
 - Shipping

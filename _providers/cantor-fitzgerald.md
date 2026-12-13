@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 1.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 9
 apis:
 - description: Cantor Fitzgerald, L.P. is a privately held global financial services firm founded in 1945. It is a U.S. Federal Reserve primary dealer in U.S. government securities and operates investment banking, f
@@ -73,6 +75,56 @@ apis:
   slug: hollywood-stock-exchange
 artifact_total: 15
 common:
+- group: design
+  href: https://artifacts.apis.io/cantor-fitzgerald/json-ld/cantor-fitzgerald-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/cantor-fitzgerald-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/cantor-fitzgerald/vocabulary/cantor-fitzgerald-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/cantor-fitzgerald-vocabulary.yml
+- group: auth
+  href: https://artifacts.apis.io/cantor-fitzgerald/security/cantor-fitzgerald-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/cantor-fitzgerald-vulnerability-disclosure.yml
+- group: auth
+  href: https://artifacts.apis.io/cantor-fitzgerald/well-known/cantor-fitzgerald-www-fenicsmd-com-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/cantor-fitzgerald-www-fenicsmd-com-security.txt
+- group: auth
+  href: https://artifacts.apis.io/cantor-fitzgerald/well-known/cantor-fitzgerald-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/cantor-fitzgerald-security.txt
+- group: auth
+  href: https://artifacts.apis.io/cantor-fitzgerald/well-known/cantor-fitzgerald-api-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/cantor-fitzgerald-api-security.txt
+- group: agent
+  href: https://artifacts.apis.io/cantor-fitzgerald/well-known/cantor-fitzgerald-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/cantor-fitzgerald-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/cantor-fitzgerald/hosts/cantor-fitzgerald-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/cantor-fitzgerald-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/cantor-fitzgerald/integrations/cantor-fitzgerald-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/cantor-fitzgerald-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/cantor-fitzgerald/vendors/cantor-fitzgerald-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/cantor-fitzgerald-vendors.yml
 - group: commercial
   href: https://artifacts.apis.io/cantor-fitzgerald/plans/cantor-fitzgerald-plans-pricing.yml
   title: ''
@@ -106,10 +158,34 @@ common:
   title: ''
   type: Website
   url: https://www.cantor.com
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://www.cantor.com/our-company/who-we-are/
+- group: operate
+  title: ''
+  type: Support
+  url: https://www.cantor.com/contact-us/
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.cantor.com/terms-of-use/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.cantor.com/privacy-statement/
 - group: company
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/cantor-fitzgerald
+coverage:
+  checked: '2026-12-08'
+  detail: Access to API endpoints like https://api.cantor.com/openapi.json returns HTTP 403, indicating authentication is required.
+  evidence:
+  - status: 403
+    url: https://api.cantor.com/openapi.json
+  reason: auth-required
+  state: gated
 created: '2026-05-19'
 description: 'Cantor Fitzgerald, L.P. is a privately held global financial services firm founded in 1945 by Bernard Gerald Cantor and John Fitzgerald, headquartered in New York with more than 12,000 employees across 60+ offices in 20+ countries. The firm is a U.S. Federal Reserve primary dealer and operates investment banking, fixed-income and equities trading, prime brokerage, commercial real-estate lending (CCRE / Cantor Fitzgerald Income Trust), asset management, a SPAC franchise (Cantor Equity Partners), and corporate-venture investing (Cantor Ventures, Hollywood Stock Exchange). Cantor spun out its voice-brokerage business in 2004 to form BGC Partners (now BGC Group, NASDAQ: BGC), which in turn acquired Newmark in 2011 and spun it out as Newmark Group (NASDAQ: NMRK) in 2017. Long-time chairman/CEO Howard Lutnick became the 41st U.S. Secretary of Commerce on February 18, 2025; his sons Brandon and Kyle Lutnick assumed chairman and executive vice chairman roles, with Pascal Bandelier,
   Sage Kelly, and Christian Wall serving as co-CEOs. Cantor has no public developer portal — all electronic-trading, market-data, and prime-brokerage connectivity is delivered B2B under institutional client agreements; the closest public data surface is Fenics Market Data, sold by BGC affiliate Fenics under negotiated entitlement.'
@@ -135,44 +211,47 @@ network: true
 overview: 'Cantor Fitzgerald is listed with 9 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Financial Services, Investment Banking, Prime Brokerage, Fixed Income, and Stocks.
 
 
-  The Cantor Fitzgerald catalog on APIs.io includes 1 JSON-LD context.'
+  The Cantor Fitzgerald catalog on APIs.io includes 1 JSON-LD context.
+
+
+  Cantor Fitzgerald''s developer surface includes documentation, support, and 20 more developer resources.'
 plans:
 - name: Cantor Fitzgerald Plans Pricing
   plan_count: 3
   slug: cantor-fitzgerald-plans-pricing
-random_paper: 18
+random_paper: 24
 rate_limits:
 - limit_count: 3
   name: Cantor Fitzgerald Rate Limits
   slug: cantor-fitzgerald-rate-limits
 score:
   band: emerging
-  composite: 14.9
+  composite: 23.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.1
+      contribution: 1.21
       facet: regulatory
       mean: 20.6
-      score: 21.3
+      score: 28.7
       weight: 0.15
-    base: 14.78
+    base: 21.78
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 14.88
+    uncapped: 22.99
   coverage:
-    artifact_dirs: 10
-    catalog_earned: 49.0
+    artifact_dirs: 15
+    catalog_earned: 53.5
     catalog_earned_first_party: 0.0
-    catalog_gap: 66.0
+    catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 8.1
   facets:
-    access_clarity: 6.4
-    contract_governance: 0.0
+    access_clarity: 23.4
+    contract_governance: 13.6
     contract_quality: 12.7
-    developer_ergonomics: 9.5
-    discoverability: 62.5
+    developer_ergonomics: 14.0
+    discoverability: 73.2
     operational_transparency: 16.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -182,16 +261,17 @@ score:
     regions:
     - north-america
   previous_composite: 14.9
-  provenance: null
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 21.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 28.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

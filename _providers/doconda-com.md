@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 59.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 30
   human_in_the_loop: 4
@@ -56,28 +58,113 @@ apis:
   baseurl_source: declared
   description: Used by the Doconda dashboard with a signed-in user. Not available with API keys.
   name: doconda-com Dashboard API
+  phrasing_intents:
+  - id: getMe
+    intent: Get my user and organization details
+    question: Which organizations do I belong to and what projects does my current org have?
+  - id: acceptTerms
+    intent: Accept the terms of use
+    question: How do I accept the current terms of use and privacy policy?
+  - id: updateOrganization
+    intent: Rename my organization
+    question: Can I rename the organization I own?
+  - id: listMembers
+    intent: List members and pending invites
+    question: Who are the members of my organization and who has a pending invitation?
+  - id: inviteMember
+    intent: Invite someone to my organization
+    question: How do I invite a colleague to my organization by email?
+  - id: updateMember
+    intent: Change a member's role
+    question: Can I change an existing member's role from member to owner?
+  - id: removeMember
+    intent: Remove a member or cancel an invitation
+    question: How do I remove a member from my organization?
+  - id: listProjects
+    intent: List my organization's projects
+    question: What projects exist under my current organization?
+  phrasing_ops: 29
   slug: doconda-com-dashboard-api
 - baseURL: https://api.eu.doconda.com/v1
   baseurl_source: declared
   description: Create and edit documents.
   name: doconda-com Documents API
+  phrasing_intents:
+  - id: createDocument
+    intent: Create or edit a Office document from a prompt
+    question: Can I turn a Markdown prompt into a Word document with a table of contents?
+  - id: listDocuments
+    intent: List my documents
+    question: Which documents have I created?
+  - id: getDocument
+    intent: Get a document's status and links
+    question: Has my document finished processing?
+  - id: deleteDocument
+    intent: Delete a document
+    question: How do I delete a document I no longer need?
+  - id: cancelDocument
+    intent: Cancel a document
+    question: Can I cancel a document that's still processing?
+  - id: updateDocumentFile
+    intent: Save an edited file over a document
+    question: How do I save changes I made to a document by hand?
+  - id: streamDocumentEvents
+    intent: Follow a document's events in real time
+    question: Can I watch a document's events as they happen?
+  - id: listDocumentOutputs
+    intent: Get download links for a document
+    question: Where do I download the Word, PDF or page previews of a document?
+  phrasing_ops: 11
   slug: doconda-com-documents-api
 - baseURL: https://api.eu.doconda.com/v1
   baseurl_source: declared
   description: Calls your backend makes for the editor plugin.
   name: doconda-com Editor API
+  phrasing_intents:
+  - id: createEditorCollabToken
+    intent: Get a real-time co-editing token
+    question: How do I let several people edit a document together in real time?
+  phrasing_ops: 1
   slug: doconda-com-editor-api
 - baseURL: https://api.eu.doconda.com/v1
   baseurl_source: declared
   description: 'Your own files: convert them, or use them as a source or to edit.'
   name: doconda-com Files API
+  phrasing_intents:
+  - id: convertFile
+    intent: Convert a file to another format
+    question: How do I turn a scanned PDF into editable Word or Markdown?
+  - id: getConversion
+    intent: Pick up a long-running conversion
+    question: My file conversion took over two minutes, how do I get the result?
+  - id: uploadFile
+    intent: Upload a document file
+    question: How do I upload a Word document so an AI agent can edit it?
+  - id: getFile
+    intent: Get a file's metadata
+    question: What format and size is one of my uploaded files?
+  - id: deleteFile
+    intent: Delete a file
+    question: How do I remove a document I uploaded by mistake?
+  phrasing_ops: 5
   slug: doconda-com-files-api
 - baseURL: https://api.eu.doconda.com/v1
   baseurl_source: declared
   description: Be notified when a document is ready.
   name: doconda-com Webhooks API
+  phrasing_intents:
+  - id: createWebhookEndpoint
+    intent: Register a webhook endpoint
+    question: How do I get notified when a document is ready?
+  - id: listWebhookEndpoints
+    intent: List webhook endpoints
+    question: Which webhook endpoints have I registered?
+  - id: deleteWebhookEndpoint
+    intent: Delete a webhook endpoint
+    question: How do I stop receiving document events at a URL?
+  phrasing_ops: 3
   slug: doconda-com-webhooks-api
-artifact_total: 14
+artifact_total: 13
 common:
 - group: agent
   href: https://artifacts.apis.io/doconda-com/agentic-access/doconda-com-agentic-access.yml
@@ -266,6 +353,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/doconda-com-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.doconda.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.doconda.com/.well-known/skills/index.json
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -304,7 +399,7 @@ overview: 'doconda-com publishes 1 API contract, indexed on the [APIs.io](https:
   The doconda-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  doconda-com''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, support, pricing, and 33 more developer resources.'
+  doconda-com''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, support, pricing, and 35 more developer resources.'
 random_paper: 0
 rate_limits:
 - limit_count: 1
@@ -323,21 +418,16 @@ rules:
     info: 1
     warn: 4
   slug: doconda-com-rules
-scopes:
-- name: doconda-com Scopes
-  scope_count: 0
-  slug: doconda-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 56.4
+  composite: 54.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.69
+      contribution: 0.33
       facet: regulatory
       mean: 15.1
-      score: 26.4
+      score: 17.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -345,22 +435,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 55.42
+    base: 55.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.41
+    uncapped: 54.76
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 40
     catalog_earned: 56.8
     catalog_earned_first_party: 8.0
     catalog_gap: 58.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.6
   facets:
     access_clarity: 51.1
     contract_governance: 35.6
     contract_quality: 60.3
-    developer_ergonomics: 58.8
+    developer_ergonomics: 57.4
     discoverability: 66.7
     operational_transparency: 57.1
   needs_work:
@@ -385,9 +475,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 17.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

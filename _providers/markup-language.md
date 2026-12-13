@@ -4,6 +4,6 @@ layout: provider
 name: markup-language
 nav: Providers
 network: true
-random_paper: 3
+random_paper: 25
 slug: markup-language
 ---

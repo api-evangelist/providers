@@ -12,12 +12,14 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.7
-  scored_at: '2026-11-28'
+  score: 38.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 45
   human_in_the_loop: 1
@@ -280,6 +283,14 @@ common:
   title: ''
   type: Attestations
   url: compliance/end-close-compliance.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.endclose.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://endclose.com/.well-known/agent-skills/index.json
 created: '2026-07-17'
 description: End Close is an automated reconciliation platform for payments companies and other high-volume transaction businesses. Its REST API connects payment processors, bank accounts, and accounting systems, continuously matches transactions across those sources into reconciliations, surfaces exceptions with full context, and automates their resolution using rules and agents. The v1 API covers data streams, records, reconciliations, matches, rules, stories, exceptions, bank accounts and balances, bulk/async ingestion, and webhooks. Backed by Y Combinator.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/end-close.png
@@ -294,8 +305,8 @@ overview: 'End Close publishes 1 API contract, indexed on the [APIs.io](https://
   The End Close catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  End Close''s developer surface includes authentication and 22 more developer resources.'
-random_paper: 6
+  End Close''s developer surface includes authentication and 24 more developer resources.'
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 96
@@ -311,7 +322,7 @@ rules:
   slug: end-close-rules
 score:
   band: developing
-  composite: 45.0
+  composite: 46.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -326,9 +337,9 @@ score:
       mean: 7.06
       score: 61.1
       weight: 0.1
-    base: 39.33
+    base: 40.99
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.97
+    uncapped: 46.63
   coverage:
     artifact_dirs: 26
     catalog_earned: 41.5
@@ -336,12 +347,12 @@ score:
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.6
   facets:
     access_clarity: 21.3
     contract_governance: 18.2
-    contract_quality: 63.1
-    developer_ergonomics: 38.1
+    contract_quality: 65.4
+    developer_ergonomics: 43.5
     discoverability: 73.2
     operational_transparency: 16.7
   previous_composite: 45.0
@@ -351,8 +362,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 50.0
-      total: 28
+      marker_coverage: 93.3
+      total: 15
     mcp: derived
   regulatory:
     applies: true
@@ -360,8 +371,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 22.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

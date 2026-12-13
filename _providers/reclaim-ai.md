@@ -16,20 +16,22 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: true
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
     mcp_server: false
@@ -37,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.6
-  scored_at: '2026-11-28'
+  score: 40.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 396
   human_in_the_loop: 16
@@ -1867,7 +1870,11 @@ apis:
     question: How do I register a new OAuth client for Reclaim?
   phrasing_ops: 1
   slug: reclaim-ai-oauth2-api
-artifact_total: 199
+artifact_total: 323
+asyncapis:
+- description: ''
+  name: Reclaim Ai Webhooks
+  slug: reclaim-ai-webhooks
 collections:
 - collection_type: open
   name: Reclaim account-time-schemes API
@@ -2119,6 +2126,123 @@ collections:
   name: Reclaim account-time-schemes .well Known API
   slug: open-reclaim-ai-well-known-api
 common:
+- group: design
+  href: https://artifacts.apis.io/reclaim-ai/rules/reclaim-ai-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/reclaim-ai-rules.yml
+- group: design
+  href: https://artifacts.apis.io/reclaim-ai/rules/reclaim-ai-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/reclaim-ai-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/reclaim-ai/json-ld/reclaim-ai-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/reclaim-ai-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/reclaim-ai/vocabulary/reclaim-ai-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/reclaim-ai-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/reclaim-ai/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/reclaim-ai/asyncapi/reclaim-ai-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/reclaim-ai-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/reclaim-ai/data-model/reclaim-ai-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/reclaim-ai-data-model.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://trust.reclaim.ai/
+- group: design
+  href: https://artifacts.apis.io/reclaim-ai/conformance/reclaim-ai-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/reclaim-ai-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/reclaim-ai/overlays/reclaim-ai-account-time-schemes-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/reclaim-ai-account-time-schemes-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/reclaim-ai/llms/reclaim-ai-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/reclaim-ai-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/reclaim-ai/well-known/reclaim-ai-help-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/reclaim-ai-help-security.txt
+- group: agent
+  href: https://artifacts.apis.io/reclaim-ai/well-known/reclaim-ai-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/reclaim-ai-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/reclaim-ai/hosts/reclaim-ai-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/reclaim-ai-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/reclaim-ai/integrations/reclaim-ai-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/reclaim-ai-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/reclaim-ai/vendors/reclaim-ai-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/reclaim-ai-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/reclaim-ai/packages/reclaim-ai-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/reclaim-ai-packages.yml
+- group: build
+  href: https://artifacts.apis.io/reclaim-ai/packages/reclaim-ai-packages.yml
+  title: ''
+  type: Packages
+  url: packages/reclaim-ai-packages.yml
+- group: design
+  title: ''
+  type: Webhooks
+  url: https://reclaim.ai/integrations/webhooks
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://reclaim.ai/terms
+- group: operate
+  title: ''
+  type: Support
+  url: https://help.reclaim.ai/
+- group: auth
+  title: ''
+  type: Security
+  url: https://reclaim.ai/security
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://reclaim.ai/privacy
+- group: start
+  title: ''
+  type: Login
+  url: https://app.reclaim.ai/login
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://help.reclaim.ai/en/articles/7830342-okta-sso-setup-guide-app-catalog
 - group: other
   href: https://artifacts.apis.io/reclaim-ai/capabilities/reclaim-ai-capability-edges.yml
   title: ''
@@ -2202,7 +2326,7 @@ common:
   type: FinOps
   url: finops/reclaim-ai-finops.yml
 created: '2026-06-13'
-description: AI-powered scheduling platform with a REST API for managing tasks, habits, meeting buffers, and automatically optimizing calendar time for deep work and meetings. Reclaim integrates with Google Calendar and Outlook to protect focus time, improve meeting quality, and provide workforce scheduling analytics.
+description: Reclaim.ai is an AI‑powered scheduling platform that helps organizations move from reactive scheduling to proactive time optimization. It automates task, habit, and meeting‑buffer management while intelligently protecting focus time and improving meeting quality. The platform integrates with Google Calendar and Outlook, offering a REST API for programmatic control of scheduling, focus‑time protection, and detailed time‑use analytics. Reclaim’s AI surfaces recommendations, enables safe preview and approval of changes, and automates policy enforcement at scale, turning hidden time costs into measurable advantages for teams and enterprises.o protect focus time, improve meeting quality, and provide workforce scheduling analytics.
 examples:
 - key_count: 10
   name: Reclaim.ai Calendar Example
@@ -2238,45 +2362,399 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/reclaim-ai.png
 json_schemas:
+- name: AccountTimeSchemeCreateRequest
+  property_count: 4
+  slug: reclaim-ai-account-time-scheme-create-request
+- name: AccountTimeSchemePatchRequest
+  property_count: 3
+  slug: reclaim-ai-account-time-scheme-patch-request
+- name: AccountTimeSchemeView
+  property_count: 7
+  slug: reclaim-ai-account-time-scheme-view
+- name: ActionItemCreationRequest
+  property_count: 2
+  slug: reclaim-ai-action-item-creation-request
+- name: AddOnInsertableState
+  property_count: 3
+  slug: reclaim-ai-add-on-insertable-state
+- name: AnalyticsResultView
+  property_count: 2
+  slug: reclaim-ai-analytics-result-view
+- name: AnalyticsResults
+  property_count: 2
+  slug: reclaim-ai-analytics-results
+- name: AnonymousFlags
+  property_count: 1
+  slug: reclaim-ai-anonymous-flags
+- name: ApiKey
+  property_count: 6
+  slug: reclaim-ai-api-key
+- name: AsanaAttachedResource
+  property_count: 9
+  slug: reclaim-ai-asana-attached-resource
+- name: AsanaFormMetadata
+  property_count: 7
+  slug: reclaim-ai-asana-form-metadata
+- name: AsanaIntegrationPatch
+  property_count: 5
+  slug: reclaim-ai-asana-integration-patch
+- name: AsanaIntegration
+  property_count: 11
+  slug: reclaim-ai-asana-integration
+- name: AsanaSyncFormSubmission
+  property_count: 5
+  slug: reclaim-ai-asana-sync-form-submission
+- name: AsanaWidgetMetadata
+  property_count: 7
+  slug: reclaim-ai-asana-widget-metadata
+- name: AssistController.AvailabilityDiagnostics
+  property_count: 3
+  slug: reclaim-ai-assist-controller-availability-diagnostics
+- name: AssistantInteractionUpdate
+  property_count: 0
+  slug: reclaim-ai-assistant-interaction-update
+- name: AuthorizedDelegatedAccessView
+  property_count: 2
+  slug: reclaim-ai-authorized-delegated-access-view
+- name: BuildingView
+  property_count: 6
+  slug: reclaim-ai-building-view
+- name: BuildingsPage
+  property_count: 4
+  slug: reclaim-ai-buildings-page
+- name: CalendarEntryView
+  property_count: 18
+  slug: reclaim-ai-calendar-entry-view
+- name: CalendarEventV2
+  property_count: 33
+  slug: reclaim-ai-calendar-event-v2
+- name: CalendarRequest
+  property_count: 1
+  slug: reclaim-ai-calendar-request
+- name: Calendar
+  property_count: 39
+  slug: reclaim-ai-calendar
+- name: CalendarSyncPolicyRequest
+  property_count: 1
+  slug: reclaim-ai-calendar-sync-policy-request
+- name: CalendarSyncPolicy
+  property_count: 15
+  slug: reclaim-ai-calendar-sync-policy
+- name: CalendarSyncPolicyWithCalendars
+  property_count: 17
+  slug: reclaim-ai-calendar-sync-policy-with-calendars
+- name: CalendarSync
+  property_count: 9
+  slug: reclaim-ai-calendar-sync
+- name: CalendarView
+  property_count: 16
+  slug: reclaim-ai-calendar-view
 - name: Calendar
   property_count: 39
   slug: reclaim-ai-calendar
 - name: CalendarView
   property_count: 16
   slug: reclaim-ai-calendarview
+- name: ChangeLogEntryView
+  property_count: 13
+  slug: reclaim-ai-change-log-entry-view
+- name: CleanRequest
+  property_count: 5
+  slug: reclaim-ai-clean-request
+- name: ClickUpIntegrationDetails
+  property_count: 6
+  slug: reclaim-ai-click-up-integration-details
+- name: ClickUpIntegrationPatch
+  property_count: 7
+  slug: reclaim-ai-click-up-integration-patch
+- name: ClickUpIntegration
+  property_count: 11
+  slug: reclaim-ai-click-up-integration
+- name: ClockwiseEventCleanupService.CleanupResult
+  property_count: 3
+  slug: reclaim-ai-clockwise-event-cleanup-service-cleanup-result
+- name: ClockwiseEventCleanupService.DetectionResult
+  property_count: 2
+  slug: reclaim-ai-clockwise-event-cleanup-service-detection-result
+- name: ClockwiseImportDto
+  property_count: 7
+  slug: reclaim-ai-clockwise-import-dto
+- name: ConnectedAccount
+  property_count: 63
+  slug: reclaim-ai-connected-account
+- name: ConnectedCalendarCreateRequest
+  property_count: 2
+  slug: reclaim-ai-connected-calendar-create-request
+- name: ConnectedCalendarUpdateRequest
+  property_count: 1
+  slug: reclaim-ai-connected-calendar-update-request
+- name: ContactView
+  property_count: 10
+  slug: reclaim-ai-contact-view
+- name: CreateCalendarSyncRequest
+  property_count: 9
+  slug: reclaim-ai-create-calendar-sync-request
+- name: CreateDelegateAccessRequest
+  property_count: 1
+  slug: reclaim-ai-create-delegate-access-request
+- name: CreateZoomMeetingRequest
+  property_count: 4
+  slug: reclaim-ai-create-zoom-meeting-request
+- name: CreateZoomMeetingResponse
+  property_count: 2
+  slug: reclaim-ai-create-zoom-meeting-response
 - name: Credential
   property_count: 22
   slug: reclaim-ai-credential
+- name: Credential
+  property_count: 22
+  slug: reclaim-ai-credential
+- name: DailyHabit_1
+  property_count: 42
+  slug: reclaim-ai-daily-habit-1
+- name: DailyHabit_2
+  property_count: 42
+  slug: reclaim-ai-daily-habit-2
+- name: DailyHabit
+  property_count: 34
+  slug: reclaim-ai-daily-habit
+- name: DailyHabitTemplate
+  property_count: 13
+  slug: reclaim-ai-daily-habit-template
+- name: DelegatedAccessToggleRequest
+  property_count: 1
+  slug: reclaim-ai-delegated-access-toggle-request
+- name: DelegatedAccessView
+  property_count: 4
+  slug: reclaim-ai-delegated-access-view
+- name: DeprecatedClickUpIntegrationPatch
+  property_count: 7
+  slug: reclaim-ai-deprecated-click-up-integration-patch
+- name: DropboxEmbedSessionController.IssueCodeRequest
+  property_count: 3
+  slug: reclaim-ai-dropbox-embed-session-controller-issue-code-request
+- name: DropboxEmbedSessionController.IssueCodeResponse
+  property_count: 1
+  slug: reclaim-ai-dropbox-embed-session-controller-issue-code-response
+- name: DropboxEmbedSessionController.RedeemSessionRequest
+  property_count: 3
+  slug: reclaim-ai-dropbox-embed-session-controller-redeem-session-request
+- name: EffectiveTimePolicyRequest
+  property_count: 5
+  slug: reclaim-ai-effective-time-policy-request
+- name: EffectiveTimePolicyView
+  property_count: 2
+  slug: reclaim-ai-effective-time-policy-view
+- name: EnumsController.EnumsForFrontend
+  property_count: 1
+  slug: reclaim-ai-enums-controller-enums-for-frontend
+- name: EventKey
+  property_count: 2
+  slug: reclaim-ai-event-key
+- name: EventList
+  property_count: 1
+  slug: reclaim-ai-event-list
 - name: Event
   property_count: 58
   slug: reclaim-ai-event
+- name: EventWithData
+  property_count: 59
+  slug: reclaim-ai-event-with-data
+- name: Event
+  property_count: 58
+  slug: reclaim-ai-event
+- name: FocusInsightsViewV3
+  property_count: 1
+  slug: reclaim-ai-focus-insights-view-v3
+- name: FocusPlannerActionResult
+  property_count: 3
+  slug: reclaim-ai-focus-planner-action-result
 - name: FocusSettings
   property_count: 2
   slug: reclaim-ai-focussettings
+- name: GenerateEventMatcherRequest
+  property_count: 2
+  slug: reclaim-ai-generate-event-matcher-request
+- name: GenerateEventMatcherResponse
+  property_count: 2
+  slug: reclaim-ai-generate-event-matcher-response
+- name: GoogleAddOnSettings
+  property_count: 1
+  slug: reclaim-ai-google-add-on-settings
+- name: GroupExpansionView
+  property_count: 3
+  slug: reclaim-ai-group-expansion-view
+- name: GtdTask
+  property_count: 0
+  slug: reclaim-ai-gtd-task
+- name: HabitTemplateKey
+  property_count: 0
+  slug: reclaim-ai-habit-template-key
+- name: InteractionRecordView
+  property_count: 9
+  slug: reclaim-ai-interaction-record-view
+- name: InteractionSessionView
+  property_count: 7
+  slug: reclaim-ai-interaction-session-view
 - name: Interaction
   property_count: 0
   slug: reclaim-ai-interaction
+- name: InterpretedPlanGet
+  property_count: 3
+  slug: reclaim-ai-interpreted-plan-get
+- name: InterpretedPlansGet
+  property_count: 1
+  slug: reclaim-ai-interpreted-plans-get
+- name: JiraIntegrationPatch
+  property_count: 9
+  slug: reclaim-ai-jira-integration-patch
+- name: JiraIntegration
+  property_count: 13
+  slug: reclaim-ai-jira-integration
+- name: JiraV2IntegrationView
+  property_count: 3
+  slug: reclaim-ai-jira-v2-integration-view
+- name: KnownTaggedEventMatchersResponse
+  property_count: 1
+  slug: reclaim-ai-known-tagged-event-matchers-response
+- name: LinearIntegrationPatch
+  property_count: 9
+  slug: reclaim-ai-linear-integration-patch
+- name: LinearIntegration
+  property_count: 13
+  slug: reclaim-ai-linear-integration
+- name: LinearTaskDetails
+  property_count: 9
+  slug: reclaim-ai-linear-task-details
+- name: LlmChatToolApproval
+  property_count: 4
+  slug: reclaim-ai-llm-chat-tool-approval
+- name: LlmToolApprovalController.ApproveToolRequest
+  property_count: 2
+  slug: reclaim-ai-llm-tool-approval-controller-approve-tool-request
+- name: LockChangedMetadataView
+  property_count: 4
+  slug: reclaim-ai-lock-changed-metadata-view
+- name: MessagePost
+  property_count: 3
+  slug: reclaim-ai-message-post
+- name: NotificationKeyRequest
+  property_count: 1
+  slug: reclaim-ai-notification-key-request
 - name: Notification
   property_count: 6
   slug: reclaim-ai-notification
+- name: OnboardingChecklist
+  property_count: 3
+  slug: reclaim-ai-onboarding-checklist
+- name: OrgMetadata
+  property_count: 7
+  slug: reclaim-ai-org-metadata
+- name: Page_RecurringSeriesView_
+  property_count: 7
+  slug: reclaim-ai-page-recurring-series-view
+- name: Page_UserMemoryView_
+  property_count: 7
+  slug: reclaim-ai-page-user-memory-view
+- name: PeriodSkippedDueToReservedWordMetadataView
+  property_count: 5
+  slug: reclaim-ai-period-skipped-due-to-reserved-word-metadata-view
+- name: PeriodSkippedMetadataView
+  property_count: 2
+  slug: reclaim-ai-period-skipped-metadata-view
+- name: PersonContactView
+  property_count: 11
+  slug: reclaim-ai-person-contact-view
+- name: PlannerActionIntermediateResult
+  property_count: 4
+  slug: reclaim-ai-planner-action-intermediate-result
+- name: RoomView
+  property_count: 12
+  slug: reclaim-ai-room-view
+- name: RsvpResponseBody
+  property_count: 4
+  slug: reclaim-ai-rsvp-response-body
 - name: SchedulePolicy
   property_count: 0
   slug: reclaim-ai-schedulepolicy
+- name: SessionInteractionRequest
+  property_count: 4
+  slug: reclaim-ai-session-interaction-request
+- name: SessionInteractionResponse
+  property_count: 7
+  slug: reclaim-ai-session-interaction-response
 - name: SlackSettings
   property_count: 19
   slug: reclaim-ai-slacksettings
+- name: SmartSeriesEventMovedView
+  property_count: 9
+  slug: reclaim-ai-smart-series-event-moved-view
 - name: Task
   property_count: 32
   slug: reclaim-ai-task
+- name: TeamAnalyticsV4Request
+  property_count: 4
+  slug: reclaim-ai-team-analytics-v4-request
+- name: TeamAnalyticsV4View
+  property_count: 4
+  slug: reclaim-ai-team-analytics-v4-view
+- name: TeamFocusSettingsCreateRequest
+  property_count: 8
+  slug: reclaim-ai-team-focus-settings-create-request
+- name: TeamFocusSettingsPatchRequest
+  property_count: 9
+  slug: reclaim-ai-team-focus-settings-patch-request
+- name: TeamFocusSettingsView
+  property_count: 10
+  slug: reclaim-ai-team-focus-settings-view
+- name: TeamMetadataFilterView
+  property_count: 2
+  slug: reclaim-ai-team-metadata-filter-view
+- name: ThinPerson
+  property_count: 7
+  slug: reclaim-ai-thin-person
 - name: TimePolicy
   property_count: 3
   slug: reclaim-ai-timepolicy
+- name: TodoistIntegrationDetails
+  property_count: 15
+  slug: reclaim-ai-todoist-integration-details
+- name: TodoistIntegration
+  property_count: 15
+  slug: reclaim-ai-todoist-integration
+- name: TokenPage_RoomAvailabilityView_
+  property_count: 3
+  slug: reclaim-ai-token-page-room-availability-view
+- name: TokenPage_RoomView_
+  property_count: 3
+  slug: reclaim-ai-token-page-room-view
+- name: UserFocusSettingsCreateRequest
+  property_count: 9
+  slug: reclaim-ai-user-focus-settings-create-request
+- name: UserFocusSettingsPatchRequest
+  property_count: 10
+  slug: reclaim-ai-user-focus-settings-patch-request
+- name: UserFocusSettingsView
+  property_count: 12
+  slug: reclaim-ai-user-focus-settings-view
+- name: UserPayload
+  property_count: 6
+  slug: reclaim-ai-user-payload
+- name: User
+  property_count: 46
+  slug: reclaim-ai-user
 - name: User
   property_count: 46
   slug: reclaim-ai-user
 - name: UserView
   property_count: 3
   slug: reclaim-ai-userview
+- name: ZoomMeetingAssets
+  property_count: 19
+  slug: reclaim-ai-zoom-meeting-assets
+- name: ZoomUser
+  property_count: 5
+  slug: reclaim-ai-zoom-user
 jsonld:
 - class_count: 19
   name: Reclaim Ai Context
@@ -2290,10 +2768,10 @@ network: true
 overview: 'Reclaim.ai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 83 APIs, including Account Time Schemes API, Accounts API, Action Items API, and 80 more. Tagged areas include Artificial Intelligence, Scheduling, Calendar, Productivity, and Task.
 
 
-  The Reclaim.ai catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Reclaim.ai catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Reclaim.ai''s developer surface includes authentication, documentation, engineering blog, pricing, and 14 more developer resources.'
+  Reclaim.ai''s developer surface includes support, getting-started guide, authentication, documentation, engineering blog, pricing, and 37 more developer resources.'
 plans:
 - name: Reclaim.ai Plans Pricing
   plan_count: 9
@@ -2301,7 +2779,7 @@ plans:
 - name: Reclaim.ai Price Estimates
   plan_count: 0
   slug: reclaim-ai-price-estimates
-random_paper: 18
+random_paper: 0
 rate_limits:
 - limit_count: 0
   name: Reclaim.ai Rate Limits
@@ -2318,21 +2796,33 @@ rules:
     info: 2
     warn: 3
   slug: reclaim-ai-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 93
+  extends:
+  - spectral:oas
+  name: Reclaim.ai API Rules
+  rule_count: 52
+  severity_counts:
+    error: 36
+    hint: 0
+    info: 4
+    warn: 12
+  slug: reclaim-ai-rules
 scopes:
 - name: Reclaim.ai Scopes
   scope_count: 3
   slug: reclaim-ai-scopes
   summary_line: 3 scopes
 score:
-  band: developing
-  composite: 41.8
+  band: strong
+  composite: 65.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.91
+      contribution: 4.0
       facet: regulatory
       mean: 15.1
-      score: 34.5
+      score: 41.8
       weight: 0.15
     - against: peer mean
       contribution: 2.07
@@ -2340,41 +2830,48 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 36.77
+    base: 59.01
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 41.76
+    uncapped: 65.09
   coverage:
-    artifact_dirs: 26
-    catalog_earned: 66.3
+    artifact_dirs: 38
+    catalog_earned: 81.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 48.8
+    catalog_gap: 34.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 23.3
   facets:
-    access_clarity: 46.8
-    contract_governance: 9.8
-    contract_quality: 44.6
-    developer_ergonomics: 23.8
-    discoverability: 66.1
-    operational_transparency: 28.6
+    access_clarity: 80.9
+    contract_governance: 45.5
+    contract_quality: 58.7
+    developer_ergonomics: 48.3
+    discoverability: 83.9
+    operational_transparency: 35.7
   previous_composite: 41.8
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 83
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 41.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 27.8
@@ -2396,6 +2893,16 @@ security:
   name: Reclaim.ai Trust Center
   slug: reclaim-ai-trust-center
   summary_line: SOC 2, GDPR
+skill_count: 4
+skills:
+- name: reclaim-ai-create-task
+  slug: reclaim-ai-create-task
+- name: reclaim-ai-create-webhook
+  slug: reclaim-ai-create-webhook
+- name: reclaim-ai-delete-integration
+  slug: reclaim-ai-delete-integration
+- name: reclaim-ai-update-app-notifications
+  slug: reclaim-ai-update-app-notifications
 slug: reclaim-ai
 tags:
 - Artificial Intelligence

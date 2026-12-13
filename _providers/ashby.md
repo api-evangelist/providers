@@ -13,37 +13,40 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: documented
+    dynamic_client_registration: true
+    error_semantics: derived
+    event_surface_described: verified
     idempotency: false
-    markdown_negotiation: na
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_server: documented
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 26.0
-  scored_at: '2026-11-28'
+  score: 52.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 164
   human_in_the_loop: 0
@@ -861,7 +864,11 @@ apis:
   description: The Webhook Payloads API from Ashby — 0 operation(s) for webhook payloads.
   name: Ashby Webhook Payloads API
   slug: ashby-webhook-payloads-api
-artifact_total: 128
+artifact_total: 131
+asyncapis:
+- description: ''
+  name: Ashby Webhooks
+  slug: ashby-webhooks
 collections:
 - collection_type: open
   name: Ashby API Key API
@@ -1029,6 +1036,107 @@ collections:
   name: Ashby API Key Workflow.update API
   slug: open-ashby-workflow-update-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/ashby/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/ashby/conventions/ashby-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/ashby-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/ashby/rules/ashby-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/ashby-rules.yml
+- group: design
+  href: https://artifacts.apis.io/ashby/vocabulary/ashby-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/ashby-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/ashby/asyncapi/ashby-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/ashby-webhooks.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://trust.ashbyhq.com/
+- group: design
+  href: https://artifacts.apis.io/ashby/errors/ashby-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/ashby-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/ashby/conformance/ashby-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/ashby-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/ashby/overlays/ashby-api-key-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/ashby-api-key-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/ashby/llms/ashby-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/ashby-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/ashby/mcp/ashby-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/ashby-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/ashby/well-known/ashby-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/ashby-security.txt
+- group: agent
+  href: https://artifacts.apis.io/ashby/well-known/ashby-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/ashby-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/ashby/hosts/ashby-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/ashby-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/ashby/integrations/ashby-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/ashby-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/ashby/vendors/ashby-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/ashby-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/ashby/packages/ashby-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/ashby-packages.yml
+- group: build
+  href: https://artifacts.apis.io/ashby/packages/ashby-packages.yml
+  title: ''
+  type: Packages
+  url: packages/ashby-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.ashbyhq.com/resources/security
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.ashbyhq.com/team
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.ashbyhq.com/initial-setup-and-migrations
 - group: other
   href: https://artifacts.apis.io/ashby/capabilities/ashby-capability-edges.yml
   title: ''
@@ -1154,6 +1262,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/ashby-data-license.yml
+coverage:
+  checked: '2026-12-07'
+  detail: Ashby’s developer portal is a JavaScript‑rendered site with no discoverable OpenAPI or other contract files.
+  evidence:
+  - status: 200
+    url: https://www.ashbyhq.com
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-05-08'
 description: Ashby is an all-in-one talent strategy platform combining ATS, sourcing, scheduling, and analytics. The Ashby API exposes candidates, applications, jobs, openings, offers, interviews, hiring teams, surveys, custom fields, and webhooks for recruiting operations teams.
 features:
@@ -1176,6 +1292,10 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/ashby.png
 layout: provider
+mcp_servers:
+- description: Remote MCP server at mcp.ashbyhq.com requiring OAuth.
+  name: Ashby MCP Server
+  slug: ashby-mcp-yml
 modified: '2026-05-19'
 name: Ashby
 nav: Providers
@@ -1183,10 +1303,10 @@ network: true
 overview: 'Ashby publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 54 APIs, including API Key API, Application API, Application Feedback API, and 51 more. Tagged areas include Human Resources, Applicant Tracking, Recruiting, Analytics, and Sourcing.
 
 
-  The Ashby catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Ashby catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Ashby''s developer surface includes authentication, documentation, API reference, pricing, engineering blog, support, and 22 more developer resources.'
+  Ashby''s developer surface includes getting-started guide, authentication, documentation, API reference, pricing, engineering blog, support, and 42 more developer resources.'
 plans:
 - name: Ashby Plans Pricing
   plan_count: 5
@@ -1194,7 +1314,7 @@ plans:
 - name: Ashby Price Estimates
   plan_count: 0
   slug: ashby-price-estimates
-random_paper: 15
+random_paper: 3
 rate_limits:
 - limit_count: 2
   name: Ashby Rate Limits
@@ -1213,15 +1333,15 @@ rules:
     warn: 15
   slug: ashby-rules
 score:
-  band: developing
-  composite: 52.6
+  band: strong
+  composite: 65.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.74
+      contribution: 3.65
       facet: regulatory
       mean: 18.8
-      score: 30.4
+      score: 43.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -1229,41 +1349,50 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 51.58
+    base: 62.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.61
+    uncapped: 65.82
   coverage:
-    artifact_dirs: 27
-    catalog_earned: 54.5
+    artifact_dirs: 39
+    catalog_earned: 55.8
     catalog_earned_first_party: 20.0
-    catalog_gap: 60.5
+    catalog_gap: 59.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 13.2
   facets:
-    access_clarity: 87.2
-    contract_governance: 13.6
-    contract_quality: 50.8
-    developer_ergonomics: 35.7
-    discoverability: 55.4
+    access_clarity: 93.6
+    contract_governance: 35.6
+    contract_quality: 58.9
+    developer_ergonomics: 55.2
+    discoverability: 70.0
     operational_transparency: 54.8
   previous_composite: 52.6
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 54
+    mcp: first-party
+    skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    - jurisdiction: US
+      standard: ccpa
+    jurisdictions_satisfied: 2
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 43.1
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -1272,7 +1401,7 @@ security:
 - kind: authentication
   name: Ashby Authentication
   slug: ashby-authentication
-  summary_line: apiKey/http · 2 schemes
+  summary_line: 1 scheme
 - kind: domain-security
   name: Ashby Domain Security
   slug: ashby-domain-security
@@ -1280,11 +1409,15 @@ security:
 - kind: vulnerability-disclosure
   name: Ashby Vulnerability Disclosure
   slug: ashby-vulnerability-disclosure
-  summary_line: no policy recorded
+  summary_line: security.txt · contact published
 - kind: trust-center
   name: Ashby Trust Center
   slug: ashby-trust-center
   summary_line: SOC 2
+skill_count: 1
+skills:
+- name: ashby-create-job
+  slug: ashby-create-job
 slug: ashby
 tags:
 - Human Resources

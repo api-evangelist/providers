@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.3
-  scored_at: '2026-11-28'
+  score: 16.4
+  scored_at: '2026-12-12'
 api_count: 5
 apis:
 - description: Open-source autonomous coding agent for VS Code. Reads/writes files, runs commands, browses the web, calls MCP tools, and connects to LLM providers (Anthropic, OpenAI, Google, OpenRouter, Ollama, etc.
@@ -110,6 +112,18 @@ common:
   title: ''
   type: LlmsText
   url: https://docs.cline.bot/llms.txt
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/cline/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/cline/sdk-skill
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/cline/plugins
 created: '2026-05-08'
 description: Cline (formerly Claude Dev) is an open-source autonomous coding agent. The Cline VS Code extension has 5M+ installs; JetBrains is in early access; the Cline CLI is also available. Edits files, runs commands, uses the browser, and federates to multiple LLM providers. An MCP Marketplace extends Cline with custom tools. There is also a hosted/managed offering (Cline.bot) with free and paid tiers plus enterprise sales.
 finops:
@@ -133,19 +147,19 @@ network: true
 overview: 'Cline is listed with 5 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Developer Tools, Agents, VS Code, and JetBrains.
 
 
-  Cline''s developer surface includes engineering blog, GitHub presence, documentation, and 8 more developer resources.'
+  Cline''s developer surface includes engineering blog, GitHub presence, documentation, and 11 more developer resources.'
 plans:
 - name: Cline Plans Pricing
   plan_count: 1
   slug: cline-plans-pricing
-random_paper: 3
+random_paper: 19
 rate_limits:
 - limit_count: 1
   name: Cline Rate Limits
   slug: cline-rate-limits
 score:
   band: emerging
-  composite: 14.4
+  composite: 15.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -154,9 +168,9 @@ score:
       mean: 15.1
       score: 10.9
       weight: 0.15
-    base: 15.0
+    base: 16.2
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 14.37
+    uncapped: 15.57
   coverage:
     artifact_dirs: 13
     catalog_earned: 39.0
@@ -164,12 +178,12 @@ score:
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.2
   facets:
     access_clarity: 14.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 11.9
+    developer_ergonomics: 17.9
     discoverability: 71.7
     operational_transparency: 19.0
   previous_composite: 14.4
@@ -181,8 +195,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

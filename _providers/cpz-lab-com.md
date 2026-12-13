@@ -4,9 +4,9 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium (free trial) · Self-serve signup
+  label: Paid (free trial) · Self-serve signup
   onboarding: self-serve
-  pricing: freemium
+  pricing: paid
   public: false
   source:
   - plans
@@ -22,10 +22,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -40,6 +41,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -48,8 +50,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 56.5
-  scored_at: '2026-11-28'
+  score: 56.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
@@ -131,6 +133,11 @@ apis:
   slug: cpz-lab-com-webhooks-api
 artifact_total: 46
 common:
+- group: other
+  href: https://artifacts.apis.io/cpz-lab-com/capabilities/cpz-lab-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/cpz-lab-com-capability-edges.yml
 - group: other
   href: https://artifacts.apis.io/cpz-lab-com/overlays/cpz-lab-com-accounts-api-overlay.yaml
   title: ''
@@ -348,6 +355,10 @@ common:
   title: ''
   type: AboutUs
   url: https://ai.cpz-lab.com/about
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/cpz-lab/cpzai-plugin
 created: '2026-11-04'
 description: CPZ Lab (CPZ Ltd) builds CPZAI, an AI-native systematic trading operating system that brings research, strategy development, backtesting, risk management and live execution into one platform. It includes a Python strategy IDE (Builder), Simons, an AI quantitative strategist with Ask, Agent and Debug modes, multi-broker paper and live execution (Alpaca, IBKR), a Rust execution engine, risk analytics (VaR, Monte Carlo, stress testing) and multi-asset market data. Developers reach it through a REST API (base URL https://api-ai.cpz-lab.com/cpz, X-CPZ-Key / X-CPZ-Secret headers), the cpz-ai Python SDK on PyPI and a documented MCP server at https://mcp.cpz-lab.com/mcp.
 image: https://ai.cpz-lab.com/og-image.png
@@ -411,12 +422,12 @@ overview: 'CPZ Lab publishes 1 API contract, indexed on the [APIs.io](https://ap
   The CPZ Lab catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  CPZ Lab''s developer surface includes CLI, changelog, sandbox, authentication, documentation, API reference, getting-started guide, and 40 more developer resources.'
+  CPZ Lab''s developer surface includes CLI, changelog, sandbox, authentication, documentation, API reference, getting-started guide, and 42 more developer resources.'
 plans:
 - name: CPZ Lab Plans Pricing
   plan_count: 3
   slug: cpz-lab-com-plans-pricing
-random_paper: 5
+random_paper: 9
 rate_limits:
 - limit_count: 1
   name: CPZ Lab Rate Limits
@@ -440,15 +451,15 @@ scopes:
   slug: cpz-lab-com-scopes
   summary_line: 13 scopes · authorizationCode/clientCredentials
 score:
-  band: strong
-  composite: 62.5
+  band: developing
+  composite: 52.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.2
+      contribution: 1.17
       facet: regulatory
       mean: 20.6
-      score: 35.3
+      score: 28.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -456,24 +467,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 61.03
+    base: 52.04
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.53
+    uncapped: 52.5
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 34
     catalog_earned: 79.2
     catalog_earned_first_party: 20.0
     catalog_gap: 35.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -10.0
   facets:
-    access_clarity: 61.7
+    access_clarity: 34.0
     contract_governance: 22.0
     contract_quality: 68.5
-    developer_ergonomics: 76.2
+    developer_ergonomics: 65.1
     discoverability: 75.0
-    operational_transparency: 47.6
+    operational_transparency: 38.1
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
@@ -496,10 +507,10 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 28.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: true
     score: 0.0

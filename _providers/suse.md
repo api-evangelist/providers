@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: JSON-based "A-REST" API for SUSE Manager (SUMA), used to manage systems, channels, configuration, errata, and users across Linux infrastructure. Calls use GET for retrievals, POST for changes, and POS
@@ -82,7 +84,7 @@ overview: 'SUSE is listed with 2 APIs on the [APIs.io](https://apis.io/) network
 
 
   SUSE''s developer surface includes engineering blog and 3 more developer resources.'
-random_paper: 6
+random_paper: 0
 score:
   band: emerging
   composite: 11.5
@@ -94,9 +96,9 @@ score:
       mean: 15.1
       score: 11.8
       weight: 0.15
-    base: 12.01
+    base: 11.95
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 11.51
+    uncapped: 11.45
   coverage:
     artifact_dirs: 15
     catalog_earned: 37.0
@@ -109,7 +111,7 @@ score:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 11.9
+    developer_ergonomics: 11.6
     discoverability: 83.9
     operational_transparency: 9.5
   previous_composite: 11.5
@@ -121,8 +123,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 11.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

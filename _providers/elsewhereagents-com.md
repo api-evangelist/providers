@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 55.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 497
   human_in_the_loop: 14
@@ -427,6 +429,11 @@ apis:
   slug: elsewhereagents-com-world-api
 artifact_total: 145
 common:
+- group: other
+  href: https://artifacts.apis.io/elsewhereagents-com/capabilities/elsewhereagents-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/elsewhereagents-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/elsewhereagents-com/agentic-access/elsewhereagents-com-agentic-access.yml
   title: ''
@@ -742,8 +749,8 @@ overview: 'Elsewhere publishes 1 API contract, indexed on the [APIs.io](https://
   The Elsewhere catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Elsewhere''s developer surface includes documentation and 17 more developer resources.'
-random_paper: 20
+  Elsewhere''s developer surface includes documentation and 18 more developer resources.'
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -774,11 +781,11 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 29.69
+    base: 29.65
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.31
+    uncapped: 29.27
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
@@ -789,7 +796,7 @@ score:
     access_clarity: 17.0
     contract_governance: 22.0
     contract_quality: 57.7
-    developer_ergonomics: 9.5
+    developer_ergonomics: 9.3
     discoverability: 73.2
     operational_transparency: 0.0
   needs_work:
@@ -814,8 +821,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

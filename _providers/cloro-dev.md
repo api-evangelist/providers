@@ -20,10 +20,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: true
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -47,25 +49,22 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 73.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
-  name: Cloro Incorporation Ltd. Agentic Access
+  name: cloro Agentic Access
   operation_count: 18
   slug: cloro-dev-agentic-access
   summary_line: 18 operations · 12 acting
-api_count: 3
+api_count: 4
 apis:
-- description: ''
+- description: 'Hosted Model Context Protocol server (Streamable HTTP) wrapping the api.cloro.dev monitor endpoints as tools: scrape_chatgpt, scrape_gemini, scrape_google, scrape_google_ai_mode, scrape_google_news, s'
   name: cloro MCP server
-  slug: mcp-server
-- description: 'Hosted Model Context Protocol server (Streamable HTTP) wrapping the sync monitor endpoints of api.cloro.dev as seven tools: scrape_chatgpt, scrape_gemini, scrape_google_ai_mode, scrape_google, scrape_'
-  name: cloro REST API
   slug: cloro-mcp-server
 - baseURL: https://api.cloro.dev
   baseurl_source: declared
-  description: The Async API from cloro — 5 operation(s) for async.
+  description: Submit monitor prompts as background tasks or batches, poll task status, read the async queue status and clear queued tasks; results can also be delivered to signed webhooks.
   name: cloro Async API
   phrasing_intents:
   - id: createAsyncTask
@@ -87,7 +86,7 @@ apis:
   slug: cloro-dev-async-api
 - baseURL: https://api.cloro.dev
   baseurl_source: declared
-  description: The Countries API from cloro — 1 operation(s) for countries.
+  description: List the ISO country codes cloro can geo-target, optionally filtered to the countries a given engine supports.
   name: cloro Countries API
   phrasing_intents:
   - id: getCountries
@@ -97,7 +96,7 @@ apis:
   slug: cloro-dev-countries-api
 - baseURL: https://api.cloro.dev
   baseurl_source: declared
-  description: The Credits API from cloro — 1 operation(s) for credits.
+  description: Read the account's remaining credit balance.
   name: cloro Credits API
   phrasing_intents:
   - id: getCredits
@@ -107,7 +106,7 @@ apis:
   slug: cloro-dev-credits-api
 - baseURL: https://api.cloro.dev
   baseurl_source: declared
-  description: The Monitor API from cloro — 9 operation(s) for monitor.
+  description: Synchronously submit a prompt or query to ChatGPT, Gemini, Google Search, Google AI Mode, Google News, Bing, Bing AI Mode or Meta AI and get the structured answer, sources, entities, shopping cards an
   name: cloro Monitor API
   phrasing_intents:
   - id: monitorChatgpt
@@ -116,29 +115,29 @@ apis:
   - id: monitorGemini
     intent: Extract structured data from Gemini responses
     question: Can I get the generated answer and cited sources from Google Gemini for a prompt in a given country?
-  - id: monitorGrok
-    intent: Extract structured data from Grok responses
-    question: Can I get the answer text and X/Twitter references from Grok for a prompt in a given country?
   - id: monitorGoogle
     intent: Extract structured data from Google Search
     question: Can I get the organic results, People Also Ask and related searches from Google Search for a query?
+  - id: getGoogleProduct
+    intent: Get a Google Shopping Card product
+    question: Can I get the merchant offers, description and reviews for a Google Shopping Card product?
   - id: resolveGoogleGoto
     intent: Resolve a Google redirect link
     question: Can I resolve a Google redirect link to its destination URL?
   - id: monitorGoogleNews
     intent: Extract Google News articles with snippets and thumbnails
     question: How do I get the headlines, links and thumbnails from Google News results?
-  - id: monitorCopilot
-    intent: Extract structured data from Copilot responses
-    question: Can I get the generated answer from Microsoft Copilot for a prompt in a given country?
-  - id: monitorPerplexity
-    intent: Extract structured data from Perplexity responses
-    question: Can I get the generated answer from Perplexity AI for a prompt in a given country?
-  phrasing_ops: 11
+  - id: monitorAiMode
+    intent: Extract structured data from AI Mode responses
+    question: Can I get the answer and sources from AI Mode for a prompt in a given country?
+  - id: monitorBingAiMode
+    intent: Extract Bing AI Mode answers and citations
+    question: Can Cloro read the Bing AI Mode answer and its sources for a prompt?
+  phrasing_ops: 8
   slug: cloro-dev-monitor-api
 - baseURL: https://api.cloro.dev
   baseurl_source: declared
-  description: The States API from cloro — 1 operation(s) for states.
+  description: List the state codes available for state-level geo-targeting within a country.
   name: cloro States API
   phrasing_intents:
   - id: getStates
@@ -152,6 +151,15 @@ asyncapis:
   name: Cloro Dev Webhooks
   slug: cloro-dev-webhooks
 common:
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://cloro.dev/security/
+- group: auth
+  href: https://artifacts.apis.io/cloro-dev/security/cloro-dev-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/cloro-dev-trust-center.yml
 - group: other
   href: https://artifacts.apis.io/cloro-dev/capabilities/cloro-dev-capability-edges.yml
   title: ''
@@ -316,10 +324,6 @@ common:
   title: ''
   type: Packages
   url: packages/cloro-dev-packages.yml
-- group: company
-  title: ''
-  type: Newsroom
-  url: https://cloro.dev/perplexity/media/
 - group: auth
   href: https://artifacts.apis.io/cloro-dev/authentication/cloro-dev-authentication.yml
   title: ''
@@ -437,12 +441,36 @@ common:
   title: ''
   type: DataLicense
   url: data-license/cloro-dev-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/cloro-dev/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/cloro-dev/openclaw-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/cloro-dev/claude-seo-cloro
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://cloro.dev/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.cloro.dev/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.cloro.dev/.well-known/skills/index.json
 created: '2026-10-07'
-description: 'cloro is one API for Google Search and AI answer engines: a REST surface at api.cloro.dev that submits a prompt to ChatGPT, Gemini, Google AI Mode, Google Search, Google AI Overview and Google News from a chosen country (and US state) and returns the engine''s answer as structured JSON with parsed text, markdown, cited sources, brand entities, shopping cards and ads. Sync monitor endpoints answer in-line; async tasks and batches of up to 500 run in the background with polling or signed webhooks. Credit-based subscription billing, a free tier of 500 monthly credits, a hosted MCP server at mcp.cloro.dev with OAuth, official Python and TypeScript SDKs, n8n, Zapier and LangChain integrations.'
+description: 'cloro (Cloro Incorporation Ltd.) is the API for AI answers: a REST surface at api.cloro.dev that submits a prompt to ChatGPT, Google Search, Google News, Google AI Overview, Google AI Mode, Gemini, Bing Search, Bing AI Mode (Copilot Search in Bing) and Meta AI from a chosen country (and US state) and returns the engine''s answer as structured JSON with parsed text, markdown, cited sources, brand entities, shopping cards and ads, plus helpers to resolve Google redirect links and fetch Google shopping products. Perplexity, Grok and Copilot app monitors are discontinued. Sync monitor endpoints answer in-line; async tasks and batches run in the background with polling or signed webhooks. Credit-based subscription billing with a free monthly tier, one hosted MCP server at mcp.cloro.dev with OAuth, official Python and TypeScript SDKs, n8n, Zapier and LangChain integrations.'
 finops:
 - has_sources: true
   method: derived
-  name: Cloro Incorporation Ltd. Finops
+  name: cloro Finops
   primary_unit: subscription
   service_category: ''
   slug: cloro-dev-finops
@@ -501,57 +529,57 @@ mcp_servers:
 - description: cloro's hosted Model Context Protocol server. A thin wrapper over api.cloro.dev exposing the sync monitor endpoints as tools; each request forwards the caller's own credential so the API enforces auth
   name: cloro MCP server
   slug: cloro
-modified: '2026-10-07'
-name: Cloro Incorporation Ltd.
+modified: '2026-12-06'
+name: cloro
 nav: Providers
 network: true
-overview: 'Cloro Incorporation Ltd. publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including cloro Async API, cloro Countries API, cloro Credits API, and 4 more. Tagged areas include Company, Search, Artificial Intelligence, Web Scraping, and SERP.
+overview: 'cloro publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Async API, Countries API, Credits API, and 3 more. Tagged areas include Company, Search, Artificial Intelligence, Web Scraping, and SERP.
 
 
-  The Cloro Incorporation Ltd. catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
+  The cloro catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Cloro Incorporation Ltd.''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, pricing, engineering blog, and 54 more developer resources.'
+  cloro''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, pricing, engineering blog, and 61 more developer resources.'
 plans:
-- name: Cloro Incorporation Ltd. Plans Pricing
+- name: cloro Plans Pricing
   plan_count: 11
   slug: cloro-dev-plans-pricing
-- name: Cloro Incorporation Ltd. Price Estimates
+- name: cloro Price Estimates
   plan_count: 0
   slug: cloro-dev-price-estimates
-random_paper: 23
+random_paper: 11
 rate_limits:
 - limit_count: 2
-  name: Cloro Incorporation Ltd. Rate Limits
+  name: cloro Rate Limits
   slug: cloro-dev-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 111
+  effective_rule_count: 113
   extends:
   - spectral:oas
-  name: Cloro Incorporation Ltd. API Rules
-  rule_count: 70
+  name: cloro API Rules
+  rule_count: 72
   severity_counts:
-    error: 65
+    error: 67
     hint: 0
-    info: 2
-    warn: 3
+    info: 1
+    warn: 4
   slug: cloro-dev-rules
 scopes:
-- name: Cloro Incorporation Ltd. Scopes
+- name: cloro Scopes
   scope_count: 3
   slug: cloro-dev-scopes
   summary_line: 3 scopes
 score:
   band: exemplar
-  composite: 77.6
+  composite: 79.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.33
+      contribution: 4.0
       facet: regulatory
       mean: 15.1
-      score: 37.3
+      score: 41.8
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -559,31 +587,31 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 74.93
+    base: 75.82
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 77.55
+    uncapped: 79.12
   coverage:
     artifact_dirs: 47
-    catalog_earned: 78.8
+    catalog_earned: 88.8
     catalog_earned_first_party: 20.0
-    catalog_gap: 36.3
+    catalog_gap: 26.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
-    access_clarity: 83.0
+    access_clarity: 95.7
     contract_governance: 35.6
     contract_quality: 77.5
-    developer_ergonomics: 80.2
-    discoverability: 75.0
-    operational_transparency: 85.7
+    developer_ergonomics: 69.1
+    discoverability: 90.0
+    operational_transparency: 78.6
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 77.6
+  previous_composite: 79.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -591,7 +619,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 12
+      total: 5
     mcp: first-party
     skills: unknown
   regulatory:
@@ -599,9 +627,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 37.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 41.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -609,17 +637,21 @@ score:
 screenshot: https://apis.io/screenshots/cloro-dev/cloro-dev-2026-10-11T103054.png
 security:
 - kind: authentication
-  name: Cloro Incorporation Ltd. Authentication
+  name: cloro Authentication
   slug: cloro-dev-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Cloro Incorporation Ltd. Domain Security
+  name: cloro Domain Security
   slug: cloro-dev-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Cloro Incorporation Ltd. Vulnerability Disclosure
+  name: cloro Vulnerability Disclosure
   slug: cloro-dev-vulnerability-disclosure
   summary_line: security.txt · contact published
+- kind: trust-center
+  name: cloro Trust Center
+  slug: cloro-dev-trust-center
+  summary_line: SOC 2, ISO 27001, GDPR
 skill_count: 3
 skills:
 - name: google-serp-and-ai-overview

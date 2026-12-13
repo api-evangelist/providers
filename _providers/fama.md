@@ -15,12 +15,14 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.8
-  scored_at: '2026-11-28'
+  score: 40.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -135,6 +138,16 @@ asyncapis:
   name: Fama Webhooks
   slug: fama-webhooks
 common:
+- group: commercial
+  href: https://artifacts.apis.io/fama/finops/fama-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/fama-finops.yml
+- group: other
+  href: https://artifacts.apis.io/fama/overlays/fama-public-endpoints-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/fama-public-endpoints-api-phrasing-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/fama/capabilities/fama-capability-edges.yml
   title: ''
@@ -373,32 +386,32 @@ overview: 'Fama publishes 3 API contracts, indexed on the [APIs.io](https://apis
   The Fama catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Fama''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 36 more developer resources.'
+  Fama''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 38 more developer resources.'
 plans:
 - name: Fama Plans Pricing
   plan_count: 2
   slug: fama-plans-pricing
-random_paper: 15
+random_paper: 13
 rate_limits:
 - limit_count: 1
   name: Fama Rate Limits
   slug: fama-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 55
+  effective_rule_count: 96
   extends:
   - spectral:oas
   name: Fama API Rules
-  rule_count: 14
+  rule_count: 55
   severity_counts:
-    error: 12
+    error: 49
     hint: 0
     info: 1
-    warn: 1
+    warn: 5
   slug: fama-rules
 score:
   band: exemplar
-  composite: 67.6
+  composite: 67.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -413,22 +426,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 67.88
+    base: 67.56
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.62
+    uncapped: 67.3
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 43
     catalog_earned: 84.8
     catalog_earned_first_party: 16.0
     catalog_gap: 30.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 85.1
     contract_governance: 35.6
     contract_quality: 77.8
-    developer_ergonomics: 66.1
+    developer_ergonomics: 64.5
     discoverability: 80.4
     operational_transparency: 45.2
   previous_composite: 67.6
@@ -452,8 +465,8 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 21.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -471,12 +484,12 @@ security:
 - kind: trust-center
   name: Fama Trust Center
   slug: fama-trust-center
-  summary_line: SOC 2 Type 1
+  summary_line: SOC 2
 skill_count: 2
 skills:
-- name: Review Fama report findings
+- name: review-fama-report-findings
   slug: fama-review-report-findings
-- name: Run a Fama screening check and retrieve the report
+- name: run-a-fama-screening-check-and-retrieve-the-report
   slug: fama-run-screening-check
 slug: fama
 tags:

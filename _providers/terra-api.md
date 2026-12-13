@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.7
-  scored_at: '2026-11-28'
+  score: 27.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -195,6 +197,10 @@ common:
   title: ''
   type: Blog
   url: https://www.tryterra.co/blog
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/tryterra/agent-skills
 created: '2026-07-03'
 description: Terra is a unified wearables and health-data API that aggregates data from 500+ wearables, fitness trackers, and health apps - Garmin, Fitbit, Oura, Apple Health, Whoop, Strava, Google Fit, Polar, Withings, and many more - behind a single normalized REST interface. Developers connect end users through the Terra Widget or a custom authentication flow, then receive normalized Activity, Body, Daily, Sleep, Nutrition, Menstruation, and Athlete data. Terra's primary delivery model is asynchronous - requested and newly available health data is streamed to a developer-configured webhook destination rather than returned inline, with REST read endpoints available for on-demand historical pulls.
 finops:
@@ -217,12 +223,12 @@ overview: 'Terra publishes 1 API contract, indexed on the [APIs.io](https://apis
   The Terra catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Terra''s developer surface includes authentication, documentation, engineering blog, and 8 more developer resources.'
+  Terra''s developer surface includes authentication, documentation, engineering blog, and 9 more developer resources.'
 plans:
 - name: Terra Plans Pricing
   plan_count: 4
   slug: terra-api-plans-pricing
-random_paper: 17
+random_paper: 5
 rate_limits:
 - limit_count: 3
   name: Terra Rate Limits
@@ -242,7 +248,7 @@ rules:
   slug: terra-api-rules
 score:
   band: thin
-  composite: 29.8
+  composite: 30.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -257,9 +263,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 31.65
+    base: 32.75
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.84
+    uncapped: 30.94
   coverage:
     artifact_dirs: 16
     catalog_earned: 47.5
@@ -267,12 +273,12 @@ score:
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 6.4
     contract_governance: 13.6
     contract_quality: 54.7
-    developer_ergonomics: 31.0
+    developer_ergonomics: 36.5
     discoverability: 73.2
     operational_transparency: 11.9
   previous_composite: 29.8
@@ -289,8 +295,8 @@ score:
     regime: Health
     regime_id: health
     score: 4.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

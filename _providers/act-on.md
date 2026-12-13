@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 52.8
-  scored_at: '2026-11-28'
+  score: 52.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 80
   human_in_the_loop: 0
@@ -588,6 +590,7 @@ common:
   type: Vendors
   url: vendors/act-on-vendors.yml
 - group: company
+  href: https://success.act-on.com/acton/media/9883/act-on-newsletter-sign-up
   title: ''
   type: Newsroom
   url: https://success.act-on.com/acton/media/9883/act-on-newsletter-sign-up?_gl=1*kiea2h*_gcl_au*NTc3NDg3NDY1LjE3MzEwMTAzNDE.*_ga*MTk3MjAyNjY1OC4xNzA3NDEzOTc1*_ga_FP4DJNBFP3*MTczNDQ5MTI5NC4xODguMS4xNzM0NDkyNDc0LjUxLjAuMA..
@@ -825,7 +828,7 @@ plans:
 - name: Act-On Price Estimates
   plan_count: 0
   slug: act-on-price-estimates
-random_paper: 6
+random_paper: 18
 rate_limits:
 - limit_count: 4
   name: Act-On Rate Limits
@@ -850,7 +853,7 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: exemplar
-  composite: 76.6
+  composite: 76.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -865,9 +868,9 @@ score:
       mean: 7.06
       score: 61.1
       weight: 0.1
-    base: 67.55
+    base: 67.23
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 76.56
+    uncapped: 76.24
   coverage:
     artifact_dirs: 42
     catalog_earned: 83.8
@@ -875,12 +878,12 @@ score:
     catalog_gap: 31.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.4
   facets:
     access_clarity: 70.2
     contract_governance: 22.0
     contract_quality: 74.9
-    developer_ergonomics: 66.1
+    developer_ergonomics: 64.5
     discoverability: 83.9
     operational_transparency: 81.0
   jurisdiction:
@@ -909,8 +912,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 39.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

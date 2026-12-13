@@ -21,10 +21,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -39,6 +40,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: true
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -47,8 +49,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.0
-  scored_at: '2026-11-28'
+  score: 46.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 64
   human_in_the_loop: 1
@@ -115,37 +117,6 @@ apis:
 - description: The ACC Takeoff API provides access to takeoff items, types, and classification systems, enabling extraction of quantity data, management of packages, and integration of takeoff data with estimating t
   name: Autodesk ACC Takeoff API
   slug: acc-takeoff-api
-- baseURL: https://developer.api.autodesk.com
-  baseurl_source: declared
-  description: The Account Users API from Autodesk — 1 operation(s) for account users.
-  name: Autodesk Account Users API
-  phrasing_intents:
-  - id: getUsers
-    intent: List users in a BIM 360 account
-    question: Who are the users in my BIM 360 account?
-  - id: createUser
-    intent: Add a user to a BIM 360 account
-    question: How do I add a new user to a BIM 360 account?
-  - id: importUsers
-    intent: Bulk import users into a BIM 360 account
-    question: Can I import many users into a BIM 360 account at once?
-  - id: getUser
-    intent: Get a BIM 360 user's details
-    question: What are the details of one user in my BIM 360 account?
-  - id: patchUserDetails
-    intent: Update a BIM 360 user's status or company
-    question: How do I deactivate a user in my BIM 360 account?
-  - id: searchUsers
-    intent: Search BIM 360 users by name, email or company
-    question: How do I find a BIM 360 user by email address?
-  - id: getUserProducts
-    intent: List products a user has access to
-    question: Which ACC products is a user assigned to in their projects?
-  - id: getUserRoles
-    intent: List roles a user holds across projects
-    question: What roles has a user been given across their projects?
-  phrasing_ops: 9
-  slug: autodesk-account-users-api
 - baseURL: https://developer.api.autodesk.com
   baseurl_source: declared
   description: The Activities API from Autodesk — 5 operation(s) for activities.
@@ -240,37 +211,6 @@ apis:
   slug: autodesk-collections-api
 - baseURL: https://developer.api.autodesk.com
   baseurl_source: declared
-  description: The Companies API from Autodesk — 1 operation(s) for companies.
-  name: Autodesk Companies API
-  phrasing_intents:
-  - id: getCompanies
-    intent: List all partner companies in an account
-    question: Which partner companies are in my BIM 360 account?
-  - id: createCompany
-    intent: Create a partner company
-    question: How do I add a new subcontractor company to my account?
-  - id: importCompanies
-    intent: Bulk import partner companies
-    question: Can I import a batch of subcontractor companies at once?
-  - id: getCompany
-    intent: Get a partner company's details
-    question: What trade and address does a specific company have?
-  - id: patchCompanyDetails
-    intent: Update a partner company's details
-    question: How do I change a company's phone number?
-  - id: patchCompanyImage
-    intent: Upload a company's logo
-    question: How do I upload a company's logo image?
-  - id: searchCompanies
-    intent: Search partner companies by name
-    question: How do I find a subcontractor company by name?
-  - id: getProjectCompanies
-    intent: List companies on a project
-    question: Which companies are assigned to a project?
-  phrasing_ops: 10
-  slug: autodesk-companies-api
-- baseURL: https://developer.api.autodesk.com
-  baseurl_source: declared
   description: The Datasets API from Autodesk — 2 operation(s) for datasets.
   name: Autodesk Datasets API
   phrasing_intents:
@@ -282,22 +222,6 @@ apis:
     question: What does a specific sustainability dataset contain?
   phrasing_ops: 2
   slug: autodesk-datasets-api
-- baseURL: https://developer.api.autodesk.com
-  baseurl_source: declared
-  description: The Derivatives API from Autodesk — 1 operation(s) for derivatives.
-  name: Autodesk Derivatives API
-  phrasing_intents:
-  - id: getDerivativeUrl
-    intent: Get a signed download URL for a derivative
-    question: How do I download a model derivative with a signed URL and cookies?
-  - id: headCheckDerivative
-    intent: Check a derivative's size before downloading
-    question: How big is a model derivative before I download it?
-  - id: getDerivativeDownload
-    intent: Download a derivative file
-    question: Can I download a model derivative file directly?
-  phrasing_ops: 3
-  slug: autodesk-derivatives-api
 - baseURL: https://developer.api.autodesk.com
   baseurl_source: declared
   description: The Elements API from Autodesk — 3 operation(s) for elements.
@@ -339,37 +263,6 @@ apis:
   slug: autodesk-files-api
 - baseURL: https://developer.api.autodesk.com
   baseurl_source: declared
-  description: The Folders API from Autodesk — 4 operation(s) for folders.
-  name: Autodesk Folders API
-  phrasing_intents:
-  - id: getFolder
-    intent: Get a folder in a project
-    question: How do I look up a folder's details in a BIM 360 or Forma project?
-  - id: patchFolder
-    intent: Rename, move, hide or unhide a folder
-    question: How do I rename a folder in a project?
-  - id: getFolderParent
-    intent: Get a folder's parent folder
-    question: Which folder contains a given folder?
-  - id: getFolderContents
-    intent: List items and folders inside a folder
-    question: What is inside a folder in a BIM 360 or Forma project?
-  - id: getFolderRefs
-    intent: List resources with custom relationships to a folder
-    question: Which items, folders or versions are custom-related to a folder?
-  - id: getFolderSearch
-    intent: Search a folder and its subfolders for items
-    question: How do I search a folder and all its subfolders for files I can access?
-  - id: getFolderRelationshipsRefs
-    intent: List custom relationships on a folder
-    question: What custom relationships point to or from a folder?
-  - id: createFolderRelationshipsRef
-    intent: Create a custom relationship to a folder
-    question: How do I link a folder to another item or version with a custom relationship?
-  phrasing_ops: 10
-  slug: autodesk-folders-api
-- baseURL: https://developer.api.autodesk.com
-  baseurl_source: declared
   description: The Forge Apps API from Autodesk — 1 operation(s) for forge apps.
   name: Autodesk Forge Apps API
   phrasing_intents:
@@ -405,25 +298,6 @@ apis:
   slug: autodesk-graphs-api
 - baseURL: https://developer.api.autodesk.com
   baseurl_source: declared
-  description: The Groups API from Autodesk — 3 operation(s) for groups.
-  name: Autodesk Groups API
-  phrasing_intents:
-  - id: getGroups
-    intent: List parameter groups in a collection
-    question: What parameter groups exist in a collection in the parameters API?
-  - id: createGroup
-    intent: Create a parameter group
-    question: How do I create a new parameter group in a collection?
-  - id: getTandemV1Groups
-    intent: List facility groups (teams)
-    question: Which facility groups or teams can I access?
-  - id: getGroup
-    intent: Get a facility group
-    question: What are the details of one facility group?
-  phrasing_ops: 4
-  slug: autodesk-groups-api
-- baseURL: https://developer.api.autodesk.com
-  baseurl_source: declared
   description: The Hooks API from Autodesk — 3 operation(s) for hooks.
   name: Autodesk Hooks API
   phrasing_intents:
@@ -449,19 +323,6 @@ apis:
   slug: autodesk-hooks-api
 - baseURL: https://developer.api.autodesk.com
   baseurl_source: declared
-  description: The Hubs API from Autodesk — 2 operation(s) for hubs.
-  name: Autodesk Hubs API
-  phrasing_intents:
-  - id: getHubs
-    intent: List hubs I can access
-    question: Which BIM 360, Fusion Team, A360 Personal or Forma hubs can my app access?
-  - id: getHub
-    intent: Get a hub
-    question: How do I look up one hub by its ID?
-  phrasing_ops: 2
-  slug: autodesk-hubs-api
-- baseURL: https://developer.api.autodesk.com
-  baseurl_source: declared
   description: The Industry Roles API from Autodesk — 1 operation(s) for industry roles.
   name: Autodesk Industry Roles API
   phrasing_intents:
@@ -470,106 +331,6 @@ apis:
     question: Which industry roles can be assigned to users on a project?
   phrasing_ops: 1
   slug: autodesk-industry-roles-api
-- baseURL: https://developer.api.autodesk.com
-  baseurl_source: declared
-  description: The Informational API from Autodesk — 1 operation(s) for informational.
-  name: Autodesk Informational API
-  phrasing_intents:
-  - id: getFormats
-    intent: List supported design file formats
-    question: Which file types can I translate with the Model Derivative API?
-  phrasing_ops: 1
-  slug: autodesk-informational-api
-- baseURL: https://developer.api.autodesk.com
-  baseurl_source: declared
-  description: The Issues API from Autodesk — 4 operation(s) for issues.
-  name: Autodesk Issues API
-  phrasing_intents:
-  - id: getIssues
-    intent: List issues in a BIM 360 project
-    question: How do I list all issues in a BIM 360 project?
-  - id: createIssue
-    intent: Create an issue in a BIM 360 project
-    question: How do I log a new issue in a BIM 360 project?
-  - id: getIssueDetails
-    intent: Get one issue in a BIM 360 project
-    question: How do I see the full details of one issue in a BIM 360 project?
-  - id: patchIssueDetails
-    intent: Update an issue in a BIM 360 project
-    question: How do I change the status or assignee of an issue in a BIM 360 project?
-  - id: getIssuesV1ContainersByContainerIdQualityIssues
-    intent: List quality issues in a BIM 360 container
-    question: How do I list quality issues in a BIM 360 project container?
-  - id: postIssuesV1ContainersByContainerIdQualityIssues
-    intent: Record a quality issue in a project
-    question: How do I log a quality issue on a BIM model?
-  - id: getIssue
-    intent: Get a quality issue in a BIM 360 container
-    question: How do I view one quality issue in a BIM 360 container?
-  - id: updateIssue
-    intent: Update a quality issue in a BIM 360 container
-    question: How do I update an existing quality issue in a BIM 360 container?
-  phrasing_ops: 11
-  slug: autodesk-issues-api
-- baseURL: https://developer.api.autodesk.com
-  baseurl_source: declared
-  description: The Items API from Autodesk — 2 operation(s) for items.
-  name: Autodesk Items API
-  phrasing_intents:
-  - id: getItem
-    intent: Get an item in a project
-    question: How do I look up a document or design file in a BIM 360 or Forma project?
-  - id: patchItem
-    intent: Rename an item
-    question: How do I rename a document or design file in a project?
-  - id: getItemParentFolder
-    intent: Get an item's parent folder
-    question: Which folder contains a given item?
-  - id: getItemRelationshipsRefs
-    intent: List custom relationships on an item
-    question: What custom relationships point to an item?
-  - id: createItemRelationshipsRef
-    intent: Create a custom relationship on an item
-    question: How do I link an item to another resource with a custom relationship?
-  - id: getItemRefs
-    intent: List resources related to an item
-    question: Which items, folders or versions reference a given item?
-  - id: getItemRelationshipsLinks
-    intent: List external links on an item
-    question: What external links are attached to an item?
-  - id: getItemTip
-    intent: Get an item's latest version
-    question: What is the latest version of an item?
-  phrasing_ops: 10
-  slug: autodesk-items-api
-- baseURL: https://developer.api.autodesk.com
-  baseurl_source: declared
-  description: The Jobs API from Autodesk — 4 operation(s) for jobs.
-  name: Autodesk Jobs API
-  phrasing_intents:
-  - id: startJob
-    intent: Translate a design to another format
-    question: How do I convert a design file into another format with Model Derivative?
-  - id: specifyReferences
-    intent: Specify files a design references
-    question: How do I tell Model Derivative where the files a design references are located?
-  - id: getJobs
-    intent: List graph evaluation jobs
-    question: Which graph evaluation jobs have I queued or running?
-  - id: createJob
-    intent: Queue a graph evaluation job
-    question: How do I queue a graph evaluation job for a Flow Graph Engine graph?
-  - id: getJob
-    intent: Get a graph evaluation job's status
-    question: Has my graph evaluation job finished yet?
-  - id: cancelJob
-    intent: Cancel a graph evaluation job
-    question: How do I cancel a queued or running graph evaluation job?
-  - id: getJobResult
-    intent: Get a completed graph job's output
-    question: Where do I get the output of a graph evaluation job that has finished?
-  phrasing_ops: 7
-  slug: autodesk-jobs-api
 - baseURL: https://developer.api.autodesk.com
   baseurl_source: declared
   conformant_ops: 1
@@ -581,50 +342,6 @@ apis:
     question: Where do I get the public keys to verify JWTs issued by Autodesk?
   phrasing_ops: 1
   slug: autodesk-keys-api
-- baseURL: https://developer.api.autodesk.com
-  baseurl_source: declared
-  description: The Manifest API from Autodesk — 1 operation(s) for manifest.
-  name: Autodesk Manifest API
-  phrasing_intents:
-  - id: getManifest
-    intent: Get a design's translation manifest
-    question: What does the manifest of a translated design contain?
-  - id: deleteManifest
-    intent: Delete a design's manifest and derivatives
-    question: Does deleting a design's manifest also remove its translated derivatives?
-  phrasing_ops: 2
-  slug: autodesk-manifest-api
-- baseURL: https://developer.api.autodesk.com
-  baseurl_source: declared
-  description: The Metadata API from Autodesk — 8 operation(s) for metadata.
-  name: Autodesk Metadata API
-  phrasing_intents:
-  - id: getModelViews
-    intent: List viewable Model Views in a design
-    question: Which Model Views exist in my translated design?
-  - id: getObjectTree
-    intent: Get the object hierarchy of a viewable
-    question: How do I get the object tree for one Model View?
-  - id: getAllProperties
-    intent: List properties of all objects in a viewable
-    question: What properties exist for every object in a Model View?
-  - id: fetchSpecificProperties
-    intent: Query specific properties of objects in a viewable
-    question: How do I query only certain properties of objects in a viewable?
-  - id: getModelderivativeV2DesigndataByUrnMetadataByGuid
-    intent: Get the object tree of a viewable
-    question: How do I get the object hierarchy for a specific viewable GUID?
-  - id: getProperties
-    intent: List all properties of a viewable
-    question: What properties do all objects in a viewable have?
-  - id: queryProperties
-    intent: Query properties of a viewable's objects
-    question: How do I query a viewable's objects for specific properties?
-  - id: getSpecs
-    intent: List parameter data types
-    question: What data types can I use for parameter definitions?
-  phrasing_ops: 11
-  slug: autodesk-metadata-api
 - baseURL: https://developer.api.autodesk.com
   baseurl_source: declared
   description: The Models API from Autodesk — 1 operation(s) for models.
@@ -719,68 +436,6 @@ apis:
   slug: autodesk-processing-api
 - baseURL: https://developer.api.autodesk.com
   baseurl_source: declared
-  description: The Project Users API from Autodesk — 2 operation(s) for project users.
-  name: Autodesk Project Users API
-  phrasing_intents:
-  - id: getProjectUsers
-    intent: List users on a project
-    question: Who are the members of a project and what roles do they hold?
-  - id: assignProjectUser
-    intent: Add a user to a project
-    question: How do I invite a new person to a project?
-  - id: importProjectUsers
-    intent: Bulk add users to a project
-    question: Can I add many users to a project in one request?
-  - id: getProjectUser
-    intent: Get a user on a project
-    question: Is a specific person a member of a project?
-  - id: updateProjectUser
-    intent: Change a user's roles or products on a project
-    question: Can I change the roles a user has on a project?
-  - id: removeProjectUser
-    intent: Remove a user from a project
-    question: How do I take someone off a project?
-  - id: getConstructionAdminV1AccountsByAccountIdProjectsByProjectIdUsers
-    intent: List project users via the v1 accounts path
-    question: Is there a v1 path that lists project users by account and project?
-  - id: addProjectUser
-    intent: Add a user to a project via the v1 accounts path
-    question: Can I add a user to a project through the v1 accounts endpoint?
-  phrasing_ops: 10
-  slug: autodesk-project-users-api
-- baseURL: https://developer.api.autodesk.com
-  baseurl_source: declared
-  description: The Projects API from Autodesk — 5 operation(s) for projects.
-  name: Autodesk Projects API
-  phrasing_intents:
-  - id: getHubProjects
-    intent: List active projects in a hub
-    question: Which active projects exist in a BIM 360 or Forma hub?
-  - id: getProject
-    intent: Get a project in a hub
-    question: How do I look up one project by its ID in a hub?
-  - id: getProjectHub
-    intent: Find the hub a project belongs to
-    question: Which hub contains a given project?
-  - id: getProjectTopFolders
-    intent: List top-level folders in a project
-    question: What top-level folders exist in a project?
-  - id: createStorage
-    intent: Create a storage location for an item
-    question: How do I create a storage location for an item's binary content?
-  - id: getDownload
-    intent: Get details of a generated download
-    question: Where can I download a generated format of an item version?
-  - id: createDownload
-    intent: Generate a downloadable format of a version
-    question: How do I generate a PDF or other format of an item version?
-  - id: getDownloadJob
-    intent: Check a download generation job
-    question: Has the job generating my download finished?
-  phrasing_ops: 14
-  slug: autodesk-projects-api
-- baseURL: https://developer.api.autodesk.com
-  baseurl_source: declared
   description: The Records API from Autodesk — 2 operation(s) for records.
   name: Autodesk Records API
   phrasing_intents:
@@ -796,11 +451,6 @@ apis:
   baseurl_source: declared
   description: The Results API from Autodesk — 1 operation(s) for results.
   name: Autodesk Results API
-  phrasing_intents:
-  - id: getPhotosceneResult
-    intent: Get a download link for a processed Photoscene
-    question: Where do I download the 3D result of a processed Photoscene?
-  phrasing_ops: 1
   slug: autodesk-results-api
 - baseURL: https://developer.api.autodesk.com
   baseurl_source: declared
@@ -863,60 +513,6 @@ apis:
   slug: autodesk-systems-api
 - baseURL: https://developer.api.autodesk.com
   baseurl_source: declared
-  description: The Thumbnails API from Autodesk — 1 operation(s) for thumbnails.
-  name: Autodesk Thumbnails API
-  phrasing_intents:
-  - id: getThumbnail
-    intent: Get a thumbnail of a design
-    question: How do I get a thumbnail image of a 3D model or design?
-  phrasing_ops: 1
-  slug: autodesk-thumbnails-api
-- baseURL: https://developer.api.autodesk.com
-  baseurl_source: declared
-  description: The Token API from Autodesk — 3 operation(s) for token.
-  name: Autodesk Token API
-  phrasing_intents:
-  - id: authorize
-    intent: Start the user authorization flow
-    question: How do I get a user's consent to access their resources?
-  - id: revoke
-    intent: Revoke an access or refresh token
-    question: Can I revoke a refresh token that was issued to my app?
-  - id: get-keys
-    intent: Get the public keys for JWT validation
-    question: Where do I get the public keys to validate JWT signatures?
-  - id: fetch-token
-    intent: Exchange a code or refresh token for an access token
-    question: How do I turn an authorization code into an access token?
-  - id: introspect_token
-    intent: Inspect an access or reference token
-    question: Can I check whether an access token is still valid?
-  - id: get-oidc-spec
-    intent: Get the OpenID Connect discovery document
-    question: Which OpenID Connect endpoints does the authorization server support?
-  - id: logout
-    intent: Sign the user out of the authorization server
-    question: How do I sign a user out of the authorization server?
-  phrasing_ops: 7
-  slug: autodesk-token-api
-- baseURL: https://developer.api.autodesk.com
-  baseurl_source: declared
-  description: The Tokens API from Autodesk — 1 operation(s) for tokens.
-  name: Autodesk Tokens API
-  phrasing_intents:
-  - id: createToken
-    intent: Set a webhook secret token
-    question: How do I verify webhook payloads by setting a secret token?
-  - id: putToken
-    intent: Rotate a webhook secret token
-    question: How do I rotate my webhook secret token?
-  - id: deleteToken
-    intent: Remove a webhook secret token
-    question: How do I remove the secret token from my webhooks?
-  phrasing_ops: 3
-  slug: autodesk-tokens-api
-- baseURL: https://developer.api.autodesk.com
-  baseurl_source: declared
   description: The Twins API from Autodesk — 2 operation(s) for twins.
   name: Autodesk Twins API
   phrasing_intents:
@@ -928,50 +524,6 @@ apis:
     question: How do I see the details of one facility twin?
   phrasing_ops: 2
   slug: autodesk-twins-api
-- baseURL: https://developer.api.autodesk.com
-  baseurl_source: declared
-  description: The Users API from Autodesk — 1 operation(s) for users.
-  name: Autodesk Users API
-  phrasing_intents:
-  - id: get-user-info
-    intent: Get the user profile from the OIDC userinfo endpoint
-    question: How do I get the profile of the user who just signed in through the OIDC userinfo endpoint?
-  - id: getUserProfile
-    intent: Get the authenticated user's profile
-    question: What does the authenticated user's profile contain?
-  phrasing_ops: 2
-  slug: autodesk-users-api
-- baseURL: https://developer.api.autodesk.com
-  baseurl_source: declared
-  description: The Versions API from Autodesk — 3 operation(s) for versions.
-  name: Autodesk Versions API
-  phrasing_intents:
-  - id: getVersion
-    intent: Get a version of an item
-    question: How do I look up the details of one version of an item in a project?
-  - id: patchVersion
-    intent: Rename an item version
-    question: Can I change the name of an existing item version?
-  - id: getVersionItem
-    intent: Get the item behind a version
-    question: Which item does a given version belong to?
-  - id: getVersionRefs
-    intent: List resources a version points to
-    question: Which folders, items or versions point to a given version?
-  - id: getVersionRelationshipsRefs
-    intent: List custom relationships on a version
-    question: What custom relationships exist on a version, like dependencies or xrefs?
-  - id: createVersionRelationshipsRef
-    intent: Link a version to another resource
-    question: How do I create a custom relationship between a version and another folder, item or version?
-  - id: getVersionRelationshipsLinks
-    intent: List external links on a version
-    question: What external links point to a version, like a URL or file?
-  - id: createVersion
-    intent: Create a new version of an item
-    question: How do I create a new version of an item after uploading its file?
-  phrasing_ops: 11
-  slug: autodesk-versions-api
 - baseURL: https://developer.api.autodesk.com
   baseurl_source: declared
   description: The Account Management API from Autodesk — 2 operation(s) for account management.
@@ -1337,7 +889,38 @@ apis:
   slug: autodesk-webhooks-api
 - baseURL: https://developer.api.autodesk.com
   baseurl_source: declared
-  description: The App Bundles API from Autodesk — 5 operation(s) for app bundles.
+  description: The Account Users API from Autodesk, for account users.
+  name: Autodesk Account Users API
+  phrasing_intents:
+  - id: getAccountUsers
+    intent: List users in an account directory
+    question: Who are the users in my account directory?
+  - id: getUsers
+    intent: List users in a BIM 360 account
+    question: Who are the users in my BIM 360 account?
+  - id: createUser
+    intent: Add a user to a BIM 360 account
+    question: How do I add a new user to a BIM 360 account?
+  - id: importUsers
+    intent: Bulk import users into a BIM 360 account
+    question: Can I import many users into a BIM 360 account at once?
+  - id: getUser
+    intent: Get a BIM 360 user's details
+    question: What are the details of one user in my BIM 360 account?
+  - id: patchUserDetails
+    intent: Update a BIM 360 user's status or company
+    question: How do I deactivate a user in my BIM 360 account?
+  - id: searchUsers
+    intent: Search BIM 360 users by name, email or company
+    question: How do I find a BIM 360 user by email address?
+  - id: getUserProducts
+    intent: List products a user has access to
+    question: Which ACC products is a user assigned to in their projects?
+  phrasing_ops: 9
+  slug: autodesk-account-users-api
+- baseURL: https://developer.api.autodesk.com
+  baseurl_source: declared
+  description: The App Bundles API from Autodesk, for app bundles.
   name: Autodesk App Bundles API
   phrasing_intents:
   - id: getAppBundles
@@ -1368,7 +951,421 @@ apis:
   slug: autodesk-app-bundles-api
 - baseURL: https://developer.api.autodesk.com
   baseurl_source: declared
-  description: The Work Items API from Autodesk — 2 operation(s) for work items.
+  description: The Companies API from Autodesk, for companies.
+  name: Autodesk Companies API
+  phrasing_intents:
+  - id: getCompanies
+    intent: List account companies with filtering
+    question: How do I filter my account's companies by trade?
+  - id: createCompany
+    intent: Create a company via the construction admin endpoint
+    question: Is there a construction admin endpoint for creating a company?
+  - id: getCompanies
+    intent: List all partner companies in an account
+    question: Which partner companies are in my BIM 360 account?
+  - id: createCompany
+    intent: Create a partner company
+    question: How do I add a new subcontractor company to my account?
+  - id: importCompanies
+    intent: Bulk import partner companies
+    question: Can I import a batch of subcontractor companies at once?
+  - id: getCompany
+    intent: Get a partner company's details
+    question: What trade and address does a specific company have?
+  - id: patchCompanyDetails
+    intent: Update a partner company's details
+    question: How do I change a company's phone number?
+  - id: patchCompanyImage
+    intent: Upload a company's logo
+    question: How do I upload a company's logo image?
+  phrasing_ops: 10
+  slug: autodesk-companies-api
+- baseURL: https://developer.api.autodesk.com
+  baseurl_source: declared
+  description: The Derivatives API from Autodesk, for derivatives.
+  name: Autodesk Derivatives API
+  phrasing_intents:
+  - id: getDerivativeDownload
+    intent: Download a derivative file
+    question: Can I download a model derivative file directly?
+  - id: headCheckDerivative
+    intent: Check a derivative's size before downloading
+    question: How big is a model derivative before I download it?
+  - id: getDerivativeUrl
+    intent: Get a signed download URL for a derivative
+    question: How do I download a model derivative with a signed URL and cookies?
+  phrasing_ops: 3
+  slug: autodesk-derivatives-api
+- baseURL: https://developer.api.autodesk.com
+  baseurl_source: declared
+  description: The Folders API from Autodesk, for folders.
+  name: Autodesk Folders API
+  phrasing_intents:
+  - id: getFolder
+    intent: Get a folder in a project
+    question: How do I look up a folder's details in a BIM 360 or Forma project?
+  - id: patchFolder
+    intent: Rename, move, hide or unhide a folder
+    question: How do I rename a folder in a project?
+  - id: getFolderContents
+    intent: List items and folders inside a folder
+    question: What is inside a folder in a BIM 360 or Forma project?
+  - id: searchFolder
+    intent: Search a folder and its subfolders for items
+    question: How do I search a folder and all its subfolders for files I can access?
+  - id: createFolder
+    intent: Create a folder in a project
+    question: How do I create a new folder inside a project?
+  - id: getFolderParent
+    intent: Get a folder's parent folder
+    question: Which folder contains a given folder?
+  - id: getFolderRefs
+    intent: List resources with custom relationships to a folder
+    question: Which items, folders or versions are custom-related to a folder?
+  - id: getFolderRelationshipsRefs
+    intent: List custom relationships on a folder
+    question: What custom relationships point to or from a folder?
+  phrasing_ops: 10
+  slug: autodesk-folders-api
+- baseURL: https://developer.api.autodesk.com
+  baseurl_source: declared
+  description: The Groups API from Autodesk, for groups.
+  name: Autodesk Groups API
+  phrasing_intents:
+  - id: getGroups
+    intent: List parameter groups in a collection
+    question: What parameter groups exist in a collection in the parameters API?
+  - id: createGroup
+    intent: Create a parameter group
+    question: How do I create a new parameter group in a collection?
+  - id: getGroups
+    intent: List facility groups (teams)
+    question: Which facility groups or teams can I access?
+  - id: getGroup
+    intent: Get a facility group
+    question: What are the details of one facility group?
+  phrasing_ops: 4
+  slug: autodesk-groups-api
+- baseURL: https://developer.api.autodesk.com
+  baseurl_source: declared
+  description: The Hubs API from Autodesk, for hubs.
+  name: Autodesk Hubs API
+  phrasing_intents:
+  - id: getHubs
+    intent: List hubs I can access
+    question: Which BIM 360, Fusion Team, A360 Personal or Forma hubs can my app access?
+  - id: getHub
+    intent: Get a hub
+    question: How do I look up one hub by its ID?
+  phrasing_ops: 2
+  slug: autodesk-hubs-api
+- baseURL: https://developer.api.autodesk.com
+  baseurl_source: declared
+  description: The Informational API from Autodesk, for informational.
+  name: Autodesk Informational API
+  phrasing_intents:
+  - id: getFormats
+    intent: List supported design file formats
+    question: Which file types can I translate with the Model Derivative API?
+  phrasing_ops: 1
+  slug: autodesk-informational-api
+- baseURL: https://developer.api.autodesk.com
+  baseurl_source: declared
+  description: The Issues API from Autodesk, for issues.
+  name: Autodesk Issues API
+  phrasing_intents:
+  - id: getIssues
+    intent: List quality issues in a BIM 360 container
+    question: How do I list quality issues in a BIM 360 project container?
+  - id: createIssue
+    intent: Record a quality issue in a project
+    question: How do I log a quality issue on a BIM model?
+  - id: getIssue
+    intent: Get a quality issue in a BIM 360 container
+    question: How do I view one quality issue in a BIM 360 container?
+  - id: updateIssue
+    intent: Update a quality issue in a BIM 360 container
+    question: How do I update an existing quality issue in a BIM 360 container?
+  - id: getIssueTypes
+    intent: List issue types and subtypes for a container
+    question: What issue types and subtypes can I use in a BIM 360 container?
+  - id: getIssueComments
+    intent: List comments on a quality issue
+    question: How do I see the comments on a quality issue?
+  - id: createIssueComment
+    intent: Comment on a quality issue
+    question: How do I add a comment to a quality issue?
+  - id: getIssues
+    intent: List issues in a BIM 360 project
+    question: How do I list all issues in a BIM 360 project?
+  phrasing_ops: 11
+  slug: autodesk-issues-api
+- baseURL: https://developer.api.autodesk.com
+  baseurl_source: declared
+  description: The Items API from Autodesk, for items.
+  name: Autodesk Items API
+  phrasing_intents:
+  - id: createItem
+    intent: Create an item from a file
+    question: How do I upload a file and create its first version as an item?
+  - id: getItem
+    intent: Get an item in a project
+    question: How do I look up a document or design file in a BIM 360 or Forma project?
+  - id: patchItem
+    intent: Rename an item
+    question: How do I rename a document or design file in a project?
+  - id: getItemParentFolder
+    intent: Get an item's parent folder
+    question: Which folder contains a given item?
+  - id: getItemRelationshipsRefs
+    intent: List custom relationships on an item
+    question: What custom relationships point to an item?
+  - id: createItemRelationshipsRef
+    intent: Create a custom relationship on an item
+    question: How do I link an item to another resource with a custom relationship?
+  - id: getItemRefs
+    intent: List resources related to an item
+    question: Which items, folders or versions reference a given item?
+  - id: getItemRelationshipsLinks
+    intent: List external links on an item
+    question: What external links are attached to an item?
+  phrasing_ops: 10
+  slug: autodesk-items-api
+- baseURL: https://developer.api.autodesk.com
+  baseurl_source: declared
+  description: The Jobs API from Autodesk, for jobs.
+  name: Autodesk Jobs API
+  phrasing_intents:
+  - id: getJobs
+    intent: List graph evaluation jobs
+    question: Which graph evaluation jobs have I queued or running?
+  - id: createJob
+    intent: Queue a graph evaluation job
+    question: How do I queue a graph evaluation job for a Flow Graph Engine graph?
+  - id: getJob
+    intent: Get a graph evaluation job's status
+    question: Has my graph evaluation job finished yet?
+  - id: cancelJob
+    intent: Cancel a graph evaluation job
+    question: How do I cancel a queued or running graph evaluation job?
+  - id: getJobResult
+    intent: Get a completed graph job's output
+    question: Where do I get the output of a graph evaluation job that has finished?
+  - id: startJob
+    intent: Translate a design to another format
+    question: How do I convert a design file into another format with Model Derivative?
+  - id: specifyReferences
+    intent: Specify files a design references
+    question: How do I tell Model Derivative where the files a design references are located?
+  phrasing_ops: 7
+  slug: autodesk-jobs-api
+- baseURL: https://developer.api.autodesk.com
+  baseurl_source: declared
+  description: The Manifest API from Autodesk, for manifest.
+  name: Autodesk Manifest API
+  phrasing_intents:
+  - id: getManifest
+    intent: Get a design's translation manifest
+    question: What does the manifest of a translated design contain?
+  - id: deleteManifest
+    intent: Delete a design's manifest and derivatives
+    question: Does deleting a design's manifest also remove its translated derivatives?
+  phrasing_ops: 2
+  slug: autodesk-manifest-api
+- baseURL: https://developer.api.autodesk.com
+  baseurl_source: declared
+  description: The Metadata API from Autodesk, for metadata.
+  name: Autodesk Metadata API
+  phrasing_intents:
+  - id: getMetadata
+    intent: List viewable Model Views in a design
+    question: Which Model Views exist in my translated design?
+  - id: getObjectTree
+    intent: Get the object tree of a viewable
+    question: How do I get the object hierarchy for a specific viewable GUID?
+  - id: getProperties
+    intent: List all properties of a viewable
+    question: What properties do all objects in a viewable have?
+  - id: queryProperties
+    intent: Query properties of a viewable's objects
+    question: How do I query a viewable's objects for specific properties?
+  - id: getObjectTree
+    intent: Get the object hierarchy of a viewable
+    question: How do I get the object tree for one Model View?
+  - id: getAllProperties
+    intent: List properties of all objects in a viewable
+    question: What properties exist for every object in a Model View?
+  - id: fetchSpecificProperties
+    intent: Query specific properties of objects in a viewable
+    question: How do I query only certain properties of objects in a viewable?
+  - id: getSpecs
+    intent: List parameter data types
+    question: What data types can I use for parameter definitions?
+  phrasing_ops: 11
+  slug: autodesk-metadata-api
+- baseURL: https://developer.api.autodesk.com
+  baseurl_source: declared
+  description: The Project Users API from Autodesk, for project users.
+  name: Autodesk Project Users API
+  phrasing_intents:
+  - id: getProjectUsers
+    intent: List project users via the v1 accounts path
+    question: Is there a v1 path that lists project users by account and project?
+  - id: addProjectUser
+    intent: Add a user to a project via the v1 accounts path
+    question: Can I add a user to a project through the v1 accounts endpoint?
+  - id: updateProjectUser
+    intent: Update a user on a project via the v1 accounts path
+    question: Can I change a user's roles or products on a project through the v1 accounts path?
+  - id: removeProjectUser
+    intent: Remove a user from a project via the v1 accounts path
+    question: Is there a v1 path to remove a user from a project by account and project?
+  - id: getProjectUsers
+    intent: List users on a project
+    question: Who are the members of a project and what roles do they hold?
+  - id: assignProjectUser
+    intent: Add a user to a project
+    question: How do I invite a new person to a project?
+  - id: importProjectUsers
+    intent: Bulk add users to a project
+    question: Can I add many users to a project in one request?
+  - id: getProjectUser
+    intent: Get a user on a project
+    question: Is a specific person a member of a project?
+  phrasing_ops: 10
+  slug: autodesk-project-users-api
+- baseURL: https://developer.api.autodesk.com
+  baseurl_source: declared
+  description: The Projects API from Autodesk, for projects.
+  name: Autodesk Projects API
+  phrasing_intents:
+  - id: getProjects
+    intent: List projects in an account
+    question: Which projects exist in an account?
+  - id: createProject
+    intent: Create a project in an account
+    question: How do I create a new project in an account?
+  - id: getProject
+    intent: Get a project by account and project ID
+    question: How do I fetch a project using both the account ID and project ID?
+  - id: updateProject
+    intent: Update a project's details
+    question: How do I change a project's name or status?
+  - id: getProject
+    intent: Get a project by ID
+    question: How do I fetch a project by its project ID?
+  - id: createProjectImage
+    intent: Set or update a project's image
+    question: How do I upload a logo or image for a project?
+  - id: getHubProjects
+    intent: List active projects in a hub
+    question: Which active projects exist in a BIM 360 or Forma hub?
+  - id: getProject
+    intent: Get a project in a hub
+    question: How do I look up one project by its ID in a hub?
+  phrasing_ops: 14
+  slug: autodesk-projects-api
+- baseURL: https://developer.api.autodesk.com
+  baseurl_source: declared
+  description: The Thumbnails API from Autodesk, for thumbnails.
+  name: Autodesk Thumbnails API
+  phrasing_intents:
+  - id: getThumbnail
+    intent: Get a thumbnail of a design
+    question: How do I get a thumbnail image of a 3D model or design?
+  phrasing_ops: 1
+  slug: autodesk-thumbnails-api
+- baseURL: https://developer.api.autodesk.com
+  baseurl_source: declared
+  description: The Token API from Autodesk, for token.
+  name: Autodesk Token API
+  phrasing_intents:
+  - id: getToken
+    intent: Exchange a code or refresh token for an access token
+    question: How do I turn an authorization code into an access token?
+  - id: revokeToken
+    intent: Revoke an access or refresh token
+    question: Can I revoke a refresh token that was issued to my app?
+  - id: introspectToken
+    intent: Inspect an access or reference token
+    question: Can I check whether an access token is still valid?
+  - id: authorize
+    intent: Start the user authorization flow
+    question: How do I get a user's consent to access their resources?
+  - id: get-keys
+    intent: Get the public keys for JWT validation
+    question: Where do I get the public keys to validate JWT signatures?
+  - id: get-oidc-spec
+    intent: Get the OpenID Connect discovery document
+    question: Which OpenID Connect endpoints does the authorization server support?
+  - id: logout
+    intent: Sign the user out of the authorization server
+    question: How do I sign a user out of the authorization server?
+  phrasing_ops: 7
+  slug: autodesk-token-api
+- baseURL: https://developer.api.autodesk.com
+  baseurl_source: declared
+  description: The Tokens API from Autodesk, for tokens.
+  name: Autodesk Tokens API
+  phrasing_intents:
+  - id: createToken
+    intent: Rotate a webhook secret token
+    question: How do I rotate my webhook secret token?
+  - id: deleteToken
+    intent: Remove a webhook secret token
+    question: How do I remove the secret token from my webhooks?
+  - id: createToken
+    intent: Set a webhook secret token
+    question: How do I verify webhook payloads by setting a secret token?
+  phrasing_ops: 3
+  slug: autodesk-tokens-api
+- baseURL: https://developer.api.autodesk.com
+  baseurl_source: declared
+  description: The Users API from Autodesk, for users.
+  name: Autodesk Users API
+  phrasing_intents:
+  - id: getUserProfile
+    intent: Get the authenticated user's profile
+    question: What does the authenticated user's profile contain?
+  - id: get-user-info
+    intent: Get the user profile from the OIDC userinfo endpoint
+    question: How do I get the profile of the user who just signed in through the OIDC userinfo endpoint?
+  phrasing_ops: 2
+  slug: autodesk-users-api
+- baseURL: https://developer.api.autodesk.com
+  baseurl_source: declared
+  description: The Versions API from Autodesk, for versions.
+  name: Autodesk Versions API
+  phrasing_intents:
+  - id: getItemVersions
+    intent: List all versions of an item
+    question: How do I see every version of an item in a project?
+  - id: createVersion
+    intent: Create a new version of an item
+    question: How do I create a new version of an item after uploading its file?
+  - id: getVersion
+    intent: Get a version of an item
+    question: How do I look up the details of one version of an item in a project?
+  - id: patchVersion
+    intent: Rename an item version
+    question: Can I change the name of an existing item version?
+  - id: getVersionItem
+    intent: Get the item behind a version
+    question: Which item does a given version belong to?
+  - id: getVersionRefs
+    intent: List resources a version points to
+    question: Which folders, items or versions point to a given version?
+  - id: getVersionRelationshipsRefs
+    intent: List custom relationships on a version
+    question: What custom relationships exist on a version, like dependencies or xrefs?
+  - id: createVersionRelationshipsRef
+    intent: Link a version to another resource
+    question: How do I create a custom relationship between a version and another folder, item or version?
+  phrasing_ops: 11
+  slug: autodesk-versions-api
+- baseURL: https://developer.api.autodesk.com
+  baseurl_source: declared
+  description: The Work Items API from Autodesk, for work items.
   name: Autodesk Work Items API
   phrasing_intents:
   - id: createWorkItem
@@ -3183,7 +3180,7 @@ modified: '2026-11-11'
 name: Autodesk
 nav: Providers
 network: true
-overview: 'Autodesk publishes 21 API contracts, indexed on the [APIs.io](https://apis.io/) network as 91 APIs, including Account Users API, Activities API, Admin API, and 88 more. Tagged areas include Digital Twin, Autodesk, Fortune 1000, 3D Modeling, and Architecture.
+overview: 'Autodesk publishes 21 API contracts, indexed on the [APIs.io](https://apis.io/) network as 91 APIs, including Activities API, Admin API, Authorization API, and 88 more. Tagged areas include Digital Twin, Autodesk, Fortune 1000, 3D Modeling, and Architecture.
 
 
   The Autodesk catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
@@ -3210,7 +3207,7 @@ press:
 - date: ''
   title: Home - ADSK News - Autodesk
   url: https://adsknews.autodesk.com/en/?newsfeed_page=14
-random_paper: 6
+random_paper: 24
 rate_limits:
 - limit_count: 5
   name: Autodesk Authentication Rate Limits
@@ -3270,7 +3267,7 @@ scopes:
   summary_line: 15 scopes · authorizationCode/clientCredentials
 score:
   band: exemplar
-  composite: 76.7
+  composite: 79.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -3285,37 +3282,37 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 69.6
+    base: 71.87
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 76.73
+    uncapped: 78.99
   coverage:
-    artifact_dirs: 49
+    artifact_dirs: 50
     catalog_earned: 89.8
     catalog_earned_first_party: 24.0
     catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.2
   facets:
     access_clarity: 74.5
     contract_governance: 22.0
-    contract_quality: 77.1
-    developer_ergonomics: 74.4
+    contract_quality: 80.1
+    developer_ergonomics: 72.7
     discoverability: 80.0
-    operational_transparency: 76.2
+    operational_transparency: 90.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 76.7
+  previous_composite: 76.8
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 50.0
       total: 72
     mcp: first-party
     skills: derived
@@ -3325,8 +3322,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

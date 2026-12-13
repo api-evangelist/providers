@@ -21,6 +21,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: false
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -44,13 +46,13 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Public API for ICE server configuration and other integration points.
   name: Pop API
   slug: pop-api
-artifact_total: 4
+artifact_total: 3
 common:
 - group: auth
   href: https://artifacts.apis.io/pop/well-known/pop-status-security.txt
@@ -153,26 +155,21 @@ overview: 'Pop is listed with 1 API on the [APIs.io](https://apis.io/) network. 
 
 
   Pop''s developer surface includes changelog, documentation, pricing, support, signup flow, and 13 more developer resources.'
-random_paper: 23
-scopes:
-- name: Pop Scopes
-  scope_count: 0
-  slug: pop-scopes
-  summary_line: OAuth 2.0 · no documented scopes
+random_paper: 27
 score:
   band: emerging
-  composite: 25.9
+  composite: 14.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.26
+      contribution: -1.38
       facet: regulatory
       mean: 15.1
-      score: 23.5
+      score: 5.9
       weight: 0.15
-    base: 24.67
+    base: 15.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 25.93
+    uncapped: 14.13
   coverage:
     artifact_dirs: 23
     catalog_earned: 32.0
@@ -180,12 +177,12 @@ score:
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -11.8
   facets:
-    access_clarity: 46.8
+    access_clarity: 10.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 14.3
+    developer_ergonomics: 4.7
     discoverability: 75.0
     operational_transparency: 38.1
   needs_work:
@@ -203,10 +200,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 5.9
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: verified
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 68.5
-  scored_at: '2026-11-28'
+  score: 71.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 290
   human_in_the_loop: 6
@@ -325,12 +327,17 @@ apis:
   description: Embeddable widgets for your website
   name: Sequenzy Widgets API
   slug: sequenzy-widgets-api
-artifact_total: 180
+artifact_total: 179
 asyncapis:
 - description: ''
   name: Sequenzy Webhooks
   slug: sequenzy-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/sequenzy/capabilities/sequenzy-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/sequenzy-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/sequenzy/plans/sequenzy-plans-pricing.yml
   title: ''
@@ -505,6 +512,82 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/sequenzy-eligibility.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/sequenzy/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/sequenzy/emailcampaignskill
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/sequenzy/emailagentskill
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/sequenzy/emailautomationskill
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/sequenzy/dripcampaignskill
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/sequenzy/newsletterskill
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/sequenzy/emaildeliverabilityskill
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/sequenzy/codexemailskill
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/sequenzy/claudeemailskill
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/sequenzy/emaildesignskill
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/sequenzy/hermesemailskill
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/sequenzy/openclawemailskill
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/sequenzy/emailworkflowskill
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/sequenzy/mcp
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/sequenzy/claudeemailmarketing
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://sequenzy.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://sequenzy.com/.well-known/skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.sequenzy.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.sequenzy.com/.well-known/skills/index.json
 created: '2026-11-02'
 description: Sequenzy provides an AI‑native email marketing platform for SaaS companies, enabling automated onboarding sequences, trial emails, and transactional messages triggered by events such as Stripe payments. The service offers a REST API, CLI, and AI agent integration, allowing developers to create, manage, and send targeted email campaigns without per‑contact pricing. Features include event‑driven automation, revenue attribution, and a dashboard for monitoring email performance.
 finops:
@@ -878,12 +961,12 @@ overview: 'Sequenzy publishes 1 API contract, indexed on the [APIs.io](https://a
   The Sequenzy catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Sequenzy''s developer surface includes changelog, authentication, sandbox, engineering blog, documentation, API reference, getting-started guide, and 31 more developer resources.'
+  Sequenzy''s developer surface includes changelog, authentication, sandbox, engineering blog, documentation, API reference, getting-started guide, and 51 more developer resources.'
 plans:
 - name: Sequenzy Plans Pricing
   plan_count: 1
   slug: sequenzy-plans-pricing
-random_paper: 16
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -897,21 +980,16 @@ rules:
     info: 2
     warn: 15
   slug: sequenzy-rules
-scopes:
-- name: Sequenzy Scopes
-  scope_count: 0
-  slug: sequenzy-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: exemplar
-  composite: 77.6
+  composite: 77.2
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 4.0
+      contribution: 2.64
       facet: regulatory
       mean: 15.1
-      score: 41.8
+      score: 32.7
       weight: 0.15
     - against: peer mean
       contribution: 9.29
@@ -919,22 +997,22 @@ score:
       mean: 7.06
       score: 100.0
       weight: 0.1
-    base: 64.3
+    base: 65.22
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 77.6
+    uncapped: 77.15
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 42
     catalog_earned: 60.5
     catalog_earned_first_party: 8.0
     catalog_gap: 54.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.4
   facets:
     access_clarity: 76.6
     contract_governance: 31.8
     contract_quality: 71.4
-    developer_ergonomics: 71.4
+    developer_ergonomics: 76.0
     discoverability: 83.9
     operational_transparency: 35.7
   previous_composite: 77.6
@@ -952,9 +1030,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 41.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 32.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

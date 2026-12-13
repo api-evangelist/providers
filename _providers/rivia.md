@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 3
 common:
@@ -138,7 +140,7 @@ plans:
 - name: Rivia Plans Pricing
   plan_count: 3
   slug: rivia-plans-pricing
-random_paper: 19
+random_paper: 7
 score:
   band: emerging
   composite: 22.2
@@ -150,9 +152,9 @@ score:
       mean: 12.1
       score: 9.6
       weight: 0.15
-    base: 22.62
+    base: 22.6
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 22.25
+    uncapped: 22.23
   coverage:
     artifact_dirs: 12
     catalog_earned: 39.0
@@ -165,7 +167,7 @@ score:
     access_clarity: 83.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
+    developer_ergonomics: 2.3
     discoverability: 55.4
     operational_transparency: 0.0
   jurisdiction:
@@ -184,8 +186,8 @@ score:
     regime: Health
     regime_id: health
     score: 9.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

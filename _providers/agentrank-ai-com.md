@@ -1,24 +1,28 @@
 ---
 access_model:
   confidence: medium
-  label: Freemium
-  onboarding: unknown
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Open access
+  onboarding: open
   pricing: freemium
-  public: false
+  public: true
   source:
   - plans
   - rate-limits
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.8
-  scored_at: '2026-11-28'
+  score: 7.7
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Public API for AgentRank providing search, lookup, and ranking of MCP servers and tools. Documentation at https://agentrank-ai.com/docs/api.
@@ -128,6 +133,10 @@ common:
   title: ''
   type: Website
   url: https://agentrank-ai.com/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://agentrank-ai.com/.well-known/skills/index.json
 coverage:
   checked: '2026-11-01'
   detail: API documentation is served as HTML with no machine‑readable OpenAPI/AsyncAPI spec.
@@ -151,19 +160,19 @@ network: true
 overview: 'AgentRank is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Rankings, Tools, Marketplace, and Analytics.
 
 
-  AgentRank''s developer surface includes changelog, pricing, documentation, engineering blog, getting-started guide, and 12 more developer resources.'
+  AgentRank''s developer surface includes changelog, pricing, documentation, engineering blog, getting-started guide, and 13 more developer resources.'
 plans:
 - name: AgentRank Plans Pricing
   plan_count: 4
   slug: agentrank-ai-com-plans-pricing
-random_paper: 6
+random_paper: 26
 rate_limits:
 - limit_count: 2
   name: AgentRank Rate Limits
   slug: agentrank-ai-com-rate-limits
 score:
   band: emerging
-  composite: 20.5
+  composite: 21.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -172,22 +181,22 @@ score:
       mean: 15.1
       score: 0.0
       weight: 0.15
-    base: 22.72
+    base: 23.86
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 20.45
+    uncapped: 21.59
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 15
     catalog_earned: 52.0
     catalog_earned_first_party: 20.0
     catalog_gap: 63.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 34.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 23.8
+    developer_ergonomics: 29.5
     discoverability: 68.3
     operational_transparency: 33.3
   needs_work:
@@ -205,13 +214,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/agentrank-ai-com/agentrank-ai-com-2026-12-08T091809.png
 security:
 - kind: domain-security
   name: AgentRank Domain Security

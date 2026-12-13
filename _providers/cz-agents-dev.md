@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 45.5
-  scored_at: '2026-11-28'
+  score: 43.7
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://ares.cz-agents.dev
@@ -53,6 +55,11 @@ apis:
   slug: cz-agents-dev-api
 artifact_total: 15
 common:
+- group: other
+  href: https://artifacts.apis.io/cz-agents-dev/capabilities/cz-agents-dev-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/cz-agents-dev-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/cz-agents-dev/mcp/cz-agents-dev-hosted-mcp.yml
   title: ''
@@ -215,12 +222,12 @@ overview: 'cz-agents-dev is listed with 1 API on the [APIs.io](https://apis.io/)
   The cz-agents-dev catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  cz-agents-dev''s developer surface includes documentation, API reference, pricing, and 22 more developer resources.'
+  cz-agents-dev''s developer surface includes documentation, API reference, pricing, and 23 more developer resources.'
 plans:
 - name: cz-agents-dev Plans Pricing
   plan_count: 7
   slug: cz-agents-dev-plans-pricing
-random_paper: 24
+random_paper: 12
 rate_limits:
 - limit_count: 8
   name: cz-agents-dev Rate Limits
@@ -240,7 +247,7 @@ rules:
   slug: cz-agents-dev-rules
 score:
   band: developing
-  composite: 39.7
+  composite: 39.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -249,22 +256,22 @@ score:
       mean: 15.1
       score: 17.3
       weight: 0.15
-    base: 39.36
+    base: 39.26
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.69
+    uncapped: 39.59
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 26
     catalog_earned: 81.0
     catalog_earned_first_party: 24.0
     catalog_gap: 34.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 61.7
     contract_governance: 19.7
     contract_quality: 26.7
-    developer_ergonomics: 23.1
+    developer_ergonomics: 22.6
     discoverability: 71.7
     operational_transparency: 47.6
   needs_work:
@@ -289,8 +296,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

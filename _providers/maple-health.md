@@ -36,11 +36,10 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 1.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 api_count: 0
 artifact_total: 3
 common:
@@ -152,7 +151,7 @@ overview: 'Maple is profiled on the [APIs.io](https://apis.io/) network. Tagged 
 
 
   Maple''s developer surface includes engineering blog, pricing, support, and 18 more developer resources.'
-random_paper: 6
+random_paper: 26
 score:
   band: emerging
   composite: 23.1
@@ -190,15 +189,14 @@ score:
     regions:
     - north-america
   previous_composite: 23.1
-  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
     score: 19.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: false

@@ -10,18 +10,19 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: documented
     error_semantics: verified
     event_surface_described: false
     idempotency: false
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.2
-  scored_at: '2026-11-28'
+  score: 29.3
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Convert PDF, DOCX, HTML, and URLs to clean markdown via REST endpoints.
@@ -85,7 +87,7 @@ name: AgentMD
 nav: Providers
 network: true
 overview: AgentMD is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Conversion, Markdown, and Agents.
-random_paper: 16
+random_paper: 20
 score:
   band: emerging
   composite: 18.0
@@ -107,7 +109,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 17.97
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 11
     catalog_earned: 30.0
     catalog_earned_first_party: 0.0
     catalog_gap: 85.0
@@ -136,12 +138,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 4.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/getagentmd-com/getagentmd-com-2026-12-08T211937.png
 security:
 - kind: domain-security
   name: AgentMD Domain Security

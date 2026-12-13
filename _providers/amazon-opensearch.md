@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.3
-  scored_at: '2026-11-28'
+  score: 32.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 145
   human_in_the_loop: 4
@@ -56,106 +58,502 @@ apis:
   baseurl_source: declared
   description: The Domain API from Amazon OpenSearch Service API — 2 operation(s) for domain.
   name: Amazon OpenSearch Service API Domain API
+  phrasing_intents:
+  - id: ListDomainNames
+    intent: List OpenSearch domain names
+    question: Which OpenSearch domains do I own in this region?
+  - id: ListDomainsForPackage
+    intent: List domains using a package
+    question: Which OpenSearch domains use a given custom package?
+  - id: ListDomainNames
+    intent: List Elasticsearch domain names
+    question: What Elasticsearch domains exist in my account?
+  - id: ListDomainsForPackage
+    intent: List domains using a package (legacy)
+    question: Which Elasticsearch domains use a particular package?
+  - id: ListPackagesForDomain
+    intent: List packages on a domain
+    question: Which custom packages are attached to an OpenSearch domain?
+  - id: ListPackagesForDomain
+    intent: List packages attached to a domain
+    question: Which software packages are attached to my OpenSearch domain?
+  phrasing_ops: 6
   slug: amazon-opensearch-domain-api
 - baseURL: https://es.amazonaws.com
   baseurl_source: declared
   description: The Es API from Amazon OpenSearch Service API — 34 operation(s) for es.
   name: Amazon OpenSearch Service API Es API
+  phrasing_intents:
+  - id: CancelElasticsearchServiceSoftwareUpdate
+    intent: Cancel a pending Elasticsearch service update
+    question: Can I stop a service software update that's scheduled for my domain?
+  - id: CreateElasticsearchDomain
+    intent: Create an Elasticsearch domain
+    question: How do I create a new Elasticsearch domain?
+  - id: CreateOutboundCrossClusterSearchConnection
+    intent: Create an outbound cross-cluster search connection
+    question: How do I let my domain search indices on another domain?
+  - id: CreateVpcEndpoint
+    intent: Create a managed VPC endpoint
+    question: How do I grant a domain access through a VPC endpoint?
+  - id: ListVpcEndpoints
+    intent: List managed VPC endpoints
+    question: Which VPC endpoints does OpenSearch Service manage in my account?
+  - id: DeleteElasticsearchDomain
+    intent: Delete an Elasticsearch domain
+    question: How do I permanently delete an Elasticsearch domain and its data?
+  - id: DescribeElasticsearchDomain
+    intent: Describe an Elasticsearch domain
+    question: What endpoint and ARN does my Elasticsearch domain have?
+  - id: DeleteElasticsearchServiceRole
+    intent: Delete the Elasticsearch service-linked role
+    question: How do I delete the service-linked role Elasticsearch Service uses for VPC domains?
+  phrasing_ops: 45
   slug: amazon-opensearch-es-api
 - baseURL: https://es.amazonaws.com
   baseurl_source: declared
   description: The Packages API from Amazon OpenSearch Service API — 8 operation(s) for packages.
   name: Amazon OpenSearch Service API Packages API
+  phrasing_intents:
+  - id: AssociatePackage
+    intent: Associate a package with an OpenSearch domain
+    question: How do I attach a custom package to an OpenSearch domain?
+  - id: AssociatePackages
+    intent: Associate several packages with a domain at once
+    question: Can I attach multiple packages to a domain in one call?
+  - id: CreatePackage
+    intent: Create a custom package for OpenSearch domains
+    question: How do I upload a custom package for use with OpenSearch domains?
+  - id: DeletePackage
+    intent: Delete an OpenSearch package
+    question: How do I remove a custom package from OpenSearch Service?
+  - id: DescribePackages
+    intent: List all OpenSearch packages
+    question: Which custom packages are available for OpenSearch domains?
+  - id: DissociatePackage
+    intent: Dissociate a package from an OpenSearch domain
+    question: How do I detach a package from an OpenSearch domain?
+  - id: DissociatePackages
+    intent: Dissociate several packages from a domain at once
+    question: Can I detach multiple packages from an OpenSearch domain in one call?
+  - id: ListPackagesForDomain
+    intent: List packages on an OpenSearch domain
+    question: Which packages are attached to my OpenSearch domain?
+  phrasing_ops: 21
   slug: amazon-opensearch-packages-api
 - baseURL: https://es.amazonaws.com
   baseurl_source: declared
   description: The Tags API from Amazon OpenSearch Service API — 2 operation(s) for tags.
   name: Amazon OpenSearch Service API Tags API
+  phrasing_intents:
+  - id: AddTags
+    intent: Tag an OpenSearch resource
+    question: How do I add tags to an OpenSearch domain?
+  - id: ListTags
+    intent: List tags on an OpenSearch domain
+    question: What tags are attached to my OpenSearch domain?
+  - id: ListTagsForResource
+    intent: List tags on an OpenSearch Serverless resource
+    question: Which tags are on my OpenSearch Serverless collection?
+  - id: AddTags
+    intent: Tag an Elasticsearch domain
+    question: How do I tag an Elasticsearch domain for billing?
+  - id: ListTags
+    intent: List tags on an Elasticsearch domain
+    question: What tags are on my Elasticsearch domain?
+  phrasing_ops: 5
   slug: amazon-opensearch-tags-api
 - baseURL: https://es.amazonaws.com
   baseurl_source: declared
   description: The Tags Removal API from Amazon OpenSearch Service API — 1 operation(s) for tags removal.
   name: Amazon OpenSearch Service API Tags Removal API
+  phrasing_intents:
+  - id: RemoveTags
+    intent: Remove tags from a domain via the 2021 API
+    question: How do I remove tags from an OpenSearch domain using the 2021-01-01 API?
+  - id: RemoveTags
+    intent: Remove tags from an Elasticsearch domain
+    question: How do I remove tags from an Elasticsearch domain with the older 2015 API?
+  phrasing_ops: 2
   slug: amazon-opensearch-tags-removal-api
 - baseURL: https://es.amazonaws.com
   baseurl_source: declared
   description: The Opensearch Capability API from Amazon OpenSearch Service API — 3 operation(s) for opensearch capability.
   name: Amazon OpenSearch Service API Opensearch Capability API
+  phrasing_intents:
+  - id: DeregisterCapability
+    intent: Deregister a capability from an OpenSearch UI app
+    question: How do I remove a capability from an OpenSearch UI application?
+  - id: GetCapability
+    intent: Get a registered capability's status
+    question: Is a particular capability enabled on my OpenSearch UI application?
+  - id: RegisterCapability
+    intent: Register a capability on an OpenSearch UI app
+    question: How do I enable an AI feature on an OpenSearch UI application?
+  phrasing_ops: 3
   slug: amazon-opensearch-capability-api
 - baseURL: https://es.amazonaws.com
   baseurl_source: declared
   description: The Opensearch Config API from Amazon OpenSearch Service API — 2 operation(s) for opensearch config.
   name: Amazon OpenSearch Service API Opensearch Config API
+  phrasing_intents:
+  - id: CancelDomainConfigChange
+    intent: Cancel a pending OpenSearch config change
+    question: How do I undo a configuration change that's still pending on my OpenSearch domain?
+  - id: DescribeDomainConfig
+    intent: Describe an OpenSearch domain's config
+    question: What cluster configuration does my OpenSearch domain currently have?
+  - id: UpdateDomainConfig
+    intent: Update an OpenSearch domain's config
+    question: How do I change the instance type or number of nodes in an OpenSearch domain?
+  - id: CancelDomainConfigChange
+    intent: Cancel a pending legacy Elasticsearch domain config change
+    question: Can I stop a pending configuration change on my Elasticsearch-era domain before it finishes?
+  - id: DescribeElasticsearchDomainConfig
+    intent: Describe an Elasticsearch domain's config
+    question: What cluster configuration does my Elasticsearch domain currently have?
+  - id: UpdateElasticsearchDomainConfig
+    intent: Update an Elasticsearch domain's cluster configuration
+    question: How do I change an Elasticsearch domain's instance type or number of instances?
+  phrasing_ops: 6
   slug: amazon-opensearch-config-api
 - baseURL: https://es.amazonaws.com
   baseurl_source: declared
   description: The Opensearch Index API from Amazon OpenSearch Service API — 2 operation(s) for opensearch index.
   name: Amazon OpenSearch Service API Opensearch Index API
+  phrasing_intents:
+  - id: CreateIndex
+    intent: Create an OpenSearch index with semantic enrichment
+    question: How do I create an OpenSearch index that understands search intent with semantic enrichment?
+  - id: DeleteIndex
+    intent: Delete an OpenSearch index
+    question: How do I permanently remove an OpenSearch index?
+  - id: GetIndex
+    intent: Get an OpenSearch index's schema and settings
+    question: What mappings and settings does an existing OpenSearch index have?
+  - id: UpdateIndex
+    intent: Update an OpenSearch index's mappings
+    question: How do I change the field mappings of an existing OpenSearch index?
+  - id: CreateIndex
+    intent: Create an OpenSearch Serverless index
+    question: How do I create an index in an OpenSearch Serverless collection?
+  - id: GetIndex
+    intent: Get an OpenSearch Serverless index's schema
+    question: What does the schema of an index in my Serverless collection look like?
+  - id: UpdateIndex
+    intent: Update an OpenSearch Serverless index
+    question: How do I add a field to an index in my Serverless collection?
+  - id: DeleteIndex
+    intent: Delete an OpenSearch Serverless index
+    question: How do I delete an index from my Serverless collection?
+  phrasing_ops: 8
   slug: amazon-opensearch-index-api
 - baseURL: https://es.amazonaws.com
   baseurl_source: declared
   description: The Opensearch Operations API from Amazon OpenSearch Service API — 14 operation(s) for opensearch operations.
   name: Amazon OpenSearch Service API Opensearch Operations API
+  phrasing_intents:
+  - id: AcceptInboundConnection
+    intent: Accept an inbound cross-cluster connection
+    question: How do I accept a cross-cluster connection request from another domain?
+  - id: AcceptInboundCrossClusterSearchConnection
+    intent: Accept an inbound cross-cluster search connection
+    question: How do I accept a cross-cluster search connection request?
+  - id: AttachDataSource
+    intent: Attach a data source to an OpenSearch application
+    question: How do I attach an OpenSearch domain as a data source to an application?
+  - id: DescribeDataSourceAttachment
+    intent: Describe a data source attachment
+    question: What is the current status of a data source attachment on my application?
+  - id: DescribeDomainHealth
+    intent: Check domain and node health
+    question: How healthy are the nodes in my OpenSearch domain?
+  - id: DescribeDomainNodes
+    intent: List domain nodes and their states
+    question: Which nodes are in my OpenSearch domain, and what state are they in?
+  - id: DescribeDryRunProgress
+    intent: Check a pre-update dry run analysis
+    question: Is my pre-update dry run analysis finished?
+  - id: DetachDataSource
+    intent: Detach a data source from an application
+    question: How do I remove an OpenSearch domain from an application?
+  phrasing_ops: 29
   slug: amazon-opensearch-operations-api
 - baseURL: https://es.amazonaws.com
   baseurl_source: declared
   description: The Opensearch Access Policy API from Amazon OpenSearch Service API — 5 operation(s) for opensearch access policy.
   name: Amazon OpenSearch Service API Opensearch Access Policy API
+  phrasing_intents:
+  - id: CreateAccessPolicy
+    intent: Create an OpenSearch Serverless data access policy
+    question: How do I limit who can access my OpenSearch Serverless collections?
+  - id: GetAccessPolicy
+    intent: Get an OpenSearch Serverless access policy
+    question: What does a specific data access policy contain?
+  - id: UpdateAccessPolicy
+    intent: Update an OpenSearch Serverless access policy
+    question: How do I change the permissions in an existing data access policy?
+  - id: DeleteAccessPolicy
+    intent: Delete an OpenSearch Serverless access policy
+    question: How do I remove a data access policy from OpenSearch Serverless?
+  - id: ListAccessPolicies
+    intent: List OpenSearch Serverless access policies
+    question: What access policies are defined for my OpenSearch Serverless collections?
+  phrasing_ops: 5
   slug: amazon-opensearch-access-policy-api
 - baseURL: https://es.amazonaws.com
   baseurl_source: declared
   description: The Opensearch Collection API from Amazon OpenSearch Service API — 5 operation(s) for opensearch collection.
   name: Amazon OpenSearch Service API Opensearch Collection API
+  phrasing_intents:
+  - id: BatchGetCollection
+    intent: Look up several OpenSearch Serverless collections
+    question: Can I fetch the endpoints of several OpenSearch Serverless collections at once?
+  - id: CreateCollection
+    intent: Create an OpenSearch Serverless collection
+    question: How do I create a new serverless OpenSearch collection?
+  - id: UpdateCollection
+    intent: Update an OpenSearch Serverless collection
+    question: Can I change the description or encryption of an existing collection?
+  - id: DeleteCollection
+    intent: Delete an OpenSearch Serverless collection
+    question: How do I delete an OpenSearch Serverless collection?
+  - id: ListCollections
+    intent: List OpenSearch Serverless collections
+    question: Which OpenSearch Serverless collections do I have?
+  phrasing_ops: 5
   slug: amazon-opensearch-collection-api
 - baseURL: https://es.amazonaws.com
   baseurl_source: declared
   description: The Opensearch Collection Group API from Amazon OpenSearch Service API — 5 operation(s) for opensearch collection group.
   name: Amazon OpenSearch Service API Opensearch Collection Group API
+  phrasing_intents:
+  - id: BatchGetCollectionGroup
+    intent: Look up several collection groups
+    question: How do I check the capacity limits of a few collection groups at once?
+  - id: CreateCollectionGroup
+    intent: Create a collection group
+    question: How do I create a collection group for my OpenSearch Serverless collections?
+  - id: UpdateCollectionGroup
+    intent: Update a collection group's limits
+    question: How do I raise the capacity limits of an existing collection group?
+  - id: DeleteCollectionGroup
+    intent: Delete an empty collection group
+    question: Can I delete a collection group that still has collections in it?
+  - id: ListCollectionGroups
+    intent: List collection groups
+    question: Which collection groups exist in my OpenSearch Serverless account?
+  phrasing_ops: 5
   slug: amazon-opensearch-collection-group-api
 - baseURL: https://es.amazonaws.com
   baseurl_source: declared
   description: The Opensearch Ingestion Job API from Amazon OpenSearch Service API — 4 operation(s) for opensearch ingestion job.
   name: Amazon OpenSearch Service API Opensearch Ingestion Job API
+  phrasing_intents:
+  - id: CancelIngestionJob
+    intent: Cancel an ingestion job
+    question: How do I stop a bulk ingestion job that is still running?
+  - id: CreateIngestionJob
+    intent: Ingest data from S3 into a serverless index
+    question: How do I load documents from an S3 bucket into an OpenSearch Serverless index?
+  - id: GetIngestionJob
+    intent: Get an ingestion job's status
+    question: Has my ingestion job finished, and what did it process?
+  - id: ListIngestionJobs
+    intent: List ingestion jobs in a collection
+    question: Which ingestion jobs have run in my collection?
+  phrasing_ops: 4
   slug: amazon-opensearch-ingestion-job-api
 - baseURL: https://es.amazonaws.com
   baseurl_source: declared
   description: The Opensearch Ingestion Stream API from Amazon OpenSearch Service API — 4 operation(s) for opensearch ingestion stream.
   name: Amazon OpenSearch Service API Opensearch Ingestion Stream API
+  phrasing_intents:
+  - id: CreateIngestionStream
+    intent: Stream data from S3 into a serverless index
+    question: How do I continuously ingest new S3 objects into an OpenSearch Serverless index?
+  - id: GetIngestionStream
+    intent: Get an ingestion stream's status
+    question: Is my ingestion stream processing new S3 objects?
+  - id: DeleteIngestionStream
+    intent: Delete an ingestion stream
+    question: How do I stop an ingestion stream without deleting the indexed documents?
+  - id: ListIngestionStreams
+    intent: List ingestion streams in a collection
+    question: Which ingestion streams exist in my OpenSearch Serverless collection?
+  phrasing_ops: 4
   slug: amazon-opensearch-ingestion-stream-api
 - baseURL: https://es.amazonaws.com
   baseurl_source: declared
   description: The Opensearch Lifecycle Policy API from Amazon OpenSearch Service API — 5 operation(s) for opensearch lifecycle policy.
   name: Amazon OpenSearch Service API Opensearch Lifecycle Policy API
+  phrasing_intents:
+  - id: BatchGetLifecyclePolicy
+    intent: Look up serverless data lifecycle policies
+    question: How do I fetch several OpenSearch Serverless lifecycle policies at once?
+  - id: CreateLifecyclePolicy
+    intent: Create an OpenSearch Serverless lifecycle policy
+    question: How do I create a data retention policy for OpenSearch Serverless indexes?
+  - id: UpdateLifecyclePolicy
+    intent: Update an OpenSearch Serverless lifecycle policy
+    question: How do I change the retention period of an existing serverless lifecycle policy?
+  - id: DeleteLifecyclePolicy
+    intent: Delete an OpenSearch Serverless lifecycle policy
+    question: How do I delete a data retention policy from OpenSearch Serverless?
+  - id: ListLifecyclePolicies
+    intent: List OpenSearch Serverless lifecycle policies
+    question: Which data retention policies are configured for my OpenSearch Serverless domains?
+  phrasing_ops: 5
   slug: amazon-opensearch-lifecycle-policy-api
 - baseURL: https://es.amazonaws.com
   baseurl_source: declared
   description: The Opensearch Osis API from Amazon OpenSearch Service API — 20 operation(s) for opensearch osis.
   name: Amazon OpenSearch Service API Opensearch Osis API
+  phrasing_intents:
+  - id: CreatePipeline
+    intent: Create an OpenSearch Ingestion pipeline
+    question: How do I create a pipeline for ingesting data into OpenSearch Ingestion?
+  - id: CreatePipelineEndpoint
+    intent: Create a VPC endpoint for a pipeline
+    question: How do I let data from my VPC flow into an OpenSearch Ingestion pipeline?
+  - id: DeletePipeline
+    intent: Delete an OpenSearch Ingestion pipeline
+    question: How do I delete an OpenSearch Ingestion pipeline I no longer need?
+  - id: DeletePipelineEndpoint
+    intent: Delete a pipeline's VPC endpoint
+    question: How do I delete a VPC endpoint from a pipeline?
+  - id: DeleteResourcePolicy
+    intent: Remove a pipeline's resource-based policy
+    question: How do I remove the resource-based policy from a pipeline?
+  - id: GetResourcePolicy
+    intent: Get a pipeline's resource-based policy
+    question: What resource-based policy is attached to my OpenSearch Ingestion pipeline?
+  - id: PutResourcePolicy
+    intent: Attach a resource-based policy to a pipeline
+    question: How do I grant principals permission to use my OpenSearch Ingestion pipeline?
+  - id: GetPipeline
+    intent: Get an OpenSearch Ingestion pipeline
+    question: What capacity and state is my OpenSearch Ingestion pipeline in?
+  phrasing_ops: 22
   slug: amazon-opensearch-osis-api
 - baseURL: https://es.amazonaws.com
   baseurl_source: declared
   description: The Opensearch Replication API from Amazon OpenSearch Service API — 5 operation(s) for opensearch replication.
   name: Amazon OpenSearch Service API Opensearch Replication API
+  phrasing_intents:
+  - id: AddReplicationPeer
+    intent: Replicate a domain to another Region
+    question: How do I set up cross-Region replication for an OpenSearch domain?
+  - id: DescribeDomainReplication
+    intent: Describe a domain's replication arrangement
+    question: Is my domain replicating to another Region, and what state is it in?
+  - id: FailoverReplication
+    intent: Promote a secondary to primary without coordination
+    question: How do I promote a secondary domain to primary when the primary is unreachable?
+  - id: RemoveReplicationPeer
+    intent: Stop replicating a domain to its peer
+    question: How do I stop replicating a domain to its peer without deleting either domain?
+  - id: SwitchoverReplication
+    intent: Promote a secondary to primary with no data loss
+    question: How do I promote a secondary domain to primary without losing writes?
+  phrasing_ops: 5
   slug: amazon-opensearch-replication-api
 - baseURL: https://es.amazonaws.com
   baseurl_source: declared
   description: The Opensearch Security Config API from Amazon OpenSearch Service API — 5 operation(s) for opensearch security config.
   name: Amazon OpenSearch Service API Opensearch Security Config API
+  phrasing_intents:
+  - id: CreateSecurityConfig
+    intent: Create an OpenSearch Serverless security config
+    question: How do I set up SAML federation for an OpenSearch Serverless collection?
+  - id: GetSecurityConfig
+    intent: Get an OpenSearch Serverless security config
+    question: What SAML settings does a particular OpenSearch Serverless security config have?
+  - id: UpdateSecurityConfig
+    intent: Update an OpenSearch Serverless security config
+    question: How do I change the SAML settings of an existing OpenSearch Serverless security config?
+  - id: DeleteSecurityConfig
+    intent: Delete an OpenSearch Serverless security config
+    question: How do I remove a SAML security config from OpenSearch Serverless?
+  - id: ListSecurityConfigs
+    intent: List OpenSearch Serverless security configs
+    question: Which SAML and IAM federation security configs exist for my OpenSearch Serverless collections?
+  phrasing_ops: 5
   slug: amazon-opensearch-security-config-api
 - baseURL: https://es.amazonaws.com
   baseurl_source: declared
   description: The Opensearch Security Policy API from Amazon OpenSearch Service API — 5 operation(s) for opensearch security policy.
   name: Amazon OpenSearch Service API Opensearch Security Policy API
+  phrasing_intents:
+  - id: CreateSecurityPolicy
+    intent: Create an OpenSearch Serverless security policy
+    question: How do I create a security policy for an OpenSearch Serverless collection?
+  - id: GetSecurityPolicy
+    intent: Get an OpenSearch Serverless security policy
+    question: What permissions does a given serverless security policy grant?
+  - id: UpdateSecurityPolicy
+    intent: Update an OpenSearch Serverless security policy
+    question: How do I rotate the policy document on an existing serverless security policy?
+  - id: DeleteSecurityPolicy
+    intent: Delete an OpenSearch Serverless security policy
+    question: How do I remove a security policy from an OpenSearch Serverless collection?
+  - id: ListSecurityPolicies
+    intent: List OpenSearch Serverless security policies
+    question: Which security policies are configured for my OpenSearch Serverless collections?
+  phrasing_ops: 5
   slug: amazon-opensearch-security-policy-api
 - baseURL: https://es.amazonaws.com
   baseurl_source: declared
   description: The Data Source API from Amazon OpenSearch Service API — 2 operation(s) for data source.
   name: Amazon OpenSearch Service API Data Source API
+  phrasing_intents:
+  - id: AddDataSource
+    intent: Add a direct-query data source to a domain
+    question: How do I connect an S3 bucket to my OpenSearch domain?
+  - id: ListDataSources
+    intent: List direct-query data sources for a domain
+    question: Which data sources are connected to my OpenSearch domain?
+  - id: DeleteDataSource
+    intent: Delete a direct-query data source
+    question: How do I disconnect a data source from my domain?
+  - id: GetDataSource
+    intent: Get a direct-query data source
+    question: What type and status is a specific data source?
+  - id: UpdateDataSource
+    intent: Update a direct-query data source
+    question: Can I change the type of an existing data source?
+  phrasing_ops: 5
   slug: amazon-opensearch-data-source-api
 - baseURL: https://es.amazonaws.com
   baseurl_source: declared
   description: The Open Search API from Amazon OpenSearch Service API — 35 operation(s) for open search.
   name: Amazon OpenSearch Service API Open Search API
+  phrasing_intents:
+  - id: AddDirectQueryDataSource
+    intent: Add a direct query data source
+    question: How do I query an external data source directly from OpenSearch?
+  - id: ListDirectQueryDataSources
+    intent: List direct query data sources
+    question: Which external data sources have I configured for direct queries?
+  - id: CancelServiceSoftwareUpdate
+    intent: Cancel a pending service software update
+    question: Can I stop a service software update that's scheduled but not yet applied?
+  - id: CompareDomainConfiguration
+    intent: Compare metadata between two domains
+    question: How do I check that a secondary domain matches its primary in metadata?
+  - id: CreateApplication
+    intent: Create an OpenSearch UI application
+    question: How do I create an OpenSearch application for the user interface?
+  - id: CreateDomain
+    intent: Create an OpenSearch Service domain
+    question: How do I create a new Amazon OpenSearch Service domain?
+  - id: CreateOutboundConnection
+    intent: Create a cross-cluster search connection
+    question: How do I connect a source domain to a destination domain for cross-cluster search?
+  - id: CreateVpcEndpoint
+    intent: Create a VPC endpoint for a domain
+    question: How do I create a VPC endpoint so my domain is accessible from my VPC?
+  phrasing_ops: 44
   slug: amazon-opensearch-open-search-api
 artifact_total: 1123
 collections:
@@ -3743,7 +4141,7 @@ plans:
 - name: Amazon OpenSearch Service API Plans Pricing
   plan_count: 7
   slug: amazon-opensearch-plans-pricing
-random_paper: 13
+random_paper: 19
 rate_limits:
 - limit_count: 5
   name: Amazon OpenSearch Service API Rate Limits
@@ -3786,7 +4184,7 @@ rules:
   slug: amazon-opensearch-spectral-rules
 score:
   band: exemplar
-  composite: 76.2
+  composite: 77.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -3801,22 +4199,22 @@ score:
       mean: 7.06
       score: 38.9
       weight: 0.1
-    base: 69.98
+    base: 71.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 76.19
+    uncapped: 77.83
   coverage:
-    artifact_dirs: 44
+    artifact_dirs: 45
     catalog_earned: 82.0
     catalog_earned_first_party: 12.0
     catalog_gap: 33.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.6
   facets:
     access_clarity: 91.5
     contract_governance: 31.8
-    contract_quality: 80.2
-    developer_ergonomics: 65.5
+    contract_quality: 80.5
+    developer_ergonomics: 73.3
     discoverability: 82.1
     operational_transparency: 50.0
   previous_composite: 76.2
@@ -3826,8 +4224,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 95.5
-      total: 22
+      marker_coverage: 100.0
+      total: 21
     mcp: derived
   regulatory:
     applies: true
@@ -3835,8 +4233,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

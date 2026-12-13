@@ -10,13 +10,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,11 +41,25 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-28'
-api_count: 0
-artifact_total: 3
+  score: 6.3
+  scored_at: '2026-12-12'
+api_count: 1
+apis:
+- description: Programmatic access to AuditBoard (Optro) GRC platform, documentation behind a login-gated ReadMe portal.
+  name: AuditBoard API
+  slug: auditboard-api
+artifact_total: 4
 common:
+- group: design
+  href: https://artifacts.apis.io/auditboard/conformance/auditboard-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/auditboard-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/auditboard/well-known/auditboard-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/auditboard-well-known.yml
 - group: other
   href: https://artifacts.apis.io/auditboard/hosts/auditboard-hosts.yml
   title: ''
@@ -149,73 +165,78 @@ common:
   type: Attestations
   url: compliance/auditboard-compliance.yml
 coverage:
-  checked: '2026-10-20'
-  detail: developer.auditboard.com (ReadMe portal), including /openapi.json and /llms.txt, redirects every request to an Azure AD SAML login at login.microsoftonline.com, so the API reference is visible only to signed-in Optro customers.
+  checked: '2026-12-07'
+  detail: 'Identity guard (roadmap#1203): the record names AuditBoard, but the body the pass wrote describes a different business -- the recorded name ''AuditBoard'' was replaced with ''Optro'', which shares nothing with it'
   evidence:
-  - status: 302
-    url: https://developer.auditboard.com/
-  - status: 302
-    url: https://developer.auditboard.com/openapi.json
-  - status: 200
-    url: https://optro.ai/pricing
-  reason: customer-only-docs
-  state: gated
+  - status: null
+    url: https://optro.ai/
+  reason: domain-reassigned
+  state: none
 created: '2026-07-17'
-description: AuditBoard (rebranded in 2026 as Optro) is an AI-powered GRC (governance, risk, and compliance) SaaS platform used by more than half of the Fortune 500 to run their audit, risk, and compliance programs. Its connected-risk suite spans Controls Management (SOX), OpsAudit (operational/internal audit), RiskOversight (enterprise/operational risk), CrossComply (IT risk and cybersecurity compliance), ESG, RegComply (regulatory compliance), and AI Governance. Optro exposes a developer platform at developer.auditboard.com (a login-gated ReadMe portal) for programmatic access, plus documented integrations with systems such as ServiceNow, Workiva, and Microsoft 365. AuditBoard was surfaced as a Battery Ventures portfolio company and enriched here from its public web surface; the API reference itself sits behind an end-user login, so no public OpenAPI is captured.
+description: Optro (formerly AuditBoard, rebranded in 2026) is an AI-powered GRC (governance, risk, and compliance) SaaS platform used by more than half of the Fortune 500 to run their audit, risk, and compliance programs. Its connected-risk suite spans Controls Management (SOX), OpsAudit (operational/internal audit), RiskOversight (enterprise/operational risk), CrossComply (IT risk and cybersecurity compliance), ESG, RegComply (regulatory compliance), and AI Governance. Optro exposes a developer platform at developer.auditboard.com (a login-gated ReadMe portal) for programmatic access, plus documented integrations with systems such as ServiceNow, Workiva, and Microsoft 365. AuditBoard was surfaced as a Battery Ventures portfolio company and enriched here from its public web surface; the API reference itself sits behind an end-user login, so no public OpenAPI is captured.
 image: https://cdn.sanity.io/images/rmkwjgaf/production-churro/4dc2ef110eb5013e1f3a6ba590de3fdc26471fe1-1200x630.jpg
 layout: provider
 modified: '2026-07-18'
-name: AuditBoard
+name: Optro
 nav: Providers
 network: true
-overview: 'AuditBoard is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, GRC, Governance Risk Compliance, Audit Management, and Risk Management.
+overview: 'Optro is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, GRC, Governance Risk Compliance, Audit Management, and Risk Management.
 
 
-  AuditBoard''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 17 more developer resources.'
+  Optro''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 19 more developer resources.'
 plans:
-- name: AuditBoard Plans Pricing
+- name: Optro Plans Pricing
   plan_count: 0
   slug: auditboard-plans-pricing
-random_paper: 15
+random_paper: 19
 score:
   band: emerging
-  composite: 20.1
+  composite: 24.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -1.17
+      contribution: 0.33
       facet: regulatory
       mean: 15.1
-      score: 7.3
+      score: 17.3
       weight: 0.15
-    base: 21.23
+    base: 24.12
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 20.06
+    uncapped: 24.45
   coverage:
-    artifact_dirs: 12
-    catalog_earned: 27.0
+    artifact_dirs: 14
+    catalog_earned: 32.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 88.0
+    catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 4.3
   facets:
     access_clarity: 34.0
-    contract_governance: 0.0
+    contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 40.5
-    discoverability: 57.1
+    developer_ergonomics: 39.5
+    discoverability: 66.1
     operational_transparency: 4.8
   previous_composite: 20.1
-  provenance: null
+  provenance:
+    conformance: first-party
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    - jurisdiction: US
+      standard: ccpa
+    - jurisdiction: US
+      standard: hipaa
+    jurisdictions_satisfied: 2
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 7.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 17.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
@@ -224,11 +245,11 @@ score:
 screenshot: https://apis.io/screenshots/auditboard/auditboard-2026-07-25T201657.png
 security:
 - kind: domain-security
-  name: AuditBoard Domain Security
+  name: Optro Domain Security
   slug: auditboard-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: AuditBoard Trust Center
+  name: Optro Trust Center
   slug: auditboard-trust-center
   summary_line: SOC 2, ISO 27001, HIPAA, FedRAMP, GDPR, CSA STAR
 slug: auditboard

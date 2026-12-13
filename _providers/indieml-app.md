@@ -16,13 +16,14 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: false
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.7
-  scored_at: '2026-11-28'
+  score: 26.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -62,8 +64,13 @@ apis:
 - description: The Score API from indieml-app — 3 operation(s) for score.
   name: indieml-app Score API
   slug: indieml-app-score-api
-artifact_total: 16
+artifact_total: 15
 common:
+- group: other
+  href: https://artifacts.apis.io/indieml-app/capabilities/indieml-app-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/indieml-app-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/indieml-app/agentic-access/indieml-app-agentic-access.yml
   title: ''
@@ -198,7 +205,7 @@ overview: 'indieml-app publishes 1 API contract, indexed on the [APIs.io](https:
   The indieml-app catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  indieml-app''s developer surface includes authentication, documentation, API reference, pricing, and 17 more developer resources.'
+  indieml-app''s developer surface includes authentication, documentation, API reference, pricing, and 18 more developer resources.'
 plans:
 - name: indieml-app Plans Pricing
   plan_count: 4
@@ -221,21 +228,16 @@ rules:
     info: 1
     warn: 1
   slug: indieml-app-rules
-scopes:
-- name: indieml-app Scopes
-  scope_count: 0
-  slug: indieml-app-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 40.2
+  band: thin
+  composite: 38.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.6
+      contribution: -0.76
       facet: regulatory
       mean: 15.1
-      score: 19.1
+      score: 10.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -243,22 +245,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 40.3
+    base: 40.06
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.2
+    uncapped: 38.59
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 32
     catalog_earned: 64.8
     catalog_earned_first_party: 12.0
     catalog_gap: 50.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.6
   facets:
     access_clarity: 29.8
     contract_governance: 22.0
     contract_quality: 60.8
-    developer_ergonomics: 51.7
+    developer_ergonomics: 50.5
     discoverability: 55.4
     operational_transparency: 4.8
   needs_work:
@@ -283,9 +285,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 10.0
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

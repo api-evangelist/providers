@@ -4,6 +4,6 @@ layout: provider
 name: reserve-requirements
 nav: Providers
 network: true
-random_paper: 19
+random_paper: 25
 slug: reserve-requirements
 ---

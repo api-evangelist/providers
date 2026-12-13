@@ -18,24 +18,26 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: three_quarters
     consent_identity: deployed
     delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: verified
-    markdown_negotiation: true
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 65.7
-  scored_at: '2026-11-28'
+  score: 67.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 125
   human_in_the_loop: 2
@@ -53,7 +55,7 @@ agentic_access:
   operation_count: 226
   slug: apify-agentic-access
   summary_line: 226 operations · 125 acting · 2 human-in-the-loop
-api_count: 1
+api_count: 3
 apis:
 - baseURL: https://api.apify.com/v2
   baseurl_source: declared
@@ -281,7 +283,11 @@ apis:
   description: 'This section describes API endpoints to manage webhooks. Webhooks provide an easy and reliable way to configure the Apify platform to carry out an action (e.g. a HTTP request to another service) when '
   name: Apify Webhooks/Webhooks API
   slug: apify-webhooks-webhooks-api
-artifact_total: 99
+artifact_total: 159
+asyncapis:
+- description: ''
+  name: Apify Webhooks
+  slug: apify-webhooks
 collections:
 - collection_type: postman
   name: Apify Actor Runs API
@@ -320,6 +326,134 @@ collections:
   name: Apify Actor Runs Users API
   slug: open-apify-users-api
 common:
+- group: design
+  href: https://artifacts.apis.io/apify/rules/apify-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/apify-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/apify/rules/apify-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/apify-rules.yml
+- group: design
+  href: https://artifacts.apis.io/apify/rules/apify-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/apify-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/apify/rules/apify-apify-docs-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/apify-apify-docs-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/apify/vocabulary/apify-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/apify-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/apify/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/apify/asyncapi/apify-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/apify-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/apify/data-model/apify-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/apify-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/apify/cli/apify-cli.yml
+  title: ''
+  type: CLI
+  url: cli/apify-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/apify/changelog/apify-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/apify-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/apify/conventions/apify-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/apify-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/apify/conventions/apify-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/apify-conventions.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://docs.apify.com/security/vulnerability-disclosure
+- group: design
+  href: https://artifacts.apis.io/apify/errors/apify-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/apify-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/apify/conformance/apify-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/apify-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/apify/llms/apify-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/apify-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/apify/well-known/apify-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/apify-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/apify/hosts/apify-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/apify-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/apify/integrations/apify-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/apify-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/apify/vendors/apify-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/apify-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/apify/packages/apify-packages.yml
+  title: ''
+  type: Packages
+  url: packages/apify-packages.yml
+- group: auth
+  title: ''
+  type: TrustCenter
+  url: https://trust.apify.com/
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.apify.com/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://apify.com/privacy-policy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://apify.com/ideas/categories/news
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://api.apify.com`
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.apify.com/api
 - group: commercial
   href: https://artifacts.apis.io/apify/plans/apify-plans-pricing.yml
   title: ''
@@ -428,6 +562,86 @@ common:
   title: ''
   type: SpectralRules
   url: https://github.com/apify/apify-docs/blob/316b3fdb2727d974bbc60c6cf479156f7bbebd17/.spectral.yaml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/apify/awesome-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/apify/apify-deepseek-harness-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/apify/mcpc
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/apify/apify-hermes-agent-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/apify/apify-claude-code-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/apify/apify-cursor-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/apify/apify-codex-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/apify/apify-github-copilot-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/apify/apify-grok-build-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/apify/apify-qoder-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/apify/apify-opencode-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/apify/apify-kimi-code-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/apify/apify-devin-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/apify/apify-factory-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/apify/apify-antigravity-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/apify/apify-zcode-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/apify/apify-agent
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/apify/crawlee
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/apify/shepherd
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://apify.com/.well-known/agent-skills/index.json
 created: '2026-03-26'
 description: Apify is a full-stack web scraping and browser automation platform that enables developers to build, run, and scale web scrapers, crawlers, and data extraction tools using a cloud-based infrastructure with built-in proxy management, scheduling, and storage. The platform hosts thousands of ready-made Actors for scraping social media, search engines, maps, e-commerce sites, and more.
 examples:
@@ -470,24 +684,198 @@ finops:
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/apify.png
 json_schemas:
+- name: AccountLimitsResponse
+  property_count: 1
+  slug: apify-account-limits-response
 - name: Actor
   property_count: 5
   slug: apify-actor
+- name: AddRequestResponse
+  property_count: 1
+  slug: apify-add-request-response
+- name: BatchAddResponse
+  property_count: 1
+  slug: apify-batch-add-response
+- name: BatchDeleteResponse
+  property_count: 1
+  slug: apify-batch-delete-response
+- name: BrowserInfoResponse
+  property_count: 6
+  slug: apify-browser-info-response
+- name: BuildResponse
+  property_count: 1
+  slug: apify-build-response
+- name: CreateOrUpdateScheduleRequest
+  property_count: 9
+  slug: apify-create-or-update-schedule-request
+- name: CreateTaskRequest
+  property_count: 8
+  slug: apify-create-task-request
+- name: CreateVersionRequest
+  property_count: 9
+  slug: apify-create-version-request
+- name: CreateWebhookRequest
+  property_count: 11
+  slug: apify-create-webhook-request
+- name: DatasetResponse
+  property_count: 1
+  slug: apify-dataset-response
 - name: Dataset
   property_count: 3
   slug: apify-dataset
+- name: DatasetStatisticsResponse
+  property_count: 1
+  slug: apify-dataset-statistics-response
+- name: DecodeAndVerifyRequest
+  property_count: 1
+  slug: apify-decode-and-verify-request
+- name: DecodeAndVerifyResponse
+  property_count: 1
+  slug: apify-decode-and-verify-response
+- name: EncodeAndSignResponse
+  property_count: 1
+  slug: apify-encode-and-sign-response
+- name: EnvVarRequest
+  property_count: 3
+  slug: apify-env-var-request
+- name: KeyValueStoreResponse
+  property_count: 1
+  slug: apify-key-value-store-response
 - name: KeyValueStore
   property_count: 2
   slug: apify-key-value-store
+- name: ListOfBuildsResponse
+  property_count: 1
+  slug: apify-list-of-builds-response
+- name: ListOfDatasetsResponse
+  property_count: 1
+  slug: apify-list-of-datasets-response
+- name: ListOfEnvVarsResponse
+  property_count: 1
+  slug: apify-list-of-env-vars-response
+- name: ListOfKeyValueStoresResponse
+  property_count: 1
+  slug: apify-list-of-key-value-stores-response
+- name: ListOfKeysResponse
+  property_count: 1
+  slug: apify-list-of-keys-response
+- name: ListOfRequestQueuesResponse
+  property_count: 1
+  slug: apify-list-of-request-queues-response
+- name: ListOfRequestsResponse
+  property_count: 1
+  slug: apify-list-of-requests-response
+- name: ListOfRunsResponse
+  property_count: 1
+  slug: apify-list-of-runs-response
+- name: ListOfSchedulesResponse
+  property_count: 1
+  slug: apify-list-of-schedules-response
+- name: ListOfStoreActorsResponse
+  property_count: 1
+  slug: apify-list-of-store-actors-response
+- name: ListOfVersionsResponse
+  property_count: 1
+  slug: apify-list-of-versions-response
+- name: ListOfWebhookDispatchesResponse
+  property_count: 1
+  slug: apify-list-of-webhook-dispatches-response
+- name: ListOfWebhooksResponse
+  property_count: 1
+  slug: apify-list-of-webhooks-response
+- name: LockedRequestQueueHeadResponse
+  property_count: 1
+  slug: apify-locked-request-queue-head-response
+- name: MonthlyUsageResponse
+  property_count: 1
+  slug: apify-monthly-usage-response
+- name: ProlongRequestLockResponse
+  property_count: 1
+  slug: apify-prolong-request-lock-response
+- name: PutItemsRequest
+  property_count: 0
+  slug: apify-put-items-request
+- name: PutRecordRequest
+  property_count: 0
+  slug: apify-put-record-request
+- name: RecordResponse
+  property_count: 0
+  slug: apify-record-response
+- name: RequestQueueHeadResponse
+  property_count: 1
+  slug: apify-request-queue-head-response
 - name: RequestQueueList
   property_count: 1
   slug: apify-request-queue-list
+- name: RequestQueueResponse
+  property_count: 1
+  slug: apify-request-queue-response
+- name: RequestResponse
+  property_count: 1
+  slug: apify-request-response
+- name: RequestWithoutId
+  property_count: 11
+  slug: apify-request-without-id
+- name: RunListItem
+  property_count: 15
+  slug: apify-run-list-item
+- name: RunResponse
+  property_count: 1
+  slug: apify-run-response
 - name: Run
   property_count: 6
   slug: apify-run
+- name: ScheduleLogResponse
+  property_count: 1
+  slug: apify-schedule-log-response
+- name: ScheduleResponse
+  property_count: 1
+  slug: apify-schedule-response
+- name: Task
+  property_count: 17
+  slug: apify-task
+- name: UnlockRequestsResponse
+  property_count: 1
+  slug: apify-unlock-requests-response
+- name: UpdateDatasetRequest
+  property_count: 2
+  slug: apify-update-dataset-request
+- name: UpdateKeyValueStoreRequest
+  property_count: 2
+  slug: apify-update-key-value-store-request
+- name: UpdateLimitsRequest
+  property_count: 2
+  slug: apify-update-limits-request
+- name: UpdateRequestQueueRequest
+  property_count: 2
+  slug: apify-update-request-queue-request
+- name: UpdateRequestResponse
+  property_count: 1
+  slug: apify-update-request-response
+- name: UpdateTaskRequest
+  property_count: 8
+  slug: apify-update-task-request
+- name: UpdateVersionRequest
+  property_count: 9
+  slug: apify-update-version-request
+- name: UpdateWebhookRequest
+  property_count: 10
+  slug: apify-update-webhook-request
 - name: User
   property_count: 1
   slug: apify-user
+- name: VersionResponse
+  property_count: 1
+  slug: apify-version-response
+- name: WebhookDispatchResponse
+  property_count: 1
+  slug: apify-webhook-dispatch-response
+- name: WebhookResource
+  property_count: 16
+  slug: apify-webhook-resource
+- name: WebhookResponse
+  property_count: 1
+  slug: apify-webhook-response
 json_structures:
 - name: Apify Actor Structure
   property_count: 5
@@ -518,18 +906,18 @@ modified: '2026-05-19'
 name: Apify
 nav: Providers
 network: true
-overview: 'Apify publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 42 APIs, including Actor Runs API, Actors API, Datasets API, and 39 more. Tagged areas include Actors, Browser Automation, Crawling, Data Aggregation, and Data Extraction.
+overview: 'Apify publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 42 APIs, including Actor Runs API, Actors API, Datasets API, and 39 more. Tagged areas include Actors, Browser Automation, Crawling, Data Aggregation, and Data Extraction.
 
 
-  The Apify catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
+  The Apify catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 4 Spectral governance rulesets.
 
 
-  Apify''s developer surface includes authentication, documentation, getting-started guide, pricing, engineering blog, signup flow, academy / training, and 18 more developer resources.'
+  Apify''s developer surface includes CLI, changelog, API reference, authentication, documentation, getting-started guide, pricing, and 65 more developer resources.'
 plans:
 - name: Apify Plans Pricing
   plan_count: 3
   slug: apify-plans-pricing
-random_paper: 17
+random_paper: 5
 rate_limits:
 - limit_count: 5
   name: Apify Rate Limits
@@ -559,6 +947,18 @@ rules:
     warn: 3
   slug: apify-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 113
+  extends:
+  - spectral:oas
+  name: Apify API Rules
+  rule_count: 72
+  severity_counts:
+    error: 43
+    hint: 0
+    info: 4
+    warn: 25
+  slug: apify-rules
+- authorship: generated
   effective_rule_count: 61
   extends:
   - spectral:oas
@@ -571,15 +971,15 @@ rules:
     warn: 14
   slug: apify-spectral-rules
 score:
-  band: developing
-  composite: 48.7
+  band: exemplar
+  composite: 70.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.11
+      contribution: 2.44
       facet: regulatory
       mean: 15.1
-      score: 22.5
+      score: 31.4
       weight: 0.15
     - against: peer mean
       contribution: 2.07
@@ -587,48 +987,50 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 45.52
+    base: 66.14
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.7
+    uncapped: 70.66
   coverage:
-    artifact_dirs: 30
-    catalog_earned: 62.0
-    catalog_earned_first_party: 0.0
-    catalog_gap: 53.0
+    artifact_dirs: 42
+    catalog_earned: 78.5
+    catalog_earned_first_party: 12.0
+    catalog_gap: 36.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 21.3
   facets:
-    access_clarity: 25.5
-    contract_governance: 6.1
-    contract_quality: 67.7
-    developer_ergonomics: 62.4
-    discoverability: 75.0
-    operational_transparency: 21.4
+    access_clarity: 59.6
+    contract_governance: 37.9
+    contract_quality: 76.3
+    developer_ergonomics: 75.0
+    discoverability: 81.7
+    operational_transparency: 57.1
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 48.7
+  previous_composite: 49.4
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
-      derived: 7
-      marker_coverage: 16.3
+      derived: 4
+      marker_coverage: 86.0
       total: 43
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 31.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 27.8

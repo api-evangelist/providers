@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 18.8
-  scored_at: '2026-11-28'
+  score: 21.9
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'Jonathan Arvay API as documented publicly: 4 operations. Contract generated from the documentation by API Evangelist (2026-11-13); not the provider''s own document.'
@@ -153,6 +155,10 @@ common:
   title: ''
   type: TermsOfService
   url: https://jonathanarvay.com/terms/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://jonathanarvay.com/.well-known/agent-skills/index.json
 coverage:
   checked: '2026-11-13'
   detail: OpenAPI spec found at https://api.avatar.jonathanarvay.com/openapi.json but its title "AXIS Foundry API" does not match the provider, so ownership cannot be verified.
@@ -175,12 +181,12 @@ overview: 'Jonathan Arvay is listed with 1 API on the [APIs.io](https://apis.io/
   The Jonathan Arvay catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Jonathan Arvay''s developer surface includes pricing, documentation, and 20 more developer resources.'
+  Jonathan Arvay''s developer surface includes pricing, documentation, and 21 more developer resources.'
 plans:
 - name: Jonathan Arvay Plans Pricing
   plan_count: 2
   slug: jonathanarvay-com-plans-pricing
-random_paper: 20
+random_paper: 26
 rules:
 - authorship: generated
   effective_rule_count: 67
@@ -196,7 +202,7 @@ rules:
   slug: jonathanarvay-com-rules
 score:
   band: thin
-  composite: 26.2
+  composite: 27.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -205,22 +211,22 @@ score:
       mean: 15.1
       score: 22.7
       weight: 0.15
-    base: 25.09
+    base: 26.31
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.23
+    uncapped: 27.45
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 16
     catalog_earned: 45.8
     catalog_earned_first_party: 8.0
     catalog_gap: 69.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.3
   facets:
     access_clarity: 42.6
     contract_governance: 22.0
     contract_quality: 10.7
-    developer_ergonomics: 9.5
+    developer_ergonomics: 15.6
     discoverability: 75.0
     operational_transparency: 14.3
   previous_composite: 26.2
@@ -238,13 +244,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/jonathanarvay-com/jonathanarvay-com-2026-12-08T221959.png
 security:
 - kind: domain-security
   name: Jonathan Arvay Domain Security

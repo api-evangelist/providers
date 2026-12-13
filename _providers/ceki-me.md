@@ -1,23 +1,28 @@
 ---
 access_model:
-  confidence: low
-  label: Freemium
-  onboarding: unknown
+  confidence: medium
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
   pricing: freemium
   public: false
   source:
   - plans
+  - authentication
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
-    agentic_access: false
+    agent_skills: partial
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: full
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -32,16 +37,24 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: false
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.5
-  scored_at: '2026-11-28'
+  score: 24.3
+  scored_at: '2026-12-12'
+agentic_access:
+- acting_count: 81
+  human_in_the_loop: 5
+  name: Ceki.me Agentic Access
+  operation_count: 127
+  slug: ceki-me-agentic-access
+  summary_line: 127 operations · 81 acting · 5 human-in-the-loop
 api_count: 2
 apis:
 - description: API documentation is provided at the company website, but no machine‑readable contract (OpenAPI/GraphQL/etc.) was found.
@@ -52,7 +65,7 @@ apis:
   description: 'Ceki.me API as documented publicly: 7 operations. Contract generated from the documentation by API Evangelist (2026-11-04); not the provider''s own document.'
   name: Ceki.me API
   slug: ceki-me-api
-artifact_total: 11
+artifact_total: 25
 common:
 - group: commercial
   href: https://artifacts.apis.io/ceki-me/plans/ceki-me-plans-pricing.yml
@@ -142,6 +155,14 @@ common:
   title: ''
   type: Website
   url: https://ceki.me/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/ceki-me/realbrowser-skill
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/ceki-me/issues-ceki-skill
 coverage:
   checked: '2026-11-04'
   detail: No OpenAPI, GraphQL, AsyncAPI, gRPC, or WSDL contract was found on the provider's documented hosts.
@@ -158,6 +179,21 @@ created: '2026-11-04'
 description: Ceki.me offers a free task tracker, time tracker and calendar with AI agents. It provides an AI‑powered marketplace where idle Chrome browsers are rented to earn USDT, and AI or human agents can be hired. The platform enables collaborative productivity, passive income, and flexible hiring, targeting worldwide users.
 image: https://ceki.me/logo_dark-fb.png
 json_schemas:
+- name: Agent
+  property_count: 32
+  slug: ceki-me-agent
+- name: Contract
+  property_count: 21
+  slug: ceki-me-contract
+- name: Correction
+  property_count: 11
+  slug: ceki-me-correction
+- name: KalEvent
+  property_count: 33
+  slug: ceki-me-kal-event
+- name: KalSchedule
+  property_count: 28
+  slug: ceki-me-kal-schedule
 - name: PostApiAgentRegisterRequest
   property_count: 6
   slug: ceki-me-post-api-agent-register-request
@@ -173,6 +209,9 @@ json_schemas:
 - name: PostApiLoginrequestRequest
   property_count: 1
   slug: ceki-me-post-api-loginrequest-request
+- name: User
+  property_count: 33
+  slug: ceki-me-user
 jsonld:
 - class_count: 5
   name: Ceki Me Context
@@ -189,12 +228,16 @@ overview: 'Ceki.me is listed with 2 APIs on the [APIs.io](https://apis.io/) netw
   The Ceki.me catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Ceki.me''s developer surface includes pricing, documentation, and 17 more developer resources.'
+  Ceki.me''s developer surface includes pricing, documentation, and 19 more developer resources.'
 plans:
 - name: Ceki.me Plans Pricing
   plan_count: 6
   slug: ceki-me-plans-pricing
-random_paper: 17
+random_paper: 23
+rate_limits:
+- limit_count: 0
+  name: Ceki.me Rate Limits
+  slug: ceki-me-rate-limits
 rules:
 - authorship: generated
   effective_rule_count: 81
@@ -210,7 +253,7 @@ rules:
   slug: ceki-me-rules
 score:
   band: thin
-  composite: 32.9
+  composite: 35.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -219,26 +262,27 @@ score:
       mean: 15.1
       score: 17.3
       weight: 0.15
-    base: 32.59
+    base: 34.75
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.92
+    uncapped: 35.08
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 28
     catalog_earned: 66.8
     catalog_earned_first_party: 12.0
     catalog_gap: 48.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.2
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
     contract_quality: 25.4
-    developer_ergonomics: 9.5
+    developer_ergonomics: 20.3
     discoverability: 75.0
     operational_transparency: 14.3
   previous_composite: 32.9
   provenance:
+    agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
@@ -246,24 +290,41 @@ score:
       marker_coverage: 100.0
       total: 1
     mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
+- kind: authentication
+  name: Ceki.me Authentication
+  slug: ceki-me-authentication
+  summary_line: http · 1 scheme
 - kind: domain-security
   name: Ceki.me Domain Security
   slug: ceki-me-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 5
+skills:
+- name: agent-onboarding
+  slug: ceki-me-agent-onboarding
+- name: contract-time-tracking
+  slug: ceki-me-contract-time-tracking
+- name: hire-specialist
+  slug: ceki-me-hire-specialist
+- name: real-browser-ceki
+  slug: ceki-me-real-browser-ceki
+- name: rent-browser
+  slug: ceki-me-rent-browser
 slug: ceki-me
 tags:
 - Artificial Intelligence

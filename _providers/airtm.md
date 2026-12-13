@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.4
-  scored_at: '2026-11-28'
+  score: 48.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 28
   human_in_the_loop: 1
@@ -61,116 +63,369 @@ apis:
   baseurl_source: contract
   description: '## Overview The Account Status endpoint enables your organization to verify recipient account information before initiating payments. This powerful verification tool helps prevent payment failures, re'
   name: Airtm Account Status API
+  phrasing_intents:
+  - id: AccountStatus_account-status/get-account-status
+    intent: Check a user's account status
+    question: Is a user's account verified and what country is it registered in?
+  phrasing_ops: 1
   slug: airtm-account-status-api
 - baseURL: https://payments.air-pay.io
   baseurl_source: contract
   description: '## Overview Bulk Payments enable your organization to process multiple payouts simultaneously through a single API operation. This powerful feature is designed for businesses that need to send payment'
   name: Airtm Bulk Payments API
+  phrasing_intents:
+  - id: BulkPayments_bulk-payments/new-bulk-payment
+    intent: Send a bulk payment
+    question: How do I send many payouts in one bulk payment?
+  - id: BulkPayments_bulk-payments/get-bulk-payments-history
+    intent: List my bulk payments history
+    question: What bulk payments have I posted over time?
+  - id: BulkPayments_bulk-payments/get-bulk-payments-details
+    intent: Check a bulk payment's status
+    question: Has my bulk payment finished processing?
+  - id: BulkPayments_bulk-payments/get-failed-bulk-payments
+    intent: List failed payments in a bulk payment
+    question: Which individual payouts in my bulk payment failed?
+  - id: BulkPayments_bulk-payments/get-bulk-payments-by-id
+    intent: Check individual payouts in a bulk payment
+    question: Did each payout in my bulk payment succeed?
+  - id: BulkPayments_bulk-payments/cancel-pending-payments-1
+    intent: Cancel pending bulk payouts
+    question: Can I cancel individual pending payouts within a bulk payment?
+  phrasing_ops: 6
   slug: airtm-bulk-payments-api
 - baseURL: https://api.enterprise.airtm.com/v2
   baseurl_source: declared
   description: '# Bulk Payouts Process multiple payouts efficiently in a single batch operation. Ideal for payroll, affiliate payments, or mass distributions. ## Overview Bulk payouts allow you to submit hundreds or '
   name: Airtm Bulk Payouts API
+  phrasing_intents:
+  - id: CreateBulkPayout
+    intent: Send a bulk payout
+    question: How do I send payouts to many recipients at once?
+  - id: ListBulkPayouts
+    intent: List bulk payouts
+    question: Which bulk payouts have I sent?
+  - id: GetBulkPayout
+    intent: Check a bulk payout's status
+    question: Has my bulk payout finished processing?
+  phrasing_ops: 3
   slug: airtm-bulk-payouts-api
 - baseURL: https://api.enterprise.airtm.com/v2
   baseurl_source: declared
   description: '# Deposits The Deposits API provides comprehensive tracking and management of funding transactions for your Airtm Enterprise account. This endpoint enables you to monitor incoming funds, track deposit'
   name: Airtm Deposits API
+  phrasing_intents:
+  - id: ListDeposits
+    intent: List deposits
+    question: Which deposits have I received?
+  - id: GetDeposit
+    intent: Get a deposit
+    question: What are the details of one deposit?
+  phrasing_ops: 2
   slug: airtm-deposits-api
 - baseURL: https://api.enterprise.airtm.com/v2
   baseurl_source: declared
   description: The Embedded Catalog API from Airtm — 1 operation(s) for embedded catalog.
   name: Airtm Embedded Catalog API
+  phrasing_intents:
+  - id: ListCatalog
+    intent: List payment rails for embedded payouts
+    question: Which payout rails are available for embedded payouts in a given country?
+  phrasing_ops: 1
   slug: airtm-embedded-catalog-api
 - baseURL: https://api.enterprise.airtm.com/v2
   baseurl_source: declared
   description: The Embedded Quotes API from Airtm — 1 operation(s) for embedded quotes.
   name: Airtm Embedded Quotes API
+  phrasing_intents:
+  - id: CreateQuote
+    intent: Create an embedded payment quote
+    question: How do I get a quote for a payment my app will send to a receiver?
+  phrasing_ops: 1
   slug: airtm-embedded-quotes-api
 - baseURL: https://api.enterprise.airtm.com/v2
   baseurl_source: declared
   description: The Embedded Receivers API from Airtm — 4 operation(s) for embedded receivers.
   name: Airtm Embedded Receivers API
+  phrasing_intents:
+  - id: CreateReceiver
+    intent: Create an embedded receiver
+    question: How do I create an embedded receiver for a customer?
+  - id: GetReceiverByExternalId
+    intent: Look up an embedded receiver by external ID
+    question: How do I find an embedded receiver using the external ID I gave it?
+  - id: GetReceiverById
+    intent: Look up an embedded receiver by ID
+    question: How do I fetch an embedded receiver when I only have its receiver ID?
+  - id: UpdateReceiver
+    intent: Update an embedded receiver
+    question: How do I change the address or contact details of an existing embedded receiver?
+  - id: AddPaymentRailInstance
+    intent: Add a payment rail to a receiver
+    question: How do I add a bank payout destination to an existing receiver?
+  - id: RemovePaymentRailInstance
+    intent: Remove a payment rail from a receiver
+    question: How do I remove a bank account from a receiver?
+  phrasing_ops: 6
   slug: airtm-embedded-receivers-api
 - baseURL: https://api.enterprise.airtm.com/v2
   baseurl_source: declared
   description: The Embedded Senders API from Airtm — 2 operation(s) for embedded senders.
   name: Airtm Embedded Senders API
+  phrasing_intents:
+  - id: CreateSender
+    intent: Create an embedded sender
+    question: How do I onboard a new sender into the embedded sender flow?
+  - id: GetSenderByExternalId
+    intent: Look up an embedded sender by external ID
+    question: How do I find an embedded sender using the ID my partner system gave it?
+  - id: GetSenderById
+    intent: Look up an embedded sender by ID
+    question: How do I fetch an embedded sender when I have its sender ID?
+  - id: UpdateSenderById
+    intent: Update an embedded sender
+    question: How do I change an embedded sender's enabled funding rails?
+  phrasing_ops: 4
   slug: airtm-embedded-senders-api
 - baseURL: https://api.enterprise.airtm.com/v2
   baseurl_source: declared
   description: The Embedded Transactions API from Airtm — 2 operation(s) for embedded transactions.
   name: Airtm Embedded Transactions API
+  phrasing_intents:
+  - id: ListTransactions
+    intent: List embedded transactions
+    question: Which transactions has my partner sent or received?
+  - id: CreateTransaction
+    intent: Send an embedded payment
+    question: How do I send a payment through an embedded transaction?
+  - id: GetTransactionById
+    intent: Get an embedded transaction
+    question: What are the details of one embedded transaction?
+  phrasing_ops: 3
   slug: airtm-embedded-transactions-api
 - baseURL: https://api.enterprise.airtm.com/v2
   baseurl_source: declared
   description: '# External Bank Account The external bank account API provides the capability to register an external bank account where you can withdraw your funds to.'
   name: Airtm External Bank Account API
+  phrasing_intents:
+  - id: CreateExternalBankAccount
+    intent: Link a US or EUR bank account
+    question: How do I link a US bank account for payouts?
+  - id: ListExternalBankAccounts
+    intent: List external bank accounts
+    question: Which bank accounts are linked to my enterprise?
+  phrasing_ops: 2
   slug: airtm-external-bank-account-api
 - baseURL: https://api.enterprise.airtm.com/v2
   baseurl_source: declared
   description: '# External Crypto Account The external crypto account API provides the capability to register an external crypto account where you can withdraw your funds to.'
   name: Airtm External Crypto Account API
+  phrasing_intents:
+  - id: CreateExternalCryptoAccount
+    intent: Create an external crypto account
+    question: How do I add a crypto wallet as an external account?
+  - id: ListExternalCryptoAccounts
+    intent: List external crypto accounts
+    question: Which external crypto accounts does my enterprise hold?
+  phrasing_ops: 2
   slug: airtm-external-crypto-account-api
 - baseURL: https://api.enterprise.airtm.com/v2
   baseurl_source: declared
   description: '# Account Management The Account Management API provides essential information about your Airtm Enterprise account, including account details, balance information, and configuration settings. This end'
   name: Airtm Me API
+  phrasing_intents:
+  - id: GetMe
+    intent: Get my enterprise details
+    question: Which enterprise account is my API key tied to?
+  - id: GeBalance
+    intent: Get my enterprise balance
+    question: What is my current enterprise balance?
+  phrasing_ops: 2
   slug: airtm-me-api
 - baseURL: https://payments.air-pay.io
   baseurl_source: contract
   description: '## Overview The Operations endpoint serves as the central hub for tracking all transaction-related activities within the Airtm Enterprise ecosystem. This comprehensive endpoint consolidates informatio'
   name: Airtm Operations API
+  phrasing_intents:
+  - id: Operations_operations/list-operations
+    intent: List all operations
+    question: What purchase and payout operations exist in my account?
+  - id: Operations_operations/get-operation-detail
+    intent: Get a single operation
+    question: What are the details of one operation?
+  - id: Operations_operations/get-operation-by-code
+    intent: Look up a payout by its code
+    question: How do I find a payout I created using its code?
+  phrasing_ops: 3
   slug: airtm-operations-api
 - baseURL: https://payments.air-pay.io
   baseurl_source: contract
   description: '## Overview The Partner endpoint provides essential information about your Airtm Enterprise account, including account details, configuration settings, balance information, and operational status. Thi'
   name: Airtm Partner API
+  phrasing_intents:
+  - id: Partner_partner/my-balance
+    intent: Get my partner account balance
+    question: What is my current partner balance?
+  phrasing_ops: 1
   slug: airtm-partner-api
 - baseURL: https://api.enterprise.airtm.com/v2
   baseurl_source: declared
   description: '# Payins The Payins API enables you to collect payments from users worldwide through their Airtm accounts. This is ideal for e-commerce platforms, service providers, and any business that needs to acc'
   name: Airtm Payins API
+  phrasing_intents:
+  - id: CreatePayin
+    intent: Create a payin
+    question: How do I create a payin so a user can pay me?
+  - id: ListPayins
+    intent: List payins
+    question: What payins have been created on my account?
+  - id: GetPayinById
+    intent: Get a payin
+    question: What are the details of a specific payin?
+  - id: CancelPayin
+    intent: Cancel a pending payin
+    question: Can I cancel a payin that hasn't been confirmed yet?
+  - id: GetPayinByCode
+    intent: Get a payin by its code
+    question: How do I find a payin using the code I gave the user?
+  phrasing_ops: 5
   slug: airtm-payins-api
 - baseURL: https://payments.air-pay.io
   baseurl_source: contract
   description: '## Overview The Payouts endpoint enables your organization to send payments to recipients worldwide through the Airtm platform. This powerful endpoint supports both individual and bulk payment process'
   name: Airtm Payments / Payouts API
+  phrasing_intents:
+  - id: Payments_Payouts_payments-payouts/create-payout
+    intent: Create a payout instruction
+    question: How do I set up a payout to a recipient's email without moving money yet?
+  - id: Payments_Payouts_payments-payouts/commit-payout
+    intent: Execute a committed payout
+    question: How do I actually send the money after creating a payout?
+  - id: Payments_Payouts_payments-payouts/one-step-payout
+    intent: Send a payout in one call
+    question: Can I send a payout and commit it in a single API call?
+  - id: Payments_Payouts_payments-payouts/get-payout-event
+    intent: Track a payout's status
+    question: Has a recipient's payout succeeded or failed?
+  - id: Payments_Payouts_payments-payouts/cancel-pending-payments-copy-1
+    intent: Cancel a pending payout
+    question: How do I cancel a payout before the recipient signs up?
+  phrasing_ops: 5
   slug: airtm-payments-payouts-api
 - baseURL: https://api.enterprise.airtm.com/v2
   baseurl_source: declared
   description: '# Payouts Send money to recipients worldwide through their Airtm accounts. Payouts use a secure two-step process to prevent accidental payments. ## How Payouts Work ### Two-Step Process 1. **Create** '
   name: Airtm Payouts API
+  phrasing_intents:
+  - id: CreatePayout
+    intent: Create a payout
+    question: How do I send a payout to a recipient's email?
+  - id: ListPayouts
+    intent: List payouts
+    question: Which payouts have I sent?
+  - id: GetPayout
+    intent: Get a payout
+    question: What is the status of a specific payout?
+  - id: CancelPayout
+    intent: Cancel a pending payout
+    question: How do I cancel a payout that hasn't been committed yet?
+  - id: GetPayoutByCode
+    intent: Get a payout by code
+    question: Can I find a payout using the code I set?
+  - id: GetPayoutEvents
+    intent: List a payout's status events
+    question: What status changes has a payout gone through?
+  - id: CommitPayout
+    intent: Commit a payout
+    question: How do I move the money after creating a payout?
+  phrasing_ops: 7
   slug: airtm-payouts-api
 - baseURL: https://payments.air-pay.io
   baseurl_source: contract
   description: '## Overview The Payins endpoint (also known as Purchases) enables your organization to accept payments from users for products, services, or any other transactions. This endpoint is essential for e-co'
   name: Airtm Purchases / Payins API
+  phrasing_intents:
+  - id: Purchases_Payins_purchases-payins/create-purchase
+    intent: Create a pay-in purchase
+    question: How do I let a user pay me through Airtm?
+  - id: Purchases_Payins_purchases-payins/get-purchase
+    intent: List pay-in purchases
+    question: Which pay-in purchases have I created?
+  phrasing_ops: 2
   slug: airtm-purchases-payins-api
 - baseURL: https://api.enterprise.airtm.com/v2
   baseurl_source: declared
   description: '# Reports Generate detailed financial reports for your Airtm Enterprise account. Reports provide transaction data, audit trails, and downloadable CSV files for accounting and compliance. ## How Report'
   name: Airtm Reports API
+  phrasing_intents:
+  - id: GenerateReport
+    intent: Generate a report for a year and month
+    question: How do I generate a PDF or CSV report for a past month?
+  - id: ListReports
+    intent: List reports
+    question: Which reports have been generated for a given year and month?
+  - id: GetReport
+    intent: Get a report's details
+    question: What is the status of a report I generated?
+  - id: GetReportFile
+    intent: Download a report file
+    question: How do I download the PDF or CSV file of a report?
+  phrasing_ops: 4
   slug: airtm-reports-api
 - baseURL: https://api.enterprise.airtm.com/v2
   baseurl_source: declared
   description: '# Users The Users API provides essential user management capabilities for your Airtm Enterprise integration. This endpoint allows you to verify recipient information, check account status, and ensure '
   name: Airtm Users API
+  phrasing_intents:
+  - id: GetUserByEmail
+    intent: Get a user's account status by email
+    question: Is a particular user's account active?
+  phrasing_ops: 1
   slug: airtm-users-api
 - baseURL: https://api.enterprise.airtm.com/v2
   baseurl_source: declared
   description: Webhooks are how services notify each other of events. At their core they are just a POST request to a pre-determined endpoint. The endpoint can be whatever you want, and you can just add them from th
   name: Airtm Webhooks API
+  phrasing_intents:
+  - id: GetPortalUrl
+    intent: Get the webhook configuration portal URL
+    question: Where do I configure my webhook endpoints?
+  phrasing_ops: 1
   slug: airtm-webhooks-api
 - baseURL: https://api.enterprise.airtm.com/v2
   baseurl_source: declared
   description: '# Withdrawals The withdrawals API provides the capability to withdraw your funds to a previously registered external account (Bank or Crypto)'
   name: Airtm Withdrawals API
+  phrasing_intents:
+  - id: CreateWithdrawal
+    intent: Withdraw funds to a bank or crypto account
+    question: How do I send money from my enterprise account to a bank?
+  - id: ListWithdrawals
+    intent: List withdrawal requests
+    question: Which withdrawal requests have I made?
+  - id: GetWithdrawalById
+    intent: Get a withdrawal request
+    question: What is the status of one withdrawal?
+  phrasing_ops: 3
   slug: airtm-withdrawals-api
 - baseURL: https://api.enterprise.airtm.com/api/connect/v1
   baseurl_source: declared
   description: The API Keys API from Airtm — 3 operation(s) for api keys.
   name: Airtm API Keys API
+  phrasing_intents:
+  - id: CreateApiKey
+    intent: Create an API key
+    question: How do I create a new API key for my account?
+  - id: ListApiKeys
+    intent: List API keys
+    question: Which API keys does my account have?
+  - id: RevokeApiKey
+    intent: Revoke an API key
+    question: How do I revoke an API key that leaked?
+  - id: ToggleAllowedIp
+    intent: Allow or block an IP on an API key
+    question: How do I restrict an API key to a single IP address?
+  phrasing_ops: 4
   slug: airtm-api-keys-api
 artifact_total: 61
 asyncapis:
@@ -470,7 +725,7 @@ overview: 'Airtm publishes 2 API contracts, indexed on the [APIs.io](https://api
 
 
   Airtm''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, changelog, and 37 more developer resources.'
-random_paper: 21
+random_paper: 9
 rate_limits:
 - limit_count: 1
   name: Airtm Rate Limits
@@ -495,7 +750,7 @@ scopes:
   summary_line: 8 scopes · authorizationCode/clientCredentials/refreshToken
 score:
   band: strong
-  composite: 61.1
+  composite: 60.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -510,9 +765,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 58.57
+    base: 58.23
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.11
+    uncapped: 60.77
   coverage:
     artifact_dirs: 38
     catalog_earned: 49.5
@@ -520,12 +775,12 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 46.8
     contract_governance: 31.8
     contract_quality: 66.5
-    developer_ergonomics: 73.2
+    developer_ergonomics: 71.5
     discoverability: 73.2
     operational_transparency: 52.4
   jurisdiction:
@@ -556,8 +811,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 41.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

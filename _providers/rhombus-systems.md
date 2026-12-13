@@ -17,10 +17,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: true
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: three_quarters
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 65.5
-  scored_at: '2026-11-28'
+  score: 66.0
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: wss://ws.rhombussystems.com:8443/websocket
@@ -1827,6 +1829,18 @@ common:
   title: ''
   type: Attestations
   url: compliance/rhombus-systems-compliance.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/rhombussystems/claude-code-plugins
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.rhombus.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://rhombus.com/.well-known/agent-skills/index.json
 created: '2026-08-26'
 description: 'Rhombus Systems is a Sacramento, California enterprise physical-security platform that unifies AI-powered security cameras, door access control, environmental and IoT sensors, audio gateways and TMA Five Diamond alarm monitoring in a single cloud console. The platform is API-first: every feature in the web console, mobile apps and firmware is backed by the same public REST API, which publishes an OpenAPI 3.0 contract of 952 operations across 64 service groups covering cameras and video streaming, access control credentials and doors, lockdown plans, face recognition, license plate and vehicle recognition, scene query, occupancy and reporting, policy alerts, webhooks, partner/MSP org management, and SAML SSO with SCIM provisioning. Rhombus also ships an AsyncAPI 3.0 contract for its STOMP-over-WebSocket change-event stream, an RFC 9727 API catalog, RFC 9728/8414 OAuth discovery, an A2A agent card, an llms.txt family, a Model Context Protocol server, a Go CLI, a React SDK, and
   a published Claude Code skills library.'
@@ -1854,12 +1868,12 @@ overview: 'Rhombus Systems publishes 1 API contract, indexed on the [APIs.io](ht
   The Rhombus Systems catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Rhombus Systems'' developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 40 more developer resources.'
+  Rhombus Systems'' developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 43 more developer resources.'
 plans:
 - name: Rhombus Systems Plans Pricing
   plan_count: 12
   slug: rhombus-systems-plans-pricing
-random_paper: 19
+random_paper: 9
 rate_limits:
 - limit_count: 0
   name: Rhombus Systems Rate Limits
@@ -1878,8 +1892,8 @@ rules:
     warn: 18
   slug: rhombus-systems-rules
 score:
-  band: exemplar
-  composite: 66.9
+  band: strong
+  composite: 63.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1894,9 +1908,9 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 61.62
+    base: 58.38
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 66.88
+    uncapped: 63.65
   coverage:
     artifact_dirs: 38
     catalog_earned: 56.5
@@ -1904,21 +1918,21 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -4.5
   facets:
     access_clarity: 83.0
     contract_governance: 31.8
-    contract_quality: 61.2
-    developer_ergonomics: 59.5
+    contract_quality: 66.1
+    developer_ergonomics: 37.2
     discoverability: 75.0
     operational_transparency: 50.0
-  previous_composite: 66.9
+  previous_composite: 68.1
   provenance:
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 100.0
       total: 64
     mcp: first-party
     skills: first-party
@@ -1928,8 +1942,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

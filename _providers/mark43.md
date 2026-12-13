@@ -37,11 +37,10 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 16.4
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 api_count: 1
 apis:
 - baseURL: https://department.mark43.com/partnerships/api
@@ -257,14 +256,14 @@ modified: '2026-10-06'
 name: Mark43
 nav: Providers
 network: true
-overview: 'Mark43 publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Associated Records API, Attachments API, CAD Configuration API, and 12 more. Tagged areas include Company, Public Safety, Law Enforcement, Records Management, and Computer-Aided Dispatch.
+overview: 'Mark43 publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Associated Records API, Attachments API, CAD Configuration API, and 12 more. Tagged areas include Company, Public Safety, Law Enforcement, Records Management, and Computer-Aided Dispatch.
 
 
   The Mark43 catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Mark43''s developer surface includes engineering blog, documentation, API reference, authentication, and 14 more developer resources.'
-random_paper: 10
+random_paper: 26
 rules:
 - authorship: generated
   effective_rule_count: 88
@@ -280,7 +279,7 @@ rules:
   slug: mark43-rules
 score:
   band: thin
-  composite: 29.4
+  composite: 28.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -295,9 +294,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 27.2
+    base: 26.77
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.35
+    uncapped: 28.93
   coverage:
     artifact_dirs: 20
     catalog_earned: 41.5
@@ -309,11 +308,11 @@ score:
   facets:
     access_clarity: 17.0
     contract_governance: 31.8
-    contract_quality: 14.3
+    contract_quality: 12.6
     developer_ergonomics: 42.3
     discoverability: 73.2
     operational_transparency: 4.8
-  previous_composite: 29.4
+  previous_composite: 28.9
   provenance:
     conformance: first-party
     contracts:
@@ -329,8 +328,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 17.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: true

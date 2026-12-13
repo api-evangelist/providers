@@ -12,6 +12,6 @@ layout: provider
 name: collectlyinc
 nav: Providers
 network: true
-random_paper: 11
+random_paper: 25
 slug: collectlyinc
 ---

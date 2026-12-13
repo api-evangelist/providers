@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 20.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -1292,6 +1294,11 @@ apis:
   slug: lunenburgbudgetproject-org-workbook-figure-api
 artifact_total: 252
 common:
+- group: other
+  href: https://artifacts.apis.io/lunenburgbudgetproject-org/capabilities/lunenburgbudgetproject-org-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/lunenburgbudgetproject-org-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/lunenburgbudgetproject-org/agentic-access/lunenburgbudgetproject-org-agentic-access.yml
   title: ''
@@ -1362,8 +1369,8 @@ overview: 'The Lunenburg Budget Project publishes 1 API contract, indexed on the
   The The Lunenburg Budget Project catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  The Lunenburg Budget Project''s developer surface includes engineering blog and 10 more developer resources.'
-random_paper: 15
+  The Lunenburg Budget Project''s developer surface includes engineering blog and 11 more developer resources.'
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 62
@@ -1388,11 +1395,11 @@ score:
       mean: 18.4
       score: 4.9
       weight: 0.15
-    base: 20.83
+    base: 20.81
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 18.81
+    uncapped: 18.79
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 17
     catalog_earned: 39.5
     catalog_earned_first_party: 0.0
     catalog_gap: 60.5
@@ -1403,7 +1410,7 @@ score:
     access_clarity: 0.0
     contract_governance: 18.2
     contract_quality: 44.0
-    developer_ergonomics: 2.4
+    developer_ergonomics: 2.3
     discoverability: 71.7
     operational_transparency: 0.0
   needs_work:
@@ -1428,13 +1435,14 @@ score:
     regime: Education & Research
     regime_id: education
     score: 4.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
     reason: read_only
+screenshot: https://apis.io/screenshots/lunenburgbudgetproject-org/lunenburgbudgetproject-org-2026-12-08T225540.png
 security:
 - kind: domain-security
   name: The Lunenburg Budget Project Domain Security

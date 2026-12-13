@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.8
-  scored_at: '2026-11-28'
+  score: 25.2
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://tankcar.gbrx.com
@@ -217,7 +219,7 @@ press:
 - date: ''
   title: Greenbrier Cos. (GBX,N) reports earnings for Qtr to Aug 31
   url: https://www.nytimes.com/1994/11/11/business/greenbrier-cos-gbxn-reports-earnings-for-qtr-to-aug-31.html
-random_paper: 1
+random_paper: 3
 rate_limits:
 - limit_count: 0
   name: Greenbrier Companies Rate Limits
@@ -246,9 +248,9 @@ score:
       mean: 15.1
       score: 23.5
       weight: 0.15
-    base: 26.48
+    base: 26.39
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.74
+    uncapped: 27.65
   coverage:
     artifact_dirs: 27
     catalog_earned: 36.5
@@ -260,15 +262,15 @@ score:
   facets:
     access_clarity: 31.9
     contract_governance: 31.8
-    contract_quality: 15.1
-    developer_ergonomics: 30.4
+    contract_quality: 15.3
+    developer_ergonomics: 29.7
     discoverability: 64.3
     operational_transparency: 0.0
   previous_composite: 27.7
   provenance:
     conformance: first-party
     contracts:
-      callable: 72.7
+      callable: 100.0
       derived: 11
       marker_coverage: 100.0
       total: 11
@@ -280,8 +282,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

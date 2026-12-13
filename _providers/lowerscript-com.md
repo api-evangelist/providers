@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: LowerScript provides a free prescription discount card for Florida residents; the documentation is at the Guides page.
@@ -104,7 +106,7 @@ overview: 'LowerScript is listed with 1 API on the [APIs.io](https://apis.io/) n
 
 
   LowerScript''s developer surface includes documentation and 7 more developer resources.'
-random_paper: 18
+random_paper: 10
 score:
   band: minimal
   composite: 7.8
@@ -116,11 +118,11 @@ score:
       mean: 12.1
       score: 3.1
       weight: 0.15
-    base: 9.14
+    base: 9.1
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 7.79
+    uncapped: 7.75
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -131,7 +133,7 @@ score:
     access_clarity: 8.5
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 9.5
+    developer_ergonomics: 9.3
     discoverability: 55.4
     operational_transparency: 0.0
   needs_work:
@@ -148,13 +150,14 @@ score:
     regime: Health
     regime_id: health
     score: 3.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/lowerscript-com/lowerscript-com-2026-12-08T225422.png
 security:
 - kind: domain-security
   name: LowerScript Domain Security

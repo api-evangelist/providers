@@ -4,9 +4,9 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium (free trial) · Self-serve signup
+  label: Paid (free trial) · Self-serve signup
   onboarding: self-serve
-  pricing: freemium
+  pricing: paid
   public: false
   source:
   - plans
@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: true
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 47.3
-  scored_at: '2026-11-28'
+  score: 50.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -79,6 +81,11 @@ apis:
   slug: claw-link-dev-registration-api
 artifact_total: 17
 common:
+- group: other
+  href: https://artifacts.apis.io/claw-link-dev/capabilities/claw-link-dev-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/claw-link-dev-capability-edges.yml
 - group: start
   title: ''
   type: Login
@@ -232,6 +239,10 @@ common:
   title: ''
   type: AIPreferences
   url: ai-preferences/claw-link-dev-ai-preferences.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://claw-link.dev/.well-known/agent-skills/index.json
 created: '2026-11-03'
 description: ClawLink provides a simple way to connect applications to AI agents. Install once and integrate Gmail, Notion, GitHub and over 1,500 apps into OpenClaw or Hermes agents, enabling seamless automation and productivity across platforms. The service focuses on AI-driven workflows, offering a developer-friendly API and extensive documentation to accelerate integration projects.
 finops:
@@ -269,12 +280,12 @@ overview: 'ClawLink publishes 1 API contract, indexed on the [APIs.io](https://a
   The ClawLink catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ClawLink''s developer surface includes getting-started guide, authentication, support, engineering blog, documentation, pricing, and 27 more developer resources.'
+  ClawLink''s developer surface includes getting-started guide, authentication, support, engineering blog, documentation, pricing, and 29 more developer resources.'
 plans:
 - name: ClawLink Plans Pricing
   plan_count: 3
   slug: claw-link-dev-plans-pricing
-random_paper: 14
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 105
@@ -295,7 +306,7 @@ scopes:
   summary_line: 3 scopes · authorizationCode
 score:
   band: strong
-  composite: 60.8
+  composite: 61.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -310,25 +321,25 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 57.45
+    base: 58.51
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 60.75
+    uncapped: 61.81
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 34
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 1.0
   facets:
     access_clarity: 95.7
     contract_governance: 22.0
     contract_quality: 69.3
-    developer_ergonomics: 40.5
+    developer_ergonomics: 45.8
     discoverability: 83.9
     operational_transparency: 14.3
-  previous_composite: 59.5
+  previous_composite: 60.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -344,8 +355,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 41.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

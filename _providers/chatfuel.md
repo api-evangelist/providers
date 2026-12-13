@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 14.4
-  scored_at: '2026-11-28'
+  score: 16.3
+  scored_at: '2026-12-12'
 api_count: 3
 apis:
 - description: The only documented Chatfuel API operation as of 2026-08-13. POST https://panel.chatfuel.com/api/contacts/{automation_id}/whatsapp/ imports a batch of up to 1,000 WhatsApp phone numbers into an automa
@@ -204,6 +206,18 @@ common:
   title: ''
   type: DataLicense
   url: data-license/chatfuel-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/chatfuel-lab/wizard
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/chatfuel-lab/chatfuel-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/chatfuel-lab/cursor-mcp-plugin
 created: '2026-07-17'
 description: 'Chatfuel is a no-code AI-powered chatbot and business-automation platform for conversational commerce across Meta-owned messaging channels — WhatsApp, Instagram, Facebook Messenger, TikTok, and an embeddable website chat widget. An official Meta Business Partner, Chatfuel lets teams build automated flows and Fuely AI agents that qualify leads, answer customer questions, take bookings, run re-engagement campaigns, and hand off to live agents. Its developer surface is deliberately small and has been shrinking: the single documented HTTP operation is a Contacts API on panel.chatfuel.com that imports up to 1,000 WhatsApp numbers into an automation with a Bearer account token. The older Broadcasting API (api.chatfuel.com) and Dashboard API (dashboard.chatfuel.com/api) still respond, but Chatfuel retired their documentation along with the whole docs.chatfuel.com help center during 2026, leaving no reference, no deprecation notice and no redirect. A live GraphQL gateway runs at panel.chatfuel.com/graphql
   with introspection disabled, and a Swagger route on the API host is walled behind Google SSO. Chatfuel publishes no OpenAPI, no AsyncAPI, no first-party SDK and no MCP server.'
@@ -224,7 +238,7 @@ network: true
 overview: 'Chatfuel is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Chatbots, Conversational AI, Messaging, and Marketing Automation.
 
 
-  Chatfuel''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 26 more developer resources.'
+  Chatfuel''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 29 more developer resources.'
 plans:
 - name: Chatfuel Plans Pricing
   plan_count: 17
@@ -232,14 +246,14 @@ plans:
 - name: Chatfuel Price Estimates
   plan_count: 0
   slug: chatfuel-price-estimates
-random_paper: 12
+random_paper: 4
 rate_limits:
 - limit_count: 2
   name: Chatfuel Rate Limits
   slug: chatfuel-rate-limits
 score:
   band: developing
-  composite: 44.0
+  composite: 41.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -248,9 +262,9 @@ score:
       mean: 17.9
       score: 23.5
       weight: 0.15
-    base: 43.16
+    base: 40.44
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.0
+    uncapped: 41.28
   coverage:
     artifact_dirs: 27
     catalog_earned: 63.0
@@ -258,12 +272,12 @@ score:
     catalog_gap: 52.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.7
   facets:
     access_clarity: 83.0
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 57.1
+    developer_ergonomics: 43.5
     discoverability: 80.0
     operational_transparency: 38.1
   previous_composite: 44.0
@@ -280,8 +294,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 23.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -14,10 +14,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 42.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -258,6 +260,11 @@ apis:
   slug: edgechat-ai-year-api
 artifact_total: 96
 common:
+- group: other
+  href: https://artifacts.apis.io/edgechat-ai/capabilities/edgechat-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/edgechat-ai-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/edgechat-ai/agentic-access/edgechat-ai-agentic-access.yml
   title: ''
@@ -359,6 +366,14 @@ common:
   title: ''
   type: Website
   url: https://edgechat.ai/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://edgechat.ai/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.edgechat.ai/.well-known/agent-skills/index.json
 created: '2026-11-06'
 description: EdgeChat enables decentralized, offline‑first communication and AI‑powered knowledge access on any device. Users enjoy private, cross‑platform messaging without relying on the internet, with free forever access to intelligent apps and content.
 image: https://www.edgechat.ai/assets/og-card-apps.png
@@ -530,8 +545,8 @@ overview: 'EdgeChat publishes 1 API contract, indexed on the [APIs.io](https://a
   The EdgeChat catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  EdgeChat''s developer surface includes changelog, API reference, and 19 more developer resources.'
-random_paper: 2
+  EdgeChat''s developer surface includes changelog, API reference, and 22 more developer resources.'
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -547,7 +562,7 @@ rules:
   slug: edgechat-ai-rules
 score:
   band: thin
-  composite: 31.3
+  composite: 31.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -562,22 +577,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 32.92
+    base: 32.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.27
+    uncapped: 31.23
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 22
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 8.5
     contract_governance: 22.0
     contract_quality: 69.1
-    developer_ergonomics: 8.9
+    developer_ergonomics: 8.7
     discoverability: 76.7
     operational_transparency: 14.3
   needs_work:
@@ -603,12 +618,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 8.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/edgechat-ai/edgechat-ai-2026-12-08T203239.png
 security:
 - kind: domain-security
   name: EdgeChat Domain Security

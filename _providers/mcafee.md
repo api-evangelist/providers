@@ -15,16 +15,17 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.9
-  scored_at: '2026-11-28'
+  score: 20.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 28
   human_in_the_loop: 0
@@ -65,11 +67,6 @@ apis:
   slug: mcafee-alarms-api
 - baseURL: https://your-epo-server:8443/remote
   baseurl_source: declared
-  description: Session authentication and management
-  name: McAfee (Trellix) Authentication API
-  slug: mcafee-authentication-api
-- baseURL: https://your-epo-server:8443/remote
-  baseurl_source: declared
   description: Manage incident response cases
   name: McAfee (Trellix) Cases API
   slug: mcafee-cases-api
@@ -88,11 +85,6 @@ apis:
   description: EDR detection events and alerts
   name: McAfee (Trellix) Detections API
   slug: mcafee-detections-api
-- baseURL: https://your-epo-server:8443/remote
-  baseurl_source: declared
-  description: Manage ESM device hierarchy
-  name: McAfee (Trellix) Devices API
-  slug: mcafee-devices-api
 - baseURL: https://your-epo-server:8443/remote
   baseurl_source: declared
   description: Query and retrieve security events
@@ -175,10 +167,20 @@ apis:
   slug: mcafee-watchlists-api
 - baseURL: https://your-tie-server/api
   baseurl_source: declared
+  description: Session authentication and management
+  name: McAfee (Trellix) Authentication API
+  slug: mcafee-authentication-api
+- baseURL: https://your-tie-server/api
+  baseurl_source: declared
+  description: Manage ESM device hierarchy
+  name: McAfee (Trellix) Devices API
+  slug: mcafee-devices-api
+- baseURL: https://your-tie-server/api
+  baseurl_source: declared
   description: Manage web security rule sets
   name: McAfee (Trellix) Rulesets API
   slug: mcafee-rulesets-api
-artifact_total: 105
+artifact_total: 139
 collections:
 - collection_type: open
   name: McAfee ePO Alarms API
@@ -265,6 +267,69 @@ collections:
   name: McAfee Web Gateway API
   slug: open-mcafee-web-gateway
 common:
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.trellix.com/docs/getting-started-with-tacc-9-x-x-using-epo-saas
+- group: design
+  href: https://artifacts.apis.io/mcafee/rules/mcafee-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/mcafee-rules.yml
+- group: design
+  href: https://artifacts.apis.io/mcafee/rules/mcafee-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/mcafee-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/mcafee/vocabulary/mcafee-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/mcafee-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/mcafee/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/mcafee/data-model/mcafee-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/mcafee-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/mcafee/errors/mcafee-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/mcafee-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/mcafee/conformance/mcafee-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/mcafee-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/mcafee/llms/mcafee-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/mcafee-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/mcafee/well-known/mcafee-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/mcafee-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/mcafee/hosts/mcafee-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/mcafee-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/mcafee/vendors/mcafee-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/mcafee-vendors.yml
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://docs.trellix.com/
 - group: commercial
   href: https://artifacts.apis.io/mcafee/plans/mcafee-plans-pricing.yml
   title: ''
@@ -353,7 +418,13 @@ image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/mcafee.png
 json_schemas:
 - name: ApiCommand
   property_count: 3
+  slug: mcafee-api-command
+- name: ApiCommand
+  property_count: 3
   slug: mcafee-apicommand
+- name: ApplianceStatus
+  property_count: 6
+  slug: mcafee-appliance-status
 - name: ApplianceStatus
   property_count: 6
   slug: mcafee-appliancestatus
@@ -362,13 +433,28 @@ json_schemas:
   slug: mcafee-case
 - name: ClientTask
   property_count: 5
+  slug: mcafee-client-task
+- name: ClientTask
+  property_count: 5
   slug: mcafee-clienttask
+- name: CommandResult
+  property_count: 1
+  slug: mcafee-command-result
 - name: CommandResult
   property_count: 1
   slug: mcafee-commandresult
 - name: DataSource
   property_count: 7
+  slug: mcafee-data-source
+- name: DataSource
+  property_count: 7
   slug: mcafee-datasource
+- name: DetectionListResponse
+  property_count: 2
+  slug: mcafee-detection-list-response
+- name: DetectionResponse
+  property_count: 1
+  slug: mcafee-detection-response
 - name: Detection
   property_count: 3
   slug: mcafee-detection
@@ -378,6 +464,12 @@ json_schemas:
 - name: DetectionResponse
   property_count: 1
   slug: mcafee-detectionresponse
+- name: DeviceListResponse
+  property_count: 2
+  slug: mcafee-device-list-response
+- name: DeviceResponse
+  property_count: 1
+  slug: mcafee-device-response
 - name: Device
   property_count: 3
   slug: mcafee-device
@@ -392,13 +484,28 @@ json_schemas:
   slug: mcafee-endpoint
 - name: EsmDevice
   property_count: 6
+  slug: mcafee-esm-device
+- name: EsmDevice
+  property_count: 6
   slug: mcafee-esmdevice
+- name: FilterListDetail
+  property_count: 4
+  slug: mcafee-filter-list-detail
+- name: FilterList
+  property_count: 4
+  slug: mcafee-filter-list
 - name: FilterList
   property_count: 4
   slug: mcafee-filterlist
 - name: FilterListDetail
   property_count: 4
   slug: mcafee-filterlistdetail
+- name: InvestigationListResponse
+  property_count: 2
+  slug: mcafee-investigation-list-response
+- name: InvestigationResponse
+  property_count: 1
+  slug: mcafee-investigation-response
 - name: Investigation
   property_count: 3
   slug: mcafee-investigation
@@ -410,10 +517,19 @@ json_schemas:
   slug: mcafee-investigationresponse
 - name: ListEntry
   property_count: 2
+  slug: mcafee-list-entry
+- name: ListEntry
+  property_count: 2
   slug: mcafee-listentry
 - name: LoginResponse
   property_count: 4
+  slug: mcafee-login-response
+- name: LoginResponse
+  property_count: 4
   slug: mcafee-loginresponse
+- name: PaginationMeta
+  property_count: 3
+  slug: mcafee-pagination-meta
 - name: PaginationMeta
   property_count: 3
   slug: mcafee-paginationmeta
@@ -422,13 +538,25 @@ json_schemas:
   slug: mcafee-policy
 - name: RealTimeSearchResponse
   property_count: 1
+  slug: mcafee-real-time-search-response
+- name: RealTimeSearchResponse
+  property_count: 1
   slug: mcafee-realtimesearchresponse
+- name: RemediationActionResponse
+  property_count: 1
+  slug: mcafee-remediation-action-response
 - name: RemediationActionResponse
   property_count: 1
   slug: mcafee-remediationactionresponse
 - name: Rule
   property_count: 5
   slug: mcafee-rule
+- name: RuleSetDetail
+  property_count: 4
+  slug: mcafee-rule-set-detail
+- name: RuleSet
+  property_count: 4
+  slug: mcafee-rule-set
 - name: RuleSet
   property_count: 4
   slug: mcafee-ruleset
@@ -437,13 +565,25 @@ json_schemas:
   slug: mcafee-rulesetdetail
 - name: SavedQuery
   property_count: 5
+  slug: mcafee-saved-query
+- name: SavedQuery
+  property_count: 5
   slug: mcafee-savedquery
+- name: ServerTask
+  property_count: 5
+  slug: mcafee-server-task
 - name: ServerTask
   property_count: 5
   slug: mcafee-servertask
 - name: SoftwarePackage
   property_count: 4
+  slug: mcafee-software-package
+- name: SoftwarePackage
+  property_count: 4
   slug: mcafee-softwarepackage
+- name: SystemGroup
+  property_count: 3
+  slug: mcafee-system-group
 - name: System
   property_count: 12
   slug: mcafee-system
@@ -453,6 +593,12 @@ json_schemas:
 - name: McAfee Threat Event
   property_count: 24
   slug: mcafee-threat-event
+- name: ThreatListResponse
+  property_count: 2
+  slug: mcafee-threat-list-response
+- name: ThreatResponse
+  property_count: 1
+  slug: mcafee-threat-response
 - name: Threat
   property_count: 3
   slug: mcafee-threat
@@ -467,10 +613,19 @@ json_schemas:
   slug: mcafee-threatresponse
 - name: TokenResponse
   property_count: 4
+  slug: mcafee-token-response
+- name: TokenResponse
+  property_count: 4
   slug: mcafee-tokenresponse
 - name: TrafficStatistics
   property_count: 6
+  slug: mcafee-traffic-statistics
+- name: TrafficStatistics
+  property_count: 6
   slug: mcafee-trafficstatistics
+- name: TriggeredAlarm
+  property_count: 10
+  slug: mcafee-triggered-alarm
 - name: TriggeredAlarm
   property_count: 10
   slug: mcafee-triggeredalarm
@@ -491,18 +646,18 @@ modified: '2026-05-19'
 name: McAfee (Trellix)
 nav: Providers
 network: true
-overview: 'McAfee (Trellix) publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including Alarms API, Authentication API, Cases API, and 23 more. Tagged areas include Antivirus, Cybersecurity, Endpoint Security, Security, and Threat Intelligence.
+overview: 'McAfee (Trellix) publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including Alarms API, Cases API, Core API, and 23 more. Tagged areas include Antivirus, Cybersecurity, Endpoint Security, Security, and Threat Intelligence.
 
 
-  The McAfee (Trellix) catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The McAfee (Trellix) catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  McAfee (Trellix)''s developer surface includes authentication, support, and 14 more developer resources.'
+  McAfee (Trellix)''s developer surface includes getting-started guide, documentation, authentication, support, and 25 more developer resources.'
 plans:
 - name: McAfee (Trellix) Plans Pricing
   plan_count: 1
   slug: mcafee-plans-pricing
-random_paper: 11
+random_paper: 21
 rate_limits:
 - limit_count: 2
   name: McAfee (Trellix) Rate Limits
@@ -519,9 +674,21 @@ rules:
     info: 2
     warn: 3
   slug: mcafee-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 108
+  extends:
+  - spectral:oas
+  name: McAfee (Trellix) API Rules
+  rule_count: 67
+  severity_counts:
+    error: 58
+    hint: 0
+    info: 2
+    warn: 7
+  slug: mcafee-rules
 score:
-  band: thin
-  composite: 36.4
+  band: developing
+  composite: 40.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -536,40 +703,43 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 36.63
+    base: 40.86
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.45
+    uncapped: 40.68
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 55.3
+    artifact_dirs: 30
+    catalog_earned: 70.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 59.8
+    catalog_gap: 45.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 4.3
   facets:
     access_clarity: 21.3
-    contract_governance: 9.8
-    contract_quality: 60.8
-    developer_ergonomics: 38.1
-    discoverability: 71.4
+    contract_governance: 31.8
+    contract_quality: 67.3
+    developer_ergonomics: 34.3
+    discoverability: 78.6
     operational_transparency: 9.5
   previous_composite: 36.4
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 24
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -584,6 +754,14 @@ security:
   name: McAfee (Trellix) Domain Security
   slug: mcafee-domain-security
   summary_line: TLSv1.3 · DMARC
+skill_count: 3
+skills:
+- name: mcafee-acknowledge-and-delete-alarms
+  slug: mcafee-acknowledge-and-delete-alarms
+- name: mcafee-cases-workflow
+  slug: mcafee-cases-workflow
+- name: mcafee-device-retrieval
+  slug: mcafee-device-retrieval
 slug: mcafee
 tags:
 - Antivirus

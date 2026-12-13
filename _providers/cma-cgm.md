@@ -10,13 +10,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,17 +32,18 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
-    spec_presence: false
+    spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-28'
-api_count: 6
+  score: 12.7
+  scored_at: '2026-12-12'
+api_count: 7
 apis:
 - description: Public and private REST API exposing CMA CGM, ANL, APL, CNC, and Containerships shipment events aligned with the DCSA Track & Trace v2.2.0 OpenAPI specification (`/operation/trackandtrace/v1`). Two op
   name: CMA CGM Track and Trace API
@@ -61,8 +63,41 @@ apis:
 - description: CEVA Logistics — the CMA CGM Group contract logistics, freight forwarding, and ground transportation subsidiary — exposes a separate shipment tracking REST API through developer.cevalogistics.com. The
   name: CEVA Logistics Tracking API
   slug: ceva-logistics-tracking-api
-artifact_total: 30
+- description: CMA CGM API as documented publicly. Contract generated from the documentation by API Evangelist (2026-12-08); not the provider's own document.
+  name: CMA CGM API
+  slug: cma-cgm-api
+artifact_total: 32
 common:
+- group: design
+  href: https://artifacts.apis.io/cma-cgm/rules/cma-cgm-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/cma-cgm-rules.yml
+- group: design
+  href: https://artifacts.apis.io/cma-cgm/vocabulary/cma-cgm-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/cma-cgm-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/cma-cgm/conformance/cma-cgm-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/cma-cgm-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/cma-cgm/hosts/cma-cgm-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/cma-cgm-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/cma-cgm/integrations/cma-cgm-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/cma-cgm-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/cma-cgm/vendors/cma-cgm-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/cma-cgm-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/cma-cgm/security/cma-cgm-domain-security.yml
   title: ''
@@ -126,10 +161,6 @@ common:
   url: https://www.cmacgm-group.com/en/sustainability-and-innovation
 - group: other
   title: ''
-  type: Innovation
-  url: https://www.cmacgm-group.com/en/innovation/digital-startup%20support
-- group: other
-  title: ''
   type: ZEBOX
   url: https://www.ze-box.io/
 - group: company
@@ -184,10 +215,6 @@ common:
   title: ''
   type: Twitter
   url: https://twitter.com/cmacgm
-- group: learn
-  title: ''
-  type: YouTube
-  url: https://www.youtube.com/user/cmacgmtv
 created: '2026-05-25'
 description: CMA CGM is a Marseille-headquartered French container shipping, logistics, and port operator and the third-largest ocean carrier in the world. Founded in 1978 by Jacques Saadé and led today by Chairman & CEO Rodolphe Saadé, the CMA CGM Group operates a fleet of 593 vessels with 4.5 million TEU of capacity calling 420 ports across 160 countries on 257 maritime services. The group includes maritime brands ANL, APL, CNC Line, Containerships, Comanav, and Mercosul Line; terminal operator CMA Terminals and Terminal Link; the CEVA Logistics contract logistics and freight forwarding business (acquired 2019); CMA CGM Air Cargo; Brittany Ferries and La Méridionale passenger ferries; and the CMA Média portfolio (La Provence, La Tribune, BFM-RMC, Brut). Through api-portal.cma-cgm.com the group exposes a DCSA-aligned REST API surface — Track and Trace v1 (DCSA v2.2.0), Schedules, Booking Request, Quotation, and Invoice — plus a parallel EDI catalog (EDIFACT IFTSAI, IFTMBF, IFTSTA, INVOIC)
   and group-level digital initiatives including ZEBOX (startup accelerator), Traxens-based IoT smart containers, and a strategic AI partnership with Mistral.
@@ -221,38 +248,54 @@ modified: '2026-05-25'
 name: CMA CGM
 nav: Providers
 network: true
-overview: 'CMA CGM is listed with 6 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Shipping, Container Shipping, Maritime, Logistics, and Freight.
+overview: 'CMA CGM is listed with 7 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Shipping, Container Shipping, Maritime, Logistics, and Freight.
 
 
-  CMA CGM''s developer surface includes developer portal, getting-started guide, release notes, support, YouTube channel, and 26 more developer resources.'
-random_paper: 11
+  The CMA CGM catalog on APIs.io includes 1 Spectral governance ruleset.
+
+
+  CMA CGM''s developer surface includes developer portal, getting-started guide, release notes, support, and 31 more developer resources.'
+random_paper: 17
+rules:
+- authorship: generated
+  effective_rule_count: 61
+  extends:
+  - spectral:oas
+  name: CMA CGM API Rules
+  rule_count: 20
+  severity_counts:
+    error: 18
+    hint: 0
+    info: 1
+    warn: 1
+  slug: cma-cgm-rules
 score:
   band: emerging
-  composite: 13.0
+  composite: 19.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -2.26
+      contribution: -1.53
       facet: regulatory
       mean: 15.1
-      score: 0.0
+      score: 4.9
       weight: 0.15
-    base: 15.3
+    base: 20.52
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 13.04
+    uncapped: 18.99
   coverage:
-    artifact_dirs: 5
-    catalog_earned: 35.0
+    artifact_dirs: 16
+    catalog_earned: 40.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 80.0
+    catalog_gap: 74.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 6.0
   facets:
     access_clarity: 10.6
-    contract_governance: 0.0
-    contract_quality: 0.0
-    developer_ergonomics: 21.4
+    contract_governance: 22.0
+    contract_quality: 10.7
+    developer_ergonomics: 20.9
     discoverability: 64.3
     operational_transparency: 19.0
   jurisdiction:
@@ -264,16 +307,23 @@ score:
     - europe
     - france-iberia
   previous_composite: 13.0
-  provenance: null
+  provenance:
+    conformance: derived
+    contracts:
+      callable: 0.0
+      derived: 1
+      marker_coverage: 100.0
+      total: 1
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 4.9
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

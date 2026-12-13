@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 4.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Free JSON API and MCP server for Singapore company data as described on the provider's API page.
@@ -101,7 +103,7 @@ name: GetZeroslide
 nav: Providers
 network: true
 overview: GetZeroslide is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Registry, Singapore, and Business Data.
-random_paper: 23
+random_paper: 9
 score:
   band: minimal
   composite: 5.5
@@ -117,7 +119,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 5.52
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 9
     catalog_earned: 25.0
     catalog_earned_first_party: 0.0
     catalog_gap: 90.0
@@ -153,13 +155,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 3.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/getzeroslide-com/getzeroslide-com-2026-12-08T212246.png
 security:
 - kind: domain-security
   name: GetZeroslide Domain Security

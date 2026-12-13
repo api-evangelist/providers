@@ -13,13 +13,14 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.8
-  scored_at: '2026-11-28'
+  score: 28.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 24
   human_in_the_loop: 0
@@ -57,81 +59,293 @@ apis:
   baseurl_source: declared
   description: Manage image assets
   name: Reputation Asset Library API
+  phrasing_intents:
+  - id: post_asset_library_upload_image
+    intent: Upload images to the asset library
+    question: How do I upload photos to my asset library?
+  - id: post_asset_library_upload_image_url
+    intent: Add images to the asset library from URLs
+    question: Can I add images to the asset library using a public URL?
+  phrasing_ops: 2
   slug: reputation-asset-library-api
 - baseURL: https://api.reputation.com
   baseurl_source: declared
   description: Authorization management
   name: Reputation Authorize API
+  phrasing_intents:
+  - id: post_authorize
+    intent: Authorize a user on the platform
+    question: How do I grant a user access to my Reputation account through the API?
+  phrasing_ops: 1
   slug: reputation-authorize-api
 - baseURL: https://api.reputation.com
   baseurl_source: declared
   description: Business listing categories
   name: Reputation Categories API
+  phrasing_intents:
+  - id: get_categories
+    intent: List business listing categories
+    question: What industries and identifiers are associated with each business listing category?
+  phrasing_ops: 1
   slug: reputation-categories-api
 - baseURL: https://api.reputation.com
   baseurl_source: declared
   description: OAuth credential management
   name: Reputation Credentials API
+  phrasing_intents:
+  - id: get_credentials_oauth
+    intent: Check OAuth connection status for review sources
+    question: Are my connections to Facebook, Instagram and LinkedIn still valid?
+  phrasing_ops: 1
   slug: reputation-credentials-api
 - baseURL: https://api.reputation.com
   baseurl_source: declared
   description: Audit business listings across sources
   name: Reputation Listing Audits API
+  phrasing_intents:
+  - id: get_listing_audits
+    intent: List listing audits
+    question: How do I check the integrity of my listings over a time period?
+  phrasing_ops: 1
   slug: reputation-listing-audits-api
 - baseURL: https://api.reputation.com
   baseurl_source: declared
   description: Manage business locations
   name: Reputation Locations API
+  phrasing_intents:
+  - id: get_locations
+    intent: List location profiles
+    question: Which location profiles exist in my Reputation account?
+  - id: post_locations
+    intent: Submit a location profile
+    question: How do I add a new location profile to Reputation?
+  - id: get_locations_search
+    intent: Search location profiles
+    question: How do I find a location profile by name or type?
+  - id: post_locations_search
+    intent: Search location profiles with a request body
+    question: Can I send search parameters in the body of a request to find location profiles?
+  - id: get_locations_faceted_search
+    intent: Count location profiles by attribute
+    question: How many location profiles are there for each phone type?
+  - id: get_locations_locationID
+    intent: Get a location profile
+    question: What details are stored for one location profile?
+  - id: delete_locations_locationID
+    intent: Delete a location profile
+    question: How do I permanently remove a location profile?
+  - id: put_locations_locationID_opt_out
+    intent: Opt a location out of audit sources
+    question: How do I stop Reputation from auditing a location on certain sources?
+  phrasing_ops: 12
   slug: reputation-locations-api
 - baseURL: https://api.reputation.com
   baseurl_source: declared
   description: Reputation metrics and insights
   name: Reputation Metrics API
+  phrasing_intents:
+  - id: get_metrics
+    intent: Get deprecated page and post metrics
+    question: Is the old page and post metrics endpoint still available?
+  - id: get_page_metrics
+    intent: Get page-specific metrics
+    question: How do I get page reach, views and clicks for a location?
+  - id: get_post_metrics
+    intent: Get post-level metrics
+    question: How do I see impressions and engagement for each post?
+  - id: get_aggregate_page_metrics
+    intent: Get total page performance metrics
+    question: What is the total number of page views across all sources for a location?
+  - id: get_aggregate_post_metrics
+    intent: Get total post performance metrics
+    question: How do I get total post impressions across all sources for a location?
+  phrasing_ops: 5
   slug: reputation-metrics-api
 - baseURL: https://api.reputation.com
   baseurl_source: declared
   description: Report generation and export
   name: Reputation Reports API
+  phrasing_intents:
+  - id: put_reports_reportID_export
+    intent: Run a reputation report
+    question: How do I export a reputation report for a location?
+  phrasing_ops: 1
   slug: reputation-reports-api
 - baseURL: https://api.reputation.com
   baseurl_source: declared
   description: Review request management
   name: Reputation Requests API
+  phrasing_intents:
+  - id: get_request_urls
+    intent: Get deprecated request URLs
+    question: Can I still fetch the old request URLs by location?
+  - id: get_requests_metrics
+    intent: Get request process metrics
+    question: How many review requests have been sent by mode or location?
+  - id: get_requests_request_urls
+    intent: List review request URLs
+    question: Where can I find the review request links to share with customers?
+  - id: post_requests_send_email
+    intent: Send a review request email
+    question: How do I email a customer a review request?
+  - id: post_requests_send_sms
+    intent: Send a review request SMS
+    question: Can I text a customer a review request?
+  - id: post_requests_unsubscribe_email
+    intent: Unsubscribe an email from marketing
+    question: How do I stop a customer's email from getting my marketing emails?
+  - id: post_requests_unsubscribe_phone
+    intent: Unsubscribe a phone number from SMS
+    question: How do I stop a customer's phone from receiving my SMS marketing?
+  - id: get_requests_unsubscribes
+    intent: List review request unsubscribes
+    question: Which customers have opted out of review requests?
+  phrasing_ops: 9
   slug: reputation-requests-api
 - baseURL: https://api.reputation.com
   baseurl_source: declared
   description: Review management and responses
   name: Reputation Reviews API
+  phrasing_intents:
+  - id: get_reviews
+    intent: List customer reviews with pagination
+    question: How do I get the customer reviews collected across my locations in Reputation?
+  - id: get_reviews_reviewID_responses
+    intent: Get responses to a review
+    question: What responses have customers left on a review?
+  - id: post_reviews_reviewID_respond
+    intent: Respond to a review
+    question: How do I reply publicly to a customer's review?
+  - id: get_reviews3
+    intent: List reviews via the v3 endpoint
+    question: Which v3 endpoint returns reviews?
+  - id: get_reviews3_reviewID_responses
+    intent: Get responses to a review (legacy)
+    question: What responses exist on a review through the legacy endpoint?
+  - id: post_reviews3_reviewID_respond
+    intent: Respond to a review (legacy)
+    question: Can I reply to a review through the legacy endpoint?
+  phrasing_ops: 6
   slug: reputation-reviews-api
 - baseURL: https://api.reputation.com
   baseurl_source: declared
   description: FAQs, menus, and product content
   name: Reputation Rich Content API
+  phrasing_intents:
+  - id: get_rich_content_faqs
+    intent: List FAQs for locations
+    question: What FAQs are published for my business locations?
+  - id: get_rich_content_faqs_faqId
+    intent: Get a FAQ by ID
+    question: How do I read one FAQ's full content?
+  - id: get_rich_content_menus
+    intent: List food menus for locations
+    question: Which menus are published for my locations?
+  - id: get_rich_content_products
+    intent: List products for locations
+    question: What products are listed for my locations?
+  phrasing_ops: 4
   slug: reputation-rich-content-api
 - baseURL: https://api.reputation.com
   baseurl_source: declared
   description: Reputation summary data
   name: Reputation Summary API
+  phrasing_intents:
+  - id: get_summary
+    intent: Get a review summary for my business
+    question: What is my overall review count and average rating across locations?
+  phrasing_ops: 1
   slug: reputation-summary-api
 - baseURL: https://api.reputation.com
   baseurl_source: declared
   description: Survey management and results
   name: Reputation Surveys API
+  phrasing_intents:
+  - id: get_survey_results
+    intent: List customer survey results
+    question: What have customers said in my latest surveys?
+  - id: post_survey_results
+    intent: Submit a survey result
+    question: How do I save a customer's survey answers into the system?
+  - id: get_survey_results_surveyID
+    intent: Get one survey result
+    question: How do I look up a single survey result by its ID?
+  - id: get_surveys3_templates
+    intent: List survey templates
+    question: Which survey templates are available for me to create a new survey?
+  - id: post_surveys_link
+    intent: Generate a survey link
+    question: How do I get a personalized survey link to send a customer?
+  - id: get_surveys2_results
+    intent: List survey results (legacy)
+    question: Can I still list survey results with the older v2 endpoint?
+  - id: post_surveys2_results
+    intent: Submit a survey result (legacy)
+    question: Can I still save a survey result with the older v2 endpoint?
+  - id: post_surveys2_results_create_url_from_encrypted
+    intent: Resume a survey from encrypted info (legacy)
+    question: Can I create a survey URL from encrypted information with the older endpoint?
+  phrasing_ops: 10
   slug: reputation-surveys-api
 - baseURL: https://api.reputation.com
   baseurl_source: declared
   description: Tenant/account management
   name: Reputation Tenants API
+  phrasing_intents:
+  - id: get_tenants
+    intent: List tenants
+    question: Which tenants are on the Reputation platform?
+  - id: post_tenants
+    intent: Create or save a tenant
+    question: How do I add a new tenant to Reputation?
+  - id: get_tenants_tenantID
+    intent: Get a tenant
+    question: What are the details of one tenant?
+  - id: put_tenants_tenantID_pause
+    intent: Pause a tenant
+    question: How do I temporarily disable a tenant?
+  - id: put_tenants_tenantID_unpause
+    intent: Unpause a tenant
+    question: How do I reactivate a paused tenant?
+  phrasing_ops: 5
   slug: reputation-tenants-api
 - baseURL: https://api.reputation.com
   baseurl_source: declared
   description: Customer service ticket management
   name: Reputation Tickets API
+  phrasing_intents:
+  - id: get_tickets
+    intent: List customer feedback tickets
+    question: How do I see all customer feedback tickets across my locations?
+  - id: post_tickets
+    intent: Create or update a customer feedback ticket
+    question: How do I log a customer complaint as a ticket?
+  - id: get_ticket_queues
+    intent: List ticket queues
+    question: What ticket queues are set up for handling feedback?
+  - id: get_ticket_stages
+    intent: List ticket stages
+    question: What stages does a ticket go through before it is closed?
+  - id: get_ticket_types
+    intent: List ticket types
+    question: What ticket types are available for logging feedback?
+  phrasing_ops: 5
   slug: reputation-tickets-api
 - baseURL: https://api.reputation.com
   baseurl_source: declared
   description: User management
   name: Reputation Users API
+  phrasing_intents:
+  - id: get_users
+    intent: List users in the system
+    question: How do I see all the users in my Reputation account?
+  - id: post_users
+    intent: Create or update a user profile
+    question: How do I add a new user or update an existing one?
+  - id: get_users_userID
+    intent: Get a user's profile
+    question: How do I look up one user's role and scopes?
+  phrasing_ops: 3
   slug: reputation-users-api
 artifact_total: 53
 collections:
@@ -470,7 +684,7 @@ rules:
   slug: reputation-jsonschema-spectral-rules
 score:
   band: strong
-  composite: 63.5
+  composite: 63.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -485,9 +699,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 62.9
+    base: 62.66
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.46
+    uncapped: 63.22
   coverage:
     artifact_dirs: 42
     catalog_earned: 76.8
@@ -495,12 +709,12 @@ score:
     catalog_gap: 38.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 100.0
     contract_governance: 41.7
     contract_quality: 71.0
-    developer_ergonomics: 51.8
+    developer_ergonomics: 50.6
     discoverability: 73.2
     operational_transparency: 19.0
   jurisdiction:
@@ -533,8 +747,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

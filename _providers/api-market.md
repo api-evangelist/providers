@@ -17,13 +17,15 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -38,17 +40,18 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
-    spec_presence: false
+    spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 28.0
-  scored_at: '2026-11-28'
-api_count: 3
+  score: 40.6
+  scored_at: '2026-12-12'
+api_count: 15
 apis:
 - description: 'Hosted remote MCP server (Streamable HTTP) that lets AI agents discover and call the APIs listed on API.market through five tools: search_apis, get_api_tools, call_api, check_usage and manage_subscrip'
   name: API.market MCP Gateway
@@ -59,7 +62,67 @@ apis:
 - description: Read-only REST API that returns quota, calls made and renewal dates for one subscription or for all of the caller's active subscriptions. Authenticated with the x-api-market-key header.
   name: API.market Usage API
   slug: api-market-usage-api
-artifact_total: 11
+- baseURL: https://prod.api.market
+  baseurl_source: declared
+  description: The API.market API API from API.market, for api.market api.
+  name: API.market API.market API
+  slug: api-market-api-market-api-api
+- baseURL: https://prod.api.market
+  baseurl_source: declared
+  description: The Bridgeml API from API.market, for bridgeml.
+  name: API.market Bridgeml API
+  slug: api-market-bridgeml-api
+- baseURL: https://prod.api.market
+  baseurl_source: declared
+  description: The Images API from API.market, for images.
+  name: API.market Images API
+  slug: api-market-images-api
+- baseURL: https://prod.api.market
+  baseurl_source: declared
+  description: The Magicapi API from API.market, for magicapi.
+  name: API.market Magicapi API
+  slug: api-market-magicapi-api
+- baseURL: https://prod.api.market
+  baseurl_source: declared
+  description: The MCP API from API.market, for mcp.
+  name: API.market MCP API
+  slug: api-market-mcp-api
+- baseURL: https://prod.api.market
+  baseurl_source: declared
+  description: The Models API from API.market, for models.
+  name: API.market Models API
+  slug: api-market-models-api
+- baseURL: https://prod.api.market
+  baseurl_source: declared
+  description: The Pipfeed API from API.market, for pipfeed.
+  name: API.market Pipfeed API
+  slug: api-market-pipfeed-api
+- baseURL: https://prod.api.market
+  baseurl_source: declared
+  description: The Predictions API from API.market, for predictions.
+  name: API.market Predictions API
+  slug: api-market-predictions-api
+- baseURL: https://prod.api.market
+  baseurl_source: declared
+  description: The Status API from API.market, for status.
+  name: API.market Status API
+  slug: api-market-status-api
+- baseURL: https://prod.api.market
+  baseurl_source: declared
+  description: The Subscription API from API.market, for subscription.
+  name: API.market Subscription API
+  slug: api-market-subscription-api
+- baseURL: https://prod.api.market
+  baseurl_source: declared
+  description: The Toonme Api API from API.market, for toonme api.
+  name: API.market Toonme API
+  slug: api-market-toonme-api-api
+- baseURL: https://prod.api.market
+  baseurl_source: declared
+  description: The User API from API.market, for user.
+  name: API.market User API
+  slug: api-market-user-api
+artifact_total: 23
 common:
 - group: commercial
   title: ''
@@ -272,7 +335,7 @@ modified: '2026-09-27'
 name: API.market
 nav: Providers
 network: true
-overview: 'API.market is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include API Marketplace, MCP, AI Agents, API Monetization, and Subscription.
+overview: 'API.market is listed with 15 APIs on the [APIs.io](https://apis.io/) network, including API.market API, Bridgeml API, Images API, and 12 more. Tagged areas include API Marketplace, MCP, AI Agents, API Monetization, and Subscription.
 
 
   The API.market catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -283,7 +346,7 @@ plans:
 - name: API.market Plans Pricing
   plan_count: 1
   slug: api-market-plans-pricing
-random_paper: 15
+random_paper: 23
 rate_limits:
 - limit_count: 2
   name: API.market Rate Limits
@@ -308,7 +371,7 @@ scopes:
   summary_line: 2 scopes
 score:
   band: developing
-  composite: 44.2
+  composite: 45.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -323,9 +386,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 42.88
+    base: 44.63
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.17
+    uncapped: 45.92
   coverage:
     artifact_dirs: 32
     catalog_earned: 60.5
@@ -333,12 +396,12 @@ score:
     catalog_gap: 54.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.7
   facets:
     access_clarity: 68.1
     contract_governance: 31.8
-    contract_quality: 2.0
-    developer_ergonomics: 47.6
+    contract_quality: 9.9
+    developer_ergonomics: 46.5
     discoverability: 80.0
     operational_transparency: 57.1
   previous_composite: 44.2
@@ -356,8 +419,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

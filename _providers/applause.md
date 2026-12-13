@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 18.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 1
 common:
@@ -152,7 +154,7 @@ overview: 'Applause is profiled on the [APIs.io](https://apis.io/) network. Tagg
 
 
   Applause''s developer surface includes support, signup flow, pricing, engineering blog, and 15 more developer resources.'
-random_paper: 1
+random_paper: 19
 score:
   band: emerging
   composite: 17.6
@@ -164,9 +166,9 @@ score:
       mean: 19.5
       score: 12.5
       weight: 0.15
-    base: 18.68
+    base: 18.66
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 17.63
+    uncapped: 17.61
   coverage:
     artifact_dirs: 15
     catalog_earned: 27.0
@@ -179,7 +181,7 @@ score:
     access_clarity: 51.1
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 51.8
     operational_transparency: 14.3
   needs_work:
@@ -197,8 +199,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 12.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

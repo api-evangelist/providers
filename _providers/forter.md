@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: flavored
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: deployed
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 56.5
-  scored_at: '2026-11-28'
+  score: 58.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -155,6 +157,14 @@ common:
   title: ''
   type: Support
   url: https://docs.forter.com/contact
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.forter.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://forter.com/.well-known/agent-skills/index.json
 created: '2026-07-12'
 description: Forter is a fraud prevention and digital identity platform for online commerce. Its Decision API returns real-time trust-or-not decisions for orders, payments, account signups, and logins, drawing on a global identity graph and machine learning trained across a large network of merchants. Beyond fraud management, Forter covers chargeback recovery, abuse prevention, payment optimization, 3DS orchestration, and identity protection. Access is enterprise / contact-sales - API credentials (a per-account site ID and API key) are provisioned by Forter during onboarding, and requests are sent to a dedicated per-tenant host.
 finops:
@@ -181,12 +191,12 @@ overview: 'Forter publishes 1 API contract, indexed on the [APIs.io](https://api
   The Forter catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Forter''s developer surface includes pricing, authentication, documentation, engineering blog, support, and 9 more developer resources.'
+  Forter''s developer surface includes pricing, authentication, documentation, engineering blog, support, and 11 more developer resources.'
 plans:
 - name: Forter Plans Pricing
   plan_count: 0
   slug: forter-plans-pricing
-random_paper: 8
+random_paper: 14
 rate_limits:
 - limit_count: 2
   name: Forter Rate Limits
@@ -206,7 +216,7 @@ rules:
   slug: forter-rules
 score:
   band: thin
-  composite: 28.4
+  composite: 29.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -221,9 +231,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 31.28
+    base: 32.4
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 28.4
+    uncapped: 29.52
   coverage:
     artifact_dirs: 19
     catalog_earned: 43.5
@@ -231,12 +241,12 @@ score:
     catalog_gap: 71.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 8.5
     contract_governance: 13.6
     contract_quality: 53.6
-    developer_ergonomics: 32.1
+    developer_ergonomics: 37.7
     discoverability: 75.0
     operational_transparency: 4.8
   previous_composite: 28.4
@@ -254,8 +264,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 5.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.3
-  scored_at: '2026-11-28'
+  score: 35.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -57,26 +59,117 @@ apis:
   baseurl_source: declared
   description: The AWS Compute Optimizer API from Amazon Compute Optimizer — 21 operation(s) for aws compute optimizer.
   name: Amazon Compute Optimizer AWS Compute Optimizer API
+  phrasing_intents:
+  - id: DeleteRecommendationPreferences
+    intent: Delete a Compute Optimizer recommendation preference
+    question: How do I turn off enhanced infrastructure metrics for a resource type?
+  - id: GetRecommendationPreferences
+    intent: Get recommendation preferences
+    question: Are enhanced infrastructure metrics preferences turned on for my account?
+  - id: PutRecommendationPreferences
+    intent: Set a Compute Optimizer recommendation preference
+    question: How do I turn on enhanced infrastructure metrics for my instances?
+  - id: DescribeRecommendationExportJobs
+    intent: List recommendation export jobs
+    question: Which Auto Scaling group or EBS volume export jobs are in progress?
+  - id: ExportAutoScalingGroupRecommendations
+    intent: Export Auto Scaling group recommendations
+    question: How do I save my Auto Scaling group optimization recommendations to a bucket?
+  - id: GetAutoScalingGroupRecommendations
+    intent: Get Auto Scaling group recommendations
+    question: What rightsizing recommendations does Compute Optimizer have for my Auto Scaling groups?
+  - id: ExportEBSVolumeRecommendations
+    intent: Export EBS volume recommendations
+    question: How do I export recommendations for my Amazon EBS volumes?
+  - id: GetEBSVolumeRecommendations
+    intent: Get EBS volume recommendations
+    question: What EBS volume recommendations does Compute Optimizer have?
+  phrasing_ops: 21
   slug: amazon-compute-optimizer-aws-compute-optimizer-api
 - baseURL: https://aco-automation.{region}.amazonaws.com
   baseurl_source: declared
   description: The Compute Optimizer Operations API from Amazon Compute Optimizer — 7 operation(s) for compute optimizer operations.
   name: Amazon Compute Optimizer Compute Optimizer Operations API
+  phrasing_intents:
+  - id: RollbackAutomationEvent
+    intent: Roll back a completed automation event
+    question: How do I undo a completed automation event?
+  - id: ExportIdleRecommendations
+    intent: Export idle resource recommendations
+    question: How do I export recommendations for idle resources to S3?
+  - id: GetIdleRecommendations
+    intent: Get recommendations for idle resources
+    question: Which resources are idle and could be rightsized?
+  - id: ExportLicenseRecommendations
+    intent: Export license recommendations
+    question: How do I export recommendations for licenses I'm running?
+  - id: GetLicenseRecommendations
+    intent: Get license recommendations for EC2 instances
+    question: Which EC2 instances are under-licensed, and what license should I buy?
+  - id: ExportRDSDatabaseRecommendations
+    intent: Export Aurora and RDS database recommendations
+    question: How do I export recommendations for my Aurora and RDS databases?
+  - id: GetRDSDatabaseRecommendations
+    intent: Get Aurora and RDS database recommendations
+    question: What instance types should my Aurora or RDS databases run on?
+  - id: GetRDSDatabaseRecommendationProjectedMetrics
+    intent: Get projected metrics for RDS recommendations
+    question: How would a recommended RDS instance perform compared with my current one?
+  phrasing_ops: 19
   slug: amazon-compute-optimizer-operations-api
 - baseURL: https://aco-automation.{region}.amazonaws.com
   baseurl_source: declared
   description: The Compute Optimizer Account API from Amazon Compute Optimizer — 3 operation(s) for compute optimizer account.
   name: Amazon Compute Optimizer Compute Optimizer Account API
+  phrasing_intents:
+  - id: AssociateAccounts
+    intent: Associate member accounts with Compute Optimizer
+    question: How do I centralize Compute Optimizer automation across member accounts?
+  - id: DisassociateAccounts
+    intent: Disassociate member accounts from Compute Optimizer
+    question: How do I stop centralized Compute Optimizer automation for member accounts?
+  - id: ListAccounts
+    intent: List accounts enrolled in Compute Optimizer
+    question: Which member accounts are enrolled in Compute Optimizer?
+  phrasing_ops: 3
   slug: amazon-compute-optimizer-account-api
 - baseURL: https://aco-automation.{region}.amazonaws.com
   baseurl_source: declared
   description: The Compute Optimizer Automation Event API from Amazon Compute Optimizer — 3 operation(s) for compute optimizer automation event.
   name: Amazon Compute Optimizer Compute Optimizer Automation Event API
+  phrasing_intents:
+  - id: GetAutomationEvent
+    intent: Get details of an automation event
+    question: What happened during a specific Compute Optimizer automation event?
+  - id: ListAutomationEvents
+    intent: List automation events
+    question: Which Compute Optimizer automation events happened in a time range?
+  - id: StartAutomationEvent
+    intent: Run a recommended action on demand
+    question: Can I trigger a recommended action right away instead of waiting for the schedule?
+  phrasing_ops: 3
   slug: amazon-compute-optimizer-automation-event-api
 - baseURL: https://aco-automation.{region}.amazonaws.com
   baseurl_source: declared
   description: The Compute Optimizer Automation Rule API from Amazon Compute Optimizer — 5 operation(s) for compute optimizer automation rule.
   name: Amazon Compute Optimizer Compute Optimizer Automation Rule API
+  phrasing_intents:
+  - id: CreateAutomationRule
+    intent: Create an automation rule
+    question: How do I automate Compute Optimizer recommendations across my organization?
+  - id: DeleteAutomationRule
+    intent: Delete a Compute Optimizer automation rule
+    question: How do I delete an automation rule that no longer applies?
+  - id: GetAutomationRule
+    intent: Get a Compute Optimizer automation rule
+    question: What settings does a Compute Optimizer automation rule contain?
+  - id: ListAutomationRules
+    intent: List automation rules
+    question: Which automation rules exist in my account?
+  - id: UpdateAutomationRule
+    intent: Update an automation rule
+    question: How do I change the schedule of an existing automation rule?
+  phrasing_ops: 5
   slug: amazon-compute-optimizer-automation-rule-api
 artifact_total: 724
 collections:
@@ -2443,7 +2536,7 @@ plans:
 - name: Amazon Compute Optimizer Plans Pricing
   plan_count: 3
   slug: amazon-compute-optimizer-plans-pricing
-random_paper: 0
+random_paper: 4
 rate_limits:
 - limit_count: 1
   name: Amazon Compute Optimizer Rate Limits
@@ -2486,7 +2579,7 @@ rules:
   slug: amazon-compute-optimizer-spectral-rules
 score:
   band: exemplar
-  composite: 76.2
+  composite: 76.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -2501,9 +2594,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 74.3
+    base: 74.66
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 76.23
+    uncapped: 76.59
   coverage:
     artifact_dirs: 45
     catalog_earned: 92.0
@@ -2511,12 +2604,12 @@ score:
     catalog_gap: 23.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.4
   facets:
     access_clarity: 95.7
     contract_governance: 31.8
-    contract_quality: 80.4
-    developer_ergonomics: 80.4
+    contract_quality: 81.5
+    developer_ergonomics: 80.8
     discoverability: 80.4
     operational_transparency: 54.8
   jurisdiction:
@@ -2531,8 +2624,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 83.3
-      total: 6
+      marker_coverage: 100.0
+      total: 5
     mcp: first-party
     skills: derived
   regulatory:
@@ -2541,8 +2634,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

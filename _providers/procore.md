@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.5
-  scored_at: '2026-11-28'
+  score: 38.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1731
   human_in_the_loop: 19
@@ -851,6 +853,32 @@ apis:
   baseurl_source: declared
   description: The assets-controller API from Procore — 10 operation(s) for assets-controller.
   name: Procore Assets Controller API
+  phrasing_intents:
+  - id: getAssets_1
+    intent: List a company's assets
+    question: How do I list every asset in a company?
+  - id: createCompanyAsset
+    intent: Create a company asset
+    question: How do I add a new asset at the company level?
+  - id: linkSubAssetsAtCompanyLevel
+    intent: Link sub-assets to a parent at company level
+    question: How do I attach existing assets as sub-assets of a company asset?
+  - id: getAsset_1
+    intent: Get a company asset
+    question: How do I look up one asset's details in a company?
+  - id: deleteCompanyAsset
+    intent: Delete a company asset
+    question: How do I delete an asset from a company?
+  - id: updateAsset_1
+    intent: Update a company asset
+    question: How do I change the status or notes on a company asset?
+  - id: previewDeleteCompanyAsset
+    intent: Preview deletion of a company asset
+    question: How many descendants would a company asset have if I deleted it?
+  - id: getAssetByCode_1
+    intent: Look up an asset by its asset code in a company
+    question: Can I find an asset by its asset code across the whole company?
+  phrasing_ops: 16
   slug: procore-assets-controller-api
 - baseURL: https://api.procore.com
   baseurl_source: declared
@@ -2271,6 +2299,32 @@ apis:
   baseurl_source: declared
   description: The Commitments API from Procore — 32 operation(s) for commitments.
   name: Procore Commitments API
+  phrasing_intents:
+  - id: showComplianceInformationForAWorkOrderContract
+    intent: Get a work order contract's compliance and insurance info
+    question: What insurance documents are on file for a work order contract?
+  - id: updateTheComplianceInformationForAWorkOrderContract
+    intent: Update a work order contract's compliance status
+    question: How do I mark a work order contract as compliant?
+  - id: showComplianceInformationForAPurchaseOrderContract
+    intent: Show insurance and compliance for a purchase order contract
+    question: What insurance documents are on file for a purchase order contract?
+  - id: updateTheComplianceInformationForAPurchaseOrderContract
+    intent: Update a purchase order contract's compliance status
+    question: How do I mark a purchase order contract as compliant?
+  - id: showComplianceDocumentsForAContract
+    intent: List compliance documents on a work order contract
+    question: What compliance documents are attached to a work order contract?
+  - id: createAComplianceDocument
+    intent: Add a compliance document to a work order contract
+    question: How do I attach an insurance certificate to a work order contract?
+  - id: showAComplianceDocument
+    intent: Get one compliance document on a work order contract
+    question: What details are on a specific compliance document on a work order contract?
+  - id: updateAComplianceDocument
+    intent: Edit a compliance document on a work order contract
+    question: How do I rename a compliance document on a work order contract?
+  phrasing_ops: 64
   slug: procore-commitments-api
 - baseURL: https://api.procore.com
   baseurl_source: declared
@@ -9704,6 +9758,32 @@ apis:
   baseurl_source: declared
   description: The Webhooks API from Procore — 22 operation(s) for webhooks.
   name: Procore Webhooks API
+  phrasing_intents:
+  - id: listWebhooksDeliveries
+    intent: List deliveries for a legacy webhook hook
+    question: Which events has a legacy webhook hook delivered?
+  - id: listCompanyWebhooksDeliveries
+    intent: List a company's webhook deliveries
+    question: What has a company-level webhook delivered?
+  - id: listProjectWebhooksDeliveries
+    intent: List deliveries of a project's webhook
+    question: How do I see which events my project webhook successfully delivered?
+  - id: listWebhooksHooks
+    intent: List legacy webhook hooks
+    question: What legacy webhook hooks exist in a company or project?
+  - id: createWebhooksHook
+    intent: Create a platform or project webhook hook
+    question: How do I create a new webhook hook to receive events for my company?
+  - id: updateWebhooksHook
+    intent: Update a legacy webhook hook
+    question: How do I change a legacy webhook hook's destination?
+  - id: deleteWebhooksHook
+    intent: Delete a legacy webhook hook
+    question: How do I delete a legacy webhook hook?
+  - id: listCompanyWebhooksHooks
+    intent: List a company's webhook hooks
+    question: What webhook hooks exist at the company level?
+  phrasing_ops: 36
   slug: procore-webhooks-api
 - baseURL: https://api.procore.com
   baseurl_source: declared
@@ -10283,7 +10363,7 @@ apis:
     question: Is it safe to delete a purchase order?
   phrasing_ops: 24
   slug: procore-purchase-orders-api
-artifact_total: 560
+artifact_total: 559
 common:
 - group: agent
   href: https://artifacts.apis.io/procore/agentic-access/procore-agentic-access.yml
@@ -10545,7 +10625,7 @@ plans:
 - name: Procore Plans Pricing
   plan_count: 0
   slug: procore-plans-pricing
-random_paper: 8
+random_paper: 6
 rate_limits:
 - limit_count: 4
   name: Procore Rate Limits
@@ -10563,21 +10643,16 @@ rules:
     info: 5
     warn: 18
   slug: procore-rules
-scopes:
-- name: Procore Scopes
-  scope_count: 0
-  slug: procore-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: exemplar
-  composite: 69.6
+  composite: 67.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.62
+      contribution: 2.14
       facet: regulatory
       mean: 15.1
-      score: 39.2
+      score: 29.4
       weight: 0.15
     - against: peer mean
       contribution: 6.51
@@ -10585,9 +10660,9 @@ score:
       mean: 7.06
       score: 72.2
       weight: 0.1
-    base: 59.44
+    base: 59.1
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 69.57
+    uncapped: 67.76
   coverage:
     artifact_dirs: 37
     catalog_earned: 54.8
@@ -10595,12 +10670,12 @@ score:
     catalog_gap: 60.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.8
   facets:
     access_clarity: 48.9
     contract_governance: 22.0
     contract_quality: 57.2
-    developer_ergonomics: 73.2
+    developer_ergonomics: 71.5
     discoverability: 78.6
     operational_transparency: 78.6
   jurisdiction:
@@ -10624,9 +10699,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 29.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

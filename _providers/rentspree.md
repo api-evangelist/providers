@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 1
 common:
@@ -199,7 +201,7 @@ overview: 'RentSpree is profiled on the [APIs.io](https://apis.io/) network. Tag
 
 
   RentSpree''s developer surface includes pricing, engineering blog, GitHub presence, YouTube channel, and 30 more developer resources.'
-random_paper: 22
+random_paper: 4
 score:
   band: emerging
   composite: 14.3
@@ -211,9 +213,9 @@ score:
       mean: 16.6
       score: 12.3
       weight: 0.15
-    base: 14.94
+    base: 14.92
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 14.3
+    uncapped: 14.28
   coverage:
     artifact_dirs: 11
     catalog_earned: 27.0
@@ -226,7 +228,7 @@ score:
     access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 48.2
     operational_transparency: 4.8
   jurisdiction:
@@ -244,8 +246,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 12.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

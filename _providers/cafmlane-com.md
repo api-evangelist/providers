@@ -188,7 +188,7 @@ plans:
 - name: cafmlane-com Plans Pricing
   plan_count: 2
   slug: cafmlane-com-plans-pricing
-random_paper: 17
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 57

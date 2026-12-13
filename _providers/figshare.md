@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.3
-  scored_at: '2026-11-28'
+  score: 32.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 79
   human_in_the_loop: 2
@@ -53,14 +55,8 @@ agentic_access:
   operation_count: 157
   slug: figshare-agentic-access
   summary_line: 157 operations · 79 acting · 2 human-in-the-loop
-api_count: 1
+api_count: 2
 apis:
-- baseURL: https://api.figshare.com/v2
-  baseurl_source: declared
-  conformant_ops: 1
-  description: The altmetric API from Figshare — 1 operation(s) for altmetric.
-  name: Figshare Altmetric API
-  slug: figshare-altmetric-api
 - baseURL: https://api.figshare.com/v2
   baseurl_source: declared
   conformant_ops: 3
@@ -110,7 +106,13 @@ apis:
   description: The oauth API from Figshare — 1 operation(s) for oauth.
   name: Figshare OAUTH API
   slug: figshare-oauth-api
-artifact_total: 60
+- baseURL: https://api.figshare.com/v2
+  baseurl_source: declared
+  conformant_ops: 1
+  description: The altmetric API from Figshare, for altmetric.
+  name: Figshare Altmetric API
+  slug: figshare-altmetric-api
+artifact_total: 64
 collections:
 - collection_type: postman
   name: Figshare altmetric API
@@ -173,6 +175,75 @@ collections:
   name: Figshare altmetric symplectic API
   slug: open-figshare-symplectic-api
 common:
+- group: design
+  href: https://artifacts.apis.io/figshare/rules/figshare-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/figshare-rules.yml
+- group: design
+  href: https://artifacts.apis.io/figshare/rules/figshare-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/figshare-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/figshare/json-ld/figshare-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/figshare-context.jsonld
+- group: agent
+  href: https://artifacts.apis.io/figshare/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/figshare/data-model/figshare-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/figshare-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/figshare/errors/figshare-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/figshare-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/figshare/conformance/figshare-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/figshare-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/figshare/overlays/figshare-oauth-api-certification-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/figshare-oauth-api-certification-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/figshare/hosts/figshare-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/figshare-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/figshare/integrations/figshare-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/figshare-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/figshare/vendors/figshare-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/figshare-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/figshare/packages/figshare-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/figshare-packages.yml
+- group: build
+  href: https://artifacts.apis.io/figshare/packages/figshare-packages.yml
+  title: ''
+  type: Packages
+  url: packages/figshare-packages.yml
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.figshare.com/v2/
 - group: other
   href: https://artifacts.apis.io/figshare/capabilities/figshare-capability-edges.yml
   title: ''
@@ -357,18 +428,18 @@ modified: '2026-06-12'
 name: Figshare
 nav: Providers
 network: true
-overview: 'Figshare publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Altmetric API, Articles API, Authors API, and 7 more. Tagged areas include Research Data, Research Repository, Open Science, DOI, and Datasets.
+overview: 'Figshare publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Articles API, Authors API, Collections API, and 7 more. Tagged areas include Research Data, Research Repository, Open Science, DOI, and Datasets.
 
 
-  The Figshare catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Figshare catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Figshare''s developer surface includes authentication, documentation, engineering blog, pricing, support, and 17 more developer resources.'
+  Figshare''s developer surface includes API reference, authentication, documentation, engineering blog, pricing, support, and 30 more developer resources.'
 plans:
 - name: Figshare Plans Pricing
   plan_count: 8
   slug: figshare-plans-pricing
-random_paper: 9
+random_paper: 1
 rate_limits:
 - limit_count: 3
   name: Figshare Rate Limits
@@ -385,14 +456,26 @@ rules:
     info: 1
     warn: 4
   slug: figshare-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 111
+  extends:
+  - spectral:oas
+  name: Figshare API Rules
+  rule_count: 70
+  severity_counts:
+    error: 49
+    hint: 0
+    info: 4
+    warn: 17
+  slug: figshare-rules
 scopes:
 - name: Figshare Scopes
   scope_count: 1
   slug: figshare-scopes
   summary_line: 1 scope · authorizationCode
 score:
-  band: thin
-  composite: 38.9
+  band: developing
+  composite: 43.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -407,40 +490,43 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 39.32
+    base: 43.46
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 38.95
+    uncapped: 43.08
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 67.8
+    artifact_dirs: 34
+    catalog_earned: 69.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 47.3
+    catalog_gap: 46.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 4.2
   facets:
     access_clarity: 14.9
-    contract_governance: 23.5
-    contract_quality: 79.7
-    developer_ergonomics: 17.9
+    contract_governance: 31.8
+    contract_quality: 80.1
+    developer_ergonomics: 33.1
     discoverability: 66.1
     operational_transparency: 26.2
   previous_composite: 38.9
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 100.0
       total: 10
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
     score: 20.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -455,6 +541,14 @@ security:
   name: Figshare Domain Security
   slug: figshare-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 3
+skills:
+- name: figshare-authors-search-and-details
+  slug: figshare-authors-search-and-details
+- name: figshare-create-and-publish-article
+  slug: figshare-create-and-publish-article
+- name: figshare-create-project-with-article
+  slug: figshare-create-project-with-article
 slug: figshare
 tags:
 - Research Data

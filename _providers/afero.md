@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.3
-  scored_at: '2026-11-28'
+  score: 28.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -275,7 +277,7 @@ overview: 'Afero publishes 1 API contract, indexed on the [APIs.io](https://apis
 
 
   Afero''s developer surface includes authentication, documentation, API reference, getting-started guide, developer console, support, engineering blog, and 31 more developer resources.'
-random_paper: 5
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 114
@@ -306,9 +308,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 38.6
+    base: 38.53
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.72
+    uncapped: 39.65
   coverage:
     artifact_dirs: 29
     catalog_earned: 41.5
@@ -320,8 +322,8 @@ score:
   facets:
     access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 16.3
-    developer_ergonomics: 66.1
+    contract_quality: 17.3
+    developer_ergonomics: 64.5
     discoverability: 73.2
     operational_transparency: 28.6
   previous_composite: 39.7
@@ -329,7 +331,7 @@ score:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 4
       marker_coverage: 100.0
       total: 4
@@ -341,8 +343,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 25.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

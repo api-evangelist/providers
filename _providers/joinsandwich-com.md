@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 56.8
-  scored_at: '2026-11-28'
+  score: 54.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -86,8 +88,13 @@ apis:
   description: Public newsletter signup.
   name: joinsandwich-com Newsletter API
   slug: joinsandwich-com-newsletter-api
-artifact_total: 17
+artifact_total: 16
 common:
+- group: other
+  href: https://artifacts.apis.io/joinsandwich-com/capabilities/joinsandwich-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/joinsandwich-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/joinsandwich-com/agentic-access/joinsandwich-com-agentic-access.yml
   title: ''
@@ -179,6 +186,7 @@ common:
   type: Vendors
   url: vendors/joinsandwich-com-vendors.yml
 - group: start
+  href: https://inbox.lovedone.app/onboarding
   title: ''
   type: GettingStarted
   url: https://inbox.lovedone.app/onboarding?utm_source=llms.txt&utm_medium=agent&utm_campaign=care_handoff
@@ -268,8 +276,8 @@ overview: 'joinsandwich-com publishes 1 API contract, indexed on the [APIs.io](h
   The joinsandwich-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  joinsandwich-com''s developer surface includes sandbox, authentication, getting-started guide, documentation, API reference, engineering blog, signup flow, and 24 more developer resources.'
-random_paper: 7
+  joinsandwich-com''s developer surface includes sandbox, authentication, getting-started guide, documentation, API reference, engineering blog, signup flow, and 25 more developer resources.'
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -283,21 +291,16 @@ rules:
     info: 1
     warn: 1
   slug: joinsandwich-com-rules
-scopes:
-- name: joinsandwich-com Scopes
-  scope_count: 0
-  slug: joinsandwich-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 46.6
+  composite: 44.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 0.53
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 18.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -305,22 +308,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 45.32
+    base: 45.06
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.61
+    uncapped: 44.88
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 35
     catalog_earned: 54.8
     catalog_earned_first_party: 0.0
     catalog_gap: 60.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.7
   facets:
     access_clarity: 40.4
     contract_governance: 22.0
     contract_quality: 62.6
-    developer_ergonomics: 56.4
+    developer_ergonomics: 55.1
     discoverability: 76.7
     operational_transparency: 0.0
   needs_work:
@@ -345,9 +348,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

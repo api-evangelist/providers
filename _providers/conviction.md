@@ -1,7 +1,7 @@
 ---
 access_model:
   confidence: low
-  generated: '2026-11-28'
+  generated: '2026-12-11'
   label: Unknown
   method: derived
   onboarding: unknown
@@ -20,7 +20,7 @@ modified: '2026-10-18'
 name: Conviction
 nav: Providers
 network: true
-random_paper: 18
+random_paper: 20
 slug: conviction
 tags:
 - Venture Capital

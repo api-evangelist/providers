@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.2
-  scored_at: '2026-11-28'
+  score: 27.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -67,11 +69,6 @@ apis:
 - description: REST API for retrieving the geographic hierarchy used by Traffic Manager for geographic routing. Returns the supported regions, countries, and subdivisions that can be configured as endpoint geo-mappi
   name: Azure Traffic Manager Geographic Hierarchies REST API
   slug: azure-traffic-manager-geographic-hierarchies-rest-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
-  description: Traffic Manager profile operations
-  name: Azure Traffic Manager Profiles API
-  slug: microsoft-azure-traffic-manager-profiles-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Providers API from Azure Traffic Manager — 1 operation(s) for providers.
@@ -112,6 +109,11 @@ apis:
   description: Real User Measurements (RUM) keys
   name: Azure Traffic Manager User Metrics API
   slug: microsoft-azure-traffic-manager-usermetrics-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: Traffic Manager profile operations
+  name: Azure Traffic Manager Profiles API
+  slug: microsoft-azure-traffic-manager-profiles-api
 artifact_total: 43
 collections:
 - collection_type: postman
@@ -450,7 +452,7 @@ modified: '2026-05-19'
 name: Azure Traffic Manager
 nav: Providers
 network: true
-overview: 'Azure Traffic Manager publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Profiles API, Providers API, Subscriptions API, and 10 more. Tagged areas include DNS Load Balancing, Failover, Global Routing, Networking, and Traffic Distribution.
+overview: 'Azure Traffic Manager publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Providers API, Subscriptions API, Traffic Manager Geographic Hierarchies API, and 10 more. Tagged areas include DNS Load Balancing, Failover, Global Routing, Networking, and Traffic Distribution.
 
 
   The Azure Traffic Manager catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -461,7 +463,7 @@ plans:
 - name: Azure Traffic Manager Plans Pricing
   plan_count: 7
   slug: microsoft-azure-traffic-manager-plans-pricing
-random_paper: 14
+random_paper: 26
 rate_limits:
 - limit_count: 5
   name: Azure Traffic Manager Rate Limits
@@ -501,9 +503,9 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 60.92
+    base: 60.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 65.31
+    uncapped: 65.28
   coverage:
     artifact_dirs: 36
     catalog_earned: 77.8
@@ -511,15 +513,15 @@ score:
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.6
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
-    contract_quality: 65.1
+    contract_quality: 65.0
     developer_ergonomics: 73.3
     discoverability: 85.0
     operational_transparency: 50.0
-  previous_composite: 65.3
+  previous_composite: 64.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -527,7 +529,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 26
+      total: 9
     mcp: first-party
   regulatory:
     applies: true
@@ -535,8 +537,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 34.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

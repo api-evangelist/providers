@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.6
-  scored_at: '2026-11-28'
+  score: 35.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 3
@@ -59,16 +61,67 @@ apis:
   baseurl_source: declared
   description: Synchronous rendered content, screenshots, and structured extraction.
   name: AdsCrawl Browser tasks API
+  phrasing_intents:
+  - id: renderHtml
+    intent: Render a web page as HTML or Markdown
+    question: How do I get the fully rendered HTML of a public web page?
+  - id: captureScreenshot
+    intent: Capture a page or element as a PNG
+    question: How do I take a screenshot of a whole web page?
+  - id: extractSpa
+    intent: Extract structured data from a web page
+    question: How do I pull structured data out of a JavaScript-heavy page?
+  - id: listExtractionTemplates
+    intent: List available extraction templates
+    question: What extraction templates are available for single-page apps?
+  phrasing_ops: 4
   slug: adscrawl-browser-tasks-api
 - baseURL: https://api.adscrawl.net
   baseurl_source: declared
   description: Persistent profiles and browser lifecycle. Starting requires a paid plan.
   name: AdsCrawl Cloud browsers API
+  phrasing_intents:
+  - id: listCloudBrowsers
+    intent: List saved cloud browser profiles
+    question: Which saved browser profiles do I have?
+  - id: createCloudBrowser
+    intent: Save a cloud browser profile
+    question: How do I save a browser profile without starting it?
+  - id: launchCloudBrowser
+    intent: Create and start a browser profile
+    question: How do I start a browser profile with my own proxy?
+  - id: getCloudBrowser
+    intent: Read a saved browser profile
+    question: What are the saved settings and runtime state of a profile?
+  - id: startCloudBrowser
+    intent: Start a saved browser profile
+    question: How do I start a saved browser profile with a proxy?
+  - id: stopCloudBrowser
+    intent: Stop a running browser profile
+    question: How do I stop a browser without deleting its profile?
+  phrasing_ops: 6
   slug: adscrawl-cloud-browsers-api
 - baseURL: https://api.adscrawl.net
   baseurl_source: declared
   description: Temporary browser sessions and scoped connection tokens.
   name: AdsCrawl Remote CDP API
+  phrasing_intents:
+  - id: createCdpSession
+    intent: Create a temporary browser session
+    question: How do I get a Playwright connectOverCDP URL for a new session?
+  - id: listCdpSessions
+    intent: List temporary CDP sessions
+    question: Which temporary browser sessions does my API key have open?
+  - id: deleteCdpSession
+    intent: Terminate a temporary session
+    question: How do I close a temporary CDP session I no longer need?
+  - id: getCdpDiscovery
+    intent: Get Chrome DevTools Protocol discovery
+    question: Where do I find the WebSocket URL for a temporary session's DevTools Protocol?
+  - id: createLiveControlToken
+    intent: Issue a live-control token for a session
+    question: How do I get a live-control WebSocket URL for a temporary session?
+  phrasing_ops: 5
   slug: adscrawl-remote-cdp-api
 artifact_total: 19
 common:
@@ -245,6 +298,30 @@ common:
   title: ''
   type: DataLicense
   url: data-license/adscrawl-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/adscrawl/adscrawl-harness
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/adscrawl/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/adscrawl/adscrawl-codex
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/adscrawl/adscrawl-cursor-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.adscrawl.net/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.adscrawl.net/.well-known/skills/index.json
 created: '2026-10-02'
 description: AdsCrawl offers a comprehensive Browser Automation API enabling developers to run full browsers such as Playwright, Puppeteer, or Chrome DevTools Protocol with residential proxy routing. It supports dynamic page rendering, screenshot capture, HTML extraction, and structured data scraping, catering to e‑commerce monitoring, SEO analysis, content aggregation, and other web‑data use cases. The service emphasizes real‑browser fidelity, scalable proxy infrastructure, and reliable data collection across authenticated sessions and complex sites.
 finops:
@@ -291,7 +368,7 @@ overview: 'AdsCrawl publishes 1 API contract, indexed on the [APIs.io](https://a
   The AdsCrawl catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AdsCrawl''s developer surface includes support, authentication, pricing, engineering blog, API reference, getting-started guide, documentation, and 30 more developer resources.'
+  AdsCrawl''s developer surface includes support, authentication, pricing, engineering blog, API reference, getting-started guide, documentation, and 36 more developer resources.'
 plans:
 - name: AdsCrawl Plans Pricing
   plan_count: 4
@@ -299,7 +376,7 @@ plans:
 - name: AdsCrawl Price Estimates
   plan_count: 0
   slug: adscrawl-price-estimates
-random_paper: 17
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 56
@@ -315,7 +392,7 @@ rules:
   slug: adscrawl-rules
 score:
   band: strong
-  composite: 56.3
+  composite: 57.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -330,32 +407,32 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 56.46
+    base: 57.21
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.28
+    uncapped: 57.03
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 37
     catalog_earned: 77.8
     catalog_earned_first_party: 12.0
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.4
   facets:
     access_clarity: 80.9
     contract_governance: 22.0
-    contract_quality: 65.9
-    developer_ergonomics: 66.1
+    contract_quality: 70.2
+    developer_ergonomics: 64.5
     discoverability: 73.2
     operational_transparency: 4.8
-  previous_composite: 56.3
+  previous_composite: 57.4
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 75.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 75.0
       total: 4
     mcp: unknown
     skills: derived
@@ -365,8 +442,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

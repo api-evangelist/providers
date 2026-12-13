@@ -8,16 +8,18 @@ access_model:
   source:
   - authentication
   - security
+  - sandbox
   trial: false
   try_now: false
 agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -26,22 +28,23 @@ agent_readiness:
     error_semantics: verified
     event_surface_described: verified
     idempotency: verified
-    markdown_negotiation: na
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
-    reversibility_documented: documented
+    reversibility_documented: verified
     spec_presence: true
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 73.0
-  scored_at: '2026-11-28'
+  score: 74.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 212
   human_in_the_loop: 2
@@ -49,7 +52,7 @@ agentic_access:
   operation_count: 531
   slug: bird-agentic-access
   summary_line: 531 operations · 212 acting · 2 human-in-the-loop
-api_count: 21
+api_count: 22
 apis:
 - description: Sync customer data from multiple sources in real time to build a 360-degree customer view. Manage contacts, lists, segmentation, and profile enrichment programmatically.
   name: Bird Customer Data API
@@ -1836,6 +1839,76 @@ apis:
     question: How do I lift a WhatsApp suppression so I can message the number again?
   phrasing_ops: 4
   slug: bird-whatsapp-suppressions-api
+- baseURL: https://platform.bird.com
+  baseurl_source: declared
+  description: Rules that restrict customer access by IP address or CIDR range.
+  name: Bird Access Restrictions API
+  slug: bird-access-restrictions-api
+- baseURL: https://platform.bird.com
+  baseurl_source: declared
+  description: Upload media through temporary file-transfer instructions, then publish it in the media library.
+  name: Bird Asset Uploads API
+  slug: bird-asset-uploads-api
+- baseURL: https://platform.bird.com
+  baseurl_source: declared
+  description: 'Upload the supporting documents submitted with an SMS registration: 10DLC campaign evidence or toll-free verification opt-in screenshots.'
+  name: Bird Attachments API
+  slug: bird-attachments-api
+- baseURL: https://platform.bird.com
+  baseurl_source: declared
+  description: Billing plans, prices, and subscriptions.
+  name: Bird Billing API
+  slug: bird-billing-api
+- baseURL: https://platform.bird.com
+  baseurl_source: declared
+  description: Registration requirements for regulated sending programs, the submissions you make against them, and the supporting documents you upload as evidence.
+  name: Bird Compliance API
+  slug: bird-compliance-api
+- baseURL: https://platform.bird.com
+  baseurl_source: declared
+  description: Author reusable email sections, manage their exact-language drafts, and read retained published revisions.
+  name: Bird Email Blocks API
+  slug: bird-email-blocks-api
+- baseURL: https://platform.bird.com
+  baseurl_source: declared
+  description: Manage automatic seeding settings and the workspace trigger address, read run and source activity, and cancel future seed admissions.
+  name: Bird Email Seeding API
+  slug: bird-email-seeding-api
+- baseURL: https://platform.bird.com
+  baseurl_source: declared
+  description: The workspace's label catalogue. Each label carries a name, a colour and a description of when to apply it.
+  name: Bird Labels API
+  slug: bird-labels-api
+- baseURL: https://platform.bird.com
+  baseurl_source: declared
+  description: Organization and workspace resource quotas.
+  name: Bird Quotas API
+  slug: bird-quotas-api
+- baseURL: https://platform.bird.com
+  baseurl_source: declared
+  description: Organization rate limits.
+  name: Bird Rate Limits API
+  slug: bird-rate-limits-api
+- baseURL: https://platform.bird.com
+  baseurl_source: declared
+  description: Group the senders, reply numbers, and sending defaults for one SMS program into a messaging profile.
+  name: Bird Sms Messaging Profiles API
+  slug: bird-sms-messaging-profiles-api
+- baseURL: https://platform.bird.com
+  baseurl_source: declared
+  description: Manage your workspace's dedicated numbers and alphanumeric senders, including their registration status in each country.
+  name: Bird Sms Senders API
+  slug: bird-sms-senders-api
+- baseURL: https://platform.bird.com
+  baseurl_source: declared
+  description: Ring groups, the sets of workspace users an inbound call rings in the browser phone.
+  name: Bird Voice Ring Groups API
+  slug: bird-voice-ring-groups-api
+- baseURL: https://platform.bird.com
+  baseurl_source: declared
+  description: 'Your WhatsApp conversations: who answers each one, what is unread, when its service window closes, and the messages in it.'
+  name: Bird Whatsapp Conversations API
+  slug: bird-whatsapp-conversations-api
 - baseURL: https://language-detection.messagebird.com
   baseurl_source: declared
   description: Language detection operations.
@@ -1862,8 +1935,11 @@ apis:
     question: Which languages and entity types does entity extraction support?
   phrasing_ops: 2
   slug: bird-named-entity-recognition-api
-artifact_total: 115
+artifact_total: 431
 asyncapis:
+- description: ''
+  name: Bird Webhooks
+  slug: bird-webhooks
 - description: ''
   name: Messagebird Bird Webhooks
   slug: messagebird-bird-webhooks
@@ -1908,6 +1984,150 @@ collections:
   name: Bird FAQ SMS Messaging API
   slug: open-bird-sms-messaging-api
 common:
+- group: operate
+  href: https://artifacts.apis.io/bird/changelog/bird-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/bird-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/bird/rules/bird-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/bird-rules.yml
+- group: design
+  href: https://artifacts.apis.io/bird/rules/bird-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/bird-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/bird/json-ld/bird-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/bird-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/bird/vocabulary/bird-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/bird-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/bird/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/bird/asyncapi/bird-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/bird-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/bird/data-model/bird-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/bird-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/bird/cli/bird-cli.yml
+  title: ''
+  type: CLI
+  url: cli/bird-cli.yml
+- group: design
+  href: https://artifacts.apis.io/bird/conventions/bird-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/bird-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/bird/conventions/bird-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/bird-conventions.yml
+- group: start
+  href: https://artifacts.apis.io/bird/sandbox/bird-sandbox.yml
+  title: ''
+  type: Sandbox
+  url: sandbox/bird-sandbox.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://bird.com/trust
+- group: design
+  href: https://artifacts.apis.io/bird/errors/bird-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/bird-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/bird/conformance/bird-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/bird-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/bird/llms/bird-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/bird-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/bird/well-known/bird-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/bird-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/bird/hosts/bird-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/bird-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/bird/integrations/bird-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/bird-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/bird/vendors/bird-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/bird-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/bird/packages/bird-packages.yml
+  title: ''
+  type: Packages
+  url: packages/bird-packages.yml
+- group: design
+  title: ''
+  type: Webhooks
+  url: https://bird.com/realtime-api/features/webhooks
+- group: operate
+  title: ''
+  type: Support
+  url: https://bird.com/help
+- group: auth
+  title: ''
+  type: Security
+  url: https://bird.com/enterprise/security
+- group: build
+  title: ''
+  type: SDKs
+  url: https://bird.com/blog/client-libraries
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://bird.com/legal/privacy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://bird.com/newsroom
+- group: start
+  title: ''
+  type: Login
+  url: https://bird.com/dashboard/login
+- group: other
+  title: ''
+  type: Leadership
+  url: https://bird.com/company/team
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://bird.com/changelog
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://bird.com/docs/get-started/send-your-first-email
 - group: other
   href: https://artifacts.apis.io/bird/overlays/messagebird-bird-api-overlay.yaml
   title: ''
@@ -2016,6 +2236,10 @@ common:
   title: ''
   type: Attestations
   url: compliance/bird-compliance.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://bird.com/.well-known/agent-skills/index.json
 created: '2026-06-13'
 description: Bird (formerly MessageBird) is an omnichannel customer communications platform offering REST APIs for email, SMS, WhatsApp, RCS, push notifications, voice, and data management. Trusted by more than 450,000 developers, Bird provides enterprise-grade connectivity through a global carrier network alongside a full customer engagement and marketing automation suite.
 examples:
@@ -2038,12 +2262,900 @@ finops:
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/bird.png
 json_schemas:
+- name: AMBBusinessAccount
+  property_count: 11
+  slug: bird-ambbusiness-account
+- name: AMBBusinessAccountSubmissionCreate
+  property_count: 3
+  slug: bird-ambbusiness-account-submission-create
+- name: AMBBusinessAccountSubmission
+  property_count: 12
+  slug: bird-ambbusiness-account-submission
+- name: AMBChannelSettings
+  property_count: 4
+  slug: bird-ambchannel-settings
+- name: AMBChannelSettingsUpdate
+  property_count: 4
+  slug: bird-ambchannel-settings-update
+- name: AMBConversationList
+  property_count: 4
+  slug: bird-ambconversation-list
+- name: AMBConversation
+  property_count: 19
+  slug: bird-ambconversation
+- name: AMBConversationTypingRequest
+  property_count: 1
+  slug: bird-ambconversation-typing-request
+- name: AMBConversationUpdate
+  property_count: 6
+  slug: bird-ambconversation-update
+- name: AMBInboundStatsByBusinessResponse
+  property_count: 4
+  slug: bird-ambinbound-stats-by-business-response
+- name: AMBInboundStatsByIntentResponse
+  property_count: 4
+  slug: bird-ambinbound-stats-by-intent-response
+- name: AMBInboundStatsSummary
+  property_count: 4
+  slug: bird-ambinbound-stats-summary
+- name: AMBMessageEventList
+  property_count: 1
+  slug: bird-ambmessage-event-list
+- name: AMBMessageList
+  property_count: 4
+  slug: bird-ambmessage-list
+- name: AMBMessage
+  property_count: 29
+  slug: bird-ambmessage
+- name: AMBMessageSendRequest
+  property_count: 11
+  slug: bird-ambmessage-send-request
+- name: AMBRoutingRuleCreate
+  property_count: 7
+  slug: bird-ambrouting-rule-create
+- name: AMBRoutingRuleList
+  property_count: 1
+  slug: bird-ambrouting-rule-list
+- name: AMBRoutingRule
+  property_count: 10
+  slug: bird-ambrouting-rule
+- name: AMBRoutingRuleUpdate
+  property_count: 7
+  slug: bird-ambrouting-rule-update
+- name: AMBStatsByErrorCodeResponse
+  property_count: 4
+  slug: bird-ambstats-by-error-code-response
+- name: AMBStatsByMessageKindResponse
+  property_count: 4
+  slug: bird-ambstats-by-message-kind-response
+- name: AMBStatsSummary
+  property_count: 7
+  slug: bird-ambstats-summary
+- name: AMBSuppressionCreate
+  property_count: 3
+  slug: bird-ambsuppression-create
+- name: AMBSuppressionList
+  property_count: 4
+  slug: bird-ambsuppression-list
+- name: AMBSuppression
+  property_count: 15
+  slug: bird-ambsuppression
+- name: AMBTemplateLanguageList
+  property_count: 1
+  slug: bird-ambtemplate-language-list
+- name: AMBTemplateLanguage
+  property_count: 5
+  slug: bird-ambtemplate-language
+- name: AMBTemplateList
+  property_count: 4
+  slug: bird-ambtemplate-list
+- name: AMBTemplate
+  property_count: 21
+  slug: bird-ambtemplate
+- name: AMBTemplateVersionList
+  property_count: 4
+  slug: bird-ambtemplate-version-list
+- name: AMBTemplateVersion
+  property_count: 10
+  slug: bird-ambtemplate-version
+- name: AssetFolderCreate
+  property_count: 2
+  slug: bird-asset-folder-create
+- name: AssetFolderList
+  property_count: 5
+  slug: bird-asset-folder-list
+- name: AssetFolder
+  property_count: 6
+  slug: bird-asset-folder
+- name: AssetFolderUpdate
+  property_count: 2
+  slug: bird-asset-folder-update
+- name: AssetList
+  property_count: 5
+  slug: bird-asset-list
+- name: AssetReferenceList
+  property_count: 2
+  slug: bird-asset-reference-list
+- name: Asset
+  property_count: 14
+  slug: bird-asset
+- name: AssetUpdate
+  property_count: 3
+  slug: bird-asset-update
+- name: AssetUpload
+  property_count: 4
+  slug: bird-asset-upload
+- name: Attachment
+  property_count: 12
+  slug: bird-attachment
+- name: AudienceContactsAddRequest
+  property_count: 1
+  slug: bird-audience-contacts-add-request
+- name: AudienceContactsRemoveRequest
+  property_count: 1
+  slug: bird-audience-contacts-remove-request
+- name: AudienceCreateRequest
+  property_count: 3
+  slug: bird-audience-create-request
+- name: AudienceMembershipStatisticsResponse
+  property_count: 2
+  slug: bird-audience-membership-statistics-response
+- name: Audience
+  property_count: 6
+  slug: bird-audience
+- name: AudienceUpdateRequest
+  property_count: 2
+  slug: bird-audience-update-request
+- name: AvailableNumberList
+  property_count: 4
+  slug: bird-available-number-list
+- name: AvailableNumber
+  property_count: 7
+  slug: bird-available-number
+- name: Balance
+  property_count: 3
+  slug: bird-balance
+- name: CallCreate
+  property_count: 4
+  slug: bird-call-create
+- name: CallFlowCreate
+  property_count: 3
+  slug: bird-call-flow-create
+- name: CallFlowList
+  property_count: 2
+  slug: bird-call-flow-list
+- name: CallFlowResponse
+  property_count: 1
+  slug: bird-call-flow-response
+- name: CallList
+  property_count: 2
+  slug: bird-call-list
+- name: CallResponse
+  property_count: 1
+  slug: bird-call-response
+- name: ChannelList
+  property_count: 2
+  slug: bird-channel-list
+- name: Channel
+  property_count: 5
+  slug: bird-channel
+- name: Contact_2
+  property_count: 13
+  slug: bird-contact-2
+- name: ContactCreateRequest
+  property_count: 6
+  slug: bird-contact-create-request
+- name: ContactCreate
+  property_count: 7
+  slug: bird-contact-create
+- name: ContactList_2
+  property_count: 5
+  slug: bird-contact-list-2
+- name: ContactList
+  property_count: 5
+  slug: bird-contact-list
+- name: ContactPropertyCreateRequest
+  property_count: 3
+  slug: bird-contact-property-create-request
+- name: ContactProperty
+  property_count: 7
+  slug: bird-contact-property
 - name: BirdContact
   property_count: 6
   slug: bird-contact
+- name: ContactUpdateRequest
+  property_count: 6
+  slug: bird-contact-update-request
+- name: ContactUpdate
+  property_count: 7
+  slug: bird-contact-update
+- name: ContactUpsertRequest
+  property_count: 4
+  slug: bird-contact-upsert-request
+- name: ConversationList
+  property_count: 5
+  slug: bird-conversation-list
+- name: Conversation
+  property_count: 4
+  slug: bird-conversation
+- name: ConversationStart
+  property_count: 5
+  slug: bird-conversation-start
+- name: ConversationUpdate
+  property_count: 1
+  slug: bird-conversation-update
+- name: CreateContact
+  property_count: 3
+  slug: bird-create-contact
+- name: CreateMessage
+  property_count: 4
+  slug: bird-create-message
+- name: CreatePresignedUpload
+  property_count: 1
+  slug: bird-create-presigned-upload
+- name: CreateVoiceCallRequest
+  property_count: 4
+  slug: bird-create-voice-call-request
+- name: Dataset
+  property_count: 7
+  slug: bird-dataset
+- name: DocsPage
+  property_count: 4
+  slug: bird-docs-page
+- name: DocsSearchResponse
+  property_count: 3
+  slug: bird-docs-search-response
+- name: DomainCreate
+  property_count: 5
+  slug: bird-domain-create
+- name: DomainEventList
+  property_count: 4
+  slug: bird-domain-event-list
+- name: DomainList
+  property_count: 5
+  slug: bird-domain-list
+- name: Domain
+  property_count: 15
+  slug: bird-domain
+- name: DomainUpdate
+  property_count: 5
+  slug: bird-domain-update
+- name: EmailBroadcastCounts
+  property_count: 6
+  slug: bird-email-broadcast-counts
+- name: EmailBroadcastCreateRequest
+  property_count: 13
+  slug: bird-email-broadcast-create-request
+- name: EmailBroadcastPreviewResult
+  property_count: 9
+  slug: bird-email-broadcast-preview-result
+- name: EmailBroadcast
+  property_count: 37
+  slug: bird-email-broadcast
+- name: EmailBroadcastSendQuota
+  property_count: 8
+  slug: bird-email-broadcast-send-quota
+- name: EmailBroadcastUpdateRequest
+  property_count: 11
+  slug: bird-email-broadcast-update-request
+- name: EmailCompetitiveSendTimeGrid
+  property_count: 5
+  slug: bird-email-competitive-send-time-grid
+- name: EmailEventList
+  property_count: 5
+  slug: bird-email-event-list
+- name: EmailHealth
+  property_count: 3
+  slug: bird-email-health
+- name: EmailInboxInsightsBlocklists
+  property_count: 8
+  slug: bird-email-inbox-insights-blocklists
+- name: EmailInboxInsightsIndustryBenchmark
+  property_count: 11
+  slug: bird-email-inbox-insights-industry-benchmark
+- name: EmailInboxInsightsSeedTestConfiguration
+  property_count: 5
+  slug: bird-email-inbox-insights-seed-test-configuration
+- name: EmailInboxInsightsSeedTestCreate
+  property_count: 5
+  slug: bird-email-inbox-insights-seed-test-create
+- name: EmailInboxInsightsSeedTestRegistration
+  property_count: 4
+  slug: bird-email-inbox-insights-seed-test-registration
+- name: EmailInboxInsightsSpamTraps
+  property_count: 13
+  slug: bird-email-inbox-insights-spam-traps
+- name: EmailLookupBatchRequest
+  property_count: 1
+  slug: bird-email-lookup-batch-request
+- name: EmailLookupBatchResponse
+  property_count: 1
+  slug: bird-email-lookup-batch-response
+- name: EmailLookupRequest
+  property_count: 1
+  slug: bird-email-lookup-request
+- name: EmailLookup
+  property_count: 7
+  slug: bird-email-lookup
+- name: EmailMailboxComposeRequest
+  property_count: 11
+  slug: bird-email-mailbox-compose-request
+- name: EmailMessageBatchRequest
+  property_count: 1
+  slug: bird-email-message-batch-request
+- name: EmailMessageContent
+  property_count: 2
+  slug: bird-email-message-content
+- name: EmailMessage
+  property_count: 37
+  slug: bird-email-message
+- name: EmailMessageSendRequest
+  property_count: 19
+  slug: bird-email-message-send-request
+- name: EmailRecipientList
+  property_count: 5
+  slug: bird-email-recipient-list
+- name: EmailSmtpConfigList
+  property_count: 5
+  slug: bird-email-smtp-config-list
+- name: EmailSmtpConfig
+  property_count: 8
+  slug: bird-email-smtp-config
+- name: EmailSmtpConfigUpdate
+  property_count: 5
+  slug: bird-email-smtp-config-update
+- name: EmailStatsByClientResponse
+  property_count: 6
+  slug: bird-email-stats-by-client-response
+- name: EmailStatsByLocationResponse
+  property_count: 6
+  slug: bird-email-stats-by-location-response
+- name: EmailStatsByMailboxProviderRegionResponse
+  property_count: 6
+  slug: bird-email-stats-by-mailbox-provider-region-response
+- name: EmailStatsBySendingIpResponse
+  property_count: 6
+  slug: bird-email-stats-by-sending-ip-response
+- name: EmailStatsQueryRequest
+  property_count: 12
+  slug: bird-email-stats-query-request
+- name: EmailTemplateCreate
+  property_count: 9
+  slug: bird-email-template-create
+- name: EmailTemplateLanguageSaved
+  property_count: 10
+  slug: bird-email-template-language-saved
+- name: EmailTemplatePreviewRequest
+  property_count: 5
+  slug: bird-email-template-preview-request
+- name: EmailTemplatePreview
+  property_count: 8
+  slug: bird-email-template-preview
+- name: EmailTemplate
+  property_count: 23
+  slug: bird-email-template
+- name: EmailTemplateVersion
+  property_count: 11
+  slug: bird-email-template-version
+- name: EmailThreadMessageBody
+  property_count: 2
+  slug: bird-email-thread-message-body
+- name: EmailThreadMessageReplyRequest
+  property_count: 7
+  slug: bird-email-thread-message-reply-request
+- name: EmailThreadMessage
+  property_count: 25
+  slug: bird-email-thread-message
+- name: EmailThreadMessageUpdateRequest
+  property_count: 2
+  slug: bird-email-thread-message-update-request
+- name: EmailThread
+  property_count: 14
+  slug: bird-email-thread
+- name: EsimCredentials
+  property_count: 11
+  slug: bird-esim-credentials
+- name: EsimOfferList
+  property_count: 5
+  slug: bird-esim-offer-list
+- name: EsimOfferRequirements
+  property_count: 1
+  slug: bird-esim-offer-requirements
+- name: EsimOffer
+  property_count: 12
+  slug: bird-esim-offer
+- name: EsimOrderCreate
+  property_count: 10
+  slug: bird-esim-order-create
+- name: EsimOrder
+  property_count: 21
+  slug: bird-esim-order
+- name: EsimPackage
+  property_count: 13
+  slug: bird-esim-package
+- name: EsimRecurringSubscription
+  property_count: 19
+  slug: bird-esim-recurring-subscription
+- name: Esim
+  property_count: 24
+  slug: bird-esim
+- name: EsimZoneList
+  property_count: 5
+  slug: bird-esim-zone-list
+- name: EsimZone
+  property_count: 6
+  slug: bird-esim-zone
+- name: GroupCreate
+  property_count: 1
+  slug: bird-group-create
+- name: GroupList
+  property_count: 5
+  slug: bird-group-list
+- name: Group
+  property_count: 6
+  slug: bird-group
+- name: HlrCreate
+  property_count: 2
+  slug: bird-hlr-create
+- name: HlrLookup
+  property_count: 6
+  slug: bird-hlr-lookup
+- name: Hlr
+  property_count: 8
+  slug: bird-hlr
+- name: InboundAddressCreate
+  property_count: 1
+  slug: bird-inbound-address-create
+- name: InboundAddressList
+  property_count: 4
+  slug: bird-inbound-address-list
+- name: InboundAddress
+  property_count: 5
+  slug: bird-inbound-address
+- name: InboundAddressUpdate
+  property_count: 1
+  slug: bird-inbound-address-update
+- name: InboundAttachmentList
+  property_count: 1
+  slug: bird-inbound-attachment-list
+- name: InboundEmailMessageBody
+  property_count: 2
+  slug: bird-inbound-email-message-body
+- name: InboundEmailMessageList
+  property_count: 4
+  slug: bird-inbound-email-message-list
+- name: InboundEmailMessage
+  property_count: 17
+  slug: bird-inbound-email-message
+- name: InboundRouteCreate
+  property_count: 7
+  slug: bird-inbound-route-create
+- name: InboundRouteList
+  property_count: 4
+  slug: bird-inbound-route-list
+- name: InboundRoute
+  property_count: 10
+  slug: bird-inbound-route
+- name: InboundRouteUpdate
+  property_count: 6
+  slug: bird-inbound-route-update
+- name: LanguageList
+  property_count: 1
+  slug: bird-language-list
+- name: LegList
+  property_count: 2
+  slug: bird-leg-list
+- name: LegacyCreateMessage
+  property_count: 3
+  slug: bird-legacy-create-message
+- name: LegacyMessage
+  property_count: 6
+  slug: bird-legacy-message
+- name: ListDatasetsResponse
+  property_count: 3
+  slug: bird-list-datasets-response
+- name: MailboxCreate
+  property_count: 7
+  slug: bird-mailbox-create
+- name: Mailbox
+  property_count: 21
+  slug: bird-mailbox
+- name: MailboxStatsResponse
+  property_count: 3
+  slug: bird-mailbox-stats-response
+- name: MailboxUpdate
+  property_count: 5
+  slug: bird-mailbox-update
+- name: MessageList
+  property_count: 2
+  slug: bird-message-list
 - name: BirdMessage
   property_count: 15
   slug: bird-message
+- name: NumberPurchase
+  property_count: 3
+  slug: bird-number-purchase
+- name: Number
+  property_count: 14
+  slug: bird-number
+- name: NumberUpdate
+  property_count: 2
+  slug: bird-number-update
+- name: NumbersOrderCreate
+  property_count: 2
+  slug: bird-numbers-order-create
+- name: NumbersOrder
+  property_count: 10
+  slug: bird-numbers-order
+- name: PhoneNumberLookupRequest
+  property_count: 2
+  slug: bird-phone-number-lookup-request
+- name: PhoneNumberLookup
+  property_count: 12
+  slug: bird-phone-number-lookup
+- name: PredictAnswerRequest
+  property_count: 1
+  slug: bird-predict-answer-request
+- name: PredictAnswerResponse
+  property_count: 2
+  slug: bird-predict-answer-response
+- name: PredictIntentRequest
+  property_count: 1
+  slug: bird-predict-intent-request
+- name: PredictIntentResponse
+  property_count: 2
+  slug: bird-predict-intent-response
+- name: PreferenceCreate
+  property_count: 7
+  slug: bird-preference-create
+- name: PreferenceList
+  property_count: 4
+  slug: bird-preference-list
+- name: Preference
+  property_count: 14
+  slug: bird-preference
+- name: PreferenceWriteResult
+  property_count: 3
+  slug: bird-preference-write-result
+- name: PresignedUpload
+  property_count: 4
+  slug: bird-presigned-upload
+- name: PurchasedNumberList
+  property_count: 5
+  slug: bird-purchased-number-list
+- name: PurchasedNumber
+  property_count: 10
+  slug: bird-purchased-number
+- name: RealtimeAppCreate
+  property_count: 7
+  slug: bird-realtime-app-create
+- name: RealtimeAppCreated
+  property_count: 13
+  slug: bird-realtime-app-created
+- name: RealtimeAppKeyList
+  property_count: 1
+  slug: bird-realtime-app-key-list
+- name: RealtimeAppKey
+  property_count: 5
+  slug: bird-realtime-app-key
+- name: RealtimeApp
+  property_count: 12
+  slug: bird-realtime-app
+- name: RealtimeAppUpdate
+  property_count: 6
+  slug: bird-realtime-app-update
+- name: RealtimeBatchPublishResult
+  property_count: 1
+  slug: bird-realtime-batch-publish-result
+- name: RealtimeChannelInfo
+  property_count: 3
+  slug: bird-realtime-channel-info
+- name: RealtimeChannelsList
+  property_count: 1
+  slug: bird-realtime-channels-list
+- name: RealtimeMemberPublish
+  property_count: 2
+  slug: bird-realtime-member-publish
+- name: RealtimePublishResult
+  property_count: 1
+  slug: bird-realtime-publish-result
+- name: RealtimePublish
+  property_count: 5
+  slug: bird-realtime-publish
+- name: ReceiveRuleCreate
+  property_count: 3
+  slug: bird-receive-rule-create
+- name: ReceiveRule
+  property_count: 7
+  slug: bird-receive-rule
+- name: RecordingList
+  property_count: 2
+  slug: bird-recording-list
+- name: RecordingResponse
+  property_count: 1
+  slug: bird-recording-response
+- name: ShareDomainDnsRequest
+  property_count: 1
+  slug: bird-share-domain-dns-request
+- name: SMSEventList
+  property_count: 1
+  slug: bird-smsevent-list
+- name: SMSKeywordRuleCreate
+  property_count: 7
+  slug: bird-smskeyword-rule-create
+- name: SMSKeywordRuleList
+  property_count: 1
+  slug: bird-smskeyword-rule-list
+- name: SMSKeywordRule
+  property_count: 14
+  slug: bird-smskeyword-rule
+- name: SMSKeywordRuleUpdate
+  property_count: 3
+  slug: bird-smskeyword-rule-update
+- name: SMSMessageBatchRequest
+  property_count: 1
+  slug: bird-smsmessage-batch-request
+- name: SMSMessageBatchResponse
+  property_count: 2
+  slug: bird-smsmessage-batch-response
+- name: SMSMessageList
+  property_count: 4
+  slug: bird-smsmessage-list
+- name: SMSMessage
+  property_count: 24
+  slug: bird-smsmessage
+- name: SMSMessageSendRequest
+  property_count: 18
+  slug: bird-smsmessage-send-request
+- name: SMSStatsByCarrierResponse
+  property_count: 3
+  slug: bird-smsstats-by-carrier-response
+- name: SMSStatsByCategoryResponse
+  property_count: 3
+  slug: bird-smsstats-by-category-response
+- name: SMSStatsByCountryResponse
+  property_count: 3
+  slug: bird-smsstats-by-country-response
+- name: SMSStatsByErrorCodeResponse
+  property_count: 3
+  slug: bird-smsstats-by-error-code-response
+- name: SMSStatsByOriginatorResponse
+  property_count: 3
+  slug: bird-smsstats-by-originator-response
+- name: SMSStatsSummary
+  property_count: 4
+  slug: bird-smsstats-summary
+- name: SMSSuppressionCreate
+  property_count: 2
+  slug: bird-smssuppression-create
+- name: SMSSuppressionList
+  property_count: 4
+  slug: bird-smssuppression-list
+- name: SMSSuppression
+  property_count: 15
+  slug: bird-smssuppression
+- name: SMSTemplateLanguageList
+  property_count: 1
+  slug: bird-smstemplate-language-list
+- name: SMSTemplateLanguage
+  property_count: 5
+  slug: bird-smstemplate-language
+- name: SMSTemplate
+  property_count: 20
+  slug: bird-smstemplate
+- name: SMSTemplateVersionList
+  property_count: 4
+  slug: bird-smstemplate-version-list
+- name: SMSTemplateVersion
+  property_count: 10
+  slug: bird-smstemplate-version
+- name: SuppressionCreate
+  property_count: 1
+  slug: bird-suppression-create
+- name: SuppressionList
+  property_count: 4
+  slug: bird-suppression-list
+- name: Suppression
+  property_count: 9
+  slug: bird-suppression
+- name: TemplateCreate
+  property_count: 4
+  slug: bird-template-create
+- name: TemplateList
+  property_count: 5
+  slug: bird-template-list
+- name: Template
+  property_count: 8
+  slug: bird-template
+- name: TranscriptionCreate
+  property_count: 1
+  slug: bird-transcription-create
+- name: TranscriptionList
+  property_count: 2
+  slug: bird-transcription-list
+- name: TranscriptionResponse
+  property_count: 1
+  slug: bird-transcription-response
+- name: VerificationCheckRequest
+  property_count: 2
+  slug: bird-verification-check-request
+- name: VerificationCheckResult
+  property_count: 4
+  slug: bird-verification-check-result
+- name: VerificationCreateRequest
+  property_count: 3
+  slug: bird-verification-create-request
+- name: VerificationNextChannelRequest
+  property_count: 1
+  slug: bird-verification-next-channel-request
+- name: Verification
+  property_count: 11
+  slug: bird-verification
+- name: VerifyCreate
+  property_count: 10
+  slug: bird-verify-create
+- name: Verify
+  property_count: 8
+  slug: bird-verify
+- name: VoiceCall
+  property_count: 11
+  slug: bird-voice-call
+- name: VoiceDestinationList
+  property_count: 2
+  slug: bird-voice-destination-list
+- name: VoiceDestinationsUpdate
+  property_count: 1
+  slug: bird-voice-destinations-update
+- name: VoiceLegList
+  property_count: 4
+  slug: bird-voice-leg-list
+- name: VoiceLeg
+  property_count: 22
+  slug: bird-voice-leg
+- name: VoiceMessageCreate
+  property_count: 11
+  slug: bird-voice-message-create
+- name: VoiceMessageList
+  property_count: 6
+  slug: bird-voice-message-list
+- name: VoiceMessage
+  property_count: 12
+  slug: bird-voice-message
+- name: VoiceNumberList
+  property_count: 4
+  slug: bird-voice-number-list
+- name: VoiceNumber
+  property_count: 8
+  slug: bird-voice-number
+- name: VoiceNumberUpdate
+  property_count: 2
+  slug: bird-voice-number-update
+- name: VoiceSettings
+  property_count: 2
+  slug: bird-voice-settings
+- name: VoiceSettingsUpdate
+  property_count: 2
+  slug: bird-voice-settings-update
+- name: VoiceTrunkCreate
+  property_count: 6
+  slug: bird-voice-trunk-create
+- name: VoiceTrunkGateway
+  property_count: 8
+  slug: bird-voice-trunk-gateway
+- name: VoiceTrunkGatewayUpdate
+  property_count: 4
+  slug: bird-voice-trunk-gateway-update
+- name: VoiceTrunkUpdate
+  property_count: 8
+  slug: bird-voice-trunk-update
+- name: WebhookEndpointCreate
+  property_count: 5
+  slug: bird-webhook-endpoint-create
+- name: WebhookEndpointCreated
+  property_count: 11
+  slug: bird-webhook-endpoint-created
+- name: WebhookEndpoint
+  property_count: 9
+  slug: bird-webhook-endpoint
+- name: WebhookEndpointUpdate
+  property_count: 6
+  slug: bird-webhook-endpoint-update
+- name: WebhookReplayRequest
+  property_count: 2
+  slug: bird-webhook-replay-request
+- name: WebhookTestResponse
+  property_count: 6
+  slug: bird-webhook-test-response
+- name: WhatsAppBusinessAccountList
+  property_count: 4
+  slug: bird-whats-app-business-account-list
+- name: WhatsAppBusinessAccount
+  property_count: 13
+  slug: bird-whats-app-business-account
+- name: WhatsAppInboundStatsByPhoneNumberResponse
+  property_count: 3
+  slug: bird-whats-app-inbound-stats-by-phone-number-response
+- name: WhatsAppInboundStatsSummaryResponse
+  property_count: 3
+  slug: bird-whats-app-inbound-stats-summary-response
+- name: WhatsAppKeywordRuleCreate
+  property_count: 5
+  slug: bird-whats-app-keyword-rule-create
+- name: WhatsAppKeywordRuleList
+  property_count: 1
+  slug: bird-whats-app-keyword-rule-list
+- name: WhatsAppKeywordRule
+  property_count: 10
+  slug: bird-whats-app-keyword-rule
+- name: WhatsAppKeywordRuleUpdate
+  property_count: 2
+  slug: bird-whats-app-keyword-rule-update
+- name: WhatsAppMessage
+  property_count: 31
+  slug: bird-whats-app-message
+- name: WhatsAppMessageSendRequest
+  property_count: 15
+  slug: bird-whats-app-message-send-request
+- name: WhatsAppNumberEventList
+  property_count: 4
+  slug: bird-whats-app-number-event-list
+- name: WhatsAppNumberList
+  property_count: 4
+  slug: bird-whats-app-number-list
+- name: WhatsAppNumberProfile
+  property_count: 13
+  slug: bird-whats-app-number-profile
+- name: WhatsAppNumber
+  property_count: 20
+  slug: bird-whats-app-number
+- name: WhatsAppReactionAccepted
+  property_count: 2
+  slug: bird-whats-app-reaction-accepted
+- name: WhatsAppReactionUpsert
+  property_count: 1
+  slug: bird-whats-app-reaction-upsert
+- name: WhatsAppReadReceiptRequest
+  property_count: 1
+  slug: bird-whats-app-read-receipt-request
+- name: WhatsAppReadReceipt
+  property_count: 1
+  slug: bird-whats-app-read-receipt
+- name: WhatsAppStatsByCountryResponse
+  property_count: 3
+  slug: bird-whats-app-stats-by-country-response
+- name: WhatsAppStatsByErrorCodeResponse
+  property_count: 3
+  slug: bird-whats-app-stats-by-error-code-response
+- name: WhatsAppStatsByTemplateCategoryResponse
+  property_count: 3
+  slug: bird-whats-app-stats-by-template-category-response
+- name: WhatsAppStatsSummary
+  property_count: 5
+  slug: bird-whats-app-stats-summary
+- name: WhatsAppTemplateLanguageList
+  property_count: 1
+  slug: bird-whats-app-template-language-list
+- name: WhatsAppTemplateLanguage
+  property_count: 14
+  slug: bird-whats-app-template-language
+- name: WhatsAppTemplateList
+  property_count: 4
+  slug: bird-whats-app-template-list
+- name: WhatsAppTemplate
+  property_count: 21
+  slug: bird-whats-app-template
+- name: WhatsAppTemplateVersionList
+  property_count: 4
+  slug: bird-whats-app-template-version-list
+- name: WhatsAppTemplateVersion
+  property_count: 6
+  slug: bird-whats-app-template-version
+- name: WorkspaceCreate
+  property_count: 1
+  slug: bird-workspace-create
+- name: Workspace
+  property_count: 7
+  slug: bird-workspace
 jsonld:
 - class_count: 53
   name: Bird Context
@@ -2058,18 +3170,18 @@ modified: '2026-08-08'
 name: Bird
 nav: Providers
 network: true
-overview: 'Bird publishes 21 API contracts, indexed on the [APIs.io](https://apis.io/) network as 85 APIs, including FAQ API, Intent API, SMS Messaging API, and 82 more. Tagged areas include Communications, SMS, Email, WhatsApp, and Voice.
+overview: 'Bird publishes 22 API contracts, indexed on the [APIs.io](https://apis.io/) network as 99 APIs, including FAQ API, Intent API, SMS Messaging API, and 96 more. Tagged areas include Communications, SMS, Email, WhatsApp, and Voice.
 
 
-  The Bird catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 1 Spectral governance ruleset.
+  The Bird catalog on APIs.io includes 3 event-driven AsyncAPI specifications, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Bird''s developer surface includes authentication, documentation, engineering blog, pricing, API reference, and 19 more developer resources.'
+  Bird''s developer surface includes changelog, CLI, sandbox, support, getting-started guide, authentication, documentation, and 49 more developer resources.'
 plans:
 - name: Bird Plans Pricing
   plan_count: 0
   slug: bird-plans-pricing
-random_paper: 1
+random_paper: 25
 rate_limits:
 - limit_count: 0
   name: Bird Rate Limits
@@ -2086,16 +3198,28 @@ rules:
     info: 2
     warn: 3
   slug: bird-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 109
+  extends:
+  - spectral:oas
+  name: Bird API Rules
+  rule_count: 68
+  severity_counts:
+    error: 37
+    hint: 0
+    info: 1
+    warn: 30
+  slug: bird-rules
 score:
-  band: developing
-  composite: 49.5
+  band: exemplar
+  composite: 72.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.44
+      contribution: 0.95
       facet: regulatory
       mean: 20.4
-      score: 23.3
+      score: 26.7
       weight: 0.15
     - against: peer mean
       contribution: 5.4
@@ -2103,48 +3227,50 @@ score:
       mean: 7.06
       score: 61.1
       weight: 0.1
-    base: 43.69
+    base: 66.37
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 49.53
+    uncapped: 72.71
   coverage:
-    artifact_dirs: 31
-    catalog_earned: 51.3
+    artifact_dirs: 44
+    catalog_earned: 66.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 63.8
+    catalog_gap: 49.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 22.4
   facets:
-    access_clarity: 19.1
-    contract_governance: 9.8
-    contract_quality: 71.8
-    developer_ergonomics: 40.5
-    discoverability: 80.0
-    operational_transparency: 35.7
+    access_clarity: 44.7
+    contract_governance: 45.5
+    contract_quality: 80.3
+    developer_ergonomics: 85.3
+    discoverability: 83.3
+    operational_transparency: 50.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 49.5
+  previous_composite: 50.3
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 119
+      marker_coverage: 41.5
+      total: 94
     mcp: first-party
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 23.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 26.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 61.1
@@ -2165,7 +3291,17 @@ security:
 - kind: trust-center
   name: Bird Trust Center
   slug: bird-trust-center
-  summary_line: SOC 2, ISO 27001, HIPAA, GDPR
+  summary_line: trust center published
+skill_count: 4
+skills:
+- name: bird-create-and-test-webhook
+  slug: bird-create-and-test-webhook
+- name: bird-send-and-list-channel-messages
+  slug: bird-send-and-list-channel-messages
+- name: bird-verify-token-flow
+  slug: bird-verify-token-flow
+- name: bird-voice-message-send-and-view
+  slug: bird-voice-message-send-and-view
 slug: bird
 tags:
 - Communications

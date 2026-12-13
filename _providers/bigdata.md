@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.2
-  scored_at: '2026-11-28'
+  score: 31.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -60,39 +62,151 @@ apis:
   baseurl_source: declared
   description: Analyst estimates and ratings including analyst ratings, estimates, target prices, and earnings surprises
   name: RavenPack Analyst Estimates API
+  phrasing_intents:
+  - id: query_analyst_estimates_v1_analyst_estimates_query_post
+    intent: Get analyst estimates for a stock
+    question: What does each analyst forecast for a company's revenue and EPS?
+  - id: query_analyst_ratings_v1_analyst_ratings_query_post
+    intent: Get analyst ratings and recommendations
+    question: How many analysts rate a stock a buy versus a sell?
+  - id: query_latest_surprise_v1_latest_surprise_query_post
+    intent: Get the latest earnings surprise
+    question: Did a company beat, miss or meet its earnings estimates last quarter?
+  - id: query_target_price_v1_target_price_query_post
+    intent: Get analyst target prices
+    question: What is the analyst consensus target price for a stock?
+  phrasing_ops: 4
   slug: bigdata-analyst-estimates-api
 - baseURL: https://api.bigdata.com/
   baseurl_source: declared
   description: Company information and events including company profile and events calendar
   name: RavenPack Company & Events API
+  phrasing_intents:
+  - id: query_company_profile_v1_company_profile_query_post
+    intent: Get a company's profile
+    question: What is the CEO and market cap of a company?
+  - id: query_company_screener_v1_company_screener_query_post
+    intent: Screen stocks and funds
+    question: Which stocks have a high dividend yield?
+  - id: query_events_calendar_v1_events_calendar_query_post
+    intent: Get corporate events
+    question: When is a company's next earnings call?
+  - id: query_esg_performance_score_v1_esg_performance_score__post
+    intent: Get a company's ESG score
+    question: How sustainable is a company's ESG performance?
+  - id: query_economic_calendar_v1_economic_calendar_query__post
+    intent: Get scheduled economic releases
+    question: What inflation and employment data is scheduled for next week?
+  phrasing_ops: 5
   slug: bigdata-company-events-api
 - baseURL: https://api.bigdata.com/
   baseurl_source: declared
   description: Financial statements and ratios including balance sheet, income statement, cash flow statement, key metrics TTM, and company ratios TTM
   name: RavenPack Financials & Ratios API
+  phrasing_intents:
+  - id: query_balance_sheet_v1_balance_sheet_query_post
+    intent: Get a company's balance sheet
+    question: What are a company's assets, liabilities and equity over time?
+  - id: query_cash_flow_statement_v1_cash_flow_statement_query_post
+    intent: Get a company's cash flow statement
+    question: How much cash did a company generate from operations, investing and financing?
+  - id: query_company_ratios_ttm_v1_company_ratios_ttm_query_post
+    intent: Get a company's trailing twelve-month ratios
+    question: What revenue, expenses and profitability ratios does a company report for the last twelve months?
+  - id: query_income_statement_v1_income_statement_query_post
+    intent: Get a company's income statement
+    question: What were a company's revenue and expenses over time?
+  - id: query_key_metrics_TTM_v1_key_metrics_ttm_query_post
+    intent: Get a company's trailing twelve-month key metrics
+    question: What profitability, capital efficiency and liquidity metrics does a company report for the last year?
+  - id: query_company_revenue_geographic_v1_company_revenue_geographic_segments_query_post
+    intent: Get a company's revenue by geography
+    question: How much revenue does a company make in each region?
+  - id: query_company_revenue_product_v1_company_revenue_product_segments_query_post
+    intent: Get a company's revenue by product
+    question: Which products drive a company's revenue?
+  phrasing_ops: 7
   slug: bigdata-financials-ratios-api
 - baseURL: https://api.bigdata.com/
   baseurl_source: declared
   description: 'Bond reference data: the bonds a company has issued and their terms'
   name: RavenPack Fixed Income API
+  phrasing_intents:
+  - id: query_bonds_by_issuer_v1_fixed_income_corporate_issuer_query__post
+    intent: List a company's issued bonds
+    question: What bonds has a company issued, with their ISIN and maturity?
+  - id: query_bond_by_isin_v1_fixed_income_corporate_isin_query__post
+    intent: Look up bonds by ISIN
+    question: What are the terms of a bond given its ISIN?
+  phrasing_ops: 2
   slug: bigdata-fixed-income-api
 - baseURL: https://api.bigdata.com/
   baseurl_source: declared
   description: Institutional fund holdings from SEC 13F filings including fund holdings and stock fund holdings
   name: RavenPack Fund Holdings API
+  phrasing_intents:
+  - id: Holdings_v1_holdings_funds_stocks_post
+    intent: Get a fund's disclosed holdings
+    question: How many stocks does a fund hold according to its 13F filings?
+  - id: Stock_Funds_Holdings_v1_holdings_stocks_funds_post
+    intent: Find funds holding a stock
+    question: Which institutional funds hold a particular stock?
+  - id: Fund_Position_Signals_v1_holdings_funds_trends__post
+    intent: See hedge fund position trends
+    question: Where are hedge funds increasing or reducing positions on stocks?
+  phrasing_ops: 3
   slug: bigdata-fund-holdings-api
 - baseURL: https://api.bigdata.com/
   baseurl_source: declared
   description: Market data endpoints including intraday prices, daily prices, price changes, and real-time quotes
   name: RavenPack Market Data API
+  phrasing_intents:
+  - id: query_daily_prices_v1_price_daily_query_post
+    intent: Get daily historical prices and volume
+    question: Can I pull daily open, high, low, close and volume for a stock over a date range?
+  - id: query_intraday_prices_v1_price_intraday_query_post
+    intent: Get intraday prices at an interval
+    question: Can I get minute-by-minute prices for a stock over a session?
+  - id: query_aftermarket_v1_price_aftermarket_query_post
+    intent: Get after-hours trade and quote data
+    question: What were the latest after-hours trades and quotes for a stock?
+  - id: query_dividends_v1_dividends_query_post
+    intent: Get historical and upcoming dividends
+    question: What dividends have been paid and declared for a stock?
+  - id: query_price_changes_v1_price_changes_query_post
+    intent: Track percentage price changes
+    question: How much has a stock's price changed in a day, month or year?
+  - id: query_company_quote_v1_quote_query_post
+    intent: Get real-time quotes for an asset
+    question: What is the current price and volume of a stock right now?
+  - id: query_entity_sentiment_v1_entity_sentiment__post
+    intent: Get daily sentiment for an entity
+    question: How is sentiment trending for a company over a date range?
+  phrasing_ops: 7
   slug: bigdata-market-data-api
 - baseURL: https://api.bigdata.com/
   baseurl_source: declared
   description: Private company data including profile, headquarters, funding totals and valuation
   name: RavenPack Private Markets API
+  phrasing_intents:
+  - id: Private_Company_Overview_v1_private_companies_query_post
+    intent: Get an overview of private companies
+    question: What has a private company raised and what was it last valued at?
+  - id: Private_Company_Funding_Rounds_v1_funding_rounds_query_post
+    intent: List a private company's funding rounds
+    question: When did a private company raise each of its funding rounds and how much?
+  - id: Private_Company_People_v1_private_company_people_query_post
+    intent: List a private company's people
+    question: Who holds or has held a position at a private company?
+  phrasing_ops: 3
   slug: bigdata-private-markets-api
 artifact_total: 52
 common:
+- group: other
+  href: https://artifacts.apis.io/bigdata/capabilities/bigdata-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/bigdata-capability-edges.yml
 - group: auth
   href: https://artifacts.apis.io/bigdata/well-known/bigdata-status-security.txt
   title: ''
@@ -261,6 +375,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/bigdata-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.bigdata.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.bigdata.com/.well-known/skills/index.json
 created: '2026-10-19'
 description: RavenPack provides AI-driven analytics and data solutions for finance, delivering real-time insights, sentiment analysis, and predictive modeling to help firms make data‑driven decisions across markets, risk, and strategy. The platform aggregates news, social media, and alternative data, transforming it into structured, searchable signals for investors, traders, and analysts.
 finops:
@@ -391,12 +513,12 @@ overview: 'RavenPack publishes 1 API contract, indexed on the [APIs.io](https://
   The RavenPack catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  RavenPack''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, pricing, engineering blog, and 29 more developer resources.'
+  RavenPack''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, pricing, engineering blog, and 32 more developer resources.'
 plans:
 - name: RavenPack Plans Pricing
   plan_count: 2
   slug: bigdata-plans-pricing
-random_paper: 14
+random_paper: 16
 rate_limits:
 - limit_count: 2
   name: RavenPack Rate Limits
@@ -416,7 +538,7 @@ rules:
   slug: bigdata-rules
 score:
   band: strong
-  composite: 61.4
+  composite: 60.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -431,22 +553,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 60.96
+    base: 59.78
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.4
+    uncapped: 60.22
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 41
     catalog_earned: 78.8
     catalog_earned_first_party: 16.0
     catalog_gap: 36.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.2
   facets:
     access_clarity: 68.1
     contract_governance: 22.0
     contract_quality: 72.2
-    developer_ergonomics: 54.2
+    developer_ergonomics: 48.3
     discoverability: 83.9
     operational_transparency: 57.1
   previous_composite: 61.4
@@ -466,8 +588,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

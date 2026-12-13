@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: flavored
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 43.0
-  scored_at: '2026-11-28'
+  score: 42.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -103,6 +105,10 @@ common:
   title: ''
   type: Website
   url: https://savvly.com/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://savvly.com/.well-known/agent-skills/index.json
 created: '2026-07-17'
 description: Savvly is a company surfaced as a portfolio company of techstars and added to the API Evangelist network as a stub for enrichment. This profile is a lead awaiting the enrichment pipeline.
 layout: provider
@@ -118,7 +124,7 @@ overview: 'Savvly publishes 1 API contract, indexed on the [APIs.io](https://api
 
 
   The Savvly catalog on APIs.io includes 1 Spectral governance ruleset.'
-random_paper: 1
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 86
@@ -143,9 +149,9 @@ score:
       mean: 15.1
       score: 0.0
       weight: 0.15
-    base: 20.2
+    base: 20.18
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 17.93
+    uncapped: 17.91
   coverage:
     artifact_dirs: 22
     catalog_earned: 19.5
@@ -158,7 +164,7 @@ score:
     access_clarity: 0.0
     contract_governance: 18.2
     contract_quality: 55.3
-    developer_ergonomics: 1.8
+    developer_ergonomics: 1.7
     discoverability: 38.3
     operational_transparency: 0.0
   previous_composite: 17.9
@@ -178,8 +184,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

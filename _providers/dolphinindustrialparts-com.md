@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 7.0
-  scored_at: '2026-11-28'
+  score: 6.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -143,7 +145,7 @@ overview: 'Dolphin Industrial Parts is listed with 1 API on the [APIs.io](https:
 
 
   The Dolphin Industrial Parts catalog on APIs.io includes 1 Spectral governance ruleset.'
-random_paper: 25
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 69
@@ -168,9 +170,9 @@ score:
       mean: 15.1
       score: 12.7
       weight: 0.15
-    base: 13.44
+    base: 13.42
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 13.08
+    uncapped: 13.06
   coverage:
     artifact_dirs: 14
     catalog_earned: 41.5
@@ -183,7 +185,7 @@ score:
     access_clarity: 17.0
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 1.8
+    developer_ergonomics: 1.7
     discoverability: 75.0
     operational_transparency: 0.0
   jurisdiction:
@@ -211,8 +213,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 12.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

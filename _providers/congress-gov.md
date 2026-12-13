@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,23 +11,25 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
@@ -36,45 +38,26 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.5
-  scored_at: '2026-11-28'
+  score: 29.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Congress.gov API Agentic Access
+  name: Library of Congress Agentic Access
   operation_count: 108
   slug: congress-gov-agentic-access
   summary_line: 108 operations
-api_count: 1
+api_count: 2
 apis:
-- baseURL: https://api.congress.gov/v3
-  baseurl_source: declared
-  description: Returns amendment data from the API
-  name: Congress.gov API Amendments API
-  slug: congress-gov-amendments-api
-- baseURL: https://api.congress.gov/v3
-  baseurl_source: declared
-  description: Returns bill data from the API
-  name: Congress.gov API Bill API
-  slug: congress-gov-bill-api
-- baseURL: https://api.congress.gov/v3
-  baseurl_source: declared
-  description: Returns bound Congressional Record data from the API
-  name: Congress.gov API Bound Congressional Record API
-  slug: congress-gov-bound-congressional-record-api
-- baseURL: https://api.congress.gov/v3
-  baseurl_source: declared
-  description: Returns committee data from the API
-  name: Congress.gov API Committee API
-  slug: congress-gov-committee-api
 - baseURL: https://api.congress.gov/v3
   baseurl_source: declared
   description: Returns committee meeting data from the API
@@ -155,7 +138,27 @@ apis:
   description: Returns treaty data from the API
   name: Congress.gov API Treaty API
   slug: congress-gov-treaty-api
-artifact_total: 191
+- baseURL: https://api.congress.gov/v3
+  baseurl_source: declared
+  description: Returns amendment data from the API
+  name: Congress.gov API Amendments API
+  slug: congress-gov-amendments-api
+- baseURL: https://api.congress.gov/v3
+  baseurl_source: declared
+  description: Returns bill data from the API
+  name: Congress.gov API Bill API
+  slug: congress-gov-bill-api
+- baseURL: https://api.congress.gov/v3
+  baseurl_source: declared
+  description: Returns bound Congressional Record data from the API
+  name: Congress.gov API Bound Congressional Record API
+  slug: congress-gov-bound-congressional-record-api
+- baseURL: https://api.congress.gov/v3
+  baseurl_source: declared
+  description: Returns committee data from the API
+  name: Congress.gov API Committee API
+  slug: congress-gov-committee-api
+artifact_total: 237
 collections:
 - collection_type: open
   name: Congress.gov amendments API
@@ -218,6 +221,71 @@ collections:
   name: Congress.gov amendments treaty API
   slug: open-congress-gov-treaty-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/congress-gov/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/congress-gov/rules/congress-gov-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/congress-gov-rules.yml
+- group: design
+  href: https://artifacts.apis.io/congress-gov/rules/congress-gov-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/congress-gov-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/congress-gov/json-ld/congress-gov-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/congress-gov-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/congress-gov/vocabulary/congress-gov-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/congress-gov-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/congress-gov/data-model/congress-gov-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/congress-gov-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/congress-gov/errors/congress-gov-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/congress-gov-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/congress-gov/conformance/congress-gov-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/congress-gov-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/congress-gov/hosts/congress-gov-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/congress-gov-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/congress-gov/integrations/congress-gov-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/congress-gov-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/congress-gov/vendors/congress-gov-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/congress-gov-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/congress-gov/packages/congress-gov-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/congress-gov-packages.yml
+- group: build
+  href: https://artifacts.apis.io/congress-gov/packages/congress-gov-packages.yml
+  title: ''
+  type: Packages
+  url: packages/congress-gov-packages.yml
 - group: other
   href: https://artifacts.apis.io/congress-gov/capabilities/congress-gov-capability-edges.yml
   title: ''
@@ -286,36 +354,36 @@ common:
   type: FinOps
   url: finops/congress-gov-finops.yml
 created: '2026-06-13'
-description: The official REST API for the United States Congress, provided by the Library of Congress. It offers public access to machine-readable legislative data including bills, amendments, laws, committee reports, the Congressional Record, nominations, treaties, CRS reports, house votes, hearings, and member information. The API is free to use and requires a key obtained via the Data.gov signup page. Responses are available in JSON or XML format, with version 3 (v3) as the current release.
+description: The Library of Congress provides the Congress.gov REST API, a free public service that delivers machine‑readable legislative data from the United States Congress. The API gives developers programmatic access to detailed information on bills, amendments, laws, committee reports, the Congressional Record, nominations, treaties, CRS reports, House votes, hearings, and member biographies. Data is available in JSON and XML formats, with the current version 3 (v3) endpoint. Access requires an API key that can be obtained through the Data.gov registration process, enabling transparent and open use of federal legislative information for research, civic tech, and public‑policy applications.
 examples:
 - key_count: 3
-  name: Congress.gov API Amendment List Example
+  name: Library of Congress Amendment List Example
   slug: congress-gov-amendment-list-example
 - key_count: 2
-  name: Congress.gov API Bill Detail Example
+  name: Library of Congress Bill Detail Example
   slug: congress-gov-bill-detail-example
 - key_count: 3
-  name: Congress.gov API Bill List Example
+  name: Library of Congress Bill List Example
   slug: congress-gov-bill-list-example
 - key_count: 3
-  name: Congress.gov API Committee List Example
+  name: Library of Congress Committee List Example
   slug: congress-gov-committee-list-example
 - key_count: 1
-  name: Congress.gov API Congressional Record Example
+  name: Library of Congress Congressional Record Example
   slug: congress-gov-congressional-record-example
 - key_count: 3
-  name: Congress.gov API Member List Example
+  name: Library of Congress Member List Example
   slug: congress-gov-member-list-example
 - key_count: 3
-  name: Congress.gov API Nomination List Example
+  name: Library of Congress Nomination List Example
   slug: congress-gov-nomination-list-example
 - key_count: 3
-  name: Congress.gov API Treaty List Example
+  name: Library of Congress Treaty List Example
   slug: congress-gov-treaty-list-example
 finops:
 - has_sources: false
   method: generated
-  name: Congress.gov API Finops
+  name: Library of Congress Finops
   primary_unit: ''
   service_category: ''
   slug: congress-gov-finops
@@ -331,9 +399,24 @@ json_schemas:
 - name: amendedBill
   property_count: 8
   slug: congress-gov-amendedbill
+- name: AmendmentActions
+  property_count: 0
+  slug: congress-gov-amendment-actions
+- name: AmendmentAmendments
+  property_count: 0
+  slug: congress-gov-amendment-amendments
+- name: AmendmentCosponsors
+  property_count: 0
+  slug: congress-gov-amendment-cosponsors
+- name: AmendmentNumber
+  property_count: 10
+  slug: congress-gov-amendment-number
 - name: Amendment
   property_count: 8
   slug: congress-gov-amendment
+- name: AmendmentText
+  property_count: 0
+  slug: congress-gov-amendment-text
 - name: AmendmentActions
   property_count: 0
   slug: congress-gov-amendmentactions
@@ -378,13 +461,55 @@ json_schemas:
   slug: congress-gov-billsummariesarray
 - name: BoundCongressionalRecord
   property_count: 1
+  slug: congress-gov-bound-congressional-record
+- name: BoundCongressionalRecord
+  property_count: 1
   slug: congress-gov-boundcongressionalrecord
 - name: cboCost
   property_count: 4
   slug: congress-gov-cbocost
+- name: CommitteeBills
+  property_count: 3
+  slug: congress-gov-committee-bills
+- name: CommitteeDetail
+  property_count: 9
+  slug: congress-gov-committee-detail
+- name: CommitteeHouseCommunication
+  property_count: 7
+  slug: congress-gov-committee-house-communication
+- name: CommitteeMeetingDetail
+  property_count: 16
+  slug: congress-gov-committee-meeting-detail
+- name: CommitteeMeeting
+  property_count: 0
+  slug: congress-gov-committee-meeting
+- name: CommitteeNominations
+  property_count: 0
+  slug: congress-gov-committee-nominations
+- name: CommitteePrintDetail
+  property_count: 10
+  slug: congress-gov-committee-print-detail
+- name: CommitteePrintDetailText
+  property_count: 0
+  slug: congress-gov-committee-print-detail-text
+- name: CommitteePrint
+  property_count: 0
+  slug: congress-gov-committee-print
+- name: CommitteeReportsNumber
+  property_count: 0
+  slug: congress-gov-committee-reports-number
+- name: CommitteeReports
+  property_count: 0
+  slug: congress-gov-committee-reports
+- name: CommitteeReportsText
+  property_count: 0
+  slug: congress-gov-committee-reports-text
 - name: Committee
   property_count: 6
   slug: congress-gov-committee
+- name: CommitteeSenateCommunication
+  property_count: 7
+  slug: congress-gov-committee-senate-communication
 - name: committeeBill
   property_count: 7
   slug: congress-gov-committeebill
@@ -465,16 +590,34 @@ json_schemas:
   slug: congress-gov-congresses
 - name: CongressionalRecord
   property_count: 2
+  slug: congress-gov-congressional-record
+- name: CongressionalRecord
+  property_count: 2
   slug: congress-gov-congressionalrecord
 - name: CoSponsor
   property_count: 10
   slug: congress-gov-cosponsor
+- name: CrsReportDetail
+  property_count: 13
+  slug: congress-gov-crs-report-detail
+- name: CrsReport
+  property_count: 1
+  slug: congress-gov-crs-report
 - name: CrsReport
   property_count: 1
   slug: congress-gov-crsreport
 - name: CrsReportDetail
   property_count: 13
   slug: congress-gov-crsreportdetail
+- name: DailyCongressionalRecordArticles
+  property_count: 1
+  slug: congress-gov-daily-congressional-record-articles
+- name: DailyCongressionalRecordIssue
+  property_count: 1
+  slug: congress-gov-daily-congressional-record-issue
+- name: DailyCongressionalRecord
+  property_count: 0
+  slug: congress-gov-daily-congressional-record
 - name: DailyCongressionalRecord
   property_count: 0
   slug: congress-gov-dailycongressionalrecord
@@ -493,6 +636,9 @@ json_schemas:
 - name: fullIssue
   property_count: 3
   slug: congress-gov-fullissue
+- name: HearingDetail
+  property_count: 11
+  slug: congress-gov-hearing-detail
 - name: hearing
   property_count: 5
   slug: congress-gov-hearing
@@ -502,6 +648,27 @@ json_schemas:
 - name: Hearings
   property_count: 0
   slug: congress-gov-hearings
+- name: HouseCommunicationTypeNumber
+  property_count: 15
+  slug: congress-gov-house-communication-type-number
+- name: HouseCommunications
+  property_count: 1
+  slug: congress-gov-house-communications
+- name: HouseRequirement
+  property_count: 1
+  slug: congress-gov-house-requirement
+- name: HouseRequirements
+  property_count: 1
+  slug: congress-gov-house-requirements
+- name: HouseVoteMembers
+  property_count: 14
+  slug: congress-gov-house-vote-members
+- name: HouseVoteNumber
+  property_count: 14
+  slug: congress-gov-house-vote-number
+- name: HouseVote
+  property_count: 13
+  slug: congress-gov-house-vote
 - name: houseCommunication
   property_count: 6
   slug: congress-gov-housecommunication
@@ -541,6 +708,9 @@ json_schemas:
 - name: latestNominationAction
   property_count: 2
   slug: congress-gov-latestnominationaction
+- name: LawNumber
+  property_count: 23
+  slug: congress-gov-law-number
 - name: Law
   property_count: 11
   slug: congress-gov-law
@@ -556,6 +726,9 @@ json_schemas:
 - name: legislativeSubjects
   property_count: 2
   slug: congress-gov-legislativesubjects
+- name: MatchCommunications
+  property_count: 1
+  slug: congress-gov-match-communications
 - name: matchCommunication
   property_count: 2
   slug: congress-gov-matchcommunication
@@ -568,6 +741,9 @@ json_schemas:
 - name: Member
   property_count: 15
   slug: congress-gov-member
+- name: MemberSponsoredLegislation
+  property_count: 0
+  slug: congress-gov-member-sponsored-legislation
 - name: memberDetailTerms
   property_count: 7
   slug: congress-gov-memberdetailterms
@@ -580,6 +756,18 @@ json_schemas:
 - name: memberTerms
   property_count: 2
   slug: congress-gov-memberterms
+- name: NominationActions
+  property_count: 1
+  slug: congress-gov-nomination-actions
+- name: NominationCommittees
+  property_count: 1
+  slug: congress-gov-nomination-committees
+- name: NominationHearing
+  property_count: 1
+  slug: congress-gov-nomination-hearing
+- name: NominationNominee
+  property_count: 1
+  slug: congress-gov-nomination-nominee
 - name: Nomination
   property_count: 1
   slug: congress-gov-nomination
@@ -640,6 +828,12 @@ json_schemas:
 - name: sectionArticle
   property_count: 4
   slug: congress-gov-sectionarticle
+- name: SenateCommunicationTypeNumber
+  property_count: 8
+  slug: congress-gov-senate-communication-type-number
+- name: SenateCommunications
+  property_count: 1
+  slug: congress-gov-senate-communications
 - name: senatecommittee
   property_count: 3
   slug: congress-gov-senatecommittee
@@ -697,6 +891,15 @@ json_schemas:
 - name: topic
   property_count: 1
   slug: congress-gov-topic
+- name: TreatyActions
+  property_count: 1
+  slug: congress-gov-treaty-actions
+- name: TreatyCommittees
+  property_count: 1
+  slug: congress-gov-treaty-committees
+- name: TreatyDetail
+  property_count: 1
+  slug: congress-gov-treaty-detail
 - name: Treaty
   property_count: 1
   slug: congress-gov-treaty
@@ -734,30 +937,30 @@ jsonld:
   slug: congress-gov-context
 layout: provider
 modified: '2026-06-13'
-name: Congress.gov API
+name: Library of Congress
 nav: Providers
 network: true
-overview: 'Congress.gov API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Amendments API, Bill API, Bound Congressional Record API, and 17 more. Tagged areas include Government, Legislative, Congress, Bills, and Amendments.
+overview: 'Library of Congress publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Congress.gov API Committee Meeting API, Congress.gov API Committee Print API, Congress.gov API Committee Report API, and 17 more. Tagged areas include Government, Legislative, Congress, Bills, and Amendments.
 
 
-  The Congress.gov API catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Library of Congress catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Congress.gov API''s developer surface includes authentication, documentation, engineering blog, pricing, signup flow, changelog, and 9 more developer resources.'
+  Library of Congress'' developer surface includes authentication, documentation, engineering blog, pricing, signup flow, changelog, and 22 more developer resources.'
 plans:
-- name: Congress.gov API Plans Pricing
+- name: Library of Congress Plans Pricing
   plan_count: 1
   slug: congress-gov-plans-pricing
-random_paper: 23
+random_paper: 13
 rate_limits:
-- limit_count: 3
-  name: Congress.gov API Rate Limits
+- limit_count: 1
+  name: Library of Congress Rate Limits
   slug: congress-gov-rate-limits
 rules:
 - authorship: generated
   effective_rule_count: 5
   extends: []
-  name: Congress.gov API — jsonschema rules
+  name: Library of Congress — jsonschema rules
   rule_count: 5
   severity_counts:
     error: 0
@@ -765,9 +968,21 @@ rules:
     info: 2
     warn: 3
   slug: congress-gov-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 93
+  extends:
+  - spectral:oas
+  name: Library of Congress API Rules
+  rule_count: 52
+  severity_counts:
+    error: 41
+    hint: 0
+    info: 1
+    warn: 10
+  slug: congress-gov-rules
 score:
-  band: thin
-  composite: 34.9
+  band: developing
+  composite: 44.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -776,41 +991,44 @@ score:
       mean: 13.3
       score: 10.8
       weight: 0.15
-    base: 35.29
+    base: 45.05
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.92
+    uncapped: 44.67
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 53.3
-    catalog_earned_first_party: 0.0
-    catalog_gap: 61.8
+    artifact_dirs: 30
+    catalog_earned: 73.0
+    catalog_earned_first_party: 8.0
+    catalog_gap: 42.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 9.8
   facets:
     access_clarity: 23.4
-    contract_governance: 9.8
-    contract_quality: 54.8
-    developer_ergonomics: 28.6
+    contract_governance: 31.8
+    contract_quality: 67.0
+    developer_ergonomics: 41.2
     discoverability: 66.1
-    operational_transparency: 26.2
+    operational_transparency: 38.1
   previous_composite: 34.9
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 100.0
       total: 20
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
     score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -818,11 +1036,11 @@ score:
 screenshot: https://apis.io/screenshots/congress-gov/congress-gov-2026-06-20T174909.png
 security:
 - kind: authentication
-  name: Congress.gov API Authentication
+  name: Library of Congress Authentication
   slug: congress-gov-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Congress.gov API Domain Security
+  name: Library of Congress Domain Security
   slug: congress-gov-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: congress-gov

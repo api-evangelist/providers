@@ -1,23 +1,24 @@
 ---
 access_model:
   confidence: low
-  label: Paid
+  label: Paid (free trial)
   onboarding: unknown
   pricing: paid
   public: false
   source:
   - plans
   - security
-  trial: false
+  trial: true
   try_now: false
 agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.0
-  scored_at: '2026-11-28'
+  score: 34.2
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://app.krosos.com
@@ -155,6 +157,10 @@ common:
   title: ''
   type: Website
   url: https://krosos.com/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/krosos/krosos-mcp
 coverage:
   checked: '2026-11-14'
   detail: Provider's documentation is HTML pages without a machine‑readable OpenAPI spec.
@@ -177,12 +183,12 @@ overview: 'Krosos is listed with 1 API on the [APIs.io](https://apis.io/) networ
   The Krosos catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Krosos'' developer surface includes pricing, documentation, changelog, engineering blog, getting-started guide, and 18 more developer resources.'
+  Krosos'' developer surface includes pricing, documentation, changelog, engineering blog, getting-started guide, and 19 more developer resources.'
 plans:
 - name: Krosos Plans Pricing
   plan_count: 4
   slug: krosos-com-plans-pricing
-random_paper: 23
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 64
@@ -198,7 +204,7 @@ rules:
   slug: krosos-com-rules
 score:
   band: thin
-  composite: 36.5
+  composite: 37.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -207,22 +213,22 @@ score:
       mean: 15.1
       score: 30.4
       weight: 0.15
-    base: 34.19
+    base: 35.33
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 36.48
+    uncapped: 37.62
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 15
     catalog_earned: 54.8
     catalog_earned_first_party: 12.0
     catalog_gap: 60.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
     contract_quality: 12.2
-    developer_ergonomics: 23.8
+    developer_ergonomics: 29.5
     discoverability: 76.8
     operational_transparency: 28.6
   jurisdiction:
@@ -251,13 +257,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/krosos-com/krosos-com-2026-12-08T223503.png
 security:
 - kind: domain-security
   name: Krosos Domain Security

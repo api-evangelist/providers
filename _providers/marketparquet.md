@@ -41,11 +41,10 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.8
-  scored_at: '2026-11-28'
+  scored_at: '2026-11-21'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -217,7 +216,7 @@ plans:
 - name: MarketParquet Plans Pricing
   plan_count: 3
   slug: marketparquet-plans-pricing
-random_paper: 10
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 56
@@ -233,7 +232,7 @@ rules:
   slug: marketparquet-rules
 score:
   band: developing
-  composite: 44.3
+  composite: 42.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -242,9 +241,9 @@ score:
       mean: 20.6
       score: 23.1
       weight: 0.15
-    base: 43.97
+    base: 42.32
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.34
+    uncapped: 42.69
   coverage:
     artifact_dirs: 27
     catalog_earned: 49.8
@@ -256,11 +255,11 @@ score:
   facets:
     access_clarity: 74.5
     contract_governance: 22.0
-    contract_quality: 59.0
+    contract_quality: 52.4
     developer_ergonomics: 21.4
     discoverability: 55.4
     operational_transparency: 14.3
-  previous_composite: 44.3
+  previous_composite: 42.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -276,8 +275,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 23.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: false

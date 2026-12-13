@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: platform
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 32.2
-  scored_at: '2026-11-28'
+  score: 33.0
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: API for trip planning, itineraries, and bookings.
@@ -199,7 +201,7 @@ plans:
 - name: Goyondo Plans Pricing
   plan_count: 2
   slug: goyondo-run-plans-pricing
-random_paper: 9
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 80
@@ -215,7 +217,7 @@ rules:
   slug: goyondo-run-rules
 score:
   band: developing
-  composite: 40.5
+  composite: 40.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -230,22 +232,22 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 38.67
+    base: 38.57
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.51
+    uncapped: 40.41
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 65.8
     catalog_earned_first_party: 8.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 42.6
     contract_governance: 22.0
     contract_quality: 60.3
-    developer_ergonomics: 23.8
+    developer_ergonomics: 23.3
     discoverability: 76.7
     operational_transparency: 0.0
   previous_composite: 40.5
@@ -258,12 +260,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 22.2
+screenshot: https://apis.io/screenshots/goyondo-run/goyondo-run-2026-12-08T213021.png
 security:
 - kind: domain-security
   name: Goyondo Domain Security

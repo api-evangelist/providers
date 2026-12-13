@@ -4,6 +4,6 @@ layout: provider
 name: capital-requirements
 nav: Providers
 network: true
-random_paper: 15
+random_paper: 23
 slug: capital-requirements
 ---

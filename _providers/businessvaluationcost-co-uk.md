@@ -32,6 +32,11 @@ apis:
   slug: businessvaluationcost-co-uk-mcp-api
 artifact_total: 9
 common:
+- group: other
+  href: https://artifacts.apis.io/businessvaluationcost-co-uk/capabilities/businessvaluationcost-co-uk-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/businessvaluationcost-co-uk-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/businessvaluationcost-co-uk/agentic-access/businessvaluationcost-co-uk-agentic-access.yml
   title: ''
@@ -172,8 +177,8 @@ overview: 'Business Valuation Cost publishes 1 API contract, indexed on the [API
   The Business Valuation Cost catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Business Valuation Cost''s developer surface includes authentication, documentation, engineering blog, pricing, support, and 21 more developer resources.'
-random_paper: 12
+  Business Valuation Cost''s developer surface includes authentication, documentation, engineering blog, pricing, support, and 22 more developer resources.'
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 89

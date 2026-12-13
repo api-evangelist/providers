@@ -21,12 +21,13 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: na
     markdown_negotiation: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.8
-  scored_at: '2026-11-28'
+  score: 23.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -52,14 +54,8 @@ agentic_access:
   operation_count: 312
   slug: elexon-agentic-access
   summary_line: 312 operations
-api_count: 1
+api_count: 2
 apis:
-- baseURL: https://data.elexon.co.uk/bmrs/api/v1
-  baseurl_source: declared
-  conformant_ops: 4
-  description: Dynamic data.
-  name: Elexon Balancing Mechanism Dynamic API
-  slug: elexon-balancing-mechanism-dynamic-api
 - baseURL: https://data.elexon.co.uk/bmrs/api/v1
   baseurl_source: declared
   conformant_ops: 2
@@ -243,7 +239,21 @@ apis:
   description: Daily average & reference temperatures.
   name: Elexon Temperature API
   slug: elexon-temperature-api
-artifact_total: 387
+- description: REST API providing balancing mechanism data and other market information.
+  name: Elexon Insights API
+  slug: elexon-insights-api
+- baseURL: https://data.elexon.co.uk/bmrs/api/v1
+  baseurl_source: declared
+  conformant_ops: 4
+  description: Dynamic data.
+  name: Elexon Balancing Mechanism Dynamic API
+  slug: elexon-balancing-mechanism-dynamic-api
+- baseURL: https://data.elexon.co.uk/bmrs/api/v1
+  baseurl_source: declared
+  description: Market reports derived from SAA settlement data (I014).
+  name: Elexon SAA Market Reports API
+  slug: elexon-saa-market-reports-api
+artifact_total: 465
 collections:
 - collection_type: open
   name: Insights.Api Balancing Mechanism Dynamic API
@@ -342,6 +352,102 @@ collections:
   name: Insights.Api Balancing Mechanism Dynamic Temperature API
   slug: open-elexon-temperature-api
 common:
+- group: design
+  href: https://artifacts.apis.io/elexon/rules/elexon-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/elexon-rules.yml
+- group: design
+  href: https://artifacts.apis.io/elexon/rules/elexon-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/elexon-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/elexon/json-ld/elexon-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/elexon-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/elexon/vocabulary/elexon-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/elexon-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/elexon/data-model/elexon-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/elexon-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/elexon/errors/elexon-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/elexon-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/elexon/conformance/elexon-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/elexon-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/elexon/well-known/elexon-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/elexon-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/elexon/hosts/elexon-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/elexon-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/elexon/vendors/elexon-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/elexon-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/elexon/packages/elexon-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/elexon-packages.yml
+- group: build
+  href: https://artifacts.apis.io/elexon/packages/elexon-packages.yml
+  title: ''
+  type: Packages
+  url: packages/elexon-packages.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://www.elexon.co.uk/2026/02/04/register-to-vote-for-sses-technical-and-security-group-members/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.elexon.co.uk/corporate-policies/privacy-policy/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.elexon.co.uk/news
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://www.elexon.co.uk/bsc/change/releases/
+- group: company
+  title: ''
+  type: Website
+  url: https://www.elexon.co.uk
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://developer.data.elexon.co.uk/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developer.data.elexon.co.uk/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://developer.data.elexon.co.uk/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.data.elexon.co.uk/
 - group: company
   title: ''
   type: BlogRSS
@@ -1393,6 +1499,228 @@ json_schemas:
 - name: Insights.Api.Models.Service.WindGenerationForecastRow
   property_count: 5
   slug: Insights.Api.Models.Service.WindGenerationForecastRow
+- name: Insights.Api.LegacyInteroperability.LegacyRemitDetailResponse
+  property_count: 2
+  slug: elexon-insights-api-legacy-interoperability-legacy-remit-detail-response
+- name: Insights.Api.LegacyInteroperability.LegacyRemitListResponse
+  property_count: 2
+  slug: elexon-insights-api-legacy-interoperability-legacy-remit-list-response
+- name: Insights.Api.Models.Data.Entities.LoadShapePeriodData
+  property_count: 16
+  slug: elexon-insights-api-models-data-entities-load-shape-period-data
+- name: Insights.Api.Models.Data.Entities.LoadShapeTotalsData
+  property_count: 18
+  slug: elexon-insights-api-models-data-entities-load-shape-totals-data
+- name: Insights.Api.Models.Responses.Balancing.DatasetRows.BidOfferAcceptanceLevelDatasetResponse
+  property_count: 17
+  slug: elexon-insights-api-models-responses-balancing-dataset-rows-bid-offer-acceptance-level-dataset-response
+- name: Insights.Api.Models.Responses.Balancing.DatasetRows.NetBalancingServicesAdjustmentData
+  property_count: 11
+  slug: elexon-insights-api-models-responses-balancing-dataset-rows-net-balancing-services-adjustment-data
+- name: Insights.Api.Models.Responses.Balancing.Settlement.SettlementSummaryResponse
+  property_count: 10
+  slug: elexon-insights-api-models-responses-balancing-settlement-settlement-summary-response
+- name: Insights.Api.Models.Responses.DemandOutturn.DemandOutturn
+  property_count: 6
+  slug: elexon-insights-api-models-responses-demand-outturn-demand-outturn
+- name: Insights.Api.Models.Responses.DemandOutturn.IndodRow
+  property_count: 3
+  slug: elexon-insights-api-models-responses-demand-outturn-indod-row
+- name: Insights.Api.Models.Responses.Generation.GenerationByFuelType
+  property_count: 8
+  slug: elexon-insights-api-models-responses-generation-generation-by-fuel-type
+- name: Insights.Api.Models.Responses.Generation.OutturnGenerationBySettlementPeriod
+  property_count: 3
+  slug: elexon-insights-api-models-responses-generation-outturn-generation-by-settlement-period
+- name: Insights.Api.Models.Responses.Misc.DatasetRows.DemandControlInstructionDatasetRow
+  property_count: 14
+  slug: elexon-insights-api-models-responses-misc-dataset-rows-demand-control-instruction-dataset-row
+- name: Insights.Api.Models.Responses.Misc.DatasetRows.SoSoPricesDatasetRow
+  property_count: 13
+  slug: elexon-insights-api-models-responses-misc-dataset-rows-so-so-prices-dataset-row
+- name: Insights.Api.Models.Responses.Misc.DatasetRows.TudmDatasetRow
+  property_count: 13
+  slug: elexon-insights-api-models-responses-misc-dataset-rows-tudm-dataset-row
+- name: Insights.Api.Models.Responses.Misc.SystemFrequency
+  property_count: 2
+  slug: elexon-insights-api-models-responses-misc-system-frequency
+- name: Insights.Api.Models.Responses.Reference.BmUnitData
+  property_count: 22
+  slug: elexon-insights-api-models-responses-reference-bm-unit-data
+- name: Insights.Api.Models.Responses.Reference.InterconnectorData
+  property_count: 3
+  slug: elexon-insights-api-models-responses-reference-interconnector-data
+- name: Insights.Api.Models.Responses.RemitResponseWithMetadata-1_Insights.Api.Models.Responses.DataStatus.DataStatusResponse
+  property_count: 2
+  slug: elexon-insights-api-models-responses-remit-response-with-metadata-1-insights-api-models-responses-data-status-data-status-response
+- name: Insights.Api.Models.Responses.ResponseWithMetadata-1_Insights.Api.Models.Data.Entities.LoadShapePeriodData
+  property_count: 2
+  slug: elexon-insights-api-models-responses-response-with-metadata-1-insights-api-models-data-entities-load-shape-period-data
+- name: Insights.Api.Models.Responses.ResponseWithMetadata-1_Insights.Api.Models.Data.Entities.LoadShapeTotalsData
+  property_count: 2
+  slug: elexon-insights-api-models-responses-response-with-metadata-1-insights-api-models-data-entities-load-shape-totals-data
+- name: Insights.Api.Models.Responses.ResponseWithMetadata-1_Insights.Api.Models.Responses.Balancing.BalancingServicesVolume
+  property_count: 2
+  slug: elexon-insights-api-models-responses-response-with-metadata-1-insights-api-models-responses-balancing-balancing-services-volume
+- name: Insights.Api.Models.Responses.ResponseWithMetadata-1_Insights.Api.Models.Responses.Balancing.BidOfferAcceptancesResponse
+  property_count: 2
+  slug: elexon-insights-api-models-responses-response-with-metadata-1-insights-api-models-responses-balancing-bid-offer-acceptances-response
+- name: Insights.Api.Models.Responses.ResponseWithMetadata-1_Insights.Api.Models.Responses.Balancing.BidOfferResponse
+  property_count: 2
+  slug: elexon-insights-api-models-responses-response-with-metadata-1-insights-api-models-responses-balancing-bid-offer-response
+- name: Insights.Api.Models.Responses.ResponseWithMetadata-1_Insights.Api.Models.Responses.Balancing.DisaggregatedBalancingServicesAdjustmentDetailsResponse
+  property_count: 2
+  slug: elexon-insights-api-models-responses-response-with-metadata-1-insights-api-models-responses-balancing-disaggregated-balancing-services-adjustment-details-response
+- name: Insights.Api.Models.Responses.ResponseWithMetadata-1_Insights.Api.Models.Responses.Balancing.DisaggregatedBalancingServicesAdjustmentSummaryResponse
+  property_count: 2
+  slug: elexon-insights-api-models-responses-response-with-metadata-1-insights-api-models-responses-balancing-disaggregated-balancing-services-adjustment-summary-response
+- name: Insights.Api.Models.Responses.ResponseWithMetadata-1_Insights.Api.Models.Responses.Balancing.Dynamic.DynamicData
+  property_count: 2
+  slug: elexon-insights-api-models-responses-response-with-metadata-1-insights-api-models-responses-balancing-dynamic-dynamic-data
+- name: Insights.Api.Models.Responses.ResponseWithMetadata-1_Insights.Api.Models.Responses.Balancing.Dynamic.RateData
+  property_count: 2
+  slug: elexon-insights-api-models-responses-response-with-metadata-1-insights-api-models-responses-balancing-dynamic-rate-data
+- name: Insights.Api.Models.Responses.ResponseWithMetadata-1_Insights.Api.Models.Responses.Balancing.MarketIndexResponse
+  property_count: 2
+  slug: elexon-insights-api-models-responses-response-with-metadata-1-insights-api-models-responses-balancing-market-index-response
+- name: Insights.Api.Models.Responses.ResponseWithMetadata-1_Insights.Api.Models.Responses.Balancing.NetBalancingServicesAdjustmentResponse
+  property_count: 2
+  slug: elexon-insights-api-models-responses-response-with-metadata-1-insights-api-models-responses-balancing-net-balancing-services-adjustment-response
+- name: Insights.Api.Models.Responses.ResponseWithMetadata-1_Insights.Api.Models.Responses.Balancing.NonBmStorResponse
+  property_count: 2
+  slug: elexon-insights-api-models-responses-response-with-metadata-1-insights-api-models-responses-balancing-non-bm-stor-response
+- name: Insights.Api.Models.Responses.ResponseWithMetadata-1_Insights.Api.Models.Responses.Balancing.Physical.PhysicalData
+  property_count: 2
+  slug: elexon-insights-api-models-responses-response-with-metadata-1-insights-api-models-responses-balancing-physical-physical-data
+- name: Insights.Api.Models.Responses.ResponseWithMetadata-1_Insights.Api.Models.Responses.Balancing.Settlement.AcceptanceVolumeResponse
+  property_count: 2
+  slug: elexon-insights-api-models-responses-response-with-metadata-1-insights-api-models-responses-balancing-settlement-acceptance-volume-response
+- name: Insights.Api.Models.Responses.ResponseWithMetadata-1_Insights.Api.Models.Responses.Balancing.Settlement.HistoricAcceptanceResponse
+  property_count: 2
+  slug: elexon-insights-api-models-responses-response-with-metadata-1-insights-api-models-responses-balancing-settlement-historic-acceptance-response
+- name: Insights.Api.Models.Responses.ResponseWithMetadata-1_Insights.Api.Models.Responses.Balancing.Settlement.IndicativeCashflowResponse
+  property_count: 2
+  slug: elexon-insights-api-models-responses-response-with-metadata-1-insights-api-models-responses-balancing-settlement-indicative-cashflow-response
+- name: Insights.Api.Models.Responses.ResponseWithMetadata-1_Insights.Api.Models.Responses.Balancing.Settlement.IndicativeVolumeResponse
+  property_count: 2
+  slug: elexon-insights-api-models-responses-response-with-metadata-1-insights-api-models-responses-balancing-settlement-indicative-volume-response
+- name: Insights.Api.Models.Responses.ResponseWithMetadata-1_Insights.Api.Models.Responses.Balancing.Settlement.SettlementMessageResponse
+  property_count: 2
+  slug: elexon-insights-api-models-responses-response-with-metadata-1-insights-api-models-responses-balancing-settlement-settlement-message-response
+- name: Insights.Api.Models.Responses.ResponseWithMetadata-1_Insights.Api.Models.Responses.DataStatus.DataStatusResponse
+  property_count: 2
+  slug: elexon-insights-api-models-responses-response-with-metadata-1-insights-api-models-responses-data-status-data-status-response
+- name: Insights.Api.Models.Responses.ResponseWithMetadata-1_Insights.Api.Models.Responses.DemandForecast.DemandForecastDaily
+  property_count: 2
+  slug: elexon-insights-api-models-responses-response-with-metadata-1-insights-api-models-responses-demand-forecast-demand-forecast-daily
+- name: Insights.Api.Models.Responses.ResponseWithMetadata-1_Insights.Api.Models.Responses.DemandForecast.DemandForecastDayAhead
+  property_count: 2
+  slug: elexon-insights-api-models-responses-response-with-metadata-1-insights-api-models-responses-demand-forecast-demand-forecast-day-ahead
+- name: Insights.Api.Models.Responses.ResponseWithMetadata-1_Insights.Api.Models.Responses.DemandForecast.DemandForecastWeekly
+  property_count: 2
+  slug: elexon-insights-api-models-responses-response-with-metadata-1-insights-api-models-responses-demand-forecast-demand-forecast-weekly
+- name: Insights.Api.Models.Responses.ResponseWithMetadata-1_Insights.Api.Models.Responses.DemandOutturn.DemandOutturnPeak
+  property_count: 2
+  slug: elexon-insights-api-models-responses-response-with-metadata-1-insights-api-models-responses-demand-outturn-demand-outturn-peak
+- name: Insights.Api.Models.Responses.ResponseWithMetadata-1_Insights.Api.Models.Responses.DemandOutturn.IndicativeDemandPeak
+  property_count: 2
+  slug: elexon-insights-api-models-responses-response-with-metadata-1-insights-api-models-responses-demand-outturn-indicative-demand-peak
+- name: Insights.Api.Models.Responses.ResponseWithMetadata-1_Insights.Api.Models.Responses.DemandOutturn.RollingSystemDemand
+  property_count: 2
+  slug: elexon-insights-api-models-responses-response-with-metadata-1-insights-api-models-responses-demand-outturn-rolling-system-demand
+- name: Insights.Api.Models.Responses.ResponseWithMetadata-1_Insights.Api.Models.Responses.ForecastMargin.ForecastMarginDaily
+  property_count: 2
+  slug: elexon-insights-api-models-responses-response-with-metadata-1-insights-api-models-responses-forecast-margin-forecast-margin-daily
+- name: Insights.Api.Models.Responses.ResponseWithMetadata-1_Insights.Api.Models.Responses.ForecastMargin.ForecastMarginWeekly
+  property_count: 2
+  slug: elexon-insights-api-models-responses-response-with-metadata-1-insights-api-models-responses-forecast-margin-forecast-margin-weekly
+- name: Insights.Api.Models.Responses.ResponseWithMetadata-1_Insights.Api.Models.Responses.ForecastSurplus.ForecastSurplusDaily
+  property_count: 2
+  slug: elexon-insights-api-models-responses-response-with-metadata-1-insights-api-models-responses-forecast-surplus-forecast-surplus-daily
+- name: Insights.Api.Models.Responses.ResponseWithMetadata-1_Insights.Api.Models.Responses.ForecastSurplus.ForecastSurplusWeekly
+  property_count: 2
+  slug: elexon-insights-api-models-responses-response-with-metadata-1-insights-api-models-responses-forecast-surplus-forecast-surplus-weekly
+- name: Insights.Api.Models.Responses.ResponseWithMetadata-1_Insights.Api.Models.Responses.Generation.AvailabilityDaily
+  property_count: 2
+  slug: elexon-insights-api-models-responses-response-with-metadata-1-insights-api-models-responses-generation-availability-daily
+- name: Insights.Api.Models.Responses.ResponseWithMetadata-1_Insights.Api.Models.Responses.Generation.AvailabilityWeekly
+  property_count: 2
+  slug: elexon-insights-api-models-responses-response-with-metadata-1-insights-api-models-responses-generation-availability-weekly
+- name: Insights.Api.Models.Responses.ResponseWithMetadata-1_Insights.Api.Models.Responses.Generation.HalfHourlyInterconnectorOutturn
+  property_count: 2
+  slug: elexon-insights-api-models-responses-response-with-metadata-1-insights-api-models-responses-generation-half-hourly-interconnector-outturn
+- name: Insights.Api.Models.Responses.ResponseWithMetadata-1_Insights.Api.Models.Responses.Generation.WindGenerationForecast
+  property_count: 2
+  slug: elexon-insights-api-models-responses-response-with-metadata-1-insights-api-models-responses-generation-wind-generation-forecast
+- name: Insights.Api.Models.Responses.ResponseWithMetadata-1_Insights.Api.Models.Responses.IndicatedForecast.IndicatedForecast
+  property_count: 2
+  slug: elexon-insights-api-models-responses-response-with-metadata-1-insights-api-models-responses-indicated-forecast-indicated-forecast
+- name: Insights.Api.Models.Responses.ResponseWithMetadata-1_Insights.Api.Models.Responses.Misc.DemandControlInstructionData
+  property_count: 2
+  slug: elexon-insights-api-models-responses-response-with-metadata-1-insights-api-models-responses-misc-demand-control-instruction-data
+- name: Insights.Api.Models.Responses.ResponseWithMetadata-1_Insights.Api.Models.Responses.Misc.LossOfLoadProbabilityDeratedMarginResponse
+  property_count: 2
+  slug: elexon-insights-api-models-responses-response-with-metadata-1-insights-api-models-responses-misc-loss-of-load-probability-derated-margin-response
+- name: Insights.Api.Models.Responses.ResponseWithMetadata-1_Insights.Api.Models.Responses.Misc.SoSoPrices
+  property_count: 2
+  slug: elexon-insights-api-models-responses-response-with-metadata-1-insights-api-models-responses-misc-so-so-prices
+- name: Insights.Api.Models.Responses.ResponseWithMetadata-1_Insights.Api.Models.Responses.Misc.SystemFrequency
+  property_count: 2
+  slug: elexon-insights-api-models-responses-response-with-metadata-1-insights-api-models-responses-misc-system-frequency
+- name: Insights.Api.Models.Responses.ResponseWithMetadata-1_Insights.Api.Models.Responses.Misc.SystemWarningsData
+  property_count: 2
+  slug: elexon-insights-api-models-responses-response-with-metadata-1-insights-api-models-responses-misc-system-warnings-data
+- name: Insights.Api.Models.Responses.ResponseWithMetadata-1_Insights.Api.Models.Responses.Misc.TemperatureData
+  property_count: 2
+  slug: elexon-insights-api-models-responses-response-with-metadata-1-insights-api-models-responses-misc-temperature-data
+- name: Insights.Api.Models.Responses.ResponseWithMetadata-1_Insights.Api.Models.Responses.RestorationZone.RestorationZoneDemandRestoredDatasetRow
+  property_count: 2
+  slug: elexon-insights-api-models-responses-response-with-metadata-1-insights-api-models-responses-restoration-zone-restoration-zone-demand-restored-dataset-row
+- name: Insights.Api.Models.Responses.ResponseWithMetadata-1_Insights.Api.Models.Responses.TotalExemptSupplyVolume.TotalExemptSupplyVolumeResponse
+  property_count: 2
+  slug: elexon-insights-api-models-responses-response-with-metadata-1-insights-api-models-responses-total-exempt-supply-volume-total-exempt-supply-volume-response
+- name: Insights.Api.Models.Responses.ResponseWithMetadata-1_Insights.Api.Models.Responses.Transparency.ActualGenerationBySettlementPeriod
+  property_count: 2
+  slug: elexon-insights-api-models-responses-response-with-metadata-1-insights-api-models-responses-transparency-actual-generation-by-settlement-period
+- name: Insights.Api.Models.Responses.ResponseWithMetadata-1_Insights.Api.Models.Responses.Transparency.ActualGenerationWindSolar
+  property_count: 2
+  slug: elexon-insights-api-models-responses-response-with-metadata-1-insights-api-models-responses-transparency-actual-generation-wind-solar
+- name: Insights.Api.Models.Responses.ResponseWithMetadata-1_Insights.Api.Models.Responses.Transparency.ActualTotalLoadPerBiddingZone
+  property_count: 2
+  slug: elexon-insights-api-models-responses-response-with-metadata-1-insights-api-models-responses-transparency-actual-total-load-per-bidding-zone
+- name: Insights.Api.Models.Responses.ResponseWithMetadata-1_Insights.Api.Models.Responses.Transparency.DayAheadAggregatedGeneration
+  property_count: 2
+  slug: elexon-insights-api-models-responses-response-with-metadata-1-insights-api-models-responses-transparency-day-ahead-aggregated-generation
+- name: Insights.Api.Models.Responses.ResponseWithMetadata-1_Insights.Api.Models.Responses.Transparency.DayAheadGenerationForWindAndSolar
+  property_count: 2
+  slug: elexon-insights-api-models-responses-response-with-metadata-1-insights-api-models-responses-transparency-day-ahead-generation-for-wind-and-solar
+- name: Insights.Api.Models.Responses.ResponseWithMetadata-1_Insights.Api.Models.Responses.Transparency.DayAheadTotalLoadPerBiddingZone
+  property_count: 2
+  slug: elexon-insights-api-models-responses-response-with-metadata-1-insights-api-models-responses-transparency-day-ahead-total-load-per-bidding-zone
+- name: Insights.Api.Models.Responses.ResponseWithMetadata-1_Insights.Api.Models.Responses.Transparency.Remit.RemitMessageIdentifierWithUrl
+  property_count: 2
+  slug: elexon-insights-api-models-responses-response-with-metadata-1-insights-api-models-responses-transparency-remit-remit-message-identifier-with-url
+- name: Insights.Api.Models.Responses.ResponseWithMetadata-1_Insights.Api.Models.Responses.Transparency.Remit.RemitMessageWithId
+  property_count: 2
+  slug: elexon-insights-api-models-responses-response-with-metadata-1-insights-api-models-responses-transparency-remit-remit-message-with-id
+- name: Insights.Api.Models.Responses.ResponseWithMetadata-1_Insights.Api.Models.Responses.Transparency.WeekAheadTotalLoadPerBiddingZone
+  property_count: 2
+  slug: elexon-insights-api-models-responses-response-with-metadata-1-insights-api-models-responses-transparency-week-ahead-total-load-per-bidding-zone
+- name: Insights.Api.Models.Responses.Transparency.AgptSummaryData
+  property_count: 5
+  slug: elexon-insights-api-models-responses-transparency-agpt-summary-data
+- name: Insights.Api.Models.Responses.Transparency.Remit.DatasetRows.RemitMessage
+  property_count: 28
+  slug: elexon-insights-api-models-responses-transparency-remit-dataset-rows-remit-message
+- name: Insights.Api.Models.Responses.Transparency.Remit.RemitMessageIdentifierWithUrl
+  property_count: 6
+  slug: elexon-insights-api-models-responses-transparency-remit-remit-message-identifier-with-url
+- name: Insights.Api.Models.Service.DayAheadDemandForecastRow
+  property_count: 7
+  slug: elexon-insights-api-models-service-day-ahead-demand-forecast-row
+- name: Insights.Api.Models.Service.WindGenerationForecastRow
+  property_count: 5
+  slug: elexon-insights-api-models-service-wind-generation-forecast-row
 jsonld:
 - class_count: 6
   name: Api Context
@@ -1402,23 +1730,27 @@ jsonld:
   name: context Context
   property_count: 2
   slug: context
+- class_count: 120
+  name: Elexon Context
+  property_count: 150
+  slug: elexon-context
 layout: provider
 modified: '2026-10-06'
 name: Elexon
 nav: Providers
 network: true
-overview: 'Elexon publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 32 APIs, including Balancing Mechanism Dynamic API, Balancing Mechanism Physical API, Balancing Services Adjustment - Disaggregated API, and 29 more. Tagged areas include Electricity, Energy, UK Energy Market, Balancing Mechanism, and Settlement.
+overview: 'Elexon publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 34 APIs, including Balancing Mechanism Physical API, Balancing Services Adjustment - Disaggregated API, Balancing Services Adjustment - Net API, and 31 more. Tagged areas include Electricity, Energy, UK Energy Market, Balancing Mechanism, and Settlement.
 
 
-  The Elexon catalog on APIs.io includes 2 JSON-LD contexts and 1 Spectral governance ruleset.
+  The Elexon catalog on APIs.io includes 3 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Elexon''s developer surface includes developer portal, documentation, GitHub presence, engineering blog, support, and 16 more developer resources.'
+  Elexon''s developer surface includes signup flow, changelog, documentation, API reference, getting-started guide, developer portal, GitHub presence, and 35 more developer resources.'
 plans:
 - name: Elexon Plans Pricing
   plan_count: 1
   slug: elexon-plans-pricing
-random_paper: 1
+random_paper: 7
 rate_limits:
 - limit_count: 3
   name: Elexon Rate Limits
@@ -1435,35 +1767,47 @@ rules:
     info: 2
     warn: 3
   slug: elexon-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 86
+  extends:
+  - spectral:oas
+  name: Elexon API Rules
+  rule_count: 45
+  severity_counts:
+    error: 26
+    hint: 0
+    info: 2
+    warn: 17
+  slug: elexon-rules
 score:
-  band: thin
-  composite: 34.9
+  band: developing
+  composite: 49.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.87
+      contribution: -0.38
       facet: regulatory
       mean: 13.2
-      score: 7.4
+      score: 10.7
       weight: 0.15
-    base: 35.77
+    base: 50.22
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.9
+    uncapped: 49.84
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 53.3
+    artifact_dirs: 33
+    catalog_earned: 67.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 61.8
+    catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 14.9
   facets:
-    access_clarity: 21.3
-    contract_governance: 9.8
-    contract_quality: 60.3
-    developer_ergonomics: 26.2
-    discoverability: 66.1
-    operational_transparency: 26.2
+    access_clarity: 40.4
+    contract_governance: 22.0
+    contract_quality: 68.8
+    developer_ergonomics: 51.2
+    discoverability: 67.9
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -1475,20 +1819,22 @@ score:
   previous_composite: 34.9
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 100.0
-      total: 32
+      marker_coverage: 90.9
+      total: 33
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 7.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 10.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -1498,7 +1844,7 @@ security:
 - kind: domain-security
   name: Elexon Domain Security
   slug: elexon-domain-security
-  summary_line: TLSv1.2 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 slug: elexon
 tags:
 - Electricity
@@ -1512,5 +1858,5 @@ tags:
 - Electric Grid
 - Power Generation
 - United Kingdom
-website: https://elexon.co.uk
+website: https://www.elexon.co.uk
 ---

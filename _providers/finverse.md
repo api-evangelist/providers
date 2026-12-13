@@ -14,10 +14,11 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-28'
+  score: 3.8
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: 'Retrieve real-time financial account information with user consent from over 40 Asian banks. Returns key financial data including real-time account balances, transaction and balance history for up to '
@@ -104,6 +106,10 @@ common:
   title: ''
   type: Blog
   url: https://www.finverse.com/blog
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/finversetech/ai
 created: '2026-03-26'
 description: Finverse is a unified open finance API platform providing aggregated access to banking data, payments, and financial services across Asia-Pacific. Often described as the Plaid for Asia, it connects to over 40 banks across Hong Kong, Singapore, Philippines, Vietnam, and other Southeast Asian markets.
 finops:
@@ -123,19 +129,19 @@ network: true
 overview: 'Finverse is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include API Aggregation, Asia Pacific, Financial Data, Open Banking, and Open Finance.
 
 
-  Finverse''s developer surface includes documentation, engineering blog, and 10 more developer resources.'
+  Finverse''s developer surface includes documentation, engineering blog, and 11 more developer resources.'
 plans:
 - name: Finverse Plans Pricing
   plan_count: 3
   slug: finverse-plans-pricing
-random_paper: 8
+random_paper: 26
 rate_limits:
 - limit_count: 5
   name: Finverse Rate Limits
   slug: finverse-rate-limits
 score:
   band: minimal
-  composite: 7.9
+  composite: 9.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -144,9 +150,9 @@ score:
       mean: 20.4
       score: 0.0
       weight: 0.15
-    base: 10.92
+    base: 12.12
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 7.86
+    uncapped: 9.06
   coverage:
     artifact_dirs: 9
     catalog_earned: 38.0
@@ -154,12 +160,12 @@ score:
     catalog_gap: 77.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.2
   facets:
     access_clarity: 6.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 11.9
+    developer_ergonomics: 17.9
     discoverability: 57.1
     operational_transparency: 11.9
   previous_composite: 7.9
@@ -170,8 +176,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

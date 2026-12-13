@@ -4,7 +4,7 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium · Open access
+  label: Freemium (free trial) · Open access
   onboarding: open
   pricing: freemium
   public: true
@@ -12,7 +12,7 @@ access_model:
   - plans
   - authentication
   - security
-  trial: false
+  trial: true
   try_now: true
 agent_readiness:
   band: human-only
@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -45,13 +47,13 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Estimate a family trip budget, broken down by costs for travel, accommodation, food, activities, and extras, with a confidence score and source data.
   name: Family Trip Budget
   slug: family-trip-budget
-artifact_total: 6
+artifact_total: 5
 common:
 - group: auth
   href: https://artifacts.apis.io/endlesstravelplans-com/security/endlesstravelplans-com-vulnerability-disclosure.yml
@@ -166,26 +168,21 @@ plans:
 - name: Endless Travel Plans Plans
   plan_count: 5
   slug: endlesstravelplans-com-plans
-random_paper: 22
-scopes:
-- name: Endless Travel Plans Scopes
-  scope_count: 0
-  slug: endlesstravelplans-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
+random_paper: 14
 score:
   band: thin
-  composite: 32.3
+  composite: 30.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.14
+      contribution: 0.68
       facet: regulatory
       mean: 15.1
-      score: 29.4
+      score: 19.6
       weight: 0.15
-    base: 30.19
+    base: 30.07
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.33
+    uncapped: 30.74
   coverage:
     artifact_dirs: 24
     catalog_earned: 49.0
@@ -193,12 +190,12 @@ score:
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.6
   facets:
     access_clarity: 76.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 26.2
+    developer_ergonomics: 25.6
     discoverability: 83.9
     operational_transparency: 9.5
   needs_work:
@@ -216,9 +213,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 19.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -20,10 +20,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.5
-  scored_at: '2026-11-28'
+  score: 34.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -61,41 +63,105 @@ apis:
   baseurl_source: declared
   description: The Account API from VigLink (Sovrn Commerce) — 1 operation(s) for account.
   name: VigLink (Sovrn Commerce) Account API
+  phrasing_intents:
+  - id: campaigns
+    intent: List or search campaigns
+    question: How do I find a campaign by name or ID?
+  phrasing_ops: 1
   slug: viglink-account-api
 - baseURL: https://shopping-gallery.prd-commerce.sovrnservices.com
   baseurl_source: declared
   description: The Ai Orchestration API from VigLink (Sovrn Commerce) — 1 operation(s) for ai orchestration.
   name: VigLink (Sovrn Commerce) Ai Orchestration API
+  phrasing_intents:
+  - id: get_product_recommendations
+    intent: Get AI product recommendations for content
+    question: Can I get personalized product recommendations for a page's content?
+  phrasing_ops: 1
   slug: viglink-ai-orchestration-api
 - baseURL: https://api.viglink.com
   baseurl_source: declared
   description: The Bid API from VigLink (Sovrn Commerce) — 1 operation(s) for bid.
   name: VigLink (Sovrn Commerce) Bid API
+  phrasing_intents:
+  - id: getBid
+    intent: Get a real-time bid on a click
+    question: Can I get a Sovrn bid for a click before redirecting the user?
+  phrasing_ops: 1
   slug: viglink-bid-api
 - baseURL: https://api.viglink.com/api
   baseurl_source: declared
   description: The Link API from VigLink (Sovrn Commerce) — 1 operation(s) for link.
   name: VigLink (Sovrn Commerce) Link API
+  phrasing_intents:
+  - id: link
+    intent: Check whether a URL can be monetized
+    question: Can this URL be monetized with VigLink?
+  phrasing_ops: 1
   slug: viglink-link-api
 - baseURL: https://viglink.io/merchants/rates
   baseurl_source: declared
   description: The Merchant Group Summaries API from VigLink (Sovrn Commerce) — 2 operation(s) for merchant group summaries.
   name: VigLink (Sovrn Commerce) Merchant Group Summaries API
+  phrasing_intents:
+  - id: postSummaries
+    intent: List approved merchants for a campaign
+    question: Which approved merchants can I work with on a campaign?
+  - id: getSummariesDelta
+    intent: List merchants changed since last query
+    question: Which merchants changed since my last merchant list?
+  phrasing_ops: 2
   slug: viglink-merchant-group-summaries-api
 - baseURL: https://viglink.io/coupons
   baseurl_source: declared
   description: The Product Coupons API from VigLink (Sovrn Commerce) — 1 operation(s) for product coupons.
   name: VigLink (Sovrn Commerce) Product Coupons API
+  phrasing_intents:
+  - id: getProduct
+    intent: Get coupons for a product URL
+    question: What coupon codes are available for a product page?
+  phrasing_ops: 1
   slug: viglink-product-coupons-api
 - baseURL: https://viglink.io/v1
   baseurl_source: declared
   description: The reports API from VigLink (Sovrn Commerce) — 8 operation(s) for reports.
   name: VigLink (Sovrn Commerce) reports API
+  phrasing_intents:
+  - id: getReportsTransactions
+    intent: List commission events for a date
+    question: How do I see every commission event that happened on a given day?
+  - id: getReportsMerchants
+    intent: Report merchant performance over a date range
+    question: Which merchants earned the most over a date range?
+  - id: getReportsMerchantsbydate
+    intent: Report merchant performance by day
+    question: How did each merchant perform day by day?
+  - id: getReportsLinks
+    intent: Report link performance over a date range
+    question: Which merchant links earned the most over a date range?
+  - id: getReportsPages
+    intent: Report page performance over a date range
+    question: Which pages earned the most over a date range?
+  - id: getReportsMerchandise
+    intent: Report product performance over a date range
+    question: Which products sold the most over a date range?
+  - id: getReportsNetworks
+    intent: Report network performance over a date range
+    question: Which networks earned the most over a date range?
+  - id: getReportsCuids
+    intent: Report CUID performance over a date range
+    question: Which custom tracking IDs earned the most over a date range?
+  phrasing_ops: 8
   slug: viglink-reports-api
 - baseURL: https://comparisons.sovrn.com/api/affiliate/v3.5
   baseurl_source: declared
   description: The Sites API from VigLink (Sovrn Commerce) — 1 operation(s) for sites.
   name: VigLink (Sovrn Commerce) Sites API
+  phrasing_intents:
+  - id: getSitesBySiteApiKeyComparePricesByMarketByAccuracy
+    intent: Compare product prices on a publisher's site
+    question: How do I compare the prices of a product on a publisher's site against a market?
+  phrasing_ops: 1
   slug: viglink-sites-api
 artifact_total: 28
 collections:
@@ -354,7 +420,7 @@ plans:
 - name: VigLink (Sovrn Commerce) Plans Pricing
   plan_count: 1
   slug: viglink-plans-pricing
-random_paper: 2
+random_paper: 0
 rate_limits:
 - limit_count: 2
   name: VigLink (Sovrn Commerce) Rate Limits
@@ -374,7 +440,7 @@ rules:
   slug: viglink-rules
 score:
   band: strong
-  composite: 61.0
+  composite: 60.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -389,9 +455,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 58.67
+    base: 58.33
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.0
+    uncapped: 60.66
   coverage:
     artifact_dirs: 31
     catalog_earned: 60.5
@@ -399,12 +465,12 @@ score:
     catalog_gap: 54.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 66.0
     contract_governance: 31.8
     contract_quality: 55.0
-    developer_ergonomics: 73.2
+    developer_ergonomics: 71.5
     discoverability: 80.0
     operational_transparency: 40.5
   jurisdiction:
@@ -435,8 +501,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

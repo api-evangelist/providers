@@ -15,13 +15,14 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -30,12 +31,13 @@ agent_readiness:
     error_semantics: verified
     event_surface_described: verified
     idempotency: na
-    markdown_negotiation: na
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.5
-  scored_at: '2026-11-28'
+  score: 41.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -180,9 +182,9 @@ apis:
     question: How much volume was cleared by the Nordic system price in 2024?
   phrasing_ops: 4
   slug: nordpool-system-api
-- baseURL: https://www.nordpoolgroup.com/en/trading/api/
+- baseURL: https://data-api.nordpoolgroup.com
   baseurl_source: declared
-  description: The Exchange Rate API from Nord Pool — 2 operation(s) for exchange rate.
+  description: The Exchange Rate API from Nord Pool, for exchange rate.
   name: Nord Pool Exchange Rate API
   phrasing_intents:
   - id: getApiV2ExchangeRateDaily
@@ -193,9 +195,9 @@ apis:
     question: What were the yearly exchange rates for a given year?
   phrasing_ops: 2
   slug: nordpool-exchange-rate-api
-- baseURL: https://www.nordpoolgroup.com/en/trading/api/
+- baseURL: https://data-api.nordpoolgroup.com
   baseurl_source: declared
-  description: The Power System API from Nord Pool — 17 operation(s) for power system.
+  description: The Power System API from Nord Pool, for power system.
   name: Nord Pool Power System API
   phrasing_intents:
   - id: getApiV2CleanHorizonStorageIndexDailyByAreas
@@ -224,11 +226,14 @@ apis:
     question: What was the total electricity consumption in a country for the whole year?
   phrasing_ops: 17
   slug: nordpool-power-system-api
-artifact_total: 29
+artifact_total: 60
 asyncapis:
 - description: Nord Pool's Intraday Trading API is a genuine WebSocket API. Clients open secure WebSocket connections (port 443) and speak STOMP over them to two web services - a Market Data service (public market d
   name: Nord Pool Intraday Trading API (WebSocket/STOMP)
   slug: nordpool-intraday-asyncapi
+- description: ''
+  name: Nordpool Webhooks
+  slug: nordpool-webhooks
 collections:
 - collection_type: open
   name: Nord Pool Data Portal API (Public) Auction API
@@ -258,6 +263,156 @@ collections:
   name: Nord Pool Market Data API
   slug: open-nordpool
 common:
+- group: agent
+  href: https://artifacts.apis.io/nordpool/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/nordpool/rules/nordpool-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/nordpool-rules.yml
+- group: design
+  href: https://artifacts.apis.io/nordpool/rules/nordpool-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/nordpool-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/nordpool/json-ld/nordpool-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/nordpool-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/nordpool/vocabulary/nordpool-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/nordpool-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/nordpool/asyncapi/nordpool-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/nordpool-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/nordpool/data-model/nordpool-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/nordpool-data-model.yml
+- group: auth
+  href: https://artifacts.apis.io/nordpool/security/nordpool-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/nordpool-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/nordpool/errors/nordpool-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/nordpool-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/nordpool/conformance/nordpool-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/nordpool-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/nordpool/overlays/nordpool-auction-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/nordpool-auction-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/nordpool/llms/nordpool-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/nordpool-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/nordpool/well-known/nordpool-umm-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/nordpool-umm-security.txt
+- group: auth
+  href: https://artifacts.apis.io/nordpool/well-known/nordpool-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/nordpool-security.txt
+- group: auth
+  href: https://artifacts.apis.io/nordpool/well-known/nordpool-epad-auction-api-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/nordpool-epad-auction-api-security.txt
+- group: auth
+  href: https://artifacts.apis.io/nordpool/well-known/nordpool-developers-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/nordpool-developers-security.txt
+- group: auth
+  href: https://artifacts.apis.io/nordpool/well-known/nordpool-dataportal-api-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/nordpool-dataportal-api-security.txt
+- group: auth
+  href: https://artifacts.apis.io/nordpool/well-known/nordpool-data-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/nordpool-data-security.txt
+- group: auth
+  href: https://artifacts.apis.io/nordpool/well-known/nordpool-data-api-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/nordpool-data-api-security.txt
+- group: auth
+  href: https://artifacts.apis.io/nordpool/well-known/nordpool-clearing-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/nordpool-clearing-security.txt
+- group: agent
+  href: https://artifacts.apis.io/nordpool/well-known/nordpool-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/nordpool-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/nordpool/hosts/nordpool-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/nordpool-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/nordpool/integrations/nordpool-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/nordpool-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/nordpool/vendors/nordpool-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/nordpool-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/nordpool/packages/nordpool-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/nordpool-packages.yml
+- group: build
+  href: https://artifacts.apis.io/nordpool/packages/nordpool-packages.yml
+  title: ''
+  type: Packages
+  url: packages/nordpool-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.nordpoolgroup.com/en/About-us/terms-and-conditions-for-useofwebsite/
+- group: operate
+  title: ''
+  type: Support
+  url: https://support.nordpoolgroup.com/support/home
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.nordpoolgroup.com/en/message-center-container/newsroom/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developers.nordpoolgroup.com/reference/quick-start
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://developers.nordpoolgroup.com/reference/welcome
 - group: other
   href: https://artifacts.apis.io/nordpool/capabilities/nordpool-capability-edges.yml
   title: ''
@@ -323,6 +478,14 @@ common:
   title: ''
   type: FinOps
   url: finops/nordpool-finops.yml
+coverage:
+  checked: '2026-12-11'
+  detail: Access to Nord Pool APIs requires customer membership; documentation states APIs are for members only.
+  evidence:
+  - status: 200
+    url: https://www.nordpoolgroup.com/en/trading/api/
+  reason: auth-required
+  state: gated
 created: '2026-07-11'
 description: Nord Pool, part of the Euronext group, operates Europe's leading power exchange, running day-ahead auctions and continuous intraday electricity markets across the Nordics, Baltics, Central Western Europe, and the UK. Its Market Data API delivers day-ahead prices, kWh-level electricity rates by bidding area, volumes, capacities, flows, and power system data, while WebSocket and REST trading APIs serve exchange members.
 finops:
@@ -334,6 +497,96 @@ finops:
   slug: nordpool-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/nordpool.png
+json_schemas:
+- name: ApiAuctionCapacity
+  property_count: 11
+  slug: nordpool-api-auction-capacity
+- name: ApiAuctionPriceIndex
+  property_count: 16
+  slug: nordpool-api-auction-price-index
+- name: ApiAuctionPrice
+  property_count: 14
+  slug: nordpool-api-auction-price
+- name: ApiAuctionVolume
+  property_count: 14
+  slug: nordpool-api-auction-volume
+- name: ApiAuctionYearlyPrice
+  property_count: 14
+  slug: nordpool-api-auction-yearly-price
+- name: ApiAuctionYearlyVolume
+  property_count: 13
+  slug: nordpool-api-auction-yearly-volume
+- name: ApiDeliveryAreaMarketHourlyStatistic
+  property_count: 7
+  slug: nordpool-api-delivery-area-market-hourly-statistic
+- name: ApiDeliveryAreaMarketStatistic
+  property_count: 7
+  slug: nordpool-api-delivery-area-market-statistic
+- name: ApiDeliveryAreaMarketYearlyStatistic
+  property_count: 7
+  slug: nordpool-api-delivery-area-market-yearly-statistic
+- name: ApiExchangeRate
+  property_count: 4
+  slug: nordpool-api-exchange-rate
+- name: ApiExchange
+  property_count: 10
+  slug: nordpool-api-exchange
+- name: ApiMfrr
+  property_count: 7
+  slug: nordpool-api-mfrr
+- name: ApiOrderbook
+  property_count: 8
+  slug: nordpool-api-orderbook
+- name: ApiSystemPrice
+  property_count: 12
+  slug: nordpool-api-system-price
+- name: ApiSystemTurnover
+  property_count: 12
+  slug: nordpool-api-system-turnover
+- name: ApiSystemYearlyPrice
+  property_count: 12
+  slug: nordpool-api-system-yearly-price
+- name: ApiSystemYearlyTurnover
+  property_count: 11
+  slug: nordpool-api-system-yearly-turnover
+- name: ApiTotalMarketStatistic
+  property_count: 6
+  slug: nordpool-api-total-market-statistic
+- name: ApiUkPriceCurve
+  property_count: 8
+  slug: nordpool-api-uk-price-curve
+- name: ApiYearlyConsumptionByArea
+  property_count: 10
+  slug: nordpool-api-yearly-consumption-by-area
+- name: ApiYearlyConsumptionByLocation
+  property_count: 12
+  slug: nordpool-api-yearly-consumption-by-location
+- name: ApiYearlyExchangeRate
+  property_count: 4
+  slug: nordpool-api-yearly-exchange-rate
+- name: ApiYearlyExchange
+  property_count: 10
+  slug: nordpool-api-yearly-exchange
+- name: ApiYearlyMfrr
+  property_count: 11
+  slug: nordpool-api-yearly-mfrr
+- name: ApiYearlyProductionByArea
+  property_count: 10
+  slug: nordpool-api-yearly-production-by-area
+- name: ApiYearlyProductionByLocation
+  property_count: 12
+  slug: nordpool-api-yearly-production-by-location
+- name: DayAheadPrices
+  property_count: 9
+  slug: nordpool-day-ahead-prices
+- name: TopLevelPublicIntradayOrderContract
+  property_count: 8
+  slug: nordpool-top-level-public-intraday-order-contract
+jsonld:
+- class_count: 120
+  name: Nordpool Context
+  property_count: 201
+  slug: nordpool-context
 layout: provider
 modified: '2026-07-11'
 name: Nord Pool
@@ -342,15 +595,15 @@ network: true
 overview: 'Nord Pool publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Intraday Trading API, Auction API, BalanceMarket API, and 7 more. Tagged areas include Day-Ahead Prices, Electricity, Energy Markets, Power Exchange, and Intraday Trading.
 
 
-  The Nord Pool catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Nord Pool catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Nord Pool''s developer surface includes authentication, developer portal, documentation, and 11 more developer resources.'
+  Nord Pool''s developer surface includes support, getting-started guide, API reference, authentication, developer portal, documentation, and 39 more developer resources.'
 plans:
 - name: Nord Pool Plans Pricing
   plan_count: 5
   slug: nordpool-plans-pricing
-random_paper: 19
+random_paper: 9
 rate_limits:
 - limit_count: 5
   name: Nord Pool Rate Limits
@@ -368,40 +621,52 @@ rules:
     info: 0
     warn: 6
   slug: nordpool-asyncapi-spectral-rules
+- authorship: generated
+  effective_rule_count: 106
+  extends:
+  - spectral:oas
+  name: Nord Pool API Rules
+  rule_count: 65
+  severity_counts:
+    error: 53
+    hint: 0
+    info: 4
+    warn: 8
+  slug: nordpool-rules
 scopes:
 - name: Nord Pool Scopes
   scope_count: 1
   slug: nordpool-scopes
   summary_line: 1 scope · authorizationCode
 score:
-  band: thin
-  composite: 37.9
+  band: developing
+  composite: 53.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.32
+      contribution: 3.44
       facet: regulatory
       mean: 13.2
-      score: 28.7
+      score: 36.1
       weight: 0.15
-    base: 35.54
+    base: 50.1
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.86
+    uncapped: 53.53
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 46.8
+    artifact_dirs: 33
+    catalog_earned: 68.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 68.3
+    catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 15.6
   facets:
-    access_clarity: 6.4
-    contract_governance: 11.4
-    contract_quality: 63.5
-    developer_ergonomics: 38.1
-    discoverability: 66.1
-    operational_transparency: 21.4
+    access_clarity: 14.9
+    contract_governance: 22.0
+    contract_quality: 75.4
+    developer_ergonomics: 66.7
+    discoverability: 85.7
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
@@ -416,20 +681,23 @@ score:
   previous_composite: 37.9
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 87.5
       total: 8
+    mcp: unknown
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 28.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 36.1
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

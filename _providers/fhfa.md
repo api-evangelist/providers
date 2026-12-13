@@ -21,6 +21,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,7 +46,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 1.8
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 7
 apis:
 - description: The FHFA House Price Index (HPI) is a comprehensive, publicly available dataset measuring changes in single-family home values across all 50 states and over 400 American cities, with data extending ba
@@ -231,14 +233,14 @@ plans:
 - name: Federal Housing Finance Agency (FHFA) Plans Pricing
   plan_count: 1
   slug: fhfa-plans-pricing
-random_paper: 15
+random_paper: 13
 rate_limits:
 - limit_count: 1
   name: Federal Housing Finance Agency (FHFA) Rate Limits
   slug: fhfa-rate-limits
 score:
   band: thin
-  composite: 29.9
+  composite: 29.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -247,9 +249,9 @@ score:
       mean: 13.3
       score: 24.5
       weight: 0.15
-    base: 28.23
+    base: 28.15
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.91
+    uncapped: 29.83
   coverage:
     artifact_dirs: 19
     catalog_earned: 51.5
@@ -257,12 +259,12 @@ score:
     catalog_gap: 63.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 31.9
     contract_governance: 18.2
     contract_quality: 27.6
-    developer_ergonomics: 16.7
+    developer_ergonomics: 16.3
     discoverability: 69.6
     operational_transparency: 19.0
   previous_composite: 29.9
@@ -274,8 +276,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 24.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

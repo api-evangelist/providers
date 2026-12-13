@@ -23,6 +23,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.4
-  scored_at: '2026-11-28'
+  score: 36.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 0
@@ -60,6 +62,32 @@ apis:
   baseurl_source: declared
   description: The Projects API from Google Cloud API Gateway — 5 operation(s) for projects.
   name: Google Cloud API Gateway Projects API
+  phrasing_intents:
+  - id: apigateway.projects.locations.list
+    intent: List API Gateway locations
+    question: Which regions and zones support API Gateway?
+  - id: apigateway.projects.locations.get
+    intent: Get an API Gateway location
+    question: What details are available for one API Gateway location?
+  - id: apigateway.projects.locations.gateways.get
+    intent: Get an API Gateway
+    question: How do I see the configuration of a single API Gateway?
+  - id: apigateway.projects.locations.gateways.delete
+    intent: Delete an API Gateway
+    question: How do I remove an API Gateway I no longer need?
+  - id: apigateway.projects.locations.gateways.patch
+    intent: Update an API Gateway
+    question: How do I change the API config on an existing gateway?
+  - id: apigateway.projects.locations.gateways.testIamPermissions
+    intent: Check IAM permissions on a gateway
+    question: Does my service account have permission to manage a specific gateway?
+  - id: apigateway.projects.locations.gateways.create
+    intent: Create an API Gateway
+    question: How do I create a new gateway to expose an API?
+  - id: apigateway.projects.locations.gateways.list
+    intent: List API Gateways in a location
+    question: Which gateways exist in a given region?
+  phrasing_ops: 30
   slug: google-cloud-api-gateway-projects-api
 artifact_total: 16
 collections:
@@ -328,7 +356,7 @@ plans:
 - name: Google Cloud API Gateway Price Estimates
   plan_count: 0
   slug: google-cloud-api-gateway-price-estimates
-random_paper: 9
+random_paper: 23
 rate_limits:
 - limit_count: 4
   name: Google Cloud API Gateway Rate Limits
@@ -364,7 +392,7 @@ scopes:
   summary_line: 1 scope
 score:
   band: exemplar
-  composite: 74.5
+  composite: 75.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -379,22 +407,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 70.72
+    base: 71.66
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 74.51
+    uncapped: 75.45
   coverage:
-    artifact_dirs: 42
+    artifact_dirs: 44
     catalog_earned: 86.2
     catalog_earned_first_party: 24.0
     catalog_gap: 28.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.0
   facets:
     access_clarity: 83.0
     contract_governance: 22.0
-    contract_quality: 73.4
-    developer_ergonomics: 72.6
+    contract_quality: 76.6
+    developer_ergonomics: 73.3
     discoverability: 83.9
     operational_transparency: 78.6
   previous_composite: 74.5
@@ -404,8 +432,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 50.0
-      total: 2
+      marker_coverage: 100.0
+      total: 1
     mcp: derived
   regulatory:
     applies: true
@@ -413,8 +441,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

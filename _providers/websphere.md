@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 67
   human_in_the_loop: 8
@@ -59,171 +61,644 @@ apis:
   baseurl_source: declared
   description: Application deployment and lifecycle management
   name: IBM WebSphere Applications API
+  phrasing_intents:
+  - id: listApplications
+    intent: List deployed applications
+    question: Which applications are deployed on my Liberty server?
+  - id: deployApplication
+    intent: Deploy a new application
+    question: How do I deploy a WAR file to Liberty?
+  - id: getApplication
+    intent: Get a deployed application's details
+    question: What is the status and context root of a deployed application?
+  - id: updateApplication
+    intent: Update a deployed application's configuration
+    question: How do I change the context root of an existing application?
+  - id: uninstallApplication
+    intent: Uninstall an application
+    question: How do I remove an application from Liberty?
+  - id: startApplication
+    intent: Start an application
+    question: How do I start a stopped application?
+  - id: stopApplication
+    intent: Stop an application
+    question: How do I stop a running application?
+  - id: restartApplication
+    intent: Restart an application
+    question: How do I restart an application after a configuration change?
+  phrasing_ops: 8
   slug: websphere-applications-api
 - baseURL: https://localhost:9443/ibm/api
   baseurl_source: declared
   description: Authentication and authorization
   name: IBM WebSphere Authentication API
+  phrasing_intents:
+  - id: login
+    intent: Log in and get an LTPA token
+    question: How do I authenticate against the MQ REST API and get an LTPA token?
+  - id: logout
+    intent: Log out and invalidate the LTPA token
+    question: How do I log out of the MQ REST API and invalidate my LTPA token?
+  phrasing_ops: 2
   slug: websphere-authentication-api
 - baseURL: https://localhost:9443/ibm/api
   baseurl_source: declared
   description: Jakarta Batch job management
   name: IBM WebSphere Batch API
+  phrasing_intents:
+  - id: listBatchJobInstances
+    intent: List batch job instances
+    question: Which batch jobs have run on my Liberty server?
+  - id: getBatchJobInstance
+    intent: Get a batch job instance
+    question: What are the details of a specific batch job instance?
+  - id: listBatchJobExecutions
+    intent: List executions of a job instance
+    question: What executions have run under a batch job instance?
+  - id: getBatchJobExecution
+    intent: Get a batch job execution
+    question: What happened in a specific batch job execution?
+  - id: stopBatchJobExecution
+    intent: Stop a running batch job execution
+    question: How do I stop a batch job that is still running?
+  - id: restartBatchJobExecution
+    intent: Restart a failed or stopped batch job execution
+    question: Can I restart a batch job execution that failed?
+  phrasing_ops: 6
   slug: websphere-batch-api
 - baseURL: https://localhost:9443/ibm/api
   baseurl_source: declared
   description: Channel administration
   name: IBM WebSphere Channels API
+  phrasing_intents:
+  - id: listChannels
+    intent: List channels on a queue manager
+    question: Which channels are defined on my queue manager?
+  - id: createChannel
+    intent: Create a channel on a queue manager
+    question: How do I create a new receiver channel on a queue manager?
+  - id: getChannel
+    intent: Get a channel's details
+    question: What are the details of a specific channel?
+  - id: deleteChannel
+    intent: Delete a channel from a queue manager
+    question: How do I remove a channel from a queue manager?
+  - id: startChannel
+    intent: Start a channel on a queue manager
+    question: How do I start a receiver channel on a queue manager?
+  - id: stopChannel
+    intent: Stop a channel on a queue manager
+    question: How do I stop a channel on a queue manager?
+  phrasing_ops: 6
   slug: websphere-channels-api
 - baseURL: https://localhost:9443/ibm/api
   baseurl_source: declared
   description: Cluster management operations
   name: IBM WebSphere Clusters API
+  phrasing_intents:
+  - id: listClusters
+    intent: List clusters in the cell
+    question: Which clusters exist in my WebSphere cell?
+  - id: createCluster
+    intent: Create a cluster
+    question: How do I create a new cluster in the collective?
+  - id: getCluster
+    intent: Get a cluster's details
+    question: What are the details of a specific cluster?
+  - id: deleteCluster
+    intent: Delete a cluster
+    question: How do I remove a cluster from the collective?
+  - id: startCluster
+    intent: Start a cluster
+    question: How do I start all members of a cluster?
+  - id: stopCluster
+    intent: Stop a cluster
+    question: How do I stop all members of a cluster?
+  - id: listClusterMembers
+    intent: List a cluster's members
+    question: Which members belong to a cluster?
+  - id: addClusterMember
+    intent: Add a member to a cluster
+    question: How do I add an existing server to a cluster?
+  phrasing_ops: 9
   slug: websphere-clusters-api
 - baseURL: https://localhost:9443/ibm/api
   baseurl_source: declared
   description: Compliance and configuration drift detection
   name: IBM WebSphere Compliance API
+  phrasing_intents:
+  - id: listComplianceReports
+    intent: List compliance reports
+    question: Which compliance reports have been run against my WebSphere environments?
+  - id: getComplianceReport
+    intent: Get a compliance report
+    question: What does a specific compliance report contain?
+  phrasing_ops: 2
   slug: websphere-compliance-api
 - baseURL: https://localhost:9443/ibm/api
   baseurl_source: declared
   description: Server configuration API
   name: IBM WebSphere Config API
+  phrasing_intents:
+  - id: getServerConfig
+    intent: Get the Open Liberty server configuration
+    question: What does the current Open Liberty server configuration look like?
+  - id: getConfigElement
+    intent: Get one configuration element type
+    question: How do I read a single configuration element type like http, server or cluster?
+  phrasing_ops: 2
   slug: websphere-config-api
 - baseURL: https://localhost:9443/ibm/api
   baseurl_source: declared
   description: Server configuration management
   name: IBM WebSphere Configuration API
+  phrasing_intents:
+  - id: getApiExplorer
+    intent: Open the API Explorer
+    question: Where can I browse the available REST endpoints?
+  - id: listConfigResources
+    intent: List configuration resource types
+    question: Which configuration resource types can I manage?
+  - id: updateServerConfig
+    intent: Update server configuration
+    question: How do I change the server description or feature manager?
+  - id: getConfigResources
+    intent: List configuration resources of a type
+    question: What configuration resources exist of a given type?
+  - id: createConfigResource
+    intent: Create a configuration resource
+    question: How do I add a new application or data source configuration?
+  - id: getConfigResource
+    intent: Get a configuration resource
+    question: What are the attributes of a specific application resource?
+  - id: updateConfigResource
+    intent: Update a configuration resource
+    question: How do I change the attributes of an existing application?
+  - id: deleteConfigResource
+    intent: Delete a configuration resource
+    question: How do I remove an application from the configuration?
+  phrasing_ops: 13
   slug: websphere-configuration-api
 - baseURL: https://localhost:9443/ibm/api
   baseurl_source: declared
   description: Collective controller operations
   name: IBM WebSphere Controller API
+  phrasing_intents:
+  - id: getControllerInfo
+    intent: Get information about the collective controller
+    question: What version and status is the Liberty collective controller running?
+  phrasing_ops: 1
   slug: websphere-controller-api
 - baseURL: https://localhost:9443/ibm/api
   baseurl_source: declared
   description: Liberty feature management
   name: IBM WebSphere Features API
+  phrasing_intents:
+  - id: listFeatures
+    intent: List installed Liberty features
+    question: Which Liberty features are installed on my server?
+  - id: getFeature
+    intent: Get details of a Liberty feature
+    question: What does a specific Liberty feature include?
+  phrasing_ops: 2
   slug: websphere-features-api
 - baseURL: https://localhost:9443/ibm/api
   baseurl_source: declared
   description: File upload and download operations
   name: IBM WebSphere File Transfer API
+  phrasing_intents:
+  - id: downloadFile
+    intent: Download a file from the Liberty server
+    question: How do I download a file from the Liberty server file system?
+  - id: uploadFile
+    intent: Upload a file to the Liberty server
+    question: How do I upload a file to the Liberty server file system?
+  - id: deleteFile
+    intent: Delete a file from the Liberty server
+    question: How do I delete a file from the Liberty server file system?
+  - id: postFileUpload
+    intent: Upload a file to a Liberty server path
+    question: What do I need to send to store a new file on a Liberty server?
+  - id: getFileDownload
+    intent: Download a file from a Liberty server
+    question: What do I need to provide to retrieve a file's contents from a Liberty server?
+  - id: deleteFileDelete
+    intent: Delete a file from a Liberty server
+    question: What happens when I delete a file from a Liberty server's file system?
+  phrasing_ops: 6
   slug: websphere-file-transfer-api
 - baseURL: https://localhost:9443/ibm/api
   baseurl_source: declared
   description: Fix management and automated patching
   name: IBM WebSphere Fixes API
+  phrasing_intents:
+  - id: listFixes
+    intent: List available fixes and patches
+    question: Which security patches are available for my WebSphere servers?
+  - id: getFix
+    intent: Get details of a fix
+    question: What does a specific fix cover and which servers does it apply to?
+  - id: applyFix
+    intent: Apply a fix to managed servers
+    question: How do I apply a security patch to my managed servers?
+  phrasing_ops: 3
   slug: websphere-fixes-api
 - baseURL: https://localhost:9443/ibm/api
   baseurl_source: declared
   description: MicroProfile Health Check API
   name: IBM WebSphere Health API
+  phrasing_intents:
+  - id: getOverallHealth
+    intent: Get the overall health of the server
+    question: Is the server healthy overall, including readiness and liveness?
+  - id: getReadiness
+    intent: Check if the server is ready to accept traffic
+    question: Is the server ready to start accepting requests?
+  - id: getLiveness
+    intent: Check if the server is alive and running
+    question: Is the server process still alive?
+  - id: getStarted
+    intent: Check if the server has finished startup
+    question: Has the server completed its startup phase?
+  - id: getServerHealth
+    intent: Get health for a managed server
+    question: How is a specific managed server doing?
+  phrasing_ops: 5
   slug: websphere-health-api
 - baseURL: https://localhost:9443/ibm/api
   baseurl_source: declared
   description: Host management
   name: IBM WebSphere Hosts API
+  phrasing_intents:
+  - id: listHosts
+    intent: List hosts in the collective
+    question: Which hosts are registered in my Liberty collective?
+  - id: getHost
+    intent: Get details of one host
+    question: What details are available for a specific host in the collective?
+  phrasing_ops: 2
   slug: websphere-hosts-api
 - baseURL: https://localhost:9443/ibm/api
   baseurl_source: declared
   description: Log access and configuration
   name: IBM WebSphere Logging API
+  phrasing_intents:
+  - id: getLogConfig
+    intent: Get the server's logging configuration
+    question: What log levels and trace settings is the Liberty server currently using?
+  - id: updateLogConfig
+    intent: Change the server's logging configuration
+    question: How do I change the log file size limit on a Liberty server?
+  - id: getLogMessages
+    intent: Read recent log messages from the server
+    question: What recent error messages has the Liberty server logged?
+  phrasing_ops: 3
   slug: websphere-logging-api
 - baseURL: https://localhost:9443/ibm/api
   baseurl_source: declared
   description: JMX MBean operations and attribute access
   name: IBM WebSphere MBeans API
+  phrasing_intents:
+  - id: listMBeans
+    intent: List MBeans registered in the server
+    question: Which MBeans are registered in the Liberty server?
+  - id: getMBeanInfo
+    intent: Get metadata for an MBean
+    question: What attributes, operations and notifications does a given MBean have?
+  - id: getMBeanAttributes
+    intent: Get all attributes of an MBean
+    question: What are the current values of all readable attributes on an MBean?
+  - id: getMBeanAttribute
+    intent: Get one attribute value of an MBean
+    question: What is the current value of a single attribute on an MBean?
+  - id: setMBeanAttribute
+    intent: Set an attribute value on an MBean
+    question: How do I change a writable attribute on an MBean?
+  - id: invokeMBeanOperation
+    intent: Invoke an operation on an MBean
+    question: How do I invoke an action on an MBean?
+  phrasing_ops: 6
   slug: websphere-mbeans-api
 - baseURL: https://localhost:9443/ibm/api
   baseurl_source: declared
   description: Collective member management
   name: IBM WebSphere Members API
+  phrasing_intents:
+  - id: listMembers
+    intent: List servers in a Liberty collective
+    question: Which Liberty servers are members of my collective?
+  - id: getMember
+    intent: Get details of a Liberty collective member
+    question: What is the status of a particular Liberty server in my collective?
+  - id: startMember
+    intent: Start a stopped Liberty collective member
+    question: How do I start a Liberty server that is stopped?
+  - id: stopMember
+    intent: Stop a running Liberty collective member
+    question: How do I stop a Liberty server in my collective?
+  - id: transferFiles
+    intent: Send files to a Liberty collective member
+    question: How do I push a configuration file to one Liberty server?
+  phrasing_ops: 5
   slug: websphere-members-api
 - baseURL: https://localhost:9443/ibm/api
   baseurl_source: declared
   description: Message operations - send and receive
   name: IBM WebSphere Messages API
+  phrasing_intents:
+  - id: sendMessage
+    intent: Send a message to a queue
+    question: How do I send a message to a queue on a queue manager?
+  - id: browseMessages
+    intent: Browse messages on a queue
+    question: Can I peek at messages on a queue without removing them?
+  - id: receiveMessage
+    intent: Receive a message from a queue
+    question: How do I read and remove a message from a queue?
+  - id: publishMessage
+    intent: Publish a message to a topic
+    question: How do I publish a message to a topic string?
+  phrasing_ops: 4
   slug: websphere-messages-api
 - baseURL: https://localhost:9443/ibm/api
   baseurl_source: declared
   description: MicroProfile Metrics API
   name: IBM WebSphere Metrics API
+  phrasing_intents:
+  - id: getAllMetrics
+    intent: Get all metrics in Prometheus or JSON
+    question: Can I get every metric the server exposes in one response?
+  - id: getBaseMetrics
+    intent: Get MicroProfile base metrics
+    question: What base metrics does the MicroProfile Metrics spec define?
+  - id: getVendorMetrics
+    intent: Get Liberty vendor metrics
+    question: Which metrics are specific to the Liberty server?
+  - id: getApplicationMetrics
+    intent: Get application-defined custom metrics
+    question: Where can I read the custom metrics my application defines?
+  phrasing_ops: 4
   slug: websphere-metrics-api
 - baseURL: https://localhost:9443/ibm/api
   baseurl_source: declared
   description: Performance monitoring and health checks
   name: IBM WebSphere Monitoring API
+  phrasing_intents:
+  - id: getPerformanceData
+    intent: Get performance monitoring data
+    question: How do I pull performance monitoring data for a WebSphere server?
+  - id: getHealthStatus
+    intent: Get the server health status
+    question: Is my WebSphere server healthy right now?
+  - id: getMetrics
+    intent: Get MicroProfile metrics
+    question: How do I fetch MicroProfile metrics from a WebSphere server?
+  phrasing_ops: 3
   slug: websphere-monitoring-api
 - baseURL: https://localhost:9443/ibm/api
   baseurl_source: declared
   description: Node management operations
   name: IBM WebSphere Nodes API
+  phrasing_intents:
+  - id: listNodes
+    intent: List nodes in the cell
+    question: Which nodes are registered in my WebSphere cell?
+  - id: getNode
+    intent: Get details of one node
+    question: What is the status of a specific node?
+  - id: syncNode
+    intent: Synchronize a node's configuration
+    question: How do I push the latest configuration to a node?
+  phrasing_ops: 3
   slug: websphere-nodes-api
 - baseURL: https://localhost:9443/ibm/api
   baseurl_source: declared
   description: Alert and notification management
   name: IBM WebSphere Notifications API
+  phrasing_intents:
+  - id: listNotifications
+    intent: List notifications and alerts
+    question: What notifications and alerts have been generated on my Liberty server?
+  - id: createNotificationSubscription
+    intent: Subscribe to MBean notifications
+    question: How do I get notified when an MBean publishes a change?
+  - id: markNotificationRead
+    intent: Mark a notification as read
+    question: How do I mark a notification as read?
+  - id: getNotifications
+    intent: Get pending notifications for a subscription
+    question: What pending notifications are waiting for a subscription?
+  - id: deleteNotificationSubscription
+    intent: Unsubscribe from notifications
+    question: How do I stop receiving notifications from a subscription?
+  phrasing_ops: 5
   slug: websphere-notifications-api
 - baseURL: https://localhost:9443/ibm/api
   baseurl_source: declared
   description: Queue manager administration
   name: IBM WebSphere Queue Manager API
+  phrasing_intents:
+  - id: listQueueManagers
+    intent: List queue managers
+    question: Which queue managers does the REST API see?
+  - id: getQueueManager
+    intent: Get a queue manager's details
+    question: How do I see the details of one queue manager?
+  phrasing_ops: 2
   slug: websphere-queue-manager-api
 - baseURL: https://localhost:9443/ibm/api
   baseurl_source: declared
   description: Queue administration and management
   name: IBM WebSphere Queues API
+  phrasing_intents:
+  - id: listQueues
+    intent: List queues on a queue manager
+    question: Which queues exist on my queue manager?
+  - id: createQueue
+    intent: Create a queue on a queue manager
+    question: How do I create a local queue on a queue manager?
+  - id: getQueue
+    intent: Get a queue's details
+    question: What are the attributes of a specific queue?
+  - id: updateQueue
+    intent: Update a queue's attributes
+    question: How do I change the maximum message length of an existing queue?
+  - id: deleteQueue
+    intent: Delete a queue
+    question: How do I delete a queue from a queue manager?
+  phrasing_ops: 5
   slug: websphere-queues-api
 - baseURL: https://localhost:9443/ibm/api
   baseurl_source: declared
   description: Shared configuration repository management
   name: IBM WebSphere Repositories API
+  phrasing_intents:
+  - id: listSharedConfigs
+    intent: List shared configurations in the collective
+    question: Which shared configurations are stored in the Liberty collective repository?
+  - id: createSharedConfig
+    intent: Create a shared configuration
+    question: How do I add a shared configuration to the Liberty collective?
+  phrasing_ops: 2
   slug: websphere-repositories-api
 - baseURL: https://localhost:9443/ibm/api
   baseurl_source: declared
   description: Resource management including data sources and JMS
   name: IBM WebSphere Resources API
+  phrasing_intents:
+  - id: listDataSources
+    intent: List JDBC data sources
+    question: Which JDBC data sources are configured on the server?
+  - id: getDataSource
+    intent: Get a data source's configuration
+    question: How do I see the connection settings of one data source?
+  - id: testDataSourceConnection
+    intent: Test a data source's connection
+    question: How do I check that a data source can actually connect?
+  phrasing_ops: 3
   slug: websphere-resources-api
 - baseURL: https://localhost:9443/ibm/api
   baseurl_source: declared
   description: Scaling policy and auto-scaling management
   name: IBM WebSphere Scaling API
+  phrasing_intents:
+  - id: listScalingPolicies
+    intent: List auto-scaling policies
+    question: Which auto-scaling policies are configured for my Liberty clusters?
+  - id: createScalingPolicy
+    intent: Create an auto-scaling policy
+    question: How do I automatically scale a Liberty cluster up and down?
+  - id: getScalingPolicy
+    intent: Get an auto-scaling policy
+    question: What triggers and cooldown does a specific scaling policy use?
+  - id: updateScalingPolicy
+    intent: Update an auto-scaling policy
+    question: Can I change the min and max members of an existing scaling policy?
+  - id: deleteScalingPolicy
+    intent: Delete an auto-scaling policy
+    question: How do I remove an auto-scaling policy?
+  phrasing_ops: 5
   slug: websphere-scaling-api
 - baseURL: https://localhost:9443/ibm/api
   baseurl_source: declared
   description: Security configuration and management
   name: IBM WebSphere Security API
+  phrasing_intents:
+  - id: listUsers
+    intent: List users in the security registry
+    question: Who are the users in the WebSphere security registry?
+  - id: listRoles
+    intent: List administrative security roles
+    question: What administrative roles exist in the security registry?
+  phrasing_ops: 2
   slug: websphere-security-api
 - baseURL: https://localhost:9443/ibm/api
   baseurl_source: declared
   description: Server runtime management
   name: IBM WebSphere Server API
+  phrasing_intents:
+  - id: getServerInfo
+    intent: Get Liberty server runtime information
+    question: What is the current runtime status of my Liberty server?
+  - id: createServerDump
+    intent: Create a server dump for diagnostics
+    question: How do I capture a server dump for troubleshooting?
+  - id: createJavaDump
+    intent: Create a Java core dump for threads
+    question: Can I get a Java core dump to analyze thread hangs?
+  phrasing_ops: 3
   slug: websphere-server-api
 - baseURL: https://localhost:9443/ibm/api
   baseurl_source: declared
   description: Server configuration and management
   name: IBM WebSphere Servers API
+  phrasing_intents:
+  - id: listServers
+    intent: List servers in the cell
+    question: Which servers are registered in my WebSphere cell?
+  - id: registerServer
+    intent: Register a server for management
+    question: How do I register a new server so WebSphere Automation can monitor it?
+  - id: getServer
+    intent: Get details of a server
+    question: What are the details of a specific server by name?
+  - id: startServer
+    intent: Start an application server
+    question: How do I start an application server that is stopped?
+  - id: stopServer
+    intent: Stop an application server
+    question: How do I stop an application server?
+  - id: getManagedServer
+    intent: Get details of a managed server
+    question: What are the details of a managed server by its ID?
+  - id: deregisterServer
+    intent: Deregister a server from management
+    question: How do I remove a server from WebSphere Automation management?
+  phrasing_ops: 7
   slug: websphere-servers-api
 - baseURL: https://localhost:9443/ibm/api
   baseurl_source: declared
   description: Subscription management
   name: IBM WebSphere Subscriptions API
+  phrasing_intents:
+  - id: listSubscriptions
+    intent: List subscriptions on a queue manager
+    question: Which subscriptions exist on my queue manager?
+  - id: getSubscription
+    intent: Get a subscription's details
+    question: What are the details of one subscription?
+  - id: deleteSubscription
+    intent: Delete a subscription
+    question: How do I remove a subscription from a queue manager?
+  phrasing_ops: 3
   slug: websphere-subscriptions-api
 - baseURL: https://localhost:9443/ibm/api
   baseurl_source: declared
   description: Topic administration for publish/subscribe
   name: IBM WebSphere Topics API
+  phrasing_intents:
+  - id: listTopics
+    intent: List administrative topics on a queue manager
+    question: Which administrative topic objects exist on my queue manager?
+  - id: createTopic
+    intent: Create an administrative topic object
+    question: How do I create a new administrative topic object?
+  - id: getTopic
+    intent: Get details of an administrative topic object
+    question: What are the details of one administrative topic object?
+  - id: deleteTopic
+    intent: Delete an administrative topic object
+    question: How do I delete an administrative topic object?
+  phrasing_ops: 4
   slug: websphere-topics-api
 - baseURL: https://localhost:9443/ibm/api
   baseurl_source: declared
   description: Security vulnerability tracking and remediation
   name: IBM WebSphere Vulnerabilities API
+  phrasing_intents:
+  - id: listVulnerabilities
+    intent: List security vulnerabilities across servers
+    question: Which security vulnerabilities affect my managed WebSphere servers?
+  - id: getVulnerability
+    intent: Get details of one vulnerability
+    question: What are the details of a specific vulnerability?
+  - id: resolveVulnerability
+    intent: Apply a fix to resolve a vulnerability
+    question: How do I resolve a security vulnerability by applying a fix?
+  phrasing_ops: 3
   slug: websphere-vulnerabilities-api
 - baseURL: service:jmx:rmi:///jndi/rmi://localhost:2809/jmxrmi
   baseurl_source: declared
   description: MicroProfile OpenAPI documentation endpoints
   name: IBM WebSphere Open API
+  phrasing_intents:
+  - id: getOpenApiDocument
+    intent: Get the OpenAPI document of deployed REST endpoints
+    question: Where can I get the OpenAPI document describing every deployed REST endpoint?
+  - id: getOpenApiUi
+    intent: Open the Swagger UI for deployed REST endpoints
+    question: How do I open the Swagger UI to explore and test the deployed REST endpoints?
+  phrasing_ops: 2
   slug: websphere-open-api-api
 arazzos:
 - description: Deploy an application archive, confirm it installed, and start it.
@@ -1808,7 +2283,7 @@ plans:
 - name: IBM WebSphere Plans Pricing
   plan_count: 1
   slug: websphere-plans-pricing
-random_paper: 3
+random_paper: 13
 rate_limits:
 - limit_count: 1
   name: IBM WebSphere Rate Limits
@@ -1839,7 +2314,7 @@ rules:
   slug: websphere-spectral-rules
 score:
   band: strong
-  composite: 61.7
+  composite: 61.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1854,22 +2329,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 60.1
+    base: 59.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.69
+    uncapped: 61.35
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 32
     catalog_earned: 64.5
     catalog_earned_first_party: 8.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.4
   facets:
     access_clarity: 74.5
     contract_governance: 13.6
     contract_quality: 70.0
-    developer_ergonomics: 72.6
+    developer_ergonomics: 70.9
     discoverability: 53.6
     operational_transparency: 47.6
   needs_work:
@@ -1892,8 +2367,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

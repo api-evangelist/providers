@@ -23,6 +23,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 6
 apis:
 - description: The university's own Shibboleth identity provider, and the only credential-free, machine-readable contract anywhere in this profile. https://idp.tju.edu.cn/idp/shibboleth returns HTTP 200 and 14,410 b
@@ -178,9 +180,9 @@ score:
       mean: 18.4
       score: 10.8
       weight: 0.15
-    base: 16.28
+    base: 16.22
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 15.14
+    uncapped: 15.08
   coverage:
     artifact_dirs: 12
     catalog_earned: 47.0
@@ -193,7 +195,7 @@ score:
     access_clarity: 4.3
     contract_governance: 0.0
     contract_quality: 20.3
-    developer_ergonomics: 14.3
+    developer_ergonomics: 14.0
     discoverability: 62.5
     operational_transparency: 9.5
   jurisdiction:
@@ -212,8 +214,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

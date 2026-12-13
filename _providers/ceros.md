@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,39 +43,87 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.8
-  scored_at: '2026-11-28'
+  score: 21.3
+  scored_at: '2026-12-12'
 api_count: 3
 apis:
 - baseURL: https://rest.ceros.com
   baseurl_source: declared
   description: The accounts API from Ceros — 1 operation(s) for accounts.
   name: Ceros Accounts API
+  phrasing_intents:
+  - id: getCurrentAccount
+    intent: Get the account tied to my API key
+    question: Which Ceros account does my API key belong to?
+  phrasing_ops: 1
   slug: ceros-accounts-api
 - baseURL: https://rest.ceros.com
   baseurl_source: declared
   description: The embedCodes API from Ceros — 1 operation(s) for embedcodes.
   name: Ceros Embed Codes API
+  phrasing_intents:
+  - id: getEmbedCodes
+    intent: Get embed codes for an experience
+    question: How do I get the embed code for a Ceros experience?
+  phrasing_ops: 1
   slug: ceros-embedcodes-api
 - baseURL: https://rest.ceros.com
   baseurl_source: declared
   description: The experience API from Ceros — 1 operation(s) for experience.
   name: Ceros Experience API
+  phrasing_intents:
+  - id: listFolderExperiences
+    intent: List experiences in a folder
+    question: Which experiences are in a given folder?
+  phrasing_ops: 1
   slug: ceros-experience-api
 - baseURL: https://rest.ceros.com
   baseurl_source: declared
   description: The experiencePage API from Ceros — 6 operation(s) for experiencepage.
   name: Ceros Experience Page API
+  phrasing_intents:
+  - id: getAllExperiencePages
+    intent: List pages in an experience
+    question: What pages make up a Ceros experience?
+  - id: createPage
+    intent: Add a page to an experience
+    question: How do I add a new blank page to an experience?
+  - id: deletePage
+    intent: Delete a page from an experience
+    question: How do I remove a page from an experience?
+  - id: applyPageTemplate
+    intent: Apply a template to a page
+    question: How do I apply a template to an existing page?
+  - id: batchUpdatePage
+    intent: Update several page properties at once
+    question: Can I change multiple page properties in one request?
+  - id: getCmlForSelector
+    intent: Get a page's CML for a selector
+    question: How do I get the CML of a page element by its CSS selector?
+  - id: duplicatePage
+    intent: Duplicate a page in an experience
+    question: How do I copy a page into an experience?
+  phrasing_ops: 7
   slug: ceros-experiencepage-api
 - baseURL: https://rest.ceros.com
   baseurl_source: declared
   description: The folders API from Ceros — 1 operation(s) for folders.
   name: Ceros Folders API
+  phrasing_intents:
+  - id: getFolderTree
+    intent: Get the folder tree for an account
+    question: How do I get the folder tree for an account?
+  phrasing_ops: 1
   slug: ceros-folders-api
 - baseURL: https://view.ceros.com
   baseurl_source: contract
   description: The o Embed API from Ceros — 1 operation(s) for o embed.
   name: Ceros o Embed API
+  phrasing_intents:
+  - id: getOEmbed
+    intent: Resolve a Ceros experience URL to an embed
+    question: How do I get the embed code for a published Ceros experience?
+  phrasing_ops: 1
   slug: ceros-o-embed-api
 artifact_total: 22
 collections:
@@ -317,7 +367,7 @@ plans:
 - name: Ceros Plans Pricing
   plan_count: 3
   slug: ceros-plans-pricing
-random_paper: 20
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -333,7 +383,7 @@ rules:
   slug: ceros-rules
 score:
   band: strong
-  composite: 62.2
+  composite: 61.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -348,9 +398,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 61.65
+    base: 60.72
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.2
+    uncapped: 61.27
   coverage:
     artifact_dirs: 39
     catalog_earned: 56.5
@@ -358,14 +408,14 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.9
   facets:
     access_clarity: 87.2
     contract_governance: 18.2
     contract_quality: 61.9
-    developer_ergonomics: 66.1
+    developer_ergonomics: 64.5
     discoverability: 71.4
-    operational_transparency: 47.6
+    operational_transparency: 42.9
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
@@ -388,8 +438,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

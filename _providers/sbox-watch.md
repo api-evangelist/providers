@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 34.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -62,6 +64,11 @@ apis:
   slug: sbox-watch-public-data-api
 artifact_total: 12
 common:
+- group: other
+  href: https://artifacts.apis.io/sbox-watch/capabilities/sbox-watch-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/sbox-watch-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/sbox-watch/agentic-access/sbox-watch-agentic-access.yml
   title: ''
@@ -184,8 +191,8 @@ overview: 's&box Watch publishes 1 API contract, indexed on the [APIs.io](https:
   The s&box Watch catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  s&box Watch''s developer surface includes sandbox, engineering blog, API reference, support, and 14 more developer resources.'
-random_paper: 10
+  s&box Watch''s developer surface includes sandbox, engineering blog, API reference, support, and 15 more developer resources.'
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 85
@@ -201,7 +208,7 @@ rules:
   slug: sbox-watch-rules
 score:
   band: thin
-  composite: 34.3
+  composite: 35.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -210,21 +217,22 @@ score:
       mean: 15.1
       score: 8.8
       weight: 0.15
-    base: 35.29
+    base: 36.62
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.35
+    uncapped: 35.67
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 20
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 37.3
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: -0.1
   facets:
     access_clarity: 17.4
     contract_governance: 22.0
-    contract_quality: 66.0
-    developer_ergonomics: 21.4
+    contract_quality: 71.7
+    developer_ergonomics: 20.9
     discoverability: 83.9
     operational_transparency: 0.0
   needs_work:
@@ -233,13 +241,14 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 35.8
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 100.0
       total: 2
     mcp: derived
   regulatory:
@@ -248,8 +257,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 8.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

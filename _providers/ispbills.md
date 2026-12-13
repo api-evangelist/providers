@@ -1,47 +1,56 @@
 ---
 access_model:
-  confidence: low
-  label: Freemium
-  onboarding: unknown
+  confidence: high
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
   pricing: freemium
   public: false
   source:
   - plans
+  - authentication
+  - scopes
+  - rate-limits
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: self
     auth_clarity: served
+    cli: na
     consent_identity: deployed
     delegated_identity: false
     dns_aid_index: true
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
     markdown_negotiation: true
-    mcp_server: false
+    mcp_server: documented
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: false
-    operation_distinctiveness: na
+    openapi_examples: verified
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
-    rate_limit_signal: false
+    rate_limit_signal: verified
     reversibility_documented: false
-    spec_presence: false
+    spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 27.9
-  scored_at: '2026-11-28'
+  score: 59.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -51,11 +60,61 @@ agentic_access:
   summary_line: 1 operation · 1 acting
 api_count: 1
 apis:
-- description: Payment initiation for ISPbills subscription and service invoices.
-  name: ISPbills Payments API
-  slug: ispbills-payments-api
-artifact_total: 6
+- baseURL: https://app.ispbills.com/api/v2
+  baseurl_source: declared
+  description: REST API v2 for ISP operators covering customers, bills and payments, service packages, network inventory (routers, OLTs, ONUs, IPv4 pools), Zabbix and device monitoring, SMS sending and broadcasts, V
+  name: ISPbills Public API
+  slug: ispbills-public-api
+- description: Read-only remote MCP server (streamable HTTP, no authentication) for ISPbills public product information, documentation, pricing, support links and visitor locale/currency.
+  name: ISPbills Public MCP Server
+  slug: ispbills-public-mcp-server
+artifact_total: 15
 common:
+- group: operate
+  href: https://artifacts.apis.io/ispbills/rate-limits/ispbills-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/ispbills-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/ispbills/vocabulary/ispbills-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/ispbills-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/ispbills/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/ispbills/conventions/ispbills-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/ispbills-conventions.yml
+- group: auth
+  href: https://artifacts.apis.io/ispbills/scopes/ispbills-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/ispbills-scopes.yml
+- group: design
+  href: https://artifacts.apis.io/ispbills/lifecycle/ispbills-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/ispbills-lifecycle.yml
+- group: build
+  href: https://artifacts.apis.io/ispbills/mcp/ispbills-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/ispbills-tool-crosswalk.yml
+- group: agent
+  href: https://artifacts.apis.io/ispbills/mcp/ispbills-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/ispbills-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/ispbills/authentication/ispbills-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/ispbills-authentication.yml
 - group: auth
   href: https://artifacts.apis.io/ispbills/well-known/ispbills-blog-security.txt
   title: ''
@@ -71,11 +130,6 @@ common:
   title: ''
   type: Plans
   url: plans/ispbills-plans-pricing.yml
-- group: design
-  href: https://artifacts.apis.io/ispbills/rules/ispbills-rules.yml
-  title: ''
-  type: Spectral
-  url: rules/ispbills-rules.yml
 - group: operate
   href: https://artifacts.apis.io/ispbills/changelog/ispbills-changelog.yml
   title: ''
@@ -166,7 +220,11 @@ common:
 - group: start
   title: ''
   type: DeveloperPortal
-  url: https://dev.ispbills.com/
+  url: https://ispbills.com/docs/en/api_management/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://ispbills.com/api-guide.md
 - group: operate
   title: ''
   type: ChangeLog
@@ -178,7 +236,7 @@ common:
 - group: start
   title: ''
   type: GettingStarted
-  url: https://ispbills.com/docs/en/getting_started
+  url: https://ispbills.com/docs/en/getting_started/
 - group: auth
   href: https://artifacts.apis.io/ispbills/security/ispbills-vulnerability-disclosure.yml
   title: ''
@@ -196,80 +254,121 @@ common:
 - group: docs
   title: ''
   type: Documentation
-  url: https://ispbills.com/docs/en/api_management/
+  url: https://ispbills.com/docs/en/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://ispbills.com/.well-known/agent-skills/index.json
 created: '2026-11-11'
-description: Meet ISPbills, the connected operating platform for ISP billing, subscribers, RADIUS, MikroTik, OLT and NOC workflows. It provides a unified solution for managing billing cycles, network access authentication, device provisioning, and operational monitoring, enabling ISPs to streamline revenue collection, automate subscriber onboarding, and maintain robust network performance across diverse hardware environments.
+description: ISPbills is a connected operating platform for internet service providers that unifies subscriber billing, invoices and payments, FreeRADIUS AAA, MikroTik RouterOS, PPPoE and Hotspot, OLT and ONU fiber provisioning, NOC monitoring, SMS messaging, VPN accounts, accounting and complaint ticketing, with regional payment channels such as bKash, Nagad, UPI and M-Pesa. Developers integrate through the ISPbills Public API v2 (customers, billing, packages, network inventory, monitoring, SMS, VPN and webhook registrations) with owner-provisioned client credentials, and agents can reach a read-only public MCP server and an A2A agent card.
 image: https://ispbills.com/wp-content/themes/ispilot-d360/assets/img/app-dashboard-marketing-demo-2026-10-02-v2.webp
 layout: provider
-modified: '2026-11-11'
+mcp_servers:
+- description: Remote MCP server at app.ispbills.com; 2 tools listed.
+  name: ISPbills Public MCP Server
+  slug: ispbills-public-mcp-server
+modified: '2026-12-03'
 name: ISPbills
 nav: Providers
 network: true
-overview: 'ISPbills is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, ISP, Billing, RADIUS, and Network Operations.
+overview: 'ISPbills publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including Public API, and 1 more. Tagged areas include Company, ISP, Billing, RADIUS, and Network Operations.
 
 
-  The ISPbills catalog on APIs.io includes 1 Spectral governance ruleset.
+  The ISPbills catalog on APIs.io includes 2 Spectral governance rulesets.
 
 
-  ISPbills'' developer surface includes changelog, support, pricing, engineering blog, getting-started guide, documentation, and 25 more developer resources.'
+  ISPbills'' developer surface includes authentication, changelog, support, pricing, API reference, engineering blog, getting-started guide, and 34 more developer resources.'
 plans:
 - name: ISPbills Plans Pricing
   plan_count: 8
   slug: ispbills-plans-pricing
-random_paper: 8
+random_paper: 26
+rate_limits:
+- limit_count: 2
+  name: ISPbills Rate Limits
+  slug: ispbills-rate-limits
 rules:
+- authorship: unmarked
+  effective_rule_count: 51
+  extends:
+  - spectral:oas
+  name: ISPbills — provider rules
+  rule_count: 10
+  severity_counts:
+    error: 7
+    hint: 0
+    info: 1
+    warn: 2
+  slug: ispbills-provider-rules
 - authorship: generated
-  effective_rule_count: 72
+  effective_rule_count: 101
   extends:
   - spectral:oas
   name: ISPbills API Rules
-  rule_count: 31
+  rule_count: 60
   severity_counts:
-    error: 29
+    error: 58
     hint: 0
     info: 1
     warn: 1
   slug: ispbills-rules
+scopes:
+- name: ISPbills Scopes
+  scope_count: 11
+  slug: ispbills-scopes
+  summary_line: 11 scopes
 score:
-  band: developing
-  composite: 39.6
+  band: strong
+  composite: 65.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.3
+      contribution: 3.77
       facet: regulatory
       mean: 15.1
-      score: 30.4
+      score: 40.2
       weight: 0.15
-    base: 37.3
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 62.0
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.59
+    uncapped: 65.06
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 53.5
-    catalog_earned_first_party: 12.0
-    catalog_gap: 61.5
+    artifact_dirs: 29
+    catalog_earned: 62.8
+    catalog_earned_first_party: 20.0
+    catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 61.7
-    contract_governance: 31.8
-    contract_quality: 0.0
-    developer_ergonomics: 38.1
-    discoverability: 85.7
-    operational_transparency: 38.1
+    contract_governance: 35.6
+    contract_quality: 71.1
+    developer_ergonomics: 57.6
+    discoverability: 86.7
+    operational_transparency: 57.1
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 39.6
+  previous_composite: 65.0
   provenance:
     agentic_access: derived
     conformance: first-party
-    mcp: unknown
+    contracts:
+      callable: 100.0
+      derived: 0
+      marker_coverage: 100.0
+      total: 1
+    mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     jurisdictions:
@@ -279,15 +378,19 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 40.2
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
+screenshot: https://apis.io/screenshots/ispbills/ispbills-2026-12-08T221400.png
 security:
+- kind: authentication
+  name: ISPbills Authentication
+  slug: ispbills-authentication
+  summary_line: http · 1 scheme
 - kind: domain-security
   name: ISPbills Domain Security
   slug: ispbills-domain-security
@@ -296,6 +399,14 @@ security:
   name: ISPbills Vulnerability Disclosure
   slug: ispbills-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 3
+skills:
+- name: create-bill
+  slug: ispbills-create-bill
+- name: customer-billing-lookup
+  slug: ispbills-customer-billing-lookup
+- name: send-sms
+  slug: ispbills-send-sms
 slug: ispbills
 tags:
 - Company
@@ -303,5 +414,8 @@ tags:
 - Billing
 - RADIUS
 - Network Operations
+- Mikro Tik
+- FTTH
+- MCP
 website: https://ispbills.com
 ---

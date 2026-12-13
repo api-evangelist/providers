@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 32.9
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: 3D Printer Plugin APIs
@@ -53,6 +55,11 @@ apis:
   slug: spoolman-api
 artifact_total: 11
 common:
+- group: other
+  href: https://artifacts.apis.io/spoolman/capabilities/spoolman-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/spoolman-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/spoolman/rules/spoolman-rules.yml
   title: ''
@@ -167,8 +174,8 @@ overview: 'Spoolman is listed with 2 APIs on the [APIs.io](https://apis.io/) net
   The Spoolman catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Spoolman''s developer surface includes getting-started guide, documentation, support, engineering blog, and 11 more developer resources.'
-random_paper: 15
+  Spoolman''s developer surface includes getting-started guide, documentation, support, engineering blog, and 12 more developer resources.'
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -184,7 +191,7 @@ rules:
   slug: spoolman-rules
 score:
   band: emerging
-  composite: 20.7
+  composite: 20.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -193,22 +200,22 @@ score:
       mean: 15.1
       score: 10.8
       weight: 0.15
-    base: 21.39
+    base: 21.25
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 20.74
+    uncapped: 20.6
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 50.8
     catalog_earned_first_party: 0.0
     catalog_gap: 64.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
     contract_quality: 28.9
-    developer_ergonomics: 28.6
+    developer_ergonomics: 27.9
     discoverability: 51.8
     operational_transparency: 4.8
   needs_work:
@@ -232,8 +239,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

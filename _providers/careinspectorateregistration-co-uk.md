@@ -175,7 +175,7 @@ overview: 'Care Inspectorate Registration publishes 1 API contract, indexed on t
 
 
   Care Inspectorate Registration''s developer surface includes authentication and 25 more developer resources.'
-random_paper: 3
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 89

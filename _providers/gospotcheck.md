@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.4
-  scored_at: '2026-11-28'
+  score: 26.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 27
   human_in_the_loop: 1
@@ -57,66 +59,251 @@ apis:
   baseurl_source: declared
   description: The AsyncJobs API from GoSpotCheck — 1 operation(s) for asyncjobs.
   name: GoSpotCheck AsyncJobs API
+  phrasing_intents:
+  - id: getAsyncCsvExportStatus
+    intent: Check a CSV export job's status
+    question: Has my CSV export finished yet?
+  phrasing_ops: 1
   slug: gospotcheck-asyncjobs-api
 - baseURL: https://api.gospotcheck.com
   baseurl_source: declared
   description: The Catalogs API from GoSpotCheck — 2 operation(s) for catalogs.
   name: GoSpotCheck Catalogs API
+  phrasing_intents:
+  - id: listCatalogs
+    intent: List external catalogs
+    question: Which external catalogs have been set up for my account?
+  - id: createCatalog
+    intent: Create an external catalog
+    question: How do I add a new external catalog for my items?
+  - id: getCatalog
+    intent: Get an external catalog with its items
+    question: What items are in a specific external catalog?
+  - id: updateCatalog
+    intent: Update an external catalog
+    question: How do I edit an existing external catalog?
+  phrasing_ops: 4
   slug: gospotcheck-catalogs-api
 - baseURL: https://api.gospotcheck.com
   baseurl_source: declared
   description: The CustomViews API from GoSpotCheck — 3 operation(s) for customviews.
   name: GoSpotCheck CustomViews API
+  phrasing_intents:
+  - id: listCustomViews
+    intent: List custom views
+    question: Which custom views are defined in my account?
+  - id: getCustomView
+    intent: Get a custom view
+    question: How do I fetch the definition of one custom view?
+  - id: getCustomViewMetadata
+    intent: Get a custom view's metadata
+    question: What metadata is stored for a custom view?
+  phrasing_ops: 3
   slug: gospotcheck-customviews-api
 - baseURL: https://api.gospotcheck.com
   baseurl_source: declared
   description: The MissionResponses API from GoSpotCheck — 2 operation(s) for missionresponses.
   name: GoSpotCheck MissionResponses API
+  phrasing_intents:
+  - id: listMissionResponses
+    intent: List mission responses
+    question: How do I pull every mission response submitted in my account?
+  - id: getMissionResponse
+    intent: Get a mission response
+    question: How do I see the answers a store team gave on a visit?
+  phrasing_ops: 2
   slug: gospotcheck-missionresponses-api
 - baseURL: https://api.gospotcheck.com
   baseurl_source: declared
   description: The Missions API from GoSpotCheck — 2 operation(s) for missions.
   name: GoSpotCheck Missions API
+  phrasing_intents:
+  - id: listMissions
+    intent: List missions
+    question: Which missions exist in my account?
+  - id: createMission
+    intent: Create a mission
+    question: How do I create a new mission?
+  - id: getMission
+    intent: Get a mission
+    question: What are the details of one mission?
+  - id: updateMission
+    intent: Update a mission
+    question: How do I change an existing mission?
+  phrasing_ops: 4
   slug: gospotcheck-missions-api
 - baseURL: https://api.gospotcheck.com
   baseurl_source: declared
   description: The PlaceGroups API from GoSpotCheck — 4 operation(s) for placegroups.
   name: GoSpotCheck PlaceGroups API
+  phrasing_intents:
+  - id: listPlaceGroups
+    intent: List place groups
+    question: Which place groups exist in my company account?
+  - id: createPlaceGroup
+    intent: Create a place group
+    question: How do I group places together as a place group?
+  - id: getPlaceGroup
+    intent: Get a place group
+    question: What are the details of one place group?
+  - id: updatePlaceGroup
+    intent: Update a place group
+    question: Can I rename an existing place group?
+  - id: deletePlaceGroup
+    intent: Delete a place group
+    question: How do I delete a place group?
+  - id: addPlacesToPlaceGroup
+    intent: Add places to a place group
+    question: How do I add places to an existing place group?
+  - id: removePlacesFromPlaceGroup
+    intent: Remove places from a place group
+    question: How do I take places out of a place group?
+  phrasing_ops: 7
   slug: gospotcheck-placegroups-api
 - baseURL: https://api.gospotcheck.com
   baseurl_source: declared
   description: The Places API from GoSpotCheck — 2 operation(s) for places.
   name: GoSpotCheck Places API
+  phrasing_intents:
+  - id: listPlaces
+    intent: List places in the company account
+    question: Which places are set up in my company account?
+  - id: createPlaces
+    intent: Create places
+    question: How do I add new places to the company account?
+  - id: getPlace
+    intent: Get a place
+    question: What address and status does one place have?
+  - id: updatePlace
+    intent: Update a place
+    question: How do I change a place's address or status?
+  - id: disablePlace
+    intent: Disable a place
+    question: How do I disable a place so it stops receiving inspections?
+  phrasing_ops: 5
   slug: gospotcheck-places-api
 - baseURL: https://api.gospotcheck.com
   baseurl_source: declared
   description: The TaskResponses API from GoSpotCheck — 2 operation(s) for taskresponses.
   name: GoSpotCheck TaskResponses API
+  phrasing_intents:
+  - id: listTaskResponses
+    intent: List task completion responses
+    question: What did field agents complete on my store checks?
+  - id: getTaskResponse
+    intent: Get a task response
+    question: What did a specific employee report on a task?
+  phrasing_ops: 2
   slug: gospotcheck-taskresponses-api
 - baseURL: https://api.gospotcheck.com
   baseurl_source: declared
   description: The Tasks API from GoSpotCheck — 2 operation(s) for tasks.
   name: GoSpotCheck Tasks API
+  phrasing_intents:
+  - id: listMissionTasks
+    intent: List tasks on a mission
+    question: What tasks are on a given inspection mission?
+  - id: createMissionTasks
+    intent: Add tasks and sections to a mission
+    question: How do I add new tasks to an inspection mission?
+  - id: updateMissionTask
+    intent: Update a task on a mission
+    question: How do I edit an existing task on a mission?
+  phrasing_ops: 3
   slug: gospotcheck-tasks-api
 - baseURL: https://api.gospotcheck.com
   baseurl_source: declared
   description: The Teams API from GoSpotCheck — 4 operation(s) for teams.
   name: GoSpotCheck Teams API
+  phrasing_intents:
+  - id: listTeams
+    intent: List teams in the company
+    question: Which teams exist in our company account?
+  - id: createTeam
+    intent: Create a team
+    question: How do I create a new team?
+  - id: getTeam
+    intent: Get a team
+    question: What are the details of one team?
+  - id: updateTeam
+    intent: Update a team
+    question: How do I rename an existing team?
+  - id: deleteTeam
+    intent: Delete a team
+    question: How do I delete a team?
+  - id: addUsersToTeam
+    intent: Add users to a team
+    question: How do I add users to a team?
+  - id: removeUsersFromTeam
+    intent: Remove users from a team
+    question: How do I take users off a team?
+  phrasing_ops: 7
   slug: gospotcheck-teams-api
 - baseURL: https://api.gospotcheck.com
   baseurl_source: declared
   description: The UserPlaceAssignments API from GoSpotCheck — 2 operation(s) for userplaceassignments.
   name: GoSpotCheck UserPlaceAssignments API
+  phrasing_intents:
+  - id: listUserPlaceAssignments
+    intent: List user-place assignments
+    question: Which users are assigned to which places?
+  - id: createUserPlaceAssignments
+    intent: Assign users to places
+    question: How do I assign a user to a place?
+  - id: getUserPlaceAssignment
+    intent: Get a user-place assignment
+    question: Which place is a particular user assigned to?
+  - id: deleteUserPlaceAssignment
+    intent: Remove a user from a place
+    question: How do I unassign a user from a location they were assigned to?
+  phrasing_ops: 4
   slug: gospotcheck-userplaceassignments-api
 - baseURL: https://api.gospotcheck.com
   baseurl_source: declared
   description: The Users API from GoSpotCheck — 4 operation(s) for users.
   name: GoSpotCheck Users API
+  phrasing_intents:
+  - id: listUsers
+    intent: List users in the company account
+    question: Which users are set up in my GoSpotCheck company account?
+  - id: createUsers
+    intent: Create users in the company account
+    question: How do I add new employees to the company account?
+  - id: getCurrentUser
+    intent: Get the authenticated user
+    question: Who am I logged in as in the company account?
+  - id: getUser
+    intent: Get a single user
+    question: What are the details of one specific user?
+  - id: updateUser
+    intent: Update a user's profile
+    question: How do I change a user's email or phone number?
+  - id: getUserPermissions
+    intent: View a user's manager permissions
+    question: What manager permissions does a user have?
+  - id: updateUserPermissions
+    intent: Update a user's manager permissions
+    question: How do I change what a user is allowed to manage?
+  phrasing_ops: 7
   slug: gospotcheck-users-api
 - baseURL: https://api.gospotcheck.com
   baseurl_source: declared
   description: The Catalog Items API from GoSpotCheck — 2 operation(s) for catalog items.
   name: GoSpotCheck Catalog Items API
+  phrasing_intents:
+  - id: listCatalogItems
+    intent: List items in an external catalog
+    question: What items are in an external catalog I manage?
+  - id: createCatalogItems
+    intent: Add items to an external catalog
+    question: How do I add new items to an external catalog?
+  - id: updateCatalogItem
+    intent: Update an item in an external catalog
+    question: How do I edit an item in an external catalog?
+  - id: deleteCatalogItem
+    intent: Delete an item from an external catalog
+    question: How do I remove an item from an external catalog?
+  phrasing_ops: 4
   slug: gospotcheck-catalog-items-api
 artifact_total: 38
 collections:
@@ -377,7 +564,7 @@ plans:
 - name: GoSpotCheck Price Estimates
   plan_count: 0
   slug: gospotcheck-price-estimates
-random_paper: 8
+random_paper: 2
 rate_limits:
 - limit_count: 3
   name: GoSpotCheck Rate Limits
@@ -397,7 +584,7 @@ rules:
   slug: gospotcheck-rules
 score:
   band: strong
-  composite: 56.9
+  composite: 56.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -412,9 +599,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 54.56
+    base: 54.4
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.89
+    uncapped: 56.73
   coverage:
     artifact_dirs: 37
     catalog_earned: 64.5
@@ -422,12 +609,12 @@ score:
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 80.9
     contract_governance: 18.2
     contract_quality: 59.9
-    developer_ergonomics: 33.9
+    developer_ergonomics: 33.1
     discoverability: 73.2
     operational_transparency: 54.8
   previous_composite: 56.9
@@ -447,8 +634,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
-    agentic_access: false
+    agent_skills: documented
+    agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -30,8 +31,9 @@ agent_readiness:
     mcp_server: false
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: verified
+    openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,15 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.5
-  scored_at: '2026-11-28'
+  score: 33.0
+  scored_at: '2026-12-12'
+agentic_access:
+- acting_count: 18
+  human_in_the_loop: 0
+  name: DMarket Agentic Access
+  operation_count: 43
+  slug: dmarket-agentic-access
+  summary_line: 43 operations · 18 acting
 api_count: 1
 apis:
 - baseURL: https://api.dmarket.com
@@ -74,7 +83,7 @@ apis:
   description: History of your completed sales.
   name: DMarket Sold user items API
   slug: dmarket-sold-user-items-api
-artifact_total: 18
+artifact_total: 45
 collections:
 - collection_type: open
   name: DMarket trading Account API
@@ -95,6 +104,45 @@ collections:
   name: DMarket trading Account Sold user items API
   slug: open-dmarket-sold-user-items-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/dmarket/agentic-access/dmarket-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/dmarket-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/dmarket/rules/dmarket-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/dmarket-rules.yml
+- group: design
+  href: https://artifacts.apis.io/dmarket/json-ld/dmarket-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/dmarket-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/dmarket/vocabulary/dmarket-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/dmarket-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/dmarket/well-known/dmarket-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/dmarket-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/dmarket/hosts/dmarket-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/dmarket-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/dmarket/vendors/dmarket-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/dmarket-vendors.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://dmarket.com
 - group: company
   title: ''
   type: BlogRSS
@@ -205,6 +253,87 @@ common:
 created: '2026-07-17'
 description: 'DMarket is a marketplace for trading in-game items and skins across titles like CS2 (CS:GO), Dota 2, Team Fortress 2, and Rust. It offers a public JSON-based Trading API that lets developers programmatically manage their DMarket inventory: read account balance, sync and deposit items from linked game inventories, create and manage sell offers, place standing buy orders (targets), buy and withdraw assets, read aggregated market prices, and pull sales history. Requests authenticate with a public API key plus a per-request Ed25519 signature. DMarket was surfaced as a portfolio company of Pantera Capital. Sector: crypto / gaming.'
 image: https://dmarket.com/apple-touch-icon.png
+json_schemas:
+- name: entity.ListFeeResponse
+  property_count: 2
+  slug: dmarket-entity-list-fee-response
+- name: entity.OfferBuyResponse
+  property_count: 6
+  slug: dmarket-entity-offer-buy-response
+- name: entity.WithdrawAssetsRequest
+  property_count: 2
+  slug: dmarket-entity-withdraw-assets-request
+- name: entity.WithdrawResponse
+  property_count: 1
+  slug: dmarket-entity-withdraw-response
+- name: marketplaceCreateTargetsRequest
+  property_count: 2
+  slug: dmarket-marketplace-create-targets-request
+- name: marketplaceDepositAssetsRequest
+  property_count: 1
+  slug: dmarket-marketplace-deposit-assets-request
+- name: marketplaceGetDepositStatusResponse
+  property_count: 6
+  slug: dmarket-marketplace-get-deposit-status-response
+- name: marketplaceGetUserClosedOffersResponse
+  property_count: 3
+  slug: dmarket-marketplace-get-user-closed-offers-response
+- name: marketplaceGetUserClosedTargetsResponse
+  property_count: 3
+  slug: dmarket-marketplace-get-user-closed-targets-response
+- name: marketplaceGetUserInventoryResponse
+  property_count: 3
+  slug: dmarket-marketplace-get-user-inventory-response
+- name: marketplaceGetUserOffersResponse
+  property_count: 3
+  slug: dmarket-marketplace-get-user-offers-response
+- name: marketplaceGetUserTargetsResponse
+  property_count: 3
+  slug: dmarket-marketplace-get-user-targets-response
+- name: marketplaceListAggregatedPricesResponse
+  property_count: 2
+  slug: dmarket-marketplace-list-aggregated-prices-response
+- name: marketplaceUserInventorySyncRequest
+  property_count: 2
+  slug: dmarket-marketplace-user-inventory-sync-request
+- name: marketplaceUserInventorySyncResponse
+  property_count: 0
+  slug: dmarket-marketplace-user-inventory-sync-response
+- name: marketplacev2BatchCreateOffersResponse
+  property_count: 2
+  slug: dmarket-marketplacev2-batch-create-offers-response
+- name: marketplacev2BatchDeleteOffersResponse
+  property_count: 2
+  slug: dmarket-marketplacev2-batch-delete-offers-response
+- name: marketplacev2BatchUpdateOffersResponse
+  property_count: 2
+  slug: dmarket-marketplacev2-batch-update-offers-response
+- name: marketplacev2GetMarketplaceOffersResponse
+  property_count: 3
+  slug: dmarket-marketplacev2-get-marketplace-offers-response
+- name: marketplacev2GetUserInventoryResponse
+  property_count: 3
+  slug: dmarket-marketplacev2-get-user-inventory-response
+- name: marketplacev2GetUserOffersResponse
+  property_count: 3
+  slug: dmarket-marketplacev2-get-user-offers-response
+- name: marketplacev2GetUserTargetsResponse
+  property_count: 3
+  slug: dmarket-marketplacev2-get-user-targets-response
+- name: representation.UserAccountResponse
+  property_count: 22
+  slug: dmarket-representation-user-account-response
+- name: representation.UserBalance
+  property_count: 4
+  slug: dmarket-representation-user-balance
+- name: tradeGetLastSalesResponse
+  property_count: 1
+  slug: dmarket-trade-get-last-sales-response
+jsonld:
+- class_count: 118
+  name: Dmarket Context
+  property_count: 228
+  slug: dmarket-context
 layout: provider
 modified: '2026-10-06'
 name: DMarket
@@ -213,27 +342,27 @@ network: true
 overview: 'DMarket publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Account API, Aggregator API, Buy items API, and 3 more. Tagged areas include Company, Cryptocurrency, Gaming, Marketplace, and Trading.
 
 
-  The DMarket catalog on APIs.io includes 1 Spectral governance ruleset.
+  The DMarket catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  DMarket''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 17 more developer resources.'
+  DMarket''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 25 more developer resources.'
 random_paper: 16
 rules:
 - authorship: generated
-  effective_rule_count: 94
+  effective_rule_count: 93
   extends:
   - spectral:oas
   name: DMarket API Rules
-  rule_count: 53
+  rule_count: 52
   severity_counts:
-    error: 46
+    error: 42
     hint: 0
-    info: 1
-    warn: 6
+    info: 2
+    warn: 8
   slug: dmarket-rules
 score:
-  band: thin
-  composite: 39.0
+  band: developing
+  composite: 42.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -248,26 +377,27 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 40.17
+    base: 43.49
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.01
+    uncapped: 42.33
   coverage:
-    artifact_dirs: 26
-    catalog_earned: 41.5
+    artifact_dirs: 34
+    catalog_earned: 62.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 73.5
+    catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.3
   facets:
     access_clarity: 27.7
-    contract_governance: 18.2
-    contract_quality: 52.8
-    developer_ergonomics: 56.5
+    contract_governance: 22.0
+    contract_quality: 65.3
+    developer_ergonomics: 55.2
     discoverability: 73.2
     operational_transparency: 4.8
   previous_composite: 39.0
   provenance:
+    agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
@@ -282,8 +412,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 17.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -300,11 +430,11 @@ security:
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3
 skills:
-- name: Buy an item on the DMarket marketplace
+- name: buy-an-item-on-the-dmarket-marketplace
   slug: dmarket-buy-item
-- name: Place a buy order (target) on DMarket
+- name: place-a-buy-order-target-on-dmarket
   slug: dmarket-place-buy-target
-- name: Deposit and list an inventory item for sale on DMarket
+- name: deposit-and-list-an-inventory-item-for-sale-on-dmarket
   slug: dmarket-sell-inventory
 slug: dmarket
 tags:
@@ -316,5 +446,5 @@ tags:
 - Skins
 - In-Game Items
 - Blockchain
-website: https://dmarket.com/ingame-items/item-list/csgo-skins
+website: https://dmarket.com
 ---

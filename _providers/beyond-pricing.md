@@ -12,6 +12,7 @@ access_model:
   - plans
   - authentication
   - scopes
+  - rate-limits
   - security
   trial: false
   try_now: true
@@ -20,10 +21,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -38,16 +40,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
-    rate_limit_signal: false
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.9
-  scored_at: '2026-11-28'
+  score: 49.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 1
@@ -222,7 +225,7 @@ apis:
     question: Which reservations are booked on my listings?
   phrasing_ops: 1
   slug: beyond-pricing-reservations-api
-artifact_total: 28
+artifact_total: 58
 asyncapis:
 - description: ''
   name: Beyond Pricing Webhooks
@@ -250,6 +253,54 @@ collections:
   name: Beyond Pricing Public Accounts Users API
   slug: open-beyond-pricing-users-api
 common:
+- group: operate
+  href: https://artifacts.apis.io/beyond-pricing/rate-limits/beyond-pricing-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/beyond-pricing-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/beyond-pricing/finops/beyond-pricing-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/beyond-pricing-finops.yml
+- group: design
+  href: https://artifacts.apis.io/beyond-pricing/rules/beyond-pricing-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/beyond-pricing-rules.yml
+- group: design
+  href: https://artifacts.apis.io/beyond-pricing/json-ld/beyond-pricing-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/beyond-pricing-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/beyond-pricing/vocabulary/beyond-pricing-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/beyond-pricing-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/beyond-pricing/hosts/beyond-pricing-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/beyond-pricing-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/beyond-pricing/integrations/beyond-pricing-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/beyond-pricing-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/beyond-pricing/vendors/beyond-pricing-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/beyond-pricing-vendors.yml
+- group: other
+  title: ''
+  type: Leadership
+  url: https://beyondpricing.com/about/leadership
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/beyondpricing
 - group: commercial
   href: https://artifacts.apis.io/beyond-pricing/plans/beyond-pricing-plans-pricing.yml
   title: ''
@@ -444,6 +495,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/beyond-pricing-data-license.yml
+coverage:
+  checked: '2026-12-08'
+  detail: API documentation is served via Redoc with no machine‑readable OpenAPI spec accessible.
+  evidence:
+  - status: 200
+    url: https://developers.beyondpricing.com/api/v1/docs/
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-07-17'
 description: 'Beyond (formerly Beyond Pricing) is a revenue management platform for short-term and vacation rental businesses. Its dynamic pricing engine automatically adjusts nightly rates against real-time market demand across Airbnb, Vrbo, Booking.com and dozens of property management systems, and the platform adds market insights, direct-booking sites (Signal), payment processing (Tally), an AI pricing assistant (Neyoba) and owner reporting. The Beyond Partners API is a Bearer-protected, JSON:API (v1.1) REST API for third-party integrations: partners authenticate with OAuth2 client credentials on a confidential client (optionally narrowed to a single user or credential), while individual users automate their own accounts with personal access tokens (bpat_...). The API exposes listings, pricing calendars, listing customizations, competitive sets, recommendations, managed channel accounts, users, and market insights, with signed Standard Webhooks for real-time events, transparent rate-limit
   headers, URL-path versioning and a published deprecation policy.'
@@ -456,6 +515,93 @@ finops:
   slug: beyond-pricing-finops
   template: false
 image: https://www.beyondpricing.com/favicon.ico
+json_schemas:
+- name: AccountCreateRequest
+  property_count: 1
+  slug: beyond-pricing-account-create-request
+- name: AccountResponse
+  property_count: 1
+  slug: beyond-pricing-account-response
+- name: CompsetResponse
+  property_count: 1
+  slug: beyond-pricing-compset-response
+- name: ListingActivationResponse
+  property_count: 1
+  slug: beyond-pricing-listing-activation-response
+- name: PaginatedAccountList
+  property_count: 3
+  slug: beyond-pricing-paginated-account-list
+- name: PaginatedCalendarEntryList
+  property_count: 3
+  slug: beyond-pricing-paginated-calendar-entry-list
+- name: PaginatedCompsetSummaryList
+  property_count: 3
+  slug: beyond-pricing-paginated-compset-summary-list
+- name: PaginatedListingChangeList
+  property_count: 3
+  slug: beyond-pricing-paginated-listing-change-list
+- name: PaginatedListingList
+  property_count: 3
+  slug: beyond-pricing-paginated-listing-list
+- name: PaginatedMarketInsightsList
+  property_count: 3
+  slug: beyond-pricing-paginated-market-insights-list
+- name: PaginatedRecommendationList
+  property_count: 3
+  slug: beyond-pricing-paginated-recommendation-list
+- name: PaginatedReservationList
+  property_count: 3
+  slug: beyond-pricing-paginated-reservation-list
+- name: PaginatedUserCredentialList
+  property_count: 3
+  slug: beyond-pricing-paginated-user-credential-list
+- name: PaginatedUserList
+  property_count: 3
+  slug: beyond-pricing-paginated-user-list
+- name: PaginatedWebhookEventList
+  property_count: 3
+  slug: beyond-pricing-paginated-webhook-event-list
+- name: PatchedCheckinCheckoutDaysCustomizationRequest
+  property_count: 1
+  slug: beyond-pricing-patched-checkin-checkout-days-customization-request
+- name: PatchedGapPriceAdjustmentsCustomizationRequest
+  property_count: 1
+  slug: beyond-pricing-patched-gap-price-adjustments-customization-request
+- name: PatchedListingActivationRequest
+  property_count: 1
+  slug: beyond-pricing-patched-listing-activation-request
+- name: PatchedMinMaxPricesCustomizationRequest
+  property_count: 1
+  slug: beyond-pricing-patched-min-max-prices-customization-request
+- name: PatchedMinStaysCustomizationRequest
+  property_count: 1
+  slug: beyond-pricing-patched-min-stays-customization-request
+- name: PatchedOccupancyBasedPricingCustomizationRequest
+  property_count: 1
+  slug: beyond-pricing-patched-occupancy-based-pricing-customization-request
+- name: PatchedTimeBasedAdjustmentsCustomizationRequest
+  property_count: 1
+  slug: beyond-pricing-patched-time-based-adjustments-customization-request
+- name: PatchedWebhookConfigurationRequest
+  property_count: 1
+  slug: beyond-pricing-patched-webhook-configuration-request
+- name: UserRequest
+  property_count: 1
+  slug: beyond-pricing-user-request
+- name: UserResponse
+  property_count: 1
+  slug: beyond-pricing-user-response
+- name: WebhookConfigurationResponse
+  property_count: 1
+  slug: beyond-pricing-webhook-configuration-response
+- name: WebhookEventDetailResponse
+  property_count: 1
+  slug: beyond-pricing-webhook-event-detail-response
+jsonld:
+- class_count: 120
+  name: Beyond Pricing Context
+  property_count: 123
+  slug: beyond-pricing-context
 layout: provider
 mcp_servers:
 - description: Remote MCP server over HTTP; 20 tools listed. A candidate, not confirmed as published by the provider.
@@ -468,10 +614,10 @@ network: true
 overview: 'Beyond Pricing publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Accounts API, Compsets API, Customizations API, and 6 more. Tagged areas include Company, Short-Term Rental, Vacation Rentals, Revenue Management, and Dynamic Pricing.
 
 
-  The Beyond Pricing catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Beyond Pricing catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Beyond Pricing''s developer surface includes engineering blog, changelog, authentication, documentation, API reference, getting-started guide, support, and 35 more developer resources.'
+  Beyond Pricing''s developer surface includes engineering blog, changelog, authentication, documentation, API reference, getting-started guide, support, and 45 more developer resources.'
 plans:
 - name: Beyond Pricing Plans Pricing
   plan_count: 10
@@ -479,7 +625,11 @@ plans:
 - name: Beyond Pricing Price Estimates
   plan_count: 0
   slug: beyond-pricing-price-estimates
-random_paper: 4
+random_paper: 6
+rate_limits:
+- limit_count: 1
+  name: Beyond Pricing Rate Limits
+  slug: beyond-pricing-rate-limits
 rules:
 - authorship: generated
   effective_rule_count: 96
@@ -500,7 +650,7 @@ scopes:
   summary_line: 9 scopes · clientCredentials
 score:
   band: strong
-  composite: 56.5
+  composite: 64.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -515,24 +665,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 55.2
+    base: 63.57
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.49
+    uncapped: 64.86
   coverage:
-    artifact_dirs: 39
-    catalog_earned: 56.5
-    catalog_earned_first_party: 12.0
-    catalog_gap: 58.5
+    artifact_dirs: 47
+    catalog_earned: 85.8
+    catalog_earned_first_party: 20.0
+    catalog_gap: 29.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 8.4
   facets:
     access_clarity: 72.3
-    contract_governance: 18.2
-    contract_quality: 60.5
-    developer_ergonomics: 58.9
-    discoverability: 73.2
-    operational_transparency: 33.3
+    contract_governance: 22.0
+    contract_quality: 76.5
+    developer_ergonomics: 62.1
+    discoverability: 75.0
+    operational_transparency: 57.1
   previous_composite: 56.5
   provenance:
     agentic_access: derived
@@ -540,19 +690,19 @@ score:
     contracts:
       callable: 0.0
       derived: 0
-      marker_coverage: 52.9
-      total: 17
+      marker_coverage: 100.0
+      total: 9
     mcp: derived
-    skills: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -566,11 +716,13 @@ security:
   name: Beyond Pricing Domain Security
   slug: beyond-pricing-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
-skill_count: 2
+skill_count: 3
 skills:
-- name: Onboard a Beyond user and connect a managed account
+- name: list-compsets
+  slug: beyond-pricing-list-compsets
+- name: onboard-a-beyond-user-and-connect-a-managed-account
   slug: beyond-pricing-onboard-managed-account
-- name: Tune a listing's dynamic pricing
+- name: tune-a-listing-s-dynamic-pricing
   slug: beyond-pricing-tune-listing-pricing
 slug: beyond-pricing
 tags:

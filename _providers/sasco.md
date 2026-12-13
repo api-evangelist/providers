@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: platform
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 17.1
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 235
   human_in_the_loop: 1
@@ -317,6 +319,11 @@ apis:
   slug: sasco-notification-template-api
 artifact_total: 63
 common:
+- group: other
+  href: https://artifacts.apis.io/sasco/capabilities/sasco-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/sasco-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/sasco/agentic-access/sasco-agentic-access.yml
   title: ''
@@ -406,7 +413,7 @@ overview: 'Saudi Arabian Services Company for Automotive and Equipment publishes
 
 
   The Saudi Arabian Services Company for Automotive and Equipment catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.'
-random_paper: 17
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 70
@@ -441,7 +448,7 @@ score:
     formula: base + sum(contribution), clamped to 0-100
     uncapped: 19.14
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 57.2
     catalog_earned_first_party: 0.0
     catalog_gap: 57.9
@@ -485,8 +492,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 4.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

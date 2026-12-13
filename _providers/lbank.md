@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.5
-  scored_at: '2026-11-28'
+  score: 22.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -148,7 +150,7 @@ apis:
     question: What BTC withdrawals have I made recently?
   phrasing_ops: 4
   slug: lbank-wallet-api
-artifact_total: 37
+artifact_total: 56
 collections:
 - collection_type: open
   name: LBank Spot Market REST Account API
@@ -163,6 +165,88 @@ collections:
   name: LBank Spot Market REST Account Wallet API
   slug: open-lbank-wallet-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/lbank/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: build
+  href: https://artifacts.apis.io/lbank/packages/lbank-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/lbank-packages.yml
+- group: build
+  href: https://artifacts.apis.io/lbank/packages/lbank-packages.yml
+  title: ''
+  type: Packages
+  url: packages/lbank-packages.yml
+- group: design
+  href: https://artifacts.apis.io/lbank/rules/lbank-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/lbank-rules.yml
+- group: design
+  href: https://artifacts.apis.io/lbank/rules/lbank-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/lbank-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/lbank/json-ld/lbank-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/lbank-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/lbank/vocabulary/lbank-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/lbank-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/lbank/data-model/lbank-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/lbank-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/lbank/conformance/lbank-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/lbank-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/lbank/overlays/lbank-account-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/lbank-account-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/lbank/llms/lbank-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/lbank-llms.txt
+- group: other
+  href: https://artifacts.apis.io/lbank/hosts/lbank-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/lbank-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/lbank/integrations/lbank-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/lbank-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/lbank/vendors/lbank-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/lbank-vendors.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://www.lbank.com/support
+- group: start
+  title: ''
+  type: SignUp
+  url: https://www.lbank.com/signup
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.lbank.com/news
 - group: other
   href: https://artifacts.apis.io/lbank/capabilities/lbank-capability-edges.yml
   title: ''
@@ -203,14 +287,6 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/LBank-exchange
-- group: build
-  title: ''
-  type: GitHubRepository
-  url: https://github.com/LBank-exchange/lbank-official-api-docs
-- group: commercial
-  title: ''
-  type: TermsOfService
-  url: https://www.lbank.com/en-US/agreement/
 - group: commercial
   href: https://artifacts.apis.io/lbank/plans/lbank-plans-pricing.yml
   title: ''
@@ -278,12 +354,57 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/lbank.png
 json_schemas:
+- name: AuthRequest
+  property_count: 2
+  slug: lbank-auth-request
+- name: CancelOrderResponse
+  property_count: 4
+  slug: lbank-cancel-order-response
+- name: CreateOrderResponse
+  property_count: 2
+  slug: lbank-create-order-response
+- name: DepthResponse
+  property_count: 2
+  slug: lbank-depth-response
 - name: LBank Market Ticker
   property_count: 3
   slug: lbank-market-ticker
 - name: LBank Order
   property_count: 9
   slug: lbank-order
+- name: OrdersHistoryResponse
+  property_count: 5
+  slug: lbank-orders-history-response
+- name: OrdersInfoResponse
+  property_count: 2
+  slug: lbank-orders-info-response
+- name: TickerResponseItem
+  property_count: 3
+  slug: lbank-ticker-response-item
+- name: TickerResponse
+  property_count: 2
+  slug: lbank-ticker-response
+- name: Trade
+  property_count: 5
+  slug: lbank-trade
+- name: TradingPairAccuracy
+  property_count: 3
+  slug: lbank-trading-pair-accuracy
+- name: TransactionDetailResponse
+  property_count: 2
+  slug: lbank-transaction-detail-response
+- name: UserInfoResponse
+  property_count: 2
+  slug: lbank-user-info-response
+- name: WithdrawConfig
+  property_count: 4
+  slug: lbank-withdraw-config
+- name: WithdrawResponse
+  property_count: 3
+  slug: lbank-withdraw-response
+- name: WithdrawalHistoryResponse
+  property_count: 4
+  slug: lbank-withdrawal-history-response
 jsonld:
 - class_count: 21
   name: Lbank Context
@@ -297,15 +418,15 @@ network: true
 overview: 'LBank publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Account API, Market Data API, Orders API, and 3 more. Tagged areas include Cryptocurrency, Exchange, Trading, Market Data, and Finance.
 
 
-  The LBank catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The LBank catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  LBank''s developer surface includes engineering blog, authentication, developer portal, documentation, and 12 more developer resources.'
+  LBank''s developer surface includes support, signup flow, engineering blog, authentication, developer portal, documentation, and 25 more developer resources.'
 plans:
 - name: LBank Plans Pricing
   plan_count: 3
   slug: lbank-plans-pricing
-random_paper: 0
+random_paper: 16
 rate_limits:
 - limit_count: 3
   name: LBank Rate Limits
@@ -322,9 +443,21 @@ rules:
     info: 1
     warn: 4
   slug: lbank-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 102
+  extends:
+  - spectral:oas
+  name: LBank API Rules
+  rule_count: 61
+  severity_counts:
+    error: 59
+    hint: 0
+    info: 1
+    warn: 1
+  slug: lbank-rules
 score:
-  band: thin
-  composite: 33.1
+  band: developing
+  composite: 39.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -339,41 +472,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 34.54
+    base: 40.86
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.1
+    uncapped: 39.42
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 61.8
+    artifact_dirs: 32
+    catalog_earned: 68.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 53.3
+    catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 6.3
   facets:
-    access_clarity: 6.4
-    contract_governance: 23.5
-    contract_quality: 57.5
-    developer_ergonomics: 33.3
-    discoverability: 78.6
+    access_clarity: 17.0
+    contract_governance: 22.0
+    contract_quality: 64.2
+    developer_ergonomics: 45.9
+    discoverability: 80.4
     operational_transparency: 11.9
   previous_composite: 33.1
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 4
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 15.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -387,6 +523,14 @@ security:
   name: LBank Domain Security
   slug: lbank-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+skill_count: 3
+skills:
+- name: lbank-get-account-summary
+  slug: lbank-get-account-summary
+- name: lbank-place-spot-order
+  slug: lbank-place-spot-order
+- name: lbank-withdraw-funds
+  slug: lbank-withdraw-funds
 slug: lbank
 tags:
 - Cryptocurrency

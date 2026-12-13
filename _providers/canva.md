@@ -20,10 +20,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 74.3
-  scored_at: '2026-11-28'
+  score: 71.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 36
   human_in_the_loop: 1
@@ -1033,6 +1035,14 @@ common:
   title: ''
   type: Documentation
   url: https://www.canva.dev/docs/apps/rest-apis/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/canva-sdks/canva-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/canva-sdks/canva-developer-agent-kit
 created: '2024-01-01'
 description: 'Canva is the visual design platform used by hundreds of millions of people, and it exposes four distinct developer surfaces: the Connect APIs (a REST API for creating, autofilling, exporting, resizing, importing and commenting on designs from another application), the Apps SDK (React apps that run inside the Canva editor), the SCIM and Audit Logs APIs for enterprise identity and compliance, and the partner-gated Print API. Canva publishes its own OpenAPI description, a dated changelog, per-product llms.txt indexes, a hosted MCP server and a public set of Agent Skills.'
 examples:
@@ -1861,7 +1871,7 @@ overview: 'Canva publishes 3 API contracts, indexed on the [APIs.io](https://api
   The Canva catalog on APIs.io includes 1 event-driven AsyncAPI specification, 2 JSON-LD contexts, and 3 Spectral governance rulesets.
 
 
-  Canva''s developer surface includes authentication, documentation, changelog, engineering blog, legal docs, FAQ, CLI, and 79 more developer resources.'
+  Canva''s developer surface includes authentication, documentation, changelog, engineering blog, legal docs, FAQ, CLI, and 81 more developer resources.'
 plans:
 - name: Canva Plans Pricing
   plan_count: 4
@@ -1869,7 +1879,7 @@ plans:
 - name: Canva Price Estimates
   plan_count: 0
   slug: canva-price-estimates
-random_paper: 1
+random_paper: 17
 rate_limits:
 - limit_count: 88
   name: Canva Rate Limits
@@ -1917,7 +1927,7 @@ scopes:
   summary_line: 26 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 83.0
+  composite: 84.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1932,9 +1942,9 @@ score:
       mean: 7.06
       score: 11.1
       weight: 0.1
-    base: 78.13
+    base: 79.58
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 83.03
+    uncapped: 84.49
   coverage:
     artifact_dirs: 51
     catalog_earned: 93.0
@@ -1942,12 +1952,12 @@ score:
     catalog_gap: 22.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
     access_clarity: 95.7
     contract_governance: 45.5
-    contract_quality: 73.7
-    developer_ergonomics: 79.8
+    contract_quality: 79.2
+    developer_ergonomics: 80.2
     discoverability: 80.0
     operational_transparency: 85.7
   jurisdiction:
@@ -1963,15 +1973,15 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 83.0
+  previous_composite: 84.0
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 43
+      marker_coverage: 96.7
+      total: 30
     mcp: first-party
     skills: first-party
   regulatory:
@@ -1980,8 +1990,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

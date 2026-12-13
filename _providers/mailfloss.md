@@ -37,13 +37,12 @@ agent_readiness:
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
-    reversibility_documented: documented
+    reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 63.2
-  scored_at: '2026-11-28'
+  score: 61.6
+  scored_at: '2026-11-21'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -108,7 +107,7 @@ apis:
   description: mailfloss email verification API
   name: Mailfloss Verify API
   slug: mailfloss-verify-api
-artifact_total: 24
+artifact_total: 23
 common:
 - group: agent
   href: https://artifacts.apis.io/mailfloss/skills/_index.yml
@@ -334,14 +333,6 @@ common:
   url: mcp/mailfloss-mcp.yml
 created: '2026-11-03'
 description: mailfloss provides an automated email verification service that cleans email lists on autopilot, preventing bot sign‑ups, typos, and bounces. Founded to solve deliverability problems, it integrates with major ESPs, offers real‑time typo fixing, and supports teams of any size. The platform runs continuously, protecting sender reputation and reducing ad spend by ensuring only valid addresses remain in marketing lists.
-finops:
-- has_sources: true
-  method: derived
-  name: Mailfloss Finops
-  primary_unit: seat
-  service_category: ''
-  slug: mailfloss-finops
-  template: false
 image: https://mailfloss.com/og-default.png
 jsonld:
 - class_count: 1
@@ -357,7 +348,7 @@ modified: '2026-11-11'
 name: Mailfloss
 nav: Providers
 network: true
-overview: 'Mailfloss publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Account API, Batch API, Integrations API, and 8 more. Tagged areas include Email Verification, Marketing, Software-as-a-Service, Automation, and Deliverability.
+overview: 'Mailfloss publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Batch API, Integrations API, and 8 more. Tagged areas include Email Verification, Marketing, Software-as-a-Service, Automation, and Deliverability.
 
 
   The Mailfloss catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -368,7 +359,7 @@ plans:
 - name: Mailfloss Plans Pricing
   plan_count: 3
   slug: mailfloss-plans-pricing
-random_paper: 8
+random_paper: 18
 rate_limits:
 - limit_count: 2
   name: Mailfloss Rate Limits
@@ -388,7 +379,7 @@ rules:
   slug: mailfloss-rules
 score:
   band: strong
-  composite: 64.0
+  composite: 61.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -403,38 +394,32 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 62.43
+    base: 59.38
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.02
+    uncapped: 60.97
   coverage:
-    artifact_dirs: 37
-    catalog_earned: 60.8
+    artifact_dirs: 32
+    catalog_earned: 57.8
     catalog_earned_first_party: 20.0
-    catalog_gap: 54.3
+    catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.7
   facets:
-    access_clarity: 83.0
+    access_clarity: 76.6
     contract_governance: 35.6
-    contract_quality: 62.3
+    contract_quality: 59.2
     developer_ergonomics: 66.1
-    discoverability: 75.0
+    discoverability: 65.0
     operational_transparency: 40.5
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: not_a_repo
-  previous_composite: 62.7
+  previous_composite: 60.3
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 80.0
       total: 10
     mcp: first-party
     skills: derived
@@ -448,8 +433,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: true

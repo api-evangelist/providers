@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.6
-  scored_at: '2026-11-28'
+  score: 33.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -60,26 +62,81 @@ apis:
   baseurl_source: declared
   description: The Accounts API from 3-shake — 1 operation(s) for accounts.
   name: 3-shake Accounts API
+  phrasing_intents:
+  - id: deleteAccount
+    intent: Delete an account
+    question: How do I delete an account?
+  phrasing_ops: 1
   slug: 3shake-accounts-api
 - baseURL: https://cdp-server.reckoner-api.com/api/external/v1
   baseurl_source: declared
   description: The Auth API from 3-shake — 1 operation(s) for auth.
   name: 3-shake Auth API
+  phrasing_intents:
+  - id: authTokenRefresh
+    intent: Refresh an expired access token
+    question: How do I get a new access token when the old one expired?
+  phrasing_ops: 1
   slug: 3shake-auth-api
 - baseURL: https://cdp-server.reckoner-api.com/api/external/v1
   baseurl_source: declared
   description: The Integrations API from 3-shake — 2 operation(s) for integrations.
   name: 3-shake Integrations API
+  phrasing_intents:
+  - id: listIntegrations
+    intent: List a project's connections
+    question: Which connections are set up for my project?
+  - id: deleteIntegration
+    intent: Delete a connection
+    question: How do I disconnect a service from Reckoner?
+  phrasing_ops: 2
   slug: 3shake-integrations-api
 - baseURL: https://cdp-server.reckoner-api.com/api/external/v1
   baseurl_source: declared
   description: The Projects API from 3-shake — 3 operation(s) for projects.
   name: 3-shake Projects API
+  phrasing_intents:
+  - id: listProjects
+    intent: List projects I can access
+    question: Which projects can I see as a team member?
+  - id: getProject
+    intent: Get a project's details
+    question: What are the details of a project?
+  - id: getProjectAccounts
+    intent: List accounts in a project
+    question: Which accounts belong to a project?
+  phrasing_ops: 3
   slug: 3shake-projects-api
 - baseURL: https://cdp-server.reckoner-api.com/api/external/v1
   baseurl_source: declared
   description: The Workflows API from 3-shake — 8 operation(s) for workflows.
   name: 3-shake Workflows API
+  phrasing_intents:
+  - id: runWorkflow
+    intent: Run a workflow
+    question: How do I kick off a workflow with specific parameters?
+  - id: getWorkflowJob
+    intent: Get a workflow job's result
+    question: What was the outcome of a particular workflow job?
+  - id: listWorkflowJobs
+    intent: List a workflow's job results
+    question: Which jobs have run for a workflow recently?
+  - id: cancelWorkflowJobs
+    intent: Cancel a running workflow job
+    question: How do I stop a workflow job that is still running?
+  - id: getWorkflow
+    intent: Get a workflow's details
+    question: What steps and settings does a workflow contain?
+  - id: listWorkflows
+    intent: List workflows in a project
+    question: Which workflows exist in my project?
+  - id: exportWorkflow
+    intent: Export a workflow
+    question: How do I download a workflow so I can import it elsewhere?
+  - id: listWorkflowUsages
+    intent: List workflow usage across projects
+    question: How much have my workflows been used across projects?
+  phrasing_ops: 8
   slug: 3shake-workflows-api
 artifact_total: 16
 asyncapis:
@@ -298,7 +355,7 @@ plans:
 - name: 3-shake Plans Pricing
   plan_count: 4
   slug: 3shake-plans-pricing
-random_paper: 3
+random_paper: 15
 rate_limits:
 - limit_count: 0
   name: 3-shake Rate Limits
@@ -318,7 +375,7 @@ rules:
   slug: 3shake-rules
 score:
   band: strong
-  composite: 59.6
+  composite: 56.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -333,9 +390,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 59.01
+    base: 56.36
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.56
+    uncapped: 56.92
   coverage:
     artifact_dirs: 37
     catalog_earned: 56.5
@@ -343,12 +400,12 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.7
   facets:
     access_clarity: 91.5
     contract_governance: 18.2
     contract_quality: 58.3
-    developer_ergonomics: 66.1
+    developer_ergonomics: 52.9
     discoverability: 73.2
     operational_transparency: 26.2
   jurisdiction:
@@ -375,8 +432,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

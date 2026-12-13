@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.2
-  scored_at: '2026-11-28'
+  score: 33.3
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: A live remote Model Context Protocol endpoint that exposes DoubleVerify's media quality, verification and performance data to an AI assistant as the DV Neura Insight Agent. DoubleVerify states that cl
@@ -232,6 +234,10 @@ common:
   title: ''
   type: AIPreferences
   url: ai-preferences/doubleverify-ai-preferences.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/doubleverify/ai-marketplace
 created: '2026-05-25'
 description: 'DoubleVerify (NYSE: DV) is a New York-based software platform for digital media measurement, data, and analytics. The company''s Media Effectiveness Platform — branded DV MAP (Media AdVantage Platform) — verifies ad impressions across the open web, social, connected TV, and commerce networks, detecting fraud and invalid traffic (IVT), measuring viewability and attention, scoring brand suitability and contextual relevance, and attributing outcomes. The platform analyzes trillions of media transactions per year for advertisers, publishers, supply-side platforms, and ad marketplaces. Core products include DV Authentic Attention, DV Custom Contextual (a semantic-science contextual targeting engine across 200k+ concepts), DV Authentic Brand Suitability, the DV Publisher Suite, DV Marketplace Suite, and Scibids AI for AI-powered programmatic bidding. DoubleVerify is MRC-accredited and integrates with the leading DSPs, SSPs, social platforms (Meta, TikTok, YouTube, X, Snap, Pinterest,
   Reddit, LinkedIn), CTV platforms, retail-media networks, and ad servers. Customers and partners access measurement, contextual, and optimization data primarily through DV Pinnacle — DoubleVerify''s customer-facing reporting and configuration platform — which exposes a Bearer-token protected Data API for pulling reports, and through SDK and tag-based integrations on supply and publisher endpoints. DoubleVerify does not publish an open developer portal or an OpenAPI specification; developer documentation at developer.doubleverify.com is gated, and API tokens are provisioned per partner/program through Pinnacle. As of the DV Neura launch DoubleVerify also runs a live remote Model Context Protocol server at https://mcp.doubleverify.com/mcp — the DV Neura Insight Agent — authenticated with OAuth 2.1 against its Keycloak CIAM realm and connectable today from Anthropic Claude, which makes DoubleVerify one of the few ad-verification vendors running a real agent surface even though it still ships
@@ -249,12 +255,12 @@ network: true
 overview: 'DoubleVerify is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Ad Verification, Ad Measurement, Media Quality, Brand Suitability, and Viewability.
 
 
-  DoubleVerify''s developer surface includes support, GitHub presence, YouTube channel, engineering blog, authentication, and 35 more developer resources.'
+  DoubleVerify''s developer surface includes support, GitHub presence, YouTube channel, engineering blog, authentication, and 36 more developer resources.'
 plans:
 - name: DoubleVerify Plans Pricing
   plan_count: 0
   slug: doubleverify-plans-pricing
-random_paper: 22
+random_paper: 8
 rate_limits:
 - limit_count: 0
   name: DoubleVerify Rate Limits
@@ -266,7 +272,7 @@ scopes:
   summary_line: 21 scopes · authorizationCode/clientCredentials/deviceCode
 score:
   band: thin
-  composite: 31.6
+  composite: 32.8
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -275,9 +281,9 @@ score:
       mean: 15.1
       score: 45.1
       weight: 0.15
-    base: 27.14
+    base: 28.26
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.64
+    uncapped: 32.76
   coverage:
     artifact_dirs: 21
     catalog_earned: 37.0
@@ -285,12 +291,12 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.2
   facets:
     access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 28.6
+    developer_ergonomics: 34.2
     discoverability: 70.0
     operational_transparency: 28.6
   jurisdiction:
@@ -310,8 +316,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

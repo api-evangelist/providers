@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.4
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: API documentation not publicly available; no machine‑readable contract discovered.
@@ -125,7 +127,7 @@ overview: 'Flytel is listed with 1 API on the [APIs.io](https://apis.io/) networ
 
 
   Flytel''s developer surface includes documentation and 10 more developer resources.'
-random_paper: 7
+random_paper: 21
 score:
   band: minimal
   composite: 9.2
@@ -137,11 +139,11 @@ score:
       mean: 20.4
       score: 10.0
       weight: 0.15
-    base: 10.81
+    base: 10.77
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 9.25
+    uncapped: 9.21
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 8
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -152,7 +154,7 @@ score:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 9.5
+    developer_ergonomics: 9.3
     discoverability: 76.7
     operational_transparency: 9.5
   jurisdiction:
@@ -174,13 +176,14 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 10.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/flytel-fr/flytel-fr-2026-12-08T210241.png
 security:
 - kind: domain-security
   name: Flytel Domain Security

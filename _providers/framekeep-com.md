@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: documented
     rate_limit_signal: verified
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 47.9
-  scored_at: '2026-11-28'
+  score: 50.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -169,6 +171,10 @@ common:
   title: ''
   type: Website
   url: https://framekeep.com/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://framekeep.com/.well-known/agent-skills/index.json
 created: '2026-11-08'
 description: Framekeep provides free private galleries for boudoir photographers, allowing them to share client photos securely without requiring accounts. Studios can brand galleries with logos, colors, and themes, while clients receive password‑protected links that expire after 14 days. The service includes features like favorites, protected proofs, and high‑resolution downloads, aiming to simplify private photo delivery for intimate portrait work.
 image: https://framekeep.com/api/public-image?src=%2Fbrand%2Fboudoir%2Fsession-details.webp&w=1200&h=630&fit=cover&q=82&format=jpeg&v=20260724
@@ -202,8 +208,8 @@ overview: 'Framekeep publishes 1 API contract indexed on the [APIs.io](https://a
   The Framekeep catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Framekeep''s developer surface includes documentation, engineering blog, API reference, authentication, and 20 more developer resources.'
-random_paper: 8
+  Framekeep''s developer surface includes documentation, engineering blog, API reference, authentication, and 21 more developer resources.'
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 98
@@ -219,7 +225,7 @@ rules:
   slug: framekeep-com-rules
 score:
   band: developing
-  composite: 45.1
+  composite: 46.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -228,9 +234,9 @@ score:
       mean: 15.1
       score: 29.4
       weight: 0.15
-    base: 42.98
+    base: 44.08
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.12
+    uncapped: 46.22
   coverage:
     artifact_dirs: 19
     catalog_earned: 54.8
@@ -238,12 +244,12 @@ score:
     catalog_gap: 60.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 40.4
     contract_governance: 22.0
     contract_quality: 68.6
-    developer_ergonomics: 31.0
+    developer_ergonomics: 36.5
     discoverability: 76.7
     operational_transparency: 9.5
   previous_composite: 45.1
@@ -262,8 +268,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

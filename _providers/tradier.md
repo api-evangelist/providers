@@ -21,10 +21,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -39,6 +40,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: documented
     rate_limit_signal: derived
@@ -47,8 +49,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.7
-  scored_at: '2026-11-28'
+  score: 42.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -73,37 +75,135 @@ apis:
   baseurl_source: declared
   description: The Accounts API from Tradier — 4 operation(s) for accounts.
   name: Tradier Accounts API
+  phrasing_intents:
+  - id: getAccountBalances
+    intent: Get account balances
+    question: What are my cash and margin balances?
+  - id: getAccountPositions
+    intent: Get account positions
+    question: Which stocks and options do I hold?
+  - id: getAccountHistory
+    intent: Get account transaction history
+    question: What trades have I made recently?
+  - id: getAccountGainLoss
+    intent: Get cost basis and gain/loss
+    question: What is my cost basis and unrealized gain or loss?
+  phrasing_ops: 4
   slug: tradier-accounts-api
 - baseURL: https://api.tradier.com/v1
   baseurl_source: declared
   conformant_ops: 0
   description: The Market Data API from Tradier — 7 operation(s) for market data.
   name: Tradier Market Data API
+  phrasing_intents:
+  - id: getQuotes
+    intent: Get real-time quotes for symbols
+    question: What is the current price and volume for a stock?
+  - id: postQuotes
+    intent: Get quotes for a large list of symbols
+    question: How do I fetch quotes for many symbols in one request?
+  - id: getHistory
+    intent: Get historical price bars for a symbol
+    question: What were a stock's daily prices last month?
+  - id: getTimeSales
+    intent: Get time and sales for a symbol
+    question: What were the last trades in a stock?
+  - id: searchSecurities
+    intent: Search securities by keyword
+    question: How do I find a stock by name or ticker?
+  - id: lookupSymbols
+    intent: Look up symbols by keyword
+    question: What ticker does a company name resolve to?
+  - id: getClock
+    intent: Get the current market clock
+    question: Is the market open right now?
+  - id: getCalendar
+    intent: Get the market calendar
+    question: When are the next market holidays?
+  phrasing_ops: 8
   slug: tradier-market-data-api
 - baseURL: https://api.tradier.com/v1
   baseurl_source: declared
   description: The Options API from Tradier — 3 operation(s) for options.
   name: Tradier Options API
+  phrasing_intents:
+  - id: getOptionChains
+    intent: Get option chains for an expiration
+    question: What call and put strikes and expirations exist for a stock?
+  - id: getOptionExpirations
+    intent: List option expiration dates
+    question: When do options for a stock expire?
+  - id: getOptionStrikes
+    intent: Get strike prices for an expiration
+    question: What strike prices are available for an option expiration?
+  phrasing_ops: 3
   slug: tradier-options-api
 - baseURL: https://api.tradier.com/v1
   baseurl_source: declared
   description: The Streaming API from Tradier — 2 operation(s) for streaming.
   name: Tradier Streaming API
+  phrasing_intents:
+  - id: createMarketStreamingSession
+    intent: Create a market data streaming session
+    question: How do I start a streaming session for market data?
+  - id: createAccountStreamingSession
+    intent: Create an account streaming session
+    question: How do I stream account activity and positions?
+  phrasing_ops: 2
   slug: tradier-streaming-api
 - baseURL: https://api.tradier.com/v1
   baseurl_source: declared
   description: The Trading API from Tradier — 2 operation(s) for trading.
   name: Tradier Trading API
+  phrasing_intents:
+  - id: listOrders
+    intent: List an account's orders
+    question: What orders have I placed in my account?
+  - id: placeOrder
+    intent: Place an order
+    question: How do I buy or sell a stock or option?
+  - id: getOrder
+    intent: Get one order
+    question: What is the status of a single order?
+  - id: modifyOrder
+    intent: Modify an order
+    question: Can I change the price or quantity of an order I already placed?
+  - id: cancelOrder
+    intent: Cancel an order
+    question: How do I cancel an order I placed?
+  phrasing_ops: 5
   slug: tradier-trading-api
 - baseURL: https://api.tradier.com/v1
   baseurl_source: declared
   description: The User API from Tradier — 1 operation(s) for user.
   name: Tradier User API
+  phrasing_intents:
+  - id: getUserProfile
+    intent: Get my brokerage user profile
+    question: What personal and account details are on file for my brokerage account?
+  phrasing_ops: 1
   slug: tradier-user-api
 - baseURL: https://api.tradier.com/v1
   baseurl_source: declared
   description: The Watchlists API from Tradier — 2 operation(s) for watchlists.
   name: Tradier Watchlists API
+  phrasing_intents:
+  - id: listWatchlists
+    intent: List my watchlists
+    question: Which watchlists do I have saved?
+  - id: createWatchlist
+    intent: Create a watchlist
+    question: How do I create a new watchlist?
+  - id: getWatchlist
+    intent: Get a watchlist
+    question: What stocks are in a particular watchlist?
+  - id: updateWatchlist
+    intent: Update a watchlist
+    question: How do I rename an existing watchlist?
+  - id: deleteWatchlist
+    intent: Delete a watchlist
+    question: How do I delete a watchlist?
+  phrasing_ops: 5
   slug: tradier-watchlists-api
 artifact_total: 25
 asyncapis:
@@ -374,7 +474,7 @@ scopes:
   summary_line: 5 scopes · authorizationCode
 score:
   band: developing
-  composite: 47.4
+  composite: 49.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -389,9 +489,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 44.65
+    base: 46.33
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 47.38
+    uncapped: 49.06
   coverage:
     artifact_dirs: 34
     catalog_earned: 46.8
@@ -399,12 +499,12 @@ score:
     catalog_gap: 68.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.7
   facets:
     access_clarity: 36.2
     contract_governance: 15.9
     contract_quality: 56.0
-    developer_ergonomics: 37.5
+    developer_ergonomics: 45.9
     discoverability: 75.0
     operational_transparency: 50.0
   previous_composite: 47.4
@@ -424,8 +524,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 43.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

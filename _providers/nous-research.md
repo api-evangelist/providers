@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.4
-  scored_at: '2026-11-28'
+  score: 27.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -188,6 +190,26 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/nousresearch/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/nousresearch/hermes-agent
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/nousresearch/hermes-official-plugins
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/nousresearch/pokemon-agent
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/nousresearch/hermes-labs-plugins
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/nousresearch/hermes-nvidia
 created: '2026-07-17'
 description: Nous Research is an AI research and infrastructure company ("The AI Accelerator Company") known for the open-weight Hermes family of language models (including Hermes 4) and for Nous Portal, an OpenAI-compatible inference API served at inference-api.nousresearch.com. The Portal aggregates Nous's own Hermes models alongside a broad catalog of open and frontier third-party models (OpenRouter- style routing, 280+ models) behind a single chat-completions endpoint. Distinctively, the inference API supports the x402 HTTP payment protocol, returning HTTP 402 with a Solana USDC micropayment envelope so agents can pay per request without a pre-provisioned account. Beyond inference, Nous ships the Hermes Agent framework, Atropos RL environments, and Psyche/DisTrO for distributed model training over the internet. Backed by Paradigm.
 image: https://nousresearch.com/wp-content/uploads/2024/03/android-chrome-512x512-1-300x300.png
@@ -202,12 +224,12 @@ overview: 'Nous Research is listed with 2 APIs on the [APIs.io](https://apis.io/
   The Nous Research catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Nous Research''s developer surface includes pricing, authentication, documentation, API reference, signup flow, engineering blog, support, and 18 more developer resources.'
+  Nous Research''s developer surface includes pricing, authentication, documentation, API reference, signup flow, engineering blog, support, and 23 more developer resources.'
 plans:
 - name: Nous Research Plans Pricing
   plan_count: 4
   slug: nous-research-plans-pricing
-random_paper: 17
+random_paper: 27
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -223,7 +245,7 @@ rules:
   slug: nous-research-rules
 score:
   band: thin
-  composite: 29.1
+  composite: 28.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -238,9 +260,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 30.96
+    base: 29.92
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.07
+    uncapped: 28.03
   coverage:
     artifact_dirs: 24
     catalog_earned: 53.5
@@ -248,12 +270,12 @@ score:
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.1
   facets:
-    access_clarity: 44.7
+    access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 16.6
-    developer_ergonomics: 38.7
+    developer_ergonomics: 37.8
     discoverability: 73.2
     operational_transparency: 4.8
   previous_composite: 29.1
@@ -273,8 +295,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 10.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

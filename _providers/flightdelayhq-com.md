@@ -36,6 +36,11 @@ apis:
   slug: flightdelayhq-com-mcp-api
 artifact_total: 10
 common:
+- group: other
+  href: https://artifacts.apis.io/flightdelayhq-com/capabilities/flightdelayhq-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/flightdelayhq-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/flightdelayhq-com/agentic-access/flightdelayhq-com-agentic-access.yml
   title: ''
@@ -154,8 +159,8 @@ overview: 'FlightDelayHQ publishes 1 API contract, indexed on the [APIs.io](http
   The FlightDelayHQ catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  FlightDelayHQ''s developer surface includes authentication, documentation, and 19 more developer resources.'
-random_paper: 4
+  FlightDelayHQ''s developer surface includes authentication, documentation, and 20 more developer resources.'
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 94
@@ -169,6 +174,7 @@ rules:
     info: 4
     warn: 6
   slug: flightdelayhq-com-rules
+screenshot: https://apis.io/screenshots/flightdelayhq-com/flightdelayhq-com-2026-12-08T205914.png
 security:
 - kind: authentication
   name: FlightDelayHQ Authentication

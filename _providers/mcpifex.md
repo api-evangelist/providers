@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 16.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Provides an MCP gateway with API key authentication as described in the documentation.
@@ -56,6 +58,11 @@ apis:
   slug: mcpifex-api
 artifact_total: 8
 common:
+- group: other
+  href: https://artifacts.apis.io/mcpifex/capabilities/mcpifex-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/mcpifex-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/mcpifex/plans/mcpifex-plans-pricing.yml
   title: ''
@@ -201,7 +208,7 @@ overview: 'Amdose is listed with 2 APIs on the [APIs.io](https://apis.io/) netwo
   The Amdose catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Amdose''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, and 18 more developer resources.'
+  Amdose''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, and 19 more developer resources.'
 plans:
 - name: Amdose Plans Pricing
   plan_count: 3
@@ -222,7 +229,7 @@ rules:
   slug: mcpifex-rules
 score:
   band: developing
-  composite: 40.4
+  composite: 40.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -231,22 +238,22 @@ score:
       mean: 15.1
       score: 18.6
       weight: 0.15
-    base: 39.86
+    base: 39.62
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.38
+    uncapped: 40.14
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 25
     catalog_earned: 60.2
     catalog_earned_first_party: 12.0
     catalog_gap: 54.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 72.3
     contract_governance: 22.0
     contract_quality: 20.9
-    developer_ergonomics: 52.4
+    developer_ergonomics: 51.2
     discoverability: 64.3
     operational_transparency: 4.8
   previous_composite: 40.4
@@ -264,8 +271,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

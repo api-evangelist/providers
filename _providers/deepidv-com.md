@@ -13,13 +13,14 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: conformant
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.2
-  scored_at: '2026-11-28'
+  score: 29.4
+  scored_at: '2026-12-12'
 api_count: 1
 artifact_total: 7
 asyncapis:
@@ -181,6 +183,14 @@ common:
   title: ''
   type: Website
   url: https://www.deepidv.com/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.deepidv.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.deepidv.com/.well-known/skills/index.json
 created: '2026-11-05'
 description: Deep Identity Inc. provides an AI-native verification engine and agentic fraud prevention suite, offering document intelligence, biometric verification, liveness detection, deepfake detection, and continuous risk scoring across 211+ countries with sub‑150 ms response times. The platform enables instant verification of humans and AI agents for enterprises worldwide.
 finops:
@@ -208,7 +218,7 @@ overview: 'Deep Identity Inc. publishes 1 API contract indexed on the [APIs.io](
   The Deep Identity Inc. catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Deep Identity Inc.''s developer surface includes changelog, sandbox, authentication, support, pricing, getting-started guide, documentation, and 21 more developer resources.'
+  Deep Identity Inc.''s developer surface includes changelog, sandbox, authentication, support, pricing, getting-started guide, documentation, and 23 more developer resources.'
 plans:
 - name: Deep Identity Inc. Plans Pricing
   plan_count: 7
@@ -229,7 +239,7 @@ rules:
   slug: deepidv-com-rules
 score:
   band: developing
-  composite: 48.1
+  composite: 49.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -244,9 +254,9 @@ score:
       mean: 7.06
       score: 27.8
       weight: 0.1
-    base: 46.74
+    base: 47.72
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 48.11
+    uncapped: 49.09
   coverage:
     artifact_dirs: 27
     catalog_earned: 58.8
@@ -254,15 +264,15 @@ score:
     catalog_gap: 56.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 1.0
   facets:
     access_clarity: 48.9
     contract_governance: 22.0
     contract_quality: 53.2
-    developer_ergonomics: 59.5
+    developer_ergonomics: 64.4
     discoverability: 57.1
     operational_transparency: 26.2
-  previous_composite: 46.8
+  previous_composite: 48.1
   provenance:
     conformance: derived
     mcp: unknown
@@ -272,8 +282,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 13.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

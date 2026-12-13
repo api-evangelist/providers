@@ -20,10 +20,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: true
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 60.0
-  scored_at: '2026-11-28'
+  score: 59.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -653,6 +655,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/twelvedata-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/twelvedata/near-ai-agent-market
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/twelvedata/twelvedata-clawhub
 created: '2026-07-11'
 description: Twelve Data is a financial market data provider offering real-time and historical data for stocks, forex, cryptocurrencies, ETFs, indices, commodities, and funds through a single REST API and a real-time WebSocket. Coverage spans time series (OHLCV), quotes and prices, 100-plus technical indicators, reference and catalog data, and company fundamentals. Every request is authenticated with an apikey and metered as API credits; a free Basic plan grants 800 API credits per day. Real-time price streaming is delivered over a WebSocket at wss://ws.twelvedata.com/v1/quotes/price.
 finops:
@@ -679,7 +689,7 @@ overview: 'Twelve Data publishes 2 API contracts, indexed on the [APIs.io](https
   The Twelve Data catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Twelve Data''s developer surface includes authentication, documentation, support, engineering blog, CLI, changelog, sandbox, and 39 more developer resources.'
+  Twelve Data''s developer surface includes authentication, documentation, support, engineering blog, CLI, changelog, sandbox, and 41 more developer resources.'
 plans:
 - name: Twelve Data Plans Pricing
   plan_count: 10
@@ -687,7 +697,7 @@ plans:
 - name: Twelve Data Price Estimates
   plan_count: 0
   slug: twelvedata-price-estimates
-random_paper: 7
+random_paper: 9
 rate_limits:
 - limit_count: 3
   name: Twelve Data Rate Limits
@@ -707,7 +717,7 @@ rules:
   slug: twelvedata-asyncapi-spectral-rules
 score:
   band: exemplar
-  composite: 67.0
+  composite: 67.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -722,22 +732,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 66.66
+    base: 66.76
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.04
+    uncapped: 67.14
   coverage:
-    artifact_dirs: 43
+    artifact_dirs: 44
     catalog_earned: 58.8
     catalog_earned_first_party: 12.0
     catalog_gap: 56.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 95.7
     contract_governance: 15.9
     contract_quality: 62.5
-    developer_ergonomics: 81.5
+    developer_ergonomics: 82.0
     discoverability: 75.0
     operational_transparency: 47.6
   previous_composite: 67.0
@@ -761,8 +771,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 27.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -17,12 +17,14 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -45,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.6
-  scored_at: '2026-11-28'
+  score: 39.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 0
@@ -54,64 +57,206 @@ agentic_access:
   operation_count: 40
   slug: alpic-agentic-access
   summary_line: 40 operations · 21 acting
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://api.alpic.ai
   baseurl_source: declared
   description: The analytics API from Alpic — 1 operation(s) for analytics.
   name: Alpic Analytics API
+  phrasing_intents:
+  - id: analytics.get.v1
+    intent: Get analytics for a project
+    question: How many users did my project have last month?
+  phrasing_ops: 1
   slug: alpic-analytics-api
 - baseURL: https://api.alpic.ai
   baseurl_source: declared
   description: The beacon API from Alpic — 2 operation(s) for beacon.
   name: Alpic Beacon API
+  phrasing_intents:
+  - id: beacon.create.v1
+    intent: Audit an MCP server for compliance
+    question: How do I check an MCP server for spec compliance and AI client compatibility?
+  - id: beacon.get.v1
+    intent: Get an MCP audit report
+    question: Did my MCP audit finish and what did it find?
+  phrasing_ops: 2
   slug: alpic-beacon-api
 - baseURL: https://api.alpic.ai
   baseurl_source: declared
   description: The deployments API from Alpic — 1 operation(s) for deployments.
   name: Alpic Deployments API
+  phrasing_intents:
+  - id: deployments.list.v1
+    intent: List deployments in a project
+    question: Which deployments have been made to my project?
+  - id: deployments.get.v1
+    intent: Get a deployment
+    question: What is the status of one deployment?
+  - id: deployments.getLogs.v1
+    intent: Get a deployment's logs
+    question: How do I see the logs for a deployment?
+  phrasing_ops: 3
   slug: alpic-deployments-api
 - baseURL: https://api.alpic.ai
   baseurl_source: declared
   description: The distribution API from Alpic — 2 operation(s) for distribution.
   name: Alpic Distribution API
+  phrasing_intents:
+  - id: distribution.publish.v1
+    intent: Publish a server to the MCP registry
+    question: How do I publish my server to the MCP registry?
+  - id: distribution.get.v1
+    intent: Get info about a server
+    question: What is the title and website of a server?
+  phrasing_ops: 2
   slug: alpic-distribution-api
 - baseURL: https://api.alpic.ai
   baseurl_source: declared
   description: The environments API from Alpic — 8 operation(s) for environments.
   name: Alpic Environments API
+  phrasing_intents:
+  - id: environments.create.v1
+    intent: Create an environment for a project
+    question: How do I spin up a new environment for my project?
+  - id: environments.get.v1
+    intent: Get an environment
+    question: What branch and variables does an environment use?
+  - id: environments.delete.v1
+    intent: Delete an environment
+    question: Can I delete an environment?
+  - id: environments.deploy.v1
+    intent: Deploy an environment
+    question: How do I deploy a new version of an environment?
+  - id: environments.getLogs.v1
+    intent: Get an environment's logs
+    question: Where can I see the logs for an environment?
+  - id: environments.getLatestLogs.v1
+    intent: Get the newest logs for an environment
+    question: What are the most recent logs for an environment?
+  - id: environmentVariables.list.v1
+    intent: List an environment's variables
+    question: Which environment variables are set on an environment?
+  - id: environmentVariables.create.v1
+    intent: Add environment variables to an environment
+    question: How do I add a new environment variable to an environment?
+  phrasing_ops: 12
   slug: alpic-environments-api
 - baseURL: https://api.alpic.ai
   baseurl_source: declared
   description: The projects API from Alpic — 2 operation(s) for projects.
   name: Alpic Projects API
+  phrasing_intents:
+  - id: projects.update.v1
+    intent: Update a project's settings
+    question: Can I rename a project or change its source repository?
+  - id: projects.get.v1
+    intent: Get a project
+    question: How do I look up one project by ID?
+  - id: projects.delete.v1
+    intent: Delete a project and its environments
+    question: How do I delete a project and all of its environments?
+  - id: projects.list.v1
+    intent: List a team's projects
+    question: Which projects does my team have?
+  - id: projects.create.v1
+    intent: Create a project
+    question: How do I create a new project for my team?
+  phrasing_ops: 5
   slug: alpic-projects-api
 - baseURL: https://api.alpic.ai
   baseurl_source: declared
   description: The teams API from Alpic — 1 operation(s) for teams.
   name: Alpic Teams API
+  phrasing_intents:
+  - id: teams.list.v1
+    intent: List teams
+    question: Which teams does the authenticated user belong to?
+  - id: teams.getUsage.v1
+    intent: Get a team's MCP usage
+    question: How many MCP requests has a team used this billing window?
+  phrasing_ops: 2
   slug: alpic-teams-api
 - baseURL: https://api.alpic.ai
   baseurl_source: declared
   description: The tunnels API from Alpic — 1 operation(s) for tunnels.
   name: Alpic Tunnels API
+  phrasing_intents:
+  - id: tunnels.getTicket.v1
+    intent: Get a signed ticket for a tunnel connection
+    question: How do I get a signed ticket to establish an Alpic tunnel connection?
+  phrasing_ops: 1
   slug: alpic-tunnels-api
 - baseURL: https://api.alpic.ai
   baseurl_source: declared
   description: The insights API from Alpic — 6 operation(s) for insights.
   name: Alpic Insights API
+  phrasing_intents:
+  - id: intents.list.v1
+    intent: List grouped user intents
+    question: Which user intents were grouped in my environment over a time range?
+  - id: intentCategories.list.v1
+    intent: List intent categories
+    question: What intent categories exist in my environment?
+  - id: intentCategories.create.v1
+    intent: Create an intent category
+    question: How do I create a new category for grouped intents?
+  - id: intentCategories.update.v1
+    intent: Rename or recolor an intent category
+    question: Can I rename an existing intent category?
+  - id: intentCategories.delete.v1
+    intent: Delete an intent category
+    question: How do I delete an intent category?
+  - id: intentCategories.link.v1
+    intent: Link an intent category to intents
+    question: How do I attach an existing intent category to more intents?
+  - id: intentCategories.unlink.v1
+    intent: Unlink an intent category from intents
+    question: How do I remove an intent category from some intents?
+  - id: feedbacks.list.v1
+    intent: List user feedback
+    question: What user feedback has been collected in my environment?
+  phrasing_ops: 8
   slug: alpic-insights-api
 - baseURL: https://api.alpic.ai
   baseurl_source: declared
   description: The submissions API from Alpic — 3 operation(s) for submissions.
   name: Alpic Submissions API
+  phrasing_intents:
+  - id: submissions.create.v1
+    intent: Create a package for an MCP directory
+    question: How do I package my MCP server for the OpenAI App Directory?
+  - id: submissions.list.v1
+    intent: List submission packages for a project
+    question: Which MCP directories has my project submitted to?
+  - id: submissions.get.v1
+    intent: Get a submission package
+    question: What form data did I send in a submission package?
+  - id: submissions.update.v1
+    intent: Update a submission package
+    question: Can I change the form data of a package I already submitted?
+  phrasing_ops: 4
   slug: alpic-submissions-api
 - baseURL: https://api.alpic.ai
   baseurl_source: declared
   description: The telemetry API from Alpic — 2 operation(s) for telemetry.
   name: Alpic Telemetry API
+  phrasing_intents:
+  - id: telemetryDestinations.list.v1
+    intent: List OTLP telemetry destinations
+    question: Which OTLP endpoints are configured for my environment?
+  - id: telemetryDestinations.create.v1
+    intent: Add an OTLP telemetry destination
+    question: How do I send logs or metrics to an OTLP endpoint?
+  - id: telemetryDestinations.update.v1
+    intent: Update an OTLP telemetry destination
+    question: Can I change the endpoint of an existing telemetry destination?
+  - id: telemetryDestinations.delete.v1
+    intent: Delete an OTLP telemetry destination
+    question: How do I remove an OTLP endpoint from an environment?
+  phrasing_ops: 4
   slug: alpic-telemetry-api
-artifact_total: 29
+artifact_total: 35
 collections:
 - collection_type: open
   name: Alpic analytics API
@@ -138,6 +283,60 @@ collections:
   name: Alpic analytics tunnels API
   slug: open-alpic-tunnels-api
 common:
+- group: commercial
+  href: https://artifacts.apis.io/alpic/finops/alpic-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/alpic-finops.yml
+- group: design
+  href: https://artifacts.apis.io/alpic/rules/alpic-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/alpic-rules.yml
+- group: design
+  href: https://artifacts.apis.io/alpic/json-ld/alpic-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/alpic-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/alpic/vocabulary/alpic-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/alpic-vocabulary.yml
+- group: auth
+  href: https://artifacts.apis.io/alpic/security/alpic-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/alpic-trust-center.yml
+- group: other
+  href: https://artifacts.apis.io/alpic/a2a/alpic-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/alpic-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/alpic/mcp/alpic-hosted-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/alpic-hosted-mcp.yml
+- group: other
+  href: https://artifacts.apis.io/alpic/hosts/alpic-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/alpic-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/alpic/integrations/alpic-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/alpic-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/alpic/vendors/alpic-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/alpic-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://alpic.ai/press
 - group: agent
   href: https://artifacts.apis.io/alpic/mcp/alpic-hosted-mcp.yml
   title: ''
@@ -184,16 +383,6 @@ common:
   title: ''
   type: CLI
   url: cli/alpic-cli.yml
-- group: build
-  href: https://artifacts.apis.io/alpic/packages/alpic-packages.yml
-  title: ''
-  type: SDKs
-  url: packages/alpic-packages.yml
-- group: build
-  href: https://artifacts.apis.io/alpic/packages/alpic-packages.yml
-  title: ''
-  type: Packages
-  url: packages/alpic-packages.yml
 - group: agent
   href: https://artifacts.apis.io/alpic/skills/_index.yml
   title: ''
@@ -290,8 +479,36 @@ common:
   title: ''
   type: DataLicense
   url: data-license/alpic-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/alpic-ai/skybridge
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/alpic-ai/skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/alpic-ai/alpic-plugin
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/alpic-ai/apps-sdk-template
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/alpic-ai/webmcp
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/alpic-ai/alpix
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://alpic.ai/.well-known/agent-skills/index.json
 created: '2026-07-17'
-description: Alpic is the MCP-native cloud platform for building, deploying, monitoring, and distributing Model Context Protocol (MCP) servers and ChatGPT Apps. Its stack spans the open-source Skybridge TypeScript framework, the `alpic` CLI, Alpic Cloud (one-click deploy, multi-environment support, runtime and build logs, analytics, DCR proxy, Node.js/Python runtimes), Beacon compliance audits, and one-click distribution to the MCP registry. The Alpic REST API (https://api.alpic.ai, v1) programmatically manages teams, projects, environments, environment variables, deployments, analytics, playgrounds, tunnels, distribution, and Beacon audits, with an agentic self-registration path so AI agents can obtain an API key and ship MCP servers autonomously. Founded by the repeat team behind Streamroot; backed by Partech.
+description: Alpic is the MCP‑native cloud platform for building, deploying, monitoring, and distributing Model Context Protocol (MCP) servers and ChatGPT Apps. It provides a full‑stack solution including the open‑source Skybridge TypeScript framework, the `alpic` CLI, and Alpic Cloud with one‑click deployment, multi‑environment support, runtime and build logs, analytics, DCR proxy, and Node.js/Python runtimes. Beacon compliance audits and one‑click distribution to the MCP registry are also offered. The Alpic REST API (https://api.alpic.ai, v1) programmatically manages teams, projects, environments, environment variables, deployments, analytics, playgrounds, tunnels, distribution, and Beacon audits, with an agentic self‑registration path so AI agents can obtain an API key and ship MCP servers autonomously. Founded by the repeat team behind Streamroot and backed by Partech, Alpic aims to simplify AI‑driven application development and operations across cloud environments.
 finops:
 - has_sources: true
   method: derived
@@ -301,18 +518,37 @@ finops:
   slug: alpic-finops
   template: false
 image: https://framerusercontent.com/images/WZiXUn1MVLa0eLUmTzKrnFH9tUs.png
+json_schemas:
+- name: ChatgptSubmissionFormDataUpdate
+  property_count: 24
+  slug: alpic-chatgpt-submission-form-data-update
+- name: ClaudeSubmissionFormDataUpdate
+  property_count: 29
+  slug: alpic-claude-submission-form-data-update
+- name: Submission
+  property_count: 0
+  slug: alpic-submission
+jsonld:
+- class_count: 4
+  name: Alpic Context
+  property_count: 49
+  slug: alpic-context
 layout: provider
+mcp_servers:
+- description: Remote MCP server at alpix.alpic.ai.
+  name: Alpic MCP Server
+  slug: alpic-hosted-mcp-yml
 modified: '2026-07-17'
 name: Alpic
 nav: Providers
 network: true
-overview: 'Alpic publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Analytics API, Beacon API, Deployments API, and 8 more. Tagged areas include Company, Artificial Intelligence, MCP, Cloud Platform, and Developer Tools.
+overview: 'Alpic publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Analytics API, Beacon API, Deployments API, and 8 more. Tagged areas include Company, Artificial Intelligence, MCP, Cloud Platform, and Developer Tools.
 
 
-  The Alpic catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Alpic catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Alpic''s developer surface includes documentation, API reference, getting-started guide, CLI, authentication, engineering blog, pricing, and 26 more developer resources.'
+  Alpic''s developer surface includes documentation, API reference, getting-started guide, CLI, authentication, engineering blog, pricing, and 42 more developer resources.'
 plans:
 - name: Alpic Plans Pricing
   plan_count: 3
@@ -320,16 +556,16 @@ plans:
 - name: Alpic Price Estimates
   plan_count: 0
   slug: alpic-price-estimates
-random_paper: 1
+random_paper: 17
 rules:
 - authorship: generated
-  effective_rule_count: 91
+  effective_rule_count: 92
   extends:
   - spectral:oas
   name: Alpic API Rules
-  rule_count: 50
+  rule_count: 51
   severity_counts:
-    error: 41
+    error: 42
     hint: 0
     info: 3
     warn: 6
@@ -341,7 +577,7 @@ scopes:
   summary_line: 3 scopes
 score:
   band: strong
-  composite: 59.8
+  composite: 64.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -356,23 +592,23 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 55.9
+    base: 60.86
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 59.78
+    uncapped: 64.75
   coverage:
-    artifact_dirs: 40
-    catalog_earned: 56.5
+    artifact_dirs: 47
+    catalog_earned: 74.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 58.5
+    catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 4.0
   facets:
     access_clarity: 83.0
-    contract_governance: 18.2
-    contract_quality: 57.4
-    developer_ergonomics: 73.2
-    discoverability: 75.0
+    contract_governance: 22.0
+    contract_quality: 79.8
+    developer_ergonomics: 66.9
+    discoverability: 76.7
     operational_transparency: 4.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -380,15 +616,15 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 59.8
+  previous_composite: 60.7
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 19
+      marker_coverage: 100.0
+      total: 11
     mcp: first-party
     skills: derived
   regulatory:
@@ -397,8 +633,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -417,9 +653,11 @@ security:
   name: Alpic Trust Center
   slug: alpic-trust-center
   summary_line: trust center published
-skill_count: 1
+skill_count: 2
 skills:
-- name: Deploy and manage an MCP server on Alpic
+- name: alpic-agent-auth
+  slug: alpic-agent-auth
+- name: deploy-and-manage-an-mcp-server-on-alpic
   slug: alpic-deploy-mcp-server
 slug: alpic
 tags:

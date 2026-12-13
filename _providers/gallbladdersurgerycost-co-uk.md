@@ -31,6 +31,11 @@ apis:
   slug: gallbladdersurgerycost-co-uk-mcp-api
 artifact_total: 9
 common:
+- group: other
+  href: https://artifacts.apis.io/gallbladdersurgerycost-co-uk/capabilities/gallbladdersurgerycost-co-uk-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/gallbladdersurgerycost-co-uk-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/gallbladdersurgerycost-co-uk/agentic-access/gallbladdersurgerycost-co-uk-agentic-access.yml
   title: ''
@@ -140,8 +145,8 @@ overview: 'Gallbladder Surgery Cost publishes 1 API contract, indexed on the [AP
   The Gallbladder Surgery Cost catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Gallbladder Surgery Cost''s developer surface includes authentication and 18 more developer resources.'
-random_paper: 24
+  Gallbladder Surgery Cost''s developer surface includes authentication and 19 more developer resources.'
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 89
@@ -155,6 +160,7 @@ rules:
     info: 4
     warn: 1
   slug: gallbladdersurgerycost-co-uk-rules
+screenshot: https://apis.io/screenshots/gallbladdersurgerycost-co-uk/gallbladdersurgerycost-co-uk-2026-12-08T211321.png
 security:
 - kind: authentication
   name: Gallbladder Surgery Cost Authentication

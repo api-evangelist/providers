@@ -13,10 +13,11 @@ agent_readiness:
   band: human-only
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 1.1
-  scored_at: '2026-11-28'
+  score: 3.0
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 1
 common:
@@ -111,6 +113,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/radixark-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/radixark/miles
 created: '2026-07-17'
 description: RadixArk is a deep-tech AI-infrastructure company on a mission to make frontier-level AI infrastructure open and accessible to everyone ("Build AI for all"). Backed by a $100M seed round announced in May 2026, RadixArk builds open-source infrastructure and managed tooling for training and serving modern AI models at scale. Its flagship open-source projects are SGLang, a fast and flexible inference/serving engine for large language and vision-language models, and Miles, an enterprise-facing reinforcement-learning framework for LLM and VLM post-training (with a companion Miles Diffusion framework for large-scale diffusion training). RadixArk also operates a managed platform at platform.radixark.com serving developers, enterprises, and research labs. The company does not yet expose a public REST/HTTP API; this profile captures its open-source packages, identity, and security posture pending an API surface.
 image: https://radixark.ai/images/Radixark-Web-Preview.png
@@ -122,11 +128,11 @@ network: true
 overview: 'RadixArk is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, AI Infrastructure, Machine Learning, and LLM.
 
 
-  RadixArk''s developer surface includes engineering blog, signup flow, support, and 12 more developer resources.'
-random_paper: 22
+  RadixArk''s developer surface includes engineering blog, signup flow, support, and 13 more developer resources.'
+random_paper: 14
 score:
   band: emerging
-  composite: 12.1
+  composite: 13.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -135,9 +141,9 @@ score:
       mean: 15.1
       score: 7.3
       weight: 0.15
-    base: 13.24
+    base: 14.48
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 12.07
+    uncapped: 13.31
   coverage:
     artifact_dirs: 12
     catalog_earned: 27.0
@@ -145,12 +151,12 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.2
   facets:
     access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 13.3
     discoverability: 48.2
     operational_transparency: 4.8
   previous_composite: 12.1
@@ -161,8 +167,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 7.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

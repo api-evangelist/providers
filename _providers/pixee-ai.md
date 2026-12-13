@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: true
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: three_quarters
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.1
-  scored_at: '2026-11-28'
+  score: 26.4
+  scored_at: '2026-12-12'
 api_count: 5
 apis:
 - baseURL: https://app.pixee.ai/api/v1
@@ -225,6 +227,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/pixee-ai-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/pixee/pixee-cli
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/pixee/compaction-laundering
 created: '2026-07-17'
 description: Pixee is an agentic security engineering (AppSec) platform — "your automated product security engineer." It ingests findings from SAST, SCA, and IaC scanners as SARIF, runs a three-tier triage engine that classifies each vulnerability with auditable, timestamped evidence, and delivers remediations as native pull requests across GitHub, GitLab, Azure DevOps, and Bitbucket using deterministic codemods plus quality-evaluated AI fixes. Pixee exposes a HAL-based REST API (organization-scoped bearer tokens), documented webhooks, a first-party CLI with bundled agent skills, and the open-source Codemodder framework (Java and Python). It is backed by Wing Venture Capital.
 finops:
@@ -247,12 +257,12 @@ overview: 'Pixee is listed with 5 APIs on the [APIs.io](https://apis.io/) networ
   The Pixee catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Pixee''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, CLI, and 22 more developer resources.'
+  Pixee''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, CLI, and 24 more developer resources.'
 plans:
 - name: Pixee Plans Pricing
   plan_count: 1
   slug: pixee-ai-plans-pricing
-random_paper: 6
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 94
@@ -268,7 +278,7 @@ rules:
   slug: pixee-ai-rules
 score:
   band: developing
-  composite: 46.9
+  composite: 47.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -283,9 +293,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 46.62
+    base: 46.74
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.91
+    uncapped: 47.03
   coverage:
     artifact_dirs: 36
     catalog_earned: 52.5
@@ -293,12 +303,12 @@ score:
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.1
   facets:
     access_clarity: 64.9
     contract_governance: 18.2
     contract_quality: 21.7
-    developer_ergonomics: 73.8
+    developer_ergonomics: 74.4
     discoverability: 78.6
     operational_transparency: 26.2
   previous_composite: 46.9
@@ -317,8 +327,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 21.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

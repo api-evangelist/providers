@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 2
 common:
@@ -117,7 +119,7 @@ plans:
 - name: Homeoceutics Plans Pricing
   plan_count: 6
   slug: homeoceutics-com-plans-pricing
-random_paper: 14
+random_paper: 0
 score:
   band: emerging
   composite: 18.1
@@ -129,11 +131,11 @@ score:
       mean: 12.1
       score: 6.3
       weight: 0.15
-    base: 19.01
+    base: 18.99
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 18.14
+    uncapped: 18.12
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 10
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
@@ -144,7 +146,7 @@ score:
     access_clarity: 61.7
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 4.8
+    developer_ergonomics: 4.7
     discoverability: 57.1
     operational_transparency: 0.0
   needs_work:
@@ -162,13 +164,14 @@ score:
     regime: Health
     regime_id: health
     score: 6.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/homeoceutics-com/homeoceutics-com-2026-12-08T214909.png
 security:
 - kind: domain-security
   name: Homeoceutics Domain Security

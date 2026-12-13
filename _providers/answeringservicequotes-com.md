@@ -38,8 +38,13 @@ apis:
   description: The mcp API from Answering Service Quotes — 1 operation(s) for mcp.
   name: Answering Service Quotes MCP API
   slug: answeringservicequotes-com-mcp-api
-artifact_total: 12
+artifact_total: 11
 common:
+- group: other
+  href: https://artifacts.apis.io/answeringservicequotes-com/capabilities/answeringservicequotes-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/answeringservicequotes-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/answeringservicequotes-com/agentic-access/answeringservicequotes-com-agentic-access.yml
   title: ''
@@ -186,8 +191,8 @@ overview: 'Answering Service Quotes publishes 1 API contract, indexed on the [AP
   The Answering Service Quotes catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Answering Service Quotes'' developer surface includes authentication, support, and 23 more developer resources.'
-random_paper: 8
+  Answering Service Quotes'' developer surface includes authentication, support, and 24 more developer resources.'
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 57
@@ -201,11 +206,7 @@ rules:
     info: 4
     warn: 1
   slug: answeringservicequotes-com-rules
-scopes:
-- name: Answering Service Quotes Scopes
-  scope_count: 0
-  slug: answeringservicequotes-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
+screenshot: https://apis.io/screenshots/answeringservicequotes-com/answeringservicequotes-com-2026-12-08T192316.png
 security:
 - kind: authentication
   name: Answering Service Quotes Authentication

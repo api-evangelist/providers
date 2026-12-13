@@ -1,7 +1,7 @@
 ---
 access_model:
   confidence: high
-  label: Freemium
+  label: Freemium (free trial)
   onboarding: unknown
   pricing: freemium
   public: false
@@ -10,16 +10,17 @@ access_model:
   - authentication
   - rate-limits
   - security
-  trial: false
+  trial: true
   try_now: false
 agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -43,7 +45,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 35.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -105,6 +107,11 @@ apis:
   slug: metastreams-wallets-api
 artifact_total: 24
 common:
+- group: other
+  href: https://artifacts.apis.io/metastreams/capabilities/metastreams-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/metastreams-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/metastreams/agentic-access/metastreams-agentic-access.yml
   title: ''
@@ -230,6 +237,14 @@ common:
   title: ''
   type: GettingStarted
   url: https://docs.metastreams.io/get-started/quickstart
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.metastreams.io/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.metastreams.io/.well-known/skills/index.json
 created: '2026-11-24'
 description: Metastreams provides real-time crypto market data via API, covering spot trading, perpetual futures, and prediction markets. Developers can access high‑frequency data streams over WebSocket or REST, enabling trading bots, analytics platforms, and AI agents to build sophisticated crypto applications.
 image: https://metastreams.io/opengraph-image-12o0cb?84ed89df1dd7648c
@@ -268,12 +283,12 @@ overview: 'Metastreams publishes 1 API contract, indexed on the [APIs.io](https:
   The Metastreams catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Metastreams'' developer surface includes changelog, authentication, API reference, documentation, pricing, support, getting-started guide, and 20 more developer resources.'
+  Metastreams'' developer surface includes changelog, authentication, API reference, documentation, pricing, support, getting-started guide, and 23 more developer resources.'
 plans:
 - name: Metastreams Plans Pricing
   plan_count: 4
   slug: metastreams-plans-pricing
-random_paper: 20
+random_paper: 14
 rate_limits:
 - limit_count: 15
   name: Metastreams Rate Limits
@@ -293,7 +308,7 @@ rules:
   slug: metastreams-rules
 score:
   band: developing
-  composite: 53.1
+  composite: 53.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -308,21 +323,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 53.41
+    base: 54.04
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 53.08
+    uncapped: 53.71
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 26
     catalog_earned: 78.2
     catalog_earned_first_party: 24.0
     catalog_gap: 36.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.6
   facets:
     access_clarity: 61.7
     contract_governance: 22.0
-    contract_quality: 68.1
-    developer_ergonomics: 47.0
+    contract_quality: 71.5
+    developer_ergonomics: 45.9
     discoverability: 64.3
     operational_transparency: 42.9
   needs_work:
@@ -331,11 +347,12 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
+  previous_composite: 53.1
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 10
@@ -347,11 +364,13 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 23.1
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/metastreams/metastreams-2026-12-08T231123.png
 security:
 - kind: authentication
   name: Metastreams Authentication

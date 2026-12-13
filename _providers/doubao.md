@@ -12,20 +12,22 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: false
     markdown_negotiation: true
     mcp_server: false
@@ -33,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.8
-  scored_at: '2026-11-28'
+  score: 40.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -80,7 +83,11 @@ apis:
   description: The Chat Completions API from ByteDance Doubao — 1 operation(s) for chat completions.
   name: ByteDance Doubao Chat Completions API
   slug: doubao-chat-completions-api
-artifact_total: 20
+artifact_total: 25
+asyncapis:
+- description: ''
+  name: Doubao Webhooks
+  slug: doubao-webhooks
 collections:
 - collection_type: open
   name: Volcano Engine Ark API (Doubao) Batch API
@@ -101,6 +108,82 @@ collections:
   name: Volcano Engine Ark API (Doubao)
   slug: open-doubao
 common:
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://developer.volcengine.com/
+- group: design
+  href: https://artifacts.apis.io/doubao/rules/doubao-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/doubao-rules.yml
+- group: design
+  href: https://artifacts.apis.io/doubao/json-ld/doubao-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/doubao-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/doubao/vocabulary/doubao-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/doubao-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/doubao/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/doubao/asyncapi/doubao-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/doubao-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/doubao/data-model/doubao-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/doubao-data-model.yml
+- group: auth
+  href: https://artifacts.apis.io/doubao/security/doubao-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/doubao-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/doubao/conformance/doubao-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/doubao-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/doubao/llms/doubao-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/doubao-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/doubao/well-known/doubao-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/doubao-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/doubao/hosts/doubao-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/doubao-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/doubao/integrations/doubao-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/doubao-integration-edges.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.volcengine.com/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://docs.volcengine.com/docs/privacy-computing-platform?lang=zh
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.volcengine.com/docs/ark/quick-start?lang=zh
 - group: company
   title: ''
   type: Blog
@@ -168,6 +251,18 @@ finops:
   slug: doubao-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/doubao.png
+json_schemas:
+- name: ChatCompletionRequest
+  property_count: 7
+  slug: doubao-chat-completion-request
+- name: ChatCompletionResponse
+  property_count: 6
+  slug: doubao-chat-completion-response
+jsonld:
+- class_count: 3
+  name: Doubao Context
+  property_count: 16
+  slug: doubao-context
 layout: provider
 modified: '2026-10-06'
 name: ByteDance Doubao
@@ -176,15 +271,15 @@ network: true
 overview: 'ByteDance Doubao publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Batch API, Embeddings API, Images API, and 3 more. Tagged areas include Artificial Intelligence, LLM, Inference, ByteDance, and Multi-Modal.
 
 
-  The ByteDance Doubao catalog on APIs.io includes 1 Spectral governance ruleset.
+  The ByteDance Doubao catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  ByteDance Doubao''s developer surface includes engineering blog, authentication, documentation, and 9 more developer resources.'
+  ByteDance Doubao''s developer surface includes getting-started guide, engineering blog, authentication, documentation, and 24 more developer resources.'
 plans:
 - name: ByteDance Doubao Plans Pricing
   plan_count: 2
   slug: doubao-plans-pricing
-random_paper: 10
+random_paper: 18
 rate_limits:
 - limit_count: 3
   name: ByteDance Doubao Rate Limits
@@ -203,15 +298,15 @@ rules:
     warn: 1
   slug: doubao-rules
 score:
-  band: thin
-  composite: 31.3
+  band: developing
+  composite: 41.1
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.22
+      contribution: 0.99
       facet: regulatory
       mean: 17.9
-      score: 16.4
+      score: 24.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -219,41 +314,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 32.27
+    base: 40.81
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 31.34
+    uncapped: 41.09
   coverage:
-    artifact_dirs: 16
-    catalog_earned: 46.5
+    artifact_dirs: 29
+    catalog_earned: 64.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 68.5
+    catalog_gap: 50.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 9.8
   facets:
     access_clarity: 12.8
-    contract_governance: 13.6
-    contract_quality: 52.4
-    developer_ergonomics: 31.0
+    contract_governance: 22.0
+    contract_quality: 66.9
+    developer_ergonomics: 36.6
     discoverability: 66.1
-    operational_transparency: 16.7
+    operational_transparency: 38.1
   previous_composite: 31.3
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 5
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 16.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 24.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -271,6 +369,10 @@ security:
   name: ByteDance Doubao Vulnerability Disclosure
   slug: doubao-vulnerability-disclosure
   summary_line: no policy recorded
+skill_count: 1
+skills:
+- name: doubao-video-task-management
+  slug: doubao-video-task-management
 slug: doubao
 tags:
 - Artificial Intelligence

@@ -21,6 +21,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -44,7 +46,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 28.4
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -263,7 +265,7 @@ overview: 'Children''s Hospital of Philadelphia publishes 1 API contract, indexe
 
 
   Children''s Hospital of Philadelphia''s developer surface includes authentication, developer portal, engineering blog, support, and 14 more developer resources.'
-random_paper: 19
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -295,7 +297,7 @@ scopes:
   summary_line: 6 scopes · authorizationCode/clientCredentials
 score:
   band: developing
-  composite: 39.3
+  composite: 40.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -304,9 +306,9 @@ score:
       mean: 12.1
       score: 25.0
       weight: 0.15
-    base: 37.38
+    base: 38.95
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 39.32
+    uncapped: 40.89
   coverage:
     artifact_dirs: 18
     catalog_earned: 58.0
@@ -314,19 +316,19 @@ score:
     catalog_gap: 57.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.6
   facets:
     access_clarity: 8.5
     contract_governance: 27.3
-    contract_quality: 66.2
-    developer_ergonomics: 47.6
+    contract_quality: 69.6
+    developer_ergonomics: 51.2
     discoverability: 57.1
     operational_transparency: 4.8
   previous_composite: 39.3
   provenance:
     agentic_access: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 4
@@ -336,8 +338,8 @@ score:
     regime: Health
     regime_id: health
     score: 25.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -1,0 +1,158 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    cli: na
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    oss_agent_tooling: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 0.0
+  scored_at: '2026-12-12'
+api_count: 1
+apis:
+- description: Delonia provides various digital solutions; the developer portal is at the main website but no machine‑readable API contract was found.
+  name: Delonia API
+  slug: delonia-api
+artifact_total: 2
+common:
+- group: other
+  href: https://artifacts.apis.io/delonia/hosts/delonia-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/delonia-hosts.yml
+- group: auth
+  href: https://artifacts.apis.io/delonia/security/delonia-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/delonia-domain-security.yml
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://www.delonia.com/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://www.delonia.com/
+- group: operate
+  title: ''
+  type: Support
+  url: https://www.delonia.com/contacto
+coverage:
+  checked: '2026-11-30'
+  detail: No OpenAPI, AsyncAPI, GraphQL, or other contract was discovered on the provider's documented sites.
+  evidence:
+  - status: 0
+    url: https://api.delonia.com/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-11-30'
+description: Delonia Software is a Spanish‑based IT solutions provider offering consulting, digital process automation, cybersecurity, quality improvement, and sector‑specific platforms for infrastructure, health, insurance, telecom, and human resources. Founded in 2020, the company delivers end‑to‑end services from strategy and innovation to implementation, supporting clients across Europe and Latin America with tailored technology stacks and managed services.
+layout: provider
+modified: '2026-11-30'
+name: Delonia Software
+nav: Providers
+network: true
+overview: 'Delonia Software is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, IT Solutions, Consulting, Cybersecurity, and Digital Transformation.
+
+
+  Delonia Software''s developer surface includes documentation, support, and 3 more developer resources.'
+random_paper: 4
+score:
+  band: minimal
+  composite: 7.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 10.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 7.76
+  coverage:
+    artifact_dirs: 7
+    catalog_earned: 30.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 85.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: -0.1
+  facets:
+    access_clarity: 0.0
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 23.3
+    discoverability: 53.6
+    operational_transparency: 0.0
+  jurisdiction:
+    basis: provider tags (build_countries.py / build_regions.py)
+    countries:
+    - spain
+    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+  previous_composite: 7.9
+  provenance:
+    mcp: unknown
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 0.0
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Delonia Software Domain Security
+  slug: delonia-domain-security
+  summary_line: TLSv1.3 · DMARC
+slug: delonia
+tags:
+- Company
+- IT Solutions
+- Consulting
+- Cybersecurity
+- Digital Transformation
+website: https://www.delonia.com/
+---

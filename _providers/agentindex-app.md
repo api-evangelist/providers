@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 12.9
-  scored_at: '2026-11-28'
+  score: 11.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -155,6 +157,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/agentindex-app-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://agentindex.app/.well-known/agent-skills/index.json
 created: '2026-11-01'
 description: AgentIndex is a curated directory of over 3,000 open-source AI agents, MCP servers, and agent frameworks. Updated daily, it provides reviews, selection guides, and detailed listings to help users discover and compare AI tools across categories. The platform also offers insights into MCP server implementations and community-driven rankings, serving developers, researchers, and enterprises seeking the best AI solutions in 2026.
 image: https://agentindex.app/en/opengraph-image?d8eaa465c6d634ef
@@ -173,8 +179,8 @@ overview: 'AgentIndex is listed with 1 API on the [APIs.io](https://apis.io/) ne
   The AgentIndex catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  AgentIndex''s developer surface includes documentation, API reference, and 19 more developer resources.'
-random_paper: 25
+  AgentIndex''s developer surface includes documentation, API reference, and 20 more developer resources.'
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 49
@@ -190,7 +196,7 @@ rules:
   slug: agentindex-app-rules
 score:
   band: emerging
-  composite: 21.2
+  composite: 21.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -199,22 +205,22 @@ score:
       mean: 15.1
       score: 11.8
       weight: 0.15
-    base: 21.68
+    base: 21.58
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 21.19
+    uncapped: 21.09
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 31.9
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 23.1
+    developer_ergonomics: 22.6
     discoverability: 85.0
     operational_transparency: 0.0
   needs_work:
@@ -235,13 +241,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 11.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/agentindex-app/agentindex-app-2026-12-08T091723.png
 security:
 - kind: domain-security
   name: AgentIndex Domain Security

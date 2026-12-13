@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.9
-  scored_at: '2026-11-28'
+  score: 34.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 22
   human_in_the_loop: 0
@@ -274,6 +276,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/openzeppelin-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/openzeppelin/openzeppelin-skills
 created: '2026-06-13'
 description: OpenZeppelin is a Web3 security platform providing tools for secure smart contract development, deployment, monitoring, and automation. The platform includes OpenZeppelin Contracts (battle-tested Solidity libraries), Defender (a developer security platform for auditing, deploying, and operating blockchain applications), the open-source OpenZeppelin Relayer for transaction relay infrastructure across EVM, Solana, and Stellar networks, and OpenZeppelin Monitor for real-time on-chain activity detection and alerting. Defender is sunsetting on July 1, 2026, with users migrating to the open-source Relayer and Monitor projects.
 examples:
@@ -321,12 +327,12 @@ overview: 'OpenZeppelin publishes 1 API contract, indexed on the [APIs.io](https
   The OpenZeppelin catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  OpenZeppelin''s developer surface includes authentication, documentation, GitHub presence, engineering blog, product news, status page, signup flow, and 28 more developer resources.'
+  OpenZeppelin''s developer surface includes authentication, documentation, GitHub presence, engineering blog, product news, status page, signup flow, and 29 more developer resources.'
 plans:
 - name: Plans
   plan_count: 4
   slug: plans
-random_paper: 5
+random_paper: 17
 rate_limits:
 - limit_count: 5
   name: Rate Limits
@@ -345,7 +351,7 @@ rules:
   slug: openzeppelin-jsonschema-spectral-rules
 score:
   band: strong
-  composite: 56.3
+  composite: 57.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -355,7 +361,7 @@ score:
       score: 29.4
       weight: 0.15
     - against: base
-      contribution: 5.01
+      contribution: 4.91
       facet: open_source
       score: 100.0
       weight: 0.1
@@ -365,9 +371,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 49.85
+    base: 50.85
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.31
+    uncapped: 57.21
   coverage:
     artifact_dirs: 29
     catalog_earned: 49.3
@@ -375,12 +381,12 @@ score:
     catalog_gap: 65.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.9
   facets:
     access_clarity: 59.6
     contract_governance: 9.8
     contract_quality: 60.1
-    developer_ergonomics: 52.4
+    developer_ergonomics: 57.4
     discoverability: 66.1
     operational_transparency: 35.7
   open_source:
@@ -400,8 +406,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

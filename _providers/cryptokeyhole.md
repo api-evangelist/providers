@@ -23,6 +23,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 38.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -81,8 +83,13 @@ apis:
   description: Data behind the free calculators
   name: CryptoKeyhole Tools API
   slug: cryptokeyhole-tools-api
-artifact_total: 18
+artifact_total: 17
 common:
+- group: other
+  href: https://artifacts.apis.io/cryptokeyhole/capabilities/cryptokeyhole-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/cryptokeyhole-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/cryptokeyhole/agentic-access/cryptokeyhole-agentic-access.yml
   title: ''
@@ -249,12 +256,12 @@ overview: 'CryptoKeyhole publishes 1 API contract, indexed on the [APIs.io](http
   The CryptoKeyhole catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  CryptoKeyhole''s developer surface includes authentication, pricing, support, documentation, and 24 more developer resources.'
+  CryptoKeyhole''s developer surface includes authentication, pricing, support, documentation, and 25 more developer resources.'
 plans:
 - name: CryptoKeyhole Plans Pricing
   plan_count: 7
   slug: cryptokeyhole-plans-pricing
-random_paper: 22
+random_paper: 26
 rate_limits:
 - limit_count: 4
   name: CryptoKeyhole Rate Limits
@@ -272,21 +279,16 @@ rules:
     info: 3
     warn: 8
   slug: cryptokeyhole-rules
-scopes:
-- name: CryptoKeyhole Scopes
-  scope_count: 0
-  slug: cryptokeyhole-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 51.4
+  composite: 51.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.99
+      contribution: 0.53
       facet: regulatory
       mean: 15.1
-      score: 28.4
+      score: 18.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -294,22 +296,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 50.07
+    base: 51.5
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.36
+    uncapped: 51.32
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 36
     catalog_earned: 86.8
     catalog_earned_first_party: 24.0
     catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.6
   facets:
     access_clarity: 63.8
     contract_governance: 22.0
-    contract_quality: 70.4
-    developer_ergonomics: 26.2
+    contract_quality: 76.6
+    developer_ergonomics: 25.6
     discoverability: 75.0
     operational_transparency: 33.3
   needs_work:
@@ -318,14 +320,14 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 51.4
+  previous_composite: 52.9
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 100.0
       total: 5
     mcp: first-party
   regulatory:
@@ -333,9 +335,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 18.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

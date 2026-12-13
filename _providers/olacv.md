@@ -20,6 +20,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -43,7 +45,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 41.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: The Ola CV API provides RESTful endpoints for managing contacts, domains, DNS zones, and billing. Documentation is at https://docs.ola.cv/.
@@ -222,7 +224,7 @@ plans:
 - name: Ola CV Plans Pricing
   plan_count: 8
   slug: olacv-plans-pricing
-random_paper: 13
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 88
@@ -238,7 +240,7 @@ rules:
   slug: olacv-rules
 score:
   band: thin
-  composite: 35.7
+  composite: 35.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -247,9 +249,9 @@ score:
       mean: 18.4
       score: 10.8
       weight: 0.15
-    base: 36.82
+    base: 36.62
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.68
+    uncapped: 35.48
   coverage:
     artifact_dirs: 21
     catalog_earned: 69.8
@@ -257,12 +259,12 @@ score:
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 44.7
     contract_governance: 22.0
     contract_quality: 34.2
-    developer_ergonomics: 40.5
+    developer_ergonomics: 39.5
     discoverability: 76.7
     operational_transparency: 7.1
   needs_work:
@@ -286,8 +288,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -31,6 +31,11 @@ apis:
   slug: epossystemretail-co-uk-mcp-api
 artifact_total: 9
 common:
+- group: other
+  href: https://artifacts.apis.io/epossystemretail-co-uk/capabilities/epossystemretail-co-uk-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/epossystemretail-co-uk-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/epossystemretail-co-uk/agentic-access/epossystemretail-co-uk-agentic-access.yml
   title: ''
@@ -145,8 +150,8 @@ overview: 'EPOS System for Retail publishes 1 API contract, indexed on the [APIs
   The EPOS System for Retail catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  EPOS System for Retail''s developer surface includes authentication and 19 more developer resources.'
-random_paper: 19
+  EPOS System for Retail''s developer surface includes authentication and 20 more developer resources.'
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 89

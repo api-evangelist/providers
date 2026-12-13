@@ -16,6 +16,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -30,6 +31,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -39,7 +41,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: University names, countries and domains
@@ -64,7 +66,7 @@ name: Universities List
 nav: Providers
 network: true
 overview: Universities List is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Open Data and Public APIs.
-random_paper: 17
+random_paper: 19
 score:
   band: minimal
   composite: 4.5
@@ -76,9 +78,9 @@ score:
       mean: 13.3
       score: 0.0
       weight: 0.15
-    base: 6.54
+    base: 6.5
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 4.55
+    uncapped: 4.51
   coverage:
     artifact_dirs: 2
     catalog_earned: 22.0
@@ -91,7 +93,7 @@ score:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 9.5
+    developer_ergonomics: 9.3
     discoverability: 46.4
     operational_transparency: 0.0
   needs_work:
@@ -108,8 +110,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 0.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

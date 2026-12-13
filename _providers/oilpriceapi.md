@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.9
-  scored_at: '2026-11-28'
+  score: 32.7
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://api.oilpriceapi.com
@@ -166,6 +168,11 @@ apis:
   slug: oilpriceapi-well-production-api
 artifact_total: 29
 common:
+- group: other
+  href: https://artifacts.apis.io/oilpriceapi/capabilities/oilpriceapi-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/oilpriceapi-capability-edges.yml
 - group: commercial
   title: ''
   type: TermsOfService
@@ -319,6 +326,10 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.oilpriceapi.com/privacy
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/oilpriceapi/mcp-server
 created: '2026-11-09'
 description: Oil Price API provides source‑timestamped crude oil, WTI, Brent, natural gas and fuel price data via a simple REST API. Developers can obtain free API keys without a credit card and access versioned, HTTPS‑secured endpoints for energy market data, including marine fuel prices, drilling intelligence, well permits and rig counts. The service targets developers, analysts and operations teams needing reliable, up‑to‑date commodity pricing.
 image: https://www.oilpriceapi.com/api/og
@@ -330,19 +341,19 @@ network: true
 overview: 'Oil Price API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Account API, API Key Management API, Commodities API, and 20 more. Tagged areas include Energy, Data, Commodities, and Oil.
 
 
-  Oil Price API''s developer surface includes authentication, support, sandbox, changelog, documentation, pricing, signup flow, and 27 more developer resources.'
+  Oil Price API''s developer surface includes authentication, support, sandbox, changelog, documentation, pricing, signup flow, and 29 more developer resources.'
 plans:
 - name: Oil Price API Plans Pricing
   plan_count: 6
   slug: oilpriceapi-plans-pricing
-random_paper: 25
+random_paper: 21
 rate_limits:
 - limit_count: 11
   name: Oil Price API Rate Limits
   slug: oilpriceapi-rate-limits
 score:
   band: strong
-  composite: 58.9
+  composite: 58.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -357,22 +368,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 58.48
+    base: 58.2
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.87
+    uncapped: 58.59
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 56.0
     catalog_earned_first_party: 24.0
     catalog_gap: 59.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 74.5
     contract_governance: 0.0
     contract_quality: 55.7
-    developer_ergonomics: 58.8
+    developer_ergonomics: 57.4
     discoverability: 76.8
     operational_transparency: 78.6
   needs_work:
@@ -396,8 +407,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 20.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

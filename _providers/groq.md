@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.9
-  scored_at: '2026-11-28'
+  score: 26.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -50,7 +52,7 @@ agentic_access:
   operation_count: 23
   slug: groq-agentic-access
   summary_line: 23 operations · 14 acting
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://api.groq.com/openai/v1
   baseurl_source: declared
@@ -73,12 +75,12 @@ apis:
   description: The Batch API from Groq — 3 operation(s) for batch.
   name: Groq Batch API
   phrasing_intents:
-  - id: createBatch
-    intent: Submit a batch of requests
-    question: How do I send a large number of requests as one batch?
   - id: listBatches
     intent: List my organization's batch jobs
     question: Which batch jobs has my organization submitted?
+  - id: createBatch
+    intent: Submit a batch of requests
+    question: How do I send a large number of requests as one batch?
   - id: retrieveBatch
     intent: Get a batch job's status
     question: Has my batch finished processing?
@@ -146,12 +148,12 @@ apis:
   - id: listModels
     intent: List available models
     question: Which models can I call through the Groq API?
-  - id: retrieveModel
-    intent: Get details about a model
-    question: How do I see the details of one model?
   - id: deleteModel
     intent: Delete a model
     question: Can I delete a model I uploaded?
+  - id: retrieveModel
+    intent: Get details about a model
+    question: How do I see the details of one model?
   phrasing_ops: 3
   slug: groq-models-api
 - baseURL: https://api.groq.com/openai/v1
@@ -174,9 +176,9 @@ apis:
     question: How do I get a model to answer a question I give it?
   phrasing_ops: 1
   slug: groq-responses-api
-- baseURL: https://api.groq.com/openai/v1
+- baseURL: https://api.groq.com
   baseurl_source: declared
-  description: The Chat Completions API from Groq — 1 operation(s) for chat completions.
+  description: The Chat Completions API from Groq, for chat completions.
   name: Groq Chat Completions API
   phrasing_intents:
   - id: createChatCompletion
@@ -184,7 +186,7 @@ apis:
     question: How do I get a model response to a chat conversation?
   phrasing_ops: 1
   slug: groq-chat-completions-api
-artifact_total: 29
+artifact_total: 59
 asyncapis:
 - description: AsyncAPI 2.6 description of Groq's **chat completion streaming** surface. Groq does not publish a WebSocket API. The only asynchronous / event-style transport documented at https://console.groq.com/do
   name: Groq Chat Completions Streaming (HTTP + SSE)
@@ -221,6 +223,135 @@ collections:
   name: GroqCloud API
   slug: open-groq
 common:
+- group: design
+  href: https://artifacts.apis.io/groq/rules/groq-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/groq-rules.yml
+- group: design
+  href: https://artifacts.apis.io/groq/rules/groq-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/groq-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/groq/json-ld/groq-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/groq-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/groq/vocabulary/groq-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/groq-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/groq/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/groq/data-model/groq-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/groq-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/groq/changelog/groq-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/groq-changelog.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://groq.com/security
+- group: design
+  href: https://artifacts.apis.io/groq/conformance/groq-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/groq-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/groq/overlays/groq-audio-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/groq-audio-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/groq/llms/groq-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/groq-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/groq/well-known/groq-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/groq-security.txt
+- group: agent
+  href: https://artifacts.apis.io/groq/well-known/groq-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/groq-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/groq/hosts/groq-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/groq-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/groq/integrations/groq-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/groq-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/groq/vendors/groq-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/groq-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/groq/packages/groq-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/groq-packages.yml
+- group: build
+  href: https://artifacts.apis.io/groq/packages/groq-packages.yml
+  title: ''
+  type: Packages
+  url: packages/groq-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://groq.com/terms-of-use
+- group: auth
+  title: ''
+  type: Security
+  url: https://groq.com/security
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://console.groq.com/playground
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://groq.com/privacy-policy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://groq.com/newsroom/groq-raises-usd650m-to-scale-its-ai-inference-cloud-business
+- group: start
+  title: ''
+  type: Login
+  url: https://console.groq.com/login
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://console.groq.com/docs/changelog
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://console.groq.com/docs/api-reference
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://console.groq.com/docs/production-readiness/security-onboarding
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://api.groq.com\
 - group: other
   href: https://artifacts.apis.io/groq/capabilities/groq-capability-edges.yml
   title: ''
@@ -287,7 +418,7 @@ common:
   type: Blog
   url: https://groq.com/blog
 created: '2026-05-08'
-description: Groq builds custom Language Processing Unit (LPU) silicon optimized for low-latency LLM inference. The GroqCloud API serves popular open models (Llama, GPT OSS, Whisper, Orpheus) at industry-leading tokens-per-second with an OpenAI-compatible interface.
+description: Groq builds custom Language Processing Unit (LPU) silicon optimized for low‑latency large‑language‑model inference, offering a fast, secure, and reliable AI inference cloud. The GroqCloud API provides OpenAI‑compatible endpoints for popular open models such as Llama, GPT‑OSS, Whisper, and Orpheus, delivering industry‑leading token‑per‑second throughput. Designed for production workloads, Groq’s platform emphasizes security (SOC 2 Type II compliance), high availability across multiple data centers, and flexible consumption options from bare‑metal to model‑as‑a‑service, enabling developers to integrate high‑performance AI capabilities into their applications.
 finops:
 - has_sources: true
   method: generated
@@ -297,23 +428,107 @@ finops:
   slug: groq-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/groq.png
+json_schemas:
+- name: Batch
+  property_count: 20
+  slug: groq-batch
+- name: CreateChatCompletionRequest
+  property_count: 35
+  slug: groq-create-chat-completion-request
+- name: CreateChatCompletionResponse
+  property_count: 11
+  slug: groq-create-chat-completion-response
+- name: CreateEmbeddingRequest
+  property_count: 4
+  slug: groq-create-embedding-request
+- name: CreateEmbeddingResponse
+  property_count: 4
+  slug: groq-create-embedding-response
+- name: CreateFileRequest
+  property_count: 2
+  slug: groq-create-file-request
+- name: CreateFineTuningRequest
+  property_count: 4
+  slug: groq-create-fine-tuning-request
+- name: CreateResponseRequest
+  property_count: 17
+  slug: groq-create-response-request
+- name: CreateResponseResponse
+  property_count: 27
+  slug: groq-create-response-response
+- name: CreateSpeechRequest
+  property_count: 6
+  slug: groq-create-speech-request
+- name: CreateTranscriptionRequest
+  property_count: 8
+  slug: groq-create-transcription-request
+- name: CreateTranscriptionResponseJson
+  property_count: 1
+  slug: groq-create-transcription-response-json
+- name: CreateTranslationRequest
+  property_count: 6
+  slug: groq-create-translation-request
+- name: CreateTranslationResponseJson
+  property_count: 1
+  slug: groq-create-translation-response-json
+- name: DeleteFileResponse
+  property_count: 3
+  slug: groq-delete-file-response
+- name: DeleteFineTuningResponse
+  property_count: 3
+  slug: groq-delete-fine-tuning-response
+- name: DeleteModelResponse
+  property_count: 3
+  slug: groq-delete-model-response
+- name: File
+  property_count: 6
+  slug: groq-file
+- name: ListBatchesResponse
+  property_count: 2
+  slug: groq-list-batches-response
+- name: ListFilesResponse
+  property_count: 2
+  slug: groq-list-files-response
+- name: ListFineTuningsResponse
+  property_count: 2
+  slug: groq-list-fine-tunings-response
+- name: ListModelsResponse
+  property_count: 2
+  slug: groq-list-models-response
+- name: Model
+  property_count: 4
+  slug: groq-model
+- name: ReadFineTuningResponse
+  property_count: 3
+  slug: groq-read-fine-tuning-response
+- name: RerankingRequest
+  property_count: 4
+  slug: groq-reranking-request
+- name: RerankingResponse
+  property_count: 1
+  slug: groq-reranking-response
+jsonld:
+- class_count: 91
+  name: Groq Context
+  property_count: 199
+  slug: groq-context
 layout: provider
 modified: '2026-05-29'
 name: Groq
 nav: Providers
 network: true
-overview: 'Groq publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Audio API, Batch API, Embeddings API, and 6 more. Tagged areas include Artificial Intelligence, LLM, Inference, LPU, and Low Latency.
+overview: 'Groq publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Audio API, Batch API, Embeddings API, and 6 more. Tagged areas include Artificial Intelligence, LLM, Inference, LPU, and Low Latency.
 
 
-  The Groq catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Groq catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Groq''s developer surface includes authentication, documentation, engineering blog, and 11 more developer resources.'
+  Groq''s developer surface includes changelog, sandbox, API reference, getting-started guide, authentication, documentation, engineering blog, and 35 more developer resources.'
 plans:
 - name: Groq Plans Pricing
   plan_count: 4
   slug: groq-plans-pricing
-random_paper: 25
+random_paper: 21
 rate_limits:
 - limit_count: 6
   name: Groq Rate Limits
@@ -331,16 +546,28 @@ rules:
     info: 0
     warn: 7
   slug: groq-asyncapi-spectral-rules
+- authorship: generated
+  effective_rule_count: 102
+  extends:
+  - spectral:oas
+  name: Groq API Rules
+  rule_count: 61
+  severity_counts:
+    error: 52
+    hint: 0
+    info: 2
+    warn: 7
+  slug: groq-rules
 score:
-  band: thin
-  composite: 32.7
+  band: strong
+  composite: 58.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.87
+      contribution: 2.64
       facet: regulatory
       mean: 15.1
-      score: 20.9
+      score: 32.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -348,41 +575,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 32.5
+    base: 56.11
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.66
+    uncapped: 58.04
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 46.8
+    artifact_dirs: 33
+    catalog_earned: 68.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 68.3
+    catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 25.3
   facets:
-    access_clarity: 12.8
-    contract_governance: 11.4
-    contract_quality: 51.9
-    developer_ergonomics: 31.0
-    discoverability: 66.1
-    operational_transparency: 21.4
+    access_clarity: 46.8
+    contract_governance: 22.0
+    contract_quality: 72.9
+    developer_ergonomics: 66.9
+    discoverability: 78.6
+    operational_transparency: 35.7
   previous_composite: 32.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 100.0
       total: 9
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 32.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -404,6 +634,12 @@ security:
   name: Groq Trust Center
   slug: groq-trust-center
   summary_line: SOC 2, HIPAA, GDPR
+skill_count: 2
+skills:
+- name: groq-audio-transcribe-translate
+  slug: groq-audio-transcribe-translate
+- name: groq-fine-tuning-create-and-retrieve
+  slug: groq-fine-tuning-create-and-retrieve
 slug: groq
 tags:
 - Artificial Intelligence

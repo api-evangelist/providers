@@ -15,10 +15,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: platform
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -33,7 +34,8 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
-    pagination_ratio: na
+    oss_agent_tooling: na
+    pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.4
-  scored_at: '2026-11-28'
+  score: 46.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -69,7 +71,7 @@ apis:
   description: Read device property (quota) values and send device function commands
   name: EcoFlow Quota API
   slug: ecoflow-quota-api
-artifact_total: 14
+artifact_total: 22
 asyncapis:
 - description: 'Real-time streaming and command channel for the EcoFlow IoT Open Platform. After obtaining a certificate from the HTTP `getMqttCertification` endpoint, a developer connects to the EcoFlow MQTT broker '
   name: EcoFlow IoT Open Platform MQTT API
@@ -85,6 +87,54 @@ collections:
   name: EcoFlow IoT Open Platform Devices Quota API
   slug: open-ecoflow-quota-api
 common:
+- group: design
+  href: https://artifacts.apis.io/ecoflow/rules/ecoflow-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/ecoflow-rules.yml
+- group: design
+  href: https://artifacts.apis.io/ecoflow/json-ld/ecoflow-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/ecoflow-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/ecoflow/vocabulary/ecoflow-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/ecoflow-vocabulary.yml
+- group: operate
+  href: https://artifacts.apis.io/ecoflow/lifecycle/ecoflow-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/ecoflow-lifecycle.yml
+- group: agent
+  href: https://artifacts.apis.io/ecoflow/well-known/ecoflow-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/ecoflow-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/ecoflow/hosts/ecoflow-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/ecoflow-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/ecoflow/integrations/ecoflow-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/ecoflow-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/ecoflow/vendors/ecoflow-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/ecoflow-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://us.ecoflow.com:443/pages/terms-of-use
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://us.ecoflow.com:443/pages/privacy-policy
 - group: other
   href: https://artifacts.apis.io/ecoflow/overlays/ecoflow-iot-overlay.yaml
   title: ''
@@ -174,9 +224,41 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+coverage:
+  checked: '2026-12-09'
+  detail: Developer portal pages return HTML shells with no machine-readable specs, preventing contract extraction.
+  evidence:
+  - status: 200
+    url: https://developer.ecoflow.com/asyncapi.yaml
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-07-17'
 description: EcoFlow is a portable power and home energy-storage company known for its Delta and River portable power stations, PowerStream balcony micro-inverter, Power Kits, smart generators, whole-home backup systems and solar panels. For developers it operates the EcoFlow IoT Open Platform (developer.ecoflow.com), an HTTP + MQTT API that lets applications discover the EcoFlow devices bound to a user account, read live device telemetry ("quota" property values such as battery state of charge, input/output watts, temperatures and switch states), send device function commands, and stream real-time updates over MQTT. Access is authenticated with an accessKey / secretKey pair from the developer console and an HMAC-SHA256 request signature. The platform serves both a global/US region (api.ecoflow.com) and a separate Europe region (api-e.ecoflow.com), reflecting EcoFlow's strict per-region account separation.
 image: https://cdn-fe.ecoflow.com/ef-open-platform/logo192.png
+json_schemas:
+- name: CertificationResponse
+  property_count: 3
+  slug: ecoflow-certification-response
+- name: CommandResponse
+  property_count: 2
+  slug: ecoflow-command-response
+- name: DeviceListResponse
+  property_count: 3
+  slug: ecoflow-device-list-response
+- name: GetQuotaRequest
+  property_count: 2
+  slug: ecoflow-get-quota-request
+- name: QuotaResponse
+  property_count: 3
+  slug: ecoflow-quota-response
+- name: SetQuotaRequest
+  property_count: 4
+  slug: ecoflow-set-quota-request
+jsonld:
+- class_count: 4
+  name: Ecoflow Context
+  property_count: 8
+  slug: ecoflow-context
 layout: provider
 modified: '2026-07-19'
 name: EcoFlow
@@ -185,10 +267,10 @@ network: true
 overview: 'EcoFlow publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Devices API, MQTT API, and Quota API. Tagged areas include Company, Technology, Energy, Energy Storage, and Portable Power.
 
 
-  The EcoFlow catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The EcoFlow catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  EcoFlow''s developer surface includes authentication, documentation, getting-started guide, support, engineering blog, and 14 more developer resources.'
+  EcoFlow''s developer surface includes authentication, documentation, getting-started guide, support, engineering blog, and 24 more developer resources.'
 random_paper: 23
 rules:
 - authorship: generated
@@ -205,14 +287,14 @@ rules:
   slug: ecoflow-rules
 score:
   band: thin
-  composite: 26.5
+  composite: 35.5
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.63
+      contribution: 0.36
       facet: regulatory
       mean: 13.2
-      score: 9.0
+      score: 15.6
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -220,24 +302,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 27.87
+    base: 35.82
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.54
+    uncapped: 35.48
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 41.5
+    artifact_dirs: 29
+    catalog_earned: 56.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 73.5
+    catalog_gap: 58.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 9.0
   facets:
-    access_clarity: 0.0
-    contract_governance: 18.2
-    contract_quality: 60.6
-    developer_ergonomics: 16.1
+    access_clarity: 17.0
+    contract_governance: 22.0
+    contract_quality: 70.0
+    developer_ergonomics: 20.2
     discoverability: 73.2
-    operational_transparency: 0.0
+    operational_transparency: 7.1
   previous_composite: 26.5
   provenance:
     agentic_access: derived
@@ -248,16 +330,16 @@ score:
       marker_coverage: 0.0
       total: 3
     mcp: derived
-    skills: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 9.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 15.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -271,13 +353,15 @@ security:
   name: EcoFlow Domain Security
   slug: ecoflow-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
-skill_count: 3
+skill_count: 4
 skills:
-- name: Turn an EcoFlow device AC output on or off
+- name: turn-an-ecoflow-device-ac-output-on-or-off
   slug: ecoflow-control-ac-output
-- name: Read EcoFlow device status
+- name: list-devices
+  slug: ecoflow-list-devices
+- name: read-ecoflow-device-status
   slug: ecoflow-read-device-status
-- name: Stream EcoFlow device telemetry over MQTT
+- name: stream-ecoflow-device-telemetry-over-mqtt
   slug: ecoflow-stream-telemetry-mqtt
 slug: ecoflow
 tags:

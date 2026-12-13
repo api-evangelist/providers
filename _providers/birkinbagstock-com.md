@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 23.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -130,6 +132,11 @@ apis:
   slug: birkinbagstock-com-well-known-api
 artifact_total: 17
 common:
+- group: other
+  href: https://artifacts.apis.io/birkinbagstock-com/capabilities/birkinbagstock-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/birkinbagstock-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/birkinbagstock-com/agentic-access/birkinbagstock-com-agentic-access.yml
   title: ''
@@ -239,8 +246,8 @@ overview: 'birkinbagstock-com publishes 1 API contract, indexed on the [APIs.io]
   The birkinbagstock-com catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  birkinbagstock-com''s developer surface includes pricing, engineering blog, getting-started guide, API reference, and 16 more developer resources.'
-random_paper: 3
+  birkinbagstock-com''s developer surface includes pricing, engineering blog, getting-started guide, API reference, and 17 more developer resources.'
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 69
@@ -256,7 +263,7 @@ rules:
   slug: birkinbagstock-com-rules
 score:
   band: thin
-  composite: 33.6
+  composite: 32.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -265,22 +272,22 @@ score:
       mean: 15.1
       score: 12.7
       weight: 0.15
-    base: 33.95
+    base: 33.09
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 33.59
+    uncapped: 32.73
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 20
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.9
   facets:
     access_clarity: 34.0
     contract_governance: 18.2
     contract_quality: 44.4
-    developer_ergonomics: 31.0
+    developer_ergonomics: 26.7
     discoverability: 76.7
     operational_transparency: 0.0
   previous_composite: 33.6
@@ -299,13 +306,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 12.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
     reason: read_only
+screenshot: https://apis.io/screenshots/birkinbagstock-com/birkinbagstock-com-2026-12-08T194146.png
 security:
 - kind: domain-security
   name: birkinbagstock-com Domain Security

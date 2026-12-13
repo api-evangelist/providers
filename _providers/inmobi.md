@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 7.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 5
 apis:
 - description: Automates download of app inventory performance data for InMobi publishers. A single POST to /v3.0/reporting/publisher takes a reportRequest envelope of metrics (adRequests, adImpressions, clicks, ear
@@ -225,14 +227,14 @@ plans:
 - name: InMobi Plans Pricing
   plan_count: 2
   slug: inmobi-plans-pricing
-random_paper: 14
+random_paper: 22
 rate_limits:
 - limit_count: 4
   name: InMobi Rate Limits
   slug: inmobi-rate-limits
 score:
   band: developing
-  composite: 46.3
+  composite: 46.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -241,9 +243,9 @@ score:
       mean: 15.1
       score: 29.4
       weight: 0.15
-    base: 44.2
+    base: 43.9
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.35
+    uncapped: 46.05
   coverage:
     artifact_dirs: 23
     catalog_earned: 58.0
@@ -251,12 +253,12 @@ score:
     catalog_gap: 57.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 66.0
     contract_governance: 18.2
     contract_quality: 6.3
-    developer_ergonomics: 64.3
+    developer_ergonomics: 62.8
     discoverability: 69.6
     operational_transparency: 57.1
   jurisdiction:
@@ -281,8 +283,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

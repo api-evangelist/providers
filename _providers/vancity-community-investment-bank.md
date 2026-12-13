@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 1
 common:
@@ -117,7 +119,7 @@ overview: 'Vancity Community Investment Bank is profiled on the [APIs.io](https:
 
 
   Vancity Community Investment Bank''s developer surface includes engineering blog, support, pricing, and 11 more developer resources.'
-random_paper: 5
+random_paper: 23
 score:
   band: emerging
   composite: 13.8
@@ -129,9 +131,9 @@ score:
       mean: 20.4
       score: 6.3
       weight: 0.15
-    base: 15.9
+    base: 15.88
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 13.79
+    uncapped: 13.77
   coverage:
     artifact_dirs: 10
     catalog_earned: 27.0
@@ -144,7 +146,7 @@ score:
     access_clarity: 44.7
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 55.4
     operational_transparency: 0.0
   jurisdiction:
@@ -162,8 +164,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 6.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: deployed
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -53,7 +55,7 @@ agentic_access:
   operation_count: 52
   slug: podcastindex-agentic-access
   summary_line: 52 operations · 4 acting
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://api.podcastindex.org/api/1.0
   baseurl_source: declared
@@ -111,7 +113,7 @@ apis:
   description: The podcast's "Value for Value" information
   name: PodcastIndex Value API
   slug: podcastindex-value-api
-artifact_total: 30
+artifact_total: 33
 collections:
 - collection_type: open
   name: PodcastIndex.org Add API
@@ -150,6 +152,70 @@ collections:
   name: PodcastIndex.org API
   slug: open-podcastindex
 common:
+- group: design
+  href: https://artifacts.apis.io/podcastindex/rules/podcastindex-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/podcastindex-rules.yml
+- group: design
+  href: https://artifacts.apis.io/podcastindex/json-ld/podcastindex-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/podcastindex-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/podcastindex/vocabulary/podcastindex-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/podcastindex-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/podcastindex/data-model/podcastindex-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/podcastindex-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/podcastindex/errors/podcastindex-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/podcastindex-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/podcastindex/conformance/podcastindex-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/podcastindex-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/podcastindex/overlays/podcastindex-apple-replacement-api-certification-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/podcastindex-apple-replacement-api-certification-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/podcastindex/well-known/podcastindex-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/podcastindex-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/podcastindex/hosts/podcastindex-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/podcastindex-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/podcastindex/vendors/podcastindex-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/podcastindex-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/podcastindex/packages/podcastindex-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/podcastindex-packages.yml
+- group: build
+  href: https://artifacts.apis.io/podcastindex/packages/podcastindex-packages.yml
+  title: ''
+  type: Packages
+  url: packages/podcastindex-packages.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://api.podcastindex.org/signup
 - group: commercial
   href: https://artifacts.apis.io/podcastindex/plans/podcastindex-plans-pricing.yml
   title: ''
@@ -232,7 +298,7 @@ common:
   type: DataLicense
   url: data-license/podcastindex-data-license.yml
 created: '2025-05-02'
-description: The Podcast Index (Podcast Index LLC) is a software developer focused partnership that provides tools and data to anyone who aspires to create new and exciting Podcast experiences without the heavy lifting of indexing, aggregation and data management.
+description: Podcast Index is an open, independent platform that preserves, protects, and extends the podcasting ecosystem. It offers a comprehensive, freely accessible database of podcast feeds, episodes, and metadata, enabling developers to build innovative podcast applications without the burden of indexing or data management. The service provides APIs for searching, retrieving, adding, and analyzing podcasts, supporting both open‑source and commercial use cases.
 finops:
 - has_sources: false
   method: generated
@@ -242,53 +308,65 @@ finops:
   slug: podcastindex-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/podcastindex.png
+json_schemas:
+- name: podcasts_batch_byguid
+  property_count: 0
+  slug: podcastindex-podcasts-batch-byguid
+- name: value_batch_byepisodeguid
+  property_count: 0
+  slug: podcastindex-value-batch-byepisodeguid
+jsonld:
+- class_count: 47
+  name: Podcastindex Context
+  property_count: 146
+  slug: podcastindex-context
 layout: provider
 modified: '2026-10-06'
 name: PodcastIndex
 nav: Providers
 network: true
-overview: 'PodcastIndex publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Add API, Apple Replacement API, Categories API, and 8 more. Tagged areas include Podcasts, Podcast Index, Discovery, and Open Data.
+overview: 'PodcastIndex publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Add API, Apple Replacement API, Categories API, and 8 more. Tagged areas include Podcasts, Podcast Index, Discovery, and Open Data.
 
 
-  The PodcastIndex catalog on APIs.io includes 1 Spectral governance ruleset.
+  The PodcastIndex catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  PodcastIndex''s developer surface includes engineering blog, authentication, documentation, and 15 more developer resources.'
+  PodcastIndex''s developer surface includes signup flow, engineering blog, authentication, documentation, and 27 more developer resources.'
 plans:
 - name: PodcastIndex Plans Pricing
   plan_count: 3
   slug: podcastindex-plans-pricing
-random_paper: 12
+random_paper: 26
 rate_limits:
 - limit_count: 5
   name: PodcastIndex Rate Limits
   slug: podcastindex-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 100
+  effective_rule_count: 99
   extends:
   - spectral:oas
   name: PodcastIndex API Rules
-  rule_count: 59
+  rule_count: 58
   severity_counts:
     error: 49
     hint: 0
-    info: 3
-    warn: 7
+    info: 1
+    warn: 8
   slug: podcastindex-rules
 score:
   band: thin
-  composite: 29.8
+  composite: 37.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.53
+      contribution: 0.21
       facet: regulatory
       mean: 13.3
-      score: 9.8
+      score: 14.7
       weight: 0.15
     - against: base
-      contribution: -3.45
+      contribution: -4.27
       facet: open_source
       score: 0.0
       weight: 0.1
@@ -298,22 +376,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 34.5
+    base: 42.69
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.82
+    uncapped: 37.92
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 42.5
+    artifact_dirs: 32
+    catalog_earned: 60.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 72.5
+    catalog_gap: 54.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 8.1
   facets:
-    access_clarity: 23.4
-    contract_governance: 13.6
-    contract_quality: 64.7
-    developer_ergonomics: 23.8
+    access_clarity: 34.0
+    contract_governance: 22.0
+    contract_quality: 79.8
+    developer_ergonomics: 30.2
     discoverability: 57.1
     operational_transparency: 11.9
   open_source:
@@ -322,20 +400,22 @@ score:
   previous_composite: 29.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 100.0
       total: 11
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 9.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 14.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0

@@ -26,7 +26,7 @@ apis:
 - description: 'Batesio: the monthly US and GB search demand across the tools this product ships, read from monthly searches (September 2026), served as an agent-callable dataset.'
   name: Batesio API
   slug: batesio-api
-artifact_total: 11
+artifact_total: 10
 common:
 - group: agent
   href: https://artifacts.apis.io/batesio-com/agentic-access/batesio-com-agentic-access.yml
@@ -212,11 +212,6 @@ rules:
     info: 1
     warn: 1
   slug: batesio-com-rules
-scopes:
-- name: batesio-com Scopes
-  scope_count: 0
-  slug: batesio-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 screenshot: https://apis.io/screenshots/batesio-com/batesio-com-2026-11-03T121554.png
 security:
 - kind: authentication

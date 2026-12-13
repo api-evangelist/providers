@@ -1,23 +1,27 @@
 ---
 access_model:
   confidence: low
-  label: Freemium
-  onboarding: unknown
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Open access
+  onboarding: open
   pricing: freemium
-  public: false
+  public: true
   source:
   - plans
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.4
-  scored_at: '2026-11-28'
+  score: 16.5
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Free REST API for US spot crypto ETF data, providing flows, fund info, pricing and analytics.
@@ -157,6 +162,10 @@ common:
   title: ''
   type: Website
   url: https://cryptoetf.today/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://cryptoetf.today/.well-known/agent-skills/index.json
 created: '2026-11-04'
 description: CryptoETF provides market data and analytics on US spot crypto ETFs, offering daily inflows and outflows, fund holdings, and issuer breakdowns across 16 assets including Bitcoin, Ethereum, Solana, XRP, and more. It serves worldwide users with comprehensive financial data and insights.
 finops:
@@ -203,12 +212,12 @@ overview: 'CryptoETF publishes 1 API contract, indexed on the [APIs.io](https://
   The CryptoETF catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  CryptoETF''s developer surface includes support, pricing, changelog, engineering blog, documentation, API reference, and 17 more developer resources.'
+  CryptoETF''s developer surface includes support, pricing, changelog, engineering blog, documentation, API reference, and 18 more developer resources.'
 plans:
 - name: CryptoETF Plans Pricing
   plan_count: 4
   slug: cryptoetf-today-plans-pricing
-random_paper: 22
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 101
@@ -224,7 +233,7 @@ rules:
   slug: cryptoetf-today-rules
 score:
   band: developing
-  composite: 46.9
+  composite: 48.0
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -233,9 +242,9 @@ score:
       mean: 20.6
       score: 17.6
       weight: 0.15
-    base: 47.31
+    base: 48.45
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.86
+    uncapped: 48.0
   coverage:
     artifact_dirs: 23
     catalog_earned: 77.8
@@ -243,12 +252,12 @@ score:
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 1.1
   facets:
     access_clarity: 68.1
     contract_governance: 22.0
     contract_quality: 60.3
-    developer_ergonomics: 23.8
+    developer_ergonomics: 29.5
     discoverability: 75.0
     operational_transparency: 28.6
   needs_work:
@@ -257,7 +266,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 45.6
+  previous_composite: 46.9
   provenance:
     conformance: derived
     mcp: derived
@@ -267,8 +276,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 17.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.9
-  scored_at: '2026-11-28'
+  score: 40.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -294,7 +296,7 @@ apis:
     question: What are the full details of one transaction?
   phrasing_ops: 2
   slug: commonwealth-bank-transaction-api-api
-artifact_total: 67
+artifact_total: 95
 collections:
 - collection_type: open
   name: CommBank Accounts Accounts API API
@@ -339,6 +341,57 @@ collections:
   name: CommBank Accounts Accounts API Transaction API API
   slug: open-commonwealth-bank-transaction-api-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/commonwealth-bank/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://docs.commbank.com.au/
+- group: design
+  href: https://artifacts.apis.io/commonwealth-bank/rules/commonwealth-bank-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/commonwealth-bank-rules.yml
+- group: design
+  href: https://artifacts.apis.io/commonwealth-bank/json-ld/commonwealth-bank-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/commonwealth-bank-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/commonwealth-bank/vocabulary/commonwealth-bank-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/commonwealth-bank-vocabulary.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://api.commbank.com.au/public/cds-au/v1/discovery/status
+- group: other
+  href: https://artifacts.apis.io/commonwealth-bank/hosts/commonwealth-bank-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/commonwealth-bank-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/commonwealth-bank/integrations/commonwealth-bank-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/commonwealth-bank-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/commonwealth-bank/vendors/commonwealth-bank-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/commonwealth-bank-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.commbank.com.au/newsroom/features.html
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.commbank.com.au/about-us/our-company/management/emma-bunnell.html
 - group: other
   href: https://artifacts.apis.io/commonwealth-bank/capabilities/commonwealth-bank-capability-edges.yml
   title: ''
@@ -386,10 +439,6 @@ common:
   url: lifecycle/commonwealth-bank-lifecycle.yml
 - group: operate
   title: ''
-  type: StatusPage
-  url: https://www.commbank.com.au/developer/Documentation/specification/Discovery
-- group: operate
-  title: ''
   type: Deprecation
   url: https://consumerdatastandardsaustralia.github.io/standards/
 - group: design
@@ -412,35 +461,18 @@ common:
   type: X-MCPServerCandidate
   url: mcp/commonwealth-bank-mcp.yml
 - group: agent
-  href: https://artifacts.apis.io/commonwealth-bank/skills/_index.yml
-  title: ''
-  type: AgentSkill
-  url: skills/_index.yml
-- group: agent
   href: https://artifacts.apis.io/commonwealth-bank/llms/commonwealth-bank-llms.txt
   title: ''
   type: LLMsTxt
   url: llms/commonwealth-bank-llms.txt
 - group: start
   title: ''
-  type: DeveloperPortal
-  url: https://www.commbank.com.au/developer
-- group: start
-  title: ''
   type: Portal
   url: https://developer.api.commbank.com.au/
 - group: docs
   title: ''
-  type: Documentation
-  url: https://www.commbank.com.au/developer/documentation
-- group: docs
-  title: ''
   type: APIReference
   url: https://consumerdatastandardsaustralia.github.io/standards/
-- group: start
-  title: ''
-  type: GettingStarted
-  url: https://www.commbank.com.au/developer
 - group: other
   title: ''
   type: OpenBanking
@@ -518,6 +550,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/commonwealth-bank-data-license.yml
+coverage:
+  checked: '2026-12-08'
+  detail: OpenAPI endpoint https://api.commbank.com.au/openapi.json returns a 403 HTML page, and other spec URLs serve only HTML shells, so no parsable contract is available.
+  evidence:
+  - status: 403
+    url: https://api.commbank.com.au/openapi.json
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-05-05'
 description: Commonwealth Bank of Australia (CBA) is Australia's largest bank by market capitalization, a "Big Four" authorised deposit-taking institution (ADI) regulated by APRA and listed on the ASX (CBA), providing retail, business, and institutional banking. CBA serves millions of customers through NetBank online banking, the CommBank mobile app, CommBiz for business, and CommBank Yello loyalty. As a designated data holder under Australia's Consumer Data Right (CDR / Open Banking) regime, CommBank exposes a PUBLIC, unauthenticated Product Reference Data (PRD) API and a full set of consumer-AUTHORIZED CDR Banking endpoints (accounts, balances, transactions, direct debits, scheduled payments, payees, customer) conforming to the DSB Consumer Data Standards CDR Banking API v1.36.0. The bank publishes its own first-party Swagger 2.0 specifications for each of these families on its developer portal, and additionally documents a business API catalogue (Fast Payment / NPP credit transfer initiation,
   NameCheck, PayTo) and a hosted merchant Payment Gateway.
@@ -554,6 +594,93 @@ integrations:
   name: CDR Ecosystem
 - description: Major card scheme acquiring and issuing partnerships.
   name: Mastercard and Visa
+json_schemas:
+- name: RequestAccountIds
+  property_count: 2
+  slug: commonwealth-bank-request-account-ids
+- name: ResponseBankingAccountById
+  property_count: 3
+  slug: commonwealth-bank-response-banking-account-by-id
+- name: ResponseBankingAccountByIdV5
+  property_count: 3
+  slug: commonwealth-bank-response-banking-account-by-id-v5
+- name: ResponseBankingAccountList
+  property_count: 3
+  slug: commonwealth-bank-response-banking-account-list
+- name: ResponseBankingAccountListV3
+  property_count: 3
+  slug: commonwealth-bank-response-banking-account-list-v3
+- name: ResponseBankingAccountsBalanceById
+  property_count: 3
+  slug: commonwealth-bank-response-banking-accounts-balance-by-id
+- name: ResponseBankingAccountsBalanceList
+  property_count: 3
+  slug: commonwealth-bank-response-banking-accounts-balance-list
+- name: ResponseBankingDirectDebitAuthorisationBulkList
+  property_count: 3
+  slug: commonwealth-bank-response-banking-direct-debit-authorisation-bulk-list
+- name: ResponseBankingDirectDebitAuthorisationList
+  property_count: 3
+  slug: commonwealth-bank-response-banking-direct-debit-authorisation-list
+- name: ResponseBankingInstalmentPlanList
+  property_count: 3
+  slug: commonwealth-bank-response-banking-instalment-plan-list
+- name: ResponseBankingPayeeById
+  property_count: 3
+  slug: commonwealth-bank-response-banking-payee-by-id
+- name: ResponseBankingPayeeByIdV2
+  property_count: 3
+  slug: commonwealth-bank-response-banking-payee-by-id-v2
+- name: ResponseBankingPayeeList
+  property_count: 3
+  slug: commonwealth-bank-response-banking-payee-list
+- name: ResponseBankingPayeeListV2
+  property_count: 3
+  slug: commonwealth-bank-response-banking-payee-list-v2
+- name: ResponseBankingProductById
+  property_count: 3
+  slug: commonwealth-bank-response-banking-product-by-id
+- name: ResponseBankingProductByIdV7
+  property_count: 3
+  slug: commonwealth-bank-response-banking-product-by-id-v7
+- name: ResponseBankingProductList
+  property_count: 3
+  slug: commonwealth-bank-response-banking-product-list
+- name: ResponseBankingProductListV4
+  property_count: 3
+  slug: commonwealth-bank-response-banking-product-list-v4
+- name: ResponseBankingScheduledPaymentsBulkList
+  property_count: 3
+  slug: commonwealth-bank-response-banking-scheduled-payments-bulk-list
+- name: ResponseBankingScheduledPaymentsList
+  property_count: 3
+  slug: commonwealth-bank-response-banking-scheduled-payments-list
+- name: ResponseBankingScheduledPaymentsListV2
+  property_count: 3
+  slug: commonwealth-bank-response-banking-scheduled-payments-list-v2
+- name: ResponseBankingTransactionById
+  property_count: 3
+  slug: commonwealth-bank-response-banking-transaction-by-id
+- name: ResponseBankingTransactionByIdV3
+  property_count: 3
+  slug: commonwealth-bank-response-banking-transaction-by-id-v3
+- name: ResponseBankingTransactionList
+  property_count: 3
+  slug: commonwealth-bank-response-banking-transaction-list
+- name: ResponseBankingTransactionListV2
+  property_count: 3
+  slug: commonwealth-bank-response-banking-transaction-list-v2
+- name: ResponseCommonCustomerDetail
+  property_count: 3
+  slug: commonwealth-bank-response-common-customer-detail
+- name: ResponseCommonCustomer
+  property_count: 3
+  slug: commonwealth-bank-response-common-customer
+jsonld:
+- class_count: 120
+  name: Commonwealth Bank Context
+  property_count: 294
+  slug: commonwealth-bank-context
 layout: provider
 modified: '2026-09-16'
 name: Commonwealth Bank
@@ -562,11 +689,11 @@ network: true
 overview: 'Commonwealth Bank publishes 8 API contracts, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including Accounts API, Balances API, Banking Account Balances API, and 21 more. Tagged areas include Finance, Banks, Consumer Banking, Business Banking, and Open Banking.
 
 
-  The Commonwealth Bank catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Commonwealth Bank catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Commonwealth Bank''s developer surface includes authentication, developer portal, documentation, API reference, getting-started guide, support, engineering blog, and 33 more developer resources.'
-random_paper: 9
+  Commonwealth Bank''s developer surface includes documentation, authentication, developer portal, API reference, support, engineering blog, and 40 more developer resources.'
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 108
@@ -587,7 +714,7 @@ scopes:
   summary_line: 10 scopes · authorizationCode
 score:
   band: developing
-  composite: 50.4
+  composite: 53.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -596,23 +723,23 @@ score:
       mean: 20.4
       score: 48.0
       weight: 0.15
-    base: 46.26
+    base: 49.19
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 50.4
+    uncapped: 53.33
   coverage:
-    artifact_dirs: 34
-    catalog_earned: 39.5
+    artifact_dirs: 40
+    catalog_earned: 60.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 60.5
+    catalog_gap: 39.3
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.9
   facets:
     access_clarity: 78.3
-    contract_governance: 31.8
-    contract_quality: 13.6
-    developer_ergonomics: 58.9
-    discoverability: 69.6
+    contract_governance: 35.6
+    contract_quality: 28.8
+    developer_ergonomics: 50.5
+    discoverability: 73.2
     operational_transparency: 35.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -626,20 +753,20 @@ score:
     agentic_access: derived
     conformance: first-party
     contracts:
-      callable: 7.1
+      callable: 50.0
       derived: 14
       marker_coverage: 100.0
       total: 14
     mcp: derived
-    skills: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 48.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
@@ -654,14 +781,14 @@ security:
 - kind: domain-security
   name: Commonwealth Bank Domain Security
   slug: commonwealth-bank-domain-security
-  summary_line: TLSv1.2 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3
 skills:
-- name: List CommBank accounts and balances
+- name: list-commbank-accounts-and-balances
   slug: commonwealth-bank-accounts-and-balances
-- name: Fetch CommBank product reference data
+- name: fetch-commbank-product-reference-data
   slug: commonwealth-bank-product-reference-data
-- name: Retrieve CommBank account transactions
+- name: retrieve-commbank-account-transactions
   slug: commonwealth-bank-transactions
 slug: commonwealth-bank
 tags:

@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Amkor Technology provides outsourced semiconductor packaging and test services for chip manufacturers worldwide. The company does not currently publish a public developer API.
@@ -219,7 +221,7 @@ press:
 - date: ''
   title: Amkor Technology to Present at the Morgan Stanley ...
   url: https://ir.amkor.com/news-releases/news-release-details/amkor-technology-present-morgan-stanley-technology-media-0
-random_paper: 3
+random_paper: 15
 rate_limits:
 - limit_count: 0
   name: Amkor Technology Rate Limits
@@ -235,9 +237,9 @@ score:
       mean: 15.1
       score: 16.4
       weight: 0.15
-    base: 18.75
+    base: 18.67
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 18.95
+    uncapped: 18.87
   coverage:
     artifact_dirs: 19
     catalog_earned: 32.0
@@ -250,7 +252,7 @@ score:
     access_clarity: 34.0
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 16.7
+    developer_ergonomics: 16.3
     discoverability: 64.3
     operational_transparency: 0.0
   previous_composite: 18.9
@@ -262,8 +264,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

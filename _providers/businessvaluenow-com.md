@@ -37,6 +37,11 @@ apis:
   slug: businessvaluenow-com-mcp-api
 artifact_total: 10
 common:
+- group: other
+  href: https://artifacts.apis.io/businessvaluenow-com/capabilities/businessvaluenow-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/businessvaluenow-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/businessvaluenow-com/agentic-access/businessvaluenow-com-agentic-access.yml
   title: ''
@@ -171,8 +176,8 @@ overview: 'Business Value Now publishes 1 API contract, indexed on the [APIs.io]
   The Business Value Now catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Business Value Now''s developer surface includes authentication and 23 more developer resources.'
-random_paper: 15
+  Business Value Now''s developer surface includes authentication and 24 more developer resources.'
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 90

@@ -1,0 +1,308 @@
+---
+access_model:
+  confidence: low
+  label: Paid
+  onboarding: unknown
+  pricing: paid
+  public: false
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-ready
+  band_gated_from: agent-native
+  dimensions:
+    agent_card: conformant
+    agent_skills: documented
+    agentic_access: derived
+    agentic_commerce: self
+    auth_clarity: served
+    cli: na
+    consent_identity: false
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: true
+    error_semantics: derived
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
+    pagination_ratio: na
+    protected_resource_metadata: verified
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: true
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 44.1
+  scored_at: '2026-12-12'
+agentic_access:
+- acting_count: 1
+  human_in_the_loop: 0
+  name: VaultBags Agentic Access
+  operation_count: 41
+  slug: vaultbags-app-agentic-access
+  summary_line: 41 operations · 1 acting
+api_count: 1
+apis:
+- baseURL: https://vaultbags.app
+  baseurl_source: declared
+  description: The Agent API from VaultBags, for agent.
+  name: VaultBags Agent API
+  slug: vaultbags-app-agent-api
+- baseURL: https://vaultbags.app
+  baseurl_source: declared
+  description: The .well Known API from VaultBags, for .well known.
+  name: VaultBags .well Known API
+  slug: vaultbags-app-well-known-api
+artifact_total: 8
+common:
+- group: other
+  href: https://artifacts.apis.io/vaultbags-app/capabilities/vaultbags-app-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/vaultbags-app-capability-edges.yml
+- group: agent
+  href: https://artifacts.apis.io/vaultbags-app/agentic-access/vaultbags-app-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/vaultbags-app-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/vaultbags-app/plans/vaultbags-app-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/vaultbags-app-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/vaultbags-app/rules/vaultbags-app-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/vaultbags-app-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/vaultbags-app/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://vaultbags.app/docs#security
+- group: design
+  href: https://artifacts.apis.io/vaultbags-app/errors/vaultbags-app-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/vaultbags-app-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/vaultbags-app/conformance/vaultbags-app-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/vaultbags-app-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/vaultbags-app/llms/vaultbags-app-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/vaultbags-app-llms.txt
+- group: other
+  href: https://artifacts.apis.io/vaultbags-app/a2a/vaultbags-app-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/vaultbags-app-a2a.yml
+- group: auth
+  href: https://artifacts.apis.io/vaultbags-app/well-known/vaultbags-app-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/vaultbags-app-security.txt
+- group: agent
+  href: https://artifacts.apis.io/vaultbags-app/well-known/vaultbags-app-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/vaultbags-app-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/vaultbags-app/hosts/vaultbags-app-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/vaultbags-app-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/vaultbags-app/vendors/vaultbags-app-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/vaultbags-app-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/vaultbags-app/packages/vaultbags-app-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/vaultbags-app-packages.yml
+- group: build
+  href: https://artifacts.apis.io/vaultbags-app/packages/vaultbags-app-packages.yml
+  title: ''
+  type: Packages
+  url: packages/vaultbags-app-packages.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://vaultbags.app/status
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://vaultbags.app/playground
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://vaultbags.app/llms.txt
+- group: auth
+  href: https://artifacts.apis.io/vaultbags-app/security/vaultbags-app-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/vaultbags-app-vulnerability-disclosure.yml
+- group: auth
+  href: https://artifacts.apis.io/vaultbags-app/security/vaultbags-app-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/vaultbags-app-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://vaultbags.app/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://vaultbags.app/docs
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://vaultbags.app/pricing
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://vaultbags.app/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://vaultbags.app/privacy
+created: '2026-11-27'
+description: VaultBags is a treasury‑backed token protocol that enables creators and agents to mint NFTs backed by real‑world assets such as gold, stocks, and US Treasuries. Users can claim, swap, lock, and manage tokenized assets through an autonomous protocol funded by trading fees, with transparent proof of reserves and community‑driven governance.
+image: https://vaultbags.app/api/og
+layout: provider
+modified: '2026-11-27'
+name: VaultBags
+nav: Providers
+network: true
+overview: 'VaultBags publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Agent API and .well Known API. Tagged areas include Company, Treasury, Tokens, NFT, and Finance.
+
+
+  The VaultBags catalog on APIs.io includes 1 Spectral governance ruleset.
+
+
+  VaultBags'' developer surface includes sandbox, API reference, documentation, pricing, and 22 more developer resources.'
+plans:
+- name: VaultBags Plans Pricing
+  plan_count: 6
+  slug: vaultbags-app-plans-pricing
+random_paper: 19
+rules:
+- authorship: generated
+  effective_rule_count: 81
+  extends:
+  - spectral:oas
+  name: VaultBags API Rules
+  rule_count: 40
+  severity_counts:
+    error: 33
+    hint: 0
+    info: 1
+    warn: 6
+  slug: vaultbags-app-rules
+score:
+  band: developing
+  composite: 43.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.29
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.88
+  coverage:
+    artifact_dirs: 19
+    catalog_earned: 53.5
+    catalog_earned_first_party: 12.0
+    catalog_gap: 61.5
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: -0.8
+  facets:
+    access_clarity: 51.1
+    contract_governance: 18.2
+    contract_quality: 48.0
+    developer_ergonomics: 32.0
+    discoverability: 83.9
+    operational_transparency: 23.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 44.7
+  provenance:
+    agentic_access: derived
+    conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 0
+      marker_coverage: 0.0
+      total: 2
+    mcp: derived
+    skills: derived
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 30.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: flat
+  upsert:
+    applies: true
+    score: 0.0
+security:
+- kind: domain-security
+  name: VaultBags Domain Security
+  slug: vaultbags-app-domain-security
+  summary_line: TLSv1.3 · HSTS
+- kind: vulnerability-disclosure
+  name: VaultBags Vulnerability Disclosure
+  slug: vaultbags-app-vulnerability-disclosure
+  summary_line: security.txt · contact published
+skill_count: 1
+skills:
+- name: vaultbags-app-todays-allocation-review
+  slug: vaultbags-app-todays-allocation-review
+slug: vaultbags-app
+tags:
+- Company
+- Treasury
+- Tokens
+- NFT
+- Finance
+website: https://vaultbags.app/
+---

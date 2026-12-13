@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 20.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'IonLuz API as documented publicly: 9 operations. Contract generated from the documentation by API Evangelist (2026-11-12); not the provider''s own document.'
@@ -52,6 +54,11 @@ asyncapis:
   name: Ionluz Com Br Webhooks
   slug: ionluz-com-br-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/ionluz-com-br/capabilities/ionluz-com-br-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/ionluz-com-br-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/ionluz-com-br/rules/ionluz-com-br-rules.yml
   title: ''
@@ -179,8 +186,8 @@ overview: 'IonLuz is listed with 1 API on the [APIs.io](https://apis.io/) networ
   The IonLuz catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  IonLuz''s developer surface includes API reference, documentation, pricing, support, and 14 more developer resources.'
-random_paper: 20
+  IonLuz''s developer surface includes API reference, documentation, pricing, support, and 15 more developer resources.'
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 81
@@ -196,7 +203,7 @@ rules:
   slug: ionluz-com-br-rules
 score:
   band: thin
-  composite: 26.3
+  composite: 26.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -205,22 +212,22 @@ score:
       mean: 15.1
       score: 12.7
       weight: 0.15
-    base: 26.71
+    base: 26.61
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.35
+    uncapped: 26.25
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 20
     catalog_earned: 52.8
     catalog_earned_first_party: 0.0
     catalog_gap: 62.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 25.5
     contract_governance: 22.0
     contract_quality: 32.9
-    developer_ergonomics: 21.4
+    developer_ergonomics: 20.9
     discoverability: 55.4
     operational_transparency: 7.1
   previous_composite: 26.3
@@ -238,13 +245,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 12.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/ionluz-com-br/ionluz-com-br-2026-12-08T221148.png
 security:
 - kind: domain-security
   name: IonLuz Domain Security

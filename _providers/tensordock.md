@@ -12,18 +12,20 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
@@ -33,16 +35,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 24.7
-  scored_at: '2026-11-28'
+  score: 43.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 3
@@ -56,48 +59,165 @@ apis:
   baseurl_source: spec
   description: The current TensorDock Instances API (v2) at https://dashboard.tensordock.com/api/v2/instances for creating, listing, inspecting, starting, stopping, modifying, and deleting GPU and CPU virtual machin
   name: TensorDock Instances API
+  phrasing_intents:
+  - id: listInstances
+    intent: List my instances
+    question: Which GPU and CPU instances does my organization have running?
+  - id: createInstance
+    intent: Create a new instance
+    question: How do I spin up a new GPU or CPU instance?
+  - id: getInstance
+    intent: Get an instance's details
+    question: What are the current settings of one of my instances?
+  - id: deleteInstance
+    intent: Delete an instance
+    question: How do I permanently delete an instance and release its resources?
+  - id: startInstance
+    intent: Start a stopped instance
+    question: How do I power on an instance that is currently stopped?
+  - id: stopInstance
+    intent: Stop a running instance
+    question: How do I shut down a running instance?
+  - id: modifyInstance
+    intent: Change an instance's resources
+    question: How do I add more RAM or storage to an existing instance?
+  phrasing_ops: 7
   slug: tensordock-instances-api
 - baseURL: https://dashboard.tensordock.com
   baseurl_source: spec
   description: The TensorDock Secrets API (v2) for managing SSH keys and generic secrets that are encrypted at rest and in transit and can be attached to instances at deploy time. Two secret types are supported — `S
   name: TensorDock Secrets API
+  phrasing_intents:
+  - id: listSecrets
+    intent: List my organization's secrets
+    question: Which SSH keys and generic secrets does my organization have registered?
+  - id: createSecret
+    intent: Create an SSH key or generic secret
+    question: How do I register a new SSH key for my organization?
+  - id: getSecret
+    intent: Get a secret's details
+    question: Can I look up one secret by its ID?
+  - id: deleteSecret
+    intent: Delete a secret
+    question: How do I permanently remove a secret?
+  phrasing_ops: 4
   slug: tensordock-secrets-api
 - baseURL: https://marketplace.tensordock.com
   baseurl_source: spec
   description: Verify and list API authorization pairs
   name: TensorDock Authorization API
+  phrasing_intents:
+  - id: testAuthorization
+    intent: Test an API key and token pair
+    question: Is my API key and token pair still valid?
+  - id: listAuthorizations
+    intent: List all registered authorizations
+    question: Which API key and token pairs has my organization registered?
+  phrasing_ops: 2
   slug: tensordock-authorization-api
 - baseURL: https://marketplace.tensordock.com
   baseurl_source: spec
   description: Retrieve balance, revenue, and monthly summaries
   name: TensorDock Billing API
+  phrasing_intents:
+  - id: retrieveBalance
+    intent: Check the organization's account balance
+    question: What is my current TensorDock balance?
+  - id: retrieveRevenue
+    intent: Get a hosting provider's revenue history
+    question: What has my hosting provider account earned from TensorDock?
+  - id: retrieveMonthlySummary
+    intent: Get a monthly billing summary
+    question: What does my organization's monthly billing summary look like?
+  phrasing_ops: 3
   slug: tensordock-billing-api
 - baseURL: https://marketplace.tensordock.com
   baseurl_source: spec
   description: Deploy, scale, terminate, and inspect containers
   name: TensorDock Containers API
+  phrasing_intents:
+  - id: deployContainer
+    intent: Deploy a container on the GPU marketplace
+    question: How do I deploy a container on TensorDock's GPU marketplace?
+  - id: scaleContainer
+    intent: Scale a container's replicas
+    question: How do I scale an existing container deployment up or down?
+  - id: terminateContainer
+    intent: Terminate a container deployment
+    question: How do I stop and terminate a running container?
+  - id: listContainerReplicas
+    intent: List the replicas of a container
+    question: Which replica details are running for my container?
+  phrasing_ops: 4
   slug: tensordock-containers-api
 - baseURL: https://marketplace.tensordock.com
   baseurl_source: spec
   description: Discover available hostnodes and GPU/CPU configurations
   name: TensorDock Hostnodes API
+  phrasing_intents:
+  - id: listHostnodes
+    intent: List GPU hostnodes with specs and pricing
+    question: Which GPU hostnodes are available for deploying a model?
+  - id: getHostnode
+    intent: Get a hostnode's specs and pricing
+    question: What specs does a particular hostnode have?
+  phrasing_ops: 2
   slug: tensordock-hostnodes-api
 - baseURL: https://marketplace.tensordock.com
   baseurl_source: spec
   description: Deploy and inspect pre-configured Instant VMs
   name: TensorDock Instant VMs API
+  phrasing_intents:
+  - id: deployInstantVm
+    intent: Deploy an Instant VM
+    question: How do I spin up a pre-configured Instant VM in under 30 seconds?
+  - id: listInstantVms
+    intent: List Instant VM templates and prices
+    question: Which Instant VM templates are available and how much do they cost per hour?
+  phrasing_ops: 2
   slug: tensordock-instant-vms-api
 - baseURL: https://marketplace.tensordock.com
   baseurl_source: spec
   description: Validate spot instance pricing for new and existing instances
   name: TensorDock Spot API
+  phrasing_intents:
+  - id: validateSpotNew
+    intent: Check a new spot instance bid price
+    question: Will a bid at a given price actually get me a new spot instance?
+  - id: validateSpotExisting
+    intent: Check a bid on an existing spot instance
+    question: Will a new bid on my existing spot instance actually win?
+  phrasing_ops: 2
   slug: tensordock-spot-api
 - baseURL: https://marketplace.tensordock.com
   baseurl_source: spec
   description: Deploy, list, start, stop, modify, and delete virtual machines
   name: TensorDock Virtual Machines API
+  phrasing_intents:
+  - id: deployVirtualMachine
+    intent: Deploy a GPU or CPU virtual machine
+    question: How do I spin up a new GPU VM on a chosen hostnode?
+  - id: listVirtualMachines
+    intent: List my organization's virtual machines
+    question: Which GPU VMs does my organization have access to?
+  - id: getVirtualMachine
+    intent: Get details of one virtual machine
+    question: What are the details of a specific VM by its server UUID?
+  - id: startVirtualMachine
+    intent: Start a stopped virtual machine
+    question: How do I power on a VM that's stopped?
+  - id: stopVirtualMachine
+    intent: Stop a running virtual machine
+    question: How do I shut down a running VM?
+  - id: modifyVirtualMachine
+    intent: Change a VM's vCPU, RAM or GPU count
+    question: Can I add more RAM or GPUs to a VM that's already running?
+  - id: deleteVirtualMachine
+    intent: Delete a virtual machine permanently
+    question: How do I permanently delete a VM and release its resources?
+  phrasing_ops: 7
   slug: tensordock-virtual-machines-api
-artifact_total: 55
+artifact_total: 71
 collections:
 - collection_type: postman
   name: TensorDock Instances API
@@ -133,6 +253,70 @@ collections:
   name: TensorDock Marketplace Virtual Machines API
   slug: open-tensordock-virtual-machines-api
 common:
+- group: design
+  href: https://artifacts.apis.io/tensordock/rules/tensordock-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/tensordock-rules.yml
+- group: design
+  href: https://artifacts.apis.io/tensordock/rules/tensordock-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/tensordock-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/tensordock/vocabulary/tensordock-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/tensordock-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/tensordock/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/tensordock/data-model/tensordock-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/tensordock-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/tensordock/errors/tensordock-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/tensordock-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/tensordock/conformance/tensordock-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/tensordock-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/tensordock/llms/tensordock-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/tensordock-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/tensordock/well-known/tensordock-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/tensordock-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/tensordock/hosts/tensordock-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/tensordock-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/tensordock/vendors/tensordock-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/tensordock-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/tensordock/packages/tensordock-packages.yml
+  title: ''
+  type: Packages
+  url: packages/tensordock-packages.yml
+- group: start
+  title: ''
+  type: Login
+  url: https://console.tensordock.com/login
 - group: company
   title: ''
   type: Website
@@ -245,10 +429,6 @@ common:
   title: ''
   type: Twitter
   url: https://twitter.com/TensorDock
-- group: company
-  title: ''
-  type: LinkedIn
-  url: https://www.linkedin.com/company/tensordock
 - group: company
   title: ''
   type: Instagram
@@ -365,6 +545,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/tensordock-data-license.yml
+coverage:
+  checked: '2026-12-11'
+  detail: TensorDock’s documentation site returns HTML shells and 404 for OpenAPI endpoints, preventing machine‑readable contract discovery.
+  evidence:
+  - status: 404
+    url: https://docs.tensordock.com/api/docs
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-05-25'
 description: TensorDock operates a global GPU cloud marketplace that connects independent hardware hosts with customers needing affordable on-demand and spot GPU compute. The platform exposes two REST APIs — the original Marketplace API (v0) at marketplace.tensordock.com and the newer Instances API (v2) at dashboard.tensordock.com — to deploy, manage, and scale virtual machines across 100+ locations in 20+ countries with 42+ GPU models ranging from consumer RTX cards to H100 SXM5. TensorDock targets AI startups, researchers, rendering shops, and gaming services that need cost-effective compute (advertised at up to 80% less than hyperscalers) without quotas or long-term commitments.
 examples:
@@ -413,12 +601,51 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/tensordock.png
 json_schemas:
+- name: AuthCredentials
+  property_count: 2
+  slug: tensordock-auth-credentials
+- name: ContainerDeployRequest
+  property_count: 9
+  slug: tensordock-container-deploy-request
+- name: CreateSecretRequest
+  property_count: 1
+  slug: tensordock-create-secret-request
+- name: DeployRequest
+  property_count: 19
+  slug: tensordock-deploy-request
+- name: DeployResponse
+  property_count: 3
+  slug: tensordock-deploy-response
+- name: HostnodeMap
+  property_count: 0
+  slug: tensordock-hostnode-map
 - name: TensorDock Hostnode
   property_count: 5
   slug: tensordock-hostnode
 - name: TensorDock Instance
   property_count: 1
   slug: tensordock-instance
+- name: InstantDeployRequest
+  property_count: 5
+  slug: tensordock-instant-deploy-request
+- name: ModifyRequest
+  property_count: 7
+  slug: tensordock-modify-request
+- name: SecretListResponse
+  property_count: 1
+  slug: tensordock-secret-list-response
+- name: SecretResponse
+  property_count: 1
+  slug: tensordock-secret-response
+- name: SpotValidationResponse
+  property_count: 4
+  slug: tensordock-spot-validation-response
+- name: SuccessResponse
+  property_count: 2
+  slug: tensordock-success-response
+- name: VirtualMachine
+  property_count: 8
+  slug: tensordock-virtual-machine
 jsonld:
 - class_count: 0
   name: Tensordock Context
@@ -435,12 +662,12 @@ overview: 'TensorDock publishes 1 API contract, indexed on the [APIs.io](https:/
   The TensorDock catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  TensorDock''s developer surface includes authentication, developer portal, documentation, getting-started guide, developer console, sandbox, signup flow, and 48 more developer resources.'
+  TensorDock''s developer surface includes authentication, developer portal, documentation, getting-started guide, developer console, sandbox, signup flow, and 60 more developer resources.'
 plans:
 - name: TensorDock Plans Pricing
   plan_count: 5
   slug: tensordock-plans-pricing
-random_paper: 18
+random_paper: 20
 rate_limits:
 - limit_count: 2
   name: TensorDock Rate Limits
@@ -471,7 +698,7 @@ rules:
   slug: tensordock-rules
 score:
   band: strong
-  composite: 55.3
+  composite: 57.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -486,40 +713,43 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 55.03
+    base: 56.95
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.33
+    uncapped: 57.25
   coverage:
-    artifact_dirs: 29
-    catalog_earned: 63.9
+    artifact_dirs: 42
+    catalog_earned: 72.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 51.1
+    catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.0
   facets:
-    access_clarity: 89.4
-    contract_governance: 13.6
-    contract_quality: 61.9
-    developer_ergonomics: 65.5
-    discoverability: 57.1
+    access_clarity: 80.9
+    contract_governance: 31.8
+    contract_quality: 64.6
+    developer_ergonomics: 65.7
+    discoverability: 64.3
     operational_transparency: 9.5
   previous_composite: 55.3
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 9
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 21.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -534,6 +764,14 @@ security:
   name: TensorDock Domain Security
   slug: tensordock-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 3
+skills:
+- name: tensordock-billing-overview
+  slug: tensordock-billing-overview
+- name: tensordock-create-and-start-instance
+  slug: tensordock-create-and-start-instance
+- name: tensordock-verify-and-list-authorizations
+  slug: tensordock-verify-and-list-authorizations
 slug: tensordock
 tags:
 - GPU

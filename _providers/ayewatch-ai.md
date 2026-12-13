@@ -23,6 +23,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: false
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.2
-  scored_at: '2026-11-28'
+  score: 36.3
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: AyeWatch REST API for monitoring topics and receiving webhook events.
@@ -55,7 +57,7 @@ apis:
 - description: 'Ayewatch API as documented publicly: 15 operations. Contract generated from the documentation by API Evangelist (2026-11-02); not the provider''s own document.'
   name: Ayewatch API
   slug: ayewatch-ai-api
-artifact_total: 16
+artifact_total: 15
 common:
 - group: operate
   href: https://artifacts.apis.io/ayewatch-ai/rate-limits/ayewatch-ai-rate-limits.yml
@@ -274,38 +276,33 @@ rules:
     info: 1
     warn: 1
   slug: ayewatch-ai-rules
-scopes:
-- name: Ayewatch Scopes
-  scope_count: 0
-  slug: ayewatch-ai-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 44.9
+  composite: 43.3
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.69
+      contribution: 0.33
       facet: regulatory
       mean: 15.1
-      score: 26.4
+      score: 17.3
       weight: 0.15
-    base: 43.2
+    base: 42.94
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 44.89
+    uncapped: 43.27
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 36
     catalog_earned: 77.8
     catalog_earned_first_party: 20.0
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.6
   facets:
     access_clarity: 63.8
     contract_governance: 22.0
     contract_quality: 25.2
-    developer_ergonomics: 57.1
+    developer_ergonomics: 55.8
     discoverability: 66.7
     operational_transparency: 26.2
   needs_work:
@@ -328,14 +325,15 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 17.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/ayewatch-ai/ayewatch-ai-2026-12-08T193610.png
 security:
 - kind: authentication
   name: Ayewatch Authentication

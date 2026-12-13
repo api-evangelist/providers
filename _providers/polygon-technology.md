@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 31.2
-  scored_at: '2026-11-28'
+  score: 34.2
+  scored_at: '2026-12-12'
 api_count: 15
 apis:
 - baseURL: https://sandbox-api.polygon.technology
@@ -282,6 +284,22 @@ common:
   title: ''
   type: DataLicense
   url: data-license/polygon-technology-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/0xpolygon/polygon-agent-cli
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/0xpolygon/primer
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.polygon.technology/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.polygon.technology/.well-known/skills/index.json
 coverage:
   checked: '2026-10-13'
   detail: API documentation is rendered via JavaScript and no machine‑readable spec was found.
@@ -361,8 +379,8 @@ overview: 'Polygon Labs is listed with 15 APIs on the [APIs.io](https://apis.io/
   The Polygon Labs catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Polygon Labs'' developer surface includes changelog, sandbox, documentation, API reference, getting-started guide, support, engineering blog, and 27 more developer resources.'
-random_paper: 7
+  Polygon Labs'' developer surface includes changelog, sandbox, documentation, API reference, getting-started guide, support, engineering blog, and 31 more developer resources.'
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -378,7 +396,7 @@ rules:
   slug: polygon-technology-rules
 score:
   band: developing
-  composite: 45.5
+  composite: 44.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -393,9 +411,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 46.57
+    base: 45.25
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.49
+    uncapped: 44.17
   coverage:
     artifact_dirs: 31
     catalog_earned: 65.8
@@ -403,12 +421,12 @@ score:
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.3
   facets:
     access_clarity: 42.6
     contract_governance: 35.6
     contract_quality: 34.5
-    developer_ergonomics: 57.1
+    developer_ergonomics: 50.5
     discoverability: 78.6
     operational_transparency: 45.2
   previous_composite: 45.5
@@ -426,8 +444,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 17.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

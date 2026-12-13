@@ -15,19 +15,21 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
+    cli: na
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: false
+    dynamic_client_registration: true
+    error_semantics: derived
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
@@ -36,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -44,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.7
-  scored_at: '2026-11-28'
+  score: 38.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 75
   human_in_the_loop: 5
@@ -561,7 +564,7 @@ apis:
     question: How do I upload a video to Bluesky?
   phrasing_ops: 3
   slug: bluesky-video-api
-artifact_total: 58
+artifact_total: 123
 asyncapis:
 - description: 'AsyncAPI definition for the public event streams of the Bluesky network and the underlying AT Protocol. Three streams are documented: * **`com.atproto.sync.subscribeRepos`** - the primary repository e'
   name: Bluesky / AT Protocol Event Streams
@@ -643,6 +646,80 @@ collections:
   name: Bluesky Bruno Collection
   slug: bruno
 common:
+- group: company
+  title: ''
+  type: Website
+  url: https://bsky.app/
+- group: design
+  href: https://artifacts.apis.io/bluesky/rules/bluesky-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/bluesky-rules.yml
+- group: design
+  href: https://artifacts.apis.io/bluesky/rules/bluesky-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/bluesky-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/bluesky/json-ld/bluesky-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/bluesky-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/bluesky/vocabulary/bluesky-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/bluesky-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/bluesky/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/bluesky/data-model/bluesky-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/bluesky-data-model.yml
+- group: auth
+  href: https://artifacts.apis.io/bluesky/security/bluesky-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/bluesky-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/bluesky/errors/bluesky-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/bluesky-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/bluesky/conformance/bluesky-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/bluesky-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/bluesky/overlays/bluesky-actor-profiles-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/bluesky-actor-profiles-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/bluesky/well-known/bluesky-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/bluesky-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/bluesky/hosts/bluesky-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/bluesky-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/bluesky/vendors/bluesky-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/bluesky-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/bluesky/packages/bluesky-packages.yml
+  title: ''
+  type: Packages
+  url: packages/bluesky-packages.yml
 - group: commercial
   href: https://artifacts.apis.io/bluesky/plans/bluesky-plans-pricing.yml
   title: ''
@@ -803,6 +880,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/bluesky-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/bluesky-social/diderot
 created: '2024-11-16'
 description: API for the Bluesky decentralized social network built on the AT Protocol.
 finops:
@@ -814,6 +895,192 @@ finops:
   slug: bluesky-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/bluesky.png
+json_schemas:
+- name: AppBskyActorDefsPreferences
+  property_count: 0
+  slug: bluesky-app-bsky-actor-defs-preferences
+- name: AppBskyActorDefsProfileViewBasic
+  property_count: 8
+  slug: bluesky-app-bsky-actor-defs-profile-view-basic
+- name: AppBskyActorDefsProfileViewDetailed
+  property_count: 16
+  slug: bluesky-app-bsky-actor-defs-profile-view-detailed
+- name: AppBskyActorDefsProfileView
+  property_count: 10
+  slug: bluesky-app-bsky-actor-defs-profile-view
+- name: AppBskyFeedDefsFeedViewPost
+  property_count: 4
+  slug: bluesky-app-bsky-feed-defs-feed-view-post
+- name: AppBskyFeedDefsGeneratorView
+  property_count: 13
+  slug: bluesky-app-bsky-feed-defs-generator-view
+- name: AppBskyFeedDefsInteraction
+  property_count: 3
+  slug: bluesky-app-bsky-feed-defs-interaction
+- name: AppBskyFeedDefsPostView
+  property_count: 13
+  slug: bluesky-app-bsky-feed-defs-post-view
+- name: AppBskyFeedDefsThreadViewPost
+  property_count: 3
+  slug: bluesky-app-bsky-feed-defs-thread-view-post
+- name: AppBskyGraphDefsListView
+  property_count: 12
+  slug: bluesky-app-bsky-graph-defs-list-view
+- name: AppBskyGraphDefsNotFoundActor
+  property_count: 2
+  slug: bluesky-app-bsky-graph-defs-not-found-actor
+- name: AppBskyGraphDefsRelationship
+  property_count: 3
+  slug: bluesky-app-bsky-graph-defs-relationship
+- name: AppBskyGraphDefsStarterPackViewBasic
+  property_count: 9
+  slug: bluesky-app-bsky-graph-defs-starter-pack-view-basic
+- name: AppBskyGraphDefsStarterPackView
+  property_count: 11
+  slug: bluesky-app-bsky-graph-defs-starter-pack-view
+- name: AppBskyLabelerDefsLabelerViewDetailed
+  property_count: 8
+  slug: bluesky-app-bsky-labeler-defs-labeler-view-detailed
+- name: AppBskyLabelerDefsLabelerView
+  property_count: 7
+  slug: bluesky-app-bsky-labeler-defs-labeler-view
+- name: AppBskyNotificationListNotificationsNotification
+  property_count: 9
+  slug: bluesky-app-bsky-notification-list-notifications-notification
+- name: AppBskyVideoDefsJobStatus
+  property_count: 7
+  slug: bluesky-app-bsky-video-defs-job-status
+- name: ChatBskyConvoDefsConvoView
+  property_count: 7
+  slug: bluesky-chat-bsky-convo-defs-convo-view
+- name: ChatBskyConvoDefsDeletedMessageView
+  property_count: 4
+  slug: bluesky-chat-bsky-convo-defs-deleted-message-view
+- name: ChatBskyConvoDefsLogCreateMessage
+  property_count: 3
+  slug: bluesky-chat-bsky-convo-defs-log-create-message
+- name: ChatBskyConvoDefsLogDeleteMessage
+  property_count: 3
+  slug: bluesky-chat-bsky-convo-defs-log-delete-message
+- name: ChatBskyConvoDefsMessageInput
+  property_count: 3
+  slug: bluesky-chat-bsky-convo-defs-message-input
+- name: ChatBskyConvoDefsMessageView
+  property_count: 7
+  slug: bluesky-chat-bsky-convo-defs-message-view
+- name: ChatBskyModerationGetActorMetadataMetadata
+  property_count: 4
+  slug: bluesky-chat-bsky-moderation-get-actor-metadata-metadata
+- name: ComAtprotoAdminDefsAccountView
+  property_count: 12
+  slug: bluesky-com-atproto-admin-defs-account-view
+- name: ComAtprotoAdminDefsRepoBlobRef
+  property_count: 3
+  slug: bluesky-com-atproto-admin-defs-repo-blob-ref
+- name: ComAtprotoAdminDefsRepoRef
+  property_count: 1
+  slug: bluesky-com-atproto-admin-defs-repo-ref
+- name: ComAtprotoAdminDefsStatusAttr
+  property_count: 2
+  slug: bluesky-com-atproto-admin-defs-status-attr
+- name: ComAtprotoLabelDefsLabel
+  property_count: 9
+  slug: bluesky-com-atproto-label-defs-label
+- name: ComAtprotoModerationDefsReasonType
+  property_count: 0
+  slug: bluesky-com-atproto-moderation-defs-reason-type
+- name: ComAtprotoRepoApplyWritesCreateResult
+  property_count: 3
+  slug: bluesky-com-atproto-repo-apply-writes-create-result
+- name: ComAtprotoRepoApplyWritesCreate
+  property_count: 3
+  slug: bluesky-com-atproto-repo-apply-writes-create
+- name: ComAtprotoRepoApplyWritesDelete
+  property_count: 2
+  slug: bluesky-com-atproto-repo-apply-writes-delete
+- name: ComAtprotoRepoApplyWritesUpdateResult
+  property_count: 3
+  slug: bluesky-com-atproto-repo-apply-writes-update-result
+- name: ComAtprotoRepoApplyWritesUpdate
+  property_count: 3
+  slug: bluesky-com-atproto-repo-apply-writes-update
+- name: ComAtprotoRepoListRecordsRecord
+  property_count: 3
+  slug: bluesky-com-atproto-repo-list-records-record
+- name: ComAtprotoRepoStrongRef
+  property_count: 2
+  slug: bluesky-com-atproto-repo-strong-ref
+- name: ComAtprotoServerCreateAppPasswordAppPassword
+  property_count: 4
+  slug: bluesky-com-atproto-server-create-app-password-app-password
+- name: ComAtprotoServerCreateInviteCodesAccountCodes
+  property_count: 2
+  slug: bluesky-com-atproto-server-create-invite-codes-account-codes
+- name: ComAtprotoServerDefsInviteCode
+  property_count: 7
+  slug: bluesky-com-atproto-server-defs-invite-code
+- name: ComAtprotoServerDescribeServerContact
+  property_count: 1
+  slug: bluesky-com-atproto-server-describe-server-contact
+- name: ComAtprotoServerDescribeServerLinks
+  property_count: 2
+  slug: bluesky-com-atproto-server-describe-server-links
+- name: ComAtprotoServerListAppPasswordsAppPassword
+  property_count: 3
+  slug: bluesky-com-atproto-server-list-app-passwords-app-password
+- name: ComAtprotoSyncListReposRepo
+  property_count: 5
+  slug: bluesky-com-atproto-sync-list-repos-repo
+- name: ToolsOzoneCommunicationDefsTemplateView
+  property_count: 9
+  slug: bluesky-tools-ozone-communication-defs-template-view
+- name: ToolsOzoneModerationDefsModEventViewDetail
+  property_count: 6
+  slug: bluesky-tools-ozone-moderation-defs-mod-event-view-detail
+- name: ToolsOzoneModerationDefsModEventView
+  property_count: 8
+  slug: bluesky-tools-ozone-moderation-defs-mod-event-view
+- name: ToolsOzoneModerationDefsRecordViewDetail
+  property_count: 8
+  slug: bluesky-tools-ozone-moderation-defs-record-view-detail
+- name: ToolsOzoneModerationDefsRepoViewDetail
+  property_count: 14
+  slug: bluesky-tools-ozone-moderation-defs-repo-view-detail
+- name: ToolsOzoneModerationDefsRepoView
+  property_count: 11
+  slug: bluesky-tools-ozone-moderation-defs-repo-view
+- name: ToolsOzoneModerationDefsSubjectStatusView
+  property_count: 19
+  slug: bluesky-tools-ozone-moderation-defs-subject-status-view
+- name: ToolsOzoneServerGetConfigServiceConfig
+  property_count: 1
+  slug: bluesky-tools-ozone-server-get-config-service-config
+- name: ToolsOzoneServerGetConfigViewerConfig
+  property_count: 1
+  slug: bluesky-tools-ozone-server-get-config-viewer-config
+- name: ToolsOzoneSetDefsSet
+  property_count: 2
+  slug: bluesky-tools-ozone-set-defs-set
+- name: ToolsOzoneSetDefsSetView
+  property_count: 5
+  slug: bluesky-tools-ozone-set-defs-set-view
+- name: ToolsOzoneSettingDefsOption
+  property_count: 10
+  slug: bluesky-tools-ozone-setting-defs-option
+- name: ToolsOzoneSignatureDefsSigDetail
+  property_count: 2
+  slug: bluesky-tools-ozone-signature-defs-sig-detail
+- name: ToolsOzoneSignatureFindRelatedAccountsRelatedAccount
+  property_count: 2
+  slug: bluesky-tools-ozone-signature-find-related-accounts-related-account
+- name: ToolsOzoneTeamDefsMember
+  property_count: 7
+  slug: bluesky-tools-ozone-team-defs-member
+jsonld:
+- class_count: 120
+  name: Bluesky Context
+  property_count: 205
+  slug: bluesky-context
 layout: provider
 modified: '2026-05-29'
 name: Bluesky
@@ -822,15 +1089,15 @@ network: true
 overview: 'Bluesky publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including Jetstream, Actor Profiles API, Administration API, and 21 more. Tagged areas include At-Protocol, Decentralized, Federated, Open Source, and Social Network.
 
 
-  The Bluesky catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Bluesky catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Bluesky''s developer surface includes authentication, support, engineering blog, getting-started guide, and 32 more developer resources.'
+  Bluesky''s developer surface includes authentication, support, engineering blog, getting-started guide, and 48 more developer resources.'
 plans:
 - name: Bluesky Plans Pricing
   plan_count: 3
   slug: bluesky-plans-pricing
-random_paper: 13
+random_paper: 11
 rate_limits:
 - limit_count: 5
   name: Bluesky Rate Limits
@@ -848,16 +1115,28 @@ rules:
     info: 0
     warn: 6
   slug: bluesky-asyncapi-spectral-rules
+- authorship: generated
+  effective_rule_count: 111
+  extends:
+  - spectral:oas
+  name: Bluesky API Rules
+  rule_count: 70
+  severity_counts:
+    error: 58
+    hint: 0
+    info: 2
+    warn: 10
+  slug: bluesky-rules
 score:
   band: developing
-  composite: 46.7
+  composite: 51.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.56
+      contribution: 2.3
       facet: regulatory
       mean: 15.1
-      score: 25.5
+      score: 30.4
       weight: 0.15
     - against: peer mean
       contribution: 1.51
@@ -865,41 +1144,44 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 43.64
+    base: 47.96
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 46.71
+    uncapped: 51.77
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 36.8
+    artifact_dirs: 36
+    catalog_earned: 58.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 78.3
+    catalog_gap: 56.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 5.1
   facets:
     access_clarity: 36.2
-    contract_governance: 11.4
-    contract_quality: 62.1
-    developer_ergonomics: 59.5
+    contract_governance: 22.0
+    contract_quality: 74.0
+    developer_ergonomics: 59.9
     discoverability: 48.2
     operational_transparency: 21.4
   previous_composite: 46.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 47
+      total: 23
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 30.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 22.2
@@ -917,6 +1199,14 @@ security:
   name: Bluesky Vulnerability Disclosure
   slug: bluesky-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 3
+skills:
+- name: bluesky-get-feed
+  slug: bluesky-get-feed
+- name: bluesky-mute-actor
+  slug: bluesky-mute-actor
+- name: bluesky-notifications-fetch-and-mark-seen
+  slug: bluesky-notifications-fetch-and-mark-seen
 slug: bluesky
 tags:
 - At-Protocol
@@ -927,4 +1217,5 @@ tags:
 - Social Media
 - Real-Time
 - Social
+website: https://bsky.app/
 ---

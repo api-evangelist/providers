@@ -22,7 +22,7 @@ apis:
 - description: Provides the latest printed in‑person transaction rates for UK card‑machine providers.
   name: Card Machine Pricing API
   slug: pricing-api
-artifact_total: 10
+artifact_total: 9
 common:
 - group: agent
   href: https://artifacts.apis.io/cardmachinepricing-co-uk/agentic-access/cardmachinepricing-co-uk-agentic-access.yml
@@ -148,7 +148,7 @@ overview: 'cardmachinepricing-co-uk is listed with 1 API on the [APIs.io](https:
 
 
   cardmachinepricing-co-uk''s developer surface includes authentication, support, and 20 more developer resources.'
-random_paper: 15
+random_paper: 27
 rules:
 - authorship: generated
   effective_rule_count: 57
@@ -162,11 +162,6 @@ rules:
     info: 1
     warn: 1
   slug: cardmachinepricing-co-uk-rules
-scopes:
-- name: cardmachinepricing-co-uk Scopes
-  scope_count: 0
-  slug: cardmachinepricing-co-uk-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 screenshot: https://apis.io/screenshots/cardmachinepricing-co-uk/cardmachinepricing-co-uk-2026-11-03T123317.png
 security:
 - kind: authentication

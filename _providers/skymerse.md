@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: true
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -43,14 +45,40 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.1
-  scored_at: '2026-11-28'
+  score: 34.0
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - baseURL: https://api.notamify.com/api/v2
   baseurl_source: declared
   description: The Notams API from Skymerse — 9 operation(s) for notams.
   name: Skymerse Notams API
+  phrasing_intents:
+  - id: getNotamsRecentlyExpired
+    intent: List NOTAMs that expired recently
+    question: Which NOTAMs at a location became inactive within the last few days?
+  - id: getNotamsArchive
+    intent: Get NOTAMs valid at a past date
+    question: What NOTAMs were in effect at a specific date last month?
+  - id: getNotams
+    intent: List active NOTAMs for a location
+    question: What NOTAMs are currently in effect at an airport?
+  - id: getNotamsNearby
+    intent: Find NOTAMs near a coordinate
+    question: Are there NOTAMs near a given latitude and longitude?
+  - id: postNotamsPrioritisation
+    intent: Prioritise a NOTAM against a flight
+    question: How important is a specific NOTAM for my flight profile?
+  - id: getNotamsRaw
+    intent: Get raw NOTAMs without AI interpretation
+    question: Can I see the original NOTAM text without the AI interpretation?
+  - id: postNotamsBriefing
+    intent: Generate a flight briefing from NOTAMs
+    question: Can I generate a NOTAM briefing for a flight with origin, destination and alternate airports?
+  - id: getNotamsBriefingSimple
+    intent: Get a quick airport NOTAM summary
+    question: What active NOTAMs affect a single airport right now?
+  phrasing_ops: 9
   slug: skymerse-notams-api
 artifact_total: 14
 asyncapis:
@@ -202,6 +230,14 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/skymerse-privacy-policy.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/skymerse/notamify-plugins
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/skymerse/notamify-mcp
 created: '2026-07-17'
 description: 'Skymerse is a Y Combinator-backed aviation company building one AI system for airline flight operations — from planning and monitoring in the operations center to real-time support in the cockpit. Its first product, Notamify, interprets NOTAMs (Notices to Airmen) with specialized aeronautical models and ships the Notamify API V2: a REST API over global NOTAM data with AI-enhanced interpretation, active/nearby/raw/archive NOTAM endpoints, AI NOTAM prioritisation, synchronous and asynchronous flight briefings, and a Watcher API that pushes matching interpreted NOTAMs to signed webhooks. Notamify already serves airline customers and thousands of pilots and aviation professionals, with an official Python SDK and an MCP server for agents.'
 finops:
@@ -228,7 +264,7 @@ overview: 'Skymerse publishes 1 API contract indexed on the [APIs.io](https://ap
   The Skymerse catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Skymerse''s developer surface includes authentication, changelog, sandbox, documentation, API reference, getting-started guide, engineering blog, and 23 more developer resources.'
+  Skymerse''s developer surface includes authentication, changelog, sandbox, documentation, API reference, getting-started guide, engineering blog, and 25 more developer resources.'
 plans:
 - name: Skymerse Plans Pricing
   plan_count: 3
@@ -236,7 +272,7 @@ plans:
 - name: Skymerse Price Estimates
   plan_count: 0
   slug: skymerse-price-estimates
-random_paper: 25
+random_paper: 15
 rate_limits:
 - limit_count: 2
   name: Skymerse Rate Limits
@@ -256,7 +292,7 @@ rules:
   slug: skymerse-rules
 score:
   band: strong
-  composite: 55.8
+  composite: 55.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -271,22 +307,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 56.73
+    base: 56.39
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 55.8
+    uncapped: 55.46
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 33
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 63.8
     contract_governance: 18.2
     contract_quality: 56.4
-    developer_ergonomics: 73.2
+    developer_ergonomics: 71.5
     discoverability: 71.7
     operational_transparency: 45.2
   previous_composite: 55.8
@@ -305,8 +341,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 13.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

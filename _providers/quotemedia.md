@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 5.3
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 4
 apis:
 - description: Cloud-based request/response REST API delivering real-time and delayed Level 1/Level 2 quotes, trades, historical OHLCV and tick data, full option chains with Greeks, fundamentals, earnings, news from
@@ -180,7 +182,7 @@ overview: 'QuoteMedia is listed with 4 APIs on the [APIs.io](https://apis.io/) n
 
 
   QuoteMedia''s developer surface includes authentication, developer portal, documentation, support, engineering blog, and 19 more developer resources.'
-random_paper: 4
+random_paper: 6
 score:
   band: emerging
   composite: 23.3
@@ -192,9 +194,9 @@ score:
       mean: 20.6
       score: 18.5
       weight: 0.15
-    base: 23.58
+    base: 23.62
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 23.26
+    uncapped: 23.3
   coverage:
     artifact_dirs: 18
     catalog_earned: 35.0
@@ -207,7 +209,7 @@ score:
     access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 44.0
+    developer_ergonomics: 44.2
     discoverability: 69.6
     operational_transparency: 14.3
   jurisdiction:
@@ -225,8 +227,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 18.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -35,18 +35,17 @@ agent_readiness:
     mcp_server: false
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: verified
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: documented
+    reversibility_documented: false
     spec_presence: true
-    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.3
-  scored_at: '2026-11-28'
+  score: 32.0
+  scored_at: '2026-11-21'
 agentic_access:
 - acting_count: 46
   human_in_the_loop: 0
@@ -121,7 +120,7 @@ apis:
   description: The Webhooks API from MarketSDK — 8 operation(s) for webhooks.
   name: MarketSDK Webhooks API
   slug: marketsdk-webhooks-api
-artifact_total: 68
+artifact_total: 67
 common:
 - group: agent
   href: https://artifacts.apis.io/marketsdk/agentic-access/marketsdk-agentic-access.yml
@@ -267,14 +266,6 @@ common:
   url: privacy/marketsdk-privacy-policy.yml
 created: '2026-10-30'
 description: MarketSDK is a headless API for high‑trust peer‑to‑peer marketplaces. It enables SaaS platforms to add a marketplace where users can sell templates, plugins, and extensions to each other without building payments, trust, or moderation infrastructure. Developers can start free in a sandbox, go live instantly, and retain 100 % of sales revenue.
-finops:
-- has_sources: true
-  method: derived
-  name: MarketSDK Finops
-  primary_unit: subscription
-  service_category: ''
-  slug: marketsdk-finops
-  template: false
 image: https://marketsdk.com/opengraph-image?89c1a0a068026426
 json_schemas:
 - name: AttributeSchemaObject
@@ -422,7 +413,7 @@ modified: '2026-10-30'
 name: MarketSDK
 nav: Providers
 network: true
-overview: 'MarketSDK publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Buyers API, Categories API, Listings API, and 10 more. Tagged areas include Marketplace, Software-as-a-Service, Payments, and Trust.
+overview: 'MarketSDK publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Buyers API, Categories API, Listings API, and 10 more. Tagged areas include Marketplace, Software-as-a-Service, Payments, and Trust.
 
 
   The MarketSDK catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -433,7 +424,7 @@ plans:
 - name: MarketSDK Plans Pricing
   plan_count: 4
   slug: marketsdk-plans-pricing
-random_paper: 4
+random_paper: 14
 rate_limits:
 - limit_count: 0
   name: MarketSDK Rate Limits
@@ -458,7 +449,7 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 62.9
+  composite: 58.5
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -473,31 +464,25 @@ score:
       mean: 7.06
       score: 50.0
       weight: 0.1
-    base: 56.02
+    base: 51.64
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.88
+    uncapped: 58.5
   coverage:
-    artifact_dirs: 37
-    catalog_earned: 72.8
+    artifact_dirs: 32
+    catalog_earned: 69.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 42.3
+    catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 66.0
+    access_clarity: 59.6
     contract_governance: 35.6
-    contract_quality: 73.6
+    contract_quality: 61.2
     developer_ergonomics: 66.0
     discoverability: 57.1
     operational_transparency: 9.5
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: not_a_repo
-  previous_composite: 61.6
+  previous_composite: 58.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -514,8 +499,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 36.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.28.1
+  scored_at: '2026-11-21'
   trend: flat
   upsert:
     applies: true

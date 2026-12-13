@@ -14,44 +14,75 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: bearer
+    cli: false
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
     markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
     onboarding_descriptor: false
-    openapi_examples: false
-    operation_distinctiveness: na
+    openapi_examples: partial
+    operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: documented
+    rate_limit_signal: verified
     reversibility_documented: documented
-    spec_presence: false
+    spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 13.5
-  scored_at: '2026-11-28'
+  score: 36.6
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Void's public API provides code review, MCP server functions, and sports scores.
   name: Void API
   slug: void-api
-artifact_total: 10
+- baseURL: https://a-to-mind.com
+  baseurl_source: declared
+  conformant_ops: 3
+  description: What Void can do and what is on sale.
+  name: A-to-Mind Discovery API
+  slug: a-to-mind-com-discovery-api
+- baseURL: https://a-to-mind.com
+  baseurl_source: declared
+  conformant_ops: 0
+  description: Void as an MCP server (streamable HTTP, JSON replies).
+  name: A-to-Mind MCP API
+  slug: a-to-mind-com-mcp-api
+- baseURL: https://a-to-mind.com
+  baseurl_source: declared
+  conformant_ops: 1
+  description: 'Void''s code review: instant pattern checks free, a closer read by an AI reviewer with a key.'
+  name: A-to-Mind Review API
+  slug: a-to-mind-com-review-api
+- baseURL: https://a-to-mind.com
+  baseurl_source: declared
+  conformant_ops: 0
+  description: The Sports API from A-to-Mind, for sports.
+  name: A-to-Mind Sports API
+  slug: a-to-mind-com-sports-api
+artifact_total: 13
 common:
+- group: other
+  href: https://artifacts.apis.io/a-to-mind-com/capabilities/a-to-mind-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/a-to-mind-com-capability-edges.yml
 - group: auth
   href: https://artifacts.apis.io/a-to-mind-com/security/a-to-mind-com-vulnerability-disclosure.yml
   title: ''
@@ -135,31 +166,26 @@ modified: '2026-10-31'
 name: A-to-Mind
 nav: Providers
 network: true
-overview: A-to-Mind publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 1 API. Tagged areas include Artificial Intelligence, Productivity, Personal Assistant, Knowledge Base, and Automation.
+overview: A-to-Mind publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Discovery API, MCP API, Review API, and 2 more. Tagged areas include Artificial Intelligence, Productivity, Personal Assistant, Knowledge Base, and Automation.
 plans:
 - name: A-to-Mind Plans Pricing
   plan_count: 0
   slug: a-to-mind-com-plans-pricing
-random_paper: 6
+random_paper: 26
 rate_limits:
 - limit_count: 0
   name: A-to-Mind Rate Limits
   slug: a-to-mind-com-rate-limits
-scopes:
-- name: A-to-Mind Scopes
-  scope_count: 0
-  slug: a-to-mind-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: emerging
-  composite: 16.2
+  band: thin
+  composite: 28.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.97
+      contribution: 0.6
       facet: regulatory
       mean: 15.1
-      score: 28.2
+      score: 19.1
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -167,21 +193,21 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 14.94
+    base: 28.09
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 16.2
+    uncapped: 27.98
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 28
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 11.8
   facets:
     access_clarity: 12.8
     contract_governance: 4.5
-    contract_quality: 7.1
+    contract_quality: 59.7
     developer_ergonomics: 0.0
     discoverability: 88.3
     operational_transparency: 9.5
@@ -206,13 +232,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 19.1
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/a-to-mind-com/a-to-mind-com-2026-12-08T090736.png
 security:
 - kind: authentication
   name: A-to-Mind Authentication

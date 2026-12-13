@@ -19,10 +19,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: flavored
-    agent_skills: unknown
+    agent_skills: documented
     agentic_access: derived
-    agentic_commerce: false
+    agentic_commerce: self
     auth_clarity: served
+    cli: false
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: documented
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 38.5
-  scored_at: '2026-11-28'
+  score: 38.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -61,71 +63,172 @@ apis:
   conformant_ops: 0
   description: The Brief API from kairossignal-com — 1 operation(s) for brief.
   name: kairossignal-com Brief API
+  phrasing_intents:
+  - id: getV1Brief
+    intent: Read the daily partner brief
+    question: What does the partner brief say about capacity versus demand divergence?
+  phrasing_ops: 1
   slug: kairossignal-com-brief-api
 - baseURL: https://kairossignal.com
   baseurl_source: declared
   conformant_ops: 0
   description: The Credits API from kairossignal-com — 6 operation(s) for credits.
   name: kairossignal-com Credits API
+  phrasing_intents:
+  - id: getV1CreditsBalance
+    intent: Check my credit balance
+    question: How many credits are left on my API key?
+  - id: getV1CreditsPricing
+    intent: Get the credit pricing catalog
+    question: How much does each product cost in credits?
+  - id: postV1CreditsPurchase
+    intent: Spend credits on a dataset
+    question: How do I buy a dataset with my credits?
+  - id: postV1CreditsRegister
+    intent: Register for a free API key with credits
+    question: How do I get a free API key with $5 in credits?
+  - id: listPurchases
+    intent: List my credit purchase history
+    question: Which datasets have I bought with my credits?
+  - id: getPurchaseReceipt
+    intent: Verify a credit purchase receipt
+    question: How do I verify a credit purchase receipt?
+  phrasing_ops: 6
   slug: kairossignal-com-credits-api
 - baseURL: https://kairossignal.com
   baseurl_source: declared
   description: The Export API from kairossignal-com — 1 operation(s) for export.
   name: kairossignal-com Export API
+  phrasing_intents:
+  - id: getV1Export
+    intent: Export a dataset as a CSV or NDJSON file
+    question: Can I download an entire dataset I'm entitled to as a single file?
+  phrasing_ops: 1
   slug: kairossignal-com-export-api
 - baseURL: https://kairossignal.com
   baseurl_source: declared
   description: The Market API from kairossignal-com — 1 operation(s) for market.
   name: kairossignal-com Market API
+  phrasing_intents:
+  - id: getV1Market
+    intent: Get price, market cap and FDV for 256 networks
+    question: What is the current price, market cap and fully diluted valuation of the top 256 networks?
+  phrasing_ops: 1
   slug: kairossignal-com-market-api
 - baseURL: https://kairossignal.com
   baseurl_source: declared
   description: The Mcp API from kairossignal-com — 1 operation(s) for mcp.
   name: kairossignal-com MCP API
+  phrasing_intents:
+  - id: postMcp
+    intent: Send an MCP JSON-RPC request to an agent
+    question: How do I send a JSON-RPC request to an MCP agent over HTTP?
+  phrasing_ops: 1
   slug: kairossignal-com-mcp-api
 - baseURL: https://kairossignal.com
   baseurl_source: declared
   conformant_ops: 0
   description: The Network API from kairossignal-com — 1 operation(s) for network.
   name: kairossignal-com Network API
+  phrasing_intents:
+  - id: getV1NetworkBySymbol
+    intent: Get metrics for one network
+    question: What metrics are available for a given network symbol?
+  phrasing_ops: 1
   slug: kairossignal-com-network-api
 - baseURL: https://kairossignal.com
   baseurl_source: declared
   conformant_ops: 0
   description: The Networks API from kairossignal-com — 1 operation(s) for networks.
   name: kairossignal-com Networks API
+  phrasing_intents:
+  - id: getV1Networks
+    intent: List all networks
+    question: Which networks are available to monitor?
+  phrasing_ops: 1
   slug: kairossignal-com-networks-api
 - baseURL: https://kairossignal.com
   baseurl_source: declared
   conformant_ops: 0
   description: The Provenance API from kairossignal-com — 1 operation(s) for provenance.
   name: kairossignal-com Provenance API
+  phrasing_intents:
+  - id: getV1Provenance
+    intent: Get provenance for all values
+    question: Which sources, verify URLs and staleness flags back every value?
+  phrasing_ops: 1
   slug: kairossignal-com-provenance-api
 - baseURL: https://kairossignal.com
   baseurl_source: declared
   conformant_ops: 0
   description: The Revenue API from kairossignal-com — 1 operation(s) for revenue.
   name: kairossignal-com Revenue API
+  phrasing_intents:
+  - id: getV1Revenue
+    intent: Get protocol fees and TVL across 92 networks
+    question: What are the protocol fees and TVL across the 92 supported networks?
+  phrasing_ops: 1
   slug: kairossignal-com-revenue-api
 - baseURL: https://kairossignal.com
   baseurl_source: declared
   conformant_ops: 0
   description: The Supply API from kairossignal-com — 1 operation(s) for supply.
   name: kairossignal-com Supply API
+  phrasing_intents:
+  - id: getV1Supply
+    intent: Get first-party supply telemetry
+    question: How much first-party supply telemetry is available?
+  phrasing_ops: 1
   slug: kairossignal-com-supply-api
 - baseURL: https://kairossignal.com
   baseurl_source: declared
   conformant_ops: 0
   description: The Try API from kairossignal-com — 1 operation(s) for try.
   name: kairossignal-com Try API
+  phrasing_intents:
+  - id: getTry
+    intent: Try the API without a key
+    question: Can I try the API without signing up or getting an API key?
+  phrasing_ops: 1
   slug: kairossignal-com-try-api
 - baseURL: https://kairossignal.com
   baseurl_source: declared
   description: The x402 API from kairossignal-com — 11 operation(s) for x402.
   name: kairossignal-com X402 API
+  phrasing_intents:
+  - id: x402_depin_provenance
+    intent: Get first-party supply snapshots for DePIN networks
+    question: What is the current capacity and utilization of a DePIN network?
+  - id: x402_depin_networks
+    intent: List DePIN networks and their telemetry tiers
+    question: Which DePIN networks have on-chain telemetry versus market data only?
+  - id: x402_depin_revenue_snapshot
+    intent: Get DefiLlama revenue figures for DePIN networks
+    question: What are the 24-hour and 30-day revenue figures for DePIN networks?
+  - id: x402_node_quality_score
+    intent: Compare raw and active node counts for DePIN networks
+    question: How many active nodes does a DePIN network have versus its raw count?
+  - id: x402_dilution_risk_map
+    intent: Get FDV/MC dilution ratios for DePIN networks
+    question: Which DePIN networks have the highest dilution risk?
+  - id: x402_gpu_supply_demand
+    intent: Get GPU inventory and Akash supply for DePIN networks
+    question: How much GPU inventory does io.net have by model?
+  - id: x402_sector_health_index
+    intent: Get a DePIN sector coverage and market index
+    question: What is the DePIN sector health index for a category?
+  - id: x402_geo_concentration
+    intent: Get node counts by country for DePIN networks
+    question: How many nodes does a DePIN network have in each country?
+  phrasing_ops: 11
   slug: kairossignal-com-x402-api
-artifact_total: 39
+artifact_total: 38
 common:
+- group: other
+  href: https://artifacts.apis.io/kairossignal-com/capabilities/kairossignal-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/kairossignal-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/kairossignal-com/agentic-access/kairossignal-com-agentic-access.yml
   title: ''
@@ -366,12 +469,12 @@ overview: 'kairossignal-com publishes 2 API contracts, indexed on the [APIs.io](
   The kairossignal-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  kairossignal-com''s developer surface includes authentication, signup flow, documentation, API reference, getting-started guide, engineering blog, pricing, and 34 more developer resources.'
+  kairossignal-com''s developer surface includes authentication, signup flow, documentation, API reference, getting-started guide, engineering blog, pricing, and 35 more developer resources.'
 plans:
 - name: kairossignal-com Plans Pricing
   plan_count: 5
   slug: kairossignal-com-plans-pricing
-random_paper: 13
+random_paper: 27
 rate_limits:
 - limit_count: 5
   name: kairossignal-com Rate Limits
@@ -389,21 +492,16 @@ rules:
     info: 2
     warn: 1
   slug: kairossignal-com-rules
-scopes:
-- name: kairossignal-com Scopes
-  scope_count: 0
-  slug: kairossignal-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 61.3
+  composite: 59.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 3.77
+      contribution: 2.3
       facet: regulatory
       mean: 15.1
-      score: 40.2
+      score: 30.4
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -411,22 +509,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 58.26
+    base: 58.02
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.32
+    uncapped: 59.61
   coverage:
-    artifact_dirs: 45
+    artifact_dirs: 46
     catalog_earned: 83.2
     catalog_earned_first_party: 24.0
     catalog_gap: 31.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.7
   facets:
     access_clarity: 74.5
     contract_governance: 22.0
     contract_quality: 61.5
-    developer_ergonomics: 49.3
+    developer_ergonomics: 48.1
     discoverability: 86.7
     operational_transparency: 52.4
   needs_work:
@@ -451,9 +549,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 30.4
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

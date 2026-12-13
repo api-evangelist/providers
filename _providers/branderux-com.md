@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 21.7
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: 'BranderUX API as documented publicly: 2 operations. Contract generated from the documentation by API Evangelist (2026-11-03); not the provider''s own document.'
@@ -53,6 +55,11 @@ asyncapis:
   name: Branderux Com Webhooks
   slug: branderux-com-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/branderux-com/capabilities/branderux-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/branderux-com-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/branderux-com/plans/branderux-com-plans-pricing.yml
   title: ''
@@ -174,6 +181,10 @@ common:
   title: ''
   type: AIPreferences
   url: ai-preferences/branderux-com-ai-preferences.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/branderux/claude-plugins
 coverage:
   checked: '2026-11-03'
   detail: Documentation pages are rendered HTML with no machine‑readable OpenAPI or AsyncAPI spec discovered.
@@ -208,12 +219,12 @@ overview: 'BranderUX is listed with 1 API on the [APIs.io](https://apis.io/) net
   The BranderUX catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  BranderUX''s developer surface includes documentation, pricing, getting-started guide, and 23 more developer resources.'
+  BranderUX''s developer surface includes documentation, pricing, getting-started guide, and 25 more developer resources.'
 plans:
 - name: BranderUX Plans Pricing
   plan_count: 5
   slug: branderux-com-plans-pricing
-random_paper: 9
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 68
@@ -229,7 +240,7 @@ rules:
   slug: branderux-com-rules
 score:
   band: thin
-  composite: 37.8
+  composite: 37.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -238,22 +249,22 @@ score:
       mean: 15.1
       score: 12.7
       weight: 0.15
-    base: 38.19
+    base: 37.99
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 37.83
+    uncapped: 37.63
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 26
     catalog_earned: 58.8
     catalog_earned_first_party: 12.0
     catalog_gap: 56.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
     access_clarity: 63.8
     contract_governance: 22.0
     contract_quality: 27.2
-    developer_ergonomics: 44.5
+    developer_ergonomics: 43.5
     discoverability: 55.4
     operational_transparency: 11.9
   needs_work:
@@ -278,8 +289,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 12.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.7
-  scored_at: '2026-11-28'
+  score: 21.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 0
@@ -803,7 +805,7 @@ plans:
 - name: Nutanix Price Estimates
   plan_count: 0
   slug: nutanix-price-estimates
-random_paper: 21
+random_paper: 19
 rate_limits:
 - limit_count: 4
   name: Nutanix Rate Limits
@@ -834,7 +836,7 @@ rules:
   slug: nutanix-rules
 score:
   band: exemplar
-  composite: 72.7
+  composite: 72.4
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -849,22 +851,22 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 68.99
+    base: 68.73
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 72.65
+    uncapped: 72.39
   coverage:
-    artifact_dirs: 44
+    artifact_dirs: 45
     catalog_earned: 88.0
     catalog_earned_first_party: 24.0
     catalog_gap: 27.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 93.6
     contract_governance: 31.8
     contract_quality: 71.1
-    developer_ergonomics: 57.7
+    developer_ergonomics: 56.4
     discoverability: 78.6
     operational_transparency: 71.4
   jurisdiction:
@@ -889,8 +891,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.1
-  scored_at: '2026-11-28'
+  score: 28.4
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -89,7 +91,7 @@ apis:
   description: The Users API from OANDA — 2 operation(s) for users.
   name: OANDA Users API
   slug: oanda-users-api
-artifact_total: 232
+artifact_total: 247
 collections:
 - collection_type: open
   name: OANDA v20 REST Accounts API
@@ -104,6 +106,65 @@ collections:
   name: OANDA v20 REST Accounts Users API
   slug: open-oanda-users-api
 common:
+- group: design
+  href: https://artifacts.apis.io/oanda/json-ld/oanda-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/oanda-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/oanda/vocabulary/oanda-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/oanda-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/oanda/rules/oanda-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/oanda-rules.yml
+- group: design
+  href: https://artifacts.apis.io/oanda/rules/oanda-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/oanda-jsonschema-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/oanda/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/oanda/data-model/oanda-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/oanda-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/oanda/errors/oanda-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/oanda-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/oanda/conformance/oanda-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/oanda-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/oanda/hosts/oanda-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/oanda-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/oanda/integrations/oanda-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/oanda-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/oanda/vendors/oanda-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/oanda-vendors.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://help.oanda.com/us/en/home.htm
 - group: commercial
   href: https://artifacts.apis.io/oanda/plans/oanda-plans-pricing.yml
   title: ''
@@ -813,7 +874,47 @@ json_schemas:
 - name: WeeklyAlignment
   property_count: 0
   slug: WeeklyAlignment
+- name: Account
+  property_count: 39
+  slug: oanda-account
+- name: AccountSummary
+  property_count: 36
+  slug: oanda-account-summary
+- name: Candlestick
+  property_count: 6
+  slug: oanda-candlestick
+- name: OrderBook
+  property_count: 5
+  slug: oanda-order-book
+- name: OrderFillTransaction
+  property_count: 26
+  slug: oanda-order-fill-transaction
+- name: PositionBook
+  property_count: 5
+  slug: oanda-position-book
+- name: Price
+  property_count: 9
+  slug: oanda-price
+- name: StopLossOrderTransaction
+  property_count: 21
+  slug: oanda-stop-loss-order-transaction
+- name: TakeProfitOrderTransaction
+  property_count: 18
+  slug: oanda-take-profit-order-transaction
+- name: TrailingStopLossOrderTransaction
+  property_count: 18
+  slug: oanda-trailing-stop-loss-order-transaction
+- name: UserInfoExternal
+  property_count: 3
+  slug: oanda-user-info-external
+- name: UserInfo
+  property_count: 4
+  slug: oanda-user-info
 jsonld:
+- class_count: 63
+  name: Oanda Context
+  property_count: 182
+  slug: oanda-context
 - class_count: 5
   name: Oanda Context
   property_count: 0
@@ -826,15 +927,15 @@ network: true
 overview: 'OANDA publishes 13 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Accounts API, Instruments API, Pricing API, and 7 more. Tagged areas include Foreign Exchange, FX Trading, CFD Trading, Financial Services, and Trading APIs.
 
 
-  The OANDA catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The OANDA catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  OANDA''s developer surface includes developer portal, documentation, getting-started guide, API reference, authentication, pricing, signup flow, and 15 more developer resources.'
+  OANDA''s developer surface includes support, developer portal, documentation, getting-started guide, API reference, authentication, pricing, and 27 more developer resources.'
 plans:
 - name: OANDA Plans Pricing
   plan_count: 6
   slug: oanda-plans-pricing
-random_paper: 21
+random_paper: 11
 rate_limits:
 - limit_count: 6
   name: OANDA Rate Limits
@@ -851,9 +952,21 @@ rules:
     info: 2
     warn: 3
   slug: oanda-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 100
+  extends:
+  - spectral:oas
+  name: OANDA API Rules
+  rule_count: 59
+  severity_counts:
+    error: 47
+    hint: 0
+    info: 2
+    warn: 10
+  slug: oanda-rules
 score:
-  band: thin
-  composite: 35.5
+  band: developing
+  composite: 41.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -868,41 +981,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 36.98
+    base: 43.01
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.54
+    uncapped: 41.57
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 47.3
+    artifact_dirs: 29
+    catalog_earned: 61.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 67.8
+    catalog_gap: 53.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 6.1
   facets:
     access_clarity: 25.5
-    contract_governance: 9.8
-    contract_quality: 55.2
-    developer_ergonomics: 50.0
+    contract_governance: 22.0
+    contract_quality: 69.3
+    developer_ergonomics: 55.2
     discoverability: 53.6
     operational_transparency: 11.9
   previous_composite: 35.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 100.0
       total: 4
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 15.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -912,6 +1028,10 @@ security:
   name: OANDA Domain Security
   slug: oanda-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+skill_count: 1
+skills:
+- name: oanda-close-position
+  slug: oanda-close-position
 slug: oanda
 tags:
 - Foreign Exchange

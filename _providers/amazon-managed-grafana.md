@@ -4,9 +4,9 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Freemium (free trial) · Self-serve signup
+  label: Paid (free trial) · Self-serve signup
   onboarding: self-serve
-  pricing: freemium
+  pricing: paid
   public: false
   source:
   - plans
@@ -23,6 +23,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.1
-  scored_at: '2026-11-28'
+  score: 35.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
@@ -60,26 +62,90 @@ apis:
   baseurl_source: declared
   description: The Tags API from Amazon Managed Grafana — 2 operation(s) for tags.
   name: Amazon Managed Grafana Tags API
+  phrasing_intents:
+  - id: ListTagsForResource
+    intent: List tags on a Grafana workspace
+    question: Which tags are attached to my Grafana workspace?
+  - id: TagResource
+    intent: Tag a Grafana workspace
+    question: How do I add a tag to a Grafana workspace?
+  - id: UntagResource
+    intent: Remove tags from a Grafana workspace
+    question: Can I remove a tag from a Grafana workspace?
+  phrasing_ops: 3
   slug: amazon-managed-grafana-tags-api
 - baseURL: https://grafana.amazonaws.com
   baseurl_source: declared
   description: The Versions API from Amazon Managed Grafana — 1 operation(s) for versions.
   name: Amazon Managed Grafana Versions API
+  phrasing_intents:
+  - id: ListVersions
+    intent: List Grafana versions available for workspaces
+    question: Which Grafana versions can I create a workspace with?
+  phrasing_ops: 1
   slug: amazon-managed-grafana-versions-api
 - baseURL: https://grafana.amazonaws.com
   baseurl_source: declared
   description: The Workspaces API from Amazon Managed Grafana — 8 operation(s) for workspaces.
   name: Amazon Managed Grafana Workspaces API
+  phrasing_intents:
+  - id: CreateWorkspace
+    intent: Create a Managed Grafana workspace
+    question: How do I spin up a new Grafana workspace without managing servers?
+  - id: ListWorkspaces
+    intent: List Managed Grafana workspaces
+    question: Which Amazon Managed Grafana workspaces exist in my account?
+  - id: DescribeWorkspace
+    intent: Describe a Managed Grafana workspace
+    question: What are the details of one Grafana workspace?
+  - id: UpdateWorkspace
+    intent: Update a Managed Grafana workspace
+    question: How do I rename an existing Grafana workspace?
+  - id: DeleteWorkspace
+    intent: Delete a Managed Grafana workspace
+    question: How do I delete a Grafana workspace I no longer use?
+  - id: CreateWorkspaceApiKey
+    intent: Create a Grafana API key for a workspace
+    question: How do I generate an API key to call a Grafana workspace's HTTP API?
+  - id: DeleteWorkspaceApiKey
+    intent: Delete a Grafana API key from a workspace
+    question: How do I revoke an API key from a Grafana workspace?
+  - id: DescribeWorkspaceAuthentication
+    intent: Describe a workspace's SSO authentication
+    question: Which SSO identity provider does my Grafana workspace use?
+  phrasing_ops: 15
   slug: amazon-managed-grafana-workspaces-api
 - baseURL: https://grafana.amazonaws.com
   baseurl_source: declared
   description: The Managed Grafana Serviceaccounts API from Amazon Managed Grafana — 2 operation(s) for managed grafana serviceaccounts.
   name: Amazon Managed Grafana Managed Grafana Serviceaccounts API
+  phrasing_intents:
+  - id: CreateWorkspaceServiceAccount
+    intent: Create a service account in a workspace
+    question: How do I create a service account for automated Grafana API calls?
+  - id: ListWorkspaceServiceAccounts
+    intent: List a workspace's service accounts
+    question: Which service accounts exist in my Grafana workspace?
+  - id: DeleteWorkspaceServiceAccount
+    intent: Delete a workspace service account
+    question: Can I delete a service account from a workspace?
+  phrasing_ops: 3
   slug: amazon-managed-grafana-serviceaccounts-api
 - baseURL: https://grafana.amazonaws.com
   baseurl_source: declared
   description: The Managed Grafana Tokens API from Amazon Managed Grafana — 2 operation(s) for managed grafana tokens.
   name: Amazon Managed Grafana Managed Grafana Tokens API
+  phrasing_intents:
+  - id: CreateWorkspaceServiceAccountToken
+    intent: Create a token for a service account
+    question: How do I generate a key for a workspace service account?
+  - id: ListWorkspaceServiceAccountTokens
+    intent: List a service account's API tokens
+    question: Which API tokens exist for a workspace service account?
+  - id: DeleteWorkspaceServiceAccountToken
+    intent: Delete a service account token
+    question: Can I revoke a service account's API token?
+  phrasing_ops: 3
   slug: amazon-managed-grafana-tokens-api
 artifact_total: 429
 collections:
@@ -1586,7 +1652,7 @@ plans:
 - name: Amazon Managed Grafana Plans Pricing
   plan_count: 4
   slug: amazon-managed-grafana-plans-pricing
-random_paper: 15
+random_paper: 17
 rate_limits:
 - limit_count: 19
   name: Amazon Managed Grafana Rate Limits
@@ -1629,7 +1695,7 @@ rules:
   slug: amazon-managed-grafana-spectral-rules
 score:
   band: exemplar
-  composite: 77.5
+  composite: 80.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -1644,22 +1710,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 75.17
+    base: 77.96
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 77.49
+    uncapped: 80.29
   coverage:
-    artifact_dirs: 45
+    artifact_dirs: 46
     catalog_earned: 96.0
     catalog_earned_first_party: 24.0
     catalog_gap: 19.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.8
   facets:
     access_clarity: 95.7
     contract_governance: 31.8
-    contract_quality: 84.1
-    developer_ergonomics: 60.7
+    contract_quality: 85.2
+    developer_ergonomics: 73.3
     discoverability: 88.3
     operational_transparency: 78.6
   previous_composite: 77.5
@@ -1669,8 +1735,8 @@ score:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 83.3
-      total: 6
+      marker_coverage: 100.0
+      total: 5
     mcp: first-party
   regulatory:
     applies: true
@@ -1678,8 +1744,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: false
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,14 +43,14 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 8.8
-  scored_at: '2026-11-28'
+  score: 8.3
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: Free Text‑to‑Speech API providing up to ~60 phrases per hour, with bearer token authentication. See the documentation for limits and usage.
   name: 101soundboards TTS API
   slug: tts-api
-artifact_total: 5
+artifact_total: 4
 common:
 - group: auth
   href: https://artifacts.apis.io/101soundboards-com/well-known/101soundboards-com-101soundboards-security.txt
@@ -184,43 +186,38 @@ overview: '101 Soundboards is listed with 1 API on the [APIs.io](https://apis.io
 
 
   101 Soundboards'' developer surface includes changelog, authentication, documentation, API reference, engineering blog, support, and 19 more developer resources.'
-random_paper: 8
+random_paper: 18
 rate_limits:
 - limit_count: 2
   name: 101 Soundboards Rate Limits
   slug: 101soundboards-com-rate-limits
-scopes:
-- name: 101 Soundboards Scopes
-  scope_count: 0
-  slug: 101soundboards-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 34.4
+  composite: 32.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.73
+      contribution: 0.26
       facet: regulatory
       mean: 17.9
-      score: 29.4
+      score: 19.6
       weight: 0.15
-    base: 32.66
+    base: 32.46
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.39
+    uncapped: 32.72
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 26
     catalog_earned: 45.0
     catalog_earned_first_party: 8.0
     catalog_gap: 70.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.7
   facets:
     access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 45.2
+    developer_ergonomics: 44.2
     discoverability: 76.8
     operational_transparency: 57.1
   needs_work:
@@ -238,14 +235,15 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 29.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 19.6
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
+screenshot: https://apis.io/screenshots/101soundboards-com/101soundboards-com-2026-12-08T090405.png
 security:
 - kind: authentication
   name: 101 Soundboards Authentication

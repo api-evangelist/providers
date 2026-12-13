@@ -18,15 +18,16 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: documented
     error_semantics: verified
     event_surface_described: false
     idempotency: false
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.1
-  scored_at: '2026-11-28'
+  score: 27.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 93
   human_in_the_loop: 0
@@ -53,13 +55,8 @@ agentic_access:
   operation_count: 167
   slug: frostbyte-agentic-access
   summary_line: 167 operations · 93 acting
-api_count: 7
+api_count: 8
 apis:
-- baseURL: https://agent-gateway-kappa.vercel.app
-  baseurl_source: declared
-  description: 12 services
-  name: Frostbyte Agent Infrastructure API
-  slug: frostbyte-agent-infrastructure-api
 - baseURL: https://agent-gateway-kappa.vercel.app
   baseurl_source: declared
   description: 1 services
@@ -105,7 +102,37 @@ apis:
   description: 1 services
   name: Frostbyte Security API
   slug: frostbyte-security-api
-artifact_total: 67
+- baseURL: https://agent-gateway-kappa.vercel.app
+  baseurl_source: declared
+  description: 12 services
+  name: Frostbyte Agent Infrastructure API
+  slug: frostbyte-agent-infrastructure-api
+- baseURL: https://agent-gateway-kappa.vercel.app
+  baseurl_source: declared
+  description: Usage statistics
+  name: Frostbyte Analytics API
+  slug: frostbyte-analytics-api
+- baseURL: https://agent-gateway-kappa.vercel.app
+  baseurl_source: declared
+  description: API key management
+  name: Frostbyte Auth API
+  slug: frostbyte-auth-api
+- baseURL: https://agent-gateway-kappa.vercel.app
+  baseurl_source: declared
+  description: Health and discovery
+  name: Frostbyte Meta API
+  slug: frostbyte-meta-api
+- baseURL: https://agent-gateway-kappa.vercel.app
+  baseurl_source: declared
+  description: USDC credit top-up
+  name: Frostbyte Payments API
+  slug: frostbyte-payments-api
+- baseURL: https://agent-gateway-kappa.vercel.app
+  baseurl_source: declared
+  description: Browse and discover agent services
+  name: Frostbyte Services API
+  slug: frostbyte-services-api
+artifact_total: 78
 collections:
 - collection_type: open
   name: Clawdia Agent Gateway API
@@ -159,6 +186,66 @@ collections:
   name: Frostbyte Web Scraper API
   slug: open-frostbyte-web-scraper
 common:
+- group: design
+  href: https://artifacts.apis.io/frostbyte/rules/frostbyte-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/frostbyte-rules.yml
+- group: design
+  href: https://artifacts.apis.io/frostbyte/rules/frostbyte-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/frostbyte-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/frostbyte/json-ld/frostbyte-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/frostbyte-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/frostbyte/vocabulary/frostbyte-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/frostbyte-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/frostbyte/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/frostbyte/data-model/frostbyte-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/frostbyte-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/frostbyte/errors/frostbyte-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/frostbyte-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/frostbyte/conformance/frostbyte-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/frostbyte-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/frostbyte/hosts/frostbyte-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/frostbyte-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/frostbyte/vendors/frostbyte-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/frostbyte-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/frostbyte/packages/frostbyte-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/frostbyte-packages.yml
+- group: build
+  href: https://artifacts.apis.io/frostbyte/packages/frostbyte-packages.yml
+  title: ''
+  type: Packages
+  url: packages/frostbyte-packages.yml
 - group: commercial
   href: https://artifacts.apis.io/frostbyte/plans/frostbyte-plans-pricing.yml
   title: ''
@@ -192,7 +279,7 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://api-catalog-three.vercel.app/
+  url: https://frostbyte-landing.vercel.app/
 - group: docs
   title: ''
   type: Documentation
@@ -213,8 +300,16 @@ common:
   title: ''
   type: PostmanCollection
   url: https://api-catalog-three.vercel.app/agent-gateway-collection.json
+coverage:
+  checked: '2026-12-09'
+  detail: Unable to verify ownership of the discovered OpenAPI spec at https://agent-gateway-kappa.vercel.app/openapi.json, so no usable contract was saved.
+  evidence:
+  - status: 200
+    url: https://agent-gateway-kappa.vercel.app/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-05-16'
-description: Free API platform for developers and AI agents — 40+ services including IP Geolocation, Crypto Prices, Screenshots, DNS, Scraping, Code Execution. Free tier of 200 credits with no signup; USDC on Base top-ups via x402 for higher volume.
+description: Free API platform for developers and AI agents — 40+ services including IP Geolocation, Crypto Prices, Screenshots, DNS, Scraping, Code Execution, and Data Analytics. It offers a generous free tier of 200 credits without requiring signup, and supports USDC on Base for top‑ups to handle higher volume usage. The platform is designed for easy integration, providing clear documentation, SDKs, and a sandbox environment for testing. Frostbyte aims to empower developers to build innovative applications across finance, security, and web services, with a focus on reliability and low latency.
 examples:
 - key_count: 6
   name: Frostbyte Code Execution Agent Coderunner Get Api Languages Example
@@ -307,15 +402,30 @@ finops:
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/frostbyte.png
 json_schemas:
+- name: ApiKey
+  property_count: 2
+  slug: frostbyte-api-key
+- name: Balance
+  property_count: 2
+  slug: frostbyte-balance
 - name: FrostbyteCreditBalance
   property_count: 5
   slug: frostbyte-credit-balance
 - name: FrostbyteCryptoPrice
   property_count: 8
   slug: frostbyte-crypto-price
+- name: GeoResponse
+  property_count: 11
+  slug: frostbyte-geo-response
 - name: FrostbyteIPGeolocation
   property_count: 9
   slug: frostbyte-ip-geolocation
+- name: PricesResponse
+  property_count: 2
+  slug: frostbyte-prices-response
+- name: Service
+  property_count: 7
+  slug: frostbyte-service
 json_structures:
 - name: Frostbyte Credit Balance Structure
   property_count: 0
@@ -330,18 +440,18 @@ modified: '2026-05-19'
 name: Frostbyte
 nav: Providers
 network: true
-overview: 'Frostbyte publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Agent Infrastructure API, Communication API, Crypto Prices API, and 7 more. Tagged areas include Developer Tools, Utility APIs, Geolocation, Cryptocurrency, and Screenshots.
+overview: 'Frostbyte publishes 8 API contracts, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Communication API, Crypto Prices API, Data & Analytics API, and 12 more. Tagged areas include Developer Tools, Utility APIs, Geolocation, Cryptocurrency, and Screenshots.
 
 
   The Frostbyte catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Frostbyte''s developer surface includes authentication, documentation, getting-started guide, and 9 more developer resources.'
+  Frostbyte''s developer surface includes authentication, documentation, getting-started guide, and 21 more developer resources.'
 plans:
 - name: Frostbyte Plans Pricing
   plan_count: 2
   slug: frostbyte-plans-pricing
-random_paper: 6
+random_paper: 14
 rate_limits:
 - limit_count: 0
   name: Frostbyte Rate Limits
@@ -372,7 +482,7 @@ rules:
   slug: frostbyte-rules
 score:
   band: thin
-  composite: 32.6
+  composite: 38.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -387,41 +497,44 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 33.9
+    base: 40.02
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 32.57
+    uncapped: 38.68
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 51.5
+    artifact_dirs: 29
+    catalog_earned: 68.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 63.5
+    catalog_gap: 47.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 6.1
   facets:
     access_clarity: 4.3
-    contract_governance: 13.6
-    contract_quality: 63.0
-    developer_ergonomics: 38.1
-    discoverability: 80.4
+    contract_governance: 31.8
+    contract_quality: 73.2
+    developer_ergonomics: 45.9
+    discoverability: 78.6
     operational_transparency: 0.0
   previous_composite: 32.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 80.0
-      total: 10
+      marker_coverage: 73.3
+      total: 15
+    mcp: unknown
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 9.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -435,6 +548,10 @@ security:
   name: Frostbyte Domain Security
   slug: frostbyte-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 1
+skills:
+- name: frostbyte-send-email-with-template
+  slug: frostbyte-send-email-with-template
 slug: frostbyte
 tags:
 - Developer Tools
@@ -445,5 +562,5 @@ tags:
 - DNS
 - Web Scraping
 - AI Agents
-website: https://api-catalog-three.vercel.app/
+website: https://frostbyte-landing.vercel.app/
 ---

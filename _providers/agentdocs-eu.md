@@ -23,6 +23,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -46,7 +48,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 38.4
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: AgentDocs API provides REST endpoints for managing workspaces, spaces, pages, and more.
@@ -242,7 +244,7 @@ plans:
 - name: agentdocs-eu Plans Pricing
   plan_count: 2
   slug: agentdocs-eu-plans-pricing
-random_paper: 19
+random_paper: 11
 rate_limits:
 - limit_count: 5
   name: agentdocs-eu Rate Limits
@@ -261,19 +263,19 @@ rules:
     warn: 0
   slug: agentdocs-eu-rules
 score:
-  band: developing
-  composite: 45.2
+  band: thin
+  composite: 36.8
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.97
+      contribution: 0.87
       facet: regulatory
       mean: 15.1
-      score: 28.2
+      score: 20.9
       weight: 0.15
-    base: 43.27
+    base: 35.89
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.24
+    uncapped: 36.76
   coverage:
     artifact_dirs: 23
     catalog_earned: 71.0
@@ -281,14 +283,14 @@ score:
     catalog_gap: 44.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -8.4
   facets:
-    access_clarity: 53.2
+    access_clarity: 27.7
     contract_governance: 19.7
     contract_quality: 22.4
-    developer_ergonomics: 57.1
+    developer_ergonomics: 48.8
     discoverability: 76.7
-    operational_transparency: 42.9
+    operational_transparency: 38.1
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
@@ -309,10 +311,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 20.9
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

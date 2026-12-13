@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: 'The Salt Security API Protection Platform provides full lifecycle API security including automated API discovery, posture governance, real-time threat protection, and remediation insights. It uses AI '
@@ -175,7 +177,7 @@ plans:
 - name: Salt Security Plans Pricing
   plan_count: 3
   slug: salt-security-plans-pricing
-random_paper: 17
+random_paper: 25
 rate_limits:
 - limit_count: 5
   name: Salt Security Rate Limits
@@ -203,9 +205,9 @@ score:
       mean: 15.1
       score: 4.5
       weight: 0.15
-    base: 12.17
+    base: 12.15
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 10.58
+    uncapped: 10.56
   coverage:
     artifact_dirs: 14
     catalog_earned: 46.3
@@ -218,7 +220,7 @@ score:
     access_clarity: 6.4
     contract_governance: 9.8
     contract_quality: 7.9
-    developer_ergonomics: 2.4
+    developer_ergonomics: 2.3
     discoverability: 57.1
     operational_transparency: 11.9
   previous_composite: 10.6
@@ -229,8 +231,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 4.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

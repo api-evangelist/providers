@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: bearer
+    cli: na
     consent_identity: signal
     delegated_identity: false
     dns_aid_index: na
@@ -36,16 +37,17 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
     unattended_agent_grants: na
-    well_known_catalog: false
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 35.5
-  scored_at: '2026-11-28'
+  score: 36.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 38
   human_in_the_loop: 0
@@ -53,7 +55,7 @@ agentic_access:
   operation_count: 50
   slug: lancedb-agentic-access
   summary_line: 50 operations · 38 acting
-api_count: 1
+api_count: 3
 apis:
 - description: Distributed, multi-tenant multimodal lakehouse. Adds curation and deduplication, Python UDF feature engineering, materialized views, GPU-accelerated index build via cuVS, distributed query, and direct
   name: LanceDB Enterprise
@@ -161,7 +163,17 @@ apis:
     question: Can I change the status or properties of a transaction in one atomic request?
   phrasing_ops: 2
   slug: lancedb-transaction-api
-artifact_total: 40
+- baseURL: https://github.com/lance-format/lance
+  baseurl_source: declared
+  description: The Data API from LanceDB, for data.
+  name: LanceDB Data API
+  slug: lancedb-data-api
+- baseURL: https://github.com/lance-format/lance
+  baseurl_source: declared
+  description: The Tables API from LanceDB, for tables.
+  name: LanceDB Tables API
+  slug: lancedb-tables-api
+artifact_total: 60
 collections:
 - collection_type: open
   name: Lance Namespace Specification Data API
@@ -188,6 +200,126 @@ collections:
   name: Lance Namespace Specification Data Transaction API
   slug: open-lancedb-transaction-api
 common:
+- group: design
+  href: https://artifacts.apis.io/lancedb/rules/lancedb-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/lancedb-rules.yml
+- group: design
+  href: https://artifacts.apis.io/lancedb/rules/lancedb-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/lancedb-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/lancedb/json-ld/lancedb-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/lancedb-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/lancedb/vocabulary/lancedb-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/lancedb-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/lancedb/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/lancedb/data-model/lancedb-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/lancedb-data-model.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://trust.lancedb.com/
+- group: auth
+  title: ''
+  type: Security
+  url: https://trust.lancedb.com
+- group: design
+  href: https://artifacts.apis.io/lancedb/errors/lancedb-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/lancedb-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/lancedb/conformance/lancedb-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/lancedb-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/lancedb/overlays/lancedb-materializedview-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/lancedb-materializedview-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/lancedb/llms/lancedb-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/lancedb-llms.txt
+- group: other
+  href: https://artifacts.apis.io/lancedb/a2a/lancedb-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/lancedb-a2a.yml
+- group: auth
+  href: https://artifacts.apis.io/lancedb/well-known/lancedb-www-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/lancedb-www-security.txt
+- group: auth
+  href: https://artifacts.apis.io/lancedb/well-known/lancedb-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/lancedb-security.txt
+- group: agent
+  href: https://artifacts.apis.io/lancedb/well-known/lancedb-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/lancedb-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/lancedb/hosts/lancedb-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/lancedb-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/lancedb/integrations/lancedb-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/lancedb-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/lancedb/vendors/lancedb-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/lancedb-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/lancedb/packages/lancedb-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/lancedb-packages.yml
+- group: build
+  href: https://artifacts.apis.io/lancedb/packages/lancedb-packages.yml
+  title: ''
+  type: Packages
+  url: packages/lancedb-packages.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.lancedb.com/enterprise/v1-16-1/quickstart
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://docs.rs/lancedb/latest/lancedb/index.html
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.lancedb.com/enterprise/v1-16-1/api-reference/rest
+- group: auth
+  href: https://artifacts.apis.io/lancedb/security/lancedb-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/lancedb-vulnerability-disclosure.yml
 - group: commercial
   href: https://artifacts.apis.io/lancedb/plans/lancedb-plans-pricing.yml
   title: ''
@@ -231,11 +363,6 @@ common:
   title: ''
   type: Authentication
   url: authentication/lancedb-authentication.yml
-- group: auth
-  href: https://artifacts.apis.io/lancedb/scopes/lancedb-scopes.yml
-  title: ''
-  type: OAuthScopes
-  url: scopes/lancedb-scopes.yml
 - group: company
   title: ''
   type: Website
@@ -276,18 +403,6 @@ common:
   title: ''
   type: LlmsText
   url: https://docs.lancedb.com/llms.txt
-- group: docs
-  title: ''
-  type: OpenAPI
-  url: https://raw.githubusercontent.com/api-evangelist/lancedb/main/openapi/lance-namespace-openapi.yaml
-- group: other
-  title: ''
-  type: Capabilities
-  url: https://raw.githubusercontent.com/api-evangelist/lancedb/main/capabilities/multimodal-retrieval.yaml
-- group: design
-  title: ''
-  type: Vocabulary
-  url: https://raw.githubusercontent.com/api-evangelist/lancedb/main/vocabulary/lancedb-vocabulary.yml
 - group: commercial
   href: https://artifacts.apis.io/lancedb/terms/lancedb-terms-of-service.yml
   title: ''
@@ -298,6 +413,18 @@ common:
   title: ''
   type: DataLicense
   url: data-license/lancedb-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/lancedb/lancedb-agent-plugins
+coverage:
+  checked: '2026-12-09'
+  detail: Docs are served as a JavaScript-rendered site; the OpenAPI spec is only a placeholder with localhost URLs.
+  evidence:
+  - status: 200
+    url: https://docs.lancedb.com/enterprise/v1-16-1/api-reference/rest
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-05-23'
 description: LanceDB is the AI-Native multimodal lakehouse built on the open-source Lance columnar storage format. It pairs an Apache 2.0 licensed embedded retrieval library (Python, TypeScript, Rust, Go, C, Java SDKs) with a managed cloud service (LanceDB Cloud) and an enterprise lakehouse (LanceDB Enterprise) that unify vector, full-text, hybrid, and SQL search across billions of multimodal records. The REST surface is governed by the open Lance Namespace specification (OpenAPI 3.1) covering namespace, table, index, tag, and transaction operations with first-class support for materialized views, schema evolution, and time-travel versioning. LanceDB is used in production by Midjourney, Runway, World Labs, Netflix, Character.AI, Uber, NVIDIA, ByteDance, Databricks, and others for RAG, agent memory, training data curation, feature engineering, and large-scale retrieval.
 examples:
@@ -326,12 +453,54 @@ finops:
   template: true
 image: https://kinlane-productions2.s3.amazonaws.com/api-evangelist-network/lancedb/lancedb-logo.png
 json_schemas:
+- name: AlterTableBackfillColumnsRequest
+  property_count: 16
+  slug: lancedb-alter-table-backfill-columns-request
+- name: AlterTransactionRequest
+  property_count: 4
+  slug: lancedb-alter-transaction-request
+- name: AnalyzeTableQueryPlanRequest
+  property_count: 21
+  slug: lancedb-analyze-table-query-plan-request
+- name: CreateMaterializedViewRequest
+  property_count: 8
+  slug: lancedb-create-materialized-view-request
+- name: CreateNamespaceRequest
+  property_count: 5
+  slug: lancedb-create-namespace-request
+- name: CreateTableIndexRequest
+  property_count: 15
+  slug: lancedb-create-table-index-request
+- name: CreateTableVersionRequest
+  property_count: 9
+  slug: lancedb-create-table-version-request
+- name: DescribeNamespaceRequest
+  property_count: 3
+  slug: lancedb-describe-namespace-request
+- name: DescribeTableRequest
+  property_count: 8
+  slug: lancedb-describe-table-request
+- name: DescribeTransactionRequest
+  property_count: 3
+  slug: lancedb-describe-transaction-request
+- name: DropNamespaceRequest
+  property_count: 5
+  slug: lancedb-drop-namespace-request
+- name: NamespaceExistsRequest
+  property_count: 3
+  slug: lancedb-namespace-exists-request
 - name: Lance Namespace
   property_count: 5
   slug: lancedb-namespace
 - name: LanceDB Query Request
   property_count: 13
   slug: lancedb-query
+- name: QueryTableRequest
+  property_count: 21
+  slug: lancedb-query-table-request
+- name: RefreshMaterializedViewRequest
+  property_count: 9
+  slug: lancedb-refresh-materialized-view-request
 - name: LanceDB Table
   property_count: 9
   slug: lancedb-table
@@ -349,18 +518,18 @@ modified: '2026-05-25'
 name: LanceDB
 nav: Providers
 network: true
-overview: 'LanceDB publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including MaterializedView API, Namespace API, Table API, and 9 more. Tagged areas include Vector Search, Multi-Modal, Lance Format, Lakehouse, and RAG.
+overview: 'LanceDB publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including MaterializedView API, Namespace API, Table API, and 11 more. Tagged areas include Vector Search, Multi-Modal, Lance Format, Lakehouse, and RAG.
 
 
   The LanceDB catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  LanceDB''s developer surface includes authentication, documentation, engineering blog, GitHub presence, support, and 20 more developer resources.'
+  LanceDB''s developer surface includes getting-started guide, API reference, authentication, documentation, engineering blog, GitHub presence, support, and 40 more developer resources.'
 plans:
 - name: LanceDB Plans Pricing
   plan_count: 4
   slug: lancedb-plans-pricing
-random_paper: 11
+random_paper: 13
 rate_limits:
 - limit_count: 1
   name: LanceDB Rate Limits
@@ -395,18 +564,18 @@ scopes:
   slug: lancedb-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 43.1
+  band: strong
+  composite: 54.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.86
+      contribution: 2.49
       facet: regulatory
       mean: 17.9
-      score: 23.6
+      score: 34.5
       weight: 0.15
     - against: base
-      contribution: 1.03
+      contribution: -0.04
       facet: open_source
       score: 50.0
       weight: 0.1
@@ -416,44 +585,47 @@ score:
       mean: 7.06
       score: 22.2
       weight: 0.1
-    base: 39.7
+    base: 50.43
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 43.09
+    uncapped: 54.39
   coverage:
-    artifact_dirs: 28
-    catalog_earned: 54.0
+    artifact_dirs: 39
+    catalog_earned: 61.5
     catalog_earned_first_party: 0.0
-    catalog_gap: 61.0
+    catalog_gap: 53.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 11.3
   facets:
-    access_clarity: 19.1
-    contract_governance: 27.3
-    contract_quality: 59.9
-    developer_ergonomics: 40.5
-    discoverability: 64.3
-    operational_transparency: 23.8
+    access_clarity: 25.5
+    contract_governance: 18.2
+    contract_quality: 71.5
+    developer_ergonomics: 64.5
+    discoverability: 80.4
+    operational_transparency: 33.3
   open_source:
     applies: true
     score: 50.0
   previous_composite: 43.1
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 4
+      marker_coverage: 66.7
+      total: 6
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 23.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 34.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: true
     score: 22.2
@@ -466,11 +638,23 @@ security:
 - kind: domain-security
   name: LanceDB Domain Security
   slug: lancedb-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+- kind: vulnerability-disclosure
+  name: LanceDB Vulnerability Disclosure
+  slug: lancedb-vulnerability-disclosure
+  summary_line: security.txt · contact published
 - kind: trust-center
   name: LanceDB Trust Center
   slug: lancedb-trust-center
   summary_line: SOC 2, HIPAA, GDPR
+skill_count: 3
+skills:
+- name: lancedb-insert-into-table
+  slug: lancedb-insert-into-table
+- name: lancedb-materialized-view-create-and-refresh
+  slug: lancedb-materialized-view-create-and-refresh
+- name: lancedb-transaction-update
+  slug: lancedb-transaction-update
 slug: lancedb
 tags:
 - Vector Search

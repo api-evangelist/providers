@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: derived
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: half
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 54.8
-  scored_at: '2026-11-28'
+  score: 54.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 4
@@ -180,6 +182,11 @@ asyncapis:
   name: Bewary Webhooks
   slug: bewary-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/bewary/capabilities/bewary-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/bewary-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/bewary/agentic-access/bewary-agentic-access.yml
   title: ''
@@ -346,6 +353,10 @@ common:
   title: ''
   type: DataLicense
   url: data-license/bewary-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://bewary.app/.well-known/agent-skills/index.json
 created: '2026-11-02'
 description: Bewary provides a scam detection API and MCP server for apps and AI agents. It checks links, domains, phone numbers, emails, wallets, IBANs, apps and payment handles for scams. A free key offers 1,000 credits per month, with prepaid credit packs available. The service offers real‑time verdicts (scam, suspicious, safe, unknown) and detailed reason codes, supporting developers, security teams and AI integrations. Operated by Reply200 Inc., Bewary aims to help prevent fraud across digital channels.
 finops:
@@ -446,12 +457,12 @@ overview: 'Bewary publishes 1 API contract, indexed on the [APIs.io](https://api
   The Bewary catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Bewary''s developer surface includes CLI, changelog, authentication, support, pricing, getting-started guide, API reference, and 28 more developer resources.'
+  Bewary''s developer surface includes CLI, changelog, authentication, support, pricing, getting-started guide, API reference, and 30 more developer resources.'
 plans:
 - name: Bewary Plans Pricing
   plan_count: 5
   slug: bewary-plans-pricing
-random_paper: 0
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 92
@@ -467,7 +478,7 @@ rules:
   slug: bewary-rules
 score:
   band: strong
-  composite: 62.9
+  composite: 63.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -482,22 +493,22 @@ score:
       mean: 7.06
       score: 38.9
       weight: 0.1
-    base: 59.18
+    base: 59.36
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.89
+    uncapped: 63.07
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 39
     catalog_earned: 69.8
     catalog_earned_first_party: 12.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 76.6
     contract_governance: 22.0
     contract_quality: 74.7
-    developer_ergonomics: 61.3
+    developer_ergonomics: 62.2
     discoverability: 75.0
     operational_transparency: 21.4
   needs_work:
@@ -523,8 +534,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

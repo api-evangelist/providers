@@ -16,10 +16,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: platform
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: false
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.2
-  scored_at: '2026-11-28'
+  score: 24.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 99
   human_in_the_loop: 0
@@ -62,26 +64,93 @@ apis:
   baseurl_source: declared
   description: The e-Authentication API from Evrotrust — 1 operation(s) for e-authentication.
   name: Evrotrust E Authentication API
+  phrasing_intents:
+  - id: post_document-auth-online
+    intent: Start an online eAuthentication request
+    question: How do I start an online eAuthentication request for a user with Evrotrust?
+  phrasing_ops: 1
   slug: evrotrust-e-authentication-api
 - baseURL: https://v.evrotrust.com/vendor
   baseurl_source: declared
   description: The e-Delivery API from Evrotrust — 3 operation(s) for e-delivery.
   name: Evrotrust E Delivery API
+  phrasing_intents:
+  - id: post_delivery-online
+    intent: Send a document for delivery
+    question: How do I send a file to a user through Evrotrust e-delivery?
+  - id: post_delivery-receipts-download
+    intent: Download delivery receipts for a transaction
+    question: How can I get the receipts for a document delivery transaction?
+  - id: post_delivery-receipts-status
+    intent: Check delivery status of sent documents
+    question: Has the recipient received the document I sent for delivery?
+  phrasing_ops: 3
   slug: evrotrust-e-delivery-api
 - baseURL: https://v.evrotrust.com/vendor
   baseurl_source: declared
   description: The e-Signatures API from Evrotrust — 6 operation(s) for e-signatures.
   name: Evrotrust E Signatures API
+  phrasing_intents:
+  - id: readyOfflineHashCertificate
+    intent: Report a one-time signing certificate hash
+    question: Is my one-time signing certificate hash ready?
+  - id: readyGroupOfflineDocument
+    intent: Report a one-time signing document group
+    question: Is the one-time signing document group ready?
+  - id: readyGroupDocument
+    intent: Report a document group status
+    question: Has the document group been signed, rejected or withdrawn?
+  - id: readyDocumentOffline
+    intent: Report a one-time signing document status
+    question: Is my one-time sign document now signed, rejected or expired?
+  - id: readyDocument
+    intent: Report a document's status
+    question: Has a document been signed, rejected, expired or failed face recognition?
+  - id: post_user-identification-status
+    intent: Check a user's identification status
+    question: Has the user been identified and is ready to sign?
+  phrasing_ops: 6
   slug: evrotrust-e-signatures-api
 - baseURL: https://v.evrotrust.com/vendor
   baseurl_source: declared
   description: The Evrotrust eID (Registered Users) API from Evrotrust — 4 operation(s) for evrotrust eid (registered users).
   name: Evrotrust Evrotrust eID (Registered Users) API
+  phrasing_intents:
+  - id: post_document-doc-identification
+    intent: Get a natural person's eID data
+    question: How do I fetch a natural person's eID data with name and address?
+  - id: post_document-doc-identification-lpis
+    intent: Get a legal entity's eID data
+    question: How do I get the eID data of a company for a vendor callback?
+  - id: post_user-certificate-get
+    intent: Get a registered user's certificate
+    question: Can I get the certificate of a registered Evrotrust user from their identification number and country?
+  - id: post_user-check-extended
+    intent: Check a user's registration status
+    question: How can I tell whether a person is a registered Evrotrust user?
+  phrasing_ops: 4
   slug: evrotrust-evrotrust-eid-registered-users-api
 - baseURL: https://v.evrotrust.com/vendor
   baseurl_source: declared
   description: The Ident Lite (Advanced, Basic) API from Evrotrust — 5 operation(s) for ident lite (advanced, basic).
   name: Evrotrust Ident Lite (Advanced, Basic) API
+  phrasing_intents:
+  - id: post_onetimeidentification-getdata
+    intent: Get data for a one-time ID check
+    question: How do I fetch the data behind a one-time identification reference?
+  - id: post_onetimeidentification-mobilesdk-getdatajwt
+    intent: Get user data from a mobile SDK eID
+    question: How do I get the user data collected by the mobile SDK after an eID?
+  - id: post_onetimeidentification-mobilesdk-status
+    intent: Check a mobile SDK eID status
+    question: Has the user completed the eID flow in the mobile SDK yet?
+  - id: post_onetimeidentification-status
+    intent: Check a one-time identification status
+    question: Is a one-time identification request finished, and for which user and country?
+  - id: post_onetimeidentification-validaterefid
+    intent: Validate an identification reference ID
+    question: Is my identification reference ID valid before I start an eID?
+  phrasing_ops: 5
   slug: evrotrust-ident-lite-advanced-basic-api
 - baseURL: https://v.evrotrust.com/vendor
   baseurl_source: declared
@@ -97,11 +166,30 @@ apis:
   baseurl_source: declared
   description: The Signing via App/SDK (Documents) API from Evrotrust — 3 operation(s) for signing via app/sdk (documents).
   name: Evrotrust Signing via App/SDK (Documents) API
+  phrasing_intents:
+  - id: post_document-doc-online
+    intent: eSign a single document
+    question: How do I sign one document online through the app SDK?
+  - id: post_document-group-online
+    intent: Sign a group of documents electronically
+    question: How do I send a batch of documents to a customer for electronic signature?
+  - id: post_document-withdraw
+    intent: Withdraw a signed document file
+    question: Can I withdraw a file I previously sent for signature?
+  phrasing_ops: 3
   slug: evrotrust-signing-via-app-sdk-documents-api
 - baseURL: https://v.evrotrust.com/vendor
   baseurl_source: declared
   description: The Signing via App/SDK (Hash) API from Evrotrust — 2 operation(s) for signing via app/sdk (hash).
   name: Evrotrust Signing via App/SDK (Hash) API
+  phrasing_intents:
+  - id: post_document-group-hash-online
+    intent: eSign a group of documents by hash
+    question: How do I send a batch of documents for e-signing by hash?
+  - id: post_document-hash-online
+    intent: Send a document hash for online e-signing
+    question: How do I send a document's hash to be signed online with Evrotrust?
+  phrasing_ops: 2
   slug: evrotrust-signing-via-app-sdk-hash-api
 artifact_total: 30
 common:
@@ -366,7 +454,7 @@ plans:
 - name: Evrotrust Plans Pricing
   plan_count: 4
   slug: evrotrust-plans-pricing
-random_paper: 8
+random_paper: 14
 rate_limits:
 - limit_count: 0
   name: Evrotrust Rate Limits
@@ -385,15 +473,15 @@ rules:
     warn: 7
   slug: evrotrust-rules
 score:
-  band: exemplar
-  composite: 67.0
+  band: strong
+  composite: 60.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.14
+      contribution: 1.19
       facet: regulatory
       mean: 15.1
-      score: 29.4
+      score: 23.0
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -401,9 +489,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 65.59
+    base: 59.87
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 67.03
+    uncapped: 60.35
   coverage:
     artifact_dirs: 43
     catalog_earned: 74.8
@@ -411,12 +499,12 @@ score:
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: -6.6
   facets:
-    access_clarity: 80.9
+    access_clarity: 69.1
     contract_governance: 35.6
     contract_quality: 65.7
-    developer_ergonomics: 73.2
+    developer_ergonomics: 56.4
     discoverability: 85.0
     operational_transparency: 42.9
   needs_work:
@@ -425,7 +513,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 65.8
+  previous_composite: 67.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -447,10 +535,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 23.0
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: true
     score: 0.0

@@ -17,6 +17,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,7 +42,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 0
 artifact_total: 23
 common:
@@ -149,7 +151,7 @@ overview: 'Brooks Brothers is profiled on the [APIs.io](https://apis.io/) networ
 
 
   Brooks Brothers'' developer surface includes engineering blog, signup flow, authentication, and 8 more developer resources.'
-random_paper: 14
+random_paper: 6
 score:
   band: minimal
   composite: 10.4
@@ -161,9 +163,9 @@ score:
       mean: 15.1
       score: 10.8
       weight: 0.15
-    base: 11.08
+    base: 11.02
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 10.44
+    uncapped: 10.38
   coverage:
     artifact_dirs: 4
     catalog_earned: 27.0
@@ -176,7 +178,7 @@ score:
     access_clarity: 17.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 14.3
+    developer_ergonomics: 14.0
     discoverability: 48.2
     operational_transparency: 0.0
   jurisdiction:
@@ -192,8 +194,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

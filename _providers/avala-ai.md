@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: conformant
-    agent_skills: unknown
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.4
-  scored_at: '2026-11-28'
+  score: 29.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 64
   human_in_the_loop: 0
@@ -118,6 +120,11 @@ apis:
   slug: avala-ai-webhooks-api
 artifact_total: 51
 common:
+- group: other
+  href: https://artifacts.apis.io/avala-ai/capabilities/avala-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/avala-ai-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/avala-ai/agentic-access/avala-ai-agentic-access.yml
   title: ''
@@ -304,6 +311,18 @@ common:
   title: ''
   type: Attestations
   url: compliance/avala-ai-compliance.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/avala-ai/avala-sdk-ts
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.avala.ai/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.avala.ai/.well-known/skills/index.json
 created: '2026-11-02'
 description: Turn fleet data into better Physical AI models. Avala AI, Inc. provides a fleet learning infrastructure that ingests MCAP and RRD, imports LeRobot and ROS bag streams via SDKs, connects custom formats with adapters, and publishes traceable training releases. The platform offers versioned, traceable datasets, labeling with full audit, quality control, and model feedback loops, enabling organizations to turn their sensor data into continuously improving AI models.
 image: https://avala.ai/api/og?title=Fleet+Learning+Infrastructure+for+Physical+AI&description=Turn+fleet+data+into+better+Physical+AI+models.+Ingest+MCAP+and+RRD%2C+publish+traceable+training+releases+and+trace+model+failures+to+the+data+that+shaped+them.
@@ -414,8 +433,8 @@ overview: 'Avala AI, Inc. publishes 1 API contract, indexed on the [APIs.io](htt
   The Avala AI, Inc. catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Avala AI, Inc.''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 34 more developer resources.'
-random_paper: 10
+  Avala AI, Inc.''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 38 more developer resources.'
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 93
@@ -430,15 +449,15 @@ rules:
     warn: 5
   slug: avala-ai-rules
 score:
-  band: strong
-  composite: 61.4
+  band: developing
+  composite: 52.9
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.64
+      contribution: 1.56
       facet: regulatory
       mean: 15.1
-      score: 32.7
+      score: 25.5
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -446,24 +465,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 59.5
+    base: 52.09
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 61.44
+    uncapped: 52.94
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 33
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -8.5
   facets:
-    access_clarity: 53.2
+    access_clarity: 25.5
     contract_governance: 35.6
     contract_quality: 70.2
-    developer_ergonomics: 70.7
+    developer_ergonomics: 64.4
     discoverability: 85.7
-    operational_transparency: 33.3
+    operational_transparency: 28.6
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
@@ -490,13 +509,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 25.5
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: falling
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/avala-ai/avala-ai-2026-12-08T193434.png
 security:
 - kind: authentication
   name: Avala AI, Inc. Authentication

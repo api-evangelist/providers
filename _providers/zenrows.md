@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: true
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 54.2
-  scored_at: '2026-11-28'
+  score: 56.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -208,6 +210,46 @@ common:
   title: ''
   type: Vocabulary
   url: https://raw.githubusercontent.com/api-evangelist/zenrows/refs/heads/main/vocabulary/zenrows-vocabulary.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/zenrows/cli
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/zenrows/copilot-zenrows
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/zenrows/cursor-zenrows
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/zenrows/claude-zenrows
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/zenrows/zenrows-integrations
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/zenrows/openclaw-zenrows
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/zenrows/grok-zenrows
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/zenrows/openai-zenrows
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.zenrows.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://zenrows.com/.well-known/agent-skills/index.json
 created: '2026-05-25'
 description: 'ZenRows is a Spanish web scraping platform headquartered in Madrid that lets developers collect public web data at scale without managing proxies, browsers, or CAPTCHAs. A single API key unlocks four products against a shared 55M+ residential IP pool across 190+ countries: the Universal Scraper API (HTTP scrape with JS rendering, anti-bot bypass, screenshots, CSS/AI extraction, and PDF/markdown output), the Scraping Browser (cloud Playwright/Puppeteer/CDP browser over WebSocket), Residential Proxies (HTTP/SOCKS5 with sticky sessions and country targeting), and a set of vertical Scraper APIs for Amazon, Google, Walmart, Zillow, and Idealista. ZenRows also ships first-party Python, Node.js, and Go SDKs, a Scrapy middleware, deep integrations across Playwright, Puppeteer, Selenium, Scrapy, LangChain, LlamaIndex, OpenAI Agents SDK, Zapier, n8n, Make, Pipedream, Node-RED, MuleSoft, Clay, and an official MCP server (hosted at https://mcp.zenrows.com/mcp and as @zenrows/mcp on npm)
   exposing scrape and 30+ browser automation tools to AI agents.'
@@ -252,12 +294,12 @@ overview: 'ZenRows publishes 1 API contract, indexed on the [APIs.io](https://ap
   The ZenRows catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  ZenRows'' developer surface includes authentication, documentation, pricing, signup flow, engineering blog, status page, changelog, and 22 more developer resources.'
+  ZenRows'' developer surface includes authentication, documentation, pricing, signup flow, engineering blog, status page, changelog, and 32 more developer resources.'
 plans:
 - name: ZenRows Plans Pricing
   plan_count: 8
   slug: zenrows-plans-pricing
-random_paper: 12
+random_paper: 8
 rate_limits:
 - limit_count: 12
   name: ZenRows Rate Limits
@@ -288,7 +330,7 @@ rules:
   slug: zenrows-rules
 score:
   band: thin
-  composite: 34.3
+  composite: 32.2
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -298,7 +340,7 @@ score:
       score: 10.0
       weight: 0.15
     - against: base
-      contribution: -3.97
+      contribution: -3.74
       facet: open_source
       score: 0.0
       weight: 0.1
@@ -308,24 +350,24 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 39.73
+    base: 37.36
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.28
+    uncapped: 32.16
   coverage:
     artifact_dirs: 25
-    catalog_earned: 60.4
+    catalog_earned: 55.9
     catalog_earned_first_party: 0.0
-    catalog_gap: 54.6
+    catalog_gap: 59.1
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.1
   facets:
     access_clarity: 25.5
-    contract_governance: 27.3
+    contract_governance: 13.6
     contract_quality: 62.6
-    developer_ergonomics: 25.0
+    developer_ergonomics: 30.7
     discoverability: 66.7
-    operational_transparency: 31.0
+    operational_transparency: 16.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -352,8 +394,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

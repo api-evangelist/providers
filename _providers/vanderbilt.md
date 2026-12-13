@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.6
-  scored_at: '2026-11-28'
+  score: 26.4
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: 'Self-hosted DSpace 9.1 institutional repository on Vanderbilt''s own domain and infrastructure. The HAL REST API root at irbe.library.vanderbilt.edu/server/api advertises 80 link relations and reports '
@@ -95,7 +97,7 @@ apis:
   description: SPARQL 1.1 query operations.
   name: Vanderbilt University SPARQL API
   slug: vanderbilt-sparql-api
-artifact_total: 22
+artifact_total: 21
 common:
 - group: company
   title: ''
@@ -202,6 +204,26 @@ common:
   title: ''
   type: DataProcessing
   url: privacy/vanderbilt-privacy-policy.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/vanderbilt-data-science/brightspace-skills-suite
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/vanderbilt-data-science/knowledge-spaces
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/vanderbilt-data-science/ai-days-2026
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/vanderbilt-data-science/study-eval
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/vanderbilt-data-science/ai-first-template
 created: '2026-06-03'
 description: 'Vanderbilt University is a private research university in Nashville, Tennessee. Its programmable footprint is real but narrow, and it does not live where a company''s would: there is no central developer portal, no API key, and no self-service onboarding anywhere on vanderbilt.edu. What exists is operated almost entirely by the Jean and Alexander Heard Libraries, and all of it is open to the public without a credential. Three surfaces were verified live on 2026-09-01: the Vanderbilt Television News Archive serverless API, which serves 98,371 network television news broadcasts and 969,224 news segments recorded continuously since 5 August 1968; a public SPARQL 1.1 endpoint at sparql.vanderbilt.edu holding 14.4 million triples of linked open data; and the Vanderbilt Institutional Repository, a self-hosted DSpace 9.1 deployment exposing both a HAL REST API and an OAI-PMH endpoint under the university''s own domain. Vanderbilt''s identity estate — an Okta org on onevu.vanderbilt.edu
   and a Microsoft Entra ID tenant for vanderbilt.edu — publishes live OpenID Connect discovery and SAML 2.0 metadata. Library discovery runs on Ex Libris Alma/Primo as a vendor tenancy (01VAN_INST) and is not Vanderbilt''s contract. The Azure API Management developer portal and the VUIT API Services catalog page recorded in the June 2026 profile were re-probed and are both dead; they have been removed rather than left standing as claims.'
@@ -234,12 +256,12 @@ overview: 'Vanderbilt University publishes 2 API contracts, indexed on the [APIs
   The Vanderbilt University catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Vanderbilt University''s developer surface includes authentication, code examples, and 21 more developer resources.'
+  Vanderbilt University''s developer surface includes authentication, code examples, and 26 more developer resources.'
 plans:
 - name: Vanderbilt University Plans Pricing
   plan_count: 2
   slug: vanderbilt-plans-pricing
-random_paper: 1
+random_paper: 3
 rate_limits:
 - limit_count: 1
   name: Vanderbilt University Rate Limits
@@ -257,21 +279,16 @@ rules:
     info: 2
     warn: 2
   slug: vanderbilt-rules
-scopes:
-- name: Vanderbilt University Scopes
-  scope_count: 0
-  slug: vanderbilt-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 27.0
+  composite: 26.7
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.92
+      contribution: -0.55
       facet: regulatory
       mean: 18.4
-      score: 24.5
+      score: 14.7
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -279,9 +296,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 26.8
+    base: 27.92
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.01
+    uncapped: 26.65
   coverage:
     artifact_dirs: 23
     catalog_earned: 60.0
@@ -289,12 +306,12 @@ score:
     catalog_gap: 55.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.3
   facets:
     access_clarity: 17.0
     contract_governance: 28.8
     contract_quality: 25.5
-    developer_ergonomics: 28.6
+    developer_ergonomics: 34.2
     discoverability: 66.1
     operational_transparency: 9.5
   jurisdiction:
@@ -323,9 +340,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 24.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 14.7
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

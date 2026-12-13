@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: false
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.9
-  scored_at: '2026-11-28'
+  score: 30.5
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -77,8 +79,13 @@ apis:
   description: The Roles API from startup-jobs — 1 operation(s) for roles.
   name: startup-jobs Roles API
   slug: startup-jobs-roles-api
-artifact_total: 26
+artifact_total: 25
 common:
+- group: other
+  href: https://artifacts.apis.io/startup-jobs/capabilities/startup-jobs-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/startup-jobs-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/startup-jobs/agentic-access/startup-jobs-agentic-access.yml
   title: ''
@@ -195,12 +202,12 @@ overview: 'startup-jobs publishes 1 API contract, indexed on the [APIs.io](https
   The startup-jobs catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  startup-jobs'' developer surface includes authentication and 15 more developer resources.'
+  startup-jobs'' developer surface includes authentication and 16 more developer resources.'
 plans:
 - name: startup-jobs Plans Pricing
   plan_count: 0
   slug: startup-jobs-plans-pricing
-random_paper: 14
+random_paper: 2
 rate_limits:
 - limit_count: 1
   name: startup-jobs Rate Limits
@@ -218,38 +225,33 @@ rules:
     info: 3
     warn: 1
   slug: startup-jobs-rules
-scopes:
-- name: startup-jobs Scopes
-  scope_count: 0
-  slug: startup-jobs-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 29.9
+  composite: 28.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 0.83
+      contribution: -0.64
       facet: regulatory
       mean: 15.1
-      score: 20.6
+      score: 10.8
       weight: 0.15
-    base: 29.11
+    base: 29.05
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 29.93
+    uncapped: 28.4
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 31
     catalog_earned: 52.8
     catalog_earned_first_party: 0.0
     catalog_gap: 62.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.5
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
     contract_quality: 71.7
-    developer_ergonomics: 13.7
+    developer_ergonomics: 13.4
     discoverability: 51.8
     operational_transparency: 4.8
   needs_work:
@@ -274,9 +276,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 10.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

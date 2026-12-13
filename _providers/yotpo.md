@@ -16,12 +16,14 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: na
@@ -36,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
@@ -44,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.2
-  scored_at: '2026-11-28'
+  score: 40.1
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -200,6 +203,18 @@ common:
   title: ''
   type: FinOps
   url: finops/yotpo-finops.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/yotpoltd/cADR
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://www.yotpo.com/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://yotpo.com/.well-known/agent-skills/index.json
 created: '2026-06-25'
 description: Yotpo is an eCommerce retention marketing platform offering Reviews & Ratings, Loyalty & Referrals, Subscriptions, and visual UGC. Each product exposes a documented REST API - the UGC/Reviews and Core APIs under api.yotpo.com (app key plus OAuth utoken) and the Loyalty & Referrals API under loyalty.yotpo.com (program GUID plus API key) - so merchants can sync orders, products, and customers and drive reviews, points, and redemptions programmatically. Yotpo's SMS & Email (SMSBump) products were discontinued on December 31, 2025.
 finops:
@@ -222,12 +237,12 @@ overview: 'Yotpo publishes 1 API contract, indexed on the [APIs.io](https://apis
   The Yotpo catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Yotpo''s developer surface includes authentication, engineering blog, documentation, and 10 more developer resources.'
+  Yotpo''s developer surface includes authentication, engineering blog, documentation, and 13 more developer resources.'
 plans:
 - name: Yotpo Plans Pricing
   plan_count: 4
   slug: yotpo-plans-pricing
-random_paper: 25
+random_paper: 11
 rate_limits:
 - limit_count: 4
   name: Yotpo Rate Limits
@@ -247,7 +262,7 @@ rules:
   slug: yotpo-rules
 score:
   band: thin
-  composite: 34.6
+  composite: 35.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -262,9 +277,9 @@ score:
       mean: 7.06
       score: 50.0
       weight: 0.1
-    base: 30.95
+    base: 32.07
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 34.6
+    uncapped: 35.72
   coverage:
     artifact_dirs: 18
     catalog_earned: 47.5
@@ -272,12 +287,12 @@ score:
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 12.8
     contract_governance: 13.6
     contract_quality: 48.7
-    developer_ergonomics: 28.6
+    developer_ergonomics: 34.2
     discoverability: 73.2
     operational_transparency: 11.9
   previous_composite: 34.6
@@ -294,8 +309,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

@@ -20,10 +20,11 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.2
-  scored_at: '2026-11-28'
+  score: 32.7
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -61,26 +63,75 @@ apis:
   baseurl_source: declared
   description: 'Asynchronous batch endpoint for very large SERP datasets. Jobs are submitted together and results are POSTed back to a caller-supplied webhook_url, or polled by batch id. Available on the Medium plan '
   name: Zenserp Batch API
+  phrasing_intents:
+  - id: listBatches
+    intent: List my submitted SERP batches
+    question: Which SERP batches have I submitted?
+  - id: submitBatch
+    intent: Submit a batch of SERP jobs
+    question: How do I fetch a large number of SERP results in one go?
+  - id: getBatch
+    intent: Check a batch's status and results
+    question: Has my batch finished yet?
+  phrasing_ops: 3
   slug: zenserp-batch-api
 - baseURL: https://app.zenserp.com/api/v2
   baseurl_source: declared
   description: 'Reference list endpoints publishing the enumerations the Search API parameters must draw from: supported interface languages (hl), countries (gl), canonical Google geo-targeting locations, and search-'
   name: Zenserp Lists API
+  phrasing_intents:
+  - id: listLanguages
+    intent: List supported Google search languages
+    question: Which language codes can I use for Google search results?
+  - id: listCountries
+    intent: List supported Google search countries
+    question: Which country codes can I use for Google search results?
+  - id: listLocations
+    intent: List supported Google geo locations
+    question: Which locations can I target for Google search results?
+  - id: listEngines
+    intent: List supported Google search engines
+    question: Which Google search engines can I use for results?
+  phrasing_ops: 4
   slug: zenserp-lists-api
 - baseURL: https://app.zenserp.com/api/v2
   baseurl_source: declared
   description: Core search endpoint. One GET operation returns Google web, image, video, news, shopping and maps results (selected with tbm) plus Bing, Yandex, DuckDuckGo and YouTube results (selected with search_en
   name: Zenserp Search API
+  phrasing_intents:
+  - id: search
+    intent: Search Google, Bing, Yandex or DuckDuckGo
+    question: How do I search Google for a keyword and get the top results?
+  - id: getStatus
+    intent: Check how many API requests remain
+    question: How many search requests are left on my API key?
+  - id: getStatusPost
+    intent: Check remaining requests with a POST
+    question: Can I check my remaining request quota with a POST request?
+  phrasing_ops: 3
   slug: zenserp-search-api
 - baseURL: https://app.zenserp.com/api/v1
   baseurl_source: declared
   description: Google Shopping product page endpoint, resolving a single product variant by product_id or a full product cluster across all merchants by gpc_id. Product ids are obtained from a shopping search. Serve
   name: Zenserp Shopping Product Page API
+  phrasing_intents:
+  - id: shoppingProductPage
+    intent: Get a shopping product page
+    question: How do I get the product details for a Google Shopping product ID?
+  phrasing_ops: 1
   slug: zenserp-shopping-api
 - baseURL: https://app.zenserp.com/api/v1
   baseurl_source: declared
   description: Google Trends endpoints exposing keyword interest over time for one or more keywords, and the currently trending searches for a category, language and region. Served from the v1 base, not v2.
   name: Zenserp Trends API
+  phrasing_intents:
+  - id: trendsSearch
+    intent: Get Google Trends for keywords
+    question: How do I compare Google Trends for several keywords?
+  - id: trendsTrending
+    intent: Get currently trending Google searches
+    question: What are the hottest trending searches right now?
+  phrasing_ops: 2
   slug: zenserp-trends-api
 artifact_total: 27
 asyncapis:
@@ -311,7 +362,7 @@ plans:
 - name: Zenserp Price Estimates
   plan_count: 0
   slug: zenserp-price-estimates
-random_paper: 21
+random_paper: 19
 rate_limits:
 - limit_count: 7
   name: Zenserp Rate Limits
@@ -329,8 +380,8 @@ rules:
     warn: 4
   slug: zenserp-jsonschema-spectral-rules
 score:
-  band: developing
-  composite: 53.0
+  band: strong
+  composite: 54.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -345,9 +396,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 53.73
+    base: 55.11
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 52.96
+    uncapped: 54.34
   coverage:
     artifact_dirs: 36
     catalog_earned: 78.3
@@ -355,12 +406,12 @@ score:
     catalog_gap: 36.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.3
   facets:
-    access_clarity: 51.1
+    access_clarity: 59.6
     contract_governance: 14.4
     contract_quality: 63.9
-    developer_ergonomics: 66.1
+    developer_ergonomics: 64.5
     discoverability: 73.2
     operational_transparency: 40.5
   previous_composite: 53.0
@@ -380,8 +431,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 14.7
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

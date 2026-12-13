@@ -18,6 +18,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -41,7 +43,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 29.0
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -55,31 +57,94 @@ apis:
   baseurl_source: declared
   description: OAuth 2.0 token management
   name: Silverpop Authentication API
+  phrasing_intents:
+  - id: createAccessToken
+    intent: Get an OAuth access token
+    question: How do I get an OAuth access token for Acoustic Campaign?
+  phrasing_ops: 1
   slug: silverpop-authentication-api
 - baseURL: https://api-campaign-us-1.goacoustic.com
   baseurl_source: declared
   description: Email campaign management
   name: Silverpop Campaigns API
+  phrasing_intents:
+  - id: listCampaigns
+    intent: List email campaigns
+    question: Which email campaigns are in my account?
+  - id: createCampaign
+    intent: Create an email campaign
+    question: How do I create a new email campaign?
+  - id: getCampaign
+    intent: Get an email campaign
+    question: What are the details of a specific email campaign?
+  - id: scheduleCampaign
+    intent: Schedule an email campaign
+    question: How do I send an email campaign on a specific date?
+  phrasing_ops: 4
   slug: silverpop-campaigns-api
 - baseURL: https://api-campaign-us-1.goacoustic.com
   baseurl_source: declared
   description: Contact (recipient) list management
   name: Silverpop Contacts API
+  phrasing_intents:
+  - id: listDatabases
+    intent: List contact databases
+    question: Which contact databases exist in my account?
+  - id: listContacts
+    intent: List contacts in a database
+    question: How do I pull the email addresses in one of my lists?
+  - id: addContact
+    intent: Add a contact to a database
+    question: How do I add a new email address to a list?
+  - id: getContact
+    intent: Get a contact's details
+    question: What are the attributes of a specific contact?
+  - id: updateContact
+    intent: Update a contact's attributes
+    question: How do I change an existing contact's email address?
+  - id: removeContact
+    intent: Remove a contact from a database
+    question: How do I opt a contact out of a list?
+  phrasing_ops: 6
   slug: silverpop-contacts-api
 - baseURL: https://api-campaign-us-1.goacoustic.com
   baseurl_source: declared
   description: Marketing automation program management
   name: Silverpop Programs API
+  phrasing_intents:
+  - id: listPrograms
+    intent: List marketing automation programs
+    question: Which marketing automation programs exist in my account?
+  - id: getProgram
+    intent: Get a marketing automation program
+    question: What is the status of a specific marketing automation program?
+  phrasing_ops: 2
   slug: silverpop-programs-api
 - baseURL: https://api-campaign-us-1.goacoustic.com
   baseurl_source: declared
   description: Campaign reporting and analytics
   name: Silverpop Reports API
+  phrasing_intents:
+  - id: getCampaignSummary
+    intent: Get performance metrics for a sent campaign
+    question: What were the overall results of a campaign I already sent?
+  - id: getCampaignOpens
+    intent: List who opened a sent campaign
+    question: Who opened my sent campaign?
+  - id: getCampaignClicks
+    intent: List who clicked links in a sent campaign
+    question: Which recipients clicked links in my sent campaign?
+  phrasing_ops: 3
   slug: silverpop-reports-api
 - baseURL: https://api-campaign-us-1.goacoustic.com
   baseurl_source: declared
   description: Transactional email and SMS messaging
   name: Silverpop Transactional API
+  phrasing_intents:
+  - id: sendTransactionalMessage
+    intent: Send a transactional email or SMS
+    question: How do I send a one-off transactional email to a customer?
+  phrasing_ops: 1
   slug: silverpop-transactional-api
 artifact_total: 25
 collections:
@@ -324,7 +389,7 @@ plans:
 - name: Silverpop Plans Pricing
   plan_count: 3
   slug: silverpop-plans-pricing
-random_paper: 8
+random_paper: 16
 rate_limits:
 - limit_count: 2
   name: Silverpop Rate Limits
@@ -355,7 +420,7 @@ rules:
   slug: silverpop-rules
 score:
   band: strong
-  composite: 62.7
+  composite: 62.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -370,22 +435,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 62.55
+    base: 62.23
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 62.65
+    uncapped: 62.33
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 35
     catalog_earned: 69.5
     catalog_earned_first_party: 20.0
     catalog_gap: 45.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.4
   facets:
     access_clarity: 78.7
     contract_governance: 31.8
     contract_quality: 59.7
-    developer_ergonomics: 69.0
+    developer_ergonomics: 67.4
     discoverability: 83.9
     operational_transparency: 45.2
   previous_composite: 62.7
@@ -404,8 +469,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 25.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

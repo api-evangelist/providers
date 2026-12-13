@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
-    agentic_access: false
+    agent_skills: documented
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: quarter
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -28,11 +29,12 @@ agent_readiness:
     event_surface_described: false
     idempotency: verified
     markdown_negotiation: na
-    mcp_server: documented
+    mcp_server: templated
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -41,8 +43,15 @@ agent_readiness:
     unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 51.1
-  scored_at: '2026-11-28'
+  score: 53.2
+  scored_at: '2026-12-12'
+agentic_access:
+- acting_count: 824
+  human_in_the_loop: 31
+  name: DataRobot Agentic Access
+  operation_count: 1761
+  slug: datarobot-agentic-access
+  summary_line: 1761 operations · 824 acting · 31 human-in-the-loop
 api_count: 1
 apis:
 - description: DataRobot's public REST API (v2) for projects, modeling, predictions, deployments, MLOps monitoring, governance, and agentic workflows. Personal API keys are sent as bearer tokens against regional bas
@@ -478,8 +487,33 @@ apis:
   description: Manage AI workload deployments and their lifecycle.
   name: DataRobot Workloads API
   slug: datarobot-workloads-api
-artifact_total: 99
+artifact_total: 281
 common:
+- group: agent
+  href: https://artifacts.apis.io/datarobot/agentic-access/datarobot-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/datarobot-agentic-access.yml
+- group: agent
+  href: https://artifacts.apis.io/datarobot/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/datarobot/conventions/datarobot-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/datarobot-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/datarobot/errors/datarobot-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/datarobot-problem-types.yml
+- group: build
+  href: https://artifacts.apis.io/datarobot/integrations/datarobot-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/datarobot-integration-edges.yml
 - group: company
   title: ''
   type: BlogRSS
@@ -689,16 +723,441 @@ common:
   title: ''
   type: DataLicense
   url: data-license/datarobot-data-license.yml
+coverage:
+  checked: '2026-12-08'
+  detail: Docs page lists an OpenAPI specification link but the file returns 404, providing no machine‑readable contract.
+  evidence:
+  - status: 404
+    url: https://docs.datarobot.com/en/docs/api/public-api/openapi.yaml
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-07-17'
 description: DataRobot is an enterprise AI platform for building, deploying, governing, and monitoring predictive and generative AI models and agentic workflows. It exposes a public REST API (v2), first-party Python and R clients, a `dr` command-line tool, and an MCP surface (Global MCP plus deployable standalone servers) that lets agentic coding environments call DataRobot tools and resources. Developers authenticate with personal API keys (bearer tokens) against regional endpoints (US/EU/JP), while OAuth 2.0 / OIDC via app.datarobot.com backs agent and integration auth. The platform covers AutoML, MLOps deployment and monitoring, model governance and compliance documentation, and code-first GenAI/agent development. Surfaced as a portfolio company of Norwest Venture Partners, Sapphire Ventures, and Techstars, and enriched by the API Evangelist pipeline.
 image: https://www.datarobot.com/wp-content/uploads/2021/09/DataRobot-Logo.png
 json_schemas:
+- name: ActivityEventDescriptionsListResponse
+  property_count: 5
+  slug: datarobot-activity-event-descriptions-list-response
+- name: AgentCardListResponse
+  property_count: 5
+  slug: datarobot-agent-card-list-response
+- name: AgentChatCompletionRequest
+  property_count: 4
+  slug: datarobot-agent-chat-completion-request
+- name: AgentChatCompletionResponse
+  property_count: 3
+  slug: datarobot-agent-chat-completion-response
+- name: ApplicationTemplateCloneResponse
+  property_count: 2
+  slug: datarobot-application-template-clone-response
+- name: ApplicationTemplateCreate
+  property_count: 7
+  slug: datarobot-application-template-create
+- name: ApplicationTemplateListResponse
+  property_count: 5
+  slug: datarobot-application-template-list-response
+- name: ApplicationTemplateMediaUpload
+  property_count: 1
+  slug: datarobot-application-template-media-upload
+- name: ApplicationTemplateRepositoryUrlResponse
+  property_count: 1
+  slug: datarobot-application-template-repository-url-response
+- name: ApplicationTemplateUpdate
+  property_count: 6
+  slug: datarobot-application-template-update
+- name: ApplyEntitlementSetLeaseRequest
+  property_count: 4
+  slug: datarobot-apply-entitlement-set-lease-request
+- name: ApprovalPolicyMatchResponse
+  property_count: 5
+  slug: datarobot-approval-policy-match-response
+- name: ArtifactFormatted
+  property_count: 13
+  slug: datarobot-artifact-formatted
+- name: ArtifactRepositoryFormatted
+  property_count: 10
+  slug: datarobot-artifact-repository-formatted
+- name: ArtifactRepositoryListResponse
+  property_count: 5
+  slug: datarobot-artifact-repository-list-response
+- name: AuditLogsRetrieveOneResponse
+  property_count: 9
+  slug: datarobot-audit-logs-retrieve-one-response
+- name: AuditLogsRetrieveResponse
+  property_count: 5
+  slug: datarobot-audit-logs-retrieve-response
+- name: AutomatedDocCreate
+  property_count: 6
+  slug: datarobot-automated-doc-create
+- name: AutomatedDocListResponse
+  property_count: 5
+  slug: datarobot-automated-doc-list-response
+- name: BatchPredictionJobCreate
+  property_count: 31
+  slug: datarobot-batch-prediction-job-create
+- name: BatchPredictionJobDefinitionsCreate
+  property_count: 34
+  slug: datarobot-batch-prediction-job-definitions-create
+- name: BatchPredictionJobDefinitionsUpdate
+  property_count: 34
+  slug: datarobot-batch-prediction-job-definitions-update
+- name: BlenderRetrieveResponse
+  property_count: 49
+  slug: datarobot-blender-retrieve-response
+- name: BlueprintResponse
+  property_count: 12
+  slug: datarobot-blueprint-response
+- name: CalendarRecord
+  property_count: 12
+  slug: datarobot-calendar-record
+- name: CatalogExtendedDetailsResponse
+  property_count: 25
+  slug: datarobot-catalog-extended-details-response
+- name: ChangeRequestCreate
+  property_count: 0
+  slug: datarobot-change-request-create
+- name: ChangeRequestResponse
+  property_count: 19
+  slug: datarobot-change-request-response
+- name: ChangeRequestUpdate
+  property_count: 3
+  slug: datarobot-change-request-update
+- name: ChunkDefinitionCreate
+  property_count: 0
+  slug: datarobot-chunk-definition-create
+- name: ChunkDefinitionPaginatedResponse
+  property_count: 5
+  slug: datarobot-chunk-definition-paginated-response
+- name: ChunkDefinitionResponse
+  property_count: 10
+  slug: datarobot-chunk-definition-response
+- name: ClusterLicenseRetrieveResponseLicense
+  property_count: 13
+  slug: datarobot-cluster-license-retrieve-response-license
+- name: ClusterLicenseRetrieveResponse
+  property_count: 2
+  slug: datarobot-cluster-license-retrieve-response
+- name: ClusterLicenseUpdate
+  property_count: 1
+  slug: datarobot-cluster-license-update
+- name: ComplianceDocTemplateCreate
+  property_count: 4
+  slug: datarobot-compliance-doc-template-create
+- name: ComplianceDocTemplateUpdate
+  property_count: 5
+  slug: datarobot-compliance-doc-template-update
+- name: ComputeShapInsightsRequest
+  property_count: 7
+  slug: datarobot-compute-shap-insights-request
+- name: CreateCredentialsResponse
+  property_count: 7
+  slug: datarobot-create-credentials-response
+- name: CreateCustomJobFromTemplateGallery
+  property_count: 10
+  slug: datarobot-create-custom-job-from-template-gallery
+- name: CreateCustomJob
+  property_count: 10
+  slug: datarobot-create-custom-job
+- name: CreateDriverRequest
+  property_count: 8
+  slug: datarobot-create-driver-request
+- name: CreateMemorySpaceRequest
+  property_count: 5
+  slug: datarobot-create-memory-space-request
+- name: CreatePredictionFromDataset
+  property_count: 12
+  slug: datarobot-create-prediction-from-dataset
+- name: CreateSessionRequest
+  property_count: 5
+  slug: datarobot-create-session-request
+- name: CreateSidecarModelMetricValidationRequest
+  property_count: 12
+  slug: datarobot-create-sidecar-model-metric-validation-request
+- name: CredentialsBody
+  property_count: 0
+  slug: datarobot-credentials-body
+- name: CredentialsListAssociationsResponse
+  property_count: 5
+  slug: datarobot-credentials-list-associations-response
+- name: CredentialsUpdate
+  property_count: 33
+  slug: datarobot-credentials-update
+- name: CustomApplication
+  property_count: 24
+  slug: datarobot-custom-application
+- name: CustomApplicationSourceVersionCreate
+  property_count: 8
+  slug: datarobot-custom-application-source-version-create
+- name: CustomApplicationSourceVersionUpdate
+  property_count: 7
+  slug: datarobot-custom-application-source-version-update
+- name: CustomJobResponse
+  property_count: 13
+  slug: datarobot-custom-job-response
+- name: CustomJobRunListResponse
+  property_count: 5
+  slug: datarobot-custom-job-run-list-response
+- name: CustomJobRunResponse
+  property_count: 12
+  slug: datarobot-custom-job-run-response
+- name: CustomModelCreate
+  property_count: 23
+  slug: datarobot-custom-model-create
+- name: CustomModelLLMValidationResponse
+  property_count: 17
+  slug: datarobot-custom-model-llmvalidation-response
+- name: CustomModelResponse
+  property_count: 37
+  slug: datarobot-custom-model-response
+- name: CustomModelTestsResponse
+  property_count: 20
+  slug: datarobot-custom-model-tests-response
+- name: CustomModelVersionCreateFromLatest
+  property_count: 18
+  slug: datarobot-custom-model-version-create-from-latest
+- name: CustomModelVersionCreate
+  property_count: 17
+  slug: datarobot-custom-model-version-create
+- name: CustomModelVersionResponse
+  property_count: 23
+  slug: datarobot-custom-model-version-response
+- name: CustomScoringMetricCreate
+  property_count: 4
+  slug: datarobot-custom-scoring-metric-create
+- name: CustomScoringMetricListResponse
+  property_count: 5
+  slug: datarobot-custom-scoring-metric-list-response
+- name: CustomScoringMetricResponse
+  property_count: 15
+  slug: datarobot-custom-scoring-metric-response
+- name: CustomScoringMetricVersionFilesResponse
+  property_count: 4
+  slug: datarobot-custom-scoring-metric-version-files-response
+- name: CustomScoringMetricVersionListResponse
+  property_count: 4
+  slug: datarobot-custom-scoring-metric-version-list-response
+- name: CustomScoringMetricVersionResponse
+  property_count: 12
+  slug: datarobot-custom-scoring-metric-version-response
+- name: CustomTaskVersionCreateFromLatest
+  property_count: 9
+  slug: datarobot-custom-task-version-create-from-latest
+- name: CustomTaskVersionCreate
+  property_count: 8
+  slug: datarobot-custom-task-version-create
+- name: CustomTaskVersionResponse
+  property_count: 18
+  slug: datarobot-custom-task-version-response
+- name: CustomTemplateCreatePayload
+  property_count: 10
+  slug: datarobot-custom-template-create-payload
+- name: CustomTemplateEntity
+  property_count: 11
+  slug: datarobot-custom-template-entity
+- name: CustomTemplateUpdatePayload
+  property_count: 10
+  slug: datarobot-custom-template-update-payload
+- name: DataSliceRetrieveSubsetSizeResponse
+  property_count: 7
+  slug: datarobot-data-slice-retrieve-subset-size-response
+- name: DataSourceRetrieveResponse
+  property_count: 8
+  slug: datarobot-data-source-retrieve-response
+- name: DataStoreCredentialsWithCredentialsTypeSupport
+  property_count: 5
+  slug: datarobot-data-store-credentials-with-credentials-type-support
+- name: DatasetDefPaginatedResponse
+  property_count: 5
+  slug: datarobot-dataset-def-paginated-response
+- name: DatasetDefResponse
+  property_count: 6
+  slug: datarobot-dataset-def-response
+- name: DatasetDefVersionPaginatedResponse
+  property_count: 5
+  slug: datarobot-dataset-def-version-paginated-response
+- name: DatasetDescribePermissionsResponse
+  property_count: 23
+  slug: datarobot-dataset-describe-permissions-response
+- name: Datasource
+  property_count: 10
+  slug: datarobot-datasource
+- name: DatetimeModelDetailsResponse
+  property_count: 56
+  slug: datarobot-datetime-model-details-response
+- name: DatetimeTrendPlotsCreate
+  property_count: 6
+  slug: datarobot-datetime-trend-plots-create
+- name: DeleteSearchApiResponse
+  property_count: 2
+  slug: datarobot-delete-search-api-response
+- name: DeploymentCreateFromLearningModel
+  property_count: 8
+  slug: datarobot-deployment-create-from-learning-model
+- name: DeploymentCreateFromModelPackage
+  property_count: 10
+  slug: datarobot-deployment-create-from-model-package
+- name: DeploymentRetrieveResponse
+  property_count: 26
+  slug: datarobot-deployment-retrieve-response
+- name: DeploymentSettingsResponse
+  property_count: 13
+  slug: datarobot-deployment-settings-response
+- name: DeploymentSettingsUpdate
+  property_count: 13
+  slug: datarobot-deployment-settings-update
+- name: DriverConfigurationRetrieveResponse
+  property_count: 13
+  slug: datarobot-driver-configuration-retrieve-response
+- name: DriverResponse
+  property_count: 10
+  slug: datarobot-driver-response
+- name: EditSidecarModelMetricValidationRequest
+  property_count: 11
+  slug: datarobot-edit-sidecar-model-metric-validation-request
+- name: EntitlementSetLeaseResponse
+  property_count: 0
+  slug: datarobot-entitlement-set-lease-response
+- name: EntitlementSetLeasesRequest
+  property_count: 5
+  slug: datarobot-entitlement-set-leases-request
+- name: EntitlementSetLeasesResponse
+  property_count: 5
+  slug: datarobot-entitlement-set-leases-response
+- name: EntityTagCreate
+  property_count: 2
+  slug: datarobot-entity-tag-create
+- name: EntityTagListResponse
+  property_count: 5
+  slug: datarobot-entity-tag-list-response
+- name: EntityTagResponse
+  property_count: 3
+  slug: datarobot-entity-tag-response
+- name: EntityTagUpdate
+  property_count: 1
+  slug: datarobot-entity-tag-update
+- name: EvaluateEntitlementsRequest
+  property_count: 1
+  slug: datarobot-evaluate-entitlements-request
+- name: EvaluateEntitlementsResponse
+  property_count: 1
+  slug: datarobot-evaluate-entitlements-response
+- name: EvaluationDatasetConfigurationResponse
+  property_count: 19
+  slug: datarobot-evaluation-dataset-configuration-response
+- name: EventResponse
+  property_count: 9
+  slug: datarobot-event-response
+- name: FeatureTransform
+  property_count: 5
+  slug: datarobot-feature-transform
+- name: FeaturelistResponse
+  property_count: 8
+  slug: datarobot-featurelist-response
+- name: FullDatasetDetailsResponse
+  property_count: 33
+  slug: datarobot-full-dataset-details-response
+- name: GenerateTransformationPlan
+  property_count: 12
+  slug: datarobot-generate-transformation-plan
+- name: GenericRecipeFromDataset
+  property_count: 0
+  slug: datarobot-generic-recipe-from-dataset
 - name: GetRegistereddeploymentsResponse
   property_count: 2
   slug: datarobot-get-registereddeployments-response
+- name: GuardConfigurationCreate
+  property_count: 27
+  slug: datarobot-guard-configuration-create
+- name: GuardConfigurationRetrieveResponse
+  property_count: 36
+  slug: datarobot-guard-configuration-retrieve-response
+- name: GuardConfigurationUpdate
+  property_count: 23
+  slug: datarobot-guard-configuration-update
+- name: GuardTemplateRetrieveResponse
+  property_count: 33
+  slug: datarobot-guard-template-retrieve-response
+- name: HealthSettings
+  property_count: 7
+  slug: datarobot-health-settings
+- name: ImageBuildFormattedList
+  property_count: 5
+  slug: datarobot-image-build-formatted-list
+- name: ImageBuildFormatted
+  property_count: 12
+  slug: datarobot-image-build-formatted
+- name: InputArtifact
+  property_count: 6
+  slug: datarobot-input-artifact
+- name: LanguageModelDefinitionResponse
+  property_count: 21
+  slug: datarobot-language-model-definition-response
+- name: ListCredentialsAssociationsResponse
+  property_count: 5
+  slug: datarobot-list-credentials-associations-response
+- name: ListSearchStudyResponse
+  property_count: 5
+  slug: datarobot-list-search-study-response
+- name: LLMBlueprintResponse
+  property_count: 28
+  slug: datarobot-llmblueprint-response
+- name: LLMTestConfigurationResponse
+  property_count: 13
+  slug: datarobot-llmtest-configuration-response
+- name: LLMTestResultResponse
+  property_count: 18
+  slug: datarobot-llmtest-result-response
+- name: MemorySearch
+  property_count: 9
+  slug: datarobot-memory-search
+- name: MemorySpaceResponse
+  property_count: 11
+  slug: datarobot-memory-space-response
+- name: ModelCapabilitiesRetrieveResponse
+  property_count: 33
+  slug: datarobot-model-capabilities-retrieve-response
+- name: ModelDetailsResponse
+  property_count: 47
+  slug: datarobot-model-details-response
+- name: ModelReplacementSubmission
+  property_count: 4
+  slug: datarobot-model-replacement-submission
+- name: ModelReplacementValidationRequest
+  property_count: 2
+  slug: datarobot-model-replacement-validation-request
+- name: ModelReplacementValidationResponse
+  property_count: 3
+  slug: datarobot-model-replacement-validation-response
+- name: ModelRocCurveResponse
+  property_count: 6
+  slug: datarobot-model-roc-curve-response
+- name: ModelingFeatureResponse
+  property_count: 25
+  slug: datarobot-modeling-feature-response
+- name: OtelMetricConfigCreatePayload
+  property_count: 6
+  slug: datarobot-otel-metric-config-create-payload
+- name: OtelMetricConfigObject
+  property_count: 7
+  slug: datarobot-otel-metric-config-object
+- name: OtelMetricConfigUpdatePayload
+  property_count: 6
+  slug: datarobot-otel-metric-config-update-payload
+- name: OtelMetricValuesOverTimeSegmentByMultipleAttrsRequest
+  property_count: 8
+  slug: datarobot-otel-metric-values-over-time-segment-by-multiple-attrs-request
+- name: OverallModerationConfigurationResponse
+  property_count: 7
+  slug: datarobot-overall-moderation-configuration-response
+- name: OverallModerationConfigurationUpdate
+  property_count: 5
+  slug: datarobot-overall-moderation-configuration-update
 - name: PatchApiV2MemoryMemoryspaceidSessionsSessionidRequest
   property_count: 1
   slug: datarobot-patch-api-v2-memory-memoryspaceid-sessions-sessionid-request
+- name: PermutationFeatureImpactResponse
+  property_count: 8
+  slug: datarobot-permutation-feature-impact-response
 - name: PostApiV2ProjectsRequest
   property_count: 1
   slug: datarobot-post-api-v2-projects-request
@@ -711,6 +1170,123 @@ json_schemas:
 - name: PostOauth2TokenResponse
   property_count: 4
   slug: datarobot-post-oauth2-token-response
+- name: PPSImageMetadataResponse
+  property_count: 9
+  slug: datarobot-ppsimage-metadata-response
+- name: PredictionDatasetRetrieveResponse
+  property_count: 20
+  slug: datarobot-prediction-dataset-retrieve-response
+- name: PredictionFromCatalogDataset
+  property_count: 14
+  slug: datarobot-prediction-from-catalog-dataset
+- name: PredictionUsageRetrieveResponse
+  property_count: 5
+  slug: datarobot-prediction-usage-retrieve-response
+- name: PrimeModelDetailsRetrieveResponse
+  property_count: 50
+  slug: datarobot-prime-model-details-retrieve-response
+- name: ProjectFeatureResponse
+  property_count: 30
+  slug: datarobot-project-feature-response
+- name: ProjectSecondaryDatasetConfigResponse
+  property_count: 12
+  slug: datarobot-project-secondary-dataset-config-response
+- name: RatingTableModelDetailsResponse
+  property_count: 48
+  slug: datarobot-rating-table-model-details-response
+- name: RecipeFromDataSourceCreate
+  property_count: 7
+  slug: datarobot-recipe-from-data-source-create
+- name: RecipePreviewResponse
+  property_count: 10
+  slug: datarobot-recipe-preview-response
+- name: RecipeResponse
+  property_count: 18
+  slug: datarobot-recipe-response
+- name: RecipeSettingsResponse
+  property_count: 7
+  slug: datarobot-recipe-settings-response
+- name: ResourceRequestBundleListResponse
+  property_count: 5
+  slug: datarobot-resource-request-bundle-list-response
+- name: ResourceRequestBundleResponse
+  property_count: 15
+  slug: datarobot-resource-request-bundle-response
+- name: ResourceUsageResponse
+  property_count: 4
+  slug: datarobot-resource-usage-response
+- name: RetrainDatetimeModel
+  property_count: 12
+  slug: datarobot-retrain-datetime-model
+- name: RetrieveCredentialAssociationResponse
+  property_count: 10
+  slug: datarobot-retrieve-credential-association-response
+- name: ReviewResponse
+  property_count: 8
+  slug: datarobot-review-response
+- name: RunAgenticSearchRequest
+  property_count: 9
+  slug: datarobot-run-agentic-search-request
+- name: RuntimeParameterListResponse
+  property_count: 5
+  slug: datarobot-runtime-parameter-list-response
+- name: RuntimeParameterUpdate
+  property_count: 1
+  slug: datarobot-runtime-parameter-update
+- name: SearchStudyResponse
+  property_count: 27
+  slug: datarobot-search-study-response
+- name: SecondaryDatasetConfigResponse
+  property_count: 11
+  slug: datarobot-secondary-dataset-config-response
+- name: SecondaryDatasetConfigUpdate
+  property_count: 2
+  slug: datarobot-secondary-dataset-config-update
+- name: SecondaryDatasetsConfigListResponse
+  property_count: 4
+  slug: datarobot-secondary-datasets-config-list-response
+- name: SessionResponse
+  property_count: 8
+  slug: datarobot-session-response
+- name: SidecarModelMetricValidationResponse
+  property_count: 22
+  slug: datarobot-sidecar-model-metric-validation-response
+- name: StatusListResponse
+  property_count: 4
+  slug: datarobot-status-list-response
+- name: StatusRetrieveResponse
+  property_count: 8
+  slug: datarobot-status-retrieve-response
+- name: SuggestedReviewersResponse
+  property_count: 5
+  slug: datarobot-suggested-reviewers-response
+- name: TemplateResponse
+  property_count: 12
+  slug: datarobot-template-response
+- name: TracingListResponse
+  property_count: 6
+  slug: datarobot-tracing-list-response
+- name: TracingRetrieveResponse
+  property_count: 11
+  slug: datarobot-tracing-retrieve-response
+- name: UpdateCustomJob
+  property_count: 11
+  slug: datarobot-update-custom-job
+- name: UpdateDriverRequest
+  property_count: 8
+  slug: datarobot-update-driver-request
+- name: UsageDataExport
+  property_count: 9
+  slug: datarobot-usage-data-export
+- name: UserBlueprintsDetailedItem
+  property_count: 25
+  slug: datarobot-user-blueprints-detailed-item
+- name: UserBlueprintsRetrieveResponse
+  property_count: 25
+  slug: datarobot-user-blueprints-retrieve-response
+- name: VersionRetrieveResponse
+  property_count: 3
+  slug: datarobot-version-retrieve-response
 jsonld:
 - class_count: 7
   name: Datarobot Context
@@ -727,20 +1303,20 @@ overview: 'DataRobot publishes 1 API contract, indexed on the [APIs.io](https://
   The DataRobot catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  DataRobot''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, changelog, and 38 more developer resources.'
-random_paper: 24
+  DataRobot''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, changelog, and 43 more developer resources.'
+random_paper: 8
 rules:
 - authorship: generated
-  effective_rule_count: 50
+  effective_rule_count: 105
   extends:
   - spectral:oas
   name: DataRobot API Rules
-  rule_count: 9
+  rule_count: 64
   severity_counts:
-    error: 7
+    error: 37
     hint: 0
-    info: 1
-    warn: 1
+    info: 6
+    warn: 21
   slug: datarobot-rules
 scopes:
 - name: DataRobot Scopes
@@ -749,7 +1325,7 @@ scopes:
   summary_line: 3 scopes
 score:
   band: strong
-  composite: 63.3
+  composite: 64.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -764,41 +1340,43 @@ score:
       mean: 7.06
       score: 38.9
       weight: 0.1
-    base: 58.13
+    base: 59.72
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 63.26
+    uncapped: 64.86
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 41
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.6
   facets:
     access_clarity: 51.1
     contract_governance: 35.6
-    contract_quality: 70.8
-    developer_ergonomics: 66.7
-    discoverability: 73.3
+    contract_quality: 76.5
+    developer_ergonomics: 69.2
+    discoverability: 70.0
     operational_transparency: 40.5
   previous_composite: 63.3
   provenance:
+    agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 12
-      marker_coverage: 13.8
+      marker_coverage: 100.0
       total: 87
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 30.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
@@ -817,6 +1395,14 @@ security:
   name: DataRobot Trust Center
   slug: datarobot-trust-center
   summary_line: trust center published
+skill_count: 3
+skills:
+- name: datarobot-create-and-start-autopilot
+  slug: datarobot-create-and-start-autopilot
+- name: datarobot-create-notification-channel-and-policy
+  slug: datarobot-create-notification-channel-and-policy
+- name: datarobot-deployment-create-and-retrieve
+  slug: datarobot-deployment-create-and-retrieve
 slug: datarobot
 tags:
 - Company

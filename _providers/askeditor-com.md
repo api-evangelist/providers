@@ -18,10 +18,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: false
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -44,8 +46,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.0
-  scored_at: '2026-11-28'
+  score: 19.9
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -75,7 +77,7 @@ apis:
   description: The Uploads API from AskEditor — 3 operation(s) for uploads.
   name: AskEditor Uploads API
   slug: askeditor-com-uploads-api
-artifact_total: 24
+artifact_total: 23
 common:
 - group: design
   href: https://artifacts.apis.io/askeditor-com/vocabulary/askeditor-com-vocabulary.yml
@@ -219,6 +221,18 @@ common:
   title: ''
   type: DataLicense
   url: data-license/askeditor-com-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/askeditor/ai-video-editing-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/askeditor/video-skills
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/askeditor/askeditor-plugin
 created: '2026-11-02'
 description: AskEditor is an AI video studio for founders, creators and small teams. Describe a video and an agent plans and makes it, or attach a clip you already shot and ask for the change you want; either way it lands on a real, frame-accurate timeline in your own brand, and posts to TikTok, Instagram, YouTube, X, LinkedIn and Facebook from the same place.
 finops:
@@ -265,12 +279,12 @@ overview: 'AskEditor publishes 1 API contract, indexed on the [APIs.io](https://
   The AskEditor catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AskEditor''s developer surface includes changelog, authentication, documentation, API reference, pricing, engineering blog, getting-started guide, and 24 more developer resources.'
+  AskEditor''s developer surface includes changelog, authentication, documentation, API reference, pricing, engineering blog, getting-started guide, and 27 more developer resources.'
 plans:
 - name: AskEditor Plans Pricing
   plan_count: 5
   slug: askeditor-com-plans-pricing
-random_paper: 4
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 78
@@ -284,21 +298,16 @@ rules:
     info: 3
     warn: 1
   slug: askeditor-com-rules
-scopes:
-- name: AskEditor Scopes
-  scope_count: 0
-  slug: askeditor-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 51.7
+  composite: 50.0
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 1.69
+      contribution: 0.33
       facet: regulatory
       mean: 15.1
-      score: 26.4
+      score: 17.3
       weight: 0.15
     - against: peer mean
       contribution: -0.71
@@ -306,22 +315,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 50.68
+    base: 50.38
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.67
+    uncapped: 50.0
   coverage:
-    artifact_dirs: 43
+    artifact_dirs: 44
     catalog_earned: 60.2
     catalog_earned_first_party: 12.0
     catalog_gap: 54.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.7
   facets:
     access_clarity: 76.6
     contract_governance: 22.0
     contract_quality: 44.4
-    developer_ergonomics: 63.6
+    developer_ergonomics: 62.1
     discoverability: 64.3
     operational_transparency: 19.0
   needs_work:
@@ -346,13 +355,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 17.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/askeditor-com/askeditor-com-2026-12-08T192952.png
 security:
 - kind: authentication
   name: AskEditor Authentication

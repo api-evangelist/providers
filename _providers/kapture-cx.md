@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: true
   schema_version: '0.2'
   score: 24.8
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: Kapture’s APIs are organized around REST with predictable resource-oriented URLs, accept form-encoded request bodies, return JSON responses, and use standard HTTP.
@@ -51,8 +53,13 @@ apis:
 - description: 'Kapture CX API as documented publicly: 12 operations. Contract generated from the documentation by API Evangelist (2026-10-28); not the provider''s own document.'
   name: Kapture CX API
   slug: kapture-cx-api
-artifact_total: 15
+artifact_total: 14
 common:
+- group: other
+  href: https://artifacts.apis.io/kapture-cx/capabilities/kapture-cx-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/kapture-cx-capability-edges.yml
 - group: other
   href: https://artifacts.apis.io/kapture-cx/vendors/kapture-cx-vendors.yml
   title: ''
@@ -238,12 +245,12 @@ overview: 'Kapture CX is listed with 2 APIs on the [APIs.io](https://apis.io/) n
   The Kapture CX catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Kapture CX''s developer surface includes authentication, documentation, pricing, engineering blog, getting-started guide, support, and 24 more developer resources.'
+  Kapture CX''s developer surface includes authentication, documentation, pricing, engineering blog, getting-started guide, support, and 25 more developer resources.'
 plans:
 - name: Kapture CX Plans Pricing
   plan_count: 0
   slug: kapture-cx-plans-pricing
-random_paper: 14
+random_paper: 20
 rate_limits:
 - limit_count: 0
   name: Kapture CX Rate Limits
@@ -261,38 +268,33 @@ rules:
     info: 1
     warn: 0
   slug: kapture-cx-rules
-scopes:
-- name: Kapture CX Scopes
-  scope_count: 0
-  slug: kapture-cx-scopes
-  summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 40.0
+  band: thin
+  composite: 38.4
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: 2.37
+      contribution: 1.01
       facet: regulatory
       mean: 15.1
-      score: 30.9
+      score: 21.8
       weight: 0.15
-    base: 37.68
+    base: 37.44
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.05
+    uncapped: 38.44
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 35
     catalog_earned: 57.0
     catalog_earned_first_party: 0.0
     catalog_gap: 58.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.6
   facets:
     access_clarity: 51.1
     contract_governance: 33.3
     contract_quality: 27.4
-    developer_ergonomics: 50.0
+    developer_ergonomics: 48.8
     discoverability: 66.1
     operational_transparency: 0.0
   needs_work:
@@ -315,9 +317,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+    score: 21.8
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

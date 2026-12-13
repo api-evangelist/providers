@@ -22,6 +22,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
+    cli: na
     consent_identity: false
     delegated_identity: documented
     dns_aid_index: na
@@ -36,6 +37,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -45,7 +47,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 29.6
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 1
@@ -80,7 +82,7 @@ apis:
   description: Account transaction history
   name: regions-financial Transactions API
   slug: regions-financial-transactions-api
-artifact_total: 27
+artifact_total: 34
 collections:
 - collection_type: open
   name: Regions Open Banking Account Information API
@@ -101,6 +103,51 @@ collections:
   name: Regions Open Banking API
   slug: open-regions-open-banking
 common:
+- group: design
+  href: https://artifacts.apis.io/regions-financial/rules/regions-financial-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/regions-financial-rules.yml
+- group: design
+  href: https://artifacts.apis.io/regions-financial/rules/regions-financial-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/regions-financial-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/regions-financial/json-ld/regions-financial-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/regions-financial-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/regions-financial/vocabulary/regions-financial-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/regions-financial-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/regions-financial/data-model/regions-financial-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/regions-financial-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/regions-financial/errors/regions-financial-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/regions-financial-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/regions-financial/conformance/regions-financial-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/regions-financial-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/regions-financial/hosts/regions-financial-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/regions-financial-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/regions-financial/integrations/regions-financial-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/regions-financial-integration-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/regions-financial/plans/regions-financial-plans-pricing.yml
   title: ''
@@ -157,14 +204,14 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/regions-financial-corporation
-- group: docs
-  title: ''
-  type: OpenAPI
-  url: https://raw.githubusercontent.com/api-evangelist/regions-financial/refs/heads/main/openapi/regions-open-banking-openapi.yml
-- group: design
-  title: ''
-  type: Vocabulary
-  url: https://raw.githubusercontent.com/api-evangelist/regions-financial/refs/heads/main/vocabulary/regions-financial-vocabulary.yml
+coverage:
+  checked: '2026-12-11'
+  detail: The OpenAPI URL https://www.regions.com/openapi.json returns a JavaScript challenge page, preventing automated retrieval of a spec.
+  evidence:
+  - status: 200
+    url: https://www.regions.com/openapi.json
+  reason: js-rendered-docs
+  state: unreadable
 description: Regions Financial Corporation is a member of the S&P 500 Index and one of the nation's largest full-service providers of consumer and commercial banking, wealth management, and mortgage products and services. Regions Bank is implementing open banking capabilities through a partnership with Axway's Amplify Open Banking solution, building APIs aligned to the Financial Data Exchange (FDX) standard to enable secure financial data sharing with fintech partners and third-party platforms. Regions joined FDX in 2021 and is targeting compliance with CFPB open banking rules by April 2027.
 examples:
 - key_count: 2
@@ -186,6 +233,27 @@ json_schemas:
 - name: Account
   property_count: 8
   slug: regions-account
+- name: Account
+  property_count: 8
+  slug: regions-financial-account
+- name: Consent
+  property_count: 6
+  slug: regions-financial-consent
+- name: Customer
+  property_count: 6
+  slug: regions-financial-customer
+- name: PageInfo
+  property_count: 4
+  slug: regions-financial-page-info
+- name: PaymentRequest
+  property_count: 7
+  slug: regions-financial-payment-request
+- name: Payment
+  property_count: 10
+  slug: regions-financial-payment
+- name: Transaction
+  property_count: 12
+  slug: regions-financial-transaction
 - name: Transaction
   property_count: 12
   slug: regions-transaction
@@ -212,7 +280,7 @@ overview: 'Regions Financial Corporation publishes 1 API contract, indexed on th
   The Regions Financial Corporation catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Regions Financial Corporation''s developer surface includes authentication and 13 more developer resources.'
+  Regions Financial Corporation''s developer surface includes authentication and 20 more developer resources.'
 plans:
 - name: Regions Financial Corporation Plans Pricing
   plan_count: 1
@@ -233,7 +301,7 @@ press:
 - date: ''
   title: Regions AI tool helps steer cross-selling
   url: https://www.americanbanker.com/news/regions-ai-tool-helps-steer-cross-selling
-random_paper: 21
+random_paper: 1
 rate_limits:
 - limit_count: 1
   name: Regions Financial Corporation Rate Limits
@@ -269,7 +337,7 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: thin
-  composite: 27.5
+  composite: 29.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -284,40 +352,42 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 27.53
+    base: 29.67
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.55
+    uncapped: 29.68
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 55.0
+    artifact_dirs: 31
+    catalog_earned: 64.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 60.0
+    catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.2
   facets:
     access_clarity: 4.3
-    contract_governance: 27.3
-    contract_quality: 57.3
-    developer_ergonomics: 11.9
+    contract_governance: 31.8
+    contract_quality: 63.9
+    developer_ergonomics: 11.6
     discoverability: 60.7
     operational_transparency: 4.8
   previous_composite: 27.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 5
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 25.2
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

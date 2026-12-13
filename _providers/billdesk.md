@@ -19,6 +19,7 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: deployed
     delegated_identity: served
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
@@ -42,7 +44,7 @@ agent_readiness:
     well_known_catalog: false
   schema_version: '0.2'
   score: 41.2
-  scored_at: '2026-11-28'
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 0
@@ -467,7 +469,7 @@ plans:
 - name: BillDesk Plans Pricing
   plan_count: 1
   slug: billdesk-plans-pricing
-random_paper: 10
+random_paper: 2
 rate_limits:
 - limit_count: 3
   name: BillDesk Rate Limits
@@ -502,9 +504,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 37.4
+    base: 37.32
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 35.24
+    uncapped: 35.16
   coverage:
     artifact_dirs: 25
     catalog_earned: 70.8
@@ -517,7 +519,7 @@ score:
     access_clarity: 4.3
     contract_governance: 22.0
     contract_quality: 78.2
-    developer_ergonomics: 19.0
+    developer_ergonomics: 18.6
     discoverability: 71.4
     operational_transparency: 26.2
   jurisdiction:
@@ -543,8 +545,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 9.8
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

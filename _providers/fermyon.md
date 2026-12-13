@@ -20,10 +20,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -38,6 +39,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
+    oss_agent_tooling: na
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -46,8 +48,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.8
-  scored_at: '2026-11-28'
+  score: 22.8
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 38
   human_in_the_loop: 0
@@ -64,71 +66,273 @@ apis:
   baseurl_source: declared
   description: The accounts API from Fermyon — 1 operation(s) for accounts.
   name: Fermyon Accounts API
+  phrasing_intents:
+  - id: getApiAccountsById
+    intent: Get an API account
+    question: Can I look up an API account by its ID?
+  - id: patchApiAccountsById
+    intent: Turn marketing emails on for an API account
+    question: Can I stop marketing emails for an API account?
+  - id: deleteApiAccountsById
+    intent: Delete an API account
+    question: How do I delete an API account?
+  phrasing_ops: 3
   slug: fermyon-accounts-api
 - baseURL: https://cloud.fermyon.com
   baseurl_source: declared
   description: The apps API from Fermyon — 6 operation(s) for apps.
   name: Fermyon Apps API
+  phrasing_intents:
+  - id: getApiApps
+    intent: List API apps
+    question: Which Fermyon Cloud API apps have I created?
+  - id: postApiApps
+    intent: Create an API app
+    question: How do I create a new API app backed by a storage account?
+  - id: getApiAppsById
+    intent: Get an API app
+    question: What are the details of one API app?
+  - id: putApiAppsById
+    intent: Replace an API app
+    question: How do I fully replace an API app's configuration?
+  - id: patchApiAppsById
+    intent: Update an API app's domain or hostname
+    question: How do I change the domain or hostname of an API app?
+  - id: deleteApiAppsById
+    intent: Delete an API app
+    question: How do I delete an API app?
+  - id: getApiAppsByIdRequestCount
+    intent: Get request count for an API app
+    question: How many requests has my API app received?
+  - id: getApiAppsByIdLogs
+    intent: Get logs for an API app
+    question: Where can I read the logs of my API app?
+  phrasing_ops: 10
   slug: fermyon-apps-api
 - baseURL: https://cloud.fermyon.com
   baseurl_source: declared
   description: The auth-tokens API from Fermyon — 2 operation(s) for auth-tokens.
   name: Fermyon Auth Tokens API
+  phrasing_intents:
+  - id: postApiAuthTokens
+    intent: Create an API auth token
+    question: How do I get an API token to call the Fermyon Cloud API?
+  - id: postApiAuthTokensRefresh
+    intent: Refresh an API auth token
+    question: How do I renew an expired API token?
+  phrasing_ops: 2
   slug: fermyon-auth-tokens-api
 - baseURL: https://cloud.fermyon.com
   baseurl_source: declared
   description: The channels API from Fermyon — 6 operation(s) for channels.
   name: Fermyon Channels API
+  phrasing_intents:
+  - id: getApiChannels
+    intent: List API channels
+    question: Which API channels are configured in my Fermyon Cloud app?
+  - id: postApiChannels
+    intent: Create an API channel
+    question: How do I create a new API channel for an app?
+  - id: getApiChannelsById
+    intent: Get an API channel
+    question: What is the configuration of one API channel?
+  - id: putApiChannelsById
+    intent: Replace an API channel
+    question: How do I fully replace an API channel's configuration?
+  - id: patchApiChannelsById
+    intent: Update an API channel
+    question: Can I change just the domain of an existing API channel?
+  - id: deleteApiChannelsById
+    intent: Delete an API channel
+    question: How do I delete an API channel?
+  - id: putApiChannelsByChannelIdDesiredStatus
+    intent: Set an API channel's desired status
+    question: How do I set the desired status of an API channel?
+  - id: getApiChannelsByIdLogs
+    intent: Get an API channel's logs
+    question: What has happened on a given API channel?
+  phrasing_ops: 10
   slug: fermyon-channels-api
 - baseURL: https://cloud.fermyon.com
   baseurl_source: declared
   description: The custom-domains API from Fermyon — 1 operation(s) for custom-domains.
   name: Fermyon Custom Domains API
+  phrasing_intents:
+  - id: getApiCustomDomainsByDomainName
+    intent: Look up a custom domain
+    question: Which custom domain is mapped to a given domain name?
+  phrasing_ops: 1
   slug: fermyon-custom-domains-api
 - baseURL: https://cloud.fermyon.com
   baseurl_source: declared
   description: The device-codes API from Fermyon — 3 operation(s) for device-codes.
   name: Fermyon Device Codes API
+  phrasing_intents:
+  - id: postApiDeviceCodes
+    intent: Create an API device code
+    question: How do I generate a device code for an API client?
+  - id: getApiDeviceCodesByUserCode
+    intent: Look up an API device code by user code
+    question: What client and status does a given device code belong to?
+  - id: postApiDeviceCodesActivate
+    intent: Activate an API device code
+    question: How do I activate a device code so it can be used?
+  phrasing_ops: 3
   slug: fermyon-device-codes-api
 - baseURL: https://cloud.fermyon.com
   baseurl_source: declared
   description: The key-value-pairs API from Fermyon — 1 operation(s) for key-value-pairs.
   name: Fermyon Key Value Pairs API
+  phrasing_intents:
+  - id: postApiKeyValuePairs
+    intent: Create a key-value pair
+    question: How do I store a value under a key in Fermyon Cloud?
+  phrasing_ops: 1
   slug: fermyon-key-value-pairs-api
 - baseURL: https://cloud.fermyon.com
   baseurl_source: declared
   description: The key-value-stores API from Fermyon — 4 operation(s) for key-value-stores.
   name: Fermyon Key Value Stores API
+  phrasing_intents:
+  - id: postApiKeyValueStoresByStore
+    intent: Create a key-value store
+    question: How do I create a new key-value store for my app?
+  - id: deleteApiKeyValueStoresByStore
+    intent: Delete a key-value store
+    question: How do I delete a key-value store?
+  - id: getApiKeyValueStores
+    intent: List key-value stores
+    question: Which key-value stores exist for my app?
+  - id: postApiKeyValueStoresByStoreLinks
+    intent: Link an app to a key-value store
+    question: How do I link an app to a key-value store?
+  - id: deleteApiKeyValueStoresByStoreLinks
+    intent: Unlink an app from a key-value store
+    question: How do I unlink an app from a key-value store?
+  - id: patchApiKeyValueStoresByStoreRename
+    intent: Rename a key-value store
+    question: How do I rename a key-value store?
+  phrasing_ops: 6
   slug: fermyon-key-value-stores-api
 - baseURL: https://cloud.fermyon.com
   baseurl_source: declared
   description: The oci API from Fermyon — 4 operation(s) for oci.
   name: Fermyon Oci API
+  phrasing_intents:
+  - id: getApiOci
+    intent: Get the OCI API version
+    question: Which version of the OCI API does the registry support?
+  - id: headApiOciByNameManifestsByReference
+    intent: Check an OCI manifest exists by reference
+    question: Is a manifest with a given reference already in my image?
+  - id: putApiOciByNameManifestsByReference
+    intent: Replace an OCI manifest by reference
+    question: How do I replace a manifest in an OCI image by its reference?
+  - id: postApiOciByNameBlobsUploads
+    intent: Start an OCI blob upload
+    question: How do I start uploading a blob to an OCI image?
+  - id: getApiOciByNameBlobsUploadsByDigest
+    intent: Get an OCI blob upload by digest
+    question: How do I check the progress of an ongoing blob upload?
+  - id: putApiOciByNameBlobsUploadsByDigest
+    intent: Replace an OCI blob upload by digest
+    question: How do I replace an upload session for an image blob by digest?
+  - id: patchApiOciByNameBlobsUploadsByDigest
+    intent: Update an OCI blob upload by digest
+    question: How do I resume an upload session for an image blob?
+  - id: deleteApiOciByNameBlobsUploadsByDigest
+    intent: Delete an OCI blob upload by digest
+    question: How do I cancel an upload session for an image blob?
+  phrasing_ops: 8
   slug: fermyon-oci-api
 - baseURL: https://cloud.fermyon.com
   baseurl_source: declared
   description: The payments API from Fermyon — 3 operation(s) for payments.
   name: Fermyon Payments API
+  phrasing_intents:
+  - id: postApiPaymentsSetupCheckout
+    intent: Start a checkout session
+    question: How do I start a checkout session for a customer?
+  - id: getApiPaymentsCustomerPortal
+    intent: Get the customer portal URL
+    question: Where can a customer manage their subscription?
+  - id: getApiPaymentsPlans
+    intent: List payment plans
+    question: What payment plans are available?
+  phrasing_ops: 3
   slug: fermyon-payments-api
 - baseURL: https://cloud.fermyon.com
   baseurl_source: declared
   description: The personal-access-tokens API from Fermyon — 2 operation(s) for personal-access-tokens.
   name: Fermyon Personal Access Tokens API
+  phrasing_intents:
+  - id: postApiPersonalAccessTokens
+    intent: Create a personal access token
+    question: How do I generate a personal access token for the API?
+  - id: getApiPersonalAccessTokens
+    intent: List personal access tokens
+    question: Which personal access tokens have I created?
+  - id: deleteApiPersonalAccessTokensById
+    intent: Revoke a personal access token
+    question: How do I revoke a personal access token I no longer use?
+  phrasing_ops: 3
   slug: fermyon-personal-access-tokens-api
 - baseURL: https://cloud.fermyon.com
   baseurl_source: declared
   description: The revisions API from Fermyon — 1 operation(s) for revisions.
   name: Fermyon Revisions API
+  phrasing_intents:
+  - id: getApiRevisions
+    intent: List API revisions
+    question: Which revisions exist for my API?
+  - id: postApiRevisions
+    intent: Create an API revision
+    question: How do I create a new revision of my API?
+  phrasing_ops: 2
   slug: fermyon-revisions-api
 - baseURL: https://cloud.fermyon.com
   baseurl_source: declared
   description: The sql-databases API from Fermyon — 5 operation(s) for sql-databases.
   name: Fermyon Sql Databases API
+  phrasing_intents:
+  - id: postApiSqlDatabasesCreate
+    intent: Create a SQL database
+    question: How do I create a new SQL database for my Fermyon app?
+  - id: postApiSqlDatabasesExecute
+    intent: Run a SQL statement on a database
+    question: How do I run a SQL statement against one of my databases?
+  - id: deleteApiSqlDatabases
+    intent: Delete a SQL database
+    question: How do I delete a SQL database?
+  - id: getApiSqlDatabases
+    intent: List SQL databases
+    question: Which SQL databases do I have?
+  - id: postApiSqlDatabasesByDatabaseLinks
+    intent: Link an app to a SQL database
+    question: How do I connect an app to a SQL database?
+  - id: deleteApiSqlDatabasesByDatabaseLinks
+    intent: Unlink an app from a SQL database
+    question: How do I disconnect an app from a SQL database?
+  - id: patchApiSqlDatabasesByDatabaseRename
+    intent: Rename a SQL database
+    question: How do I rename a SQL database?
+  phrasing_ops: 7
   slug: fermyon-sql-databases-api
 - baseURL: https://cloud.fermyon.com
   baseurl_source: declared
   description: The variable-pairs API from Fermyon — 1 operation(s) for variable-pairs.
   name: Fermyon Variable Pairs API
+  phrasing_intents:
+  - id: postApiVariablePairs
+    intent: Set a variable pair for an app
+    question: How do I store a variable and value for my Fermyon app?
+  - id: deleteApiVariablePairs
+    intent: Delete a variable pair from an app
+    question: How do I remove a stored variable from my app?
+  - id: getApiVariablePairs
+    intent: List an app's variable pairs
+    question: What variables and values are stored for my Fermyon app?
+  phrasing_ops: 3
   slug: fermyon-variable-pairs-api
 artifact_total: 43
 collections:
@@ -392,7 +596,7 @@ plans:
 - name: Fermyon Price Estimates
   plan_count: 0
   slug: fermyon-price-estimates
-random_paper: 14
+random_paper: 12
 rate_limits:
 - limit_count: 15
   name: Fermyon Rate Limits
@@ -412,7 +616,7 @@ rules:
   slug: fermyon-rules
 score:
   band: strong
-  composite: 58.5
+  composite: 58.7
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -427,9 +631,9 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 56.95
+    base: 57.07
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 58.54
+    uncapped: 58.66
   coverage:
     artifact_dirs: 34
     catalog_earned: 63.5
@@ -437,12 +641,12 @@ score:
     catalog_gap: 51.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.2
   facets:
     access_clarity: 61.7
     contract_governance: 18.2
     contract_quality: 50.5
-    developer_ergonomics: 74.4
+    developer_ergonomics: 75.0
     discoverability: 75.0
     operational_transparency: 57.1
   previous_composite: 58.5
@@ -462,8 +666,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

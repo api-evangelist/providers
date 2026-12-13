@@ -19,10 +19,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -37,6 +38,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -45,8 +47,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.9
-  scored_at: '2026-11-28'
+  score: 45.3
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 1
@@ -91,6 +93,11 @@ apis:
   slug: flipletters-com-workspaces-api
 artifact_total: 16
 common:
+- group: other
+  href: https://artifacts.apis.io/flipletters-com/capabilities/flipletters-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/flipletters-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/flipletters-com/agentic-access/flipletters-com-agentic-access.yml
   title: ''
@@ -222,12 +229,12 @@ overview: 'FlipLetters publishes 1 API contract, indexed on the [APIs.io](https:
   The FlipLetters catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  FlipLetters'' developer surface includes authentication, documentation, pricing, engineering blog, and 19 more developer resources.'
+  FlipLetters'' developer surface includes authentication, documentation, pricing, engineering blog, and 20 more developer resources.'
 plans:
 - name: FlipLetters Plans Pricing
   plan_count: 3
   slug: flipletters-com-plans-pricing
-random_paper: 2
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 103
@@ -243,7 +250,7 @@ rules:
   slug: flipletters-com-rules
 score:
   band: developing
-  composite: 40.2
+  composite: 41.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -258,22 +265,22 @@ score:
       mean: 7.06
       score: 0.0
       weight: 0.1
-    base: 40.43
+    base: 41.81
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 40.25
+    uncapped: 41.63
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 23
     catalog_earned: 59.8
     catalog_earned_first_party: 12.0
     catalog_gap: 55.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
     access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 59.8
-    developer_ergonomics: 25.6
+    contract_quality: 65.8
+    developer_ergonomics: 25.0
     discoverability: 75.0
     operational_transparency: 0.0
   needs_work:
@@ -282,14 +289,14 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 40.2
+  previous_composite: 41.7
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 100.0
       total: 6
     mcp: first-party
     skills: derived
@@ -299,12 +306,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true
     score: 0.0
+screenshot: https://apis.io/screenshots/flipletters-com/flipletters-com-2026-12-08T205929.png
 security:
 - kind: authentication
   name: FlipLetters Authentication

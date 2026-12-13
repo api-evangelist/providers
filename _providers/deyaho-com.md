@@ -1,22 +1,26 @@
 ---
 access_model:
-  confidence: low
-  label: Unknown
+  confidence: medium
+  label: Paid (free trial)
   onboarding: unknown
-  pricing: unknown
+  pricing: paid
   public: false
   source:
+  - plans
+  - rate-limits
   - security
-  trial: false
+  trial: true
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: false
     delegated_identity: served
     dns_aid_index: na
@@ -26,32 +30,68 @@ agent_readiness:
     event_surface_described: verified
     idempotency: false
     markdown_negotiation: na
-    mcp_server: false
+    mcp_server: documented
     mcp_tool_quality: na
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: verified
-    rate_limit_signal: false
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.1
-  scored_at: '2026-11-28'
-api_count: 1
+  score: 41.4
+  scored_at: '2026-12-12'
+api_count: 2
 apis:
-- description: 'Deyaho API as documented publicly: 34 operations. Contract generated from the documentation by API Evangelist (2026-11-05); not the provider''s own document.'
+- baseURL: https://app.deyaho.com/api/v1
+  baseurl_source: declared
+  description: Deyaho REST API for managing AI agents, their channels, integrations and webhooks, and exporting conversation data. Contract generated from the documentation at app.deyaho.com/api-docs by API Evangeli
   name: Deyaho API
   slug: deyaho-com-api
-artifact_total: 15
+- description: Remote MCP server (Streamable HTTP) that lets AI agents place real outbound phone calls with a Deyaho AI voice agent and retrieve the summary, collected data and transcript. Tool listing is anonymous;
+  name: Deyaho Phone Calls MCP
+  slug: deyaho-phone-calls-mcp
+artifact_total: 18
 asyncapis:
 - description: ''
   name: Deyaho Com Webhooks
   slug: deyaho-com-webhooks
 common:
+- group: build
+  href: https://artifacts.apis.io/deyaho-com/mcp/deyaho-com-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/deyaho-com-tool-crosswalk.yml
+- group: operate
+  href: https://artifacts.apis.io/deyaho-com/rate-limits/deyaho-com-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/deyaho-com-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/deyaho-com/plans/deyaho-com-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/deyaho-com-plans-pricing.yml
+- group: build
+  href: https://artifacts.apis.io/deyaho-com/integrations/deyaho-com-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/deyaho-com-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/deyaho-com/vendors/deyaho-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/deyaho-com-vendors.yml
+- group: other
+  href: https://artifacts.apis.io/deyaho-com/capabilities/deyaho-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/deyaho-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/deyaho-com/skills/_index.yml
   title: ''
@@ -130,9 +170,25 @@ common:
 - group: agent
   title: ''
   type: MCPServer
-  url: https://mcp.deyaho.com/
+  url: https://mcp.deyaho.com/mcp
+- group: start
+  title: ''
+  type: SignUp
+  url: https://app.deyaho.com/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://deyaho.com/privacidad
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://deyaho.com/terminos
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://app.deyaho.com/api-docs
 created: '2026-11-05'
-description: Deyaho offers AI‑powered voice and text agents that operate 24/7 in over 30 languages, enabling businesses to automate customer service, sales, and management tasks. Their platform integrates with existing systems, providing multilingual support, analytics, and customizable workflows for enterprises across diverse sectors, helping improve efficiency and customer experience.
+description: Deyaho (Renue Systems Madrid SL) offers AI-powered voice and text agents that operate 24/7 in over 30 languages over WhatsApp, phone, web chat, social media and email, letting businesses automate customer service, sales and management. Developers can manage agents through a REST API with webhooks documented at app.deyaho.com/api-docs, and AI agents can place real outbound phone calls through the public Deyaho Phone Calls MCP server at mcp.deyaho.com/mcp (OAuth sign-in or API key), prepaid at 0.25 USD per connected minute with no monthly plan and one free trial minute for new accounts.
 image: https://deyaho.com/og-home.jpg
 json_schemas:
 - name: GetApiV1AgentsCkq1Response
@@ -162,61 +218,69 @@ layout: provider
 mcp_servers:
 - description: Public MCP server for real phone calls (provider statement)
   name: Deyaho MCP Server
-  slug: https-mcp-deyaho-com
-modified: '2026-11-05'
+  slug: mcp
+modified: '2026-12-06'
 name: Deyaho
 nav: Providers
 network: true
-overview: 'Deyaho is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Voice, Text, Multilingual, and Automation.
+overview: 'Deyaho is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Voice, Text, Multilingual, and Automation.
 
 
   The Deyaho catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Deyaho''s developer surface includes documentation, pricing, engineering blog, and 14 more developer resources.'
-random_paper: 10
+  Deyaho''s developer surface includes documentation, pricing, engineering blog, signup flow, API reference, and 22 more developer resources.'
+plans:
+- name: Deyaho Plans Pricing
+  plan_count: 2
+  slug: deyaho-com-plans-pricing
+random_paper: 18
+rate_limits:
+- limit_count: 3
+  name: Deyaho Rate Limits
+  slug: deyaho-com-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 85
+  effective_rule_count: 89
   extends:
   - spectral:oas
   name: Deyaho API Rules
-  rule_count: 44
+  rule_count: 48
   severity_counts:
-    error: 40
+    error: 44
     hint: 0
     info: 1
     warn: 3
   slug: deyaho-com-rules
 score:
-  band: thin
-  composite: 26.3
+  band: developing
+  composite: 40.6
   composite_breakdown:
     adjustments:
     - against: peer mean
-      contribution: -0.76
+      contribution: 0.33
       facet: regulatory
       mean: 15.1
-      score: 10.0
+      score: 17.3
       weight: 0.15
-    base: 27.11
+    base: 40.31
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 26.35
+    uncapped: 40.64
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 57.8
-    catalog_earned_first_party: 0.0
-    catalog_gap: 57.3
+    artifact_dirs: 23
+    catalog_earned: 82.8
+    catalog_earned_first_party: 20.0
+    catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 14.3
   facets:
-    access_clarity: 19.1
+    access_clarity: 53.2
     contract_governance: 35.6
-    contract_quality: 35.7
-    developer_ergonomics: 13.7
-    discoverability: 64.3
-    operational_transparency: 7.1
+    contract_quality: 36.8
+    developer_ergonomics: 20.3
+    discoverability: 75.0
+    operational_transparency: 35.7
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
@@ -227,11 +291,11 @@ score:
   provenance:
     conformance: first-party
     contracts:
-      callable: 0.0
+      callable: 100.0
       derived: 1
       marker_coverage: 100.0
       total: 1
-    mcp: derived
+    mcp: first-party
     skills: derived
   regulatory:
     applies: true
@@ -242,10 +306,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.0
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
-  trend: flat
+    score: 17.3
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

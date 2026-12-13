@@ -14,10 +14,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -32,6 +33,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
@@ -40,8 +42,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 8.6
-  scored_at: '2026-11-28'
+  score: 8.1
+  scored_at: '2026-12-12'
 api_count: 2
 apis:
 - description: 'The public WordPress REST API (wp-json) of the Campbell''s website at www.campbells.com: the route index of the site''s content management system, catalogued as one site surface rather than as separate '
@@ -237,14 +239,14 @@ plans:
 - name: Campbell's Plans Pricing
   plan_count: 0
   slug: campbells-plans-pricing
-random_paper: 11
+random_paper: 23
 rate_limits:
 - limit_count: 0
   name: Campbell's Rate Limits
   slug: campbells-rate-limits
 score:
   band: emerging
-  composite: 20.9
+  composite: 18.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -253,9 +255,9 @@ score:
       mean: 15.1
       score: 18.6
       weight: 0.15
-    base: 20.35
+    base: 18.35
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 20.88
+    uncapped: 18.88
   coverage:
     artifact_dirs: 26
     catalog_earned: 32.0
@@ -263,12 +265,12 @@ score:
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.0
   facets:
     access_clarity: 29.8
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 28.0
+    developer_ergonomics: 18.0
     discoverability: 66.1
     operational_transparency: 0.0
   previous_composite: 20.9
@@ -282,8 +284,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

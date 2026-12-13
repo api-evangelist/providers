@@ -17,10 +17,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: verified
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: quarter
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -35,6 +36,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -43,8 +45,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.4
-  scored_at: '2026-11-28'
+  score: 22.7
+  scored_at: '2026-12-12'
 api_count: 3
 apis:
 - description: Versioned REST access to store data (products, orders, customers, inventory, fulfillment, discounts, and more) for SHOPLINE apps.
@@ -213,6 +215,10 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/shopline-eligibility.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/shoplineapp/ai-plugin
 created: '2026-07-17'
 description: SHOPLINE is an all-in-one commerce platform that lets merchants sell across online stores, social channels, and offline point-of-sale, serving businesses from budding entrepreneurs to global brands across Australia, China, Hong Kong, Japan, Malaysia, Singapore, Taiwan, the United Kingdom, and the United States. The SHOPLINE Open Platform gives developers a versioned Admin REST API, an Admin GraphQL API, and a Storefront API for building apps, themes, and integrations. Apps authenticate with OAuth 2.0 (Custom and Public apps) or private-app tokens, request granular read_*/write_* access scopes, receive HMAC-signed webhooks, and are built with the SHOPLINE CLI against free development stores.
 finops:
@@ -235,7 +241,7 @@ overview: 'SHOPLINE is listed with 3 APIs on the [APIs.io](https://apis.io/) net
   The SHOPLINE catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  SHOPLINE''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 26 more developer resources.'
+  SHOPLINE''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 27 more developer resources.'
 plans:
 - name: SHOPLINE Plans Pricing
   plan_count: 9
@@ -243,7 +249,7 @@ plans:
 - name: SHOPLINE Price Estimates
   plan_count: 0
   slug: shopline-price-estimates
-random_paper: 8
+random_paper: 26
 scopes:
 - name: SHOPLINE Scopes
   scope_count: 63
@@ -251,7 +257,7 @@ scopes:
   summary_line: 63 scopes · authorizationCode
 score:
   band: strong
-  composite: 56.9
+  composite: 58.3
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -260,9 +266,9 @@ score:
       mean: 19.5
       score: 25.9
       weight: 0.15
-    base: 55.94
+    base: 57.3
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 56.9
+    uncapped: 58.26
   coverage:
     artifact_dirs: 27
     catalog_earned: 55.0
@@ -270,12 +276,12 @@ score:
     catalog_gap: 60.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.4
   facets:
     access_clarity: 78.7
     contract_governance: 4.5
     contract_quality: 39.0
-    developer_ergonomics: 76.2
+    developer_ergonomics: 83.0
     discoverability: 78.6
     operational_transparency: 52.4
   previous_composite: 56.9
@@ -287,8 +293,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 25.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

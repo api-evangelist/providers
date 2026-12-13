@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: partial
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.9
-  scored_at: '2026-11-28'
+  score: 44.6
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 71
   human_in_the_loop: 3
@@ -57,61 +59,334 @@ apis:
   baseurl_source: spec
   description: Company information and settings
   name: Firma.dev Company API
+  phrasing_intents:
+  - id: getCompany
+    intent: Get my company's profile
+    question: What name and website does my company have?
+  - id: updateCompany
+    intent: Replace my company's profile
+    question: How do I change my company's name and website in one full update?
+  - id: patchCompany
+    intent: Change one company field
+    question: Can I change just the company website without resending everything?
+  - id: getCompanySettings
+    intent: Get my company's settings
+    question: What default signing request expiration does my company use?
+  - id: updateCompanySettings
+    intent: Change company settings
+    question: How do I require signers to accept terms before signing?
+  - id: uploadCompanyLogo
+    intent: Upload a company logo
+    question: How do I upload a logo for my company?
+  - id: deleteCompanyLogo
+    intent: Remove the company logo
+    question: What happens to certificates when my company logo is removed?
+  phrasing_ops: 7
   slug: firma-dev-company-api
 - baseURL: https://api.firma.dev/functions/v1/signing-request-api
   baseurl_source: spec
   description: Custom field definition management for workspaces, templates, and signing requests
   name: Firma.dev Custom Fields API
+  phrasing_intents:
+  - id: listWorkspaceCustomFields
+    intent: List custom fields in a workspace
+    question: What custom fields are defined for my workspace?
+  - id: createWorkspaceCustomField
+    intent: Create a custom field in a workspace
+    question: How do I add a custom field to a workspace?
+  - id: updateWorkspaceCustomField
+    intent: Update a workspace custom field definition
+    question: Can I rename a custom field already defined in a workspace?
+  - id: deleteWorkspaceCustomField
+    intent: Delete a workspace custom field
+    question: Can I remove a custom field from a workspace?
+  - id: listTemplateCustomFields
+    intent: List custom fields on a template
+    question: What custom fields are on a template?
+  - id: createTemplateCustomField
+    intent: Add a custom field to a template
+    question: How do I add a custom field to a template?
+  - id: deleteTemplateCustomField
+    intent: Remove a custom field from a template
+    question: Can I remove a custom field from a template?
+  - id: listSigningRequestCustomFields
+    intent: List custom fields on a signing request
+    question: What custom fields are on a signing request?
+  phrasing_ops: 10
   slug: firma-dev-custom-fields-api
 - baseURL: https://api.firma.dev/functions/v1/signing-request-api
   baseurl_source: spec
   description: Email domain setup and verification for sending signing request emails from custom domains
   name: Firma.dev Email Domains API
+  phrasing_intents:
+  - id: listCompanyDomains
+    intent: List the company's email domains
+    question: Which email domains are configured for my company?
+  - id: createCompanyDomain
+    intent: Add an email domain to the company
+    question: How do I add a new company-wide email domain?
+  - id: getCompanyDomain
+    intent: Get a company email domain
+    question: What verification status does a company domain have?
+  - id: deleteCompanyDomain
+    intent: Remove a company email domain
+    question: How do I remove a company email domain?
+  - id: verifyCompanyDomainOwnership
+    intent: Verify a company domain's TXT record
+    question: How do I confirm my company owns a domain?
+  - id: finalizeCompanyDomain
+    intent: Register a company domain with the email provider
+    question: What DNS records does a company domain need to send emails?
+  - id: verifyCompanyDomainDns
+    intent: Verify a company domain's DNS records
+    question: How do I confirm SPF, DKIM and DMARC are set up for a company domain?
+  - id: setCompanyPrimaryDomain
+    intent: Set a company's primary sending domain
+    question: How do I make a company domain the primary sending domain?
+  phrasing_ops: 16
   slug: firma-dev-email-domains-api
 - baseURL: https://api.firma.dev/functions/v1/signing-request-api
   baseurl_source: spec
   description: Email template management for workspace and company-level customization of signing request notifications
   name: Firma.dev Email Templates API
+  phrasing_intents:
+  - id: listWorkspaceEmailTemplates
+    intent: List a workspace's email templates
+    question: What custom email templates exist for my workspace?
+  - id: getWorkspaceEmailTemplate
+    intent: Get one workspace email template
+    question: How do I read a single email template my workspace uses?
+  - id: updateWorkspaceEmailTemplate
+    intent: Create or update a workspace email template
+    question: How do I change the signing email a workspace sends?
+  - id: deleteWorkspaceEmailTemplate
+    intent: Delete a workspace email template
+    question: How do I remove a custom email template from a workspace?
+  - id: listCompanyEmailTemplates
+    intent: List company-level email templates
+    question: Which email templates are set at the company level?
+  - id: updateCompanyEmailTemplate
+    intent: Create or update a company email template
+    question: How do I change the default signing email for the whole company?
+  - id: deleteCompanyEmailTemplate
+    intent: Delete a company email template
+    question: How do I remove a company-level email template?
+  - id: getEmailTemplateDefaults
+    intent: Get the built-in default email templates
+    question: What are the default email templates when no custom ones are set?
+  phrasing_ops: 9
   slug: firma-dev-email-templates-api
 - baseURL: https://api.firma.dev/functions/v1/signing-request-api
   baseurl_source: spec
   description: JWT token generation and revocation for embedded templates
   name: Firma.dev JWT Management API
+  phrasing_intents:
+  - id: generateTemplateToken
+    intent: Generate a JWT to embed a template
+    question: How do I get a link that lets someone fill in a template?
+  - id: revokeTemplateToken
+    intent: Revoke a template embedding JWT
+    question: Can I stop a template link from working by revoking its JWT?
+  - id: generateSigningRequestToken
+    intent: Generate a JWT to embed a signing request
+    question: How do I embed a signing request so a signer can edit it?
+  - id: revokeSigningRequestToken
+    intent: Revoke a signing request JWT
+    question: Can I revoke a signing request JWT so the embedded editor stops working?
+  phrasing_ops: 4
   slug: firma-dev-jwt-management-api
 - baseURL: https://api.firma.dev/functions/v1/signing-request-api
   baseurl_source: spec
   description: 'Organization seal management: create, update, revoke, and erase seals applied to signing requests'
   name: Firma.dev Organization Seals API
+  phrasing_intents:
+  - id: listOrganizationSeals
+    intent: List organization seals
+    question: Which company seals are active?
+  - id: createOrganizationSeal
+    intent: Create an organization seal
+    question: How do I add a typed or drawn seal to my company?
+  - id: getOrganizationSeal
+    intent: Get an organization seal
+    question: What are the details of one seal?
+  - id: updateOrganizationSeal
+    intent: Update an organization seal
+    question: Can I change the image on an existing seal?
+  - id: revokeOrganizationSeal
+    intent: Revoke an organization seal
+    question: How do I revoke a seal so it can't be used?
+  - id: getOrganizationSealImage
+    intent: Get an organization seal's image
+    question: Can I download the PNG image of a seal?
+  - id: eraseOrganizationSealLineage
+    intent: Permanently erase a seal's image data
+    question: How do I permanently wipe every version of a seal?
+  - id: listOrganizationSealApplications
+    intent: List signing requests using a seal
+    question: Which signing requests have used a particular seal?
+  phrasing_ops: 9
   slug: firma-dev-organization-seals-api
 - baseURL: https://api.firma.dev/functions/v1/signing-request-api
   baseurl_source: spec
   description: Custom signer terms-of-service / consent statements, company-level with per-language workspace overrides
   name: Firma.dev Signer Terms API
+  phrasing_intents:
+  - id: listCompanySignerTerms
+    intent: List company signer consent terms
+    question: What consent statement do signers see company-wide?
+  - id: updateCompanySignerTerms
+    intent: Set company signer terms for a language
+    question: How do I change the consent statement signers see company-wide?
+  - id: deleteCompanySignerTerms
+    intent: Delete company signer terms for a language
+    question: Can I remove the company-wide signer consent statement for one language?
+  - id: listWorkspaceSignerTerms
+    intent: List a workspace's signer terms
+    question: What signer consent statement does a workspace use?
+  - id: updateWorkspaceSignerTerms
+    intent: Set a workspace's signer terms for a language
+    question: How do I customize the signer consent statement for one workspace?
+  - id: deleteWorkspaceSignerTerms
+    intent: Delete a workspace's signer terms for a language
+    question: Can I remove the workspace-level signer consent statement for one language?
+  phrasing_ops: 6
   slug: firma-dev-signer-terms-api
 - baseURL: https://api.firma.dev/functions/v1/signing-request-api
   baseurl_source: spec
   description: Document signing request operations
   name: Firma.dev Signing Requests API
+  phrasing_intents:
+  - id: listSigningRequests
+    intent: List signing requests
+    question: Which signing requests have I created?
+  - id: createSigningRequest
+    intent: Create a signing request from a document or template
+    question: How do I set up a new document for several recipients to sign?
+  - id: createAndSendSigningRequest
+    intent: Create and send a signing request in one step
+    question: Can I create a signing request and send it to signers in a single call?
+  - id: getSigningRequest
+    intent: Get a signing request
+    question: What are the details of one signing request?
+  - id: patchSigningRequest
+    intent: Update a signing request or a recipient
+    question: Can I change a recipient on a signing request before it is sent?
+  - id: updateSigningRequest
+    intent: Update a signing request comprehensively
+    question: Can I change a signing request's properties, recipients and fields in one update?
+  - id: deleteSigningRequest
+    intent: Delete an unsent signing request
+    question: Can I delete a signing request that hasn't been sent yet?
+  - id: listSigningRequestUsers
+    intent: List recipients of a signing request
+    question: Who are the recipients on a signing request?
+  phrasing_ops: 21
   slug: firma-dev-signing-requests-api
 - baseURL: https://api.firma.dev/functions/v1/signing-request-api
   baseurl_source: spec
   description: Template management operations
   name: Firma.dev Templates API
+  phrasing_intents:
+  - id: listTemplates
+    intent: List document templates
+    question: Which document templates have I saved?
+  - id: createTemplate
+    intent: Create a document template
+    question: How do I create a template from a PDF?
+  - id: getTemplate
+    intent: Get a document template
+    question: What fields and recipients are in a template?
+  - id: patchTemplate
+    intent: Update a template
+    question: Can I change a single user on a template?
+  - id: updateTemplate
+    intent: Replace a template's fields, users and reminders
+    question: How do I change the order of fields on a template?
+  - id: deleteTemplate
+    intent: Soft delete a template
+    question: Can I delete a template I no longer use?
+  - id: listTemplateUsers
+    intent: List recipients on a template
+    question: Who are the signers and CCs on a template?
+  - id: listTemplateFields
+    intent: List fields on a template
+    question: What fields are on a template?
+  phrasing_ops: 12
   slug: firma-dev-templates-api
 - baseURL: https://api.firma.dev/functions/v1/signing-request-api
   baseurl_source: spec
   description: Webhook configuration and management
   name: Firma.dev Webhooks API
+  phrasing_intents:
+  - id: listWebhooks
+    intent: List webhooks
+    question: Which webhooks are set up to receive signing events?
+  - id: createWebhook
+    intent: Create a webhook
+    question: How do I get notified when a signing request is completed?
+  - id: getWebhook
+    intent: Get a webhook
+    question: What events and URL does a particular webhook subscribe to?
+  - id: updateWebhook
+    intent: Update a webhook
+    question: Can I change the URL a webhook posts to?
+  - id: deleteWebhook
+    intent: Delete a webhook
+    question: How do I stop a webhook from receiving events without deleting it?
+  - id: testWebhook
+    intent: Send a test payload to a webhook
+    question: How do I check that my webhook URL is reachable before relying on it?
+  - id: rotateWebhookSecret
+    intent: Rotate the company webhook signing secret
+    question: How do I rotate the company-wide webhook signing secret?
+  - id: getWebhookSecretStatus
+    intent: Check the company webhook secret rotation status
+    question: When was the current company webhook secret created, and when does the old one expire?
+  phrasing_ops: 10
   slug: firma-dev-webhooks-api
 - baseURL: https://api.firma.dev/functions/v1/signing-request-api
   baseurl_source: spec
   description: Workspace configuration and settings
   name: Firma.dev Workspace Settings API
+  phrasing_intents:
+  - id: getWorkspaceSettings
+    intent: Get a workspace's settings
+    question: What signing request email header and body does a workspace use?
+  - id: updateWorkspaceSettings
+    intent: Update a workspace's settings
+    question: How do I change the signing request email body for a workspace?
+  phrasing_ops: 2
   slug: firma-dev-workspace-settings-api
 - baseURL: https://api.firma.dev/functions/v1/signing-request-api
   baseurl_source: spec
   description: Workspace management operations
   name: Firma.dev Workspaces API
+  phrasing_intents:
+  - id: listWorkspaces
+    intent: List workspaces
+    question: Which workspaces does my company have?
+  - id: createWorkspace
+    intent: Create a workspace
+    question: How do I create a new workspace for my company?
+  - id: getWorkspace
+    intent: Get a workspace and its API key
+    question: What is the API key for a workspace?
+  - id: updateWorkspace
+    intent: Replace a workspace's name
+    question: Can I rename a workspace with a full update?
+  - id: patchWorkspace
+    intent: Change a workspace's name
+    question: Can I change just the name of a workspace without sending the rest of its details?
+  - id: regenerateWorkspaceApiKey
+    intent: Regenerate a workspace's API key
+    question: How do I rotate a workspace's API key?
+  - id: expireWorkspaceApiKey
+    intent: Expire pending workspace keys
+    question: How do I retire pending API keys after verifying the new one?
+  - id: uploadWorkspaceLogo
+    intent: Upload a workspace logo
+    question: How do I brand certificates and emails with my own logo?
+  phrasing_ops: 9
   slug: firma-dev-workspaces-api
 artifact_total: 84
 asyncapis:
@@ -312,6 +587,14 @@ common:
   title: ''
   type: Eligibility
   url: eligibility/firma-dev-eligibility.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.firma.dev/.well-known/agent-skills/index.json
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://docs.firma.dev/.well-known/skills/index.json
 created: '2026-09-25'
 description: Firma.dev provides an electronic signature API for developers, with pay-as-you-go pricing starting at €0.049 per envelope and no minimums or contracts. It offers embeddable signing with custom branding - template and signing-request editors and the signing experience embed in the customer's own product, with isolated customer workspaces. It is built for ESIGN, UETA and eIDAS with audit trails, supports SOC 2 and ISO/IEC 27001, and addresses GDPR. It offers a REST API described in OpenAPI, webhook events, and sample apps for embedding e-signatures directly into applications.
 finops:
@@ -518,7 +801,7 @@ overview: 'Firma.dev publishes 1 API contract, indexed on the [APIs.io](https://
   The Firma.dev catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Firma.dev''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, signup flow, support, and 35 more developer resources.'
+  Firma.dev''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, signup flow, support, and 37 more developer resources.'
 plans:
 - name: Firma.dev Plans Pricing
   plan_count: 2
@@ -526,7 +809,7 @@ plans:
 - name: Firma.dev Price Estimates
   plan_count: 0
   slug: firma-dev-price-estimates
-random_paper: 7
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 57
@@ -542,7 +825,7 @@ rules:
   slug: firma-dev-rules
 score:
   band: strong
-  composite: 64.4
+  composite: 60.1
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -557,22 +840,22 @@ score:
       mean: 7.06
       score: 33.3
       weight: 0.1
-    base: 59.61
+    base: 55.35
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 64.38
+    uncapped: 60.12
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 36
     catalog_earned: 55.8
     catalog_earned_first_party: 8.0
     catalog_gap: 59.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -4.3
   facets:
-    access_clarity: 80.9
+    access_clarity: 70.2
     contract_governance: 22.0
     contract_quality: 83.0
-    developer_ergonomics: 54.2
+    developer_ergonomics: 43.6
     discoverability: 51.7
     operational_transparency: 31.0
   previous_composite: 64.4
@@ -592,8 +875,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.4
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: true

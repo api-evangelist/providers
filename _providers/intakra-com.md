@@ -16,10 +16,11 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: false
+    agent_skills: verified
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
+    cli: na
     consent_identity: signal
     delegated_identity: served
     dns_aid_index: true
@@ -34,6 +35,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
@@ -42,8 +44,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 52.5
-  scored_at: '2026-11-28'
+  score: 56.0
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -70,6 +72,11 @@ apis:
   slug: intakra-com-opportunities-api
 artifact_total: 9
 common:
+- group: other
+  href: https://artifacts.apis.io/intakra-com/capabilities/intakra-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/intakra-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/intakra-com/agentic-access/intakra-com-agentic-access.yml
   title: ''
@@ -176,6 +183,10 @@ common:
   title: ''
   type: Website
   url: https://intakra.com/
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://intakra.com/.well-known/agent-skills/index.json
 created: '2026-11-12'
 description: Intakra provides B2B buying signals and account monitoring, surfacing changes that matter to sales and marketing teams. It offers a platform that tracks company activities, funding events, and other triggers, helping users prioritize accounts and improve outreach effectiveness.
 image: https://intakra.com/opengraph-image
@@ -194,7 +205,7 @@ overview: 'Intakra publishes 1 API contract, indexed on the [APIs.io](https://ap
   The Intakra catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Intakra''s developer surface includes support, pricing, documentation, authentication, and 19 more developer resources.'
+  Intakra''s developer surface includes support, pricing, documentation, authentication, and 21 more developer resources.'
 plans:
 - name: Intakra Plans Pricing
   plan_count: 4
@@ -215,7 +226,7 @@ rules:
   slug: intakra-com-rules
 score:
   band: developing
-  composite: 45.5
+  composite: 46.6
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -224,22 +235,22 @@ score:
       mean: 15.1
       score: 23.5
       weight: 0.15
-    base: 44.21
+    base: 45.35
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 45.47
+    uncapped: 46.61
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 19
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.1
   facets:
     access_clarity: 68.1
     contract_governance: 18.2
     contract_quality: 58.0
-    developer_ergonomics: 26.2
+    developer_ergonomics: 31.9
     discoverability: 86.7
     operational_transparency: 0.0
   needs_work:
@@ -264,13 +275,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.5
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
     reason: read_only
+screenshot: https://apis.io/screenshots/intakra-com/intakra-com-2026-12-08T220845.png
 security:
 - kind: authentication
   name: Intakra Authentication

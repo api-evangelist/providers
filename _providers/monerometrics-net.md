@@ -13,10 +13,11 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: derived
+    agent_skills: documented
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
+    cli: na
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -31,6 +32,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
+    oss_agent_tooling: na
     pagination_ratio: false
     protected_resource_metadata: documented
     rate_limit_signal: verified
@@ -39,8 +41,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 46.8
-  scored_at: '2026-11-28'
+  score: 46.2
+  scored_at: '2026-12-12'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -82,6 +84,11 @@ apis:
   slug: monerometrics-net-service-api
 artifact_total: 17
 common:
+- group: other
+  href: https://artifacts.apis.io/monerometrics-net/capabilities/monerometrics-net-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/monerometrics-net-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/monerometrics-net/agentic-access/monerometrics-net-agentic-access.yml
   title: ''
@@ -193,8 +200,8 @@ overview: 'monerometrics-net publishes 1 API contract, indexed on the [APIs.io](
   The monerometrics-net catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  monerometrics-net''s developer surface includes API reference and 14 more developer resources.'
-random_paper: 19
+  monerometrics-net''s developer surface includes API reference and 15 more developer resources.'
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 105
@@ -219,11 +226,11 @@ score:
       mean: 15.1
       score: 4.9
       weight: 0.15
-    base: 28.87
+    base: 28.85
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 27.34
+    uncapped: 27.32
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 52.8
     catalog_earned_first_party: 0.0
     catalog_gap: 47.3
@@ -234,7 +241,7 @@ score:
     access_clarity: 0.0
     contract_governance: 22.0
     contract_quality: 72.8
-    developer_ergonomics: 7.1
+    developer_ergonomics: 7.0
     discoverability: 66.1
     operational_transparency: 0.0
   previous_composite: 27.3
@@ -253,8 +260,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 4.9
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false

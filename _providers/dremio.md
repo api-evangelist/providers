@@ -15,10 +15,11 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: partial
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
+    cli: half
     consent_identity: false
     delegated_identity: false
     dns_aid_index: na
@@ -33,6 +34,7 @@ agent_readiness:
     onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
+    oss_agent_tooling: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
@@ -41,8 +43,8 @@ agent_readiness:
     unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.8
-  scored_at: '2026-11-28'
+  score: 10.0
+  scored_at: '2026-12-12'
 api_count: 1
 apis:
 - description: REST API for Dremio Cloud covering the Open Catalog (sources, folders, tables, views, wikis, tags, lineage), SQL query execution and job management, Reflections, engines, projects, users, roles, grant
@@ -228,6 +230,14 @@ common:
   title: ''
   type: DataLicense
   url: data-license/dremio-data-license.yml
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/dremio/claude-plugins
+- group: agent
+  title: ''
+  type: AgentSkills
+  url: https://github.com/dremio/cli
 created: '2026-07-17'
 description: Dremio is a data lakehouse platform for running high-performance SQL queries directly on cloud object storage and data lakes without moving or copying data. It combines an Apache Arrow-based MPP query engine, Autonomous Reflections for acceleration, and an Apache Iceberg / Apache Polaris-powered Open Catalog into a self-service semantic layer for analytics and agentic AI. Dremio is delivered as a fully managed service (Dremio Cloud) and a self-managed deployment (Dremio Enterprise), and exposes a REST API, Apache Arrow Flight SQL, Arrow Flight SQL JDBC/ODBC drivers, a developer CLI, a dbt adapter, and an official Model Context Protocol (MCP) server for connecting AI agents to the lakehouse.
 finops:
@@ -251,15 +261,15 @@ network: true
 overview: 'Dremio is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Data Lakehouse, Analytics, SQL Query Engine, and Apache Iceberg.
 
 
-  Dremio''s developer surface includes documentation, API reference, getting-started guide, signup flow, pricing, engineering blog, support, and 32 more developer resources.'
+  Dremio''s developer surface includes documentation, API reference, getting-started guide, signup flow, pricing, engineering blog, support, and 34 more developer resources.'
 plans:
 - name: Dremio Plans Pricing
   plan_count: 2
   slug: dremio-plans-pricing
-random_paper: 16
+random_paper: 24
 score:
   band: developing
-  composite: 51.5
+  composite: 52.9
   composite_breakdown:
     adjustments:
     - against: peer mean
@@ -268,9 +278,9 @@ score:
       mean: 15.1
       score: 35.3
       weight: 0.15
-    base: 48.43
+    base: 49.83
     formula: base + sum(contribution), clamped to 0-100
-    uncapped: 51.46
+    uncapped: 52.86
   coverage:
     artifact_dirs: 27
     catalog_earned: 48.0
@@ -278,12 +288,12 @@ score:
     catalog_gap: 67.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.4
   facets:
     access_clarity: 91.5
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 71.4
+    developer_ergonomics: 78.4
     discoverability: 71.7
     operational_transparency: 50.0
   previous_composite: 51.5
@@ -304,8 +314,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.30.0
-  scored_at: '2026-11-28'
+  schema_version: 0.35.0
+  scored_at: '2026-12-12'
   trend: flat
   upsert:
     applies: false
