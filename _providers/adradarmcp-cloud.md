@@ -47,7 +47,7 @@ agent_readiness:
   scored_at: '2026-12-12'
 api_count: 1
 apis:
-- description: AdRadar MCP provides tools to search the public Meta Ad Library and TikTok Creative Center, classify ads, and check credit balance.
+- description: AdRadar MCP provides tools to search the public Meta Ad Library and Google Ads Transparency Center, classify ads, and check credit balance.
   name: AdRadar MCP
   slug: adradar-mcp
 artifact_total: 6
@@ -110,7 +110,7 @@ common:
   type: DataProcessing
   url: privacy/adradarmcp-cloud-privacy-policy.yml
 created: '2026-10-31'
-description: Ad Radar (AdRadar MCP) is a remote Model Context Protocol server that lets AI agents search the public Meta Ad Library and TikTok Creative Center Top Ads, classify sales angles, and compute a 0-100 Winning Score.
+description: Ad Radar (AdRadar MCP) is a remote Model Context Protocol server that lets AI agents search the public Meta Ad Library and Google Ads Transparency Center, classify sales angles, and compute a 0-100 Winning Score.
 examples:
 - key_count: 3
   name: AdRadar Mcp Tools
@@ -125,7 +125,7 @@ modified: '2026-10-31'
 name: AdRadar
 nav: Providers
 network: true
-overview: 'AdRadar is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include AdTech, Artificial Intelligence, Advertising, Meta, and TikTok.
+overview: 'AdRadar is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include AdTech, Artificial Intelligence, Advertising, Meta, and Google Ads.
 
 
   AdRadar''s developer surface includes authentication, pricing, and 10 more developer resources.'
@@ -202,6 +202,6 @@ tags:
 - Artificial Intelligence
 - Advertising
 - Meta
-- TikTok
+- Google Ads
 website: https://adradarmcp.cloud/
 ---
